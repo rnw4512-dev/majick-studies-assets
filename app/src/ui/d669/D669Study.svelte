@@ -177,6 +177,8 @@
         {:else}
           <h3 tabindex="-1" bind:this={anchor}>{session.mode === 'test' ? 'D669 test score' : 'Practice score'}</h3>
           <p class="d669-score">{studyScore(session)} / {session.ids.length} correct</p>
+          <p>Keep your learning safe. Export a backup after studying.</p>
+          <a class="portal" href="#/archive">Export my progress</a>
           <div class="d669-controls">
             <button class="portal" onclick={() => panel = 'lesson'}>Return to lesson</button>
             <button class="portal" disabled={busy} onclick={() => start(session!.mode)}>Try again</button>

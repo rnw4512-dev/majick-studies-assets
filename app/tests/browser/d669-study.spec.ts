@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 import { sections, sectionPractice, wholeCourseTest } from '../../src/core/d669-content'
 
 test('reads a D669 lesson, answers in independent mode and resumes with a single reward', async ({ page }) => {
@@ -40,6 +41,45 @@ test('resumes a 50-question test and shows its score', async ({ page }) => {
   }
   await expect(page.getByRole('heading', { name: 'D669 test score' })).toBeVisible()
   await expect(page.getByText('49 / 50 correct')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Export my progress' })).toHaveAttribute('href', '#/archive')
   await page.reload()
   await expect(page.getByText('49 / 50 correct')).toBeVisible()
+})
+
+test('real Scholar Archive exports, restores and retains a durable recovery copy', async ({ page }) => {
+  await page.goto('/#/study')
+  await page.getByRole('button', { name: 'Open section 1' }).click()
+  await page.getByLabel('Practice mode').selectOption('independent')
+  await page.getByRole('button', { name: 'Quick 10' }).click()
+  const bank = sectionPractice(0, 'independent')
+  await page.getByRole('button', { name: bank[0].answer, exact: true }).click()
+  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 1 crystal')
+  await page.goto('/#/archive')
+  const exporting = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export my progress' }).click()
+  const exported = await exporting
+  const original = await readFile((await exported.path())!, 'utf8')
+  expect(JSON.parse(original).workspace.state.rewards.xp).toBe(10)
+  await page.goto('/#/study')
+  await page.getByRole('button', { name: 'Next question' }).click()
+  await page.getByRole('button', { name: bank[1].answer, exact: true }).click()
+  await expect(page.getByLabel('Study rewards')).toHaveText('20 XP · 2 crystals')
+  await page.goto('/#/archive')
+  await page.getByLabel('Import backup — choose a file to preview').setInputFiles({ name: 'earlier.json', mimeType: 'application/json', buffer: Buffer.from(original) })
+  const restore = page.getByRole('button', { name: 'Restore selected backup' })
+  await expect(restore).toBeDisabled()
+  await page.getByRole('checkbox', { name: /I understand this replaces/ }).check()
+  await restore.click()
+  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 1 crystal')
+  await page.reload()
+  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 1 crystal')
+  const retaining = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Download latest retained recovery copy' }).click()
+  const retained = await retaining
+  const recovery = JSON.parse(await readFile((await retained.path())!, 'utf8'))
+  expect(recovery.workspace.state.rewards.xp).toBe(20)
+  expect(await page.evaluate(() => localStorage.getItem('moonlit_learning_v1'))).toBeNull()
+  await page.goto('/#/study')
+  await expect(page.getByText('Independent practice · Question 1 of 10')).toBeVisible()
+  await expect(page.getByText(bank[0].why, { exact: true })).toBeVisible()
 })
