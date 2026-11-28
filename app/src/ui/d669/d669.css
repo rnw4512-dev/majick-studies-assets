@@ -24,3 +24,9 @@
 .d669-feedback.correct { border-color:#34684d; }
 .d669-feedback p { margin:.35rem 0; }
 .d669-score { font:700 1.8rem Georgia,serif; color:#24483b; }
+
+.d669-answers .portal.answer-correct { background:#174a35; color:#fff; border-color:#78e6a6; box-shadow:0 0 12px #268a5070; opacity:1; }
+.d669-answers .portal.answer-wrong { background:#792c3c; color:#fff; border-color:#ffadb7; opacity:1; }
+.d669-answers .portal.answer-muted { background:#51475b; color:#eee8f1; opacity:1; }
+.d669-answers .portal { flex-wrap:wrap; gap:.4rem; }
+.d669-answers .portal strong { font-size:.85em; }

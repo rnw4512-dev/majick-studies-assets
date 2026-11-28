@@ -18,3 +18,20 @@ it('matches every extracted field and source ID against the frozen legacy conten
   ])
   expect(activities.tasks).toHaveLength(3)
 })
+
+import { wholeCourseTest as rotateTest, adjacentTopic as adjacent } from '../src/core/d669-content'
+
+it('rotates test questions before repeating and ignores guided history', () => {
+  const first = rotateTest()
+  const attempts = first.map(q => ({ question:q.id, correct:false, mode:'test' }))
+  const second = rotateTest(attempts)
+  expect(second).toHaveLength(50)
+  expect(second.every(q => !first.some(p => p.id === q.id))).toBe(true)
+  expect(rotateTest(attempts.map(a => ({...a, mode:'guided'}))).map(q => q.id)).toEqual(first.map(q => q.id))
+  for (let section = 1; section <= 5; section++) expect(second.filter(q => q.section === 'Section ' + section)).toHaveLength(10)
+})
+it('topic navigation is reversible and stops at the first topic', () => {
+  expect(adjacent(0,0,0,-1)).toBeUndefined()
+  const next = adjacent(0,0,0,1)!
+  expect(adjacent(next.section,next.lesson,next.topic,-1)).toEqual({section:0,lesson:0,topic:0})
+})

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte'
   import {
-    assessmentEligible, glossary, sections, sectionPractice, sourceLink, wholeCourseTest
+    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, sourceLink, topicPractice, wholeCourseTest
   } from '../../core/d669-content'
   import {
     advanceStudy, sectionProgress, selectLesson, startStudy, studyFrom, studyQuestion, studyScore, submitAnswer, updateStudy,
@@ -33,6 +33,11 @@
   let session = $derived(study.session)
   let question = $derived(session && studyQuestion(session))
   let chosen = $derived(session?.choices[session.index])
+  let previousTopic = $derived(adjacentTopic(study.section, study.lesson, study.topic, -1))
+  let nextTopic = $derived(adjacentTopic(study.section, study.lesson, study.topic, 1))
+  let practiceMode = $state<'guided' | 'independent'>('guided')
+  let linkedQuestions = $derived(topicPractice(study.section, practiceMode, topic))
+  let canStart = $derived(!session || session.index === session.ids.length)
   let modeName = $derived(session?.mode === 'test' ? 'Whole-course practice test' :
     session?.mode === 'independent' ? 'Independent practice' : 'Guided practice')
 
@@ -59,8 +64,10 @@
     }
   }
 
-  async function start(mode: StudyMode) {
-    const bank = mode === 'test' ? wholeCourseTest() : sectionPractice(study.section, mode, topic)
+  async function start(mode: StudyMode, scope: 'quick' | 'section' | 'topic' = 'section') {
+    if (!canStart) return
+    const pool = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic) : sectionPractice(study.section, mode)
+    const bank = mode !== 'test' && scope === 'quick' ? pool.slice(0, 10) : pool
     if (await change(state => updateStudy(state, draft => startStudy(draft, mode, bank)), 'session')) {
       await tick()
       anchor?.focus()
@@ -95,7 +102,7 @@
   {#if view === 'home'}
     <div class="d669-glass">
       <h3>Study sections</h3>
-      {#if session?.mode !== 'test'}
+      {#if canStart}
         <button class="portal" disabled={busy} onclick={() => start('test')}>Start 50-question practice test <PortalArrow/></button>
       {/if}
     </div>
@@ -129,11 +136,19 @@
       {/if}
     </div>
     <LessonReader title={lesson.title} objective={lesson.learningObjective ?? section.learningObjective} summary={lesson.summary ?? section.summary} topics={lesson.keyIdeas ?? lesson.topics} {topic}/>
+    <nav class="d669-glass d669-controls" aria-label="Topic navigation">
+      <button class="portal" disabled={busy || !previousTopic} onclick={() => previousTopic && openLesson(previousTopic.section, previousTopic.lesson, previousTopic.topic)}>← Previous topic</button>
+      <button class="portal" disabled={busy || !nextTopic} onclick={() => nextTopic && openLesson(nextTopic.section, nextTopic.lesson, nextTopic.topic)}>Next topic →</button>
+      <button class="portal" disabled={busy || !canStart || !linkedQuestions.length} onclick={() => start(practiceMode, 'topic')}>Practice this topic</button>
+      {#if !linkedQuestions.length}<small>No linked questions for this topic in the selected mode. Try section practice below.</small>{/if}
+    </nav>
     <div class="d669-glass d669-controls">
       {#if session}<button class="portal" disabled={busy} onclick={() => panel = 'session'}>Resume saved {session.mode === 'test' ? 'test' : 'practice'}</button>{/if}
       {#if !session || session.index === session.ids.length}
-        <button class="portal" disabled={busy} onclick={() => start('guided')}>Start guided practice <PortalArrow/></button>
-        <button class="portal" disabled={busy} onclick={() => start('independent')}>Start independent practice <PortalArrow/></button>
+        <label>Practice mode<select bind:value={practiceMode} disabled={busy}><option value="guided">Guided practice</option><option value="independent">Independent practice</option></select></label>
+        <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'quick')}>Quick 10 <PortalArrow/></button>
+        <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'section')}>Whole section <PortalArrow/></button>
+        <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'section')}>Start {practiceMode} practice <PortalArrow/></button>
       {/if}
     </div>
   {:else if session}
@@ -146,11 +161,11 @@
           {#if !assessmentEligible(question)}<p>Ungraded source practice</p>{/if}
           <div class="d669-answers">
             {#each question.options as option}
-              <button class="portal" aria-pressed={chosen === option} disabled={busy || chosen !== undefined} onclick={() => answer(option)}>{option}</button>
+              <button class="portal" class:answer-correct={chosen !== undefined && option === question.answer} class:answer-wrong={chosen === option && option !== question.answer} class:answer-muted={chosen !== undefined && option !== question.answer && chosen !== option} aria-pressed={chosen === option} disabled={busy || chosen !== undefined} onclick={() => answer(option)}><span>{option}</span>{#if chosen !== undefined && option === question.answer}<strong>✓ Correct answer</strong>{:else if chosen === option}<strong>✗ Your answer — incorrect</strong>{/if}</button>
               {#if chosen === option}
                 <div class="d669-feedback" class:correct={chosen === question.answer} tabindex="-1" bind:this={feedback}>
                   <strong>{chosen === question.answer ? 'Correct' : 'That answer misses the mark'}</strong>
-                  {#if chosen !== question.answer}<p>Your answer: {chosen}. The correct answer is <strong>{question.answer}</strong>.</p>{/if}
+                  {#if chosen !== question.answer}<p>Your answer: {chosen}</p><p>The correct answer is <strong>{question.answer}</strong></p>{/if}
                   <p><strong>Why:</strong> <span>{question.why}</span></p>
                   {#if question.source}<small>{question.source}</small>{/if}
                 </div>

@@ -41,10 +41,32 @@ export function assessmentEligible(question: D669Question): boolean {
     (question.correctIndex === undefined || question.options[question.correctIndex] === question.answer)
 }
 
-export function wholeCourseTest() {
+export function wholeCourseTest(attempts: readonly { question: string; correct: boolean; mode: string }[] = []) {
+  const history = new Map<string, { count: number; correct: boolean; last: number }>()
+  attempts.forEach((attempt, index) => {
+    if (attempt.mode === 'test') history.set(attempt.question, {
+      count: (history.get(attempt.question)?.count ?? 0) + 1, correct: attempt.correct, last: index
+    })
+  })
   return sections.flatMap((_, index) => questions
     .filter(question => question.section === 'Section ' + (index + 1) && assessmentEligible(question))
-    .slice(0, 10))
+    .sort((a, b) => {
+      const x = history.get(a.id), y = history.get(b.id)
+      return (x?.count ?? 0) - (y?.count ?? 0) ||
+        Number(x?.correct ?? false) - Number(y?.correct ?? false) ||
+        (x?.last ?? -1) - (y?.last ?? -1)
+    }).slice(0, 10))
+}
+
+export function adjacentTopic(section: number, lesson: number, topic: number, direction: -1 | 1) {
+  const positions = sections.flatMap((s, si) => s.lessons.flatMap((l, li) =>
+    Array.from({ length: Math.max(1, l.sublessons?.length ?? 0) }, (_, ti) => ({ section: si, lesson: li, topic: ti }))))
+  const index = positions.findIndex(p => p.section === section && p.lesson === lesson && p.topic === topic)
+  return index < 0 ? undefined : positions[index + direction]
+}
+
+export function topicPractice(section: number, mode: 'guided' | 'independent', topic?: LessonTopic) {
+  return topic ? sectionPractice(section, mode).filter(q => q.lessonId === topic.id || topic.quizIds?.includes(q.id)) : []
 }
 
 export function sectionPractice(section: number, mode: 'guided' | 'independent', topic?: LessonTopic) {
