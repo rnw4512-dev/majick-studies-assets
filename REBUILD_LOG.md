@@ -222,3 +222,5 @@ PR #306 merged as e2507f6 after Claude approved the three importer fixes. The wo
 ## D669 fast track
 
 Paused convert-only backup work at PR #308 and deferred other courses. Extracted the D669 catalog, 254 questions, seven activity packs and seven source documents with a repeatable source comparison. D669 screens will use the approved bright classroom scenes, gold framing, parchment, sigils and reduced-motion effects. Frozen legacy files and real saves remain untouched.
+
+D669 study now uses the extracted data in Study Hall and Learning Lab. It resumes from a separate IndexedDB workspace, keeps guided attempts apart from independent work, rewards first correct eligible answers once, and runs a resumable 50-question test. Reused the approved classroom, sigils and original motion effects. Published site and real backup restore remain queued.

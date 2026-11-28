@@ -1,0 +1,27 @@
+.d669-room-stage { min-height:clamp(180px,28svh,350px); }
+.d669-course { display:grid; gap:1rem; margin-block:1rem; }
+.d669-glass { border:1px solid #e5c17e; border-radius:14px; background:#2c1b3eeb; box-shadow:inset 0 0 0 3px #e5c17e20,0 8px 24px #140c21a0; padding:clamp(.9rem,2.2vw,1.4rem); color:#fff1dc; }
+.d669-toolbar, .d669-title, .d669-controls { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+.d669-title { margin-right:auto; }
+.d669-title h2 { margin:0; color:#ffe1a2; }
+.d669-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:1rem; }
+.d669-course h3 { margin:0 0 .45rem; font:1.38rem/1.25 Georgia,serif; }
+.d669-glass h3 { color:#ffe1a2; }
+.d669-course .portal:hover:not(:disabled), .d669-course .portal:focus-visible { box-shadow:0 0 16px #eac88b9c; border-color:#ffe0a0; }
+.d669-course .portal:disabled { cursor:default; }
+.d669-controls label { display:grid; gap:.25rem; flex:1 1 14rem; min-width:0; }
+.d669-controls select { width:100%; min-height:44px; border:1px solid #d9b876; border-radius:.5rem; padding:.45rem; color:#fff1dc; background:#271738; font:inherit; }
+.d669-reading-room { position:relative; isolation:isolate; overflow:hidden; padding:clamp(1rem,5vw,3.5rem) clamp(.6rem,3vw,2rem); border:1px solid #e5c17e; border-radius:16px; }
+.d669-paper { position:relative; width:min(100%,54rem); margin:auto; background:radial-gradient(ellipse at top,#fffaec,#f5e5c0); color:#31243b; border:3px double #a27133; border-radius:.7rem; box-shadow:0 0 0 4px #3b233bdc,0 10px 38px #180e27b0; padding:clamp(1rem,3vw,2rem); }
+.d669-paper :focus-visible { outline-color:#735420; }
+.d669-paper h4 { margin-bottom:.4rem; }
+.d669-paper details, .d669-glass details { margin-top:.7rem; }
+.d669-course dt { font-weight:700; }
+.d669-course dd { margin:0 0 .6rem; }
+.d669-answers { display:grid; gap:.55rem; margin:1rem 0; }
+.d669-answers .portal { margin:0; text-align:start; justify-content:flex-start; }
+.d669-answers .portal[aria-pressed=true] { outline:2px solid #805b28; outline-offset:2px; }
+.d669-feedback { background:#fff4df; border:1px solid #8c562c; border-left:4px solid #8c562c; border-radius:.4rem; padding:.65rem .8rem; }
+.d669-feedback.correct { border-color:#34684d; }
+.d669-feedback p { margin:.35rem 0; }
+.d669-score { font:700 1.8rem Georgia,serif; color:#24483b; }

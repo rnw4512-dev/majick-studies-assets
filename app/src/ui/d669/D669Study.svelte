@@ -1,0 +1,171 @@
+<script lang="ts">
+  import { tick } from 'svelte'
+  import {
+    assessmentEligible, glossary, sections, sectionPractice, sourceLink, wholeCourseTest
+  } from '../../core/d669-content'
+  import {
+    advanceStudy, sectionProgress, selectLesson, startStudy, studyFrom, studyQuestion, studyScore, submitAnswer, updateStudy,
+    type StudyMode
+  } from '../../core/d669-study'
+  import type { Workspace, WorkspaceState } from '../../core/workspace'
+  import type { LocalWorkspaceStore } from '../../core/local-workspace'
+  import RoomIcon from '../RoomIcon.svelte'
+  import RoomScene from '../magic/RoomScene.svelte'
+  import PortalArrow from '../PortalArrow.svelte'
+  import LessonReader from './LessonReader.svelte'
+  import './d669.css'
+
+  let { workspace, store, lab, onWorkspace, onCorrect }: {
+    workspace: Workspace; store: LocalWorkspaceStore; lab: boolean;
+    onWorkspace: (workspace: Workspace) => void; onCorrect: (element: HTMLElement | undefined) => void
+  } = $props()
+
+  let panel = $state<'home' | 'lesson' | 'session' | undefined>()
+  let busy = $state(false)
+  let issue = $state('')
+  let anchor = $state<HTMLElement>()
+  let feedback = $state<HTMLElement>()
+  let study = $derived(studyFrom(workspace.state.progress))
+  let view = $derived(panel ?? (study.session ? 'session' : (lab || study.opened) ? 'lesson' : 'home'))
+  let section = $derived(sections[study.section])
+  let lesson = $derived(section.lessons[study.lesson])
+  let topic = $derived(lesson.sublessons?.[study.topic])
+  let session = $derived(study.session)
+  let question = $derived(session && studyQuestion(session))
+  let chosen = $derived(session?.choices[session.index])
+  let modeName = $derived(session?.mode === 'test' ? 'Whole-course practice test' :
+    session?.mode === 'independent' ? 'Independent practice' : 'Guided practice')
+
+  async function change(edit: (state: WorkspaceState) => void, next?: typeof panel) {
+    if (busy) return false
+    busy = true
+    issue = ''
+    try {
+      onWorkspace(await store.update(workspace.localRevision, edit))
+      if (next) panel = next
+      return true
+    } catch {
+      const latest = await store.read().catch(() => null)
+      if (latest) onWorkspace(latest)
+      issue = 'The change could not be saved. Your latest saved progress is still available. Try again.'
+      return false
+    } finally { busy = false }
+  }
+
+  async function openLesson(sectionIndex: number, lessonIndex: number, topicIndex = 0) {
+    if (await change(state => updateStudy(state, draft => selectLesson(draft, sectionIndex, lessonIndex, topicIndex)), 'lesson')) {
+      await tick()
+      anchor?.focus()
+    }
+  }
+
+  async function start(mode: StudyMode) {
+    const bank = mode === 'test' ? wholeCourseTest() : sectionPractice(study.section, mode, topic)
+    if (await change(state => updateStudy(state, draft => startStudy(draft, mode, bank)), 'session')) {
+      await tick()
+      anchor?.focus()
+    }
+  }
+
+  async function answer(choice: string) {
+    const correct = question?.answer === choice
+    if (await change(state => submitAnswer(state, choice))) {
+      await tick()
+      feedback?.focus()
+      if (correct) onCorrect(feedback)
+    }
+  }
+
+  async function next() {
+    if (await change(state => updateStudy(state, advanceStudy))) {
+      await tick()
+      anchor?.focus()
+    }
+  }
+</script>
+
+<section class="d669-course" aria-label="D669 Early Literacy Methods">
+  <div class="d669-glass d669-toolbar">
+    <div class="d669-title"><RoomIcon room={lab ? 'learn' : 'study'}/><h2>D669 · Early Literacy Methods</h2></div>
+    <button class="portal" onclick={() => panel = 'home'} disabled={busy}>Course home</button>
+    {#if session && view !== 'session'}<button class="portal" onclick={() => panel = 'session'} disabled={busy}>Resume {session.mode === 'test' ? 'test' : 'practice'}</button>{/if}
+  </div>
+  {#if issue}<p class="d669-glass" role="alert">{issue}</p>{/if}
+  {#if view === 'home'}
+    <div class="d669-glass">
+      <h3>Study sections</h3>
+      {#if session?.mode !== 'test'}
+        <button class="portal" disabled={busy} onclick={() => start('test')}>Start 50-question practice test <PortalArrow/></button>
+      {/if}
+    </div>
+    <div class="d669-grid">
+      {#each sections as item, index (item.id)}
+        <article class="d669-glass">
+          <h3>{item.title}</h3>
+          <p>{sectionProgress(study, index, 'guided')} guided correct · {sectionProgress(study, index, 'independent')} independent correct</p>
+          <button class="portal" onclick={() => openLesson(index, 0)} disabled={busy}>Open section {index + 1} <PortalArrow/></button>
+        </article>
+      {/each}
+    </div>
+    <details class="d669-glass"><summary>D669 vocabulary</summary><dl>{#each glossary as [term, definition]}<dt>{term}</dt><dd>{definition}</dd>{/each}</dl></details>
+  {:else if view === 'lesson'}
+    <div class="d669-glass">
+      <h3 tabindex="-1" bind:this={anchor}>{section.title}</h3>
+      <div class="d669-controls">
+        <label>Lesson<select value={study.lesson} disabled={busy} onchange={event => openLesson(study.section, Number(event.currentTarget.value))}>
+          {#each section.lessons as item, index}<option value={index}>{item.title}</option>{/each}
+        </select></label>
+        {#if lesson.sublessons?.length}
+          <label>Topic<select value={study.topic} disabled={busy} onchange={event => openLesson(study.section, study.lesson, Number(event.currentTarget.value))}>
+            {#each lesson.sublessons as item, index}<option value={index}>{item.title}</option>{/each}
+          </select></label>
+        {/if}
+      </div>
+      {#if section.links?.length}
+        <details><summary>Section links</summary><ul>
+          {#each section.links as link}{#if sourceLink(link.url)}<li><a href={link.url}>{link.label ?? link.title ?? link.url}</a></li>{/if}{/each}
+        </ul></details>
+      {/if}
+    </div>
+    <LessonReader title={lesson.title} objective={lesson.learningObjective ?? section.learningObjective} summary={lesson.summary ?? section.summary} topics={lesson.keyIdeas ?? lesson.topics} {topic}/>
+    <div class="d669-glass d669-controls">
+      {#if session}<button class="portal" disabled={busy} onclick={() => panel = 'session'}>Resume saved {session.mode === 'test' ? 'test' : 'practice'}</button>{/if}
+      {#if !session || session.index === session.ids.length}
+        <button class="portal" disabled={busy} onclick={() => start('guided')}>Start guided practice <PortalArrow/></button>
+        <button class="portal" disabled={busy} onclick={() => start('independent')}>Start independent practice <PortalArrow/></button>
+      {/if}
+    </div>
+  {:else if session}
+    <div class="d669-reading-room">
+      <RoomScene room="study" portrait/>
+      <article class="d669-paper" aria-label={modeName}>
+        {#if question}
+          <h3 tabindex="-1" bind:this={anchor}>{question.prompt}</h3>
+          <p>{modeName} · Question {session.index + 1} of {session.ids.length}</p>
+          {#if !assessmentEligible(question)}<p>Ungraded source practice</p>{/if}
+          <div class="d669-answers">
+            {#each question.options as option}
+              <button class="portal" aria-pressed={chosen === option} disabled={busy || chosen !== undefined} onclick={() => answer(option)}>{option}</button>
+              {#if chosen === option}
+                <div class="d669-feedback" class:correct={chosen === question.answer} tabindex="-1" bind:this={feedback}>
+                  <strong>{chosen === question.answer ? 'Correct' : 'That answer misses the mark'}</strong>
+                  {#if chosen !== question.answer}<p>Your answer: {chosen}. The correct answer is <strong>{question.answer}</strong>.</p>{/if}
+                  <p><strong>Why:</strong> <span>{question.why}</span></p>
+                  {#if question.source}<small>{question.source}</small>{/if}
+                </div>
+              {/if}
+            {/each}
+          </div>
+          {#if chosen !== undefined}<button class="portal" disabled={busy} onclick={next}>{session.index + 1 === session.ids.length ? 'View score' : 'Next question'} <PortalArrow/></button>{/if}
+        {:else}
+          <h3 tabindex="-1" bind:this={anchor}>{session.mode === 'test' ? 'D669 test score' : 'Practice score'}</h3>
+          <p class="d669-score">{studyScore(session)} / {session.ids.length} correct</p>
+          <div class="d669-controls">
+            <button class="portal" onclick={() => panel = 'lesson'}>Return to lesson</button>
+            <button class="portal" disabled={busy} onclick={() => start(session!.mode)}>Try again</button>
+          </div>
+        {/if}
+      </article>
+    </div>
+  {/if}
+</section>

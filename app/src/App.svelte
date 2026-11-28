@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte'
+  import { onMount, tick, untrack } from 'svelte'
   import RoomScene from './ui/magic/RoomScene.svelte'
   import { installMagic } from './ui/magic/interaction'
   import { rooms, roomFromHash, roomLink, type RoomId } from './core/router'
@@ -8,17 +8,36 @@
   import BackupPreview from './ui/BackupPreview.svelte'
   import LegacyImportPreview from './ui/LegacyImportPreview.svelte'
   import StorageCheck from './ui/StorageCheck.svelte'
+  import D669Study from './ui/d669/D669Study.svelte'
+  import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
+  import type { Workspace } from './core/workspace'
   import PortalArrow from './ui/PortalArrow.svelte'
   let current = $state<RoomId>(roomFromHash(window.location.hash))
   let checkingStorage = $state(window.location.hash === '#/storage-check')
   let checkingBackup = $state(window.location.hash === '#/backup-preview')
   let checkingImport = $state(window.location.hash === '#/import-preview')
+  let workspace = $state.raw<Workspace>()
+  let studyStore = $state.raw<LocalWorkspaceStore>()
+  let studyError = $state('')
+  let studying = $derived(!checkingBackup && !checkingStorage && !checkingImport && (current === 'study' || current === 'learn'))
   let heading = $state<HTMLHeadingElement>()
   let motion = $state(true)
   let menuOpen = $state(false)
   let school: HTMLDivElement
   let magic: ReturnType<typeof installMagic> | undefined
   $effect(() => { motion; magic?.update() })
+  async function openStudyWorkspace() {
+    if (studyStore) return
+    studyError = ''
+    try {
+      studyStore = new LocalWorkspaceStore(new IndexedWorkspaceBackend(window.indexedDB), 'aetheria-local-scholar')
+      workspace = await studyStore.initialize()
+    } catch {
+      studyStore = undefined
+      studyError = 'Could not open your new study workspace. Check that browser storage is available, then retry.'
+    }
+  }
+  $effect(() => { if (studying) untrack(() => void openStudyWorkspace()) })
   let room = $derived(rooms.find(item => item.id === current) ?? rooms[0])
   onMount(() => {
     magic = installMagic(school)
@@ -46,7 +65,8 @@
   <a class="skip" href="#main-heading" onclick={(event) => {event.preventDefault(); heading?.focus()}}>Skip to room content</a>
   <header class="masthead">
     <a class="brand" href={roomLink('home')}><span class="seal" aria-hidden="true">☾</span><span>Aetheria<small>Moonlit Collegium</small></span></a>
-    <span class="preview-label">Foundation preview</span>
+    {#if workspace}<span class="preview-label" aria-label="Study rewards">{workspace.state.rewards.xp} XP · {workspace.state.rewards.crystals} {workspace.state.rewards.crystals === 1 ? 'crystal' : 'crystals'}</span>
+    {:else}<span class="preview-label">Foundation preview</span>{/if}
     <button class="motion-toggle" aria-label={'Reduce motion: ' + (motion ? 'Off' : 'On')} aria-pressed={!motion} onclick={() => motion = !motion}><span aria-hidden="true" class="motion-long">Reduce motion: {motion ? 'Off' : 'On'}</span><span aria-hidden="true" class="motion-short">Motion {motion ? 'on' : 'off'}</span></button>
     <button class="nav-toggle" aria-label="School rooms" aria-expanded={menuOpen} aria-controls="room-links" onclick={() => menuOpen = !menuOpen}>Rooms <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
   </header>
@@ -60,7 +80,7 @@
         </header>
         {#if checkingImport}<LegacyImportPreview/>{:else if checkingBackup}<BackupPreview/>{:else}<StorageCheck/>{/if}
       {:else}
-        <section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
+        <section class="room-stage" class:home-stage={current === 'home'} class:d669-room-stage={studying} aria-labelledby="main-heading">
           <RoomScene room={current} portrait={true}/>
           <header class="scene-plaque">
             <h1 id="main-heading" tabindex="-1" bind:this={heading}>{room.name}</h1>
@@ -75,11 +95,19 @@
           <section aria-labelledby="rooms-heading"><h2 id="rooms-heading" class="section-heading">Explore the Collegium</h2>
             <div class="room-grid">{#each rooms.slice(1) as item}<a class="room-card" href={roomLink(item.id)}><RoomIcon room={item.id}/><span><strong>{item.name}</strong><small>{item.description}</small></span><PortalArrow/></a>{/each}</div>
           </section>
+        {:else if studying}
+          {#if workspace && studyStore}
+            <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={next => workspace = next} onCorrect={element => magic?.poof(element)}/>
+          {:else if studyError}
+            <section class="room-intro"><p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button></section>
+          {:else}
+            <p class="room-intro" role="status">Opening the D669 study workspace…</p>
+          {/if}
         {:else}
-          <section class="room-intro" aria-labelledby="stage-heading"><h2 id="stage-heading">Room foundation</h2><p>{room.description} The learning activities and saved progression have not yet been migrated.</p><a class="portal" href={roomLink('home')}>Return to Collegium <PortalArrow/></a></section>
+          <section class="room-intro"  aria-labelledby="stage-heading"><h2 id="stage-heading">Room foundation</h2><p>{room.description} The learning activities and saved progression have not yet been migrated.</p><a class="portal" href={roomLink('home')}>Return to Collegium <PortalArrow/></a></section>
         {/if}
       {/if}
-      <aside class="notice"><strong>Your existing learning is protected.</strong> This preview does not read or write learner save values. <a href="#/storage-check">Storage safety check</a>. <a href="#/backup-preview">Backup practice</a>. <a href="#/import-preview">Legacy import practice</a>. <a href="https://rnw4512-dev.github.io/majick-studies-assets/current-site/">Open the existing application</a>. <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>. <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.</aside>
+      <aside class="notice"><strong>Your existing learning is protected.</strong> D669 study saves to the new workspace on this device. Legacy progress remains in the original application. <a href="#/storage-check">Storage safety check</a>. <a href="#/backup-preview">Backup practice</a>. <a href="#/import-preview">Legacy import practice</a>. <a href="https://rnw4512-dev.github.io/majick-studies-assets/current-site/">Open the existing application</a>. <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>. <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.</aside>
     </main>
   </div>
 </div>

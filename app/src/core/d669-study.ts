@@ -1,0 +1,70 @@
+import { questions, sections, type D669Question } from './d669-content'
+import type { JsonObject, WorkspaceState } from './workspace'
+
+export type StudyMode = 'guided' | 'independent' | 'test'
+type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode }
+type StudySession = { mode: StudyMode; ids: string[]; index: number; choices: string[] }
+type Study = { opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
+const key = 'd669StudyV1'
+const byId = new Map(questions.map(question => [question.id, question]))
+
+export function studyFrom(progress: JsonObject): Study {
+  const saved = progress[key] as unknown as Study | undefined
+  return saved ?? { section: 0, lesson: 0, topic: 0, attempts: [], session: null }
+}
+
+export function updateStudy(state: WorkspaceState, edit: (study: Study) => void) {
+  const study = studyFrom(state.progress)
+  edit(study)
+  state.progress[key] = study as unknown as JsonObject
+}
+
+export function selectLesson(study: Study, section: number, lesson: number, topic: number) {
+  const selected = sections[section]?.lessons[lesson]
+  if (!selected || topic < 0 || topic >= Math.max(1, selected.sublessons?.length ?? 0)) throw new Error('Unknown D669 lesson')
+  Object.assign(study, { section, lesson, topic, opened: true })
+}
+
+export function startStudy(study: Study, mode: StudyMode, bank: D669Question[]) {
+  if (!bank.length || (mode === 'test' && bank.length !== 50)) throw new Error('This question set is unavailable.')
+  study.session = { mode, ids: bank.map(question => question.id), index: 0, choices: [] }
+}
+
+export function studyQuestion(session: StudySession) {
+  return byId.get(session.ids[session.index])
+}
+
+export function submitAnswer(state: WorkspaceState, choice: string) {
+  updateStudy(state, study => {
+    const session = study.session
+    const question = session && studyQuestion(session)
+    if (!session || !question || session.choices.length !== session.index || !question.options.includes(choice)) return
+    const correct = question.answer === choice
+    session.choices.push(choice)
+    study.attempts.push({ question: question.id, chosen: choice, correct, mode: session.mode })
+
+    // Guided and ungraded responses cannot earn independent reward receipts.
+    const receipt = 'd669:first-correct:' + question.id
+    if (correct && session.mode !== 'guided' && !state.rewards.receipts[receipt]) {
+      state.rewards.receipts[receipt] = true
+      state.rewards.xp += 10
+      state.rewards.crystals += 1
+    }
+  })
+}
+
+export function advanceStudy(study: Study) {
+  const session = study.session
+  if (session && session.index < session.ids.length && session.choices.length === session.index + 1) session.index++
+}
+
+export function studyScore(session: StudySession) {
+  return session.choices.reduce((total, choice, index) =>
+    total + Number(byId.get(session.ids[index])?.answer === choice), 0)
+}
+
+export function sectionProgress(study: Study, index: number, mode: StudyMode) {
+  const section = 'Section ' + (index + 1)
+  return new Set(study.attempts.filter(attempt => attempt.mode === mode && attempt.correct &&
+    byId.get(attempt.question)?.section === section).map(attempt => attempt.question)).size
+}
