@@ -148,7 +148,7 @@
         <label>Practice mode<select bind:value={practiceMode} disabled={busy}><option value="guided">Guided practice</option><option value="independent">Independent practice</option></select></label>
         <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'quick')}>Quick 10 <PortalArrow/></button>
         <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'section')}>Whole section <PortalArrow/></button>
-        <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'section')}>Start {practiceMode} practice <PortalArrow/></button>
+    
       {/if}
     </div>
   {:else if session}

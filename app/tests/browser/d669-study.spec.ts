@@ -10,7 +10,8 @@ test('reads a D669 lesson, answers in independent mode and resumes with a single
 
   const topic = sections[0].lessons[0].sublessons?.[0]
   const first = sectionPractice(0, 'independent', topic)[0]
-  await page.getByRole('button', { name: 'Start independent practice' }).click()
+  await page.getByLabel('Practice mode').selectOption('independent')
+  await page.getByRole('button', { name: 'Whole section' }).click()
   await expect(page.getByRole('heading', { name: first.prompt })).toBeFocused()
   await page.getByRole('button', { name: first.answer, exact: true }).click()
   await expect(page.getByText(first.why, { exact: true })).toBeVisible()
