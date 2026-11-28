@@ -1,0 +1,599 @@
+{
+  "realm": {
+    "pillars": [
+      "Phonemic awareness",
+      "Phonics",
+      "Fluency",
+      "Vocabulary",
+      "Comprehension"
+    ],
+    "pillarCases": [
+      {
+        "id": "sounds",
+        "prompt": "Without showing print, students move a counter for each sound in ship.",
+        "answer": "Phonemic awareness",
+        "why": "They manipulate individual speech sounds without letters."
+      },
+      {
+        "id": "tiles",
+        "prompt": "Students use sh and other letter tiles to spell and blend ship.",
+        "answer": "Phonics",
+        "why": "The task connects a written spelling with speech sounds."
+      },
+      {
+        "id": "reread",
+        "prompt": "After decoding a passage accurately, students reread it with smoother phrasing and expression.",
+        "answer": "Fluency",
+        "why": "Accurate, increasingly automatic reading with expression develops fluency."
+      },
+      {
+        "id": "meaning",
+        "prompt": "Students explain ecosystem, connect it to habitats, and use it in a new sentence.",
+        "answer": "Vocabulary",
+        "why": "The task deepens word meaning and use."
+      },
+      {
+        "id": "mainidea",
+        "prompt": "Students cite story details to explain the main idea.",
+        "answer": "Comprehension",
+        "why": "They construct and support the meaning of text."
+      }
+    ],
+    "diagnosisCases": [
+      {
+        "id": "d669-realm-sounds",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A child can name printed letters but cannot blend /m/ /a/ /p/ when the teacher says the sounds aloud. What should the teacher investigate first?",
+        "options": [
+          "Phonemic blending with spoken sounds",
+          "Knowledge of story genres",
+          "Silent reading speed",
+          "Use of punctuation"
+        ],
+        "answer": "Phonemic blending with spoken sounds",
+        "keyClue": "The breakdown happens with spoken sounds before any print appears.",
+        "why": "Check phonemic blending without letters, then connect those sounds to print as appropriate.",
+        "rotationSkill": "d669-realm-sounds"
+      },
+      {
+        "id": "d669-realm-print",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A child explains a story heard aloud but cannot read its printed words independently. What should the teacher investigate first?",
+        "options": [
+          "Word recognition and decoding",
+          "Only verbal reasoning",
+          "Only background knowledge",
+          "Only listening comprehension"
+        ],
+        "answer": "Word recognition and decoding",
+        "keyClue": "Listening comprehension is a strength, while independent print reading breaks down.",
+        "why": "Compare word reading and decoding with listening comprehension to locate the likely need.",
+        "rotationSkill": "d669-realm-print"
+      },
+      {
+        "id": "d669-realm-meaning",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A child reads ecosystem accurately but cannot explain the word or use it in a sentence. What should the teacher develop next?",
+        "options": [
+          "Word meaning and use in context",
+          "Letter naming alone",
+          "Faster oral reading only",
+          "A picture guess instead of reading"
+        ],
+        "answer": "Word meaning and use in context",
+        "keyClue": "The printed word is read accurately, but its meaning and use are weak.",
+        "why": "Build lexical quality by linking pronunciation and spelling with meaning, word parts and usage.",
+        "rotationSkill": "d669-realm-meaning"
+      },
+      {
+        "id": "d669-realm-inference",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A child reads every word accurately but cannot infer why a character changes plans. What should the teacher investigate first?",
+        "options": [
+          "Language comprehension and verbal reasoning",
+          "Only phoneme segmentation",
+          "Only letter-sound correspondence",
+          "Only sight-word speed"
+        ],
+        "answer": "Language comprehension and verbal reasoning",
+        "keyClue": "Word reading is accurate; the difficulty emerges when reasoning about text meaning.",
+        "why": "Use discussion and text evidence to probe inference, language knowledge and relevant background knowledge.",
+        "rotationSkill": "d669-realm-inference"
+      },
+      {
+        "id": "d669-realm-sounds-transfer-1",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A student correctly names letter cards but cannot combine the spoken sounds /s/ /ŭ/ /n/ without print. What should the teacher investigate first?",
+        "options": [
+          "Phonemic blending with spoken sounds",
+          "Knowledge of story genres",
+          "Silent reading speed",
+          "Use of punctuation"
+        ],
+        "answer": "Phonemic blending with spoken sounds",
+        "keyClue": "The breakdown happens with spoken sounds before any print appears.",
+        "why": "Check phonemic blending without letters, then connect those sounds to print as appropriate.",
+        "rotationSkill": "d669-realm-sounds",
+        "source": "Original Aetheria practice aligned with supplied D669 reading foundations"
+      },
+      {
+        "id": "d669-realm-sounds-transfer-2",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A learner identifies printed letters but cannot orally blend /h/ /ŏ/ /p/ into a word. What should the teacher investigate first?",
+        "options": [
+          "Phonemic blending with spoken sounds",
+          "Knowledge of story genres",
+          "Silent reading speed",
+          "Use of punctuation"
+        ],
+        "answer": "Phonemic blending with spoken sounds",
+        "keyClue": "The breakdown happens with spoken sounds before any print appears.",
+        "why": "Check phonemic blending without letters, then connect those sounds to print as appropriate.",
+        "rotationSkill": "d669-realm-sounds",
+        "source": "Original Aetheria practice aligned with supplied D669 reading foundations"
+      },
+      {
+        "id": "d669-realm-print-transfer-1",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "After a teacher reads a passage aloud, a learner explains it accurately. When reading the same passage independently, the learner substitutes many words. What should the teacher investigate first?",
+        "options": [
+          "Word recognition and decoding",
+          "Only verbal reasoning",
+          "Only background knowledge",
+          "Only listening comprehension"
+        ],
+        "answer": "Word recognition and decoding",
+        "keyClue": "Listening comprehension is a strength, while independent print reading breaks down.",
+        "why": "Compare word reading and decoding with listening comprehension to locate the likely need.",
+        "rotationSkill": "d669-realm-print",
+        "source": "Original Aetheria practice aligned with supplied D669 reading foundations"
+      },
+      {
+        "id": "d669-realm-print-transfer-2",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A student understands a spoken story and answers questions about it, but struggles to identify its words in print. What should the teacher investigate first?",
+        "options": [
+          "Word recognition and decoding",
+          "Only verbal reasoning",
+          "Only background knowledge",
+          "Only listening comprehension"
+        ],
+        "answer": "Word recognition and decoding",
+        "keyClue": "Listening comprehension is a strength, while independent print reading breaks down.",
+        "why": "Compare word reading and decoding with listening comprehension to locate the likely need.",
+        "rotationSkill": "d669-realm-print",
+        "source": "Original Aetheria practice aligned with supplied D669 reading foundations"
+      },
+      {
+        "id": "d669-realm-meaning-transfer-1",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A student pronounces migrate accurately but cannot explain what it means in a science passage. What should the teacher develop next?",
+        "options": [
+          "Word meaning and use in context",
+          "Letter naming alone",
+          "Faster oral reading only",
+          "A picture guess instead of reading"
+        ],
+        "answer": "Word meaning and use in context",
+        "keyClue": "The printed word is read accurately, but its meaning and use are weak.",
+        "why": "Build lexical quality by linking pronunciation and spelling with meaning, word parts and usage.",
+        "rotationSkill": "d669-realm-meaning",
+        "source": "Original Aetheria practice aligned with supplied D669 reading foundations"
+      },
+      {
+        "id": "d669-realm-meaning-transfer-2",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A learner reads shelter correctly but cannot connect it to its meaning or use it in a sentence. What should the teacher develop next?",
+        "options": [
+          "Word meaning and use in context",
+          "Letter naming alone",
+          "Faster oral reading only",
+          "A picture guess instead of reading"
+        ],
+        "answer": "Word meaning and use in context",
+        "keyClue": "The printed word is read accurately, but its meaning and use are weak.",
+        "why": "Build lexical quality by linking pronunciation and spelling with meaning, word parts and usage.",
+        "rotationSkill": "d669-realm-meaning",
+        "source": "Original Aetheria practice aligned with supplied D669 reading foundations"
+      },
+      {
+        "id": "d669-realm-inference-transfer-1",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A student decodes the sentences accurately but cannot explain why a character hides a letter. What should the teacher investigate first?",
+        "options": [
+          "Language comprehension and verbal reasoning",
+          "Only phoneme segmentation",
+          "Only letter-sound correspondence",
+          "Only sight-word speed"
+        ],
+        "answer": "Language comprehension and verbal reasoning",
+        "keyClue": "Word reading is accurate; the difficulty emerges when reasoning about text meaning.",
+        "why": "Use discussion and text evidence to probe inference, language knowledge and relevant background knowledge.",
+        "rotationSkill": "d669-realm-inference",
+        "source": "Original Aetheria practice aligned with supplied D669 reading foundations"
+      },
+      {
+        "id": "d669-realm-inference-transfer-2",
+        "course": "D669",
+        "section": "Section 2",
+        "topicId": "d669-s2-reading",
+        "difficulty": 3,
+        "prompt": "A learner reads a story accurately but cannot use its details to infer why the character refuses an invitation. What should the teacher investigate first?",
+        "options": [
+          "Language comprehension and verbal reasoning",
+          "Only phoneme segmentation",
+          "Only letter-sound correspondence",
+          "Only sight-word speed"
+        ],
+        "answer": "Language comprehension and verbal reasoning",
+        "keyClue": "Word reading is accurate; the difficulty emerges when reasoning about text meaning.",
+        "why": "Use discussion and text evidence to probe inference, language knowledge and relevant background knowledge.",
+        "rotationSkill": "d669-realm-inference",
+        "source": "Original Aetheria practice aligned with supplied D669 reading foundations"
+      }
+    ]
+  },
+  "handsOn": [
+    {
+      "id": "d669-sh",
+      "title": "Teach the sh sound–spelling",
+      "section": "Section 2 · Lesson 1",
+      "concept": "Phonemic awareness and phonics",
+      "context": "Maya hears /sh/ /i/ /p/ in ship but writes sip. She knows what a ship is.",
+      "student": "Maya: “Why are there two letters for one sound?”",
+      "skill": "Identify the sound–spelling gap; model sh for /sh/, guide blending, then check a new word.",
+      "clue": "Hearing /sh/ is phonemic awareness. Linking it to sh is phonics. Point, say, blend and check a fresh word.",
+      "guided": "Which first move fits Maya’s need?",
+      "choices": [
+        "Model sh as /sh/ and blend ship",
+        "Guess from a picture",
+        "Memorize the whole word shape"
+      ],
+      "answer": 0,
+      "steps": [
+        "Affirm that Maya hears /sh/.",
+        "Model sh as one sound using letters and speech.",
+        "Guide blending /sh/ /i/ /p/ into ship.",
+        "Ask Maya to read shop without a picture."
+      ],
+      "transfer": "Maya reads ship with help. Show shop without a picture. Rehearse your teacher language and describe an independent check.",
+      "challenge": "A student hears /ch/ /a/ /t/ but writes cat for chat. Rehearse a short teacher script and a new check.",
+      "feedbackPoints": [
+        "sh",
+        "sound",
+        "blend",
+        "shop"
+      ]
+    },
+    {
+      "id": "d669-blend",
+      "title": "Coach continuous blending",
+      "section": "Section 2 · Lesson 1",
+      "concept": "Decoding and fluency",
+      "context": "Amir correctly says /m/ … /a/ … /p/ for map but cannot blend the sounds. He understands map when spoken.",
+      "student": "Amir: “I said every sound. Why can’t I read it?”",
+      "skill": "Affirm accurate sound identification, model joining the sounds, release support and check a fresh word.",
+      "clue": "He knows the letter–sound relationships. Model continuous blending, then invite a fresh attempt without saying the answer.",
+      "guided": "Which response addresses the gap?",
+      "choices": [
+        "Stretch and join /mmm-aa-p/ into map",
+        "Teach only the meaning of map",
+        "Memorize the word silhouette"
+      ],
+      "answer": 0,
+      "steps": [
+        "Affirm Amir’s accurate sounds.",
+        "Point as you blend sounds continuously.",
+        "Let Amir blend map with decreasing support.",
+        "Check mat without saying it for him."
+      ],
+      "transfer": "Amir blends map with you. Present mat. What would you say and how would you check independent blending?",
+      "challenge": "A student segments /s/ /a/ /t/ but cannot blend sat. Give a short script and a fresh check.",
+      "feedbackPoints": [
+        "blend",
+        "sound",
+        "mat"
+      ]
+    },
+    {
+      "id": "d669-context",
+      "title": "Connect word reading to meaning",
+      "section": "Section 2 · Lesson 1",
+      "concept": "Four-part processor",
+      "context": "Nia decodes run accurately in “She will run for office” but thinks the sentence means sprint.",
+      "student": "Nia: “I read run right. Why is my answer wrong?”",
+      "skill": "Affirm decoding, compare meanings, and use sentence context to select the intended meaning.",
+      "clue": "Print and sounds identify run. Meaning and context select the sense that fits for office.",
+      "guided": "What should the teacher do?",
+      "choices": [
+        "Affirm run; compare sprint with seeking election",
+        "Say the letters of run changed",
+        "Guess a different word from context"
+      ],
+      "answer": 0,
+      "steps": [
+        "Name Nia’s accurate word reading.",
+        "Discuss two meanings of run.",
+        "Use for office to decide which meaning fits.",
+        "Check “They run a bakery” for transfer."
+      ],
+      "transfer": "Nia interprets run for office. Ask her what run means in “They run a bakery” and why.",
+      "challenge": "A student reads “draw a picture” and thinks draw means pull. Rehearse an explanation based on the sentence.",
+      "feedbackPoints": [
+        "run",
+        "meaning",
+        "context",
+        "bakery"
+      ]
+    },
+    {
+      "id": "d669-rope",
+      "title": "Investigate a Reading Rope need",
+      "section": "Section 2 · Lesson 2",
+      "concept": "Word recognition and language comprehension",
+      "context": "Jules explains a story clearly after a read-aloud but struggles to read the same passage independently.",
+      "student": "Jules: “I know the story when you read it. The words on the page slow me down.”",
+      "skill": "Recognize listening comprehension as a strength, check decoding, and plan a matched word-reading lesson without assuming a diagnosis.",
+      "clue": "Compare listening and print reading. Word recognition includes phonological awareness, decoding and familiar word recognition.",
+      "guided": "Which first check gives useful evidence?",
+      "choices": [
+        "Ask Jules to read unfamiliar decodable words and note the patterns",
+        "Teach inferencing without checking print",
+        "Assume a disability from this one observation"
+      ],
+      "answer": 0,
+      "steps": [
+        "Name the listening-comprehension strength.",
+        "Check a short set of taught and unfamiliar decodable words.",
+        "Record the actual sound–spelling pattern errors.",
+        "Model one needed pattern and check a new word independently."
+      ],
+      "transfer": "After you model sh in ship, Jules reads shop with help but still says sip for ship alone. What would you say next, and what fresh word would you use to check transfer?",
+      "challenge": "A different student decodes the passage accurately but cannot infer why a character acted. Explain which language-comprehension strand you would investigate and how.",
+      "feedbackPoints": [
+        "listen",
+        "decod",
+        "pattern",
+        "new"
+      ]
+    },
+    {
+      "id": "d669-possum",
+      "title": "Teach a word with POSSUM",
+      "section": "Section 2 · Lesson 2",
+      "concept": "Lexical quality and oral language",
+      "context": "Tariq reads ecosystem accurately but cannot explain the word in a discussion.",
+      "student": "Tariq: “I can say it, but I am not sure what it means.”",
+      "skill": "Connect pronunciation and spelling with meaning, meaningful word parts, sentence use and existing knowledge.",
+      "clue": "POSSUM invites several views of a word. Receptive recognition may come before expressive use.",
+      "guided": "Which move deepens word knowledge?",
+      "choices": [
+        "Connect eco- to environment, discuss a habitat, and ask Tariq to use ecosystem in a sentence",
+        "Time Tariq reading ecosystem repeatedly without discussing meaning",
+        "Have Tariq guess an unrelated word from a picture"
+      ],
+      "answer": 0,
+      "steps": [
+        "Say and notice the spoken word.",
+        "Look at its printed spelling and meaningful parts.",
+        "Explain and discuss the meaning in a real context.",
+        "Invite Tariq to use the word in a new sentence."
+      ],
+      "transfer": "Tariq now recognizes ecosystem in a read-aloud but says “the ecosystem is one animal.” Respond to the idea and invite a more accurate sentence.",
+      "challenge": "A child can define habitat when listening but cannot use it in speaking. Rehearse a short vocabulary discussion and a fresh expressive check.",
+      "feedbackPoints": [
+        "ecosystem",
+        "meaning",
+        "eco",
+        "sentence"
+      ]
+    },
+    {
+      "id": "d669-align",
+      "title": "Align a literacy lesson to a standard",
+      "section": "Section 1",
+      "concept": "Standards alignment",
+      "context": "A standard requires students to explain how text features organize information. A teacher plans a vocabulary word search.",
+      "skill": "Identify the required performance and design aligned evidence.",
+      "clue": "The verb explain identifies the expected performance. The assessment should elicit that performance.",
+      "guided": "Which task aligns most directly?",
+      "choices": [
+        "Explain how headings organize a passage",
+        "Complete an unrelated word search",
+        "Copy the title"
+      ],
+      "answer": 0,
+      "steps": [
+        "Identify the standard's verb.",
+        "Identify the content.",
+        "Design a matching learning task.",
+        "Collect evidence of the required performance."
+      ],
+      "transfer": "Design a check for a standard requiring students to compare two characters.",
+      "challenge": "Explain how you would differentiate that task without changing the standard.",
+      "feedbackPoints": [
+        "compare",
+        "evidence",
+        "character"
+      ]
+    },
+    {
+      "id": "d669-rich",
+      "title": "Build a literacy-rich classroom",
+      "section": "Section 1",
+      "concept": "Accessible literacy resources",
+      "context": "A teacher has a classroom library but few accessible texts and limited opportunities for students to interact with print.",
+      "skill": "Select inclusive, relevant, accessible materials and purposeful learning activities.",
+      "clue": "Materials should support the learning target and provide meaningful access.",
+      "guided": "Which change best supports literacy access?",
+      "choices": [
+        "Provide accessible diverse texts and meaningful reading activities",
+        "Add decorative posters only",
+        "Require every student to read the same difficult text independently"
+      ],
+      "answer": 0,
+      "steps": [
+        "Identify a barrier.",
+        "Select accessible materials.",
+        "Plan meaningful interaction with print.",
+        "Check student engagement and learning."
+      ],
+      "transfer": "Plan a multisensory activity linking sounds and letters.",
+      "challenge": "Adapt the activity for a learner who needs additional support.",
+      "feedbackPoints": [
+        "sound",
+        "letter",
+        "support"
+      ]
+    },
+    {
+      "id": "d669-oral",
+      "title": "Choose an effective communication task",
+      "section": "Section 3",
+      "concept": "Oral, print and digital communication",
+      "context": "Students can explain a story aloud but struggle to communicate their ideas in writing.",
+      "skill": "Build on oral language while teaching print communication.",
+      "clue": "Speaking, writing and digital tools can support different communication purposes.",
+      "guided": "What is a useful bridge to written expression?",
+      "choices": [
+        "Rehearse ideas aloud, organize them, then write",
+        "Remove all writing expectations",
+        "Replace the task with silent copying"
+      ],
+      "answer": 0,
+      "steps": [
+        "Identify the existing strength.",
+        "Model oral rehearsal.",
+        "Organize ideas.",
+        "Check the written response."
+      ],
+      "transfer": "Plan a digital recording activity that prepares students for a written explanation.",
+      "challenge": "Explain how feedback would support revision.",
+      "feedbackPoints": [
+        "oral",
+        "write",
+        "feedback"
+      ]
+    },
+    {
+      "id": "d669-features",
+      "title": "Navigate an informational text",
+      "section": "Section 4",
+      "concept": "Nonfiction text features",
+      "context": "A student must locate the meaning of a technical word and identify where a topic is discussed in a nonfiction book.",
+      "skill": "Choose text features according to their purpose.",
+      "clue": "A glossary explains terms; an index locates topics; headings organize sections.",
+      "guided": "Where should the student look for the word's definition?",
+      "choices": [
+        "Glossary",
+        "Index",
+        "Table of contents"
+      ],
+      "answer": 0,
+      "steps": [
+        "Identify the information needed.",
+        "Select the appropriate feature.",
+        "Model using it.",
+        "Ask the student to locate new information independently."
+      ],
+      "transfer": "A student wants to locate every page discussing migration. Which feature would you teach?",
+      "challenge": "Design a short task requiring a caption and a diagram to support comprehension.",
+      "feedbackPoints": [
+        "index",
+        "caption",
+        "diagram"
+      ]
+    },
+    {
+      "id": "d669-genres",
+      "title": "Compare fiction and nonfiction",
+      "section": "Section 4",
+      "concept": "Genre and text structure",
+      "context": "Students read a fictional story about a storm and an informational article explaining storms.",
+      "skill": "Distinguish purpose and organization using evidence from each text.",
+      "clue": "Fiction often uses characters and plot; informational texts organize facts and explanations.",
+      "guided": "Which evidence best identifies the informational text?",
+      "choices": [
+        "It explains how storms form using facts and headings",
+        "It has a colorful cover",
+        "It mentions a storm"
+      ],
+      "answer": 0,
+      "steps": [
+        "Identify each text's purpose.",
+        "Locate organizational features.",
+        "Compare evidence.",
+        "Ask students to justify the distinction."
+      ],
+      "transfer": "Compare a biography and a fictional story about a historical figure.",
+      "challenge": "Explain how narrative nonfiction can contain storytelling and factual information.",
+      "feedbackPoints": [
+        "facts",
+        "purpose",
+        "narrative"
+      ]
+    },
+    {
+      "id": "d669-writing",
+      "title": "Coach a developing writer",
+      "section": "Section 5",
+      "concept": "Writing organization and revision",
+      "context": "A student has several relevant ideas for an informative paragraph but the ideas are out of order.",
+      "skill": "Support organization and revision before focusing on surface errors.",
+      "clue": "Revision improves meaning and organization; editing addresses conventions.",
+      "guided": "Which instructional move addresses the immediate need?",
+      "choices": [
+        "Model grouping related ideas and arranging them logically",
+        "Correct spelling only",
+        "Ask the student to copy the paragraph"
+      ],
+      "answer": 0,
+      "steps": [
+        "Identify the writing purpose.",
+        "Group related ideas.",
+        "Model a logical sequence.",
+        "Ask the student to revise and explain the changes."
+      ],
+      "transfer": "Support a student whose opinion paragraph lacks reasons.",
+      "challenge": "Explain how you would teach revision separately from editing.",
+      "feedbackPoints": [
+        "reason",
+        "revision",
+        "editing"
+      ]
+    }
+  ]
+}

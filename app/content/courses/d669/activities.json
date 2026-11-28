@@ -1,0 +1,1506 @@
+{
+  "packs": [
+    {
+      "courseId": "D669",
+      "id": "lesson-3-3",
+      "title": "Lesson 3.3 — Phonological and Phonemic Awareness",
+      "summary": "Tolman’s Hourglass connects broad awareness of spoken-language sound structures with individual phonemes and their links to print. Phonological awareness includes words, syllables, rhyme, and phonemes; phonemic awareness works at the individual sound level. Phonics connects sounds with letters.",
+      "concepts": [
+        {
+          "term": "Phonological awareness",
+          "text": "Hear and manipulate sound structures of spoken language (words, rhyme, syllables, onset-rime and phonemes) without requiring print."
+        },
+        {
+          "term": "Phonemic awareness",
+          "text": "Identify, blend, segment, delete, or substitute individual phonemes in spoken words."
+        },
+        {
+          "term": "Phonics",
+          "text": "Connect phonemes with letters or letter patterns for reading and spelling."
+        },
+        {
+          "term": "Tolman's Hourglass",
+          "text": "Shows a teaching progression from broad oral sound awareness to precise phonemic awareness and connections with orthographic knowledge."
+        },
+        {
+          "term": "Alphabetic principle",
+          "text": "Understand that written letters and letter combinations (graphemes) represent speech sounds (phonemes)."
+        }
+      ],
+      "resources": [
+        {
+          "title": "WGU: Phonological & Phonemic Awareness (2:31)",
+          "url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=c1d84ead-033f-42cd-849b-b3e2004cd379"
+        },
+        {
+          "title": "Carol Tolman: Hourglass Model (3:05)",
+          "url": "https://www.youtube.com/watch?v=9uGm7r3JdyY"
+        },
+        {
+          "title": "Amplify: Analytic and Synthetic Phonics, 14:00–19:40",
+          "url": "https://www.youtube.com/watch?v=HYklSgt-inM&t=840s"
+        }
+      ],
+      "activities": [
+        {
+          "id": "syllable",
+          "title": "Sound Detective 1: Syllables",
+          "prompt": "A child claps the syllables in banana, without looking at the word. Which skill is demonstrated?",
+          "options": [
+            "Phonological awareness",
+            "Phonics",
+            "Print awareness"
+          ],
+          "correct": 0,
+          "explanation": "Clapping spoken syllables demonstrates phonological awareness. No printed letters are involved.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.3: Phonological & Phonemic Awareness",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=c1d84ead-033f-42cd-849b-b3e2004cd379",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.3"
+          }
+        },
+        {
+          "id": "rhyme",
+          "title": "Sound Detective 2: Rhyme",
+          "prompt": "A child hears cat and hat and recognizes that they rhyme. Which skill is demonstrated?",
+          "options": [
+            "Phonics",
+            "Phonological awareness",
+            "Vocabulary"
+          ],
+          "correct": 1,
+          "explanation": "Recognizing rhyme involves the sounds of spoken language, not print.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.3: Phonological & Phonemic Awareness",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=c1d84ead-033f-42cd-849b-b3e2004cd379",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.3"
+          }
+        },
+        {
+          "id": "replace",
+          "title": "Sound Detective 3: Change a Sound",
+          "prompt": "A teacher asks a child to change the first sound in bat to /p/ to make pat. Which skill is demonstrated?",
+          "options": [
+            "Phonemic awareness",
+            "Print directionality",
+            "Reading comprehension"
+          ],
+          "correct": 0,
+          "explanation": "Substituting an individual phoneme is phonemic awareness, a subset of phonological awareness.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.3: Phonological & Phonemic Awareness",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=c1d84ead-033f-42cd-849b-b3e2004cd379",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.3"
+          }
+        },
+        {
+          "id": "blend",
+          "title": "Sound Detective 4: Blend Sounds",
+          "prompt": "A child hears /m/ /a/ /p/ and says map, with no letters shown. Which skill is demonstrated?",
+          "options": [
+            "Phonics",
+            "Phonemic awareness",
+            "Fluency"
+          ],
+          "correct": 1,
+          "explanation": "Blending individual spoken phonemes without print is phonemic awareness.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.3: Phonological & Phonemic Awareness",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=c1d84ead-033f-42cd-849b-b3e2004cd379",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.3"
+          }
+        },
+        {
+          "id": "print",
+          "title": "Sound Detective 5: Letters and Sounds",
+          "prompt": "A child sees written letters sh and identifies the sound /sh/. Which skill is being applied?",
+          "options": [
+            "Phonics",
+            "Rhyme awareness",
+            "Syllable awareness"
+          ],
+          "correct": 0,
+          "explanation": "Connecting the written letter pattern sh to a speech sound is phonics.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.3: Phonological & Phonemic Awareness",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=c1d84ead-033f-42cd-849b-b3e2004cd379",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.3"
+          }
+        }
+      ],
+      "provenance_policy": "Questions must trace to user-provided source or be blocked from scoring."
+    },
+    {
+      "courseId": "D669",
+      "id": "lesson-3-4",
+      "title": "Lesson 3.4 — Phonemic Awareness",
+      "summary": "Phonemic awareness is the ability to recognize and manipulate individual phonemes in spoken words. It is a subset of phonological awareness. Phonics involves written letters; phonemic awareness can be practiced without print.",
+      "concepts": [
+        {
+          "term": "Isolation",
+          "text": "Identify a particular individual sound in a spoken word."
+        },
+        {
+          "term": "Segmentation",
+          "text": "Break a spoken word into individual phonemes in order."
+        },
+        {
+          "term": "Blending",
+          "text": "Combine individual spoken sounds to form a word."
+        },
+        {
+          "term": "Addition",
+          "text": "Add a phoneme: plan + /t/ at the end → plant."
+        },
+        {
+          "term": "Deletion",
+          "text": "Remove a phoneme: ground without its initial /g/ → round."
+        },
+        {
+          "term": "Substitution",
+          "text": "Change one phoneme: top with /h/ instead of /t/ → hop."
+        }
+      ],
+      "resources": [
+        {
+          "title": "WGU Figure 2.13 — Awareness Continuum",
+          "url": "https://assets.wgu.edu/a25bb92b698f8dfd4b0c86ff3a99a81e"
+        },
+        {
+          "title": "Amplify Video Segment 21:27–23:41",
+          "url": "https://www.youtube.com/watch?v=HYklSgt-inM&t=1287s"
+        },
+        {
+          "title": "Amplify Transcript",
+          "url": "https://assets.wgu.edu/4adf27cdac7d2236b1f78e14e16d5440"
+        }
+      ],
+      "activities": [
+        {
+          "id": "classify",
+          "title": "Sound Detective: Which Is Phonemic?",
+          "prompt": "A student can hear and blend /s/ /u/ /n/ to say sun without seeing any letters. Which skill is demonstrated?",
+          "options": [
+            "Phonemic awareness",
+            "Print awareness",
+            "Phonics"
+          ],
+          "correct": 0,
+          "explanation": "Blending individual spoken phonemes is phonemic awareness; it does not require print.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.4, Figure 2.13 and Table 2.2",
+            "source_url": "https://assets.wgu.edu/a25bb92b698f8dfd4b0c86ff3a99a81e",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.4"
+          }
+        },
+        {
+          "id": "isolate",
+          "title": "Skill Match: Isolation",
+          "prompt": "A teacher asks for the first sound in cat. Which phonemic-awareness skill is this?",
+          "options": [
+            "Segmentation",
+            "Isolation",
+            "Deletion"
+          ],
+          "correct": 1,
+          "explanation": "Isolation means identifying one sound in a spoken word.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.4, Figure 2.13 and Table 2.2",
+            "source_url": "https://assets.wgu.edu/a25bb92b698f8dfd4b0c86ff3a99a81e",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.4"
+          }
+        },
+        {
+          "id": "segment",
+          "title": "Skill Match: Segmentation",
+          "prompt": "A student says the separate sounds in boat in order. Which skill is this?",
+          "options": [
+            "Segmentation",
+            "Blending",
+            "Substitution"
+          ],
+          "correct": 0,
+          "explanation": "Segmentation breaks a spoken word into its separate phonemes.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.4, Figure 2.13 and Table 2.2",
+            "source_url": "https://assets.wgu.edu/a25bb92b698f8dfd4b0c86ff3a99a81e",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.4"
+          }
+        },
+        {
+          "id": "add",
+          "title": "Skill Match: Addition",
+          "prompt": "A teacher asks the learner to say plan and add /t/ at the end to make plant. Which skill is this?",
+          "options": [
+            "Blending",
+            "Deletion",
+            "Addition"
+          ],
+          "correct": 2,
+          "explanation": "Addition means inserting another phoneme to make a new word.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.4, Figure 2.13 and Table 2.2",
+            "source_url": "https://assets.wgu.edu/a25bb92b698f8dfd4b0c86ff3a99a81e",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.4"
+          }
+        },
+        {
+          "id": "delete",
+          "title": "Skill Match: Deletion",
+          "prompt": "A child says round after removing the initial /g/ from ground. Which skill?",
+          "options": [
+            "Deletion",
+            "Isolation",
+            "Onset-rime"
+          ],
+          "correct": 0,
+          "explanation": "Deletion removes a phoneme from the word.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.4, Figure 2.13 and Table 2.2",
+            "source_url": "https://assets.wgu.edu/a25bb92b698f8dfd4b0c86ff3a99a81e",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.4"
+          }
+        },
+        {
+          "id": "substitute",
+          "title": "Skill Match: Substitution",
+          "prompt": "A child replaces /t/ in top with /h/ to say hop. Which skill?",
+          "options": [
+            "Blending",
+            "Substitution",
+            "Rhyme"
+          ],
+          "correct": 1,
+          "explanation": "Substitution replaces one spoken phoneme with another.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.4, Figure 2.13 and Table 2.2",
+            "source_url": "https://assets.wgu.edu/a25bb92b698f8dfd4b0c86ff3a99a81e",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.4"
+          }
+        },
+        {
+          "id": "distinction",
+          "title": "Distinguish Broad and Specific Awareness",
+          "prompt": "A student claps three syllables in banana. Which is the most precise description?",
+          "options": [
+            "Phonemic awareness only",
+            "Phonological awareness (syllables)",
+            "Phonics"
+          ],
+          "correct": 1,
+          "explanation": "Syllable awareness is part of broad phonological awareness, not specifically phoneme-level awareness.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.4, Figure 2.13 and Table 2.2",
+            "source_url": "https://assets.wgu.edu/a25bb92b698f8dfd4b0c86ff3a99a81e",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.4"
+          }
+        }
+      ],
+      "provenance_policy": "Questions must trace to user-provided source or be blocked from scoring."
+    },
+    {
+      "courseId": "D669",
+      "id": "lesson-3-6",
+      "title": "Lesson 3.6 — Phonics & Structured Literacy",
+      "summary": "Study how graphemes connect to phonemes, how structured literacy uses explicit/systematic/cumulative/diagnostic instruction, and how a reader decodes longer words. Includes the supplied orthographic-mapping transcript examples.",
+      "concepts": [
+        {
+          "term": "Phonics",
+          "text": "Connect written letters or spelling patterns to speech sounds to read and spell words."
+        },
+        {
+          "term": "Explicit",
+          "text": "Model and explain a language pattern directly."
+        },
+        {
+          "term": "Systematic",
+          "text": "Teach skills in a planned sequence, with increasing complexity."
+        },
+        {
+          "term": "Cumulative",
+          "text": "Connect new learning to previously taught skills and review them."
+        },
+        {
+          "term": "Diagnostic",
+          "text": "Use student responses and assessment evidence to adjust instruction."
+        },
+        {
+          "term": "Orthographic mapping",
+          "text": "Link a word's phonemes with its graphemes and meaning so its spelling becomes familiar for accurate recognition."
+        },
+        {
+          "term": "Multisyllabic decoding",
+          "text": "Notice affixes and vowel patterns, apply syllable knowledge, blend, and verify."
+        }
+      ],
+      "resources": [
+        {
+          "title": "WGU Phonics video (3:39)",
+          "url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=276d93ce-1da0-4e82-9e5a-b3e2004cd3ae"
+        },
+        {
+          "title": "Continuum of Phonics figure",
+          "url": "https://assets.wgu.edu/4f2ca05e7ab10a58aad20ee925dacd17"
+        },
+        {
+          "title": "Developing Alphabetic Principle figure",
+          "url": "https://assets.wgu.edu/f5e6522b43804741a7c54b9ef9442cfa"
+        },
+        {
+          "title": "Multisyllabic Word Reading figure",
+          "url": "https://assets.wgu.edu/2b143916bb9db880f576450caf058824"
+        },
+        {
+          "title": "UFLI Toolbox",
+          "url": "https://ufli.education.ufl.edu/foundations/toolbox/"
+        },
+        {
+          "title": "WGU Phonics video (caption-verified, 3:39; 12 lesson types)",
+          "url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=276d93ce-1da0-4e82-9e5a-b3e2004cd3ae"
+        }
+      ],
+      "activities": [
+        {
+          "id": "wgu-gp",
+          "title": "WGU Guided Practice — Adapted for Aetheria",
+          "prompt": "Which element best describes a structured literacy lesson focused on phonics instruction?",
+          "options": [
+            "Incorporating sight word activities",
+            "Teaching phoneme–grapheme relationships systematically",
+            "Using whole language approaches",
+            "Providing opportunities for independent reading"
+          ],
+          "correct": 1,
+          "explanation": "The course's correct answer is systematic teaching of letter–sound patterns and decoding strategies.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.6 user-provided guided practice",
+            "source_url": "https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-6-phonics.json",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "explicit",
+          "title": "Teacher Detective: Explicit Instruction",
+          "prompt": "A teacher demonstrates how sh represents a speech sound and models blending ship. Which element is most clearly illustrated?",
+          "options": [
+            "Explicit instruction",
+            "Independent discovery",
+            "Unplanned exposure"
+          ],
+          "correct": 0,
+          "explanation": "The teacher directly explains and models the skill.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.6: Phonics and structured literacy",
+            "source_url": "https://assets.wgu.edu/4f2ca05e7ab10a58aad20ee925dacd17",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "diagnostic",
+          "title": "Teacher Detective: Diagnostic",
+          "prompt": "After a quick reading check, a teacher notices vowel errors and changes tomorrow's small-group focus. Which element is this?",
+          "options": [
+            "Diagnostic instruction",
+            "Only cumulative review",
+            "A spelling convention"
+          ],
+          "correct": 0,
+          "explanation": "The teacher uses evidence to adjust instruction.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.6: Phonics and structured literacy",
+            "source_url": "https://assets.wgu.edu/4f2ca05e7ab10a58aad20ee925dacd17",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "cumulative",
+          "title": "Build on What You Know",
+          "prompt": "A class reviews short-vowel words before learning a related, more complex pattern. Which element is emphasized?",
+          "options": [
+            "Cumulative instruction",
+            "Random sequence",
+            "Only independent reading"
+          ],
+          "correct": 0,
+          "explanation": "New learning builds on and revisits prior skills.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.6: Phonics and structured literacy",
+            "source_url": "https://assets.wgu.edu/4f2ca05e7ab10a58aad20ee925dacd17",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "orthography",
+          "title": "Orthographic Mapping: See, Connect, Read",
+          "prompt": "In the uploaded WGU transcript, learners see comb, connect letters to speech sounds, then read the word. What is the central practice?",
+          "options": [
+            "Connecting graphemes and phonemes",
+            "Guessing words from pictures",
+            "Memorizing a logo"
+          ],
+          "correct": 0,
+          "explanation": "The transcript models connecting spelling to spoken sounds before saying the whole word.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "User-uploaded Orthographic Mapping transcript (examples: comb, sheep, cough, fish, hats)",
+            "source_url": "https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-6-phonics.json",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "syllable",
+          "title": "Long Word Decoder",
+          "prompt": "A student marks prefixes, suffixes, and vowel graphemes before blending a longer word. What strategy is this?",
+          "options": [
+            "Multisyllabic decoding",
+            "Rhyme recognition only",
+            "Print orientation"
+          ],
+          "correct": 0,
+          "explanation": "Analyzing affixes, vowels and syllable structure supports decoding longer words.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Figure 2.17, Reading Multisyllabic Words",
+            "source_url": "https://assets.wgu.edu/2b143916bb9db880f576450caf058824",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "phonemic-vs-phonics",
+          "title": "Sounds or Print?",
+          "prompt": "Which task is phonics rather than phonemic awareness?",
+          "options": [
+            "Say cat without the /k/ sound",
+            "Clap syllables in banana",
+            "Read the letters sh as a sound"
+          ],
+          "correct": 2,
+          "explanation": "Phonics involves grapheme–phoneme relationships; the other activities can happen without print.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Lesson 3.6: Phonics and structured literacy",
+            "source_url": "https://assets.wgu.edu/4f2ca05e7ab10a58aad20ee925dacd17",
+            "source_status": "user_provided",
+            "verification": "grounded_in_supplied_lesson_material",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "video-cvc",
+          "title": "Video Evidence: CVC Teaching",
+          "prompt": "A teacher is introducing consonant-vowel-consonant decoding. Which practice does the WGU video suggest?",
+          "options": [
+            "Use Elkonin boxes and blending drills",
+            "Begin with advanced morphology only",
+            "Skip segmenting spoken words"
+          ],
+          "correct": 0,
+          "explanation": "At 00:24–00:34, the instructor recommends CVC blending/segmenting, Elkonin boxes, and blending drills.",
+          "time": "00:24–00:34",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Phonics video, embedded captions, 00:24–00:34",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=276d93ce-1da0-4e82-9e5a-b3e2004cd3ae",
+            "source_status": "user_provided",
+            "verification": "caption_verified",
+            "source_locator": "00:24–00:34",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "video-scaffold",
+          "title": "Video Evidence: Guided Phonics Practice",
+          "prompt": "When teaching short vowels in CVC words, which lesson structure is recommended in the video?",
+          "options": [
+            "Unstructured guessing",
+            "I do, We do, You do with decodable texts and dictation",
+            "Silent independent reading without teacher modeling"
+          ],
+          "correct": 1,
+          "explanation": "At 00:44–00:56, the instructor describes visual and auditory discrimination, I do–We do–You do, decodable texts, and dictation.",
+          "time": "00:44–00:56",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Phonics video, embedded captions, 00:44–00:56",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=276d93ce-1da0-4e82-9e5a-b3e2004cd3ae",
+            "source_status": "user_provided",
+            "verification": "caption_verified",
+            "source_locator": "00:44–00:56",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "video-magic-e",
+          "title": "Video Evidence: Word Chains",
+          "prompt": "A teacher uses word transformations and word chains to introduce silent e. What phonics focus is being taught?",
+          "options": [
+            "Onset-rime recognition only",
+            "R-controlled vowels",
+            "VCe (magic-e) spelling pattern"
+          ],
+          "correct": 2,
+          "explanation": "At 01:32–01:48, the video names the VCe (magic-e) pattern and recommends silent-e transformations, word chains, and word building.",
+          "time": "01:32–01:48",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Phonics video, embedded captions, 01:32–01:48",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=276d93ce-1da0-4e82-9e5a-b3e2004cd3ae",
+            "source_status": "user_provided",
+            "verification": "caption_verified",
+            "source_locator": "01:32–01:48",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "video-r-vowels",
+          "title": "Video Evidence: R-Controlled Vowels",
+          "prompt": "Which activity does the instructor associate with teaching r-controlled vowel patterns?",
+          "options": [
+            "Sound mapping and fluency practice",
+            "Only logo recognition",
+            "Avoiding sound-to-print connections"
+          ],
+          "correct": 0,
+          "explanation": "At 02:07–02:31, the instructor lists ar, or, er, ir, ur and recommends sound mapping and fluency practice.",
+          "time": "02:07–02:31",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Phonics video, embedded captions, 02:07–02:31",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=276d93ce-1da0-4e82-9e5a-b3e2004cd3ae",
+            "source_status": "user_provided",
+            "verification": "caption_verified",
+            "source_locator": "02:07–02:31",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        },
+        {
+          "id": "video-transfer",
+          "title": "Video Evidence: Connected Text",
+          "prompt": "After students learn multiple phonics patterns, what does the WGU video's final lesson type emphasize?",
+          "options": [
+            "Stop all phonics review",
+            "Decodable connected reading with phonics review",
+            "Teach vocabulary without reading"
+          ],
+          "correct": 1,
+          "explanation": "At 03:26–03:35, the instructor explains integrating taught phonics skills into fluent reading through decodable connected text.",
+          "time": "03:26–03:35",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU Phonics video, embedded captions, 03:26–03:35",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=276d93ce-1da0-4e82-9e5a-b3e2004cd3ae",
+            "source_status": "user_provided",
+            "verification": "caption_verified",
+            "source_locator": "03:26–03:35",
+            "course_id": "D669",
+            "lesson_id": "3.6"
+          }
+        }
+      ],
+      "provenance_policy": "Questions must trace to user-provided source or be blocked from scoring."
+    },
+    {
+      "courseId": "D669",
+      "id": "lesson-3-8",
+      "title": "Lesson 3.8 — Vocabulary",
+      "summary": "Vocabulary and comprehension work together as readers connect decoded words with language knowledge to make meaning. Tier 1 words are basic conversational words; Tier 2 words occur widely across texts and benefit from targeted teaching; Tier 3 words are domain-specific. Graves (2006) describes four complementary parts of vocabulary instruction.",
+      "concepts": [
+        {
+          "term": "Tier One",
+          "text": "Basic everyday words typically learned through conversation, such as book, happy, run, orange."
+        },
+        {
+          "term": "Tier Two",
+          "text": "High-frequency words that appear across many texts and are strong targets for direct instruction, such as hilarious, arrange, national, masterpiece."
+        },
+        {
+          "term": "Tier Three",
+          "text": "Domain-specific vocabulary often taught as needed, such as pterodactyl, electrolyte, molecule."
+        },
+        {
+          "term": "Provide Rich and Varied Language Experiences",
+          "text": "Read aloud; explore different genres, poetry and drama; hold discussions and encourage peer conversation."
+        },
+        {
+          "term": "Teach Individual Words",
+          "text": "Provide learner-friendly meanings and context; revisit important words in different situations."
+        },
+        {
+          "term": "Teach Word-Learning Strategies",
+          "text": "Use word parts (morphology), context clues, dictionaries and thesauruses to infer and verify meanings."
+        },
+        {
+          "term": "Foster Word Consciousness",
+          "text": "Build curiosity about language, word choice, origins and the power of words."
+        },
+        {
+          "term": "Word consciousness",
+          "text": "Developing a love for language and curiosity about learning new words."
+        },
+        {
+          "term": "Vocabulary and comprehension",
+          "text": "Word knowledge helps readers understand connected text, while comprehension provides context that develops word meaning."
+        }
+      ],
+      "resources": [
+        {
+          "title": "WGU Vocabulary & Comprehension video (4:21)",
+          "url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+        },
+        {
+          "title": "Figure 2.19 — Three vocabulary tiers",
+          "url": "https://assets.wgu.edu/70b7d48f3a5a5346195937569b43d4b1"
+        },
+        {
+          "title": "Figure 2.20 — Graves Four-Part Vocabulary Plan",
+          "url": "https://assets.wgu.edu/20dbbecf5b36fe8d67d9e2f5415b5506"
+        }
+      ],
+      "activities": [
+        {
+          "id": "tier-1",
+          "title": "Vocabulary Tier Cake — Basics",
+          "prompt": "Which vocabulary tier includes everyday conversational words such as book, happy, run and orange?",
+          "options": [
+            "Tier One",
+            "Tier Two",
+            "Tier Three"
+          ],
+          "correct": 0,
+          "explanation": "Tier One contains basic, everyday vocabulary typically learned in conversation.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.8 Figure 2.19, user-provided",
+            "source_url": "https://assets.wgu.edu/70b7d48f3a5a5346195937569b43d4b1"
+          }
+        },
+        {
+          "id": "tier-2",
+          "title": "Vocabulary Tier Cake — Across Texts",
+          "prompt": "A teacher selects arrange and masterpiece for targeted instruction across subjects. Which tier?",
+          "options": [
+            "Tier Three",
+            "Tier One",
+            "Tier Two"
+          ],
+          "correct": 2,
+          "explanation": "Tier Two words occur across many kinds of text and are strong targets for targeted instruction.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.8 Figure 2.19, user-provided",
+            "source_url": "https://assets.wgu.edu/70b7d48f3a5a5346195937569b43d4b1"
+          }
+        },
+        {
+          "id": "tier-3",
+          "title": "Vocabulary Tier Cake — Specialized",
+          "prompt": "Students encounter electrolyte in science. Which tier is the word in this context?",
+          "options": [
+            "Tier Two",
+            "Tier Three",
+            "Tier One"
+          ],
+          "correct": 1,
+          "explanation": "Tier Three contains content-specific academic language often taught when the topic arises.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.8 Figure 2.19, user-provided",
+            "source_url": "https://assets.wgu.edu/70b7d48f3a5a5346195937569b43d4b1"
+          }
+        },
+        {
+          "id": "graves-rich",
+          "title": "Four-Part Match — Language Experiences",
+          "prompt": "Creating a language-rich learning atmosphere, reading aloud, and encouraging elaborate discussions matches which part?",
+          "options": [
+            "Teach Individual Words",
+            "Provide Rich and Varied Language Experiences",
+            "Foster Word Consciousness",
+            "Teach Word-Learning Strategies"
+          ],
+          "correct": 1,
+          "explanation": "Rich and varied language experiences include reading aloud and elaborate discussions.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.8 Figure 2.20 and supplied guided practice",
+            "source_url": "https://assets.wgu.edu/20dbbecf5b36fe8d67d9e2f5415b5506"
+          }
+        },
+        {
+          "id": "graves-individual",
+          "title": "Four-Part Match — Individual Words",
+          "prompt": "Providing learner-friendly definitions and context, and revisiting words over time in different contexts matches which part?",
+          "options": [
+            "Foster Word Consciousness",
+            "Teach Word-Learning Strategies",
+            "Teach Individual Words",
+            "Provide Rich and Varied Language Experiences"
+          ],
+          "correct": 2,
+          "explanation": "Direct teaching of individual words uses accessible definitions and repeated contextual encounters.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.8 Figure 2.20 and supplied guided practice",
+            "source_url": "https://assets.wgu.edu/20dbbecf5b36fe8d67d9e2f5415b5506"
+          }
+        },
+        {
+          "id": "graves-strategies",
+          "title": "Four-Part Match — Strategies",
+          "prompt": "Teaching students to use a dictionary and infer meanings through context and word parts matches which part?",
+          "options": [
+            "Teach Word-Learning Strategies",
+            "Teach Individual Words",
+            "Provide Rich and Varied Language Experiences",
+            "Foster Word Consciousness"
+          ],
+          "correct": 0,
+          "explanation": "Word-learning strategies include morphology, context clues, dictionaries and thesauruses.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.8 Figure 2.20 and supplied guided practice",
+            "source_url": "https://assets.wgu.edu/20dbbecf5b36fe8d67d9e2f5415b5506"
+          }
+        },
+        {
+          "id": "graves-consciousness",
+          "title": "Four-Part Match — Word Curiosity",
+          "prompt": "Helping students develop a love for words and curiosity about origins matches which part?",
+          "options": [
+            "Teach Word-Learning Strategies",
+            "Foster Word Consciousness",
+            "Teach Individual Words",
+            "Provide Rich and Varied Language Experiences"
+          ],
+          "correct": 1,
+          "explanation": "Word consciousness means interest in, love of and curiosity about language.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.8 Figure 2.20 and supplied guided practice",
+            "source_url": "https://assets.wgu.edu/20dbbecf5b36fe8d67d9e2f5415b5506"
+          }
+        }
+      ],
+      "provenance_policy": "Practice grounded in supplied Lesson 3.8; not official graded WGU questions."
+    },
+    {
+      "courseId": "D669",
+      "id": "lesson-3-9",
+      "title": "Lesson 3.9 — Comprehension",
+      "summary": "Comprehension constructs meaning from text. The Simple View of Reading links decoding (word recognition) with language comprehension. Explicit instruction builds eight comprehension strategies, including metacognition and the more specific act of comprehension monitoring.",
+      "concepts": [
+        {
+          "term": "Simple View of Reading",
+          "text": "Decoding (word recognition) × language comprehension = reading comprehension. Both components matter."
+        },
+        {
+          "term": "Metacognition",
+          "text": "Metacognition includes planning, monitoring, evaluating, and adjusting learning strategies."
+        },
+        {
+          "term": "Monitoring Comprehension",
+          "text": "Comprehension monitoring specifically checks meaning during reading and repairs confusion."
+        },
+        {
+          "term": "Visualizing",
+          "text": "Visualizing helps readers form mental models of text."
+        },
+        {
+          "term": "Graphic and Semantic Organizers",
+          "text": "Graphic and semantic organizers show relationships among ideas."
+        },
+        {
+          "term": "Answering Questions",
+          "text": "Answering questions helps assess and deepen comprehension."
+        },
+        {
+          "term": "Generating Questions",
+          "text": "Generating questions promotes engagement and deeper thought."
+        },
+        {
+          "term": "Recognizing Story Structure",
+          "text": "Recognizing story structure helps connect narrative elements."
+        },
+        {
+          "term": "Summarizing",
+          "text": "Summarizing condenses the important information."
+        },
+        {
+          "term": "Before Reading",
+          "text": "Set a reading purpose, preview text features, activate prior knowledge, and predict."
+        },
+        {
+          "term": "During Reading",
+          "text": "Self-question, identify confusion, reread, annotate, and adjust reading pace."
+        },
+        {
+          "term": "After Reading",
+          "text": "Summarize, reflect, check goals, evaluate strategies, and identify what to revisit."
+        }
+      ],
+      "resources": [
+        {
+          "title": "WGU Figure 2.2 — Simple View of Reading",
+          "url": "https://assets.wgu.edu/1c71ec89bb97cfcb7dceff4a6007b288"
+        },
+        {
+          "title": "WGU Figure 2.21 — Eight Comprehension Strategies",
+          "url": "https://assets.wgu.edu/f5e39ffe59bbfb66379cc0b46b12322d"
+        }
+      ],
+      "activities": [
+        {
+          "id": "visualize",
+          "title": "Strategy match: Visualizing",
+          "prompt": "Create a mental image of what you are reading.",
+          "options": [
+            "Metacognition",
+            "Monitoring Comprehension",
+            "Visualizing",
+            "Graphic and Semantic Organizers",
+            "Answering Questions",
+            "Generating Questions",
+            "Recognizing Story Structure",
+            "Summarizing"
+          ],
+          "correct": 2,
+          "explanation": "Visualizing helps readers form mental models of text.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.9 Comprehension, supplied text",
+            "source_url": "https://assets.wgu.edu/f5e39ffe59bbfb66379cc0b46b12322d"
+          }
+        },
+        {
+          "id": "organizers",
+          "title": "Strategy match: Graphic and Semantic Organizers",
+          "prompt": "Use charts or webs to organize information from the text.",
+          "options": [
+            "Metacognition",
+            "Monitoring Comprehension",
+            "Visualizing",
+            "Graphic and Semantic Organizers",
+            "Answering Questions",
+            "Generating Questions",
+            "Recognizing Story Structure",
+            "Summarizing"
+          ],
+          "correct": 3,
+          "explanation": "Graphic and semantic organizers show relationships among ideas.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.9 Comprehension, supplied text",
+            "source_url": "https://assets.wgu.edu/f5e39ffe59bbfb66379cc0b46b12322d"
+          }
+        },
+        {
+          "id": "metacognition",
+          "title": "Strategy match: Metacognition",
+          "prompt": "Reflect on how well you understand your reading and which strategies help you.",
+          "options": [
+            "Metacognition",
+            "Monitoring Comprehension",
+            "Visualizing",
+            "Graphic and Semantic Organizers",
+            "Answering Questions",
+            "Generating Questions",
+            "Recognizing Story Structure",
+            "Summarizing"
+          ],
+          "correct": 0,
+          "explanation": "Metacognition includes planning, monitoring, evaluating, and adjusting learning strategies.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.9 Comprehension, supplied text",
+            "source_url": "https://assets.wgu.edu/f5e39ffe59bbfb66379cc0b46b12322d"
+          }
+        },
+        {
+          "id": "summarize",
+          "title": "Strategy match: Summarizing",
+          "prompt": "Restate the main ideas and key details in your own words.",
+          "options": [
+            "Metacognition",
+            "Monitoring Comprehension",
+            "Visualizing",
+            "Graphic and Semantic Organizers",
+            "Answering Questions",
+            "Generating Questions",
+            "Recognizing Story Structure",
+            "Summarizing"
+          ],
+          "correct": 7,
+          "explanation": "Summarizing condenses the important information.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.9 Comprehension, supplied text",
+            "source_url": "https://assets.wgu.edu/f5e39ffe59bbfb66379cc0b46b12322d"
+          }
+        },
+        {
+          "id": "answer",
+          "title": "Strategy match: Answering Questions",
+          "prompt": "Answer questions about the text to check understanding.",
+          "options": [
+            "Metacognition",
+            "Monitoring Comprehension",
+            "Visualizing",
+            "Graphic and Semantic Organizers",
+            "Answering Questions",
+            "Generating Questions",
+            "Recognizing Story Structure",
+            "Summarizing"
+          ],
+          "correct": 4,
+          "explanation": "Answering questions helps assess and deepen comprehension.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.9 Comprehension, supplied text",
+            "source_url": "https://assets.wgu.edu/f5e39ffe59bbfb66379cc0b46b12322d"
+          }
+        },
+        {
+          "id": "generate",
+          "title": "Strategy match: Generating Questions",
+          "prompt": "Ask your own questions about the text to think critically.",
+          "options": [
+            "Metacognition",
+            "Monitoring Comprehension",
+            "Visualizing",
+            "Graphic and Semantic Organizers",
+            "Answering Questions",
+            "Generating Questions",
+            "Recognizing Story Structure",
+            "Summarizing"
+          ],
+          "correct": 5,
+          "explanation": "Generating questions promotes engagement and deeper thought.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.9 Comprehension, supplied text",
+            "source_url": "https://assets.wgu.edu/f5e39ffe59bbfb66379cc0b46b12322d"
+          }
+        },
+        {
+          "id": "structure",
+          "title": "Strategy match: Recognizing Story Structure",
+          "prompt": "Identify characters, setting, and plot to follow the narrative.",
+          "options": [
+            "Metacognition",
+            "Monitoring Comprehension",
+            "Visualizing",
+            "Graphic and Semantic Organizers",
+            "Answering Questions",
+            "Generating Questions",
+            "Recognizing Story Structure",
+            "Summarizing"
+          ],
+          "correct": 6,
+          "explanation": "Recognizing story structure helps connect narrative elements.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.9 Comprehension, supplied text",
+            "source_url": "https://assets.wgu.edu/f5e39ffe59bbfb66379cc0b46b12322d"
+          }
+        },
+        {
+          "id": "monitor",
+          "title": "Strategy match: Monitoring Comprehension",
+          "prompt": "Notice that a passage no longer makes sense, then reread to repair understanding.",
+          "options": [
+            "Metacognition",
+            "Monitoring Comprehension",
+            "Visualizing",
+            "Graphic and Semantic Organizers",
+            "Answering Questions",
+            "Generating Questions",
+            "Recognizing Story Structure",
+            "Summarizing"
+          ],
+          "correct": 1,
+          "explanation": "Comprehension monitoring specifically checks meaning during reading and repairs confusion.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.9 Comprehension, supplied text",
+            "source_url": "https://assets.wgu.edu/f5e39ffe59bbfb66379cc0b46b12322d"
+          }
+        },
+        {
+          "id": "simple-view",
+          "title": "Simple View of Reading",
+          "prompt": "A student accurately decodes printed words but struggles to understand the spoken language in a passage. Which component needs further support?",
+          "options": [
+            "Language comprehension",
+            "Decoding speed alone",
+            "Handwriting fluency",
+            "Visual word shape memorization"
+          ],
+          "correct": 0,
+          "explanation": "The Simple View of Reading links word recognition (decoding) and language comprehension. Investigate language understanding rather than assuming decoding alone guarantees comprehension.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "WGU D669 Lesson 3.9 Figure 2.2, supplied text",
+            "source_url": "https://assets.wgu.edu/1c71ec89bb97cfcb7dceff4a6007b288"
+          }
+        }
+      ],
+      "provenance_policy": "Based on user-supplied Lesson 3.9. Seven strategy pairs adapted from supplied guided practice; monitoring example added as supplemental practice. No official WGU scored assessment claims."
+    },
+    {
+      "courseId": "D669",
+      "id": "lesson-3-8-video",
+      "title": "Video Review — Vocabulary & Comprehension (Lesson 3.8)",
+      "summary": "Video 0:02–0:44 introduces vocabulary as word knowledge and explains everyday, broadly useful, and subject-specific words. At 1:20–2:16 the narrator explains Graves's four components: language experiences, word selection, morphology-based strategies, and word consciousness.",
+      "resources": [
+        {
+          "title": "Vocabulary & Comprehension — WGU video (4:21)",
+          "url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+        }
+      ],
+      "concepts": [
+        {
+          "term": "Vocabulary — video explanation",
+          "text": "A person's known and usable words; the video identifies everyday, broadly useful academic, and subject-specific terms."
+        },
+        {
+          "term": "Graves's four components — video",
+          "text": "Offer rich language experiences; selectively teach high-utility individual words; teach strategies such as morphology; foster curiosity about word origins, use, and nuance."
+        }
+      ],
+      "activities": [
+        {
+          "id": "v01",
+          "title": "Video checkpoint 0:02–0:44",
+          "prompt": "Why does categorizing everyday, academic, and subject-specific vocabulary help a teacher plan instruction?",
+          "options": [
+            "It helps select instruction that expands word knowledge across contexts",
+            "It means every word should be taught by memorizing a dictionary",
+            "It removes the need for student discussion"
+          ],
+          "correct": 0,
+          "explanation": "The video explains that word categories help educators tailor vocabulary instruction and support engagement with increasingly complex texts.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "User-uploaded WGU Vocabulary & Comprehension video, captions 0:02–0:44 (Aetheria-authored check)",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+          }
+        },
+        {
+          "id": "v02",
+          "title": "Video checkpoint 1:20–2:16",
+          "prompt": "During Graves's four-part plan, a class discusses several genres and hears rich language read aloud. Which component is emphasized?",
+          "options": [
+            "Teach individual words only",
+            "Rich language experiences",
+            "Monitoring comprehension only"
+          ],
+          "correct": 1,
+          "explanation": "The narrator describes diverse reading and interactive discussion as rich language experiences.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "User-uploaded WGU Vocabulary & Comprehension video, captions 1:20–2:16 (Aetheria-authored check)",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+          }
+        },
+        {
+          "id": "v03",
+          "title": "Video checkpoint 1:47–2:16",
+          "prompt": "Which activity best illustrates a word-learning strategy mentioned in the video?",
+          "options": [
+            "Looking for meaningful word parts to infer an unfamiliar word",
+            "Repeating a known basic word without context",
+            "Avoiding the unfamiliar word"
+          ],
+          "correct": 0,
+          "explanation": "The video specifically mentions morphology and word-learning strategies that help students work out unfamiliar words.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "User-uploaded WGU Vocabulary & Comprehension video, captions 1:47–2:16 (Aetheria-authored check)",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+          }
+        },
+        {
+          "id": "v04",
+          "title": "Video checkpoint 1:56–2:16",
+          "prompt": "Students explore why words change meaning across contexts and become curious about word origins. Which part of Graves's plan?",
+          "options": [
+            "Word consciousness",
+            "Decoding accuracy",
+            "Timed reading"
+          ],
+          "correct": 0,
+          "explanation": "The video characterizes word consciousness as curiosity about origins, usage, and nuances.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "User-uploaded WGU Vocabulary & Comprehension video, captions 1:56–2:16 (Aetheria-authored check)",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+          }
+        }
+      ],
+      "provenance_policy": "Video-based Aetheria-authored formative checks, not verbatim WGU questions or OA."
+    },
+    {
+      "courseId": "D669",
+      "id": "lesson-3-9-video",
+      "title": "Video Review — Comprehension & Comprehension (Lesson 3.9)",
+      "summary": "Video 0:44–1:20 describes understanding text beyond decoding; at 2:16–2:48 it explains how word recognition and language comprehension combine. At 2:48–3:24 the narrator connects monitoring, organizers, summarizing and questioning to meaningful text engagement.",
+      "resources": [
+        {
+          "title": "Vocabulary & Comprehension — WGU video (4:21)",
+          "url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+        }
+      ],
+      "concepts": [
+        {
+          "term": "Comprehension — video explanation",
+          "text": "Understanding and interpreting text, including literal and inferred meanings."
+        },
+        {
+          "term": "Simple View — video explanation",
+          "text": "Accurate word recognition and language comprehension both contribute to reading comprehension."
+        },
+        {
+          "term": "Comprehension supports — video",
+          "text": "Metacognitive checks, monitoring, visual and semantic organizers, summarizing and questioning help readers understand and apply vocabulary in context."
+        }
+      ],
+      "activities": [
+        {
+          "id": "c01",
+          "title": "Video checkpoint 0:44–1:20",
+          "prompt": "What changes when a reader moves beyond simply decoding symbols?",
+          "options": [
+            "The reader interprets ideas and information in text",
+            "The reader no longer needs language knowledge",
+            "The reader must read faster than classmates"
+          ],
+          "correct": 0,
+          "explanation": "The narrator frames comprehension as interpreting text, making reading an interaction with meaning rather than symbols alone.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "User-uploaded WGU Vocabulary & Comprehension video, captions 0:44–1:20 (Aetheria-authored check)",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+          }
+        },
+        {
+          "id": "c02",
+          "title": "Video checkpoint 2:16–2:48",
+          "prompt": "A learner recognizes written words accurately but cannot make sense of the sentences. Which Simple View component needs support?",
+          "options": [
+            "Language comprehension",
+            "Only handwriting speed",
+            "Only letter identification"
+          ],
+          "correct": 0,
+          "explanation": "The video distinguishes accurate word recognition from understanding the words in sentence and text context.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "User-uploaded WGU Vocabulary & Comprehension video, captions 2:16–2:48 (Aetheria-authored check)",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+          }
+        },
+        {
+          "id": "c03",
+          "title": "Video checkpoint 2:48–3:24",
+          "prompt": "A reader notices a confusing paragraph and uses an organizer plus summarizing to clarify it. What is the instructional purpose?",
+          "options": [
+            "Support comprehension while applying vocabulary in context",
+            "Replace explicit instruction with decorations",
+            "Avoid asking questions about text"
+          ],
+          "correct": 0,
+          "explanation": "The video links comprehension monitoring, graphic organizers, summarizing, and questioning to deeper text understanding.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "User-uploaded WGU Vocabulary & Comprehension video, captions 2:48–3:24 (Aetheria-authored check)",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+          }
+        },
+        {
+          "id": "c04",
+          "title": "Video checkpoint 3:23–4:14",
+          "prompt": "Which goal best combines vocabulary and comprehension?",
+          "options": [
+            "Analyze and evaluate information in different subjects while using word knowledge",
+            "Memorize isolated terms without understanding",
+            "Treat decoding as sufficient for all meaning"
+          ],
+          "correct": 0,
+          "explanation": "The conclusion connects word knowledge and comprehension strategies to analysis, evaluation, and successful learning across disciplines.",
+          "provenance": {
+            "kind": "source_based_practice",
+            "source_title": "User-uploaded WGU Vocabulary & Comprehension video, captions 3:23–4:14 (Aetheria-authored check)",
+            "source_url": "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=46d6b918-6520-4b8e-8a62-b3e2004f5ebd"
+          }
+        }
+      ],
+      "provenance_policy": "Video-based Aetheria-authored formative checks, not verbatim WGU questions or OA."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "d669-pa",
+      "lessonId": "d669-l3-3",
+      "section": 2,
+      "number": 33,
+      "title": "Phonological Awareness and Tolman's Hourglass",
+      "objective": "Distinguish broad spoken sound awareness from phoneme-level awareness and phonics.",
+      "source": "https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-3-phonological-awareness.json",
+      "cases": [
+        {
+          "prompt": "A teacher asks learners to clap the syllables in banana, then identify which words rhyme. Order the teaching reasoning.",
+          "parts": [
+            "Recognize these tasks concern spoken syllables and rhyme, not printed letters",
+            "Identify the broader category as phonological awareness",
+            "Explain why these examples are not exclusively individual-phoneme tasks"
+          ],
+          "correct": [
+            0,
+            1,
+            2
+          ],
+          "difficulty": 1,
+          "mode": "guided",
+          "reason": "Distinguish broad spoken sound awareness from phoneme-level awareness and phonics. Evidence: https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-3-phonological-awareness.json ; These are newly authored examples, not original WGU guided-practice questions."
+        },
+        {
+          "prompt": "A learner rhymes two spoken words but cannot blend three individual phonemes. Determine which concept to teach next.",
+          "parts": [
+            "Identify the observed strength at rhyme awareness",
+            "Identify the need for explicit phoneme blending practice",
+            "Choose a spoken blending model before connecting to letters"
+          ],
+          "correct": [
+            0,
+            1,
+            2
+          ],
+          "difficulty": 2,
+          "mode": "guided",
+          "reason": "Distinguish broad spoken sound awareness from phoneme-level awareness and phonics. Evidence: https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-3-phonological-awareness.json ; These are newly authored examples, not original WGU guided-practice questions."
+        },
+        {
+          "prompt": "An interventionist plans a short oral sound warm-up before phonics instruction. Select a defensible sequence.",
+          "parts": [
+            "Identify the next taught phoneme skill using student evidence",
+            "Model an oral phonemic-awareness response",
+            "Connect the phoneme to the day's grapheme instruction"
+          ],
+          "correct": [
+            0,
+            1,
+            2
+          ],
+          "difficulty": 3,
+          "mode": "independent",
+          "reason": "Distinguish broad spoken sound awareness from phoneme-level awareness and phonics. Evidence: https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-3-phonological-awareness.json ; These are newly authored examples, not original WGU guided-practice questions."
+        }
+      ],
+      "course": "D669",
+      "kind": "sequence",
+      "status": "aetheria-source-based-application-not-verbatim-wgu",
+      "sourceStatus": "user-provided-lesson"
+    },
+    {
+      "id": "d669-pm",
+      "lessonId": "d669-l3-4",
+      "section": 2,
+      "number": 34,
+      "title": "Phonemic Awareness: Isolation, Blending and Manipulation",
+      "objective": "Distinguish isolation, segmentation, blending, addition, deletion and substitution.",
+      "source": "https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-4-phonemic-awareness.json",
+      "cases": [
+        {
+          "prompt": "A teacher says top and asks a student to replace the first /t/ sound with /h/ to make hop. Identify the operation.",
+          "parts": [
+            "Listen for the initial phoneme being changed",
+            "Identify phoneme substitution",
+            "Check that the resulting spoken word is hop"
+          ],
+          "correct": [
+            0,
+            1,
+            2
+          ],
+          "difficulty": 1,
+          "mode": "guided",
+          "reason": "Distinguish isolation, segmentation, blending, addition, deletion and substitution. Evidence: https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-4-phonemic-awareness.json ; These are newly authored examples, not original WGU guided-practice questions."
+        },
+        {
+          "prompt": "A student says round after being asked to remove /g/ from ground. Identify the skill and how to verify it.",
+          "parts": [
+            "Identify the individual phoneme the student removed",
+            "Classify the action as phoneme deletion",
+            "Ask the student to demonstrate a different oral deletion example"
+          ],
+          "correct": [
+            0,
+            1,
+            2
+          ],
+          "difficulty": 2,
+          "mode": "guided",
+          "reason": "Distinguish isolation, segmentation, blending, addition, deletion and substitution. Evidence: https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-4-phonemic-awareness.json ; These are newly authored examples, not original WGU guided-practice questions."
+        },
+        {
+          "prompt": "A student can clap syllables but struggles to segment boat into individual phonemes. Design an instructional response.",
+          "parts": [
+            "Differentiate syllable awareness from phonemic segmentation",
+            "Model segmenting the spoken word into its phonemes",
+            "Check the student's segmentation of a new spoken word"
+          ],
+          "correct": [
+            0,
+            1,
+            2
+          ],
+          "difficulty": 3,
+          "mode": "independent",
+          "reason": "Distinguish isolation, segmentation, blending, addition, deletion and substitution. Evidence: https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-4-phonemic-awareness.json ; These are newly authored examples, not original WGU guided-practice questions."
+        }
+      ],
+      "course": "D669",
+      "kind": "sequence",
+      "status": "aetheria-source-based-application-not-verbatim-wgu",
+      "sourceStatus": "user-provided-lesson"
+    },
+    {
+      "id": "d669-phonics",
+      "lessonId": "d669-l3-6",
+      "section": 2,
+      "number": 36,
+      "title": "Phonics and Structured Literacy",
+      "objective": "Connect phonemes and graphemes using explicit, systematic, cumulative, diagnostic instruction.",
+      "source": "https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-6-phonics.json",
+      "cases": [
+        {
+          "prompt": "A student can say the three sounds in ship but writes sip. Sequence the instructional response.",
+          "parts": [
+            "Identify the sound–spelling gap for /sh/",
+            "Explicitly model the grapheme sh as one representation of /sh/",
+            "Check a fresh decodable word using the taught pattern"
+          ],
+          "correct": [
+            0,
+            1,
+            2
+          ],
+          "difficulty": 1,
+          "mode": "guided",
+          "reason": "Connect phonemes and graphemes using explicit, systematic, cumulative, diagnostic instruction. Evidence: https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-6-phonics.json ; These are newly authored examples, not original WGU guided-practice questions."
+        },
+        {
+          "prompt": "A teacher wants to teach short-vowel CVC words using the WGU Phonics video. Sequence a supported routine.",
+          "parts": [
+            "Explicitly model CVC blending with sound boxes",
+            "Practice together using I do, We do, You do",
+            "Check a new decodable word independently"
+          ],
+          "correct": [
+            0,
+            1,
+            2
+          ],
+          "difficulty": 2,
+          "mode": "guided",
+          "reason": "Connect phonemes and graphemes using explicit, systematic, cumulative, diagnostic instruction. Evidence: https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-6-phonics.json ; These are newly authored examples, not original WGU guided-practice questions."
+        },
+        {
+          "prompt": "A learner attempts a multisyllabic word with affixes and a familiar vowel pattern. Select a sourced decoding sequence.",
+          "parts": [
+            "Identify prefixes, suffixes, and vowel graphemes",
+            "Apply known syllable patterns and blend the word",
+            "Check whether the resulting word makes sense in context"
+          ],
+          "correct": [
+            0,
+            1,
+            2
+          ],
+          "difficulty": 3,
+          "mode": "independent",
+          "reason": "Connect phonemes and graphemes using explicit, systematic, cumulative, diagnostic instruction. Evidence: https://github.com/rnw4512-dev/majick-studies-assets/blob/main/course-content/D669/lesson-3-6-phonics.json ; These are newly authored examples, not original WGU guided-practice questions."
+        }
+      ],
+      "course": "D669",
+      "kind": "sequence",
+      "status": "aetheria-source-based-application-not-verbatim-wgu",
+      "sourceStatus": "user-provided-lesson"
+    }
+  ]
+}

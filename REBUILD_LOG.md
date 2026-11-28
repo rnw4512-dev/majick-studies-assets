@@ -218,3 +218,7 @@ PR #305 merged as 9f5bd48. The wallet, known-good and size-limit fixes and the r
 ## 2026-11-28 — Shared chest balance
 
 PR #306 merged as e2507f6 after Claude approved the three importer fixes. The workspace now validates chests as a non-negative safe integer. Existing version 1 checkpoints without the field read as zero without a schema bump. The legacy importer takes the account balance, including zero, or the highest valid course balance when the account value is absent. Practice import, read-only file review and backup review show chests. Tests use synthetic data only. Real import remains pending independent review and separate owner authorization.
+
+## D669 fast track
+
+Paused convert-only backup work at PR #308 and deferred other courses. Extracted the D669 catalog, 254 questions, seven activity packs and seven source documents with a repeatable source comparison. D669 screens will use the approved bright classroom scenes, gold framing, parchment, sigils and reduced-motion effects. Frozen legacy files and real saves remain untouched.
