@@ -80,7 +80,7 @@
         </header>
         {#if checkingImport}<LegacyImportPreview/>{:else if checkingBackup}<BackupPreview/>{:else}<StorageCheck/>{/if}
       {:else}
-        <section class="room-stage" class:home-stage={current === 'home'} class:d669-room-stage={studying} aria-labelledby="main-heading">
+        <section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
           <RoomScene room={current} portrait={true}/>
           <header class="scene-plaque">
             <h1 id="main-heading" tabindex="-1" bind:this={heading}>{room.name}</h1>

@@ -1,4 +1,3 @@
-.d669-room-stage { min-height:clamp(180px,28svh,350px); }
 .d669-course { display:grid; gap:1rem; margin-block:1rem; }
 .d669-glass { border:1px solid #e5c17e; border-radius:14px; background:#2c1b3eeb; box-shadow:inset 0 0 0 3px #e5c17e20,0 8px 24px #140c21a0; padding:clamp(.9rem,2.2vw,1.4rem); color:#fff1dc; }
 .d669-toolbar, .d669-title, .d669-controls { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
