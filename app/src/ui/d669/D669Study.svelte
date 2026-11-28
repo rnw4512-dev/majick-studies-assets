@@ -26,7 +26,7 @@
   let anchor = $state<HTMLElement>()
   let feedback = $state<HTMLElement>()
   let study = $derived(studyFrom(workspace.state.progress))
-  let view = $derived(panel ?? (study.session ? 'session' : (lab || study.opened) ? 'lesson' : 'home'))
+  let view = $derived(panel ?? (study.session ? 'session' : study.opened ? 'lesson' : 'home'))
   let section = $derived(sections[study.section])
   let lesson = $derived(section.lessons[study.lesson])
   let topic = $derived(lesson.sublessons?.[study.topic])
@@ -88,6 +88,7 @@
   <div class="d669-glass d669-toolbar">
     <div class="d669-title"><RoomIcon room={lab ? 'learn' : 'study'}/><h2>D669 · Early Literacy Methods</h2></div>
     <button class="portal" onclick={() => panel = 'home'} disabled={busy}>Course home</button>
+    <a class="portal" href="#/home">Return to Collegium <PortalArrow/></a>
     {#if session && view !== 'session'}<button class="portal" onclick={() => panel = 'session'} disabled={busy}>Resume {session.mode === 'test' ? 'test' : 'practice'}</button>{/if}
   </div>
   {#if issue}<p class="d669-glass" role="alert">{issue}</p>{/if}
