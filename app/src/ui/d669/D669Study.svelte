@@ -36,7 +36,7 @@
   let previousTopic = $derived(adjacentTopic(study.section, study.lesson, study.topic, -1))
   let nextTopic = $derived(adjacentTopic(study.section, study.lesson, study.topic, 1))
   let practiceMode = $state<'guided' | 'independent'>('guided')
-  let linkedQuestions = $derived(topicPractice(study.section, practiceMode, topic))
+  let linkedQuestions = $derived(topicPractice(study.section, practiceMode, topic, study.lesson))
   let canStart = $derived(!session || session.index === session.ids.length)
   let modeName = $derived(session?.mode === 'test' ? 'Whole-course practice test' :
     session?.mode === 'independent' ? 'Independent practice' : 'Guided practice')
@@ -66,7 +66,7 @@
 
   async function start(mode: StudyMode, scope: 'quick' | 'section' | 'topic' = 'section') {
     if (!canStart) return
-    const pool = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic) : sectionPractice(study.section, mode)
+    const pool = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic, study.lesson) : sectionPractice(study.section, mode)
     const bank = mode !== 'test' && scope === 'quick' ? pool.slice(0, 10) : pool
     if (await change(state => updateStudy(state, draft => startStudy(draft, mode, bank)), 'session')) {
       await tick()
@@ -140,7 +140,8 @@
       <button class="portal" disabled={busy || !previousTopic} onclick={() => previousTopic && openLesson(previousTopic.section, previousTopic.lesson, previousTopic.topic)}>← Previous topic</button>
       <button class="portal" disabled={busy || !nextTopic} onclick={() => nextTopic && openLesson(nextTopic.section, nextTopic.lesson, nextTopic.topic)}>Next topic →</button>
       <button class="portal" disabled={busy || !canStart || !linkedQuestions.length} onclick={() => start(practiceMode, 'topic')}>Practice this topic</button>
-      {#if !linkedQuestions.length}<small>No linked questions for this topic in the selected mode. Try section practice below.</small>{/if}
+      <small>Uses topic questions when available, then related lesson or section questions.</small>
+      {#if !linkedQuestions.length}<small>No eligible questions in this section.</small>{/if}
     </nav>
     <div class="d669-glass d669-controls">
       {#if session}<button class="portal" disabled={busy} onclick={() => panel = 'session'}>Resume saved {session.mode === 'test' ? 'test' : 'practice'}</button>{/if}

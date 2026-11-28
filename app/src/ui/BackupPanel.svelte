@@ -2,9 +2,9 @@
   import { exportBackup, parseBackup, backupSummary, backupReminderDue, restoreBackup, MAX_BACKUP_BYTES } from '../core/workspace-backup'
   import type { LocalWorkspaceStore } from '../core/local-workspace'
   import type { Workspace } from '../core/workspace'
-  let { store, owner, retain, lastExport = null, onExport = () => {} }: {
+  let { store, owner, retain, lastExport = null, onExport = () => {}, onRestore = () => {}, loadRecovery = undefined }: {
     store: LocalWorkspaceStore; owner: string; retain: (text: string) => Promise<void>;
-    lastExport?: string | null; onExport?: (at: string) => void
+    lastExport?: string | null; onExport?: (at: string) => void; onRestore?: (workspace: Workspace) => void; loadRecovery?: () => Promise<string | null>
   } = $props()
   let candidate = $state<Workspace | null>(null)
   let current = $state<Workspace | null>(null)
@@ -54,10 +54,11 @@
     if (!candidate || !current || !confirmed) return
     busy = true
     try {
-      await restoreBackup(store, owner, raw, current.localRevision, async text => {
+      const restored = await restoreBackup(store, owner, raw, current.localRevision, async text => {
         await retain(text)
         recovery = text
       })
+      onRestore(restored)
       candidate = null; current = null; raw = ''; confirmed = false
       message = 'Local progress restored. The previous checkpoint is retained.'
     } catch { message = 'Restore stopped. No replacement was confirmed. Review the latest checkpoint again.'; confirmed = false; candidate = null; current = null; raw = '' }
@@ -69,8 +70,8 @@
   <h2 id="backup-heading">Progress backup & recovery</h2>
   <p>Keep a private copy of your learning progress. This backup covers the new workspace record; personal artwork and music files are not included yet.</p>
   {#if due}<p class="reminder">A gentle reminder: export your progress regularly, especially before changing devices.</p>{/if}
-  <button class="portal" disabled={busy} onclick={exportCurrent}>Export progress</button>
-  <label for="backup-file">Choose a backup to preview</label>
+  <button class="portal" disabled={busy} onclick={exportCurrent}>{owner === 'synthetic-demo' ? 'Export progress' : 'Export my progress'}</button>
+  <label for="backup-file">{owner === 'synthetic-demo' ? 'Choose a backup to preview' : 'Import backup — choose a file to preview'}</label>
   <input id="backup-file" type="file" accept=".json,application/json" disabled={busy} onchange={preview}/>
   <p role="status">{message}</p>
   {#if candidate && current}
@@ -89,6 +90,7 @@
     <button class="portal" disabled={busy || !confirmed} onclick={restore}>Restore selected backup</button>
     <button class="portal" disabled={busy} onclick={()=>{candidate=null;current=null;raw='';confirmed=false;message='Restore cancelled.'}}>Cancel</button>
   {/if}
+  {#if loadRecovery}<button class="portal" disabled={busy} onclick={async()=>{try { const text = await loadRecovery?.(); if (text) download(text,'aetheria-before-restore.json'); else message='No retained recovery checkpoint yet.' } catch { message='Recovery vault unavailable.' }}}>Download latest retained recovery copy</button>{/if}
   {#if recovery}<button class="portal" onclick={()=>download(recovery,'aetheria-before-restore.json')}>Download previous checkpoint</button>{/if}
 </section>
 <style>

@@ -65,8 +65,14 @@ export function adjacentTopic(section: number, lesson: number, topic: number, di
   return index < 0 ? undefined : positions[index + direction]
 }
 
-export function topicPractice(section: number, mode: 'guided' | 'independent', topic?: LessonTopic) {
-  return topic ? sectionPractice(section, mode).filter(q => q.lessonId === topic.id || topic.quizIds?.includes(q.id)) : []
+export function topicPractice(section: number, mode: 'guided' | 'independent', topic?: LessonTopic, lessonIndex?: number) {
+  const pool = sectionPractice(section, mode)
+  const matches = (q: D669Question, t: LessonTopic) => q.lessonId === t.id || t.quizIds?.includes(q.id)
+  const exact = topic ? pool.filter(q => matches(q, topic)) : []
+  if (exact.length) return exact
+  const lesson = lessonIndex === undefined ? sections[section]?.lessons.find(l => l.sublessons?.some(t => t.id === topic?.id)) : sections[section]?.lessons[lessonIndex]
+  const related = pool.filter(q => lesson?.sublessons?.some(t => matches(q,t)))
+  return related.length ? related : pool
 }
 
 export function sectionPractice(section: number, mode: 'guided' | 'independent', topic?: LessonTopic) {

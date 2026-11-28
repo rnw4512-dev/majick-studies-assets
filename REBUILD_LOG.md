@@ -224,3 +224,11 @@ PR #306 merged as e2507f6 after Claude approved the three importer fixes. The wo
 Paused convert-only backup work at PR #308 and deferred other courses. Extracted the D669 catalog, 254 questions, seven activity packs and seven source documents with a repeatable source comparison. D669 screens will use the approved bright classroom scenes, gold framing, parchment, sigils and reduced-motion effects. Frozen legacy files and real saves remain untouched.
 
 D669 study now uses the extracted data in Study Hall and Learning Lab. It resumes from a separate IndexedDB workspace, keeps guided attempts apart from independent work, rewards first correct eligible answers once, and runs a resumable 50-question test. Reused the approved classroom, sigils and original motion effects. Published site and real backup restore remain queued.
+
+## D669 live follow-up
+
+Added the real local Scholar’s Archive using the existing workspace store, backup panel and durable recovery vault. Topic practice falls back to lesson then section. No real learner data read or restored by development tools.
+
+## Source of truth and release policy
+
+Develop and test only in majick-studies-assets/app on main. Aetheria is the deployment mirror, not a second development branch. Every release records the exact upstream SHA in UPSTREAM_COMMIT and README. Copy the app from that commit, excluding only the frozen-source comparison test (which runs upstream); verify all other tracked app files match before publishing. Keep the Pages workflow in the deployment repository. Never copy user data or credentials. Real legacy import and PR #308 remain separate and require explicit owner approval.
