@@ -23,6 +23,7 @@
   } = $props()
 
   let panel = $state<'home' | 'lesson' | 'session' | 'toolkit' | undefined>()
+  let rewardNotice = $state('')
   let busy = $state(false)
   let issue = $state('')
   let anchor = $state<HTMLElement>()
@@ -84,7 +85,13 @@
 
   async function answer(choice: string) {
     const correct = question?.answer === choice
+    const beforeXp = workspace.state.rewards.xp
+    const beforeCrystals = workspace.state.rewards.crystals
+    rewardNotice = ''
     if (await change(state => submitAnswer(state, choice))) {
+      const xp = workspace.state.rewards.xp - beforeXp
+      const crystals = workspace.state.rewards.crystals - beforeCrystals
+      if (xp > 0 || crystals > 0) rewardNotice = '+' + xp + ' XP · +' + crystals + ' crystals'
       await tick()
       feedback?.focus()
       if (correct) onCorrect(feedback)
@@ -92,6 +99,7 @@
   }
 
   async function next() {
+    rewardNotice = ''
     if (await change(state => updateStudy(state, advanceStudy))) {
       await tick()
       anchor?.focus()
@@ -185,6 +193,7 @@
                   <strong>{chosen === question.answer ? 'Correct' : 'That answer misses the mark'}</strong>
                   {#if chosen !== question.answer}<p>Your answer: {chosen}</p><p>The correct answer is <strong>{question.answer}</strong></p>{/if}
                   <p><strong>Why:</strong> <span>{question.why}</span></p>
+                  {#if rewardNotice}<p class="earned-reward" role="status"><img alt="" src={import.meta.env.BASE_URL+'assets/immersion/licensed/gems/emerald.webp'}/>{rewardNotice}</p>{/if}
                   {#if question.source}<small>{question.source}</small>{/if}
                 </div>
               {/if}

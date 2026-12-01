@@ -238,3 +238,7 @@ Added browser regression for real archive export, explicit restore, durable reco
 ## D669 educational feature parity
 
 Exposed the existing glossary, activity packs, teaching scenarios, source documents and structured task references in Study Toolkit; added latest independent/test coverage and mistake repair, supplied guided practice and section guides. Toolkit review is ungraded and does not modify mastery, rewards or sessions. No content fabricated or legacy storage changed. CI and release verification required.
+
+## Immersion return
+
+Copied previously verified CC0/CC-BY music and spell assets by existing Git blob identity, retained credits, added opt-in room-following music, single looping player, volume and spell-sound controls, hidden-tab pause and inline actual reward deltas. No economy changes or personal data committed. Chest audio and arcane art staged for future feature integration; no claim that chest opening is implemented.

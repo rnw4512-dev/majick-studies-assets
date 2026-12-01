@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte'
+  import SchoolAudio from './ui/magic/SchoolAudio.svelte'
   import RoomScene from './ui/magic/RoomScene.svelte'
   import { installMagic } from './ui/magic/interaction'
   import { rooms, roomFromHash, roomLink, type RoomId } from './core/router'
@@ -30,6 +31,7 @@
   let studyError = $state('')
   let studying = $derived(!archive && !checkingBackup && !checkingStorage && !checkingImport && (current === 'study' || current === 'learn'))
   let heading = $state<HTMLHeadingElement>()
+  let rewardCue = $state(0)
   let motion = $state(true)
   let menuOpen = $state(false)
   let school: HTMLDivElement
@@ -80,6 +82,7 @@
     {:else}<span class="preview-label">Foundation preview</span>{/if}
     <a class="portal" href="#/archive">Scholar’s Archive</a>
     <button class="motion-toggle" aria-label={'Reduce motion: ' + (motion ? 'Off' : 'On')} aria-pressed={!motion} onclick={() => motion = !motion}><span aria-hidden="true" class="motion-long">Reduce motion: {motion ? 'Off' : 'On'}</span><span aria-hidden="true" class="motion-short">Motion {motion ? 'on' : 'off'}</span></button>
+    <SchoolAudio room={current} {rewardCue}/>
     <button class="nav-toggle" aria-label="School rooms" aria-expanded={menuOpen} aria-controls="room-links" onclick={() => menuOpen = !menuOpen}>Rooms <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
   </header>
   <div class="school-layout">
@@ -114,7 +117,7 @@
           </section>
         {:else if studying}
           {#if workspace && studyStore}
-            <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={next => workspace = next} onCorrect={element => magic?.poof(element)}/>
+            <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={next => workspace = next} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>
           {:else if studyError}
             <section class="room-intro"><p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button></section>
           {:else}
