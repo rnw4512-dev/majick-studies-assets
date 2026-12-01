@@ -234,3 +234,7 @@ Added the real local Scholar’s Archive using the existing workspace store, bac
 Develop and test only in majick-studies-assets/app on main. Aetheria is the deployment mirror, not a second development branch. Every release records the exact upstream SHA in UPSTREAM_COMMIT and README. Copy the app from that commit, excluding only the frozen-source comparison test (which runs upstream); verify all other tracked app files match before publishing. Keep the Pages workflow in the deployment repository. Never copy user data or credentials. Real legacy import and PR #308 remain separate and require explicit owner approval.
 
 Added browser regression for real archive export, explicit restore, durable recovery after reload, legacy key isolation and restored session, plus score-screen export reminder. Release verification compares tracked app blobs against the recorded upstream commit, excluding only the frozen-source comparison test.
+
+## D669 educational feature parity
+
+Exposed the existing glossary, activity packs, teaching scenarios, source documents and structured task references in Study Toolkit; added latest independent/test coverage and mistake repair, supplied guided practice and section guides. Toolkit review is ungraded and does not modify mastery, rewards or sessions. No content fabricated or legacy storage changed. CI and release verification required.

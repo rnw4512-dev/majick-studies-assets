@@ -1,4 +1,4 @@
-import { questions, sections, type D669Question } from './d669-content'
+import { assessmentEligible, questions, sections, type D669Question } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
 
 export type StudyMode = 'guided' | 'independent' | 'test'
@@ -67,4 +67,17 @@ export function sectionProgress(study: Study, index: number, mode: StudyMode) {
   const section = 'Section ' + (index + 1)
   return new Set(study.attempts.filter(attempt => attempt.mode === mode && attempt.correct &&
     byId.get(attempt.question)?.section === section).map(attempt => attempt.question)).size
+}
+
+// Latest independent or test evidence determines which questions still need repair.
+export function mistakeBank(study: Study) {
+  const latest = new Map<string, Attempt>()
+  for (const attempt of study.attempts) if (attempt.mode !== 'guided') latest.set(attempt.question, attempt)
+  return questions.filter(q => assessmentEligible(q) && latest.get(q.id)?.correct === false)
+}
+export function masterySummary(study: Study, section: number) {
+  const pool = questions.filter(q => q.section === 'Section ' + (section + 1) && assessmentEligible(q))
+  const latest = new Map<string, Attempt>()
+  for (const attempt of study.attempts) if (attempt.mode !== 'guided') latest.set(attempt.question, attempt)
+  return { total: pool.length, attempted: pool.filter(q => latest.has(q.id)).length, correct: pool.filter(q => latest.get(q.id)?.correct).length, missed: pool.filter(q => latest.get(q.id)?.correct === false).length }
 }

@@ -12,15 +12,17 @@ export type LessonTopic = {
   resources?: TextResource[]
   visual?: { src: string; alt: string }
   summaryGraphic?: string
+  guidedPractice?: unknown
   quizIds?: string[]
   references?: (string | TextResource)[]
 }
-type Lesson = { title: string; keyIdeas?: string[]; topics?: string[]; learningObjective?: string; summary?: string; sublessons?: LessonTopic[] }
-type Section = { id: string; title: string; summary?: string; learningObjective?: string; links?: TextResource[]; lessons: Lesson[] }
+type Lesson = { title: string; id?: string; guidedPractice?: unknown; quizIds?: string[]; keyIdeas?: string[]; topics?: string[]; learningObjective?: string; summary?: string; sublessons?: LessonTopic[] }
+type Section = { rows?: string[][]; practice?: { question: string; answer: string }[]; id: string; title: string; summary?: string; learningObjective?: string; links?: TextResource[]; lessons: Lesson[] }
 export type D669Question = {
   id: string
   section: string
   lessonId?: string | null
+  topicId?: string | null
   assessment?: string
   sourceVerification?: string
   source?: string
@@ -67,7 +69,7 @@ export function adjacentTopic(section: number, lesson: number, topic: number, di
 
 export function topicPractice(section: number, mode: 'guided' | 'independent', topic?: LessonTopic, lessonIndex?: number) {
   const pool = sectionPractice(section, mode)
-  const matches = (q: D669Question, t: LessonTopic) => q.lessonId === t.id || t.quizIds?.includes(q.id)
+  const matches = (q: D669Question, t: LessonTopic) => q.lessonId === t.id || q.topicId === t.id || t.quizIds?.includes(q.id)
   const exact = topic ? pool.filter(q => matches(q, topic)) : []
   if (exact.length) return exact
   const lesson = lessonIndex === undefined ? sections[section]?.lessons.find(l => l.sublessons?.some(t => t.id === topic?.id)) : sections[section]?.lessons[lessonIndex]

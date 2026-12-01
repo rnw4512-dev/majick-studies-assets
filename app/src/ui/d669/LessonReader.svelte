@@ -1,6 +1,7 @@
 <script lang="ts">
   import { sourceLink, type LessonTopic } from '../../core/d669-content'
   import packs from '../../../content/courses/d669/activities.json'
+  import StudyResource from './StudyResource.svelte'
   import RoomScene from '../magic/RoomScene.svelte'
 
   let { title, objective, summary, topics, topic }: {
@@ -36,6 +37,7 @@
     {#if topic?.anchorRows?.length}
       <ul>{#each topic.anchorRows as row}<li>{row.join(' ')}</li>{/each}</ul>
     {/if}
+    {#if topic?.guidedPractice}<details><summary>Supplied guided practice</summary><StudyResource value={topic.guidedPractice}/></details>{/if}
     {#if topic?.reflection?.length}
       <details><summary>Reflection</summary><ul>{#each topic.reflection as prompt}<li>{prompt}</li>{/each}</ul></details>
     {/if}
