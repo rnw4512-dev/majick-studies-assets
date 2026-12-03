@@ -2,6 +2,8 @@
 
 ## CURRENT STATE — 2026-12-03
 
+- Claude reviewed 7c901d8 + b0e1105 (Observatory and Oracle Lens), approved feature design and supplied three tested fixes: ES2022-compatible reverse loop instead of findLastIndex, Node ESM JSON import attribute, and browser test save-completion wait before reload. Claude reports local svelte-check 0/0, Vitest 64/64, build OK, Playwright 31/31 and Oracle test three consecutive passes. Applied exactly those fixes; remote CI pending. Do not release until GitHub green and user explicitly confirms this main SHA. No feature, reward, storage or art changes.
+
 - Oracle Lens initial implementation: review app/src/core/d669-oracle.ts, app/src/ui/d669/OracleLens.svelte, D669 study type and Game Realm route, synthetic tests. Supplied scenarios remain ungraded rehearsal, optional clue tracked, response self-check not machine-graded. No reward or mastery duplication. Observatory fixed compile errors. Review both before release; next improve game interaction and validated reward policy. Production individuality deployment 47223257224 succeeded.
 
 - Phase 3.1 new Observatory: app/src/core/d669-observatory.ts and app/src/ui/d669/LearningObservatory.svelte; assessment completion recorded in existing d669StudyV1 state. Review no guided mastery, no unfinished-session replacement, no fabricated history, direct practice routes, mobile readability. Next after green review: interactive Oracle Lens, one small step at a time. a09a6e5 approved; mirror sync complete and Pages run 47223257224 pending at time of edit.

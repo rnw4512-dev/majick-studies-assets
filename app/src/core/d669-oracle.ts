@@ -1,4 +1,4 @@
-import supplemental from '../../content/courses/d669/supplemental-practice.json'
+import supplemental from '../../content/courses/d669/supplemental-practice.json' with { type: 'json' }
 import type {JsonObject,WorkspaceState} from './workspace'
 import {studyFrom,updateStudy} from './d669-study'
 export const oracleCases=supplemental.handsOn
@@ -34,7 +34,7 @@ export function startOracle(state:WorkspaceState,mode:OracleMode){
   if(o.round&&!o.round.complete)throw Error('Finish the saved investigation first.')
   const pool=mode==='classroom'?oracleCases:diagnosisCases
   const count=(id:string)=>o.records.filter(r=>r.mode===mode&&r.id===id).length
-  const last=(id:string)=>o.records.findLastIndex(r=>r.mode===mode&&r.id===id)
+  const last=(id:string)=>{for(let i=o.records.length-1;i>=0;i--){const r=o.records[i];if(r.mode===mode&&r.id===id)return i}return -1}
   const next=[...pool].sort((a,b)=>count(a.id)-count(b.id)||last(a.id)-last(b.id))[0]
   if(!next)throw Error('No investigations available.')
   o.round={mode,id:next.id,scanned:false,choice:null,reflection:'',reviewed:false,complete:false}

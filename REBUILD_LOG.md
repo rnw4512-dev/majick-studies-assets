@@ -2,6 +2,8 @@
 
 ## CURRENT STATE — 2026-12-03
 
+- Claude reviewed 7c901d8 + b0e1105 (Observatory and Oracle Lens), approved feature design and supplied three tested fixes: ES2022-compatible reverse loop instead of findLastIndex, Node ESM JSON import attribute, and browser test save-completion wait before reload. Claude reports local svelte-check 0/0, Vitest 64/64, build OK, Playwright 31/31 and Oracle test three consecutive passes. Applied exactly those fixes; remote CI pending. Do not release until GitHub green and user explicitly confirms this main SHA. No feature, reward, storage or art changes.
+
 - Phase 3.2 initial Oracle Lens: frozen supplied D669 supplemental-practice.json diagnosisCases and handsOn, deterministic rotating cases, optional evidence lens marks guided, teaching response selection, saved written rehearsal and self-check, completion and reload in existing d669StudyV1.oracle. No independent OA mastery or economy reward yet (scenario evidence not mapped to validated question IDs). No new art/dependency. Existing test session remains untouched. Also fixed Observatory compile errors (selectLesson args, const placement), updated regression. New CI/review pending; production individuality release a09a6e5 confirmed successful.
 
 - Phase 3.1: Learning Observatory implemented against existing D669 state: latest independent accuracy, distinct coverage, five section constellations, targeted 10 prioritizing misses/unseen, resume protection, direct linked-topic review, persistent completed 50-question results. Not a WGU pass prediction. Synthetic tests pending. No games, new academic owner or economy changes. Individuality release a09a6e5 approved; production mirror synchronization succeeded, Pages verification pending at time of edit.
@@ -263,3 +265,7 @@ Copied previously verified CC0/CC-BY music and spell assets by existing Git blob
 - Limitations: legacy hue formula has only five nonzero hues; collisions possible among duplicates, distinguish via names/accent. Explicitly identical custom names remain preserved. Unknown species remain unmapped rather than inventing art.
 - Next: confirm live legacy restoration with user, review individuality tests including visual treatment and persistence; then release exact reviewed main SHA via production sync. Do not touch MTSS or enable paid services. Potion effects deferred.
 
+
+## 2026-12-03 — Claude review: Observatory and Oracle Lens regression corrections
+
+- Claude reviewed 7c901d8 + b0e1105 (Observatory and Oracle Lens), approved feature design and supplied three tested fixes: ES2022-compatible reverse loop instead of findLastIndex, Node ESM JSON import attribute, and browser test save-completion wait before reload. Claude reports local svelte-check 0/0, Vitest 64/64, build OK, Playwright 31/31 and Oracle test three consecutive passes. Applied exactly those fixes; remote CI pending. Do not release until GitHub green and user explicitly confirms this main SHA. No feature, reward, storage or art changes.
