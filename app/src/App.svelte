@@ -13,6 +13,7 @@
   import BackupPreview from './ui/BackupPreview.svelte'
   import LegacyImportPreview from './ui/LegacyImportPreview.svelte'
   import StorageCheck from './ui/StorageCheck.svelte'
+  import LearningObservatory from './ui/d669/LearningObservatory.svelte'
   import D669Study from './ui/d669/D669Study.svelte'
   import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
   import type { Workspace } from './core/workspace'
@@ -50,7 +51,7 @@
       studyError = 'Could not open your new study workspace. Check that browser storage is available, then retry.'
     }
   }
-  $effect(() => { if (studying || archive || current === 'sanctuary') untrack(() => void openStudyWorkspace()) })
+  $effect(() => { if (studying || archive || (current === 'sanctuary' || current === 'observatory')) untrack(() => void openStudyWorkspace()) })
   let room = $derived(rooms.find(item => item.id === current) ?? rooms[0])
   onMount(() => {
     magic = installMagic(school)
@@ -110,7 +111,7 @@
         </section>
         {#if current === 'home'}
           <section class="welcome-copy" aria-label="Welcome to Aetheria">
-            <p>Your courses, rewards and Guardians remain in the original application until migration is tested.</p>
+            <p>Bring over your old-app progress in Scholar’s Archive, or begin studying here. Your original application remains untouched.</p>
             <a class="portal" href={roomLink('learn')}>Explore Learning Lab <PortalArrow/></a>
           </section>
           <section aria-labelledby="rooms-heading"><h2 id="rooms-heading" class="section-heading">Explore the Collegium</h2>
@@ -118,6 +119,8 @@
           </section>
         {:else if current === 'sanctuary'}
           {#if workspace && studyStore}<Sanctuary {workspace} store={studyStore} onWorkspace={next=>workspace=next}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Sanctuary…</p>{/if}
+        {:else if current === 'observatory'}
+          {#if workspace && studyStore}<LearningObservatory {workspace} store={studyStore} onWorkspace={next=>workspace=next}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Learning Observatory…</p>{/if}
         {:else if studying}
           {#if workspace && studyStore}
             <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={next => workspace = next} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>

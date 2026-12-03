@@ -5,7 +5,8 @@ import type { JsonObject, WorkspaceState } from './workspace'
 export type StudyMode = 'guided' | 'independent' | 'test'
 type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode }
 type StudySession = { mode: StudyMode; ids: string[]; index: number; choices: string[] }
-type Study = { opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
+export type AssessmentResult = { ids: string[]; choices: string[]; score: number; sectionScores: { correct: number; total: number }[] }
+export type Study = { assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
 const key = 'd669StudyV1'
 const byId = new Map(questions.map(question => [question.id, question]))
 
@@ -63,7 +64,13 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
 
 export function advanceStudy(study: Study) {
   const session = study.session
-  if (session && session.index < session.ids.length && session.choices.length === session.index + 1) session.index++
+  if (session && session.index < session.ids.length && session.choices.length === session.index + 1) {
+    session.index++
+    if(session.mode==='test' && session.index===session.ids.length) {
+      const sectionScores=sections.map((_,i)=>({total:session.ids.filter(id=>byId.get(id)?.section==='Section '+(i+1)).length,correct:session.ids.filter((id,j)=>byId.get(id)?.section==='Section '+(i+1)&&byId.get(id)?.answer===session.choices[j]).length}))
+      ;(study.assessments??=[]).push({ids:[...session.ids],choices:[...session.choices],score:studyScore(session),sectionScores})
+    }
+  }
 }
 
 export function studyScore(session: StudySession) {

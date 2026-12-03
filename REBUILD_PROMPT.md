@@ -1,5 +1,7 @@
 # Aetheria Rebuild — Starting Prompt
 
+**Current instructions:** read the CURRENT STATE section of [REBUILD_LOG.md](REBUILD_LOG.md) and [HANDOFF_LATEST.md](HANDOFF_LATEST.md) first. The historical prompt below is superseded wherever it conflicts with current state. The production mirror is https://rnw4512-dev.github.io/Aetheria/; cloud sync remains deferred.
+
 Saved 2026-11-28. This is how the clean rebuild started.
 
 **How to use:** paste everything inside the box below at the start of every new chat (Claude or ChatGPT), then add one line saying which step you're on, e.g. "We're on Phase 1, step 2." Progress is tracked in `REBUILD_LOG.md`.

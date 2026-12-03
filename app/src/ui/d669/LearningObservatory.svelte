@@ -1,0 +1,66 @@
+<script lang="ts">
+ import type {Workspace,WorkspaceState} from '../../core/workspace'
+ import type {LocalWorkspaceStore} from '../../core/local-workspace'
+ import {readiness,targetedBank,assessmentHistory,missedTopics} from '../../core/d669-observatory'
+ import {studyFrom,updateStudy,startStudy,selectLesson,mistakeBank} from '../../core/d669-study'
+ import {wholeCourseTest} from '../../core/d669-content'
+ import PortalArrow from '../PortalArrow.svelte'
+ import './d669.css'
+ let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
+ let study=$derived(studyFrom(workspace.state.progress))
+ let report=$derived(readiness(study))
+ let history=$derived(assessmentHistory(study))
+ let unfinished=$derived(!!study.session&&study.session.index<study.session.ids.length)
+ let busy=$state(false),message=$state('')
+ async function navigate(edit:(s:WorkspaceState)=>void,destination:string){
+  if(busy||unfinished)return
+  busy=true;message=''
+  try{onWorkspace(await store.update(workspace.localRevision,edit));window.location.hash=destination}
+  catch{const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest);message='Your progress changed or could not be saved. Review the latest checkpoint and try again.'}
+  finally{busy=false}
+ }
+ function practice(index:number){void navigate(s=>updateStudy(s,d=>{const bank=targetedBank(d,index);selectLesson(d,index,0);startStudy(d,'independent',bank)}),'#/study')}
+ function repair(){void navigate(s=>updateStudy(s,d=>startStudy(d,'independent',mistakeBank(d))),'#/study')}
+ function test(){void navigate(s=>updateStudy(s,d=>startStudy(d,'test',wholeCourseTest(d.attempts))),'#/study')}
+ function lesson(index:number,li:number,ti:number){void navigate(s=>updateStudy(s,d=>{selectLesson(d,index,li,ti);d.session=null}),'#/learn')}
+</script>
+<section class="d669-course observatory" aria-label="D669 OA readiness">
+ <div class="d669-glass">
+  <p class="eyebrow">✦ D669 · Early Literacy Methods</p>
+  <h2>Your exam readiness constellation</h2>
+  <p>Practice evidence only — not an official WGU score or passing prediction.</p>
+  <div class="metrics">
+   <div><strong>{report.coverage}%</strong><span>Bank coverage</span><small>{report.attempted} / {report.total} distinct questions</small></div>
+   <div><strong>{report.accuracy===null?'—':report.accuracy+'%'}</strong><span>Latest independent accuracy</span><small>{report.correct} / {report.attempted} attempted</small></div>
+   <div><strong>{report.missed}</strong><span>Mistakes to repair</span><small>Latest independent/test evidence</small></div>
+  </div>
+  {#if unfinished}<p class="next-step">You have an unfinished saved session. Resume it before launching a new activity.</p><a class="portal" href="#/study">Resume saved session <PortalArrow/></a>
+  {:else}<div class="next-step"><h3>Recommended next quest</h3><p>{report.priority.title} — {report.priority.missed?'repair '+report.priority.missed+' missed items':'build independent coverage'}.</p><button class="portal" disabled={busy} onclick={()=>practice(report.priority.index)}>Start targeted practice <PortalArrow/></button></div>
+  <div class="d669-controls"><button class="portal" disabled={busy||!report.missed} onclick={repair}>Repair all mistakes ({report.missed})</button><button class="portal" disabled={busy} onclick={test}>Start 50-question practice test <PortalArrow/></button></div>{/if}
+  {#if message}<p role="alert">{message}</p>{/if}
+ </div>
+ <div class="d669-glass">
+  <h3>Five competency constellations</h3>
+  <p>Each star represents a course section; guided answers do not increase independent accuracy.</p>
+  <div class="constellation" aria-label="Five section coverage indicators">{#each report.cards as c}<div class="star-node"><span class:lit={c.attempted>0} aria-hidden="true">✦</span><small>S{c.index+1}</small><strong>{c.coverage}%</strong></div>{/each}</div>
+  <div class="d669-grid">{#each report.cards as c}
+   <article class="section-card">
+    <h4>{c.title}</h4><p>{c.label}</p>
+    <label>Coverage: {c.attempted}/{c.total}<progress max={Math.max(1,c.total)} value={c.attempted}></progress></label>
+    <p>Accuracy: {c.accuracy===null?'Not assessed':c.accuracy+'%'} · {c.missed} missed · {c.unseen} unseen</p><p>{c.guided} distinct guided correct</p>
+    <button class="portal" disabled={busy||unfinished||!c.total} onclick={()=>practice(c.index)}>Practice section {c.index+1}</button>
+    {@const topics=missedTopics(study,c.index)}
+    {#if topics.length}<details><summary>Review linked missed topics</summary>{#each topics as t}<p><button class="portal" disabled={busy||unfinished} onclick={()=>lesson(c.index,t.lesson,t.topic)}>{t.title} ({t.missed})</button></p>{/each}</details>{/if}
+   </article>
+  {/each}</div>
+ </div>
+ <div class="d669-glass"><h3>Whole-course assessment history</h3>
+ {#if !history.length}<p>No completed 50-question assessment recorded yet.</p>{:else}
+ <p>Recorded practice scores, oldest to newest. Earlier sessions without a saved result are not reconstructed.</p>
+ <div class="score-chart" aria-label="Recent assessment scores">{#each history.slice(-10) as result,i}<div><span>{result.score}/50</span><div class="score-track"><div style:width={(result.score/50*100)+'%'}></div></div><small>Test {Math.max(0,history.length-10)+i+1}</small></div>{/each}</div>
+ <details open><summary>Latest assessment by section</summary>{#each history[history.length-1].sectionScores as score,i}<p>Section {i+1}: {score.correct}/{score.total} correct</p>{/each}</details>
+ {/if}</div>
+</section>
+<style>
+ .eyebrow{color:#e7c78b;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.7rem;margin:1rem 0}.metrics>div,.section-card{border:1px solid #9c805e;border-radius:12px;background:#21152e;padding:.9rem}.metrics strong,.metrics span,.metrics small{display:block}.metrics strong{font:700 2rem Georgia,serif;color:#ffe1a2}.metrics small{color:#e0d4e8}.next-step{border-left:3px solid #e2c17c;padding:.7rem 1rem;margin:1rem 0;background:#3c284e}.constellation{display:flex;justify-content:space-around;gap:.4rem;flex-wrap:wrap;margin:1rem 0;background:radial-gradient(ellipse,#41315e,#1c142d);border-radius:12px;padding:1rem}.star-node{display:grid;text-align:center;gap:.2rem}.star-node span{font-size:2rem;color:#a89ab7}.star-node span.lit{color:#ffe1a2;text-shadow:0 0 12px #e0bf7b}.section-card h4{color:#ffe1a2;margin-top:0}.section-card progress{display:block;width:100%;accent-color:#c2a2ef;margin:.3rem 0}.score-chart{display:grid;gap:.6rem;margin:1rem 0}.score-chart>div{display:grid;grid-template-columns:3rem 1fr 4rem;align-items:center;gap:.6rem}.score-track{height:12px;background:#574567;border-radius:12px;overflow:hidden}.score-track>div{height:100%;background:#d9b977}.observatory button:disabled{opacity:.6}
+</style>

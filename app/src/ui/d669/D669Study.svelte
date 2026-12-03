@@ -119,6 +119,7 @@
     <div class="d669-title"><RoomIcon room={lab ? 'learn' : 'study'}/><h2>D669 · Early Literacy Methods</h2></div>
     <button class="portal" onclick={() => panel = 'home'} disabled={busy}>Course home</button>
     <button class="portal" disabled={busy} onclick={()=>panel='toolkit'}>Study toolkit</button>
+    <a class="portal" href="#/observatory">OA readiness</a>
     <a class="portal" href="#/home">Return to Collegium <PortalArrow/></a>
     {#if session && view !== 'session'}<button class="portal" onclick={() => panel = 'session'} disabled={busy}>Resume {session.mode === 'test' ? 'test' : 'practice'}</button>{/if}
   </div>
@@ -212,6 +213,7 @@
         {:else}
           <h3 tabindex="-1" bind:this={anchor}>{session.mode === 'test' ? 'D669 test score' : 'Practice score'}</h3>
           <p class="d669-score">{studyScore(session)} / {session.ids.length} correct</p>
+          <a class="portal" href="#/observatory">Review OA readiness</a>
           <p>Keep your learning safe. Export a backup after studying.</p>
           <a class="portal" href="#/archive">Export my progress</a>
           <div class="d669-controls">
