@@ -1,0 +1,1 @@
+Exact existing Git blobs copied from current-site/assets/familiars, current-site/sanctuary/assets/evolutions and current-site/pixi-sanctuary/frames/velora. No regeneration, recoloring or substitute art. Existing locked registry and evolution manifest retained. Egg art is not substituted. Dorm asset copied from current-site/assets/guardian-dorm-v1-820.webp.

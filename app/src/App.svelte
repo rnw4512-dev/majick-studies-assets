@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte'
+  import Sanctuary from './ui/Sanctuary.svelte'
   import SchoolAudio from './ui/magic/SchoolAudio.svelte'
   import RoomScene from './ui/magic/RoomScene.svelte'
   import { installMagic } from './ui/magic/interaction'
@@ -48,7 +49,7 @@
       studyError = 'Could not open your new study workspace. Check that browser storage is available, then retry.'
     }
   }
-  $effect(() => { if (studying || archive) untrack(() => void openStudyWorkspace()) })
+  $effect(() => { if (studying || archive || current === 'sanctuary') untrack(() => void openStudyWorkspace()) })
   let room = $derived(rooms.find(item => item.id === current) ?? rooms[0])
   onMount(() => {
     magic = installMagic(school)
@@ -82,7 +83,6 @@
     {:else}<span class="preview-label">Foundation preview</span>{/if}
     <a class="portal" href="#/archive">Scholar’s Archive</a>
     <button class="motion-toggle" aria-label={'Reduce motion: ' + (motion ? 'Off' : 'On')} aria-pressed={!motion} onclick={() => motion = !motion}><span aria-hidden="true" class="motion-long">Reduce motion: {motion ? 'Off' : 'On'}</span><span aria-hidden="true" class="motion-short">Motion {motion ? 'on' : 'off'}</span></button>
-    <SchoolAudio room={current} {rewardCue}/>
     <button class="nav-toggle" aria-label="School rooms" aria-expanded={menuOpen} aria-controls="room-links" onclick={() => menuOpen = !menuOpen}>Rooms <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
   </header>
   <div class="school-layout">
@@ -115,6 +115,8 @@
           <section aria-labelledby="rooms-heading"><h2 id="rooms-heading" class="section-heading">Explore the Collegium</h2>
             <div class="room-grid">{#each rooms.slice(1) as item}<a class="room-card" href={roomLink(item.id)}><RoomIcon room={item.id}/><span><strong>{item.name}</strong><small>{item.description}</small></span><PortalArrow/></a>{/each}</div>
           </section>
+        {:else if current === 'sanctuary'}
+          {#if workspace && studyStore}<Sanctuary {workspace} store={studyStore} onWorkspace={next=>workspace=next}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Sanctuary…</p>{/if}
         {:else if studying}
           {#if workspace && studyStore}
             <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={next => workspace = next} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>
@@ -127,6 +129,7 @@
           <section class="room-intro"  aria-labelledby="stage-heading"><h2 id="stage-heading">Room foundation</h2><p>{room.description} The learning activities and saved progression have not yet been migrated.</p><a class="portal" href={roomLink('home')}>Return to Collegium <PortalArrow/></a></section>
         {/if}
       {/if}
+      <SchoolAudio room={current} {rewardCue}/>
       <aside class="notice"><strong>Your existing learning is protected.</strong> D669 study saves to the new workspace on this device. Legacy progress remains in the original application. <a href="#/archive">Export your progress after studying</a>. <a href="#/storage-check">Storage safety check</a>. <a href="#/backup-preview">Backup practice</a>. <a href="#/import-preview">Legacy import practice</a>. <a href="https://rnw4512-dev.github.io/majick-studies-assets/current-site/">Open the existing application</a>. <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>. <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.</aside>
     </main>
   </div>
