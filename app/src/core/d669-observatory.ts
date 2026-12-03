@@ -2,8 +2,6 @@ import {questions,sections,assessmentEligible,sectionPractice,type D669Question}
 import {masterySummary,sectionProgress,studyScore,type Study,type AssessmentResult} from './d669-study'
 const byId=new Map(questions.map(q=>[q.id,q]))
 export function readiness(study:Study){
- const latest=new Map<string,boolean>()
- for(const a of study.attempts)if(a.mode!=='guided'&&byId.has(a.question)&&assessmentEligible(byId.get(a.question)!))latest.set(a.question,a.correct)
  const cards=sections.map((section,index)=>{
   const m=masterySummary(study,index),unseen=m.total-m.attempted
   const accuracy=m.attempted?Math.round(100*m.correct/m.attempted):null

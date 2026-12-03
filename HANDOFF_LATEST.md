@@ -2,6 +2,8 @@
 
 ## CURRENT STATE — 2026-12-03
 
+- Oracle Lens initial implementation: review app/src/core/d669-oracle.ts, app/src/ui/d669/OracleLens.svelte, D669 study type and Game Realm route, synthetic tests. Supplied scenarios remain ungraded rehearsal, optional clue tracked, response self-check not machine-graded. No reward or mastery duplication. Observatory fixed compile errors. Review both before release; next improve game interaction and validated reward policy. Production individuality deployment 47223257224 succeeded.
+
 - Phase 3.1 new Observatory: app/src/core/d669-observatory.ts and app/src/ui/d669/LearningObservatory.svelte; assessment completion recorded in existing d669StudyV1 state. Review no guided mastery, no unfinished-session replacement, no fabricated history, direct practice routes, mobile readability. Next after green review: interactive Oracle Lens, one small step at a time. a09a6e5 approved; mirror sync complete and Pages run 47223257224 pending at time of edit.
 
 - Rebuild source: app/ on main; current-site/ frozen legacy reference. Production mirror: rnw4512-dev/Aetheria, https://rnw4512-dev.github.io/Aetheria/. Approved source 73b26b8, production e353789 (Pages run 47219935392 successful). Git-native sync copied exact blobs, excluding only frozen-source test; root browser suite retained.

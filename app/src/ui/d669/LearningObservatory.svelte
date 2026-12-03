@@ -19,7 +19,7 @@
   catch{const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest);message='Your progress changed or could not be saved. Review the latest checkpoint and try again.'}
   finally{busy=false}
  }
- function practice(index:number){void navigate(s=>updateStudy(s,d=>{const bank=targetedBank(d,index);selectLesson(d,index,0);startStudy(d,'independent',bank)}),'#/study')}
+ function practice(index:number){void navigate(s=>updateStudy(s,d=>{const bank=targetedBank(d,index);selectLesson(d,index,0,0);startStudy(d,'independent',bank)}),'#/study')}
  function repair(){void navigate(s=>updateStudy(s,d=>startStudy(d,'independent',mistakeBank(d))),'#/study')}
  function test(){void navigate(s=>updateStudy(s,d=>startStudy(d,'test',wholeCourseTest(d.attempts))),'#/study')}
  function lesson(index:number,li:number,ti:number){void navigate(s=>updateStudy(s,d=>{selectLesson(d,index,li,ti);d.session=null}),'#/learn')}
@@ -44,16 +44,17 @@
   <p>Each star represents a course section; guided answers do not increase independent accuracy.</p>
   <div class="constellation" aria-label="Five section coverage indicators">{#each report.cards as c}<div class="star-node"><span class:lit={c.attempted>0} aria-hidden="true">✦</span><small>S{c.index+1}</small><strong>{c.coverage}%</strong></div>{/each}</div>
   <div class="d669-grid">{#each report.cards as c}
+   {@const topics=missedTopics(study,c.index)}
    <article class="section-card">
     <h4>{c.title}</h4><p>{c.label}</p>
-    <label>Coverage: {c.attempted}/{c.total}<progress max={Math.max(1,c.total)} value={c.attempted}></progress></label>
+    <label>Coverage: {c.attempted}/{c.total}<progress aria-label={c.title+' coverage'} max={Math.max(1,c.total)} value={c.attempted}></progress></label>
     <p>Accuracy: {c.accuracy===null?'Not assessed':c.accuracy+'%'} · {c.missed} missed · {c.unseen} unseen</p><p>{c.guided} distinct guided correct</p>
     <button class="portal" disabled={busy||unfinished||!c.total} onclick={()=>practice(c.index)}>Practice section {c.index+1}</button>
-    {@const topics=missedTopics(study,c.index)}
     {#if topics.length}<details><summary>Review linked missed topics</summary>{#each topics as t}<p><button class="portal" disabled={busy||unfinished} onclick={()=>lesson(c.index,t.lesson,t.topic)}>{t.title} ({t.missed})</button></p>{/each}</details>{/if}
    </article>
   {/each}</div>
  </div>
+ <div class="d669-glass"><h3>Oracle Lens investigations</h3><p>Rehearse classroom decisions in a guided investigation without overwriting your saved test.</p><a class="portal" href="#/games">Enter Oracle Lens <PortalArrow/></a></div>
  <div class="d669-glass"><h3>Whole-course assessment history</h3>
  {#if !history.length}<p>No completed 50-question assessment recorded yet.</p>{:else}
  <p>Recorded practice scores, oldest to newest. Earlier sessions without a saved result are not reconstructed.</p>

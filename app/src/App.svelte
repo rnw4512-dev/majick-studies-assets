@@ -13,6 +13,7 @@
   import BackupPreview from './ui/BackupPreview.svelte'
   import LegacyImportPreview from './ui/LegacyImportPreview.svelte'
   import StorageCheck from './ui/StorageCheck.svelte'
+  import OracleLens from './ui/d669/OracleLens.svelte'
   import LearningObservatory from './ui/d669/LearningObservatory.svelte'
   import D669Study from './ui/d669/D669Study.svelte'
   import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
@@ -51,7 +52,7 @@
       studyError = 'Could not open your new study workspace. Check that browser storage is available, then retry.'
     }
   }
-  $effect(() => { if (studying || archive || (current === 'sanctuary' || current === 'observatory')) untrack(() => void openStudyWorkspace()) })
+  $effect(() => { if (studying || archive || (current === 'sanctuary' || current === 'observatory' || current === 'games')) untrack(() => void openStudyWorkspace()) })
   let room = $derived(rooms.find(item => item.id === current) ?? rooms[0])
   onMount(() => {
     magic = installMagic(school)
@@ -119,6 +120,8 @@
           </section>
         {:else if current === 'sanctuary'}
           {#if workspace && studyStore}<Sanctuary {workspace} store={studyStore} onWorkspace={next=>workspace=next}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Sanctuary…</p>{/if}
+        {:else if current === 'games'}
+          {#if workspace && studyStore}<OracleLens {workspace} store={studyStore} onWorkspace={next=>workspace=next} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Oracle Lens…</p>{/if}
         {:else if current === 'observatory'}
           {#if workspace && studyStore}<LearningObservatory {workspace} store={studyStore} onWorkspace={next=>workspace=next}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Learning Observatory…</p>{/if}
         {:else if studying}

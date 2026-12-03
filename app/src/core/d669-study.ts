@@ -1,3 +1,4 @@
+import type { OracleState } from './d669-oracle'
 import { growFromStudy, growFromEffort } from './sanctuary'
 import { assessmentEligible, questions, sections, type D669Question } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
@@ -6,7 +7,7 @@ export type StudyMode = 'guided' | 'independent' | 'test'
 type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode }
 type StudySession = { mode: StudyMode; ids: string[]; index: number; choices: string[] }
 export type AssessmentResult = { ids: string[]; choices: string[]; score: number; sectionScores: { correct: number; total: number }[] }
-export type Study = { assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
+export type Study = { oracle?: OracleState; assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
 const key = 'd669StudyV1'
 const byId = new Map(questions.map(question => [question.id, question]))
 

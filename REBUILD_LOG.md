@@ -2,6 +2,8 @@
 
 ## CURRENT STATE — 2026-12-03
 
+- Phase 3.2 initial Oracle Lens: frozen supplied D669 supplemental-practice.json diagnosisCases and handsOn, deterministic rotating cases, optional evidence lens marks guided, teaching response selection, saved written rehearsal and self-check, completion and reload in existing d669StudyV1.oracle. No independent OA mastery or economy reward yet (scenario evidence not mapped to validated question IDs). No new art/dependency. Existing test session remains untouched. Also fixed Observatory compile errors (selectLesson args, const placement), updated regression. New CI/review pending; production individuality release a09a6e5 confirmed successful.
+
 - Phase 3.1: Learning Observatory implemented against existing D669 state: latest independent accuracy, distinct coverage, five section constellations, targeted 10 prioritizing misses/unseen, resume protection, direct linked-topic review, persistent completed 50-question results. Not a WGU pass prediction. Synthetic tests pending. No games, new academic owner or economy changes. Individuality release a09a6e5 approved; production mirror synchronization succeeded, Pages verification pending at time of edit.
 
 - Rebuild source: app/ on main; current-site/ frozen legacy reference. Production mirror: rnw4512-dev/Aetheria, https://rnw4512-dev.github.io/Aetheria/. Approved source 73b26b8, production e353789 (Pages run 47219935392 successful). Git-native sync copied exact blobs, excluding only frozen-source test; root browser suite retained.
