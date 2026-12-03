@@ -1,10 +1,11 @@
+import { guardianPresentation, normalizeGuardianIdentities, resolveGuardianType } from './guardian-identity'
 import type { Json, JsonObject, WorkspaceState } from './workspace'
 export const object = (v: Json | undefined): JsonObject => v && typeof v === 'object' && !Array.isArray(v) ? v : {}
 const identities: Record<string,string> = {luna:'velora',ember:'cascade',nova:'solstice',mallow:'aurelia',velora:'velora',cascade:'cascade',solstice:'solstice',aurelia:'aurelia',vesper:'vesper',briar:'briar',prism:'prism',rook:'rook',zephyr:'zephyr',solara:'solara'}
 export const stages = ['New Bond','Apprentice','Guardian','Ascendant','Celestial'] as const
 export function guardianView(id:string, raw:Json){
  const p=object(raw), f=object(p.familiar)
- const canon=identities[String(p.type??p.guardianType??'').toLowerCase()]
+ const presentation=guardianPresentation(id,p), canon=presentation.canon
  const saved=stages.findIndex(s=>s.toLowerCase()===String(f.seenStage??'').toLowerCase())
  const xp=amount(p.studyXP)
  const level=typeof p.studyXP==='number' ? Math.min(50,1+Math.floor(xp/40)) : typeof p.level==='number'&&p.level>=1 ? Math.min(50,Math.floor(p.level)) : undefined
@@ -12,7 +13,7 @@ export function guardianView(id:string, raw:Json){
  const derived=level===undefined?-1:level>=12?4:level>=8?3:level>=5?2:level>=3?1:0
  const stage=stages[Math.max(saved,derived)] 
  const slug=stage?.toLowerCase().replaceAll(' ','-')
- return {id,name:String(p.name??id),canon,stage,slug,level,levelProgress,bond:Number(p.bond??0),xp:Number(p.studyXP??0),accessory:typeof p.accessory==='string'?p.accessory:'',memories:Array.isArray(f.memories)?f.memories.map(object):[],motion:!!canon&&['velora','cascade','solstice','aurelia'].includes(canon)&&!!slug}
+ return {id,...presentation,stage,slug,level,levelProgress,bond:Number(p.bond??0),xp:Number(p.studyXP??0),accessory:typeof p.accessory==='string'?p.accessory:'',memories:Array.isArray(f.memories)?f.memories.map(object):[],motion:!!canon&&['velora','cascade','solstice','aurelia'].includes(canon)&&!!slug}
 }
 export function activeGuardian(state:WorkspaceState){
  const old=object(object(object(state.extensions.legacyImportV1).fields).legacy)
@@ -41,7 +42,7 @@ export function growFromStudy(state:WorkspaceState,hard:boolean){
   const bond=id===active?(hard?4:3):1
   p.bond=amount(p.bond)+bond
   p.lastGain=gain
-  if(id===active)messages.push(String(p.name??'Guardian')+' +'+gain+' study XP · +'+bond+' bond')
+  if(id===active)messages.push(guardianPresentation(id,p).name+' +'+gain+' study XP · +'+bond+' bond')
  }
  const id=focusEgg(state)
  if(id){const e=object(state.eggs[id]),goal=amount(e.goal),before=amount(e.progress)
@@ -51,14 +52,16 @@ export function growFromStudy(state:WorkspaceState,hard:boolean){
 }
 export function hatchGuardian(state:WorkspaceState,id:string){
  const raw=state.eggs[id];if(!raw||!eggReady(raw))throw Error('This egg is not ready.')
- const egg=object(raw),type=String(egg.type??''),canon=identities[type.toLowerCase()]
+ const egg=object(raw),type=String(egg.type??''),canon=identities[resolveGuardianType(egg)??'']
  if(!canon)throw Error('Approved Guardian identity is unavailable.')
  const completed=object(state.sanctuary.completedHatches)
  const prior=object(object(object(object(state.extensions.legacyImportV1).fields).majickAccount).guardianIncubator)
  if(Object.hasOwn(completed,id)||Object.hasOwn(object(prior.completed),id)||Object.values(state.guardians).some(p=>object(p).sourceEggId===id))throw Error('This egg already has a Guardian.')
  const petId='hatch:'+id
  if(Object.hasOwn(state.guardians,petId))throw Error('Guardian ID already exists.')
+ normalizeGuardianIdentities(state)
  state.guardians[petId]={id:petId,type,name:canon[0].toUpperCase()+canon.slice(1),level:1,bond:0,studyXP:0,totalStudyXP:0,hatched:true,sourceEggId:id,familiar:{seenStage:'New Bond'}}
+ normalizeGuardianIdentities(state)
  completed[id]=petId;state.sanctuary.completedHatches=completed
  delete state.eggs[id];state.sanctuary.focusEggId=Object.keys(state.eggs)[0]??null
  selectGuardian(state,petId)
@@ -83,7 +86,7 @@ export function growFromEffort(state:WorkspaceState){
   const gain=id===active?3:1
   p.studyXP=amount(p.studyXP)+gain
   p.totalStudyXP=Math.max(amount(p.totalStudyXP),amount(p.studyXP))
-  if(id===active){p.bond=amount(p.bond)+1;messages.push(String(p.name??'Guardian')+' +3 study XP · +1 bond for effort. Review the explanation and try again.')}
+  if(id===active){p.bond=amount(p.bond)+1;messages.push(guardianPresentation(id,p).name+' +3 study XP · +1 bond for effort. Review the explanation and try again.')}
   p.lastGain=gain
  }
  state.sanctuary.lastStudyGrowth=messages

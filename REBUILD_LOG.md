@@ -1,5 +1,13 @@
 # Aetheria | Moonlit Collegium — shared rebuild log
 
+## CURRENT STATE — 2026-12-03
+
+- Rebuild source: app/ on main; current-site/ frozen legacy reference. Production mirror: rnw4512-dev/Aetheria, https://rnw4512-dev.github.io/Aetheria/. Approved source 73b26b8, production e353789 (Pages run 47219935392 successful). Git-native sync copied exact blobs, excluding only frozen-source test; root browser suite retained.
+- 53507be: approved Guardian roster, exact art, motion previews, focus, memories and egg records. 737828e: first-correct Guardian growth, focused moonlight, explicit duplicate-safe hatch, affection cooldown. b345fc9 + 73b26b8: XP-derived evolution, bounded first independent miss rewards, PR #308 comparison/owner-bound Archive restore and D669 mapping. Claude approved; source 55 unit/29 browser tests passed. Real files not inspected or restored here.
+- Current change: deterministic persisted Guardian individuality, ported from frozen guardian-registry.js. Canonical default names are not custom names; variant index, legacy FNV-1a hue, accent and personality assigned once; custom names preserved; names beyond five receive numerals. Import, restore, initialization and hatching share the same normalization; Sanctuary and study presentation consume saved metadata. No artwork/reward changes. Synthetic tests added; CI and Claude review pending. Do not release until approved.
+- Limitations: legacy hue formula has only five nonzero hues; collisions possible among duplicates, distinguish via names/accent. Explicitly identical custom names remain preserved. Unknown species remain unmapped rather than inventing art.
+- Next: confirm live legacy restoration with user, review individuality tests including visual treatment and persistence; then release exact reviewed main SHA via production sync. Do not touch MTSS or enable paid services. Potion effects deferred.
+
 ## 2026-11-28 — Phase 1, Step 0: safety boundary and shared plan
 
 Status: planning checkpoint only. No new app scaffold yet. No current-site changes in this session. Existing app remains the production application; no switchover authorized.
@@ -242,3 +250,12 @@ Exposed the existing glossary, activity packs, teaching scenarios, source docume
 ## Immersion return
 
 Copied previously verified CC0/CC-BY music and spell assets by existing Git blob identity, retained credits, added opt-in room-following music, single looping player, volume and spell-sound controls, hidden-tab pause and inline actual reward deltas. No economy changes or personal data committed. Chest audio and arcane art staged for future feature integration; no claim that chest opening is implemented.
+
+## 2026-12-03 — Sanctuary, migration and persistent identity
+
+- Rebuild source: app/ on main; current-site/ frozen legacy reference. Production mirror: rnw4512-dev/Aetheria, https://rnw4512-dev.github.io/Aetheria/. Approved source 73b26b8, production e353789 (Pages run 47219935392 successful). Git-native sync copied exact blobs, excluding only frozen-source test; root browser suite retained.
+- 53507be: approved Guardian roster, exact art, motion previews, focus, memories and egg records. 737828e: first-correct Guardian growth, focused moonlight, explicit duplicate-safe hatch, affection cooldown. b345fc9 + 73b26b8: XP-derived evolution, bounded first independent miss rewards, PR #308 comparison/owner-bound Archive restore and D669 mapping. Claude approved; source 55 unit/29 browser tests passed. Real files not inspected or restored here.
+- Current change: deterministic persisted Guardian individuality, ported from frozen guardian-registry.js. Canonical default names are not custom names; variant index, legacy FNV-1a hue, accent and personality assigned once; custom names preserved; names beyond five receive numerals. Import, restore, initialization and hatching share the same normalization; Sanctuary and study presentation consume saved metadata. No artwork/reward changes. Synthetic tests added; CI and Claude review pending. Do not release until approved.
+- Limitations: legacy hue formula has only five nonzero hues; collisions possible among duplicates, distinguish via names/accent. Explicitly identical custom names remain preserved. Unknown species remain unmapped rather than inventing art.
+- Next: confirm live legacy restoration with user, review individuality tests including visual treatment and persistence; then release exact reviewed main SHA via production sync. Do not touch MTSS or enable paid services. Potion effects deferred.
+

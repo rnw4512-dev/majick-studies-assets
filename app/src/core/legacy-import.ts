@@ -1,3 +1,4 @@
+import { normalizeGuardianIdentities } from './guardian-identity'
 import { mapD669Legacy } from './legacy-d669'
 import type { LocalWorkspaceStore } from './local-workspace'
 import { BackupSizeError, exportBackup, restoreBackup } from './workspace-backup'
@@ -141,6 +142,7 @@ function mapCandidate(raw: string, aux: JsonObject, standalone: JsonObject, dest
   workspace.state.eggs = mapRoster(world?.eggs)
   workspace.state.extensions.legacyImportV1 = { fields, auxiliary: aux, standalone }
   mapD669Legacy(workspace.state)
+  normalizeGuardianIdentities(workspace.state)
   return validateWorkspace(workspace, destination.owner)
 }
 

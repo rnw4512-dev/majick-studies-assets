@@ -122,7 +122,7 @@
     <a class="portal" href="#/home">Return to Collegium <PortalArrow/></a>
     {#if session && view !== 'session'}<button class="portal" onclick={() => panel = 'session'} disabled={busy}>Resume {session.mode === 'test' ? 'test' : 'practice'}</button>{/if}
   </div>
-  {#if companion || incubation}<details class="d669-glass"><summary>{companion ? 'Studying with '+companion.name : 'Celestial incubator'}{incubation ? ' · '+String(incubation.progress??0)+'/'+String(incubation.goal??0)+' moonlight' : ''}</summary>{#if companion}<p>{companion.stage??'Guardian'} · {companion.xp} study XP · {companion.bond} bond</p>{/if}<a href="#/sanctuary">Visit Celestial Sanctuary</a></details>{/if}
+  {#if companion || incubation}<details class="d669-glass"><summary>{companion ? 'Studying with '+companion.name : 'Celestial incubator'}{incubation ? ' · '+String(incubation.progress??0)+'/'+String(incubation.goal??0)+' moonlight' : ''}</summary>{#if companion}{#if companion.canon}<img alt={companion.name} width="64" height="64" style:object-fit="contain" style:filter={'hue-rotate('+companion.hue+'deg)'} src={import.meta.env.BASE_URL+'assets/guardians/'+(companion.slug?'evolution_stages/'+companion.canon+'-'+companion.slug+'.webp':'canon/'+companion.canon+'-guardian.webp')}/>{/if}<p style:color={companion.accent}>{companion.name} · {companion.stage??'Guardian'} · {companion.xp} study XP · {companion.bond} bond</p>{/if}<a href="#/sanctuary">Visit Celestial Sanctuary</a></details>{/if}
   {#if issue}<p class="d669-glass" role="alert">{issue}</p>{/if}
   {#if view === 'home'}
     <div class="d669-glass">

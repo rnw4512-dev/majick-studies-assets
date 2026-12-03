@@ -1,3 +1,22 @@
+# Aetheria rebuild — current handoff for Claude and ChatGPT
+
+## CURRENT STATE — 2026-12-03
+
+- Rebuild source: app/ on main; current-site/ frozen legacy reference. Production mirror: rnw4512-dev/Aetheria, https://rnw4512-dev.github.io/Aetheria/. Approved source 73b26b8, production e353789 (Pages run 47219935392 successful). Git-native sync copied exact blobs, excluding only frozen-source test; root browser suite retained.
+- 53507be: approved Guardian roster, exact art, motion previews, focus, memories and egg records. 737828e: first-correct Guardian growth, focused moonlight, explicit duplicate-safe hatch, affection cooldown. b345fc9 + 73b26b8: XP-derived evolution, bounded first independent miss rewards, PR #308 comparison/owner-bound Archive restore and D669 mapping. Claude approved; source 55 unit/29 browser tests passed. Real files not inspected or restored here.
+- Current change: deterministic persisted Guardian individuality, ported from frozen guardian-registry.js. Canonical default names are not custom names; variant index, legacy FNV-1a hue, accent and personality assigned once; custom names preserved; names beyond five receive numerals. Import, restore, initialization and hatching share the same normalization; Sanctuary and study presentation consume saved metadata. No artwork/reward changes. Synthetic tests added; CI and Claude review pending. Do not release until approved.
+- Limitations: legacy hue formula has only five nonzero hues; collisions possible among duplicates, distinguish via names/accent. Explicitly identical custom names remain preserved. Unknown species remain unmapped rather than inventing art.
+- Next: confirm live legacy restoration with user, review individuality tests including visual treatment and persistence; then release exact reviewed main SHA via production sync. Do not touch MTSS or enable paid services. Potion effects deferred.
+
+### Review checklist
+
+- Inspect app/src/core/guardian-identity.ts, sanctuary.ts, local-workspace.ts, legacy-import.ts and workspace-backup.ts. Registry data copied verbatim from current-site/guardian-registry.js. Verify numeric-ID order from legacy roster, existing custom names, repeated imports, old-format restore, hatch and reload. Confirm no reward or art changes. Check rendered filters and name consistency in Sanctuary and study feedback.
+- Review app/tests/guardian-identity.test.ts and run npm run check, npm test, npm run build, npm run test:browser from app/. Synthetic fixtures only. Release after green CI and Claude approval, with UPSTREAM_COMMIT exact main SHA and tracked file match. The sync workflow is currently pinned to 73b26b8; update its APPROVED value only after review.
+
+---
+
+Historical handoff below (legacy application, not current rebuild instructions).
+
 # Aetheria handoff for regular ChatGPT
 
 Continue the existing Majick Studies project in `rnw4512-dev/majick-studies-assets`. The production app is Aetheria, served by GitHub Pages from the canonical `current-site/` source. Read this handoff and the repository's existing release and recovery guidance before editing.

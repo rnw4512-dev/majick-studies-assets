@@ -1,3 +1,4 @@
+import { normalizeGuardianIdentities } from './guardian-identity'
 import { validateWorkspace, WorkspaceError, type Workspace } from './workspace'
 import type { LocalWorkspaceStore } from './local-workspace'
 export const BACKUP_FORMAT = 'aetheria-workspace-backup'
@@ -21,7 +22,9 @@ export function parseBackup(text: string, owner: string): Workspace {
   const record = value as Record<string,unknown>
   if (record.format !== BACKUP_FORMAT || record.version !== 1 ||
       typeof record.exportedAt !== 'string' || !Number.isFinite(Date.parse(record.exportedAt))) throw new WorkspaceError('invalid','Unsupported backup format')
-  return validateWorkspace(record.workspace, owner)
+  const workspace=validateWorkspace(record.workspace,owner)
+  normalizeGuardianIdentities(workspace.state)
+  return workspace
 }
 export function backupSummary(workspace: Workspace) {
   const s = workspace.state

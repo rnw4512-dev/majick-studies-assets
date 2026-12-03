@@ -1,3 +1,4 @@
+import { normalizeGuardianIdentities } from './guardian-identity'
 import { assertOwner, newWorkspace, validateWorkspace, WorkspaceError, type Workspace, type WorkspaceState } from './workspace'
 
 // Backend must compare and replace atomically (including across tabs).
@@ -106,7 +107,11 @@ export class LocalWorkspaceStore {
   }
   async initialize(): Promise<Workspace> {
     const existing = await this.read()
-    if (existing) return existing
+    if (existing) {
+      const draft=structuredClone(existing.state)
+      if(!normalizeGuardianIdentities(draft))return existing
+      return this.update(existing.localRevision, state=>{state.guardians=draft.guardians})
+    }
     const next = newWorkspace(this.owner, this.now())
     try { await this.backend.compareAndSwap(this.owner, null, next); return next }
     catch (error) {
@@ -124,6 +129,7 @@ export class LocalWorkspaceStore {
     if (!current || current.localRevision !== expected) throw conflict()
     const next = structuredClone(current)
     edit(next.state)
+    normalizeGuardianIdentities(next.state)
     next.localRevision++
     next.updatedAt = this.now()
     const validated = validateWorkspace(next, this.owner)
