@@ -1,7 +1,7 @@
 <script lang="ts">
  import type { Workspace, WorkspaceState } from '../core/workspace'
  import type { LocalWorkspaceStore } from '../core/local-workspace'
- import { activeGuardian, focusEgg, guardianView, object, selectGuardian, selectEgg } from '../core/sanctuary'
+ import { activeGuardian, focusEgg, guardianView, object, selectGuardian, selectEgg, eggReady, hatchGuardian, careAffection } from '../core/sanctuary'
  let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
  const base=import.meta.env.BASE_URL+'assets/guardians/'
  let roster=$derived(Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)))
@@ -30,15 +30,16 @@
   </div>
   <div><h3>{selected.name}</h3><p>{selected.stage??'Saved stage unavailable'} · {selected.bond} bond · {selected.xp} study XP</p>{#if selected.accessory}<p>Accessory: {selected.accessory}</p>{/if}
   {#if selected.motion}<div class="care-controls">{#each ['portrait','walk','play','sleep'] as a}<button class="portal" aria-pressed={action===a} onclick={()=>action=a as typeof action}>{a}</button>{/each}</div><small>Approved action artwork previews; no rewards or care needs changed.</small>{/if}
+  <button class="portal" disabled={busy} onclick={()=>{if(selected)void change(s=>careAffection(s,selected!.id,Date.now()))}}>Give affection</button><small>Affection strengthens bond once per ten minutes; no study XP is awarded.</small>
   <details><summary>Guardian memories ({selected.memories.length})</summary><ul>{#each selected.memories as memory}<li>{String(memory.text??'')}</li>{/each}</ul></details></div>
  </div>
  <div class="guardian-roster">{#each roster as pet (pet.id)}<button class="portal" aria-pressed={active===pet.id} disabled={busy} onclick={()=>choose(pet.id)}>{#if pet.canon}<img loading="lazy" alt="" src={base+(pet.slug?'evolution_stages/'+pet.canon+'-'+pet.slug+'.webp':'canon/'+pet.canon+'-guardian.webp')}/>{/if}<strong>{pet.name}</strong><small>{pet.stage??'Stage unverified'}</small></button>{/each}</div>
  {:else}<p>No Guardians in this workspace yet. Import your converted backup through Scholar’s Archive.</p>{/if}
  <h2>Celestial incubator</h2>
- <p>Choose which saved egg to focus on. Incubation and hatching rewards are not yet enabled in this release.</p>
+ <p>Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
  {#each Object.entries(workspace.state.eggs) as [id,value] (id)}
  {@const egg=object(value)}
- <article class="egg-record"><h3>{String(egg.type??'Guardian')} egg</h3><p>{Number(egg.progress??0)} / {Number(egg.goal??0)} moonlight</p><progress max={Math.max(1,Number(egg.goal??1))} value={Number(egg.progress??0)}></progress><button class="portal" disabled={busy} aria-pressed={eggFocus===id} onclick={()=>change(s=>selectEgg(s,id))}>{eggFocus===id?'Focused egg':'Focus this egg'}</button></article>
+ <article class="egg-record"><h3>{String(egg.type??'Guardian')} egg</h3><p>{Number(egg.progress??0)} / {Number(egg.goal??0)} moonlight</p><progress max={Math.max(1,Number(egg.goal??1))} value={Number(egg.progress??0)}></progress><button class="portal" disabled={busy} aria-pressed={eggFocus===id} onclick={()=>change(s=>selectEgg(s,id))}>{eggFocus===id?'Focused egg':'Focus this egg'}</button>{#if eggReady(value)}<button class="portal" disabled={busy} onclick={()=>change(s=>hatchGuardian(s,id))}>Reveal Guardian</button>{/if}</article>
  {/each}
  <p role="status">{status}</p>
 </section>

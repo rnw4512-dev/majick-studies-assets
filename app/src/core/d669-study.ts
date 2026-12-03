@@ -1,3 +1,4 @@
+import { growFromStudy } from './sanctuary'
 import { assessmentEligible, questions, sections, type D669Question } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
 
@@ -40,6 +41,7 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
     const question = session && studyQuestion(session)
     if (!session || !question || session.choices.length !== session.index || !question.options.includes(choice)) return
     const correct = question.answer === choice
+    state.sanctuary.lastStudyGrowth = []
     session.choices.push(choice)
     study.attempts.push({ question: question.id, chosen: choice, correct, mode: session.mode })
 
@@ -49,6 +51,7 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
       state.rewards.receipts[receipt] = true
       state.rewards.xp += 10
       state.rewards.crystals += 1
+      growFromStudy(state, (question.difficulty ?? 3) >= 4)
     }
   })
 }

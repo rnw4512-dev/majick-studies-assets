@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { activeGuardian, guardianView, focusEgg, object } from '../../core/sanctuary'
   import { tick } from 'svelte'
   import {
     adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, sourceLink, topicPractice, wholeCourseTest
@@ -24,6 +25,9 @@
 
   let panel = $state<'home' | 'lesson' | 'session' | 'toolkit' | undefined>()
   let rewardNotice = $state('')
+  let growthNotice = $state<string[]>([])
+  let companion = $derived.by(() => { const id = activeGuardian(workspace.state); return id ? guardianView(id,workspace.state.guardians[id]) : undefined })
+  let incubation = $derived.by(() => { const id = focusEgg(workspace.state); return id ? object(workspace.state.eggs[id]) : undefined })
   let busy = $state(false)
   let issue = $state('')
   let anchor = $state<HTMLElement>()
@@ -88,10 +92,12 @@
     const beforeXp = workspace.state.rewards.xp
     const beforeCrystals = workspace.state.rewards.crystals
     rewardNotice = ''
+    growthNotice = []
     if (await change(state => submitAnswer(state, choice))) {
       const xp = workspace.state.rewards.xp - beforeXp
       const crystals = workspace.state.rewards.crystals - beforeCrystals
       if (xp > 0 || crystals > 0) rewardNotice = '+' + xp + ' XP · +' + crystals + ' crystals'
+      if (xp > 0) { const growth = workspace.state.sanctuary.lastStudyGrowth; if (Array.isArray(growth)) growthNotice = growth.filter((x): x is string => typeof x === 'string') }
       await tick()
       feedback?.focus()
       if (correct) onCorrect(feedback)
@@ -100,6 +106,7 @@
 
   async function next() {
     rewardNotice = ''
+    growthNotice = []
     if (await change(state => updateStudy(state, advanceStudy))) {
       await tick()
       anchor?.focus()
@@ -115,6 +122,7 @@
     <a class="portal" href="#/home">Return to Collegium <PortalArrow/></a>
     {#if session && view !== 'session'}<button class="portal" onclick={() => panel = 'session'} disabled={busy}>Resume {session.mode === 'test' ? 'test' : 'practice'}</button>{/if}
   </div>
+  {#if companion || incubation}<details class="d669-glass"><summary>{companion ? 'Studying with '+companion.name : 'Celestial incubator'}{incubation ? ' · '+String(incubation.progress??0)+'/'+String(incubation.goal??0)+' moonlight' : ''}</summary>{#if companion}<p>{companion.stage??'Guardian'} · {companion.xp} study XP · {companion.bond} bond</p>{/if}<a href="#/sanctuary">Visit Celestial Sanctuary</a></details>{/if}
   {#if issue}<p class="d669-glass" role="alert">{issue}</p>{/if}
   {#if view === 'home'}
     <div class="d669-glass">
@@ -194,6 +202,7 @@
                   {#if chosen !== question.answer}<p>Your answer: {chosen}</p><p>The correct answer is <strong>{question.answer}</strong></p>{/if}
                   <p><strong>Why:</strong> <span>{question.why}</span></p>
                   {#if rewardNotice}<p class="earned-reward" role="status"><img alt="" src={import.meta.env.BASE_URL+'assets/immersion/licensed/gems/emerald.webp'}/>{rewardNotice}</p>{/if}
+                  {#if growthNotice.length}<div class="guardian-growth" role="status">{#each growthNotice as message}<p>{message}</p>{/each}<a href="#/sanctuary">Visit Sanctuary</a></div>{/if}
                   {#if question.source}<small>{question.source}</small>{/if}
                 </div>
               {/if}

@@ -26,6 +26,7 @@ export type D669Question = {
   assessment?: string
   sourceVerification?: string
   source?: string
+  difficulty?: number
   prompt: string
   options: string[]
   answer: string

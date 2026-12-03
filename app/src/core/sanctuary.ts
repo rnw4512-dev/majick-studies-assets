@@ -24,3 +24,51 @@ export function focusEgg(state:WorkspaceState){
 }
 export function selectGuardian(state:WorkspaceState,id:string){if(!Object.hasOwn(state.guardians,id))throw Error('Unknown Guardian');state.sanctuary.activeGuardianId=id}
 export function selectEgg(state:WorkspaceState,id:string){if(!Object.hasOwn(state.eggs,id))throw Error('Unknown egg');state.sanctuary.focusEggId=id}
+
+const amount = (v: Json | undefined) => typeof v==='number' && Number.isFinite(v) ? Math.max(0,v) : 0
+export function eggReady(raw:Json){const e=object(raw);return amount(e.goal)>0&&amount(e.progress)>=amount(e.goal)}
+// Called only inside the existing first-correct receipt transaction.
+export function growFromStudy(state:WorkspaceState,hard:boolean){
+ const active=activeGuardian(state)
+ const messages:string[]=[]
+ for(const [id,raw] of Object.entries(state.guardians)){
+  const p=object(raw);if(!Object.keys(p).length)continue
+  const gain=id===active?(hard?15:10):(hard?5:3)
+  p.studyXP=amount(p.studyXP)+gain
+  p.totalStudyXP=Math.max(amount(p.totalStudyXP),amount(p.studyXP))
+  const bond=id===active?(hard?4:3):1
+  p.bond=amount(p.bond)+bond
+  p.lastGain=gain
+  if(id===active)messages.push(String(p.name??'Guardian')+' +'+gain+' study XP · +'+bond+' bond')
+ }
+ const id=focusEgg(state)
+ if(id){const e=object(state.eggs[id]),goal=amount(e.goal),before=amount(e.progress)
+  if(goal>before&&goal>0){e.progress=Math.min(goal,before+(hard?3:2));messages.push('+'+(amount(e.progress)-before)+' moonlight'+(eggReady(e)?' · Egg ready to reveal!':''))}
+ }
+ state.sanctuary.lastStudyGrowth=messages
+}
+export function hatchGuardian(state:WorkspaceState,id:string){
+ const raw=state.eggs[id];if(!raw||!eggReady(raw))throw Error('This egg is not ready.')
+ const egg=object(raw),type=String(egg.type??''),canon=identities[type.toLowerCase()]
+ if(!canon)throw Error('Approved Guardian identity is unavailable.')
+ const completed=object(state.sanctuary.completedHatches)
+ const prior=object(object(object(object(state.extensions.legacyImportV1).fields).majickAccount).guardianIncubator)
+ if(Object.hasOwn(completed,id)||Object.hasOwn(object(prior.completed),id)||Object.values(state.guardians).some(p=>object(p).sourceEggId===id))throw Error('This egg already has a Guardian.')
+ const petId='hatch:'+id
+ if(Object.hasOwn(state.guardians,petId))throw Error('Guardian ID already exists.')
+ state.guardians[petId]={id:petId,type,name:canon[0].toUpperCase()+canon.slice(1),level:1,bond:0,studyXP:0,totalStudyXP:0,hatched:true,sourceEggId:id,familiar:{seenStage:'New Bond'}}
+ completed[id]=petId;state.sanctuary.completedHatches=completed
+ delete state.eggs[id];state.sanctuary.focusEggId=Object.keys(state.eggs)[0]??null
+ selectGuardian(state,petId)
+}
+export function careAffection(state:WorkspaceState,id:string,now:number){
+ if(!Object.hasOwn(state.guardians,id)||!Number.isFinite(now))throw Error('Unknown Guardian or invalid time.')
+ const p=object(state.guardians[id]),all=object(state.sanctuary.care),care=object(all[id])
+ const legacyAccount=object(object(object(state.extensions.legacyImportV1).fields).majickAccount)
+ const old=object(object(object(legacyAccount.guardianCare).guardians)[id])
+ const until=Math.max(amount(care.affectionCooldownUntil),amount(old.affectionCooldownUntil))
+ const ready=now>=until
+ care.affection=Math.min(100,amount(care.affection??old.affection??82)+(ready?28:5))
+ if(ready){p.bond=amount(p.bond)+4;care.affectionCooldownUntil=now+600000}
+ all[id]=care;state.sanctuary.care=all
+}
