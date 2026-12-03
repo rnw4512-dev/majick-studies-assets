@@ -97,7 +97,7 @@
       const xp = workspace.state.rewards.xp - beforeXp
       const crystals = workspace.state.rewards.crystals - beforeCrystals
       if (xp > 0 || crystals > 0) rewardNotice = '+' + xp + ' XP · +' + crystals + ' crystals'
-      if (xp > 0) { const growth = workspace.state.sanctuary.lastStudyGrowth; if (Array.isArray(growth)) growthNotice = growth.filter((x): x is string => typeof x === 'string') }
+      { const growth = workspace.state.sanctuary.lastStudyGrowth; if (Array.isArray(growth)) growthNotice = growth.filter((x): x is string => typeof x === 'string') }
       await tick()
       feedback?.focus()
       if (correct) onCorrect(feedback)

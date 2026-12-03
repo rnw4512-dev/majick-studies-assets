@@ -1,4 +1,4 @@
-import { growFromStudy } from './sanctuary'
+import { growFromStudy, growFromEffort } from './sanctuary'
 import { assessmentEligible, questions, sections, type D669Question } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
 
@@ -41,6 +41,7 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
     const question = session && studyQuestion(session)
     if (!session || !question || session.choices.length !== session.index || !question.options.includes(choice)) return
     const correct = question.answer === choice
+    const previouslyAttempted = study.attempts.some(a => a.question === question.id && a.mode !== 'guided')
     state.sanctuary.lastStudyGrowth = []
     session.choices.push(choice)
     study.attempts.push({ question: question.id, chosen: choice, correct, mode: session.mode })
@@ -52,6 +53,10 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
       state.rewards.xp += 10
       state.rewards.crystals += 1
       growFromStudy(state, (question.difficulty ?? 3) >= 4)
+    } else if (!correct && session.mode !== 'guided' && assessmentEligible(question) && !previouslyAttempted && !state.rewards.receipts[receipt] && !state.rewards.receipts['d669:first-effort:'+question.id]) {
+      // Only the first independent encounter can grant consolation growth. Never replay imported history.
+      state.rewards.receipts['d669:first-effort:'+question.id] = true
+      growFromEffort(state)
     }
   })
 }

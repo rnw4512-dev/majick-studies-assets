@@ -74,3 +74,17 @@ export function careAffection(state:WorkspaceState,id:string,now:number){
  if(ready){p.bond=amount(p.bond)+4;care.affectionCooldownUntil=now+600000}
  all[id]=care;state.sanctuary.care=all
 }
+
+// First independent miss only; caller owns the persistent receipt and transaction.
+export function growFromEffort(state:WorkspaceState){
+ const active=activeGuardian(state),messages:string[]=[]
+ for(const [id,raw] of Object.entries(state.guardians)){
+  const p=object(raw);if(!Object.keys(p).length)continue
+  const gain=id===active?3:1
+  p.studyXP=amount(p.studyXP)+gain
+  p.totalStudyXP=Math.max(amount(p.totalStudyXP),amount(p.studyXP))
+  if(id===active){p.bond=amount(p.bond)+1;messages.push(String(p.name??'Guardian')+' +3 study XP · +1 bond for effort. Review the explanation and try again.')}
+  p.lastGain=gain
+ }
+ state.sanctuary.lastStudyGrowth=messages
+}

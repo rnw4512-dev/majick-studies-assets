@@ -30,5 +30,7 @@ export function mapD669Legacy(state:WorkspaceState){
  // Suppress new first-correct grants for any verifiable historical correct response
  // with an independent legacy mode, even if its chosen text cannot be promoted.
  for(const raw of answers){const a=object(raw);if(typeof a.qid==='string'&&byId.has(a.qid)&&a.correct===true&&a.assisted===false&&independent.has(String(a.mode)))state.rewards.receipts['d669:first-correct:'+a.qid]=true}
+ // Known historical question IDs are never eligible for a new first-encounter effort reward.
+ for(const raw of answers){const a=object(raw);if(typeof a.qid==='string'&&byId.has(a.qid))state.rewards.receipts['d669:first-effort:'+a.qid]=true}
  state.extensions.legacyD669Mapping={sourceAnswers:answers.length,mapped,independent:independentCount,guided:guidedCount,retainedOnly:answers.length-mapped} satisfies Json
 }
