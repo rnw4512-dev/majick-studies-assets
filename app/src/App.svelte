@@ -7,6 +7,7 @@
   import { rooms, roomFromHash, roomLink, type RoomId } from './core/router'
   import RoomIcon from './ui/RoomIcon.svelte'
   import RoomNavigation from './ui/RoomNavigation.svelte'
+  import LegacyBackupReview from './ui/LegacyBackupReview.svelte'
   import BackupPanel from './ui/BackupPanel.svelte'
   import { BackupVault } from './core/backup-vault'
   import BackupPreview from './ui/BackupPreview.svelte'
@@ -90,7 +91,7 @@
     <main id="main-content">
       {#if archive}
         <header class="room-heading utility-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>Scholar’s Archive</h1><p>Real D669 progress on this device. Export after studying and keep the file somewhere safe.</p></header>
-        {#if workspace && studyStore}<BackupPanel store={studyStore} {owner} retain={text => vault.retain(text)} loadRecovery={() => vault.latest()} {lastExport} onExport={recordExport} onRestore={next => workspace = next}/>
+        {#if workspace && studyStore}<BackupPanel store={studyStore} {owner} retain={text => vault.retain(text)} loadRecovery={() => vault.latest()} {lastExport} onExport={recordExport} onRestore={next => workspace = next}/><LegacyBackupReview store={studyStore} {owner} retain={text=>vault.retain(text)} onRestore={next=>workspace=next}/>
         {:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>
         {:else}<p role="status">Opening your study workspace…</p>{/if}
       {:else if checkingBackup || checkingStorage || checkingImport}

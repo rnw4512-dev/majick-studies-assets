@@ -6,11 +6,13 @@ export function guardianView(id:string, raw:Json){
  const p=object(raw), f=object(p.familiar)
  const canon=identities[String(p.type??p.guardianType??'').toLowerCase()]
  const saved=stages.findIndex(s=>s.toLowerCase()===String(f.seenStage??'').toLowerCase())
- const level=typeof p.level==='number'&&p.level>=1?p.level:undefined
+ const xp=amount(p.studyXP)
+ const level=typeof p.studyXP==='number' ? Math.min(50,1+Math.floor(xp/40)) : typeof p.level==='number'&&p.level>=1 ? Math.min(50,Math.floor(p.level)) : undefined
+ const levelProgress=level===50?40:xp%40
  const derived=level===undefined?-1:level>=12?4:level>=8?3:level>=5?2:level>=3?1:0
  const stage=stages[Math.max(saved,derived)] 
  const slug=stage?.toLowerCase().replaceAll(' ','-')
- return {id,name:String(p.name??id),canon,stage,slug,bond:Number(p.bond??0),xp:Number(p.studyXP??0),accessory:typeof p.accessory==='string'?p.accessory:'',memories:Array.isArray(f.memories)?f.memories.map(object):[],motion:!!canon&&['velora','cascade','solstice','aurelia'].includes(canon)&&!!slug}
+ return {id,name:String(p.name??id),canon,stage,slug,level,levelProgress,bond:Number(p.bond??0),xp:Number(p.studyXP??0),accessory:typeof p.accessory==='string'?p.accessory:'',memories:Array.isArray(f.memories)?f.memories.map(object):[],motion:!!canon&&['velora','cascade','solstice','aurelia'].includes(canon)&&!!slug}
 }
 export function activeGuardian(state:WorkspaceState){
  const old=object(object(object(state.extensions.legacyImportV1).fields).legacy)
