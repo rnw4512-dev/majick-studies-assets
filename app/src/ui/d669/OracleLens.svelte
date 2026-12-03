@@ -12,7 +12,7 @@
  let item=$derived(round&&oracleItem(round))
  let summary=$derived(oracleSummary(workspace.state.progress))
  let companion=$derived.by(()=>{const id=activeGuardian(workspace.state);return id?guardianView(id,workspace.state.guardians[id]):undefined})
- let busy=$state(false),issue=$state(''),draft=$state(''),dirty=$state(false)
+ let busy=$state(false),issue=$state(''),draft=$state(''),dirty=$state(false),saved=$state(false)
  let anchor=$state<HTMLElement>()
  $effect(()=>{const saved=round?.reflection??'';if(!dirty)draft=saved})
  async function change(edit:(s:WorkspaceState)=>void,focus=false){
@@ -23,7 +23,7 @@
   finally{busy=false}
  }
  async function choose(answer:string){if(await change(s=>chooseOracle(s,answer),true)&&item?.answer===answer)onCorrect(anchor)}
- async function save(reveal=false){const text=draft;if(await change(s=>{saveOracleReflection(s,text);if(reveal)reviewOracle(s)},reveal))dirty=false}
+ async function save(reveal=false){const text=draft;saved=false;if(await change(s=>{saveOracleReflection(s,text);if(reveal)reviewOracle(s)},reveal)){dirty=false;saved=!reveal}}
 </script>
 <section class="d669-course oracle" aria-label="Oracle Lens">
  <div class="d669-glass">
@@ -48,7 +48,7 @@
    <div class="d669-feedback" class:correct={round.choice===item.answer} role="status"><strong>{round.choice===item.answer?'✓ Correct teaching decision':'✗ Review this decision'}</strong><p>Your answer: {round.choice}</p>{#if round.choice!==item.answer}<p>Correct response: {item.answer}</p>{/if}<p>{item.why}</p><p>{item.clue}</p></div>
    {#if item.steps.length}<details><summary>Teaching steps</summary><ol>{#each item.steps as step}<li>{step}</li>{/each}</ol></details>{/if}
    <h4>Explain and transfer</h4><p>{item.transfer}</p>
-   {#if !round.reviewed}<label for="oracle-reflection">Your teacher response</label><textarea id="oracle-reflection" rows="5" maxlength="4000" value={draft} disabled={busy} oninput={e=>{draft=e.currentTarget.value;dirty=true}}></textarea><div class="d669-controls"><button class="portal" disabled={busy||!dirty} onclick={()=>save()}>Save response</button><button class="portal" disabled={busy||!draft.trim()} onclick={()=>save(true)}>Save and compare reasoning</button></div>{#if dirty}<small>Unsaved response — save before leaving this room.</small>{/if}
+   {#if !round.reviewed}<label for="oracle-reflection">Your teacher response</label><textarea id="oracle-reflection" rows="5" maxlength="4000" value={draft} disabled={busy} oninput={e=>{draft=e.currentTarget.value;dirty=true;saved=false}}></textarea>{#if saved}<p class="note" role="status">✓ Response saved</p>{/if}<div class="d669-controls"><button class="portal" disabled={busy||!dirty} onclick={()=>save()}>Save response</button><button class="portal" disabled={busy||!draft.trim()} onclick={()=>save(true)}>Save and compare reasoning</button></div>{#if dirty}<small>Unsaved response — save before leaving this room.</small>{/if}
    {:else}<p class="evidence">{round.reflection}</p><div class="clue"><strong>Self-check — compare your reasoning</strong><p>{item.why}</p>{#if item.feedbackPoints.length}<p>Consider these supplied feedback points:</p><ul>{#each item.feedbackPoints as point}<li>{point}</li>{/each}</ul>{/if}{#if item.challenge}<details><summary>Optional transfer challenge</summary><p>{item.challenge}</p></details>{/if}<small>Written responses are self-reviewed, not automatically graded.</small></div>
    {#if !round.complete}<button class="portal" disabled={busy} onclick={()=>change(finishOracle,true)}>Seal investigation <PortalArrow/></button>{:else}<p role="status">✦ Investigation saved. Choose your next investigation above.</p>{/if}{/if}
   {/if}
