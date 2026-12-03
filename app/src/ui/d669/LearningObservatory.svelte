@@ -54,6 +54,7 @@
    </article>
   {/each}</div>
  </div>
+ <div class="d669-glass"><h3>Story adventure</h3><p>Restore nine pages per chapter in guided course practice.</p><a class="portal" href="#/study/story">Enter the Whispering Library <PortalArrow/></a></div>
  <div class="d669-glass"><h3>Oracle Lens investigations</h3><p>Rehearse classroom decisions in a guided investigation without overwriting your saved test.</p><a class="portal" href="#/games">Enter Oracle Lens <PortalArrow/></a></div>
  <div class="d669-glass"><h3>Whole-course assessment history</h3>
  {#if !history.length}<p>No completed 50-question assessment recorded yet.</p>{:else}

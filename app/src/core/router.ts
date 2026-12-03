@@ -12,6 +12,7 @@ export const rooms = [
 ] as const
 export type RoomId = typeof rooms[number]['id']
 export function roomFromHash(hash: string): RoomId {
+  if (hash === '#/study/story') return 'study'
   const id = hash.replace(/^#\/?/, '')
   return rooms.find(room => room.id === id)?.id ?? 'home'
 }

@@ -13,6 +13,7 @@
   import BackupPreview from './ui/BackupPreview.svelte'
   import LegacyImportPreview from './ui/LegacyImportPreview.svelte'
   import StorageCheck from './ui/StorageCheck.svelte'
+  import WhisperingLibrary from './ui/d669/WhisperingLibrary.svelte'
   import OracleLens from './ui/d669/OracleLens.svelte'
   import LearningObservatory from './ui/d669/LearningObservatory.svelte'
   import D669Study from './ui/d669/D669Study.svelte'
@@ -22,6 +23,7 @@
   let current = $state<RoomId>(roomFromHash(window.location.hash))
   const owner = 'aetheria-local-scholar'
   const vault = new BackupVault(window.indexedDB, owner)
+  let storyView = $state(window.location.hash === '#/study/story')
   let archive = $state(window.location.hash === '#/archive')
   const exportKey = 'aetheria-local-scholar-last-export'
   function readExport() { try { return localStorage.getItem(exportKey) } catch { return null } }
@@ -58,12 +60,14 @@
     magic = installMagic(school)
     const update = async () => {
       const next = roomFromHash(window.location.hash)
+      const nextStory = window.location.hash === '#/study/story'
       const nextArchive = window.location.hash === '#/archive'
       const check = window.location.hash === '#/storage-check'
       const backup = window.location.hash === '#/backup-preview'
       const importing = window.location.hash === '#/import-preview'
-      if (nextArchive === archive && next === current && check === checkingStorage && backup === checkingBackup && importing === checkingImport) return
+      if (nextStory === storyView && nextArchive === archive && next === current && check === checkingStorage && backup === checkingBackup && importing === checkingImport) return
       menuOpen = false
+      storyView = nextStory
       archive = nextArchive
       checkingBackup = backup
       checkingImport = importing
@@ -103,14 +107,17 @@
         </header>
         {#if checkingImport}<LegacyImportPreview/>{:else if checkingBackup}<BackupPreview/>{:else}<StorageCheck/>{/if}
       {:else}
-        <section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
+        {#if storyView}<header class="room-heading utility-heading story-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>The Whispering Library</h1></header>
+        {:else}<section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
           <RoomScene room={current} portrait={true}/>
           <header class="scene-plaque">
             <h1 id="main-heading" tabindex="-1" bind:this={heading}>{room.name}</h1>
             {#if current === 'home'}<p>Welcome home, Scholar. Your lessons await.</p>{/if}
           </header>
-        </section>
-        {#if current === 'home'}
+        </section>{/if}
+        {#if storyView}
+          {#if workspace && studyStore}<WhisperingLibrary {workspace} store={studyStore} onWorkspace={next=>workspace=next} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Whispering Library…</p>{/if}
+        {:else if current === 'home'}
           <section class="welcome-copy" aria-label="Welcome to Aetheria">
             <p>Bring over your old-app progress in Scholar’s Archive, or begin studying here. Your original application remains untouched.</p>
             <a class="portal" href={roomLink('learn')}>Explore Learning Lab <PortalArrow/></a>
@@ -141,3 +148,5 @@
     </main>
   </div>
 </div>
+
+<style>.story-heading{margin:0;padding:.25rem 0}.story-heading h1{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:0;color:#ffe1a2}</style>

@@ -120,6 +120,7 @@
     <button class="portal" onclick={() => panel = 'home'} disabled={busy}>Course home</button>
     <button class="portal" disabled={busy} onclick={()=>panel='toolkit'}>Study toolkit</button>
     <a class="portal" href="#/observatory">OA readiness</a>
+    <a class="portal" href="#/study/story">The Whispering Library</a>
     <a class="portal" href="#/home">Return to Collegium <PortalArrow/></a>
     {#if session && view !== 'session'}<button class="portal" onclick={() => panel = 'session'} disabled={busy}>Resume {session.mode === 'test' ? 'test' : 'practice'}</button>{/if}
   </div>
