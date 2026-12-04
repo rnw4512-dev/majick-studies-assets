@@ -2,7 +2,7 @@ import {object} from '../sanctuary'
 import type {WorkspaceState} from '../workspace'
 // Central game reward policy. Academic XP/crystals and growth remain owned by recordStudyAnswer.
 export const GAME_REWARDS={sealXp:25,sealThreshold:80,mendingXp:0,legacyPerfectChapterFragments:1} as const
-export const GAME_IDS=['whispering-library-1','whispering-library-2','whispering-library-3','guardian-gauntlet','memory-constellation','hex-breaker','section-sort','scholar-investigation','oracle-lens'] as const
+export const GAME_IDS=['whispering-library-1','whispering-library-2','whispering-library-3','whispering-library-4','whispering-library-5','whispering-library-6','whispering-library-7','whispering-library-8','whispering-library-9','guardian-gauntlet','memory-constellation','hex-breaker','section-sort','scholar-investigation','oracle-lens'] as const
 export type GameId=typeof GAME_IDS[number]
 export function isRewardGame(id:string):id is GameId{return GAME_IDS.some(g=>g===id)}
 export function gameCollection(state:WorkspaceState){return object(state.inventory.gameCollectiblesV1)}
@@ -26,7 +26,7 @@ export function grantMendingSpark(state:WorkspaceState,questionId:string){
  return true
 }
 export function unlockLore(state:WorkspaceState,id:string,label:string){
- if(!/^whispering-library-[123]:page-[1-9]$/.test(id))return
+ if(!/^whispering-library-[1-9]:page-[1-9]$/.test(id))return
  collectible(state,'game:lore:'+id,label,'lore')
 }
 export function grantLegacyChapterFragment(state:WorkspaceState,chapter:number,perfect:boolean){

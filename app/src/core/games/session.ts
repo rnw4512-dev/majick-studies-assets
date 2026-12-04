@@ -3,10 +3,10 @@ import {updateStudy,recordStudyAnswer} from '../d669-study'
 import type {WorkspaceState,JsonObject} from '../workspace'
 import {gameQuestionById,summarizeAnswers,type GameAnswer} from './analytics'
 import {updateMending,MENDING_DELAY,type MendQueue} from './mending'
-import {grantSeal} from './rewards'
+import {grantSeal,grantLegacyChapterFragment,unlockLore} from './rewards'
 import {emptyRotation,rotatedBank,reserveBank,promptKey,shuffledOptions,type Rotation} from './rotation'
 type Slot={id:string;repair:boolean;options?:string[]}
-export type GameRound={game:string;slots:Slot[];index:number;answers:GameAnswer[];usedAssist:boolean;assistId:string|null;removed:string|null;streak:number;bestStreak:number;moves:number;lightning:boolean;due:Record<string,number>;complete:boolean;guided:boolean}
+export type GameRound={game:string;slots:Slot[];index:number;answers:GameAnswer[];usedAssist:boolean;assistId:string|null;removed:string|null;streak:number;bestStreak:number;moves:number;lightning:boolean;due:Record<string,number>;complete:boolean;guided:boolean;routes?:Record<string,string>}
 export type Best={score:number;streak:number;moves:number}
 export type GameState={rounds:Record<string,GameRound>;mending:MendQueue;bests:Record<string,Best>;rotation?:Rotation}
 const KEY='sharedGamesV1'
@@ -55,6 +55,12 @@ export function startGame(state:WorkspaceState,game:string,ids:string[],lightnin
   g.rounds[game]={game,slots,index:0,answers:[],usedAssist:false,assistId:null,removed:null,streak:0,bestStreak:0,moves:0,lightning,due:{},complete:false,guided}
  })
 }
+export function restoreGuidedRound(s:WorkspaceState,game:string,ids:string[],index:number,choices:string[],routes:string[]){
+ if(!Array.isArray(ids)||!Array.isArray(choices)||!Array.isArray(routes)||!Number.isInteger(index)||index<0||index>=ids.length||choices.length<index||choices.length>index+1||choices.some((c,i)=>!gameQuestionById.get(ids[i])?.options.includes(c)))throw Error('Saved story checkpoint needs review.')
+ startGame(s,game,ids,false,false)
+ edit(s,g=>{const r=g.rounds[game];r.index=index;r.answers=choices.map((choice,i)=>({id:ids[i],choice,correct:gameQuestionById.get(ids[i])!.answer===choice,assisted:false,independent:false,repair:false}));r.moves=choices.length;r.routes=Object.fromEntries(routes.filter(x=>x==='evidence'||x==='companion').map((x,i)=>[String(i),x]));r.slots=r.slots.slice(0,ids.length);for(const slot of r.slots)slot.options=[...gameQuestionById.get(slot.id)!.options]})
+}
+export function chooseGameRoute(s:WorkspaceState,game:string,route:string){if(route!=='evidence'&&route!=='companion')return;edit(s,g=>{const r=g.rounds[game];if(r&&!r.complete&&r.answers.length===r.index)(r.routes??={})[String(r.index)]=route})}
 export function currentGameQuestion(r:GameRound){return gameQuestionById.get(r.slots[r.index]?.id??'')}
 export function gameOptions(r:GameRound){return r.slots[r.index]?.options??currentGameQuestion(r)?.options??[]}
 export function assistGame(state:WorkspaceState,game:string){
@@ -88,6 +94,8 @@ export function advanceGame(state:WorkspaceState,game:string){
  // Personal best moves only for a qualifying clear, so failed rounds are not records.
  g.bests[game]={score:Math.max(prior?.score??0,result.score),streak:Math.max(prior?.streak??0,r.bestStreak),moves:result.score>=80?Math.min(prior?.moves||Infinity,r.moves):prior?.moves??0}
  grantSeal(state,game,result.correct,result.total)
+ const chapter=/^whispering-library-([1-9])$/.exec(game)
+ if(chapter){grantLegacyChapterFragment(state,Number(chapter[1]),result.correct===result.total);if(result.correct*100>=result.total*80)for(let i=1;i<=result.total;i++)unlockLore(state,game+':page-'+i,'Chapter '+chapter[1]+' · Page '+i)}
  })
 }
 export function previewBank(){return questions.filter(q=>assessmentEligible(q)&&q.options.length<=4).slice(0,9).map(q=>q.id)}

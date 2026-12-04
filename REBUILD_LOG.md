@@ -2,6 +2,8 @@
 
 ## CURRENT STATE — 2026-12-03
 
+- Claude approved 0199dd3 + 4a86512 core milestone (76/76 unit, 32/32 browser reported). Library now uses shared engine and rotation, nine chapters, independent answers except assists, Seal threshold completion, centralized legacy perfect fragment guard, checkpoint migration without reclassifying historical evidence, shared GameCard and responsive keyboard/reload tests. New chapters use 1600 XP gate; Lightning nonpunitive. CI and Claude review pending; no production change. Art binaries remain pending.
+
 - Arcade visual integration: owner-approved art package prepared (24 transparent sprites, two background sizes, manifest); scene-config and independent flight paths added to existing ambient owner, with safe build-time asset availability gate, SVG fallback, reduced-motion/hidden-tab rules, responsive tests. Binary upload still pending; no release and no claim of live artwork. Study reward repair 4a86512 CI green; remaining Claude game-kit corrections unchanged. Production stays b62816c.
 
 - Claude reviewed 19bd863 + 118a828 (reported 71/71 unit, 32/32 browser, check 0/0), not for release. Rotation 0199dd3 CI 47234696225 green. First review repair commit restores original Study Hall first-correct reward eligibility, filters malformed sharedGamesV1 records, expands Guardian personality categories, and adds regression tests for economy/import/fragment guard. Library integration and shared UI remain pending. Production stays b62816c; no release before Claude review.
