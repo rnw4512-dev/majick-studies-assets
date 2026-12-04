@@ -3,10 +3,11 @@ import {updateStudy,recordStudyAnswer} from '../d669-study'
 import type {WorkspaceState,JsonObject} from '../workspace'
 import {gameQuestionById,summarizeAnswers,type GameAnswer} from './analytics'
 import {updateMending,MENDING_DELAY,type MendQueue} from './mending'
-import {grantSeal,grantLegacyChapterFragment,unlockLore} from './rewards'
+import {grantSeal,grantLegacyChapterFragment,unlockLore,gameCollection} from './rewards'
 import {emptyRotation,rotatedBank,reserveBank,promptKey,shuffledOptions,type Rotation} from './rotation'
+export type RoundGrants={seal:boolean;fragment:boolean;lore:number;sparks:number}
 type Slot={id:string;repair:boolean;options?:string[]}
-export type GameRound={game:string;slots:Slot[];index:number;answers:GameAnswer[];usedAssist:boolean;assistId:string|null;removed:string|null;streak:number;bestStreak:number;moves:number;lightning:boolean;due:Record<string,number>;complete:boolean;guided:boolean;routes?:Record<string,string>}
+export type GameRound={game:string;slots:Slot[];index:number;answers:GameAnswer[];usedAssist:boolean;assistId:string|null;removed:string|null;streak:number;bestStreak:number;moves:number;lightning:boolean;due:Record<string,number>;complete:boolean;guided:boolean;routes?:Record<string,string>;grants?:RoundGrants}
 export type Best={score:number;streak:number;moves:number}
 export type GameState={rounds:Record<string,GameRound>;mending:MendQueue;bests:Record<string,Best>;rotation?:Rotation}
 const KEY='sharedGamesV1'
@@ -20,7 +21,7 @@ function validRound(v:unknown,id:string):v is GameRound{
  const slots=v.slots
  if(!slots.every(s=>record(s)&&known(s.id)&&typeof s.repair==='boolean'&&(s.options===undefined||Array.isArray(s.options)&&s.options.length===gameQuestionById.get(s.id)!.options.length&&new Set(s.options).size===s.options.length&&s.options.every(o=>gameQuestionById.get(s.id as string)!.options.includes(o)))))return false
  if(!v.answers.every((a,i)=>record(a)&&known(a.id)&&a.id===slots[i]?.id&&typeof a.choice==='string'&&gameQuestionById.get(a.id)!.options.includes(a.choice)&&a.correct===(gameQuestionById.get(a.id)!.answer===a.choice)&&typeof a.assisted==='boolean'&&typeof a.independent==='boolean'&&typeof a.repair==='boolean'&&a.repair===slots[i]?.repair))return false
- return Object.entries(v.due).every(([k,n])=>known(k)&&nat(n))
+ return Object.entries(v.due).every(([k,n])=>known(k)&&nat(n))&&(v.grants===undefined||record(v.grants)&&typeof v.grants.seal==='boolean'&&typeof v.grants.fragment==='boolean'&&nat(v.grants.lore)&&v.grants.lore<=50&&nat(v.grants.sparks)&&v.grants.sparks<=v.slots.length)
 }
 export function gamesFrom(state:WorkspaceState):GameState{
  const raw=state.progress[KEY],out:GameState={rounds:{},mending:{},bests:{}}
@@ -76,7 +77,9 @@ export function answerGame(state:WorkspaceState,game:string,choice:string){
  r.answers.push({id:q.id,choice,correct,assisted,independent,repair});r.moves++
  r.streak=correct?r.streak+1:0;r.bestStreak=Math.max(r.bestStreak,r.streak)
  updateStudy(state,study=>recordStudyAnswer(state,study,q,choice,independent?'independent':'guided'))
+ const spark='game:mending:'+q.id,hadSpark=!!state.rewards.receipts[spark]
  const mended=updateMending(state,g.mending,q.id,correct,independent)
+ if(!hadSpark&&state.rewards.receipts[spark]){const grants=r.grants??(r.grants={seal:false,fragment:false,lore:0,sparks:0});grants.sparks++}
  if(mended)delete r.due[q.id]
  // At most one repeat per question per round. A late miss stays queued for the next round.
  if(!correct&&!repair)r.due[q.id]=r.index+MENDING_DELAY+1
@@ -93,9 +96,10 @@ export function advanceGame(state:WorkspaceState,game:string){
  const result=summarizeAnswers(r.answers),prior=g.bests[game]
  // Personal best moves only for a qualifying clear, so failed rounds are not records.
  g.bests[game]={score:Math.max(prior?.score??0,result.score),streak:Math.max(prior?.streak??0,r.bestStreak),moves:result.score>=80?Math.min(prior?.moves||Infinity,r.moves):prior?.moves??0}
- grantSeal(state,game,result.correct,result.total)
+ const grants=r.grants??(r.grants={seal:false,fragment:false,lore:0,sparks:0})
+ grants.seal=grantSeal(state,game,result.correct,result.total)
  const chapter=/^whispering-library-([1-9])$/.exec(game)
- if(chapter){grantLegacyChapterFragment(state,Number(chapter[1]),result.correct===result.total);if(result.correct*100>=result.total*80)for(let i=1;i<=result.total;i++)unlockLore(state,game+':page-'+i,'Chapter '+chapter[1]+' · Page '+i)}
+ if(chapter){grants.fragment=grantLegacyChapterFragment(state,Number(chapter[1]),result.correct===result.total);if(result.correct*100>=result.total*80)for(let i=1;i<=result.total;i++){const id=game+':page-'+i,had=Object.hasOwn(gameCollection(state),'game:lore:'+id);unlockLore(state,id,'Chapter '+chapter[1]+' · Page '+i);if(!had&&Object.hasOwn(gameCollection(state),'game:lore:'+id))grants.lore++}}
  })
 }
 export function previewBank(){return questions.filter(q=>assessmentEligible(q)&&q.options.length<=4).slice(0,9).map(q=>q.id)}

@@ -2,6 +2,8 @@
 
 ## CURRENT STATE — 2026-12-03
 
+- Claude approved Library 1c84eb3 locally (77 unit, 37 browser), conditional on exact SHA CI. Arcade 697cec0 remote CI 47239140357 failed three reduced-motion assertions: browser test manually called CSSAnimation.play(), overriding stylesheet animation lifecycle. Revised test observes natural movement without changing animation ownership; zero-motion assertion retained. Polish includes per-round newly granted rewards, live announcements, next unlocked chapter/replay, parchment answer tiles, Guardian reaction, combo meter, correct poof, topic summary and practice link. Review and CI required on new SHA; production remains b62816c. Real arcade artwork still missing and unapproved.
+
 - Claude approved 0199dd3 + 4a86512 core milestone (76/76 unit, 32/32 browser reported). Library now uses shared engine and rotation, nine chapters, independent answers except assists, Seal threshold completion, centralized legacy perfect fragment guard, checkpoint migration without reclassifying historical evidence, shared GameCard and responsive keyboard/reload tests. New chapters use 1600 XP gate; Lightning nonpunitive. CI and Claude review pending; no production change. Art binaries remain pending.
 
 - Arcade visual integration: owner-approved art package prepared (24 transparent sprites, two background sizes, manifest); scene-config and independent flight paths added to existing ambient owner, with safe build-time asset availability gate, SVG fallback, reduced-motion/hidden-tab rules, responsive tests. Binary upload still pending; no release and no claim of live artwork. Study reward repair 4a86512 CI green; remaining Claude game-kit corrections unchanged. Production stays b62816c.

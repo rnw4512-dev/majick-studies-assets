@@ -9,7 +9,9 @@
  let {workspace,store,onWorkspace,onCorrect}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
  let selected=$state<string>()
  let game=$derived(selected??storyRound(workspace.state)?.game)
- let chapter=$derived(game?chapters[Number(game.split('-').at(-1))-1]:undefined)
+ let chapterIndex=$derived(game?Number(game.split('-').at(-1))-1:-1)
+ let chapter=$derived(chapters[chapterIndex])
+ let following=$derived(chapters[chapterIndex+1])
  let busy=$state(false),issue=$state(''),lightning=$state(false)
  async function change(fn:(s:WorkspaceState)=>void){if(busy)return false;busy=true;issue='';try{onWorkspace(await store.update(workspace.localRevision,fn));return true}catch(e){const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest);issue=e instanceof Error?e.message:'Save failed.';return false}finally{busy=false}}
  async function begin(i:number){if(await change(s=>startChapter(s,i,lightning))){selected=chapterId(i);await tick()}}
@@ -17,7 +19,7 @@
 <section class="d669-course whispering-library" aria-label="The Whispering Library">
  {#if issue}<p role="alert">{issue}</p>{/if}
  {#if game&&chapter&&gamesFrom(workspace.state).rounds[game]}
- <GameCard {workspace} {store} {game} title={chapter.title} scenes={chapter.scenes} {onWorkspace} {onCorrect} onFinish={()=>selected=undefined}/>
+ {#key game}<GameCard {workspace} {store} {game} title={chapter.title} scenes={chapter.scenes} {onWorkspace} {onCorrect} onFinish={()=>selected=undefined} onReplay={()=>begin(chapterIndex)} onNextChapter={following&&workspace.state.rewards.xp>=following.gate?()=>begin(chapterIndex+1):undefined}/>{/key}
  {:else if oldStoryPending(workspace.state)}
  <article class="d669-glass"><h2>Resume saved chapter</h2><p>Earlier guided answers remain guided. New answers use the shared game engine.</p><button class="portal" disabled={busy} onclick={()=>change(migrateStory)}>Resume checkpoint</button></article>
  {:else}
