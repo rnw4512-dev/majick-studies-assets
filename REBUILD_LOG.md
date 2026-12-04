@@ -2,6 +2,8 @@
 
 ## CURRENT STATE — 2026-12-04
 
+- PR #309 review af24535: local check/build and 81 unit tests passed; three browser failures caused by async mechanic saves. Follow-up candidate fixes atomic Valid and Hexed correction decisions, visible Saving/key retry acknowledgment, sealed evidence scrolls and original case prompt, original SVG boss and nonpunitive ward strikes; unit/browser tests added. CI pending. Main and production remain 6967c9f. No Part B.
+
 - Production 6967c9f verified CI and Pages 47242868811 green. Part 1C-A candidate: Game Realm entry, shared session Gauntlet/Hex/Investigation, exact two original cases, bank-only academic credit, mechanics persisted, review links, reduced-motion and responsive tests. CI and Claude review required before main/Part B. No art binaries or production changes.
 
 ## CURRENT STATE — 2026-12-03

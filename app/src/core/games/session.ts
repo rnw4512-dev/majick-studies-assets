@@ -46,13 +46,18 @@ function makeSlot(game:string,id:string,repair:boolean,seed:number):Slot{
 export function startRealmGame(s:WorkspaceState,id:RealmAId){startRotatingGame(s,id,realmPool(id),realmCount(id))}
 export function judgeHex(s:WorkspaceState,game:string,value:'valid'|'hexed'){
  if(game!=='hex-breaker'||!['valid','hexed'].includes(value))return
- edit(s,g=>{const r=g.rounds[game];if(r&&!r.complete&&r.answers.length===r.index&&r.slots[r.index].claim!==undefined)r.slots[r.index].judgment=value})
+ edit(s,g=>{
+ const r=g.rounds[game],slot=r?.slots[r.index],q=r&&currentGameQuestion(r)
+ if(!r||!q||r.complete||r.answers.length!==r.index||!slot?.claim||slot.judgment||slot.claim===r.removed)return
+ slot.judgment=value
+ if(value==='valid')recordGameDecision(s,g,r,q,slot.claim)
+ })
 }
 export function inspectEvidence(s:WorkspaceState,game:string,index:number){
  if(game!=='scholar-investigation'||!Number.isInteger(index)||index<0||index>2)return
  edit(s,g=>{const r=g.rounds[game];if(r&&!r.complete&&r.answers.length===r.index){const slot=r.slots[r.index];slot.inspected=[...new Set([...(slot.inspected??[]),index])]}})
 }
-export function canAnswerGame(r:GameRound){const slot=r.slots[r.index];return !!slot&&(r.game!=='hex-breaker'||!!slot.judgment)&&(r.game!=='scholar-investigation'||slot.inspected?.length===3)}
+export function canAnswerGame(r:GameRound){const slot=r.slots[r.index];return !!slot&&(r.game!=='hex-breaker'||slot.judgment==='hexed')&&(r.game!=='scholar-investigation'||slot.inspected?.length===3)}
 export function startRotatingGame(state:WorkspaceState,game:string,pool:string[],count=9,lightning=false,guided=false){
  const rotation=gamesFrom(state).rotation??emptyRotation()
  const ids=rotatedBank(state,rotation,game,pool,count)
@@ -81,16 +86,20 @@ export function restoreGuidedRound(s:WorkspaceState,game:string,ids:string[],ind
 }
 export function chooseGameRoute(s:WorkspaceState,game:string,route:string){if(route!=='evidence'&&route!=='companion')return;edit(s,g=>{const r=g.rounds[game];if(r&&!r.complete&&r.answers.length===r.index)(r.routes??={})[String(r.index)]=route})}
 export function currentGameQuestion(r:GameRound){return gameQuestionById.get(r.slots[r.index]?.id??'')}
-export function gameOptions(r:GameRound){return r.slots[r.index]?.options??currentGameQuestion(r)?.options??[]}
+export function gameOptions(r:GameRound){const slot=r.slots[r.index],options=slot?.options??currentGameQuestion(r)?.options??[];return r.game==='hex-breaker'&&slot?.judgment==='hexed'?options.filter(o=>o!==slot.claim):options}
 export function assistGame(state:WorkspaceState,game:string){
  edit(state,g=>{const r=g.rounds[game],q=r&&currentGameQuestion(r)
  if(!r||!q||r.complete||r.usedAssist||r.answers.length!==r.index||!Object.keys(state.guardians).length)return
- r.usedAssist=true;r.assistId=q.id;r.removed=q.keyClue?.trim()?null:q.options.find(o=>o!==q.answer)??null
+ r.usedAssist=true;r.assistId=q.id;r.removed=q.keyClue?.trim()?null:gameOptions(r).find(o=>o!==q.answer&&(game!=='hex-breaker'||o!==r.slots[r.index].claim))??null
  })
 }
 export function answerGame(state:WorkspaceState,game:string,choice:string){
  edit(state,g=>{const r=g.rounds[game],q=r&&currentGameQuestion(r)
- if(!r||!q||r.complete||r.answers.length!==r.index||!canAnswerGame(r)||!q.options.includes(choice)||choice===r.removed)return
+ if(!r||!q||r.complete||r.answers.length!==r.index||!canAnswerGame(r)||!gameOptions(r).includes(choice)||choice===r.removed)return
+ recordGameDecision(state,g,r,q,choice)
+ })
+}
+function recordGameDecision(state:WorkspaceState,g:GameState,r:GameRound,q:NonNullable<ReturnType<typeof currentGameQuestion>>,choice:string){
  const assisted=r.assistId===q.id,independent=!assisted&&!r.guided,correct=q.answer===choice,repair=r.slots[r.index].repair
  r.answers.push({id:q.id,choice,correct,assisted,independent,repair});r.moves++
  const slot=r.slots[r.index],judgmentCorrect=r.game==='hex-breaker'?slot.judgment===(slot.claim===q.answer?'valid':'hexed'):undefined
@@ -104,8 +113,8 @@ export function answerGame(state:WorkspaceState,game:string,choice:string){
  if(mended)delete r.due[q.id]
  // At most one repeat per question per round. A late miss stays queued for the next round.
  if(!gameCorrect&&!repair)r.due[q.id]=r.index+MENDING_DELAY+1
- })
 }
+export function gauntletWard(r:GameRound,answered=r.answers.length){const hits=r.answers.slice(0,answered).filter(a=>a.correct).length;return Math.max(0,100-Math.floor(hits*100/Math.max(1,r.slots.filter(s=>!s.repair).length)))}
 export function advanceGame(state:WorkspaceState,game:string){
  edit(state,g=>{const r=g.rounds[game]
  if(!r||r.complete||r.answers.length!==r.index+1)return
