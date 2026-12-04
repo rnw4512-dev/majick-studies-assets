@@ -1,5 +1,5 @@
 import {assessmentEligible,questions} from '../d669-content'
-import {academicBankIds,investigationById,realmPool,realmCount,type RealmAId} from './realm-content'
+import {academicBankIds,investigationById,realmPool,realmCount,isClassification,sectionChoices,matchKey,type RealmId} from './realm-content'
 import {updateStudy,recordStudyAnswer} from '../d669-study'
 import type {WorkspaceState,JsonObject} from '../workspace'
 import {gameQuestionById,summarizeAnswers,type GameAnswer} from './analytics'
@@ -15,21 +15,24 @@ const KEY='sharedGamesV1'
 const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)
 const nat=(v:unknown):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0
 const known=(v:unknown):v is string=>typeof v==='string'&&gameQuestionById.has(v)
+const mendKnown=(v:string)=>known(v)||/^oracle:(diagnosis|classroom):[a-z0-9-]+$/.test(v)
+export function gameExpected(game:string,q:NonNullable<ReturnType<typeof currentGameQuestion>>){return game==='section-sort'?q.section:q.answer}
+function expectedOptions(game:string,id:string,slots:Slot[]){const q=gameQuestionById.get(id)!;return game==='section-sort'?sectionChoices:game==='memory-constellation'?slots.map(s=>gameQuestionById.get(s.id)!.answer):q.options}
 function validRound(v:unknown,id:string):v is GameRound{
  if(!record(v)||v.game!==id||!Array.isArray(v.slots)||!v.slots.length||!Array.isArray(v.answers)||!nat(v.index)||v.index>v.slots.length||v.answers.length<v.index||v.answers.length>v.index+1)return false
  if(!['usedAssist','lightning','complete','guided'].every(k=>typeof v[k]==='boolean')||!['streak','bestStreak','moves'].every(k=>nat(v[k]))||!record(v.due))return false
  if(v.complete!==(v.index===v.slots.length)||v.answers.length>v.slots.length||!(v.assistId===null||known(v.assistId))||!(v.removed===null||typeof v.removed==='string'))return false
  const slots=v.slots
  if(!slots.every(s=>record(s)&&known(s.id)&&(id==='scholar-investigation'?investigationById.has(s.id):academicBankIds.has(s.id))&&(id==='hex-breaker'?typeof s.claim==='string'&&gameQuestionById.get(s.id)!.options.includes(s.claim)&&(s.judgment===undefined||s.judgment==='valid'||s.judgment==='hexed'):s.claim===undefined&&s.judgment===undefined)&&(id==='scholar-investigation'?Array.isArray(s.inspected)&&s.inspected.length<=3&&new Set(s.inspected).size===s.inspected.length&&s.inspected.every(i=>nat(i)&&i<=2):s.inspected===undefined)))return false
- if(!slots.every(s=>record(s)&&known(s.id)&&typeof s.repair==='boolean'&&(s.options===undefined||Array.isArray(s.options)&&s.options.length===gameQuestionById.get(s.id)!.options.length&&new Set(s.options).size===s.options.length&&s.options.every(o=>gameQuestionById.get(s.id as string)!.options.includes(o)))))return false
- if(!v.answers.every((a,i)=>record(a)&&known(a.id)&&a.id===slots[i]?.id&&typeof a.choice==='string'&&gameQuestionById.get(a.id)!.options.includes(a.choice)&&a.correct===(gameQuestionById.get(a.id)!.answer===a.choice)&&typeof a.assisted==='boolean'&&typeof a.independent==='boolean'&&typeof a.repair==='boolean'&&a.repair===slots[i]?.repair&&(id==='hex-breaker'?typeof a.judgmentCorrect==='boolean'&&['valid','hexed'].includes(String(slots[i].judgment))&&a.judgmentCorrect===(slots[i].judgment===(slots[i].claim===gameQuestionById.get(a.id)!.answer?'valid':'hexed')):a.judgmentCorrect===undefined)&&(id!=='scholar-investigation'||slots[i].inspected?.length===3)))return false
+ if(!slots.every(s=>record(s)&&known(s.id)&&typeof s.repair==='boolean'&&(!isClassification(id)||!s.repair)&&(s.options===undefined&&!isClassification(id)||Array.isArray(s.options)&&s.options.length===expectedOptions(id,s.id,slots as Slot[]).length&&new Set(s.options).size===s.options.length&&s.options.every(o=>expectedOptions(id,s.id as string,slots as Slot[]).includes(o)))))return false
+ if(!v.answers.every((a,i)=>record(a)&&known(a.id)&&a.id===slots[i]?.id&&typeof a.choice==='string'&&expectedOptions(id,a.id,slots as Slot[]).includes(a.choice)&&a.correct===(gameExpected(id,gameQuestionById.get(a.id)!)===a.choice)&&typeof a.assisted==='boolean'&&typeof a.independent==='boolean'&&typeof a.repair==='boolean'&&a.repair===slots[i]?.repair&&(id==='hex-breaker'?typeof a.judgmentCorrect==='boolean'&&['valid','hexed'].includes(String(slots[i].judgment))&&a.judgmentCorrect===(slots[i].judgment===(slots[i].claim===gameQuestionById.get(a.id)!.answer?'valid':'hexed')):a.judgmentCorrect===undefined)&&(id!=='scholar-investigation'||slots[i].inspected?.length===3)))return false
  return Object.entries(v.due).every(([k,n])=>known(k)&&nat(n))&&(v.grants===undefined||record(v.grants)&&typeof v.grants.seal==='boolean'&&typeof v.grants.fragment==='boolean'&&nat(v.grants.lore)&&v.grants.lore<=50&&nat(v.grants.sparks)&&v.grants.sparks<=v.slots.length)
 }
 export function gamesFrom(state:WorkspaceState):GameState{
  const raw=state.progress[KEY],out:GameState={rounds:{},mending:{},bests:{}}
  if(!record(raw))return out
  if(record(raw.rounds))for(const [id,r] of Object.entries(raw.rounds))if(validGame(id)&&validRound(r,id))out.rounds[id]=r
- if(record(raw.mending))for(const [id,m] of Object.entries(raw.mending))if(known(id)&&record(m)&&m.id===id&&nat(m.misses))out.mending[id]={id,misses:m.misses}
+ if(record(raw.mending))for(const [id,m] of Object.entries(raw.mending))if(mendKnown(id)&&record(m)&&m.id===id&&nat(m.misses))out.mending[id]={id,misses:m.misses}
  if(record(raw.bests))for(const [id,b] of Object.entries(raw.bests))if(validGame(id)&&record(b)&&nat(b.score)&&b.score<=100&&nat(b.streak)&&nat(b.moves))out.bests[id]={score:b.score,streak:b.streak,moves:b.moves}
  const r=raw.rotation
  if(record(r)&&nat(r.clock)&&record(r.seen)&&record(r.lastBank)&&Object.values(r.seen).every(x=>record(x)&&nat(x.count)&&nat(x.last))&&Object.entries(r.lastBank).every(([id,b])=>validGame(id)&&Array.isArray(b)&&b.every(known)))out.rotation=r as unknown as Rotation
@@ -43,7 +46,20 @@ function makeSlot(game:string,id:string,repair:boolean,seed:number):Slot{
  if(game==='scholar-investigation')slot.inspected=[]
  return slot
 }
-export function startRealmGame(s:WorkspaceState,id:RealmAId){startRotatingGame(s,id,realmPool(id),realmCount(id))}
+export function startRealmGame(s:WorkspaceState,id:RealmId){
+ if(id==='section-sort'){
+  const rotation=gamesFrom(s).rotation??emptyRotation(),pool=realmPool(id)
+  const groups=sectionChoices.map(section=>rotatedBank(s,rotation,id,pool.filter(q=>gameQuestionById.get(q)?.section===section),2))
+  const ids=[...groups.map(g=>g[0]),...groups.map(g=>g[1])]
+  startGame(s,id,ids)
+ }else startRotatingGame(s,id,realmPool(id),realmCount(id))
+}
+export function recordOracleMending(s:WorkspaceState,mode:'diagnosis'|'classroom',id:string,correct:boolean,independent:boolean){
+ const key='oracle:'+mode+':'+id
+ if(!mendKnown(key))return
+ edit(s,g=>{updateMending(s,g.mending,key,correct,independent)})
+}
+export function oracleMendingPending(s:WorkspaceState,mode:'diagnosis'|'classroom',id:string){return !!gamesFrom(s).mending['oracle:'+mode+':'+id]}
 export function judgeHex(s:WorkspaceState,game:string,value:'valid'|'hexed'){
  if(game!=='hex-breaker'||!['valid','hexed'].includes(value))return
  edit(s,g=>{
@@ -68,13 +84,15 @@ export function startGame(state:WorkspaceState,game:string,ids:string[],lightnin
  edit(state,g=>{
   if(g.rounds[game]&&!g.rounds[game].complete)throw Error('Resume the unfinished round.')
   if(new Set(ids.map(id=>promptKey(gameQuestionById.get(id)!))).size!==ids.length)throw Error('Duplicate question prompts.')
+  if(game==='memory-constellation'&&new Set(ids.map(id=>matchKey(gameQuestionById.get(id)!))).size!==ids.length)throw Error('Duplicate match answers.')
   const rotation=g.rotation??(g.rotation=emptyRotation())
   reserveBank(rotation,game,ids)
   const slots:Slot[]=ids.map((id,i)=>makeSlot(game,id,false,rotation.clock+i))
+  if(isClassification(game)){for(const slot of slots){const q=gameQuestionById.get(slot.id)!;const choices=expectedOptions(game,slot.id,slots);slot.options=game==='section-sort'?[...choices]:shuffledOptions({...q,id:game,options:choices},rotation.clock)}}
   // Carry pending items into the next relevant round without changing its scored bank.
   const keys=new Set(ids.map(id=>promptKey(gameQuestionById.get(id)!)))
   const allowed=new Set(repairPool)
-  const carry=Object.keys(g.mending).filter(id=>{const q=gameQuestionById.get(id);if(!q||!allowed.has(id)||keys.has(promptKey(q)))return false;keys.add(promptKey(q));return true}).slice(0,3)
+  const carry=(isClassification(game)?[]:Object.keys(g.mending)).filter(id=>{const q=gameQuestionById.get(id);if(!q||!allowed.has(id)||keys.has(promptKey(q)))return false;keys.add(promptKey(q));return true}).slice(0,3)
   for(const id of carry)slots.push(makeSlot(game,id,true,rotation.clock+slots.length))
   g.rounds[game]={game,slots,index:0,answers:[],usedAssist:false,assistId:null,removed:null,streak:0,bestStreak:0,moves:0,lightning,due:{},complete:false,guided}
  })
@@ -89,7 +107,7 @@ export function currentGameQuestion(r:GameRound){return gameQuestionById.get(r.s
 export function gameOptions(r:GameRound){const slot=r.slots[r.index],options=slot?.options??currentGameQuestion(r)?.options??[];return r.game==='hex-breaker'&&slot?.judgment==='hexed'?options.filter(o=>o!==slot.claim):options}
 export function assistGame(state:WorkspaceState,game:string){
  edit(state,g=>{const r=g.rounds[game],q=r&&currentGameQuestion(r)
- if(!r||!q||r.complete||r.usedAssist||r.answers.length!==r.index||!Object.keys(state.guardians).length)return
+ if(!r||!q||r.complete||isClassification(game)||r.usedAssist||r.answers.length!==r.index||!Object.keys(state.guardians).length)return
  r.usedAssist=true;r.assistId=q.id;r.removed=q.keyClue?.trim()?null:gameOptions(r).find(o=>o!==q.answer&&(game!=='hex-breaker'||o!==r.slots[r.index].claim))??null
  })
 }
@@ -100,13 +118,14 @@ export function answerGame(state:WorkspaceState,game:string,choice:string){
  })
 }
 function recordGameDecision(state:WorkspaceState,g:GameState,r:GameRound,q:NonNullable<ReturnType<typeof currentGameQuestion>>,choice:string){
- const assisted=r.assistId===q.id,independent=!assisted&&!r.guided,correct=q.answer===choice,repair=r.slots[r.index].repair
+ const assisted=r.assistId===q.id,independent=!assisted&&!r.guided,correct=gameExpected(r.game,q)===choice,repair=r.slots[r.index].repair
  r.answers.push({id:q.id,choice,correct,assisted,independent,repair});r.moves++
  const slot=r.slots[r.index],judgmentCorrect=r.game==='hex-breaker'?slot.judgment===(slot.claim===q.answer?'valid':'hexed'):undefined
  if(judgmentCorrect!==undefined)r.answers[r.answers.length-1].judgmentCorrect=judgmentCorrect
  const gameCorrect=correct&&judgmentCorrect!==false
  r.streak=gameCorrect?r.streak+1:0;r.bestStreak=Math.max(r.bestStreak,r.streak)
- if(academicBankIds.has(q.id))updateStudy(state,study=>recordStudyAnswer(state,study,q,choice,independent?'independent':'guided'))
+ if(academicBankIds.has(q.id)&&!isClassification(r.game))updateStudy(state,study=>recordStudyAnswer(state,study,q,choice,independent?'independent':'guided'))
+ if(isClassification(r.game))return
  const spark='game:mending:'+q.id,hadSpark=!!state.rewards.receipts[spark]
  const mended=updateMending(state,g.mending,q.id,gameCorrect,independent)
  if(!hadSpark&&state.rewards.receipts[spark]){const grants=r.grants??(r.grants={seal:false,fragment:false,lore:0,sparks:0});grants.sparks++}

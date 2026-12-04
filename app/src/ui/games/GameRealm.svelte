@@ -2,15 +2,15 @@
  import {tick} from 'svelte'
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
- import {realmA,type RealmAId} from '../../core/games/realm-content'
+ import {realmGames,type RealmId} from '../../core/games/realm-content'
  import {gamesFrom,startRealmGame} from '../../core/games/session'
  import GameCard from './GameCard.svelte'
  import OracleLens from '../d669/OracleLens.svelte'
  let {workspace,store,onWorkspace,onCorrect}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
- let selected=$state<RealmAId>(),oracle=$state(false),busy=$state(false),issue=$state(''),serial=$state(0)
+ let selected=$state<RealmId>(),oracle=$state(false),busy=$state(false),issue=$state(''),serial=$state(0)
  let games=$derived(gamesFrom(workspace.state))
- let info=$derived(realmA.find(g=>g.id===selected))
- async function open(id:RealmAId,replay=false){
+ let info=$derived(realmGames.find(g=>g.id===selected))
+ async function open(id:RealmId,replay=false){
   if(busy)return
   busy=true;issue=''
   try{const old=games.rounds[id];if(!old||replay)onWorkspace(await store.update(workspace.localRevision,s=>startRealmGame(s,id)));selected=id;serial++;await tick()}
@@ -25,7 +25,7 @@
   <button class="portal" onclick={()=>selected=undefined}>Save and return to Game Realm</button>
  {:else}
   <h2>Choose your trial</h2><p>Guardian-powered practice · {Object.keys(games.mending).length} items awaiting mending</p>
-  <div class="realm-grid">{#each realmA as g}<article><h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3><p>{g.description}</p><p>{workspace.state.rewards.receipts['game:seal:'+g.id]?'✓ Realm Seal earned':'Realm Seal available'} · {games.bests[g.id]?.score??0}% best</p><button class="portal" disabled={busy} onclick={()=>open(g.id,!games.rounds[g.id]||!!games.rounds[g.id]?.complete)}>{games.rounds[g.id]&&!games.rounds[g.id].complete?'Resume':'Play'} {g.title}</button></article>{/each}</div>
+  <div class="realm-grid">{#each realmGames as g}<article><h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3><p>{g.description}</p><p>{workspace.state.rewards.receipts['game:seal:'+g.id]?'✓ Realm Seal earned':'Realm Seal available'} · {games.bests[g.id]?.score??0}% best</p><button class="portal" disabled={busy} onclick={()=>open(g.id,!games.rounds[g.id]||!!games.rounds[g.id]?.complete)}>{games.rounds[g.id]&&!games.rounds[g.id].complete?'Resume':'Play'} {g.title}</button></article>{/each}</div>
   <button class="portal" aria-expanded={oracle} onclick={()=>oracle=!oracle}>{oracle?'Hide':'Open'} Oracle Lens</button>
   {#if oracle}<OracleLens {workspace} {store} {onWorkspace} {onCorrect}/>{/if}
   <p><a class="portal" href="#/study/story">The Whispering Library</a></p>

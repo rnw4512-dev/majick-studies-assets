@@ -1,5 +1,6 @@
 import supplemental from '../../content/courses/d669/supplemental-practice.json' with { type: 'json' }
 import type {JsonObject,WorkspaceState} from './workspace'
+import {recordOracleMending,oracleMendingPending} from './games/session'
 import {studyFrom,updateStudy} from './d669-study'
 export const oracleCases=supplemental.handsOn
 export const diagnosisCases=supplemental.realm.diagnosisCases
@@ -35,7 +36,7 @@ export function startOracle(state:WorkspaceState,mode:OracleMode){
   const pool=mode==='classroom'?oracleCases:diagnosisCases
   const count=(id:string)=>o.records.filter(r=>r.mode===mode&&r.id===id).length
   const last=(id:string)=>{for(let i=o.records.length-1;i>=0;i--){const r=o.records[i];if(r.mode===mode&&r.id===id)return i}return -1}
-  const next=[...pool].sort((a,b)=>count(a.id)-count(b.id)||last(a.id)-last(b.id))[0]
+  const next=[...pool].sort((a,b)=>Number(oracleMendingPending(state,mode,b.id))-Number(oracleMendingPending(state,mode,a.id))||count(a.id)-count(b.id)||last(a.id)-last(b.id))[0]
   if(!next)throw Error('No investigations available.')
   o.round={mode,id:next.id,scanned:false,choice:null,reflection:'',reviewed:false,complete:false}
  })
@@ -45,6 +46,7 @@ export function chooseOracle(state:WorkspaceState,choice:string){editOracle(stat
  const r=o.round,item=r&&oracleItem(r)
  if(!r||!item||r.complete||r.choice!==null||!item.options.includes(choice))return
  r.choice=choice
+ recordOracleMending(state,r.mode,r.id,choice===item.answer,!r.scanned)
 })}
 export function saveOracleReflection(state:WorkspaceState,text:string){editOracle(state,o=>{
  const r=o.round;if(!r||r.complete||r.choice===null||r.reviewed)return

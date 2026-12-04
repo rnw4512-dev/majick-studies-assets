@@ -2,6 +2,8 @@
 
 ## CURRENT STATE — 2026-12-04
 
+- Part 1C-A 0bab207 approved and synchronized to production; Pages run 47447616398 was running when this branch was prepared. Part 1C-B candidate only: shared classification rounds (no academic attempts or receipts), constellation links, five-section sort, Oracle Mending and Guardian lines preserving response schema, automatic same-question queued answer key, locked evidence answer styling, perfect-round recommendation cleanup, redundant test cleanup. New regression tests pending CI and Claude review. Do not merge or deploy B.
+
 - PR #309 review af24535: local check/build and 81 unit tests passed; three browser failures caused by async mechanic saves. Follow-up candidate fixes atomic Valid and Hexed correction decisions, visible Saving/key retry acknowledgment, sealed evidence scrolls and original case prompt, original SVG boss and nonpunitive ward strikes; unit/browser tests added. CI pending. Main and production remain 6967c9f. No Part B.
 
 - Production 6967c9f verified CI and Pages 47242868811 green. Part 1C-A candidate: Game Realm entry, shared session Gauntlet/Hex/Investigation, exact two original cases, bank-only academic credit, mechanics persisted, review links, reduced-motion and responsive tests. CI and Claude review required before main/Part B. No art binaries or production changes.

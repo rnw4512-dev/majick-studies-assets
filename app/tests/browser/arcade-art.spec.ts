@@ -13,8 +13,6 @@ for(const width of [390,820,1366])test('Arcade motion and asset fallback '+width
  // Observe real CSS motion; manipulating CSSAnimation.play() changes its ownership
  // and can keep it alive after the media query removes animation-name.
  await expect.poll(()=>sprite.evaluate(el=>getComputedStyle(el).transform)).not.toBe(start)
- const moved=true
- expect(moved).toBe(true)
  const images=stage.locator('img')
  await expect.poll(()=>images.evaluateAll(els=>els.every(e=>(e as HTMLImageElement).complete&&(e as HTMLImageElement).naturalWidth>0))).toBe(true)
  await page.emulateMedia({reducedMotion:'reduce'})

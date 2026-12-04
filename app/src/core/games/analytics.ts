@@ -19,5 +19,5 @@ export function summarizeAnswers(answers:GameAnswer[]){
  const row=topics.get(key)??{title:p?.title??q.section,correct:0,total:0,id:q.id};row.total++;row.correct+=Number(a.correct&&a.independent&&a.judgmentCorrect!==false);topics.set(key,row)}
  const rows=[...topics.values()].sort((a,b)=>a.correct/a.total-b.correct/b.total)
  const correct=first.filter(a=>a.correct&&a.independent&&a.judgmentCorrect!==false).length
- return {correct,total:first.length,score:first.length?Math.round(100*correct/first.length):0,topics:rows,weakest:rows[0],strongest:rows[rows.length-1]}
+ return {correct,total:first.length,score:first.length?Math.round(100*correct/first.length):0,topics:rows,weakest:rows.find(t=>t.correct<t.total),strongest:rows[rows.length-1]}
 }
