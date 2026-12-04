@@ -28,3 +28,5 @@ Effect groups explosion-*, wind-*, runes-*, frame-*, leaf-*, horror-* and wild-*
 
 ## Enchanted Arcade — 2026-12-03
 Owner supplied and explicitly requested integration of original ChatGPT-generated clean room painting and four transparent sheets (candles, feathers, chess, puzzles). Prepared package: arcade/asset-manifest.json and 26 WebP files. No external source. Runtime activates uploaded art only when required files exist at build time; SVG fallback remains otherwise. Individual moving sprites are decorative, clipped within the existing scene, not interactive question controls. Actual binary upload pending.
+
+- `gauntlet-ward.svg` (`app/public/assets/scenes/gauntlet-ward.svg`): original hand-authored SVG created by ChatGPT for Aetheria during this rebuild, 2026-12-04; no reference images, external downloads, or derivative artwork. First added in commit `c0e7dfc148ea680808e8cc455459487dc2410999`.
