@@ -1,0 +1,21 @@
+import {questions,assessmentEligible,type D669Question} from '../d669-content'
+export const realmA=[
+ {id:'guardian-gauntlet',title:'Guardian Gauntlet',symbol:'♛',description:'Battle a warded boss using classroom decisions.',scenes:['The Guardian Trial Arena awakens.','The boss ward begins to fracture.','The final sigil awaits.']},
+ {id:'hex-breaker',title:'Hex Breaker',symbol:'⬡',description:'Judge a claim, then choose the supported answer.',scenes:['A corrupted scroll floats into the Hexed Archive.','The archive glows.','The final sigil awaits.']},
+ {id:'scholar-investigation',title:'Scholar Investigation',symbol:'✧',description:'Open three evidence cards, then solve the case.',scenes:['A sealed case file awaits.','The archive keeper reveals a case.','The evidence glows.']}
+] as const
+export type RealmAId=typeof realmA[number]['id']
+// Exact cases from current-site/game-realm.js, investigationCases.D669.
+const original=[["The struggling writer",["📝 Writing sample: letter formation is slow and spelling is effortful.","💬 Oral interview: the story is coherent and detailed.","⏱ Observation: most of the period is spent forming words."],["Transcription","Composition","Reading comprehension"],0,"Automatic transcription frees resources for composition."],["The fluent-sounding reader",["📖 Passage: several words are substituted.","⏱ Rate: appropriate for the passage.","🎭 Expression: phrasing follows punctuation."],["Prosody","Accuracy","Rate"],1,"Correct word reading is accuracy."]] as const
+const positions=[{section:'Section 5',topicId:'d669-s5-l1-1'},{section:'Section 2',topicId:'d669-s2-l3-7'}]
+export const investigationItems=original.map((c,i)=>({id:'realm-investigation-'+(i+1),...positions[i],prompt:c[0],options:[...c[2]],answer:c[2][c[3]],why:c[4],source:'Practice — not an official WGU question',evidence:[...c[1]]} satisfies D669Question & {evidence:string[]}))
+export const investigationById=new Map(investigationItems.map(q=>[q.id,q]))
+export const academicBankIds=new Set(questions.map(q=>q.id))
+export const realmQuestions:D669Question[]=[...questions,...investigationItems]
+export function realmPool(id:RealmAId){
+ if(id==='scholar-investigation')return investigationItems.map(q=>q.id)
+ const eligible=questions.filter(q=>assessmentEligible(q)&&q.options.length<=4)
+ const applied=eligible.filter(q=>/\b(student|child|teacher|classroom|learner|reader|writer|instruction|lesson)\b/i.test(q.prompt))
+ return (id==='guardian-gauntlet'&&applied.length>=12?applied:eligible).map(q=>q.id)
+}
+export const realmCount=(id:RealmAId)=>id==='guardian-gauntlet'?12:id==='hex-breaker'?8:investigationItems.length

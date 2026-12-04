@@ -14,7 +14,7 @@
   import LegacyImportPreview from './ui/LegacyImportPreview.svelte'
   import StorageCheck from './ui/StorageCheck.svelte'
   import WhisperingLibrary from './ui/d669/WhisperingLibrary.svelte'
-  import OracleLens from './ui/d669/OracleLens.svelte'
+  import GameRealm from './ui/games/GameRealm.svelte'
   import LearningObservatory from './ui/d669/LearningObservatory.svelte'
   import D669Study from './ui/d669/D669Study.svelte'
   import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
@@ -128,7 +128,7 @@
         {:else if current === 'sanctuary'}
           {#if workspace && studyStore}<Sanctuary {workspace} store={studyStore} onWorkspace={next=>workspace=next}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Sanctuary…</p>{/if}
         {:else if current === 'games'}
-          {#if workspace && studyStore}<OracleLens {workspace} store={studyStore} onWorkspace={next=>workspace=next} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Oracle Lens…</p>{/if}
+          {#if workspace && studyStore}<GameRealm {workspace} store={studyStore} onWorkspace={next=>workspace=next} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Game Realm…</p>{/if}
         {:else if current === 'observatory'}
           {#if workspace && studyStore}<LearningObservatory {workspace} store={studyStore} onWorkspace={next=>workspace=next}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Learning Observatory…</p>{/if}
         {:else if studying}
@@ -149,4 +149,4 @@
   </div>
 </div>
 
-<style>.story-heading{margin:0;padding:.25rem 0}.story-heading h1{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:0;color:#ffe1a2}</style>
+<style>.story-heading{margin:0;padding:.25rem 0}.story-heading h1{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:0;color:#ffe1a2}:global(main:has(.realm-room .game-card) .room-stage){height:auto;min-height:0;aspect-ratio:auto}:global(main:has(.realm-room .game-card) .room-stage .scene-portrait),:global(main:has(.realm-room .game-card) .room-stage .ambient-scene){display:none}:global(main:has(.realm-room .game-card) .scene-plaque){position:static;padding:.25rem}:global(main:has(.realm-room .game-card) .scene-plaque h1){font-size:1.35rem;margin:0}</style>

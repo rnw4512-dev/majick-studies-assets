@@ -1,4 +1,5 @@
 import {assessmentEligible,questions} from '../d669-content'
+import {academicBankIds,investigationById,realmPool,realmCount,type RealmAId} from './realm-content'
 import {updateStudy,recordStudyAnswer} from '../d669-study'
 import type {WorkspaceState,JsonObject} from '../workspace'
 import {gameQuestionById,summarizeAnswers,type GameAnswer} from './analytics'
@@ -6,7 +7,7 @@ import {updateMending,MENDING_DELAY,type MendQueue} from './mending'
 import {grantSeal,grantLegacyChapterFragment,unlockLore,gameCollection} from './rewards'
 import {emptyRotation,rotatedBank,reserveBank,promptKey,shuffledOptions,type Rotation} from './rotation'
 export type RoundGrants={seal:boolean;fragment:boolean;lore:number;sparks:number}
-type Slot={id:string;repair:boolean;options?:string[]}
+type Slot={id:string;repair:boolean;options?:string[];claim?:string;judgment?:'valid'|'hexed';inspected?:number[]}
 export type GameRound={game:string;slots:Slot[];index:number;answers:GameAnswer[];usedAssist:boolean;assistId:string|null;removed:string|null;streak:number;bestStreak:number;moves:number;lightning:boolean;due:Record<string,number>;complete:boolean;guided:boolean;routes?:Record<string,string>;grants?:RoundGrants}
 export type Best={score:number;streak:number;moves:number}
 export type GameState={rounds:Record<string,GameRound>;mending:MendQueue;bests:Record<string,Best>;rotation?:Rotation}
@@ -19,8 +20,9 @@ function validRound(v:unknown,id:string):v is GameRound{
  if(!['usedAssist','lightning','complete','guided'].every(k=>typeof v[k]==='boolean')||!['streak','bestStreak','moves'].every(k=>nat(v[k]))||!record(v.due))return false
  if(v.complete!==(v.index===v.slots.length)||v.answers.length>v.slots.length||!(v.assistId===null||known(v.assistId))||!(v.removed===null||typeof v.removed==='string'))return false
  const slots=v.slots
+ if(!slots.every(s=>record(s)&&known(s.id)&&(id==='scholar-investigation'?investigationById.has(s.id):academicBankIds.has(s.id))&&(id==='hex-breaker'?typeof s.claim==='string'&&gameQuestionById.get(s.id)!.options.includes(s.claim)&&(s.judgment===undefined||s.judgment==='valid'||s.judgment==='hexed'):s.claim===undefined&&s.judgment===undefined)&&(id==='scholar-investigation'?Array.isArray(s.inspected)&&s.inspected.length<=3&&new Set(s.inspected).size===s.inspected.length&&s.inspected.every(i=>nat(i)&&i<=2):s.inspected===undefined)))return false
  if(!slots.every(s=>record(s)&&known(s.id)&&typeof s.repair==='boolean'&&(s.options===undefined||Array.isArray(s.options)&&s.options.length===gameQuestionById.get(s.id)!.options.length&&new Set(s.options).size===s.options.length&&s.options.every(o=>gameQuestionById.get(s.id as string)!.options.includes(o)))))return false
- if(!v.answers.every((a,i)=>record(a)&&known(a.id)&&a.id===slots[i]?.id&&typeof a.choice==='string'&&gameQuestionById.get(a.id)!.options.includes(a.choice)&&a.correct===(gameQuestionById.get(a.id)!.answer===a.choice)&&typeof a.assisted==='boolean'&&typeof a.independent==='boolean'&&typeof a.repair==='boolean'&&a.repair===slots[i]?.repair))return false
+ if(!v.answers.every((a,i)=>record(a)&&known(a.id)&&a.id===slots[i]?.id&&typeof a.choice==='string'&&gameQuestionById.get(a.id)!.options.includes(a.choice)&&a.correct===(gameQuestionById.get(a.id)!.answer===a.choice)&&typeof a.assisted==='boolean'&&typeof a.independent==='boolean'&&typeof a.repair==='boolean'&&a.repair===slots[i]?.repair&&(id==='hex-breaker'?typeof a.judgmentCorrect==='boolean'&&['valid','hexed'].includes(String(slots[i].judgment))&&a.judgmentCorrect===(slots[i].judgment===(slots[i].claim===gameQuestionById.get(a.id)!.answer?'valid':'hexed')):a.judgmentCorrect===undefined)&&(id!=='scholar-investigation'||slots[i].inspected?.length===3)))return false
  return Object.entries(v.due).every(([k,n])=>known(k)&&nat(n))&&(v.grants===undefined||record(v.grants)&&typeof v.grants.seal==='boolean'&&typeof v.grants.fragment==='boolean'&&nat(v.grants.lore)&&v.grants.lore<=50&&nat(v.grants.sparks)&&v.grants.sparks<=v.slots.length)
 }
 export function gamesFrom(state:WorkspaceState):GameState{
@@ -35,24 +37,40 @@ export function gamesFrom(state:WorkspaceState):GameState{
 }
 function edit(state:WorkspaceState,fn:(g:GameState)=>void){const g=gamesFrom(state);fn(g);state.progress[KEY]=g as unknown as JsonObject}
 const validGame=(id:string)=>/^[a-z0-9-]{1,64}$/.test(id)&&!['constructor','prototype','__proto__'].includes(id)
+function makeSlot(game:string,id:string,repair:boolean,seed:number):Slot{
+ const q=gameQuestionById.get(id)!,options=shuffledOptions(q,seed),slot:Slot={id,repair,options}
+ if(game==='hex-breaker'){const wrong=options.filter(o=>o!==q.answer);slot.claim=seed%3===0?q.answer:wrong[seed%wrong.length]}
+ if(game==='scholar-investigation')slot.inspected=[]
+ return slot
+}
+export function startRealmGame(s:WorkspaceState,id:RealmAId){startRotatingGame(s,id,realmPool(id),realmCount(id))}
+export function judgeHex(s:WorkspaceState,game:string,value:'valid'|'hexed'){
+ if(game!=='hex-breaker'||!['valid','hexed'].includes(value))return
+ edit(s,g=>{const r=g.rounds[game];if(r&&!r.complete&&r.answers.length===r.index&&r.slots[r.index].claim!==undefined)r.slots[r.index].judgment=value})
+}
+export function inspectEvidence(s:WorkspaceState,game:string,index:number){
+ if(game!=='scholar-investigation'||!Number.isInteger(index)||index<0||index>2)return
+ edit(s,g=>{const r=g.rounds[game];if(r&&!r.complete&&r.answers.length===r.index){const slot=r.slots[r.index];slot.inspected=[...new Set([...(slot.inspected??[]),index])]}})
+}
+export function canAnswerGame(r:GameRound){const slot=r.slots[r.index];return !!slot&&(r.game!=='hex-breaker'||!!slot.judgment)&&(r.game!=='scholar-investigation'||slot.inspected?.length===3)}
 export function startRotatingGame(state:WorkspaceState,game:string,pool:string[],count=9,lightning=false,guided=false){
  const rotation=gamesFrom(state).rotation??emptyRotation()
  const ids=rotatedBank(state,rotation,game,pool,count)
  startGame(state,game,ids,lightning,guided,pool)
 }
 export function startGame(state:WorkspaceState,game:string,ids:string[],lightning=false,guided=false,repairPool=ids){
- if(!validGame(game)||ids.length<5||ids.length>50||new Set(ids).size!==ids.length||ids.some(id=>{const q=gameQuestionById.get(id);return !q||!assessmentEligible(q)}))throw Error('Invalid game question set.')
+ if(!validGame(game)||ids.length<(game==='scholar-investigation'?2:5)||ids.length>50||new Set(ids).size!==ids.length||ids.some(id=>{const q=gameQuestionById.get(id);return !q||!assessmentEligible(q)||(game==='scholar-investigation'?!investigationById.has(id):!academicBankIds.has(id))}))throw Error('Invalid game question set.')
  edit(state,g=>{
   if(g.rounds[game]&&!g.rounds[game].complete)throw Error('Resume the unfinished round.')
   if(new Set(ids.map(id=>promptKey(gameQuestionById.get(id)!))).size!==ids.length)throw Error('Duplicate question prompts.')
   const rotation=g.rotation??(g.rotation=emptyRotation())
   reserveBank(rotation,game,ids)
-  const slots:Slot[]=ids.map((id,i)=>({id,repair:false,options:shuffledOptions(gameQuestionById.get(id)!,rotation.clock+i)}))
+  const slots:Slot[]=ids.map((id,i)=>makeSlot(game,id,false,rotation.clock+i))
   // Carry pending items into the next relevant round without changing its scored bank.
   const keys=new Set(ids.map(id=>promptKey(gameQuestionById.get(id)!)))
   const allowed=new Set(repairPool)
   const carry=Object.keys(g.mending).filter(id=>{const q=gameQuestionById.get(id);if(!q||!allowed.has(id)||keys.has(promptKey(q)))return false;keys.add(promptKey(q));return true}).slice(0,3)
-  for(const id of carry)slots.push({id,repair:true,options:shuffledOptions(gameQuestionById.get(id)!,rotation.clock+slots.length)})
+  for(const id of carry)slots.push(makeSlot(game,id,true,rotation.clock+slots.length))
   g.rounds[game]={game,slots,index:0,answers:[],usedAssist:false,assistId:null,removed:null,streak:0,bestStreak:0,moves:0,lightning,due:{},complete:false,guided}
  })
 }
@@ -72,17 +90,20 @@ export function assistGame(state:WorkspaceState,game:string){
 }
 export function answerGame(state:WorkspaceState,game:string,choice:string){
  edit(state,g=>{const r=g.rounds[game],q=r&&currentGameQuestion(r)
- if(!r||!q||r.complete||r.answers.length!==r.index||!q.options.includes(choice)||choice===r.removed)return
+ if(!r||!q||r.complete||r.answers.length!==r.index||!canAnswerGame(r)||!q.options.includes(choice)||choice===r.removed)return
  const assisted=r.assistId===q.id,independent=!assisted&&!r.guided,correct=q.answer===choice,repair=r.slots[r.index].repair
  r.answers.push({id:q.id,choice,correct,assisted,independent,repair});r.moves++
- r.streak=correct?r.streak+1:0;r.bestStreak=Math.max(r.bestStreak,r.streak)
- updateStudy(state,study=>recordStudyAnswer(state,study,q,choice,independent?'independent':'guided'))
+ const slot=r.slots[r.index],judgmentCorrect=r.game==='hex-breaker'?slot.judgment===(slot.claim===q.answer?'valid':'hexed'):undefined
+ if(judgmentCorrect!==undefined)r.answers[r.answers.length-1].judgmentCorrect=judgmentCorrect
+ const gameCorrect=correct&&judgmentCorrect!==false
+ r.streak=gameCorrect?r.streak+1:0;r.bestStreak=Math.max(r.bestStreak,r.streak)
+ if(academicBankIds.has(q.id))updateStudy(state,study=>recordStudyAnswer(state,study,q,choice,independent?'independent':'guided'))
  const spark='game:mending:'+q.id,hadSpark=!!state.rewards.receipts[spark]
- const mended=updateMending(state,g.mending,q.id,correct,independent)
+ const mended=updateMending(state,g.mending,q.id,gameCorrect,independent)
  if(!hadSpark&&state.rewards.receipts[spark]){const grants=r.grants??(r.grants={seal:false,fragment:false,lore:0,sparks:0});grants.sparks++}
  if(mended)delete r.due[q.id]
  // At most one repeat per question per round. A late miss stays queued for the next round.
- if(!correct&&!repair)r.due[q.id]=r.index+MENDING_DELAY+1
+ if(!gameCorrect&&!repair)r.due[q.id]=r.index+MENDING_DELAY+1
  })
 }
 export function advanceGame(state:WorkspaceState,game:string){
@@ -90,7 +111,7 @@ export function advanceGame(state:WorkspaceState,game:string){
  if(!r||r.complete||r.answers.length!==r.index+1)return
  r.index++;r.assistId=null;r.removed=null
  const due=Object.entries(r.due).filter(([id,at])=>at<=r.index&&Object.hasOwn(g.mending,id)).sort((a,b)=>a[1]-b[1])
- if(due.length&&r.index<=r.slots.length){const [id]=due[0];delete r.due[id];r.slots.splice(r.index,0,{id,repair:true,options:shuffledOptions(gameQuestionById.get(id)!, (g.rotation?.clock??0)+r.index)})}
+ if(due.length&&r.index<=r.slots.length){const [id]=due[0];delete r.due[id];r.slots.splice(r.index,0,makeSlot(game,id,true,(g.rotation?.clock??0)+r.index))}
  if(r.index<r.slots.length)return
  r.complete=true
  const result=summarizeAnswers(r.answers),prior=g.bests[game]

@@ -1,17 +1,18 @@
-import {questions,assessmentEligible,type D669Question} from '../d669-content'
+import {assessmentEligible,type D669Question} from '../d669-content'
 import {studyFrom} from '../d669-study'
 import type {WorkspaceState} from '../workspace'
 export type Exposure={count:number;last:number}
 export type Rotation={clock:number;seen:Record<string,Exposure>;lastBank:Record<string,string[]>}
 export const emptyRotation=():Rotation=>({clock:0,seen:{},lastBank:{}})
 export const promptKey=(q:D669Question)=>q.prompt.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')
-const byId=new Map(questions.map(q=>[q.id,q]))
+import {realmQuestions} from './realm-content'
+const byId=new Map(realmQuestions.map(q=>[q.id,q]))
 const topic=(q:D669Question)=>q.topicId??q.lessonId??q.section
 function hash(s:string){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 export function rotatedBank(state:WorkspaceState,rotation:Rotation,game:string,pool:string[],count:number){
  const unique=new Map<string,D669Question>()
  for(const id of pool){const q=byId.get(id);if(q&&assessmentEligible(q)&&!unique.has(promptKey(q)))unique.set(promptKey(q),q)}
- if(!Number.isInteger(count)||count<5||count>50||unique.size<count)throw Error('Not enough distinct eligible questions for this game.')
+ if(!Number.isInteger(count)||count<(game==='scholar-investigation'?2:5)||count>50||unique.size<count)throw Error('Not enough distinct eligible questions for this game.')
  const historical=new Map<string,Exposure>()
  for(const [i,a] of studyFrom(state.progress).attempts.entries()){const q=byId.get(a.question);if(!q)continue;const key=promptKey(q),old=historical.get(key);historical.set(key,{count:(old?.count??0)+1,last:i})}
  const prev=new Set((rotation.lastBank[game]??[]).map(id=>{const q=byId.get(id);return q?promptKey(q):id}))

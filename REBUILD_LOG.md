@@ -1,5 +1,9 @@
 # Aetheria | Moonlit Collegium — shared rebuild log
 
+## CURRENT STATE — 2026-12-04
+
+- Production 6967c9f verified CI and Pages 47242868811 green. Part 1C-A candidate: Game Realm entry, shared session Gauntlet/Hex/Investigation, exact two original cases, bank-only academic credit, mechanics persisted, review links, reduced-motion and responsive tests. CI and Claude review required before main/Part B. No art binaries or production changes.
+
 ## CURRENT STATE — 2026-12-03
 
 - Claude approved Library 1c84eb3 locally (77 unit, 37 browser), conditional on exact SHA CI. Arcade 697cec0 remote CI 47239140357 failed three reduced-motion assertions: browser test manually called CSSAnimation.play(), overriding stylesheet animation lifecycle. Revised test observes natural movement without changing animation ownership; zero-motion assertion retained. Polish includes per-round newly granted rewards, live announcements, next unlocked chapter/replay, parchment answer tiles, Guardian reaction, combo meter, correct poof, topic summary and practice link. Review and CI required on new SHA; production remains b62816c. Real arcade artwork still missing and unapproved.
