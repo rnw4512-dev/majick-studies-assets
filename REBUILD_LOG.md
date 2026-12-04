@@ -2,6 +2,8 @@
 
 ## CURRENT STATE — 2026-12-03
 
+- Arcade visual integration: owner-approved art package prepared (24 transparent sprites, two background sizes, manifest); scene-config and independent flight paths added to existing ambient owner, with safe build-time asset availability gate, SVG fallback, reduced-motion/hidden-tab rules, responsive tests. Binary upload still pending; no release and no claim of live artwork. Study reward repair 4a86512 CI green; remaining Claude game-kit corrections unchanged. Production stays b62816c.
+
 - Claude reviewed 19bd863 + 118a828 (reported 71/71 unit, 32/32 browser, check 0/0), not for release. Rotation 0199dd3 CI 47234696225 green. First review repair commit restores original Study Hall first-correct reward eligibility, filters malformed sharedGamesV1 records, expands Guardian personality categories, and adds regression tests for economy/import/fragment guard. Library integration and shared UI remain pending. Production stays b62816c; no release before Claude review.
 
 - Part 1A rotation milestone: core commit 118a828 CI 47233703195 green. Added persistent cross-game prompt-level exposure history, imported study-attempt awareness, least-seen selection, concept diversity tie-break, replay-order protection, saved answer-choice shuffle, and relevant-pool carryover repairs. Tests cover disjoint banks, exhaustion and backup persistence. Game-specific content adapters and reusable UI still pending; no production release or Claude approval yet.

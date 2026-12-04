@@ -41,10 +41,13 @@ for(const width of [390,820,1366]){
     await expect(page.getByRole('heading',{level:1})).toHaveText('Scholar’s Study Hall')
     await expect(ambient).toHaveAttribute('data-ambient','study')
     await expect(page.locator('.ambient-firefly')).toHaveCount(0)
+    const uploaded=await page.locator('.ambient-sprite').count()>0
+    if(uploaded){await expect(count('.ambient-sprite')).toHaveCount(mobile?4:6)}else{
     await expect(count('.ambient-candle')).toHaveCount(mobile?3:4)
     await expect(count('.ambient-quill')).toHaveCount(mobile?3:4)
     await expect(page.locator('.ambient-painted-candle')).toHaveCount(3)
-    await expect.poll(moving).toBe(mobile?18:23)
+    }
+    await expect.poll(moving).toBe(uploaded?(mobile?7:9):(mobile?18:23))
     expect(await page.locator('.magic-spark,.magic-poof').count()).toBeLessThanOrEqual(24)
     await expect(page.locator('.magic-poof')).toHaveCount(0)
     await page.getByRole('button',{name:'Reduce motion: Off'}).click()
@@ -54,7 +57,8 @@ for(const width of [390,820,1366]){
     await expect(page.locator('.magic-poof')).toHaveCount(0)
     await page.getByRole('link',{name:'Explore Learning Lab'}).click()
     await expect(ambient).toHaveAttribute('data-ambient','learn')
-    await expect(count('.ambient-mote')).toHaveCount(mobile?3:5)
+    if(uploaded)await expect(count('.ambient-sprite')).toHaveCount(mobile?4:6)
+    else await expect(count('.ambient-mote')).toHaveCount(mobile?3:5)
     await expect.poll(moving).toBe(0)
   })
 }

@@ -56,3 +56,16 @@
 .school:is(.still,.magic-paused) .ambient-motion{animation:none}
 @media(prefers-reduced-motion:reduce){.school .ambient-motion{animation:none}.school .portal-arrow{transition:none}}
 .magic-poof{position:absolute;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff0bd88 0%,#c8a2ef55 28%,#e3ba7930 43%,transparent 72%);pointer-events:none}
+
+/* Independent scene sprites. Translation covers meaningful room distance, never the question card. */
+.ambient-sprite{width:clamp(40px,6vw,96px);height:auto;object-fit:contain;filter:drop-shadow(0 0 7px #efc88066);animation:arcade-candle-flight var(--duration) ease-in-out var(--delay) infinite}
+.ambient-sprite[data-kind=feather]{width:clamp(42px,6.5vw,104px);animation-name:arcade-feather-flight}
+.ambient-sprite[data-kind=chess],.ambient-sprite[data-kind=puzzle]{width:clamp(50px,7vw,112px);animation-name:arcade-relic-flight}
+@keyframes arcade-candle-flight{0%,100%{transform:translate(0,0)}25%{transform:translate(6vw,12px)}50%{transform:translate(-3vw,38px)}75%{transform:translate(-5vw,-6px)}}
+@keyframes arcade-feather-flight{0%,100%{transform:translate(0,0) rotate(-18deg)}18%{transform:translate(10vw,-28px) rotate(15deg)}38%{transform:translate(17vw,12px) rotate(48deg)}62%{transform:translate(-6vw,48px) rotate(-35deg)}82%{transform:translate(-8vw,-12px) rotate(-65deg)}}
+@keyframes arcade-relic-flight{0%,100%{transform:translate(0,0) rotate(-5deg)}33%{transform:translate(5vw,-20px) rotate(9deg)}66%{transform:translate(-4vw,15px) rotate(-12deg)}}
+/* Existing SVG fallback now travels rather than bobbing in place. */
+.ambient-candle{animation-name:arcade-candle-flight}
+.ambient-quill{animation-name:arcade-feather-flight}
+.school:is(.still,.magic-paused) .ambient-motion{animation:none}
+@media(prefers-reduced-motion:reduce){.school .ambient-motion{animation:none}}

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { SceneId } from './scene-config'
+  import {arcadeReady,type SceneId} from './scene-config'
+  import ArcadeSprites from './ArcadeSprites.svelte'
   import type { CoverRect } from './cover-geometry'
   let { room, cover }: {room: SceneId; cover: CoverRect|null} = $props()
   // Authored scene-relative free-floating positions. Additional desktop-only details use CSS.
@@ -30,7 +31,9 @@
     {#each [[29,48],[73,60],[48,77]] as [x,y],i}
       <span class="ambient-wisp ambient-motion" class:ambient-desktop={i===2} style="--x:{x}%;--y:{y}%;--delay:{-3-i*5}s"></span>
     {/each}
-  {:else if room==='study'}
+  {:else if arcadeReady && (room==='study'||room==='learn'||room==='games'||room==='observatory')}
+    <ArcadeSprites {room}/>
+  {:else if room==='study'||room==='games'}
     {#each candles as [x,y,delay],i}
       <svg class="ambient-candle ambient-motion" class:ambient-desktop={i===3} style="--x:{x}%;--y:{y}%;--delay:{delay}s" viewBox="0 0 48 104" xmlns="http://www.w3.org/2000/svg">
         <ellipse class="ambient-flame ambient-motion" cx="24" cy="20" rx="9" ry="13" fill="#ffc066"/>
