@@ -113,5 +113,5 @@ export function normalizeGuardianIdentities(state:WorkspaceState):boolean{
 }
 export function guardianPresentation(id:string,p:JsonObject){
  const type=resolveGuardianType(p)
- return {name:str(p.displayName)||str(p.individualName)||str(p.customName)||str(p.name)||id,canon:type?GUARDIANS[type].canon:undefined,hue:typeof p.hue==='number'?p.hue:0,accent:/^#[0-9a-f]{6}$/i.test(str(p.accent))?str(p.accent):type?GUARDIANS[type].accent:'#b79ad9',personality:str(p.personality)||(type?GUARDIANS[type].personality:'')}
+ return {name:str(p.displayName)||str(p.individualName)||str(p.customName)||str(p.name)||id,canon:type?GUARDIANS[type].canon:undefined,species:type?GUARDIANS[type].species:undefined,hue:typeof p.hue==='number'?p.hue:0,accent:/^#[0-9a-f]{6}$/i.test(str(p.accent))?str(p.accent):type?GUARDIANS[type].accent:'#b79ad9',personality:str(p.personality)||(type?GUARDIANS[type].personality:'')}
 }

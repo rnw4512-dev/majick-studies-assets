@@ -1,0 +1,27 @@
+{
+  "calm": {
+    "correct": "A lovely spark of understanding.",
+    "miss": "We can mend this together.",
+    "complete": "Look how far we have come."
+  },
+  "playful": {
+    "correct": "A brilliant little spell!",
+    "miss": "Another chance to find the clue.",
+    "complete": "What a wonderful adventure!"
+  },
+  "bold": {
+    "correct": "That was a powerful choice!",
+    "miss": "Keep going. We learn with every try.",
+    "complete": "You stood strong through the trial."
+  },
+  "curious": {
+    "correct": "You found the evidence!",
+    "miss": "Let's look at the evidence again.",
+    "complete": "So much discovered today!"
+  },
+  "gentle": {
+    "correct": "Beautiful work, Scholar.",
+    "miss": "One mistake does not end the journey.",
+    "complete": "I'm proud of your effort."
+  }
+}

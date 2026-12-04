@@ -43,27 +43,31 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
     const session = study.session
     const question = session && studyQuestion(session)
     if (!session || !question || session.choices.length !== session.index || !question.options.includes(choice)) return
+    session.choices.push(choice)
+    recordStudyAnswer(state,study,question,choice,session.mode)
+  })
+}
+
+// Shared academic evidence and existing first-correct / effort ledger. Caller validates choices.
+export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669Question,choice:string,mode:StudyMode){
     const correct = question.answer === choice
     const previouslyAttempted = study.attempts.some(a => a.question === question.id && a.mode !== 'guided')
     state.sanctuary.lastStudyGrowth = []
-    session.choices.push(choice)
-    study.attempts.push({ question: question.id, chosen: choice, correct, mode: session.mode })
+    study.attempts.push({ question: question.id, chosen: choice, correct, mode: mode })
 
     // Guided and ungraded responses cannot earn independent reward receipts.
     const receipt = 'd669:first-correct:' + question.id
-    if (correct && session.mode !== 'guided' && !state.rewards.receipts[receipt]) {
+    if (correct && assessmentEligible(question) && mode !== 'guided' && !state.rewards.receipts[receipt]) {
       state.rewards.receipts[receipt] = true
       state.rewards.xp += 10
       state.rewards.crystals += 1
       growFromStudy(state, (question.difficulty ?? 3) >= 4)
-    } else if (!correct && session.mode !== 'guided' && assessmentEligible(question) && !previouslyAttempted && !state.rewards.receipts[receipt] && !state.rewards.receipts['d669:first-effort:'+question.id]) {
+    } else if (!correct && mode !== 'guided' && assessmentEligible(question) && !previouslyAttempted && !state.rewards.receipts[receipt] && !state.rewards.receipts['d669:first-effort:'+question.id]) {
       // Only the first independent encounter can grant consolation growth. Never replay imported history.
       state.rewards.receipts['d669:first-effort:'+question.id] = true
       growFromEffort(state)
     }
-  })
 }
-
 export function advanceStudy(study: Study) {
   const session = study.session
   if (session && session.index < session.ids.length && session.choices.length === session.index + 1) {

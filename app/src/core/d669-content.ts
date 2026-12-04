@@ -31,6 +31,7 @@ export type D669Question = {
   options: string[]
   answer: string
   correctIndex?: number
+  keyClue?: string
   why: string
 }
 
