@@ -2,6 +2,8 @@
 
 ## CURRENT STATE — 2026-12-03
 
+- Claude reviewed 19bd863 + 118a828 (reported 71/71 unit, 32/32 browser, check 0/0), not for release. Rotation 0199dd3 CI 47234696225 green. First review repair commit restores original Study Hall first-correct reward eligibility, filters malformed sharedGamesV1 records, expands Guardian personality categories, and adds regression tests for economy/import/fragment guard. Library integration and shared UI remain pending. Production stays b62816c; no release before Claude review.
+
 - Part 1A rotation milestone: core commit 118a828 CI 47233703195 green. Added persistent cross-game prompt-level exposure history, imported study-attempt awareness, least-seen selection, concept diversity tie-break, replay-order protection, saved answer-choice shuffle, and relevant-pool carryover repairs. Tests cover disjoint banks, exhaustion and backup persistence. Game-specific content adapters and reusable UI still pending; no production release or Claude approval yet.
 
 - Part 1A core milestone: sharedGamesV1 state, one academic evidence/receipt owner extracted from d669-study, persistent Mending Queue with four intervening answers when possible, one-time Seal/collectible ledger, personality reactions, topic analytics. Existing story implementation remains unreleased and unchanged pending kit integration. New test coverage for assist, delayed repair, backup roundtrip and non-farming. UI and browser acceptance tests still pending; do not treat this intermediate commit as Part 1A approval or release. User-confirmed real restoration remains protected. Production stays b62816c.

@@ -57,7 +57,7 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
 
     // Guided and ungraded responses cannot earn independent reward receipts.
     const receipt = 'd669:first-correct:' + question.id
-    if (correct && assessmentEligible(question) && mode !== 'guided' && !state.rewards.receipts[receipt]) {
+    if (correct && mode !== 'guided' && !state.rewards.receipts[receipt]) {
       state.rewards.receipts[receipt] = true
       state.rewards.xp += 10
       state.rewards.crystals += 1

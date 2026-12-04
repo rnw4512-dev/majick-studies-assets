@@ -10,7 +10,28 @@ export type GameRound={game:string;slots:Slot[];index:number;answers:GameAnswer[
 export type Best={score:number;streak:number;moves:number}
 export type GameState={rounds:Record<string,GameRound>;mending:MendQueue;bests:Record<string,Best>;rotation?:Rotation}
 const KEY='sharedGamesV1'
-export function gamesFrom(state:WorkspaceState):GameState{return (state.progress[KEY] as unknown as GameState|undefined)??{rounds:{},mending:{},bests:{}}}
+const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)
+const nat=(v:unknown):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0
+const known=(v:unknown):v is string=>typeof v==='string'&&gameQuestionById.has(v)
+function validRound(v:unknown,id:string):v is GameRound{
+ if(!record(v)||v.game!==id||!Array.isArray(v.slots)||!v.slots.length||!Array.isArray(v.answers)||!nat(v.index)||v.index>v.slots.length||v.answers.length<v.index||v.answers.length>v.index+1)return false
+ if(!['usedAssist','lightning','complete','guided'].every(k=>typeof v[k]==='boolean')||!['streak','bestStreak','moves'].every(k=>nat(v[k]))||!record(v.due))return false
+ if(v.complete!==(v.index===v.slots.length)||v.answers.length>v.slots.length||!(v.assistId===null||known(v.assistId))||!(v.removed===null||typeof v.removed==='string'))return false
+ const slots=v.slots
+ if(!slots.every(s=>record(s)&&known(s.id)&&typeof s.repair==='boolean'&&(s.options===undefined||Array.isArray(s.options)&&s.options.length===gameQuestionById.get(s.id)!.options.length&&new Set(s.options).size===s.options.length&&s.options.every(o=>gameQuestionById.get(s.id as string)!.options.includes(o)))))return false
+ if(!v.answers.every((a,i)=>record(a)&&known(a.id)&&a.id===slots[i]?.id&&typeof a.choice==='string'&&gameQuestionById.get(a.id)!.options.includes(a.choice)&&a.correct===(gameQuestionById.get(a.id)!.answer===a.choice)&&typeof a.assisted==='boolean'&&typeof a.independent==='boolean'&&typeof a.repair==='boolean'&&a.repair===slots[i]?.repair))return false
+ return Object.entries(v.due).every(([k,n])=>known(k)&&nat(n))
+}
+export function gamesFrom(state:WorkspaceState):GameState{
+ const raw=state.progress[KEY],out:GameState={rounds:{},mending:{},bests:{}}
+ if(!record(raw))return out
+ if(record(raw.rounds))for(const [id,r] of Object.entries(raw.rounds))if(validGame(id)&&validRound(r,id))out.rounds[id]=r
+ if(record(raw.mending))for(const [id,m] of Object.entries(raw.mending))if(known(id)&&record(m)&&m.id===id&&nat(m.misses))out.mending[id]={id,misses:m.misses}
+ if(record(raw.bests))for(const [id,b] of Object.entries(raw.bests))if(validGame(id)&&record(b)&&nat(b.score)&&b.score<=100&&nat(b.streak)&&nat(b.moves))out.bests[id]={score:b.score,streak:b.streak,moves:b.moves}
+ const r=raw.rotation
+ if(record(r)&&nat(r.clock)&&record(r.seen)&&record(r.lastBank)&&Object.values(r.seen).every(x=>record(x)&&nat(x.count)&&nat(x.last))&&Object.entries(r.lastBank).every(([id,b])=>validGame(id)&&Array.isArray(b)&&b.every(known)))out.rotation=r as unknown as Rotation
+ return out
+}
 function edit(state:WorkspaceState,fn:(g:GameState)=>void){const g=gamesFrom(state);fn(g);state.progress[KEY]=g as unknown as JsonObject}
 const validGame=(id:string)=>/^[a-z0-9-]{1,64}$/.test(id)&&!['constructor','prototype','__proto__'].includes(id)
 export function startRotatingGame(state:WorkspaceState,game:string,pool:string[],count=9,lightning=false,guided=false){
