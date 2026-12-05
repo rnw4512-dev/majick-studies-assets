@@ -14,7 +14,7 @@ for(const width of [390,820,1366])test('Realm B matching board and section sort 
  for(let i=0;i<5;i++){
   const c=clue.nth(i),qid=(await c.getAttribute('data-clue'))!
   await c.focus();await page.keyboard.press('Enter');await expect(c).toHaveAttribute('aria-pressed','true')
-  const a=board.locator('[data-answer-id="'+qid+'"]');await a.focus();await page.keyboard.press('Enter');await expect(c).toBeDisabled();await expect(a).toBeDisabled();await expect(board.locator('.links line')).toHaveCount(i+1)
+  const a=board.locator('[data-answer-id="'+qid+'"]');await a.focus();await page.keyboard.press('Enter');await expect(c).toBeDisabled();await expect(a).toBeDisabled();await expect(board.locator('.links line[visibility=visible]')).toHaveCount(i+1)
  }
  await expect(board.getByText('4/5 first-try matches · 80%')).toBeVisible()
  await expect(board.getByText('✦ Realm Seal +25 XP')).toBeVisible();expect(await board.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0)
@@ -25,4 +25,25 @@ for(const width of [390,820,1366])test('Realm B matching board and section sort 
  const prompt=await card.getByRole('heading',{level:2}).innerText(),q=questions.find(q=>q.prompt===prompt)!
  await page.keyboard.press(q.section==='Section 5'?'1':'5');await expect(card.getByText('✗ Not quite')).toBeVisible();await expect(card.getByRole('button',{name:'Next question'})).toBeFocused();await expect(card.getByRole('button',{name:'Review this lesson'})).toBeVisible()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await card.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0);await expect(page.getByLabel('Study rewards')).toHaveText('25 XP · 0 crystals')
+})
+
+test('resumed constellation draws nonzero first-link geometry three consecutive times',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto('/#/games')
+ await page.getByRole('button',{name:'Play Memory Constellation'}).click()
+ const board=page.locator('.constellation'),clues=board.locator('[data-star=clue]')
+ for(let i=0;i<3;i++){
+  const c=clues.nth(i),id=(await c.getAttribute('data-clue'))!
+  await c.focus();await page.keyboard.press('Enter');await expect(c).toHaveAttribute('aria-pressed','true')
+  await page.reload();await page.getByRole('button',{name:'Resume Memory Constellation'}).click()
+  await expect(c).toHaveAttribute('aria-pressed','true')
+  const answer=board.locator('[data-answer-id="'+id+'"]')
+  await answer.focus();await page.keyboard.press('Enter')
+  await expect(c).toHaveClass(/linked/)
+  const line=board.locator('.links line[data-link="'+id+'"]')
+  await expect(line).toHaveAttribute('visibility','visible')
+  await expect.poll(()=>line.evaluate(el=>{const l=el as SVGLineElement;return l.x2.baseVal.value>l.x1.baseVal.value&&l.y1.baseVal.value>0&&l.y2.baseVal.value>0})).toBe(true)
+  await expect(board.locator('.links line[visibility=visible]')).toHaveCount(i+1)
+ }
 })

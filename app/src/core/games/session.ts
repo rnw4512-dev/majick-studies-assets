@@ -32,10 +32,13 @@ function validRound(v:unknown,id:string):v is GameRound{
 }
 function validMatchBoard(v:Record<string,unknown>,slots:Slot[]){
  const b=v.board,ids=slots.map(s=>s.id)
- if(!record(b)||slots.length!==5||new Set(ids).size!==5||!Array.isArray(b.linked)||!Array.isArray(b.misses)||!b.linked.every(id=>ids.includes(id))||!b.misses.every(id=>ids.includes(id))||new Set(b.linked).size!==b.linked.length||new Set(b.misses).size!==b.misses.length||!(b.selected===null||typeof b.selected==='string'&&ids.includes(b.selected)&&!b.linked.includes(b.selected)))return false
+ if(!record(b))return false
+ if(!Array.isArray(b.linked)||!Array.isArray(b.misses))return false
+ const linked=b.linked as string[],misses=b.misses as string[]
+ if(slots.length!==5||new Set(ids).size!==5||!linked.every(id=>ids.includes(id))||!misses.every(id=>ids.includes(id))||new Set(linked).size!==linked.length||new Set(misses).size!==misses.length||!(b.selected===null||typeof b.selected==='string'&&ids.includes(b.selected)&&!linked.includes(b.selected)))return false
  if(b.last!==null&&(!record(b.last)||!ids.includes(String(b.last.clue))||typeof b.last.choice!=='string'||!expectedOptions('memory-constellation',String(b.last.clue),slots).includes(b.last.choice)||b.last.correct!==(gameQuestionById.get(String(b.last.clue))!.answer===b.last.choice)))return false
- if(!Array.isArray(v.answers)||v.index!==b.linked.length||v.answers.length!==b.linked.length||v.complete!==(b.linked.length===5)||!nat(v.moves)||v.moves<b.linked.length+b.misses.length)return false
- return v.answers.every((a,i)=>record(a)&&a.id===b.linked[i]&&known(a.id)&&a.choice===gameQuestionById.get(a.id)!.answer&&a.correct===true&&a.assisted===false&&a.independent===!b.misses.includes(a.id)&&a.repair===false)
+ if(!Array.isArray(v.answers)||v.index!==linked.length||v.answers.length!==linked.length||v.complete!==(linked.length===5)||!nat(v.moves)||v.moves<linked.length+misses.length)return false
+ return v.answers.every((a,i)=>record(a)&&a.id===linked[i]&&known(a.id)&&a.choice===gameQuestionById.get(a.id)!.answer&&a.correct===true&&a.assisted===false&&a.independent===!misses.includes(a.id)&&a.repair===false)
 }
 export function gamesFrom(state:WorkspaceState):GameState{
  const raw=state.progress[KEY],out:GameState={rounds:{},mending:{},bests:{}}

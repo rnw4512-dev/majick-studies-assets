@@ -15,20 +15,37 @@
  let last=$derived(b.last&&gameQuestionById.get(b.last.clue))
  let summary=$derived(summarizeAnswers(r.answers))
  let busy=$state(false),issue=$state(''),expanded=$state<string[]>([]),root=$state<HTMLElement>(),grid=$state<HTMLElement>()
- let lines=$state<{id:string;x1:number;y1:number;x2:number;y2:number}[]>([])
+ let geometry=$state<Record<string,{x1:number;y1:number;x2:number;y2:number}>>({})
+ let frame=0
+ let mounted=false
  let announced=$state(false),flash=$state(false)
  function measure(){
   if(!grid)return
   const bounds=grid.getBoundingClientRect()
-  lines=b.linked.flatMap(id=>{
-   const clue=grid?.querySelector('[data-clue="'+id+'"]'),answer=grid?.querySelector('[data-answer-id="'+id+'"]')
-   if(!clue||!answer)return []
+  const next:typeof geometry={}
+  for(const id of b.linked){
+   const clue=grid.querySelector('[data-clue="'+id+'"]'),answer=grid.querySelector('[data-answer-id="'+id+'"]')
+   if(!clue||!answer)continue
    const c=clue.getBoundingClientRect(),a=answer.getBoundingClientRect()
-   return [{id,x1:c.right-bounds.left,y1:c.top+c.height/2-bounds.top,x2:a.left-bounds.left,y2:a.top+a.height/2-bounds.top}]
-  })
+   if(c.width&&a.width)next[id]={x1:c.right-bounds.left,y1:c.top+c.height/2-bounds.top,x2:a.left-bounds.left,y2:a.top+a.height/2-bounds.top}
+  }
+  geometry=next
  }
- $effect(()=>{b.linked;expanded;void tick().then(measure)})
- onMount(()=>{const observer=new ResizeObserver(measure);if(grid)observer.observe(grid);measure();return()=>observer.disconnect()})
+ function scheduleMeasure(){
+  if(!mounted)return
+  cancelAnimationFrame(frame)
+  frame=requestAnimationFrame(()=>{if(mounted)measure()})
+ }
+ async function settleLines(){await tick();if(mounted){measure();scheduleMeasure()}}
+ $effect(()=>{b.linked;expanded;grid;void settleLines()})
+ onMount(()=>{
+  mounted=true
+  const observer=new ResizeObserver(scheduleMeasure)
+  if(grid){observer.observe(grid);for(const child of grid.querySelectorAll('.star,.star-cell,.star-column'))observer.observe(child)}
+  void settleLines()
+  void document.fonts.ready.then(()=>{if(mounted)scheduleMeasure()})
+  return()=>{mounted=false;cancelAnimationFrame(frame);observer.disconnect()}
+ })
  async function change(fn:(s:WorkspaceState)=>void){
   if(busy)return false;busy=true;issue=''
   try{onWorkspace(await store.update(workspace.localRevision,fn));return true}
@@ -40,7 +57,7 @@
  function focusStar(kind:'clue'|'answer',id?:string){const list=Array.from(grid?.querySelectorAll<HTMLButtonElement>('button[data-star="'+kind+'"]:not([disabled])')??[]);(id?list.find(e=>e.dataset.clue===id):list[0])?.focus({preventScroll:true})}
  async function chooseClue(id:string){if(await change(s=>selectMatchClue(s,id))){await tick();focusStar('answer')}}
  async function chooseAnswer(choice:string){if(!b.selected)return;const id=b.selected,correct=gameQuestionById.get(id)?.answer===choice;flash=false
-  if(await change(s=>matchStar(s,choice))){await tick();flash=true;if(correct){onCorrect(root);if(r.complete){announced=!!r.grants?.seal;root?.querySelector<HTMLButtonElement>('.result-replay')?.focus()}else focusStar('clue')}else focusStar('clue',id)}
+  if(await change(s=>matchStar(s,choice))){await settleLines();flash=true;if(correct){onCorrect(root);if(r.complete){announced=!!r.grants?.seal;root?.querySelector<HTMLButtonElement>('.result-replay')?.focus()}else focusStar('clue')}else focusStar('clue',id)}
  }
  function arrows(e:KeyboardEvent){
   if(!e.key.startsWith('Arrow')||busy||!(e.target instanceof HTMLButtonElement)||!e.target.dataset.star)return
@@ -56,14 +73,14 @@
  <p class="board-intro">Choose a clue star, then its matching answer. Link all five pairs. First-try accuracy earns a Seal at 80% or higher. No academic XP or Mending.</p>
  <div class="board-status" role="status"><span>{b.linked.length}/5 linked · {b.misses.length} first-try {b.misses.length===1?'miss':'misses'} · {r.moves} moves</span>{#if busy}<span>Saving…</span>{/if}</div>
  {#if issue}<p role="alert">{issue}</p>{/if}
- <div class="match-grid" bind:this={grid} onkeydown={arrows} role="group" aria-label="Constellation matching board">
-  <svg class="links" aria-hidden="true">{#each lines as line (line.id)}<line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2}/>{/each}</svg>
+ <div class="match-grid" bind:this={grid} role="group" aria-label="Constellation matching board">
+  <svg class="links" aria-hidden="true">{#each b.linked as id (id)}{@const line=geometry[id]}<line data-link={id} x1={line?.x1??0} y1={line?.y1??0} x2={line?.x2??0} y2={line?.y2??0} visibility={line?"visible":"hidden"}/>{/each}</svg>
   <div class="star-column"><h3>Clue stars</h3>
   {#each clues as clue,i (clue.id)}
    {@const text=clue.keyClue?.trim()||clue.prompt}
    {@const linked=b.linked.includes(clue.id)}
    <div class="star-cell">
-    <button class="star clue" data-star="clue" data-clue={clue.id} class:linked class:wrong={flash&&b.last?.clue===clue.id&&!b.last.correct} aria-pressed={b.selected===clue.id} disabled={busy||linked||r.complete} onclick={()=>chooseClue(clue.id)}><span class="star-icon" aria-hidden="true">{linked?'✦':'✧'}</span><span>{i+1}. {expanded.includes(clue.id)?text:short(text)}{#if linked}<small>✓ Linked</small>{/if}</span></button>
+    <button class="star clue" data-star="clue" data-clue={clue.id} class:linked class:wrong={flash&&b.last?.clue===clue.id&&!b.last.correct} aria-pressed={b.selected===clue.id} disabled={busy||linked||r.complete} onkeydown={arrows} onclick={()=>chooseClue(clue.id)}><span class="star-icon" aria-hidden="true">{linked?'✦':'✧'}</span><span>{i+1}. {expanded.includes(clue.id)?text:short(text)}{#if linked}<small>✓ Linked</small>{/if}</span></button>
     {#if text.length>90}<button class="full" aria-expanded={expanded.includes(clue.id)} aria-label={(expanded.includes(clue.id)?'Hide full':'Show full')+' clue '+(i+1)} onclick={()=>toggle(clue.id)}>{expanded.includes(clue.id)?'Show less':'Show full'}</button>{/if}
    </div>
   {/each}
@@ -72,7 +89,7 @@
   {#each choices as choice,i (choice)}
    {@const id=clues.find(c=>c.answer===choice)!.id}
    {@const linked=b.linked.includes(id)}
-   <button class="star answer" data-star="answer" data-answer-id={id} class:linked class:wrong={flash&&b.last?.choice===choice&&!b.last.correct} disabled={busy||linked||r.complete||!b.selected} onclick={()=>chooseAnswer(choice)}><span class="star-icon" aria-hidden="true">{linked?'✦':'✧'}</span><span>{String.fromCharCode(65+i)}. {choice}{#if linked}<small>✓ Linked</small>{/if}</span></button>
+   <button class="star answer" data-star="answer" data-answer-id={id} class:linked class:wrong={flash&&b.last?.choice===choice&&!b.last.correct} disabled={busy||linked||r.complete||!b.selected} onkeydown={arrows} onclick={()=>chooseAnswer(choice)}><span class="star-icon" aria-hidden="true">{linked?'✦':'✧'}</span><span>{String.fromCharCode(65+i)}. {choice}{#if linked}<small>✓ Linked</small>{/if}</span></button>
   {/each}
   </div>
  </div>
