@@ -297,3 +297,9 @@ Copied previously verified CC0/CC-BY music and spell assets by existing Git blob
 ## 2026-12-03 — Durable Oracle response confirmation
 
 - Claude reviewed 3952441: typecheck/unit/build green, but the Oracle reload browser test still raced the IndexedDB transaction because busy disables the Save button before commit. Reproduced locally at 12x CPU throttling (1/3 failed). Applied the exact reviewed fix: learner-visible `✓ Response saved` only after successful awaited change; clear the signal on edits and before saving; browser test waits for that status before reload. Claude reports 6/6 throttled passes, 31/31 full browser suite and svelte-check 0/0. Remote CI on this exact revision remains the release gate; user authorized release if green. Production still a09a6e5 at time of edit. No economy, artwork, schema, or assessment changes.
+
+## 2026-12-05 — Step 2A game artwork wiring
+
+Presentation-only mapping of existing approved game WebPs, responsive 820px variants, static dark scrims and Arcade reward icons; Game Realm heading panel. No new art, economy, progress or frozen legacy changes. Rare chest icon reserved for a real rare-chest presentation (no separate reward exists). Step 2B remains blocked on Claude review. Release only via Aetheria sync-upstream.yml after explicit approval.
+
+- Claude visual review correction: replace full-card scrims with dedicated responsive 140/110px picture banners and 100px thumbnails, solid content panels, lower-edge labels and shallow bottom fades. Preserve Seal announcement text with icon and assert exactly once. No new assets or progression changes.

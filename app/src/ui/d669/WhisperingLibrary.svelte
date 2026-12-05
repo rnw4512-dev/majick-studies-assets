@@ -1,5 +1,6 @@
 <script lang="ts">
  import {tick} from 'svelte'
+ import GameBanner from '../games/GameBanner.svelte'
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
  import {chapters,chapterId,chapterCompleted,legacyCompleted,startChapter,storyRound,oldStoryPending,migrateStory} from '../../core/d669-story'
@@ -23,7 +24,7 @@
  {:else if oldStoryPending(workspace.state)}
  <article class="d669-glass"><h2>Resume saved chapter</h2><p>Earlier guided answers remain guided. New answers use the shared game engine.</p><button class="portal" disabled={busy} onclick={()=>change(migrateStory)}>Resume checkpoint</button></article>
  {:else}
- <article class="d669-glass"><h2>Restore the enchanted library</h2><p>Nine rotating questions per chapter. Earn a Seal at 80% independent accuracy. The original three chapters award one fragment for a first perfect independent clear.</p><label><input type="checkbox" bind:checked={lightning}/> Lightning challenge (optional 30-second goal)</label>
+ <article class="d669-glass art-panel"><GameBanner game="whispering-library" label="Whispering Library"/><h2>Restore the enchanted library</h2><p>Nine rotating questions per chapter. Earn a Seal at 80% independent accuracy. The original three chapters award one fragment for a first perfect independent clear.</p><label><input type="checkbox" bind:checked={lightning}/> Lightning challenge (optional 30-second goal)</label>
  <div class="chapter-list">{#each chapters as c,i}<div class="chapter-row"><div><strong>Chapter {i+1}: {c.title}</strong>{#if chapterCompleted(workspace.state,i)} <span class="completed">✓ Completed</span>{:else if legacyCompleted(workspace.state,i)} <small>Old completion retained</small>{/if}<small>9 questions · {c.sections.map(n=>'S'+n).join(', ')} · {c.gate} XP</small></div><button class="portal" disabled={busy||workspace.state.rewards.xp<c.gate} onclick={()=>begin(i)}>{chapterCompleted(workspace.state,i)?'Replay':'Begin chapter'} {i+1}</button></div>{/each}</div></article>
  {/if}
  <nav class="d669-controls"><a class="portal" href="#/study">Return to Study Hall</a><a class="portal" href="#/observatory">OA readiness</a><a class="portal" href="#/archive">Save a backup</a></nav>

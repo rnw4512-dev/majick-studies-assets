@@ -1,5 +1,7 @@
 <script lang="ts">
  import {tick,onMount} from 'svelte'
+ import {icon,rewardIcons} from './game-art'
+ import GameBanner from './GameBanner.svelte'
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
  import {gamesFrom,selectMatchClue,matchStar} from '../../core/games/session'
@@ -55,7 +57,8 @@
  }
  async function review(){const p=last&&lessonPosition(last);if(p&&await change(s=>updateStudy(s,d=>selectLesson(d,p.section,p.lesson,p.topic))))window.location.hash='#/learn'}
 </script>
-<article class="game-card constellation" bind:this={root}>
+<article class="game-card constellation art-panel" bind:this={root}>
+ <GameBanner game="memory-constellation" complete={r.complete} label={r.complete?"Constellation complete":"Memory Constellation"}/>
  <h2>Memory Constellation</h2>
  <p class="board-intro">Choose a clue star, then its matching answer. Link all five pairs. First-try accuracy earns a Seal at 80% or higher. No academic XP or Mending.</p>
  <div class="board-status" role="status"><span>{b.linked.length}/5 linked · {b.misses.length} first-try {b.misses.length===1?'miss':'misses'} · {r.moves} moves</span>{#if busy}<span>Saving…</span>{/if}</div>
@@ -83,7 +86,7 @@
  </div>
  {#if fullClue}<div class="match-feedback"><strong>Full clue</strong><p>{fullClue.keyClue?.trim()||fullClue.prompt}</p><button class="portal" onclick={()=>expanded=[]}>Close full clue</button></div>{/if}
  {#if last&&b.last}<div class="match-feedback" class:miss={!b.last.correct} role="status"><strong>{b.last.correct?'✓ Stars linked':'✗ Not quite'}</strong>{#if !b.last.correct}<p>Selected clue: {last.keyClue||last.prompt}</p><p>Your match: {b.last.choice}</p>{/if}<p>Correct match: {last.answer}</p><p>{last.why}</p>{#if guardian}<p>{guardian.name}: {guardian.lines[b.last.correct?'correct':'miss']}</p>{/if}{#if lessonPosition(last)}<button class="portal" onclick={review}>Review this lesson</button>{/if}</div>{/if}
- {#if r.complete}<section class="board-result"><h3>Constellation complete</h3><p>{summary.correct}/5 first-try matches · {summary.score}%</p>{#if announced}<p role="status">✦ Realm Seal +25 XP</p>{/if}<button class="portal result-replay" onclick={onReplay}>Replay</button> <button class="portal" onclick={onFinish}>Return to Game Realm</button></section>{/if}
+ {#if r.complete}<section class="board-result"><h3>Constellation complete</h3><p>{summary.correct}/5 first-try matches · {summary.score}%</p>{#if announced}<p role="status"><img class="reward-icon" src={icon(rewardIcons.seal)} alt=""/> Realm Seal +25 XP</p>{/if}<button class="portal result-replay" onclick={onReplay}>Replay</button> <button class="portal" onclick={onFinish}>Return to Game Realm</button></section>{/if}
 </article>
 <style>
 .constellation{padding:.7rem;background:radial-gradient(ellipse at 50% 15%,#3b285d,#21162e 68%);border:1px solid #d4b576;border-radius:12px;color:#fff0dc;min-width:0}

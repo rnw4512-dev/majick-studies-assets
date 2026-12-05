@@ -1,5 +1,6 @@
 <script lang="ts">
  import {tick} from 'svelte'
+ import GameBanner from '../games/GameBanner.svelte'
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
  import {oracleFrom,oracleItem,oracleOptions,oracleSummary,startOracle,scanOracle,chooseOracle,saveOracleReflection,reviewOracle,finishOracle} from '../../core/d669-oracle'
@@ -28,7 +29,7 @@
  async function save(reveal=false){const text=draft;saved=false;if(await change(s=>{saveOracleReflection(s,text);if(reveal)reviewOracle(s)},reveal)){dirty=false;saved=!reveal}}
 </script>
 <section class="d669-course oracle" aria-label="Oracle Lens">
- <div class="d669-glass">
+ <div class="d669-glass art-panel"><GameBanner game="oracle" label="Oracle Lens"/>
   <div class="oracle-heading"><div class="lens" aria-hidden="true">✧</div><div><p class="eyebrow">Game Realm · D669</p><h2>Oracle Lens</h2><p>Investigate the evidence. Choose the teaching response. Explain your reasoning.</p></div></div>
   <p>{summary.completed} / {summary.total} investigations completed · {summary.unassistedCorrect} currently correct without a clue</p>
   <p class="note">Practice — not an official WGU question. Oracle results stay in your existing D669 record. No academic XP, mastery or crystals are awarded.</p>
@@ -38,7 +39,7 @@
   <a class="portal" href="#/observatory">OA readiness</a>
  </div>
  {#if round&&item}
- <article class="d669-glass case-board" aria-label="Current investigation">
+ <article class="d669-glass case-board art-panel" aria-label="Current investigation"><GameBanner game="oracle" label="Current investigation"/>
   <div class="case-header"><span>{item.section}</span><span>{round.complete?'Case sealed':round.choice!==null?'Explain your decision':round.scanned?'Clue revealed':'Unassisted investigation'}</span></div>
   <h3 tabindex="-1" bind:this={anchor}>{item.title}</h3>{#if pending}<p class="note">✧ Mending case — return to this skill without a clue.</p>{/if}{#if companion}<p class="note">{companion.name}: {round.complete?companion.lines.complete:round.choice!==null?companion.lines[round.choice===item.answer?'correct':'miss']:'Let’s examine the evidence together.'}</p>{/if}
   <div class="evidence"><strong>Classroom evidence</strong><p>{item.context}</p>{#if item.student}<p>{item.student}</p>{/if}</div>

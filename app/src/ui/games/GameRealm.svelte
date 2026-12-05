@@ -1,5 +1,7 @@
 <script lang="ts">
  import {tick} from 'svelte'
+ import {icon,rewardIcons} from './game-art'
+ import GameBanner from './GameBanner.svelte'
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
  import {realmGames,type RealmId} from '../../core/games/realm-content'
@@ -25,8 +27,8 @@
   {#key serial}{#if selected==='memory-constellation'&&games.rounds[selected]?.board}<ConstellationBoard {workspace} {store} {onWorkspace} {onCorrect} onReplay={()=>open(info.id,true)} onFinish={()=>selected=undefined}/>{:else}<GameCard {workspace} {store} game={selected} title={info.title} scenes={info.scenes} {onWorkspace} {onCorrect} onFinish={()=>selected=undefined} onReplay={()=>open(info.id,true)}/>{/if}{/key}
   <button class="portal" onclick={()=>selected=undefined}>Save and return to Game Realm</button>
  {:else}
-  <h2>Choose your trial</h2><p>Guardian-powered practice · {Object.keys(games.mending).length} items awaiting mending</p>
-  <div class="realm-grid">{#each realmGames as g}<article><h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3><p>{g.description}</p><p>{workspace.state.rewards.receipts['game:seal:'+g.id]?'✓ Realm Seal earned':'Realm Seal available'} · {games.bests[g.id]?.score??0}% best</p><button class="portal" disabled={busy} onclick={()=>open(g.id,!games.rounds[g.id]||!!games.rounds[g.id]?.complete)}>{games.rounds[g.id]&&!games.rounds[g.id].complete?'Resume':'Play'} {g.title}</button></article>{/each}</div>
+  <header class="realm-intro"><h2>Choose your trial</h2><p>Guardian-powered practice · {Object.keys(games.mending).length} items awaiting mending</p></header>
+  <div class="realm-grid">{#each realmGames as g}<article class="art-panel"><GameBanner game={g.id} label={g.title} thumbnail/><h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3><p>{g.description}</p><p><img class="reward-icon" src={icon(rewardIcons.seal)} alt=""/> {workspace.state.rewards.receipts['game:seal:'+g.id]?'✓ Realm Seal earned':'Realm Seal available'} · {games.bests[g.id]?.score??0}% best</p><button class="portal" disabled={busy} onclick={()=>open(g.id,!games.rounds[g.id]||!!games.rounds[g.id]?.complete)}>{games.rounds[g.id]&&!games.rounds[g.id].complete?'Resume':'Play'} {g.title}</button></article>{/each}</div>
   <button class="portal" aria-expanded={oracle} onclick={()=>oracle=!oracle}>{oracle?'Hide':'Open'} Oracle Lens</button>
   {#if oracle}<OracleLens {workspace} {store} {onWorkspace} {onCorrect}/>{/if}
   <p><a class="portal" href="#/study/story">The Whispering Library</a></p>

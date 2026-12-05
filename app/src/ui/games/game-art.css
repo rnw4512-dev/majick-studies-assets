@@ -1,0 +1,7 @@
+/* Approved art lives in its own picture strip; learning content remains on solid panels. */
+.school .art-panel{min-width:0}
+.school .realm-intro{padding:.65rem .85rem;border:1px solid #b399cd;border-radius:12px;background:#21142eeb;color:#fff0dc}
+.school .reward-icon{display:inline-block;vertical-align:middle;width:1.35rem;height:1.35rem;object-fit:contain;flex:none;pointer-events:none}
+.school .hatch-moment{padding:.8rem;border:1px solid #b399cd;border-radius:12px;margin:.5rem 0}
+
+.school .hatch-moment{background:#271939;color:#fff0dc}
