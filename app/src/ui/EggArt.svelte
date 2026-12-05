@@ -1,11 +1,10 @@
 <script lang="ts">
  import {sceneUrl} from './magic/scene-config'
  let {type,progress=0,focused=false,ready=false}:{type?:string;progress?:number;focused?:boolean;ready?:boolean}=$props()
- let failed=$state(false)
- $effect(()=>{type;failed=false})
+ let failedType=$state<string>()
 </script>
 <div class="egg-art" class:focused class:ready style:--glow={String(.2+.8*progress)}>
- {#if type&&!failed}<img src={sceneUrl('eggs/'+type+'-egg.webp')} alt={type+' Guardian egg'} onerror={()=>failed=true}/>{:else}<div class="fallback-egg" role="img" aria-label="Guardian egg — fallback artwork"></div>{/if}
+ {#if type&&failedType!==type}<img src={sceneUrl('eggs/'+type+'-egg.webp')} alt={type+' Guardian egg'} onerror={()=>{failedType=type}}/>{:else}<div class="fallback-egg" role="img" aria-label="Guardian egg — fallback artwork"></div>{/if}
 </div>
 <style>
 .egg-art{display:grid;place-items:center;width:140px;max-width:100%;height:145px;margin:auto;filter:drop-shadow(0 0 14px rgba(219,185,255,var(--glow)))}
