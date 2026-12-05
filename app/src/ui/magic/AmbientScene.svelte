@@ -9,7 +9,7 @@
  let painted=$derived(sceneFor(room).file.endsWith('.webp'))
  let spriteCount=$derived(arcadeReady?Math.min(small?3:6,roomSprites[room]?.length??0):0)
  let anchors=$derived(anchorLayout(room,cover,viewport,exclusion,small,spriteCount))
- let reactionAnchor=$derived(reaction?.kind==='portal'?anchors.filter(a=>a.anchor.kind==='portal-swirl')[reaction.portal??0]:reaction?.kind==='trial'?anchors.find(a=>a.anchor.label==='floor rune circle (large)'):anchors.find(a=>a.safe&&a.anchor.kind==='glow-pulse'))
+ let reactionAnchor=$derived(reaction?.kind==='portal'?anchors.filter(a=>a.anchor.kind==='portal-swirl')[reaction.portal??0]:reaction?.kind==='trial'?anchors.find(a=>a.anchor.label==='floor rune circle (large)'&&a.safe)??anchors.find(a=>a.anchor.label.startsWith('floor rune circle')&&a.safe):anchors.find(a=>a.safe&&a.anchor.kind==='glow-pulse'))
  const colors:Record<string,string>={violet:'#bf91ff',purple:'#d2a1ff',green:'#9ce8aa',blue:'#9dcfff',warm:'#ffe0a1',teal:'#91f0e2',orange:'#ffac75'}
 </script>
 <div class="ambient-scene living-room" data-ambient={room} data-painted={painted} aria-hidden="true">

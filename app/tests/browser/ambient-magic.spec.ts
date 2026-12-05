@@ -43,3 +43,23 @@ test('hidden tab stops living room motion and resumes',async({page})=>{
  await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))})
  await expect.poll(()=>layer.evaluate(el=>el.getAnimations({subtree:true}).length)).toBeGreaterThan(0)
 })
+
+test('room reactions do not overwrite one another and pending trials play once',async({page})=>{
+ await page.setViewportSize({width:1366,height:900});await page.goto('/#/games');await setMotion(page,'on')
+ const layer=page.locator('.ambient-scene');await expect(layer.locator('.calibrated-anchor')).toHaveCount(15)
+ await page.evaluate(()=>{for(const detail of [{kind:'victory',room:'games'},{kind:'trial',room:'trials'}])window.dispatchEvent(new CustomEvent('aetheria-room-reaction',{detail}))})
+ await expect(layer.locator('[data-reaction=victory]')).toBeVisible()
+ await page.evaluate(()=>location.hash='#/trials')
+ await expect(layer).toHaveAttribute('data-ambient','trials')
+ await expect(layer.locator('[data-reaction=trial]')).toBeVisible()
+ await page.evaluate(()=>location.hash='#/games');await expect(layer).toHaveAttribute('data-ambient','games')
+ await page.evaluate(()=>location.hash='#/trials');await expect(layer).toHaveAttribute('data-ambient','trials')
+ await expect(layer.locator('.room-reaction')).toHaveCount(0)
+})
+test('reduced motion clears pending reactions',async({page})=>{
+ await page.setViewportSize({width:1366,height:900});await page.goto('/#/games');await setMotion(page,'on')
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('aetheria-room-reaction',{detail:{kind:'trial',room:'trials'}})))
+ await setMotion(page,'reduced');await setMotion(page,'on')
+ await page.evaluate(()=>location.hash='#/trials');await expect(page.locator('.ambient-scene')).toHaveAttribute('data-ambient','trials')
+ await expect(page.locator('.room-reaction')).toHaveCount(0)
+})
