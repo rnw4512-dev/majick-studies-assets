@@ -1,9 +1,9 @@
-import data from './room-anchors.json'
+import anchors from './room-anchors.json' with { type: 'json' }
 import type {SceneId} from './scene-config'
 import type {CoverRect} from './cover-geometry'
 export type Anchor={x:number;y:number;kind:string;label:string;color?:string;area?:number[];sway?:boolean;pulse?:boolean;embers?:boolean;speed?:string}
 export type Exclusion={left:number;top:number;right:number;bottom:number}
-export const roomAnchors=data.rooms as Record<string,{painting:string;size:number[];anchors:Anchor[]}>
+export const roomAnchors=anchors.rooms as Record<string,{painting:string;size:number[];anchors:Anchor[]}>
 export function anchorLayout(room:SceneId,cover:CoverRect|null,viewport:{width:number;height:number},exclusion:Exclusion|null,small:boolean,sprites:number){
  if(!cover)return []
  const source=roomAnchors[room]?.anchors??[]

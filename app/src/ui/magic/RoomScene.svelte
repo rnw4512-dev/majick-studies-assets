@@ -1,9 +1,10 @@
 <script lang="ts">
   import { coverRect, type CoverRect } from './cover-geometry'
+  import type {RoomReaction} from './room-reactions'
   import type {Exclusion} from './anchor-layout'
   import AmbientScene from './AmbientScene.svelte'
   import { sceneFor, sceneUrl, type SceneId } from './scene-config'
-  let { room, portrait = false }: { room: SceneId; portrait?: boolean } = $props()
+  let { room, portrait = false, reaction }: { room: SceneId; portrait?: boolean; reaction?:RoomReaction } = $props()
   let scene = $derived(sceneFor(room))
   let image = $state<HTMLImageElement>()
   let cover = $state<CoverRect|null>(null)
@@ -33,7 +34,7 @@
     <img bind:this={image} onload={measure} src={sceneUrl(scene.file)} alt="" decoding="async" fetchpriority={room === 'home' ? 'high' : 'auto'}/>
   </picture>{/key}
   <div class="college-scene-light"></div>
-  {#if portrait}<AmbientScene {room} {cover} {viewport} {exclusion} {small}/>{/if}
+  {#if portrait}<AmbientScene {room} {cover} {viewport} {exclusion} {small} {reaction}/>{/if}
 </div>
 <style>
   .college-scene{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:#2d2041}

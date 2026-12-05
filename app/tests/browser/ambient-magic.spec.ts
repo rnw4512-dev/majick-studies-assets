@@ -19,7 +19,7 @@ for(const width of [390,820,1366,1918]){
     const expected=art[room.id]+(room.id!=='home'&&width<=820?'-820':'')+'.webp'
     for(const picture of [foreground,background])await expect.poll(()=>picture.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0?el.currentSrc:'' )).toContain(expected)
     const sprites=layer.locator('.living-sprite:visible')
-    expect(await sprites.count()).toBeGreaterThanOrEqual(width<=700?2:3)
+    expect(await sprites.count()).toBeGreaterThanOrEqual(width<=700?2:3);expect(await sprites.count()).toBeLessThanOrEqual(width<=700?3:6)
     for(const sprite of await sprites.all())await expect.poll(()=>sprite.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true)
     const calibrated=layer.locator('.calibrated-anchor');await expect(calibrated).toHaveCount(roomAnchors[room.id].anchors.length)
     const error=await calibrated.evaluateAll(els=>{const image=document.querySelector<HTMLImageElement>('.scene-portrait picture img')!;const b=image.getBoundingClientRect();const scale=Math.max(b.width/image.naturalWidth,b.height/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;const [px,py]=getComputedStyle(image).objectPosition.split(' ').map(s=>parseFloat(s)/100);return Math.max(...els.map(e=>{const r=e.getBoundingClientRect(),a=e as HTMLElement;return Math.max(Math.abs(r.left+r.width/2-(b.left+(b.width-w)*px+w*Number(a.dataset.x)/100))/w,Math.abs(r.top+r.height/2-(b.top+(b.height-h)*py+h*Number(a.dataset.y)/100))/h)}))});expect(error).toBeLessThan(.02)
