@@ -303,3 +303,7 @@ Copied previously verified CC0/CC-BY music and spell assets by existing Git blob
 Presentation-only mapping of existing approved game WebPs, responsive 820px variants, static dark scrims and Arcade reward icons; Game Realm heading panel. No new art, economy, progress or frozen legacy changes. Rare chest icon reserved for a real rare-chest presentation (no separate reward exists). Step 2B remains blocked on Claude review. Release only via Aetheria sync-upstream.yml after explicit approval.
 
 - Claude visual review correction: replace full-card scrims with dedicated responsive 140/110px picture banners and 100px thumbnails, solid content panels, lower-edge labels and shallow bottom fades. Preserve Seal announcement text with icon and assert exactly once. No new assets or progression changes.
+
+## Step 2B checkpoint 1 — Living rooms shared foundation
+
+All ten rooms receive owner-specified Arcade sprite sets, three depth bands and room-specific ambient motifs. Full-page and portrait paintings share deterministic room mapping; navigation remounts the picture. Static sprites remain under reduced motion. Existing home/study painting anchors retained; other room anchors, precise crop calibration, actual-event reactions and Chrome frame-rate measurements remain pending. No reward/progress code or new artwork. Draft only; do not release.

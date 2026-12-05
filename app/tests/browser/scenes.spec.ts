@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 const rooms=['home','study','learn','trials','games','sanctuary','atelier','journal','council','observatory','backup-preview','storage-check']
-const artwork: Record<string,string>={home:'fairy-hatch-forest.webp',study:'learn-classroom-v2',learn:'ancient-study-library-v1',observatory:'game-observatory-v1'}
+const artwork: Record<string,string>={home:'fairy-hatch-forest.webp',study:'learn-classroom-v2',learn:'ancient-study-library-v1',observatory:'game-observatory-v1',sanctuary:'celestial-sanctuary-v1',games:'enchanted-game-realm-v1',atelier:'enchanted-atelier-v1',journal:'scholars-journal-v1',council:'council-chamber-v1',trials:'trial-chamber-v1'}
 for(const width of [390,820,1366,1918]){
   test('painted scenes load, preserve contrast and do not block interaction at '+width,async({page})=>{
     await page.setViewportSize({width,height:900})
@@ -24,6 +24,7 @@ for(const width of [390,820,1366,1918]){
         const portrait=stage.locator('.scene-portrait picture img')
         await expect.poll(()=>portrait.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true)
         await expect(portrait).toHaveCSS('filter','brightness(1.12) contrast(1.18) saturate(1.3)')
+        expect(await portrait.evaluate((el:HTMLImageElement)=>el.currentSrc)).toBe(await img.evaluate((el:HTMLImageElement)=>el.currentSrc))
         const lighting=await stage.locator('.college-scene-light').evaluate(el=>getComputedStyle(el).backgroundImage)
         expect(lighting).not.toContain('rgba(39, 19, 57, 0.3)')
         const area=await stage.evaluate(el=>{
@@ -47,7 +48,7 @@ for(const width of [390,820,1366,1918]){
         expect(area.clear).toBeGreaterThan(.60)
         expect(area.animations).toBe(0)
       }
-      await expect(img).toHaveCSS('filter','none')
+      await expect(scene.locator('picture')).toHaveCSS('filter','blur(9px)')
       expect(await scene.evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0)
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
     }

@@ -20,16 +20,17 @@
   })
 </script>
 <div class="college-scene" class:scene-portrait={portrait} data-scene={room} aria-hidden="true" style:--scene-focal={scene.focal} style:--scene-mobile-focal={scene.mobileFocal}>
-  <picture>
+  {#key room}<picture>
     {#if scene.compact}<source media="(max-width: 820px)" srcset={sceneUrl(scene.compact)}/>{/if}
     <img bind:this={image} onload={measure} src={sceneUrl(scene.file)} alt="" decoding="async" fetchpriority={room === 'home' ? 'high' : 'auto'}/>
-  </picture>
+  </picture>{/key}
   <div class="college-scene-light"></div>
   {#if portrait}<AmbientScene {room} {cover}/>{/if}
 </div>
 <style>
   .college-scene{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:#2d2041}
   .scene-portrait{position:absolute;z-index:0}
+  .college-scene:not(.scene-portrait) picture{filter:blur(9px);transform:scale(1.035)}
   picture,img{width:100%;height:100%;display:block}
   img{object-fit:cover;object-position:var(--scene-focal)}
   .college-scene-light{position:absolute;inset:0;background:linear-gradient(#2713394d,#2713394d),radial-gradient(ellipse at 50% 44%,transparent 30%,#140b207d 100%)}
