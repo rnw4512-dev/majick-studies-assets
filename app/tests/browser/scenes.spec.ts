@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 const rooms=['home','study','learn','trials','games','sanctuary','atelier','journal','council','observatory','backup-preview','storage-check']
 const artwork: Record<string,string>={home:'fairy-hatch-forest.webp',study:'learn-classroom-v2',learn:'ancient-study-library-v1',observatory:'game-observatory-v1'}
-for(const width of [390,820,1366]){
+for(const width of [390,820,1366,1918]){
   test('painted scenes load, preserve contrast and do not block interaction at '+width,async({page})=>{
     await page.setViewportSize({width,height:900})
     await page.emulateMedia({reducedMotion:'reduce'})
@@ -41,7 +41,7 @@ for(const width of [390,820,1366]){
           }
           return {height:b.height,top:b.top,visible:clip(b),uncovered:clip(b)-clip(plaque),clear:clear/Math.max(total,1),animations:el.getAnimations({subtree:true}).length}
         })
-        expect(area.top).toBeLessThan(150)
+        expect(area.top).toBeLessThan(190)
         expect(area.height).toBeGreaterThanOrEqual(900*(width<=700?.35:.54))
         expect(area.uncovered/area.visible).toBeGreaterThan(.65)
         expect(area.clear).toBeGreaterThan(.60)

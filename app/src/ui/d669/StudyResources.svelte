@@ -33,7 +33,7 @@
     {#if tab==='cards'}
       <label>Find vocabulary <input type="search" value={search} oninput={e=>{search=e.currentTarget.value;index=0;reveal=false}}/></label>
       {#if card}
-        <p>Card {index+1} of {cards.length}</p><h3>{card[0]}</h3>
+        <p>Card {index+1} of {cards.length}</p><h3 class="flashcard-term">{card[0]}</h3>
         {#if reveal}<p>{card[1]}</p>{/if}
         <div class="d669-controls">
           <button class="portal" disabled={index===0} onclick={()=>{index--;reveal=false}}>Previous card</button>
@@ -64,3 +64,5 @@
     {/if}
   </article>
 </section>
+
+<style>.d669-paper h3.flashcard-term{color:#3a2050;font:700 clamp(1.6rem,4vw,2.25rem)/1.2 Georgia,serif}.d669-paper input[type=search]{display:block;width:100%;min-height:44px;background:#fffaf0;color:#302337;border:1px solid #79617f;border-radius:7px;padding:.65rem;font:inherit}.d669-paper input[type=search]:focus-visible{outline:3px solid #67418b;outline-offset:2px}</style>

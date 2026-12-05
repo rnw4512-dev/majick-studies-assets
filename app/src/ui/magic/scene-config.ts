@@ -8,7 +8,12 @@ const painted: Partial<Record<SceneId, Scene>> = {
   observatory: {file:'game-observatory-v1.webp',compact:'game-observatory-v1-820.webp',focal:'center',mobileFocal:'66% center'},
   study: {file:'learn-classroom-v2.webp',compact:'learn-classroom-v2-820.webp',focal:'center',mobileFocal:'50% center'},
 }
+// Optional artwork pairs are build-gated; incomplete uploads never produce broken URLs.
+export const roomPaintingNames={sanctuary:'celestial-sanctuary-v1',games:'enchanted-game-realm-v1',atelier:'enchanted-atelier-v1',journal:'scholars-journal-v1',council:'council-chamber-v1',trials:'trial-chamber-v1'} as const
+const uploaded=import.meta.env.VITE_ROOM_PAINTINGS as string[]
 export function sceneFor(room: SceneId): Scene {
+  const name=roomPaintingNames[room as keyof typeof roomPaintingNames]
+  if(name&&uploaded.includes(name))return {file:name+'.webp',compact:name+'-820.webp',focal:'center',mobileFocal:'50% center'}
   if(room==='games'&&arcadeReady)return {file:'arcade/enchanted-arcade.webp',compact:'arcade/enchanted-arcade-820.webp',focal:'center',mobileFocal:'45% center'}
   return painted[room] ?? {file:room+'.svg',focal:'center',mobileFocal:'center'}
 }

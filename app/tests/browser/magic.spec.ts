@@ -1,3 +1,4 @@
+import {setMotion} from './motion-helper'
 import { test, expect } from '@playwright/test'
 for (const width of [390,820,1366]) {
   test('shared magic supports navigation, focus, reduced motion and contrast at '+width,async({page})=>{
@@ -13,7 +14,7 @@ for (const width of [390,820,1366]) {
     expect(await page.locator('.magic-spark').count()).toBeLessThanOrEqual(24)
     await expect(page.locator('.magic-sparks')).toHaveCSS('pointer-events','none')
     await expect(page.locator('.magic-spark')).toHaveCount(0)
-    await page.getByRole('button',{name:'Reduce motion: Off'}).click()
+    await setMotion(page,'reduced')
     const back=page.getByRole('link',{name:'Return to Collegium'})
     await back.hover()
     await expect(back).toHaveCSS('animation-name','none')
@@ -21,7 +22,7 @@ for (const width of [390,820,1366]) {
     await back.click()
     await expect(page.getByRole('heading',{level:1})).toHaveText('Moonlit Collegium')
     await expect(page.locator('.magic-spark')).toHaveCount(0)
-    await page.getByRole('button',{name:'Reduce motion: On'}).click()
+    await setMotion(page,'device')
     await page.emulateMedia({reducedMotion:'reduce'})
     await link.hover()
     await expect(link).toHaveCSS('animation-name','none')
@@ -49,12 +50,11 @@ for (const width of [390,820,1366]) {
 }
 test('trusted presses produce bounded sparks and clean up',async({page})=>{
   await page.goto('/')
-  const toggle=page.getByRole('button',{name:'Reduce motion: Off'})
   // Use a native same-page link that stays in the document after activation.
   const link=page.getByRole('link',{name:'Explore Learning Lab'})
   await link.click()
   await expect(page.locator('.magic-spark').first()).toBeAttached()
   expect(await page.locator('.magic-spark').count()).toBeLessThanOrEqual(24)
-  await toggle.click()
+  await setMotion(page,'reduced')
   await expect(page.locator('.magic-spark')).toHaveCount(0)
 })

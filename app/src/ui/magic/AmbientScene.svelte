@@ -32,8 +32,6 @@
     {#each [[29,48],[73,60],[48,77]] as [x,y],i}
       <span class="ambient-wisp ambient-motion" class:ambient-desktop={i===2} style="--x:{x}%;--y:{y}%;--delay:{-3-i*5}s"></span>
     {/each}
-  {:else if arcadeReady && (room==='study'||room==='learn'||room==='games'||room==='observatory')}
-    <ArcadeSprites {room}/>
   {:else if !painted&&(room==='study'||room==='games')}
     {#each candles as [x,y,delay],i}
       <svg class="ambient-candle ambient-motion" class:ambient-desktop={i===3} style="--x:{x}%;--y:{y}%;--delay:{delay}s" viewBox="0 0 48 104" xmlns="http://www.w3.org/2000/svg">
@@ -60,4 +58,5 @@
       <span class="ambient-mote ambient-motion" class:ambient-desktop={i>=3} style="--x:{x}%;--y:{y}%;--size:{2+i%2}px;--duration:{11+i}s;--delay:{-i*2}s;--dx:12px;--dy:-16px"></span>
     {/each}
   {/if}
+  {#if arcadeReady && (room==='study'||room==='learn'||room==='games'||room==='observatory')}<ArcadeSprites {room}/>{/if}
 </div>
