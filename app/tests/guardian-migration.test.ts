@@ -31,5 +31,17 @@ it('retains the exact original before one-time migration and preserves all progr
 it('retention failure leaves original workspace untouched',async()=>{
  const old=fixture(),backend=new MemoryBackend();await backend.compareAndSwap(owner,null,old);const store=new LocalWorkspaceStore(backend,owner,()=>at)
  const retain=vi.fn(async()=>{throw Error('vault quota')})
- await expect(store.initialize(retain)).rejects.toThrow('vault quota');expect(retain).toHaveBeenCalledOnce();expect(await store.read()).toEqual(old)
+ expect(await store.initialize(retain)).toEqual(old);expect(retain).toHaveBeenCalledOnce();expect(await store.read()).toEqual(old)
+ expect(store.migrationNotice).toContain('Guardian update postponed');expect((await store.read())?.state.extensions.guardianIdentityMigration).toBeUndefined()
+ const working=vi.fn(async()=>{});const migrated=await store.initialize(working);expect(working).toHaveBeenCalledOnce();expect(migrated.state.extensions.guardianIdentityMigration).toBe(2);expect(store.migrationNotice).toBe('')
+})
+
+it('missing retention skips migration and later initialization fills new partial identities',async()=>{
+ const old=fixture(),backend=new MemoryBackend();await backend.compareAndSwap(owner,null,old);const store=new LocalWorkspaceStore(backend,owner,()=>at)
+ expect(await store.initialize()).toEqual(old);expect(await store.read()).toEqual(old);expect(store.migrationNotice).toContain('postponed')
+ const migrated=await store.initialize(async()=>{}),raw=structuredClone(migrated)
+ raw.localRevision++;raw.state.guardians.late={type:'rook',accent:'#abcdef',studyXP:12}
+ await backend.compareAndSwap(owner,migrated.localRevision,raw)
+ const filled=await store.initialize();expect(filled.state.guardians.late).toMatchObject({displayName:'Rook',accent:'#abcdef',studyXP:12,variantKey:'rook:0'})
+ expect(filled.state.extensions.guardianIdentityMigration).toBe(2)
 })

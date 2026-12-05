@@ -8,7 +8,7 @@ for(const width of [390,820,1366,1918])test('incubator artwork, fallback and com
  await expect(page.getByRole('heading',{name:'Celestial incubator'})).toBeVisible()
  const owner='aetheria-local-scholar',w=newWorkspace(owner,'2026-12-05T00:00:00Z')
  w.state.eggs=Object.fromEntries([...types.map(type=>[type,{type,goal:10,progress:10}]),['unknown',{type:'unmapped',goal:10,progress:2}]])
- await page.evaluate(async({w,dbName,storeName})=>{const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open(dbName);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});await new Promise<void>((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite');tx.objectStore(storeName).put(w,w.owner);tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error)});db.close()},{w,dbName:LOCAL_DB,storeName:LOCAL_STORE})
+ await page.evaluate(async({json,owner,dbName,storeName})=>{const w:unknown=JSON.parse(json);const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open(dbName);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});await new Promise<void>((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite');tx.objectStore(storeName).put(w,owner);tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error)});db.close()},{json:JSON.stringify(w),owner,dbName:LOCAL_DB,storeName:LOCAL_STORE})
  await page.reload();await setMotion(page,'reduced')
  const eggs=page.locator('.egg-record')
  await expect(eggs).toHaveCount(11)

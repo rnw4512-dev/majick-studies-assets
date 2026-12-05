@@ -101,18 +101,29 @@ export class LockedStringBackend implements LocalBackend {
   }
 }
 export class LocalWorkspaceStore {
+  migrationNotice = ''
   constructor(private backend: LocalBackend, private owner: string, private now = () => new Date().toISOString()) { assertOwner(owner) }
   async read(): Promise<Workspace | null> {
     const raw = await this.backend.read(this.owner)
     return raw === undefined ? null : validateWorkspace(raw, this.owner)
   }
   async initialize(retain?: (backup:string)=>Promise<void>): Promise<Workspace> {
+    this.migrationNotice = ''
     const existing = await this.read()
     if (existing) {
       const draft=structuredClone(existing.state)
-      if(!migrateGuardianIdentities(draft))return existing
-      if(!retain)throw new WorkspaceError('unavailable','Guardian migration requires a retained recovery checkpoint.')
-      await retain(exportBackup(existing))
+      const filled=normalizeGuardianIdentities(draft)
+      const migrated=migrateGuardianIdentities(draft)
+      if(!filled&&!migrated)return existing
+      if(migrated){
+        try {
+          if(!retain)throw Error('Recovery retention unavailable')
+          await retain(exportBackup(existing))
+        } catch {
+          this.migrationNotice = "Guardian update postponed — couldn't save a recovery copy; it will retry next time."
+          return existing
+        }
+      }
       return this.update(existing.localRevision, state=>{state.guardians=draft.guardians;state.extensions=draft.extensions})
     }
     const next = newWorkspace(this.owner, this.now())

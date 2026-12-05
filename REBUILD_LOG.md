@@ -307,3 +307,5 @@ Presentation-only mapping of existing approved game WebPs, responsive 820px vari
 ## Guardians and eggs — implementation checkpoint
 
 Merged untouched CC0 egg art from #315. Recovery-backed identity migration v2, preserve partial fields, spread hue slots, duplicate default names, explicit custom names and rename controls; egg artwork, fallback, focus and moonlight effects, committed hatch reveal and static selected portrait hue. No changes to academic or reward logic. CI and Claude review pending. Mathematical hue separation limit: nine per species; retain all identities beyond feasible spacing.
+
+- Claude review fixes: failed or missing recovery retention postpones migration without blocking study; notice and retry on next load. Normalize missing fields on every initialize. Compare migrated incoming legacy state for exact repeat import without relaxing concurrent-edit checks. Browser fixture serialized as JSON to avoid deep type instantiation. Added retry and missing-retention tests.
