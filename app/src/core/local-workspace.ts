@@ -1,4 +1,5 @@
-import { normalizeGuardianIdentities } from './guardian-identity'
+import { migrateGuardianIdentities, normalizeGuardianIdentities } from './guardian-identity'
+import { exportBackup } from './workspace-backup'
 import { assertOwner, newWorkspace, validateWorkspace, WorkspaceError, type Workspace, type WorkspaceState } from './workspace'
 
 // Backend must compare and replace atomically (including across tabs).
@@ -105,12 +106,14 @@ export class LocalWorkspaceStore {
     const raw = await this.backend.read(this.owner)
     return raw === undefined ? null : validateWorkspace(raw, this.owner)
   }
-  async initialize(): Promise<Workspace> {
+  async initialize(retain?: (backup:string)=>Promise<void>): Promise<Workspace> {
     const existing = await this.read()
     if (existing) {
       const draft=structuredClone(existing.state)
-      if(!normalizeGuardianIdentities(draft))return existing
-      return this.update(existing.localRevision, state=>{state.guardians=draft.guardians})
+      if(!migrateGuardianIdentities(draft))return existing
+      if(!retain)throw new WorkspaceError('unavailable','Guardian migration requires a retained recovery checkpoint.')
+      await retain(exportBackup(existing))
+      return this.update(existing.localRevision, state=>{state.guardians=draft.guardians;state.extensions=draft.extensions})
     }
     const next = newWorkspace(this.owner, this.now())
     try { await this.backend.compareAndSwap(this.owner, null, next); return next }

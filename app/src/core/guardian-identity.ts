@@ -77,39 +77,72 @@ export function resolveGuardianType(p:JsonObject):Species|undefined{
 }
 export function guardianSeed(id:string){let h=2166136261;for(let i=0;i<id.length;i++){h^=id.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const str=(v:Json|undefined)=>typeof v==='string'?v.trim():''
-function complete(p:JsonObject){
- return typeof p.displayName==='string'&&!!p.displayName&&typeof p.canonicalType==='string'&&typeof p.variantKey==='string'&&typeof p.hue==='number'&&typeof p.accent==='string'&&typeof p.personality==='string'&&typeof p.individualitySeed==='number'
+const cleanHue=(n:number)=>((n%360)+360)%360
+export function hueDistance(a:number,b:number){const d=Math.abs(cleanHue(a)-cleanHue(b));return Math.min(d,360-d)}
+export function chooseHue(used:number[],seed:number){
+ const offset=seed%21-10
+ const slots=[0,72,144,216,288]
+ if(!used.length)return 0
+ const candidates=[...slots.map(n=>cleanHue(n+offset)),...slots,...Array.from({length:360},(_,i)=>i)]
+ return candidates.find(n=>used.every(h=>hueDistance(n,h)>=40))??candidates.reduce((best,n)=>Math.min(...used.map(h=>hueDistance(n,h)))>Math.min(...used.map(h=>hueDistance(best,h)))?n:best,0)
 }
 function custom(p:JsonObject,type:Species){
- const g=GUARDIANS[type], name=str(p.individualName)||str(p.customName)||str(p.name)
+ const explicit=str(p.individualName)||str(p.customName)
+ if(explicit)return explicit
+ const g=GUARDIANS[type],name=str(p.name)
  return name&&![type,g.name,g.canon,g.species].map(clean).includes(clean(name))?name:''
 }
 function roman(n:number){if(n>3999)return String(n);let s='';for(const [value,c] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']] as const)while(n>=value){s+=c;n-=value}return s}
-export function normalizeGuardianIdentities(state:WorkspaceState):boolean{
+function orderedGuardians(state:WorkspaceState){
  const entries=Object.entries(state.guardians).map(([id,raw])=>({id,p:asObject(raw)}))
- // JSON object enumeration may reorder numeric IDs; imported roster array is authoritative on first assignment.
  const legacy=asObject(asObject(asObject(state.extensions.legacyImportV1).fields).legacy)
- const order=Array.isArray(legacy.pets)?legacy.pets.map(p=>str(asObject(p).id)):[]
+ const order=Array.isArray(legacy.pets)?[...new Set(legacy.pets.map(p=>str(asObject(p).id)))]:[]
  const byId=new Map(entries.map(e=>[e.id,e]))
- const ordered=[...order.map(id=>byId.get(id)).filter((e):e is typeof entries[number]=>!!e),...entries.filter(e=>!order.includes(e.id))]
- const usedNames=new Set<string>(),usedVariants=new Set<string>()
- for(const {p} of ordered){const type=resolveGuardianType(p);if(complete(p)){usedNames.add(clean(p.displayName));usedVariants.add(String(p.variantKey))}else if(type&&custom(p,type))usedNames.add(clean(custom(p,type)))}
+ return [...order.map(id=>byId.get(id)).filter((e):e is typeof entries[number]=>!!e),...entries.filter(e=>!order.includes(e.id))]
+}
+function unusedName(type:Species,used:Set<string>,start=0){const names=VARIANTS[type].names;for(let n=start;;n++){const candidate=names[n%5]+(n>=5?' '+roman(1+Math.floor(n/5)):'');if(!used.has(clean(candidate)))return candidate}}
+export function normalizeGuardianIdentities(state:WorkspaceState):boolean{
+ const ordered=orderedGuardians(state),usedNames=new Set<string>(),usedVariants=new Set<string>(),hues=new Map<Species,number[]>()
+ for(const {p} of ordered){const t=resolveGuardianType(p);if(!t)continue;const name=str(p.displayName)||custom(p,t);if(name)usedNames.add(clean(name));if(str(p.variantKey))usedVariants.add(str(p.variantKey));if(typeof p.hue==='number')hues.set(t,[...(hues.get(t)??[]),p.hue])}
  let changed=false
  const counts=new Map<Species,number>()
  for(const {id,p} of ordered){
   const type=resolveGuardianType(p);if(!type)continue
   const position=counts.get(type)??0;counts.set(type,position+1)
-  if(complete(p))continue
-  const v=VARIANTS[type], seed=guardianSeed(id)
-  let index=position
-  while(usedVariants.has(type+':'+index))index++
-  let name=custom(p,type)
-  if(!name){let n=index;while(true){const base=v.names[n%v.names.length];const proposed=base+(n>=v.names.length?' '+roman(1+Math.floor(n/v.names.length)):'');if(!usedNames.has(clean(proposed))){name=proposed;break}n++}}
-  const key=type+':'+index
-  Object.assign(p,{displayName:name,canonicalType:type,variantKey:key,variantIndex:index,hue:index===0?0:((seed%5)+1)*24,accent:str(p.accent)||str(p.color)||v.accents[index%5],personality:str(p.personality)||v.personalities[index%5],individualitySeed:seed})
-  usedNames.add(clean(name));usedVariants.add(key);changed=true
+  const v=VARIANTS[type],seed=guardianSeed(id)
+  let index=typeof p.variantIndex==='number'&&Number.isInteger(p.variantIndex)&&p.variantIndex>=0?p.variantIndex:position
+  if(!str(p.variantKey))while(usedVariants.has(type+':'+index))index++
+  const name=str(p.displayName)||custom(p,type)||unusedName(type,usedNames,index)
+  const key=str(p.variantKey)||type+':'+index
+  const hue=typeof p.hue==='number'?p.hue:chooseHue(hues.get(type)??[],seed)
+  const fields:JsonObject={displayName:name,canonicalType:type,variantKey:key,variantIndex:index,hue,accent:str(p.color)||v.accents[index%5],personality:v.personalities[index%5],individualitySeed:seed}
+  for(const [k,value] of Object.entries(fields))if(p[k]===undefined||p[k]===null||p[k]===''){p[k]=value;changed=true}
+  usedNames.add(clean(name));usedVariants.add(key);if(typeof fields.hue==='number'&&!hues.get(type)?.includes(fields.hue))hues.set(type,[...(hues.get(type)??[]),fields.hue])
  }
  return changed
+}
+export const IDENTITY_MIGRATION=2
+export function migrateGuardianIdentities(state:WorkspaceState):boolean{
+ if(state.extensions.guardianIdentityMigration===IDENTITY_MIGRATION)return false
+ if(!Object.keys(state.guardians).length)return false
+ normalizeGuardianIdentities(state)
+ const ordered=orderedGuardians(state),usedNames=new Set(ordered.map(({p})=>clean(p.displayName))),seen=new Set<string>(),hues=new Map<Species,number[]>()
+ for(const {id,p} of ordered){
+  const type=resolveGuardianType(p);if(!type)continue
+  const name=clean(p.displayName)
+  if(seen.has(name)&&!custom(p,type)){p.displayName=unusedName(type,usedNames);usedNames.add(clean(p.displayName))}
+  seen.add(clean(p.displayName))
+  const previous=hues.get(type)??[],h=typeof p.hue==='number'?p.hue:0
+  if(previous.some(n=>hueDistance(n,h)<40))p.hue=chooseHue(previous,guardianSeed(id))
+  hues.set(type,[...previous,Number(p.hue)])
+ }
+ state.extensions.guardianIdentityMigration=IDENTITY_MIGRATION
+ return true
+}
+export function renameGuardian(state:WorkspaceState,id:string,name:string){
+ const p=asObject(state.guardians[id]),next=name.trim()
+ if(!Object.hasOwn(state.guardians,id)||!next||next.length>80)throw Error('Enter a Guardian name of 1–80 characters.')
+ p.customName=next;p.individualName=next;p.displayName=next
 }
 export function guardianPresentation(id:string,p:JsonObject){
  const type=resolveGuardianType(p)

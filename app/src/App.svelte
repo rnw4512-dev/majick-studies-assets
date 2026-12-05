@@ -55,7 +55,7 @@
     studyError = ''
     try {
       studyStore = new LocalWorkspaceStore(new IndexedWorkspaceBackend(window.indexedDB), 'aetheria-local-scholar')
-      workspace = await studyStore.initialize()
+      workspace = await studyStore.initialize(text=>vault.retain(text))
     } catch {
       studyStore = undefined
       studyError = 'Could not open your new study workspace. Check that browser storage is available, then retry.'

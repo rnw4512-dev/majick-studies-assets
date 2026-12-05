@@ -1,6 +1,8 @@
 <script lang="ts">
  import {icon,rewardIcons} from './games/game-art'
- import GameBanner from './games/GameBanner.svelte'
+ import EggArt from './EggArt.svelte'
+ import HatchReveal from './HatchReveal.svelte'
+ import {resolveGuardianType,renameGuardian} from '../core/guardian-identity'
  import type { Workspace, WorkspaceState } from '../core/workspace'
  import type { LocalWorkspaceStore } from '../core/local-workspace'
  import { activeGuardian, focusEgg, guardianView, object, selectGuardian, selectEgg, eggReady, hatchGuardian, careAffection } from '../core/sanctuary'
@@ -14,9 +16,9 @@
  let affection=$derived(selected?Number(object(object(workspace.state.sanctuary.care)[selected.id]).affection??82):0)
  let action=$state<'portrait'|'walk'|'play'|'sleep'>('portrait')
  let busy=$state(false)
- let status=$state(''),hatched=$state<string>()
+ let status=$state(''),hatched=$state<{type:string|undefined;pet:ReturnType<typeof guardianView>}>(),renameId=$state(''),renameText=$state('')
  async function change(edit:(s:WorkspaceState)=>void){if(busy)return;busy=true;status='';try{onWorkspace(await store.update(workspace.localRevision,edit));status='Saved to your scholar workspace.'}catch(e){status=e instanceof Error?e.message:'Could not save.'}finally{busy=false}}
- async function reveal(id:string){if(busy)return;await change(s=>hatchGuardian(s,id));if(status==='Saved to your scholar workspace.')hatched=id}
+ async function reveal(id:string){if(busy)return;const type=resolveGuardianType(object(workspace.state.eggs[id]));busy=true;status='';try{const next=await store.update(workspace.localRevision,s=>hatchGuardian(s,id));onWorkspace(next);hatched={type,pet:guardianView('hatch:'+id,next.state.guardians['hatch:'+id])};status='Saved to your scholar workspace.'}catch(e){status=e instanceof Error?e.message:'Could not save.'}finally{busy=false}}
  function choose(id:string){action='portrait';void change(s=>selectGuardian(s,id))}
 </script>
 <section class="sanctuary-room" aria-label="Your Celestial Sanctuary">
@@ -29,7 +31,7 @@
     {#if selected.motion&&action!=='portrait'}
      <img style:filter={'hue-rotate('+selected.hue+'deg)'} src={base+'motion/'+selected.canon+'/'+selected.slug+'/'+action+'.webp'} alt={selected.name+' — '+action}/>
     {:else}
-     <img src={base+(selected.slug?'evolution_stages/'+selected.canon+'-'+selected.slug+'.webp':'canon/'+selected.canon+'-guardian.webp')} alt={selected.name+' — '+(selected.stage??'canonical portrait')}/>
+     <img style:filter={'hue-rotate('+selected.hue+'deg)'} src={base+(selected.slug?'evolution_stages/'+selected.canon+'-'+selected.slug+'.webp':'canon/'+selected.canon+'-guardian.webp')} alt={selected.name+' — '+(selected.stage??'canonical portrait')}/>
     {/if}
    {:else}<p>Approved artwork not mapped for this Guardian.</p>{/if}
   </div>
@@ -39,13 +41,14 @@
   <details><summary>Guardian memories ({selected.memories.length})</summary><ul>{#each selected.memories as memory}<li>{String(memory.text??'')}</li>{/each}</ul></details></div>
  </div>
  <div class="guardian-roster">{#each roster as pet (pet.id)}<button class="portal" aria-pressed={active===pet.id} disabled={busy} onclick={()=>choose(pet.id)}>{#if pet.canon}<img loading="lazy" alt="" style:filter={'hue-rotate('+pet.hue+'deg)'} src={base+(pet.slug?'evolution_stages/'+pet.canon+'-'+pet.slug+'.webp':'canon/'+pet.canon+'-guardian.webp')}/>{/if}<strong style:color={readableAccent(pet.accent)}>{pet.name}</strong><small>{pet.stage??'Stage unverified'}</small></button>{/each}</div>
+ {#each roster.filter(p=>roster.some(q=>q.id!==p.id&&q.name.trim().toLowerCase()===p.name.trim().toLowerCase())) as pet}<div class="duplicate-name"><p>Two Guardians share this name: {pet.name}</p><button class="portal" onclick={()=>{renameId=pet.id;renameText=pet.name}}>Rename</button>{#if renameId===pet.id}<label>New name <input maxlength="80" bind:value={renameText}/></label><button class="portal" disabled={busy||!renameText.trim()} onclick={async()=>{await change(s=>renameGuardian(s,pet.id,renameText));if(status==='Saved to your scholar workspace.')renameId=''}}>Save name</button><button class="portal" onclick={()=>renameId=''}>Cancel</button>{/if}</div>{/each}
  {:else}<p>No Guardians in this workspace yet. <a href="#/archive">Bring over your old-app progress in Scholar’s Archive.</a></p>{/if}
  <h2>Celestial incubator</h2>
- {#if hatched}<div class="hatch-moment art-panel" role="status"><GameBanner game="hatch" label="Guardian hatching"/><strong>Guardian revealed!</strong><p>Your new Guardian has joined the Sanctuary.</p><button class="portal" onclick={()=>hatched=undefined}>Close hatching moment</button></div>{/if}
+ {#if hatched}<HatchReveal type={hatched.type} pet={hatched.pet} onClose={()=>hatched=undefined}/>{/if}
  <p>Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
  {#each Object.entries(workspace.state.eggs) as [id,value] (id)}
  {@const egg=object(value)}
- <article class="egg-record"><h3>{String(egg.type??'Guardian')} egg</h3><p>{Number(egg.progress??0)} / {Number(egg.goal??0)} moonlight</p><progress max={Math.max(1,Number(egg.goal??1))} value={Number(egg.progress??0)}></progress><button class="portal" disabled={busy} aria-pressed={eggFocus===id} onclick={()=>change(s=>selectEgg(s,id))}>{eggFocus===id?'Focused egg':'Focus this egg'}</button>{#if eggReady(value)}<button class="portal" disabled={busy} onclick={()=>reveal(id)}>Reveal Guardian</button>{/if}</article>
+ <article class="egg-record"><EggArt type={resolveGuardianType(egg)} progress={Math.min(1,Math.max(0,Number(egg.progress??0)/Math.max(1,Number(egg.goal??1))))} focused={eggFocus===id} ready={eggReady(value)}/>{#if !resolveGuardianType(egg)}<small>Unknown egg type — original egg retained.</small>{/if}<h3>{String(egg.type??'Guardian')} egg</h3><p>{Number(egg.progress??0)} / {Number(egg.goal??0)} moonlight</p><progress max={Math.max(1,Number(egg.goal??1))} value={Number(egg.progress??0)}></progress><button class="portal" disabled={busy} aria-pressed={eggFocus===id} onclick={()=>change(s=>selectEgg(s,id))}>{eggFocus===id?'Focused egg':'Focus this egg'}</button>{#if eggReady(value)}<button class="portal" disabled={busy} onclick={()=>reveal(id)}>Reveal Guardian</button>{/if}</article>
  {/each}
  <p role="status">{status}</p>
 </section>

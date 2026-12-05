@@ -52,8 +52,8 @@ export function growFromStudy(state:WorkspaceState,hard:boolean){
 }
 export function hatchGuardian(state:WorkspaceState,id:string){
  const raw=state.eggs[id];if(!raw||!eggReady(raw))throw Error('This egg is not ready.')
- const egg=object(raw),type=String(egg.type??''),canon=identities[resolveGuardianType(egg)??'']
- if(!canon)throw Error('Approved Guardian identity is unavailable.')
+ const egg=object(raw),type=resolveGuardianType(egg),canon=identities[type??'']
+ if(!type||!canon)throw Error('Approved Guardian identity is unavailable.')
  const completed=object(state.sanctuary.completedHatches)
  const prior=object(object(object(object(state.extensions.legacyImportV1).fields).majickAccount).guardianIncubator)
  if(Object.hasOwn(completed,id)||Object.hasOwn(object(prior.completed),id)||Object.values(state.guardians).some(p=>object(p).sourceEggId===id))throw Error('This egg already has a Guardian.')
