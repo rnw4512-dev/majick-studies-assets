@@ -8,13 +8,13 @@ for(const width of [390,820,1366])test('Realm B matching board and section sort 
  const id=(await clue.first().getAttribute('data-clue'))!
  await clue.first().focus();await page.keyboard.press('Enter');await expect(clue.first()).toHaveAttribute('aria-pressed','true')
  const wrong=board.locator('[data-star=answer]:not([data-answer-id="'+id+'"])').first()
- await wrong.focus();await page.keyboard.press('Enter');await expect(board.getByText('✗ Not quite')).toBeVisible();await expect(board.getByText(/1 first-try miss · 1 moves/)).toBeVisible()
+ await expect(wrong).toBeEnabled();await wrong.focus();await page.keyboard.press('Enter');await expect(board.getByText('✗ Not quite')).toBeVisible();await expect(board.getByText(/1 first-try miss · 1 moves/)).toBeVisible()
  await page.reload();await page.getByRole('button',{name:'Resume Memory Constellation'}).click();board=page.locator('.constellation');await expect(clue.first()).toHaveAttribute('aria-pressed','true')
  await expect(board.getByText(/1 first-try miss · 1 moves/)).toBeVisible()
  for(let i=0;i<5;i++){
   const c=clue.nth(i),qid=(await c.getAttribute('data-clue'))!
   await c.focus();await page.keyboard.press('Enter');await expect(c).toHaveAttribute('aria-pressed','true')
-  const a=board.locator('[data-answer-id="'+qid+'"]');await a.focus();await page.keyboard.press('Enter');await expect(c).toBeDisabled();await expect(a).toBeDisabled();await expect(board.locator('.links line[visibility=visible]')).toHaveCount(i+1)
+  const a=board.locator('[data-answer-id="'+qid+'"]');await expect(a).toBeEnabled();await a.focus();await page.keyboard.press('Enter');await expect(c).toHaveClass(/linked/);await expect(a).toHaveClass(/linked/);await expect(c).toBeDisabled();await expect(a).toBeDisabled();await expect(board.locator('.links line[visibility=visible]')).toHaveCount(i+1)
  }
  await expect(board.getByText('4/5 first-try matches · 80%')).toBeVisible()
  await expect(board.getByText('✦ Realm Seal +25 XP')).toBeVisible();expect(await board.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0)
@@ -39,7 +39,7 @@ test('resumed constellation draws nonzero first-link geometry three consecutive 
   await page.reload();await page.getByRole('button',{name:'Resume Memory Constellation'}).click()
   await expect(c).toHaveAttribute('aria-pressed','true')
   const answer=board.locator('[data-answer-id="'+id+'"]')
-  await answer.focus();await page.keyboard.press('Enter')
+  await expect(answer).toBeEnabled();await answer.focus();await page.keyboard.press('Enter')
   await expect(c).toHaveClass(/linked/)
   const line=board.locator('.links line[data-link="'+id+'"]')
   await expect(line).toHaveAttribute('visibility','visible')
