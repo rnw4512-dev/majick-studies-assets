@@ -8,6 +8,7 @@ export const backdrops = {
  'oracle':'oracle-council-table-v1',
  'whispering-library':'whispering-library-desk-v1',
  'complete':'seal-celebration-circle-v1',
+ 'exam-day':'exam-day-council-v1',
  'hatch':'guardian-hatching-dome-v1'
 } as const
 export function backdrop(game:string,complete=false){

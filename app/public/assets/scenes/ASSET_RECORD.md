@@ -52,7 +52,7 @@ Owner's original file names are listed so each file can be traced.
 | `games/oracle-council-table-v1` | Celestial_Council_Chamber_Under_Moonlight-5.png | Oracle Lens / Scholar Investigation backdrop (not yet wired) |
 | `games/seal-celebration-circle-v1` | Arcane_Trial_Beneath_the_Celestial_Rings-6.png | Round complete / Seal earned (not yet wired) |
 | `games/guardian-hatching-dome-v1` | ChatGPT_Image_Dec_5_2026_08_52_19_AM-1.png | Guardian hatching (not yet wired) |
-| `games/exam-day-council-v1` | ChatGPT_Image_Dec_4_2026_09_59_11_PM-5.png | Exam Day, Part 3 (not yet wired) |
+| `games/exam-day-council-v1` | ChatGPT_Image_Dec_4_2026_09_59_11_PM-5.png | Live — Exam Day, Part 3A |
 | `games/focus-reading-room-v1` | ChatGPT_Image_Dec_4_2026_09_59_07_PM-4.png | Focus Tools, Part 3 (not yet wired) |
 | `arcade/enchanted-arcade.webp`, `-820.webp` | ChatGPT_Image_Dec_3_2026_07_27_23_PM-1.png | Arcade room backdrop (fallback for Game Realm) |
 | `arcade/chess-*.webp` (king, queen, bishop, knight, rook, pawn) | ChatGPT_Image_Dec_3_2026_07_27_27_PM-4.png | Floating chess pieces; Section Sort pieces |
