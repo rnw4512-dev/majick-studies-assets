@@ -1,4 +1,5 @@
-import { normalizeGuardianIdentities } from './guardian-identity'
+import { dedupeGuardianNames, migrateGuardianIdentities, normalizeGuardianIdentities, IDENTITY_MIGRATION } from './guardian-identity'
+import { exportBackup } from './workspace-backup'
 import { assertOwner, newWorkspace, validateWorkspace, WorkspaceError, type Workspace, type WorkspaceState } from './workspace'
 
 // Backend must compare and replace atomically (including across tabs).
@@ -100,17 +101,31 @@ export class LockedStringBackend implements LocalBackend {
   }
 }
 export class LocalWorkspaceStore {
+  migrationNotice = ''
   constructor(private backend: LocalBackend, private owner: string, private now = () => new Date().toISOString()) { assertOwner(owner) }
   async read(): Promise<Workspace | null> {
     const raw = await this.backend.read(this.owner)
     return raw === undefined ? null : validateWorkspace(raw, this.owner)
   }
-  async initialize(): Promise<Workspace> {
+  async initialize(retain?: (backup:string)=>Promise<void>): Promise<Workspace> {
+    this.migrationNotice = ''
     const existing = await this.read()
     if (existing) {
       const draft=structuredClone(existing.state)
-      if(!normalizeGuardianIdentities(draft))return existing
-      return this.update(existing.localRevision, state=>{state.guardians=draft.guardians})
+      const filled=normalizeGuardianIdentities(draft)
+      const migrated=migrateGuardianIdentities(draft)
+      const deduped=dedupeGuardianNames(draft)
+      if(!filled&&!migrated&&!deduped)return existing
+      if(migrated||deduped){
+        try {
+          if(!retain)throw Error('Recovery retention unavailable')
+          await retain(exportBackup(existing))
+        } catch {
+          this.migrationNotice = "Guardian update postponed — couldn't save a recovery copy; it will retry next time."
+          return existing
+        }
+      }
+      return this.update(existing.localRevision, state=>{state.guardians=draft.guardians;state.extensions=draft.extensions})
     }
     const next = newWorkspace(this.owner, this.now())
     try { await this.backend.compareAndSwap(this.owner, null, next); return next }
@@ -130,6 +145,9 @@ export class LocalWorkspaceStore {
     const next = structuredClone(current)
     edit(next.state)
     normalizeGuardianIdentities(next.state)
+    // Preserve a postponed pre-v3 migration until a recovery copy can be retained.
+    // New identities are allocated uniquely; only repair an existing roster once it is protected.
+    if(next.state.extensions.guardianIdentityMigration===IDENTITY_MIGRATION)dedupeGuardianNames(next.state)
     next.localRevision++
     next.updatedAt = this.now()
     const validated = validateWorkspace(next, this.owner)

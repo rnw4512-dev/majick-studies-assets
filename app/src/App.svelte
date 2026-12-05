@@ -33,6 +33,7 @@
   let checkingBackup = $state(window.location.hash === '#/backup-preview')
   let checkingImport = $state(window.location.hash === '#/import-preview')
   let workspace = $state.raw<Workspace>()
+  let migrationNotice = $state('')
   let studyStore = $state.raw<LocalWorkspaceStore>()
   let studyError = $state('')
   let studying = $derived(!archive && !checkingBackup && !checkingStorage && !checkingImport && (current === 'study' || current === 'learn'))
@@ -55,7 +56,8 @@
     studyError = ''
     try {
       studyStore = new LocalWorkspaceStore(new IndexedWorkspaceBackend(window.indexedDB), 'aetheria-local-scholar')
-      workspace = await studyStore.initialize()
+      workspace = await studyStore.initialize(text=>vault.retain(text))
+      migrationNotice = studyStore.migrationNotice
     } catch {
       studyStore = undefined
       studyError = 'Could not open your new study workspace. Check that browser storage is available, then retry.'
@@ -153,6 +155,7 @@
         {/if}
       {/if}
       <SchoolAudio room={current} {rewardCue}/>
+      {#if migrationNotice}<aside class="notice" role="status">{migrationNotice}</aside>{/if}
       <aside class="notice"><strong>Your existing learning is protected.</strong> D669 study saves to the new workspace on this device. Legacy progress remains in the original application. <a href="#/archive">Export your progress after studying</a>. <a href="#/storage-check">Storage safety check</a>. <a href="#/backup-preview">Backup practice</a>. <a href="#/import-preview">Legacy import practice</a>. <a href="https://rnw4512-dev.github.io/majick-studies-assets/current-site/">Open the existing application</a>. <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>. <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.</aside>
     </main>
   </div>
