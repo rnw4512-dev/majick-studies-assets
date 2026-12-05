@@ -1,5 +1,7 @@
 <script lang="ts">
   import { activeGuardian, guardianView, focusEgg, object } from '../../core/sanctuary'
+  import { improvedSections } from '../../core/d669-exam'
+  import { emitRoomReaction } from '../magic/room-reactions'
   import { tick } from 'svelte'
   import {
     adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, sourceLink, topicPractice, wholeCourseTest
@@ -46,7 +48,7 @@
   let linkedQuestions = $derived(topicPractice(study.section, practiceMode, topic, study.lesson))
   let mistakes = $derived(mistakeBank(study))
   let canStart = $derived(!session || session.index === session.ids.length)
-  let modeName = $derived(session?.mode === 'test' ? 'Whole-course practice test' :
+  let modeName = $derived(session?.review?.kind==='final-moon'?'Final Moon Review':session?.mode === 'test' ? 'Whole-course practice test' :
     session?.mode === 'independent' ? 'Independent practice' : 'Guided practice')
 
   async function change(edit: (state: WorkspaceState) => void, next?: typeof panel) {
@@ -110,6 +112,7 @@
     if (await change(state => updateStudy(state, advanceStudy))) {
       await tick()
       anchor?.focus()
+      if(session?.review?.kind==='final-moon'&&session.index===session.ids.length)emitRoomReaction('trial','trials')
     }
   }
 </script>
@@ -212,14 +215,21 @@
           </div>
           {#if chosen !== undefined}<button class="portal" disabled={busy} onclick={next}>{session.index + 1 === session.ids.length ? 'View score' : 'Next question'} <PortalArrow/></button>{/if}
         {:else}
-          <h3 tabindex="-1" bind:this={anchor}>{session.mode === 'test' ? 'D669 test score' : 'Practice score'}</h3>
+          <h3 tabindex="-1" bind:this={anchor}>{session.review?.kind==='final-moon'?'Final Moon Review score':session.mode === 'test' ? 'D669 test score' : 'Practice score'}</h3>
           <p class="d669-score">{studyScore(session)} / {session.ids.length} correct</p>
+          {#if session.review?.kind==='final-moon'}
+            {@const improved=improvedSections(study,session.review.baseline)}
+            <p>Practice evidence only — not an official WGU score or passing prediction.</p>
+            <h4>Sections improved</h4>
+            {#if improved.length}<ul>{#each improved as item}<li>{item.title}: {Math.round(100*item.before.correct/item.before.attempted)}% → {Math.round(100*item.after.correct/item.after.attempted)}%</li>{/each}</ul>{:else}<p>No measured accuracy increase in previously assessed sections this review. New coverage is not an accuracy comparison.</p>{/if}
+            <a class="portal" href="#/trials">Return to Exam Day</a>
+          {/if}
           <a class="portal" href="#/observatory">Review OA readiness</a>
           <p>Keep your learning safe. Export a backup after studying.</p>
           <a class="portal" href="#/archive">Export my progress</a>
           <div class="d669-controls">
             <button class="portal" onclick={() => panel = 'lesson'}>Return to lesson</button>
-            <button class="portal" disabled={busy} onclick={() => start(session!.mode)}>Try again</button>
+            {#if !session.review}<button class="portal" disabled={busy} onclick={() => start(session!.mode)}>Try again</button>{/if}
           </div>
         {/if}
       </article>

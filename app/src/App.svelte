@@ -17,6 +17,7 @@
   import WhisperingLibrary from './ui/d669/WhisperingLibrary.svelte'
   import GameRealm from './ui/games/GameRealm.svelte'
   import LearningObservatory from './ui/d669/LearningObservatory.svelte'
+  import ExamDay from './ui/d669/ExamDay.svelte'
   import D669Study from './ui/d669/D669Study.svelte'
   import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
   import type { Workspace } from './core/workspace'
@@ -73,7 +74,7 @@
       studyError = 'Could not open your new study workspace. Check that browser storage is available, then retry.'
     }
   }
-  $effect(() => { if (studying || archive || (current === 'sanctuary' || current === 'observatory' || current === 'games')) untrack(() => void openStudyWorkspace()) })
+  $effect(() => { if (studying || archive || (current === 'sanctuary' || current === 'observatory' || current === 'games' || current === 'trials')) untrack(() => void openStudyWorkspace()) })
   let room = $derived(rooms.find(item => item.id === current) ?? rooms[0])
   onMount(() => {
     const syncMotion=()=>deviceReduced=media.matches
@@ -156,6 +157,8 @@
           {#if workspace && studyStore}<GameRealm {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Game Realm…</p>{/if}
         {:else if current === 'observatory'}
           {#if workspace && studyStore}<LearningObservatory {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Learning Observatory…</p>{/if}
+        {:else if current === 'trials'}
+          {#if workspace && studyStore}<ExamDay {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Exam Day…</p>{/if}
         {:else if studying}
           {#if workspace && studyStore}
             <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={commitWorkspace} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>

@@ -5,8 +5,8 @@ import { assessmentEligible, questions, sections, type D669Question } from './d6
 import type { JsonObject, WorkspaceState } from './workspace'
 
 export type StudyMode = 'guided' | 'independent' | 'test'
-type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode }
-type StudySession = { mode: StudyMode; ids: string[]; index: number; choices: string[] }
+type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode; at?:string }
+type StudySession = { mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
 export type AssessmentResult = { ids: string[]; choices: string[]; score: number; sectionScores: { correct: number; total: number }[] }
 export type Study = { story?: StoryState; oracle?: OracleState; assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
 const key = 'd669StudyV1'
@@ -53,7 +53,7 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
     const correct = question.answer === choice
     const previouslyAttempted = study.attempts.some(a => a.question === question.id && a.mode !== 'guided')
     state.sanctuary.lastStudyGrowth = []
-    study.attempts.push({ question: question.id, chosen: choice, correct, mode: mode })
+    study.attempts.push({ question: question.id, chosen: choice, correct, mode: mode, at:new Date().toISOString() })
 
     // Guided and ungraded responses cannot earn independent reward receipts.
     const receipt = 'd669:first-correct:' + question.id
