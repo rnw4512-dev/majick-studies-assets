@@ -1,4 +1,4 @@
-import { migrateGuardianIdentities, normalizeGuardianIdentities } from './guardian-identity'
+import { dedupeGuardianNames, migrateGuardianIdentities, normalizeGuardianIdentities, IDENTITY_MIGRATION } from './guardian-identity'
 import { exportBackup } from './workspace-backup'
 import { assertOwner, newWorkspace, validateWorkspace, WorkspaceError, type Workspace, type WorkspaceState } from './workspace'
 
@@ -114,8 +114,9 @@ export class LocalWorkspaceStore {
       const draft=structuredClone(existing.state)
       const filled=normalizeGuardianIdentities(draft)
       const migrated=migrateGuardianIdentities(draft)
-      if(!filled&&!migrated)return existing
-      if(migrated){
+      const deduped=dedupeGuardianNames(draft)
+      if(!filled&&!migrated&&!deduped)return existing
+      if(migrated||deduped){
         try {
           if(!retain)throw Error('Recovery retention unavailable')
           await retain(exportBackup(existing))
@@ -144,6 +145,9 @@ export class LocalWorkspaceStore {
     const next = structuredClone(current)
     edit(next.state)
     normalizeGuardianIdentities(next.state)
+    // Preserve a postponed pre-v3 migration until a recovery copy can be retained.
+    // New identities are allocated uniquely; only repair an existing roster once it is protected.
+    if(next.state.extensions.guardianIdentityMigration===IDENTITY_MIGRATION)dedupeGuardianNames(next.state)
     next.localRevision++
     next.updatedAt = this.now()
     const validated = validateWorkspace(next, this.owner)
