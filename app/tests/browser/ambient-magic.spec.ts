@@ -17,7 +17,7 @@ for(const width of [390,820,1366]){
     await expect(page.locator('.ambient-lantern')).toHaveCount(1)
     await expect(page.locator('.ambient-moonbeam')).toHaveCount(1)
     const delta=await page.locator('.ambient-lantern').evaluate(el=>{
-      const image=document.querySelector<HTMLImageElement>('.scene-portrait img')!
+      const image=document.querySelector<HTMLImageElement>('.scene-portrait picture img')!
       const b=image.getBoundingClientRect(),g=el.getBoundingClientRect()
       const scale=Math.max(b.width/image.naturalWidth,b.height/image.naturalHeight)
       const w=image.naturalWidth*scale,h=image.naturalHeight*scale

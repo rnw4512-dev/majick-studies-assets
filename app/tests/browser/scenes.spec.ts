@@ -21,7 +21,7 @@ for(const width of [390,820,1366,1918]){
       }
       if(!room.endsWith('preview') && room!=='storage-check'){
         const stage=page.locator('.room-stage')
-        const portrait=stage.locator('.scene-portrait img')
+        const portrait=stage.locator('.scene-portrait picture img')
         await expect.poll(()=>portrait.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true)
         await expect(portrait).toHaveCSS('filter','brightness(1.12) contrast(1.18) saturate(1.3)')
         const lighting=await stage.locator('.college-scene-light').evaluate(el=>getComputedStyle(el).backgroundImage)
@@ -52,7 +52,7 @@ for(const width of [390,820,1366,1918]){
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
     }
     await page.goto('/#/home')
-    const portrait=page.locator('.scene-portrait img')
+    const portrait=page.locator('.scene-portrait picture img')
     await expect.poll(()=>portrait.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true)
     expect(await portrait.evaluate((el:HTMLImageElement)=>el.currentSrc)).toContain('fairy-hatch-forest.webp')
     expect((await portrait.boundingBox())?.height).toBeGreaterThan(250)
