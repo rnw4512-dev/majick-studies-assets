@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {arcadeReady,type SceneId} from './scene-config'
+  import {arcadeReady,sceneFor,type SceneId} from './scene-config'
   import ArcadeSprites from './ArcadeSprites.svelte'
   import type { CoverRect } from './cover-geometry'
   let { room, cover }: {room: SceneId; cover: CoverRect|null} = $props()
@@ -9,9 +9,10 @@
   const quills = [[20,42,0],[51,46,-4],[76,38,-2],[91,52,-6]]
   const motes = [[18,28],[40,54],[76,31],[62,68],[89,52]]
   // Approximate normalized painting-space centers from review; visual calibration still required.
+  let painted=$derived(sceneFor(room).file.endsWith('.webp'))
   const paintedCandles = [[22,36],[63,32],[83,42]]
 </script>
-<div class="ambient-scene" data-ambient={room} aria-hidden="true">
+<div class="ambient-scene" data-ambient={room} data-painted={painted} aria-hidden="true">
   {#if cover && (room==='home'||room==='study')}
     <div class="ambient-anchors" style:left={cover.left+'px'} style:top={cover.top+'px'} style:width={cover.width+'px'} style:height={cover.height+'px'}>
       {#if room==='home'}
@@ -19,7 +20,7 @@
         <span class="ambient-moonbeam ambient-motion" style="--x:57%;--y:5%"></span>
       {:else}
         {#each paintedCandles as [x,y],i}
-          <span class="ambient-painted-candle ambient-motion" style="--x:{x}%;--y:{y}%;--delay:{-i*1.4}s"></span>
+          <span class="ambient-painted-candle ambient-motion" style="--x:{x}%;--y:{y}%;--delay:{-i*1.4}s"></span><span class="ambient-painted-flame ambient-motion" style="--x:{x}%;--y:{y}%;--delay:{-i*.7}s"></span>
         {/each}
       {/if}
     </div>
@@ -33,7 +34,7 @@
     {/each}
   {:else if arcadeReady && (room==='study'||room==='learn'||room==='games'||room==='observatory')}
     <ArcadeSprites {room}/>
-  {:else if room==='study'||room==='games'}
+  {:else if !painted&&(room==='study'||room==='games')}
     {#each candles as [x,y,delay],i}
       <svg class="ambient-candle ambient-motion" class:ambient-desktop={i===3} style="--x:{x}%;--y:{y}%;--delay:{delay}s" viewBox="0 0 48 104" xmlns="http://www.w3.org/2000/svg">
         <ellipse class="ambient-flame ambient-motion" cx="24" cy="20" rx="9" ry="13" fill="#ffc066"/>
@@ -54,6 +55,7 @@
       </svg>
     {/each}
   {:else}
+    {#if painted}{#each [[12,45],[28,58],[46,36],[64,51],[82,38],[90,61]] as [x,y],i}<span class="ambient-ember ambient-motion" style="--x:{x}%;--y:{y}%;--duration:{13+i}s;--delay:{-i*2}s"></span>{/each}{#each [[23,18],[67,12],[88,25]] as [x,y],i}<span class="ambient-star ambient-motion" style="--x:{x}%;--y:{y}%;--delay:{-i}s"></span>{/each}{#each [[25,52],[72,34]] as [x,y],i}<span class="ambient-wisp ambient-motion" style="--x:{x}%;--y:{y}%;--delay:{-i*5}s"></span>{/each}{/if}
     {#each motes as [x,y],i}
       <span class="ambient-mote ambient-motion" class:ambient-desktop={i>=3} style="--x:{x}%;--y:{y}%;--size:{2+i%2}px;--duration:{11+i}s;--delay:{-i*2}s;--dx:12px;--dy:-16px"></span>
     {/each}

@@ -8,6 +8,8 @@
  let active=$derived(activeGuardian(workspace.state))
  let selected=$derived(roster.find(p=>p.id===active))
  let eggFocus=$derived(focusEgg(workspace.state))
+ function readableAccent(hex:string){const m=/^#([0-9a-f]{6})$/i.exec(hex);if(!m)return '#ffe0aa';const rgb=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16));const lum=(v:number[])=>v.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);for(let n=0;n<=20;n++){const c=rgb.map(x=>Math.round(x+(255-x)*n/20));if((lum(c)+.05)/(lum([36,72,59])+.05)>=4.5)return '#'+c.map(x=>x.toString(16).padStart(2,'0')).join('')}return '#fff0dc'}
+ let affection=$derived(selected?Number(object(object(workspace.state.sanctuary.care)[selected.id]).affection??82):0)
  let action=$state<'portrait'|'walk'|'play'|'sleep'>('portrait')
  let busy=$state(false)
  let status=$state('')
@@ -28,12 +30,12 @@
     {/if}
    {:else}<p>Approved artwork not mapped for this Guardian.</p>{/if}
   </div>
-  <div><h3 style:color={selected.accent}>{selected.name}</h3>{#if selected.personality}<p>{selected.personality}</p>{/if}<p>{selected.stage??'Saved stage unavailable'} · {selected.bond} bond · {selected.xp} study XP</p>{#if selected.level!==undefined}<p>Level {selected.level} · {selected.level===50?'Maximum level':selected.levelProgress+' / 40 XP toward next level'}</p><progress aria-label="Guardian level progress" max="40" value={selected.levelProgress}></progress>{/if}{#if selected.accessory}<p>Accessory: {selected.accessory}</p>{/if}
+  <div><h3 style:color={readableAccent(selected.accent)}>{selected.name}</h3>{#if selected.personality}<p>{selected.personality}</p>{/if}<p>{selected.stage??'Saved stage unavailable'} · {selected.bond} bond · {selected.xp} study XP</p>{#if selected.level!==undefined}<p>Level {selected.level} · {selected.level===50?'Maximum level':selected.levelProgress+' / 40 XP toward next level'}</p><progress aria-label="Guardian level progress" max="40" value={selected.levelProgress}></progress>{/if}{#if selected.accessory}<p>Accessory: {selected.accessory}</p>{/if}
   {#if selected.motion}<div class="care-controls">{#each ['portrait','walk','play','sleep'] as a}<button class="portal" aria-pressed={action===a} onclick={()=>action=a as typeof action}>{a}</button>{/each}</div><small>Approved action artwork previews; no rewards or care needs changed.</small>{/if}
-  <button class="portal" disabled={busy} onclick={()=>{if(selected)void change(s=>careAffection(s,selected!.id,Date.now()))}}>Give affection</button><small>Affection strengthens bond once per ten minutes; no study XP is awarded.</small>
+  <div class="affection-row"><label>Affection <progress aria-label="Guardian affection" max="100" value={affection}></progress></label><button class="portal" disabled={busy} onclick={()=>{if(selected)void change(s=>careAffection(s,selected!.id,Date.now()))}}>Give affection</button></div><small class="affection-note">Affection strengthens bond once per ten minutes; no study XP is awarded.</small>
   <details><summary>Guardian memories ({selected.memories.length})</summary><ul>{#each selected.memories as memory}<li>{String(memory.text??'')}</li>{/each}</ul></details></div>
  </div>
- <div class="guardian-roster">{#each roster as pet (pet.id)}<button class="portal" aria-pressed={active===pet.id} disabled={busy} onclick={()=>choose(pet.id)}>{#if pet.canon}<img loading="lazy" alt="" style:filter={'hue-rotate('+pet.hue+'deg)'} src={base+(pet.slug?'evolution_stages/'+pet.canon+'-'+pet.slug+'.webp':'canon/'+pet.canon+'-guardian.webp')}/>{/if}<strong style:color={pet.accent}>{pet.name}</strong><small>{pet.stage??'Stage unverified'}</small></button>{/each}</div>
+ <div class="guardian-roster">{#each roster as pet (pet.id)}<button class="portal" aria-pressed={active===pet.id} disabled={busy} onclick={()=>choose(pet.id)}>{#if pet.canon}<img loading="lazy" alt="" style:filter={'hue-rotate('+pet.hue+'deg)'} src={base+(pet.slug?'evolution_stages/'+pet.canon+'-'+pet.slug+'.webp':'canon/'+pet.canon+'-guardian.webp')}/>{/if}<strong style:color={readableAccent(pet.accent)}>{pet.name}</strong><small>{pet.stage??'Stage unverified'}</small></button>{/each}</div>
  {:else}<p>No Guardians in this workspace yet. <a href="#/archive">Bring over your old-app progress in Scholar’s Archive.</a></p>{/if}
  <h2>Celestial incubator</h2>
  <p>Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
@@ -45,4 +47,4 @@
 </section>
 <style>
 .sanctuary-room{padding:1rem;color:#f5e7d2;background:#21162fea;border:1px solid #9c8058;border-radius:16px}.companion-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;padding:1rem;border-radius:12px;background:linear-gradient(#20152f55,#20152fe8)}.guardian-art{display:grid;place-items:center;min-height:180px}.guardian-art img{max-width:100%;max-height:340px;object-fit:contain}.guardian-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1rem 0}.guardian-roster button{display:flex;flex-direction:column;align-items:center;gap:4px}.guardian-roster img{width:80px;height:80px;object-fit:contain}.guardian-roster button[aria-pressed=true],.care-controls button[aria-pressed=true],.egg-record button[aria-pressed=true]{outline:2px solid #e8c27a}.care-controls{display:flex;flex-wrap:wrap;gap:6px}.egg-record{border:1px solid #78648b;border-radius:12px;padding:12px;margin:10px 0}.egg-record progress{width:100%;accent-color:#c2a2ef}.egg-record button{margin-top:8px}details{margin-top:12px}summary{cursor:pointer}@media(max-width:600px){.companion-stage{grid-template-columns:1fr}}
-</style>
+.affection-row{display:flex;align-items:center;gap:.5rem;margin-top:.6rem}.affection-row label{flex:1;min-width:0}.affection-row progress{display:block;width:100%;accent-color:#d6a4e8}.affection-row button{flex:none;padding:.5rem}.affection-note{display:block;margin:.4rem 0}</style>

@@ -27,10 +27,7 @@
 .school:is(.still,.magic-paused) :is(button,a,input[type=file],.portal-arrow,.arrow-spark){animation:none;transition:none}
 .school:is(.still,.magic-paused) .portal-arrow{transform:none}
 .school:is(.still,.magic-paused) .magic-sparks{display:none}
-@media(prefers-reduced-motion:reduce){
-  .school :is(button,a,input[type=file],.portal-arrow,.arrow-spark):is(:hover,:focus-visible),.school :is(.portal,.room-card):is(:hover,:focus-visible) :is(.portal-arrow,.arrow-spark){animation:none;transition:none;transform:none}
-  .school .magic-sparks{display:none}
-}
+
 
 /* Shared living magic. Original geometry; no flat tint. */
 .ambient-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:layout paint;z-index:1}
@@ -54,7 +51,7 @@
 @keyframes ambient-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
 @media(max-width:700px){.ambient-desktop{display:none}.ambient-candle{width:34px}.ambient-quill{width:35px}}
 .school:is(.still,.magic-paused) .ambient-motion{animation:none}
-@media(prefers-reduced-motion:reduce){.school .ambient-motion{animation:none}.school .portal-arrow{transition:none}}
+
 .magic-poof{position:absolute;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff0bd88 0%,#c8a2ef55 28%,#e3ba7930 43%,transparent 72%);pointer-events:none}
 
 /* Independent scene sprites. Translation covers meaningful room distance, never the question card. */
@@ -68,4 +65,13 @@
 .ambient-candle{animation-name:arcade-candle-flight}
 .ambient-quill{animation-name:arcade-feather-flight}
 .school:is(.still,.magic-paused) .ambient-motion{animation:none}
-@media(prefers-reduced-motion:reduce){.school .ambient-motion{animation:none}}
+
+
+/* Effective device preference is resolved once by the school shell. */
+.school.still .ambient-sprite,.school.still .ambient-candle,.school.still .ambient-quill,.school.still .ambient-wisp,.school.still .ambient-ember,.school.still .ambient-mote,.school.still .ambient-star{display:none}
+.ambient-painted-flame{width:clamp(5px,1.2vw,14px);height:clamp(8px,1.8vw,23px);border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#fff7c9aa,#ffb35455 45%,transparent 75%);mix-blend-mode:screen;animation:painted-flicker 2.8s ease-in-out var(--delay) infinite}
+@keyframes painted-flicker{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(.9)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.12,.95)}70%{opacity:.55;transform:translate(-50%,-50%) scale(.95,1.15)}}
+.ambient-ember,.ambient-star{width:3px;height:3px;border-radius:50%;background:#ffe6a3;box-shadow:0 0 8px 2px #ffbf6d99;animation:ember-rise var(--duration,14s) linear var(--delay,0s) infinite}.ambient-star{animation:ambient-lantern 4s ease-in-out var(--delay) infinite}
+@keyframes ember-rise{0%{transform:translate(0,12px);opacity:0}25%{opacity:.75}85%{opacity:.5}100%{transform:translate(9px,-48px);opacity:0}}
+.ambient-scene[data-painted=true] .ambient-sprite{width:3%;animation-duration:calc(var(--duration)*1.6)}
+.school:is(.still,.magic-paused) .ambient-motion{animation:none}

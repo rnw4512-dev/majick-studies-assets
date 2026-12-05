@@ -9,7 +9,7 @@ export function installMagic(root: HTMLElement) {
   layer.setAttribute('aria-hidden','true')
   root.append(layer)
   const active = new Map<HTMLElement, Animation>()
-  const allowed = () => !preference.matches && !root.classList.contains('still') && !document.hidden
+  const allowed = () => !root.classList.contains('still') && !document.hidden
   function remove(particle: HTMLElement) {
     const animation = active.get(particle)
     active.delete(particle)

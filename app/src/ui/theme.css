@@ -81,3 +81,7 @@ main{min-width:0;width:100%;max-width:1200px;margin:0 auto;padding:clamp(14px,3v
   .motion-short{display:inline}
   .masthead{gap:8px}
 }
+
+.paper :is(h1,h2,h3,h4,h5,h6),.d669-paper :is(h1,h2,h3,h4,h5,h6),.d669-feedback :is(h1,h2,h3,h4,h5,h6){color:#3a2050}
+.paper :is(input:not([type=checkbox]),textarea,select),.d669-paper :is(input:not([type=checkbox]),textarea,select){color:#302337;background:#fffaf0;border:1px solid #79617f;border-radius:7px;padding:.5rem;max-width:100%;color-scheme:light}
+@media(max-width:700px){.masthead{flex-wrap:wrap}.motion-preference{white-space:normal;max-width:100%;flex:0 1 auto}}

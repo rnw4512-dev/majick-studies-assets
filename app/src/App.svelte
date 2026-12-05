@@ -38,11 +38,18 @@
   let studying = $derived(!archive && !checkingBackup && !checkingStorage && !checkingImport && (current === 'study' || current === 'learn'))
   let heading = $state<HTMLHeadingElement>()
   let rewardCue = $state(0)
-  let motion = $state(true)
+  const motionKey='aetheria-motion-preference'
+  type Motion='device'|'on'|'reduced'
+  function readMotion():Motion{try{const v=localStorage.getItem(motionKey);return v==='on'||v==='reduced'?v:'device'}catch{return 'device'}}
+  const media=matchMedia('(prefers-reduced-motion: reduce)')
+  let motion=$state<Motion>(readMotion()),deviceReduced=$state(media.matches)
+  let reduced=$derived(motion==='reduced'||(motion==='device'&&deviceReduced))
+  let motionLabel=$derived(motion==='on'?'Motion on':motion==='reduced'?'Reduced motion':'Motion: device setting ('+(deviceReduced?'reduced':'on')+')')
+  function cycleMotion(){motion=motion==='device'?'on':motion==='on'?'reduced':'device';try{localStorage.setItem(motionKey,motion)}catch{}}
   let menuOpen = $state(false)
   let school: HTMLDivElement
   let magic: ReturnType<typeof installMagic> | undefined
-  $effect(() => { motion; magic?.update() })
+  $effect(() => { reduced; motion; magic?.update() })
   async function openStudyWorkspace() {
     if (studyStore) return
     studyError = ''
@@ -57,6 +64,8 @@
   $effect(() => { if (studying || archive || (current === 'sanctuary' || current === 'observatory' || current === 'games')) untrack(() => void openStudyWorkspace()) })
   let room = $derived(rooms.find(item => item.id === current) ?? rooms[0])
   onMount(() => {
+    const syncMotion=()=>deviceReduced=media.matches
+    media.addEventListener('change',syncMotion)
     magic = installMagic(school)
     const update = async () => {
       const next = roomFromHash(window.location.hash)
@@ -78,10 +87,10 @@
       if (!nextArchive && !check && !backup && !importing) magic?.poof(heading)
     }
     window.addEventListener('hashchange', update)
-    return () => { window.removeEventListener('hashchange', update); magic?.destroy() }
+    return () => { window.removeEventListener('hashchange', update); media.removeEventListener('change',syncMotion); magic?.destroy() }
   })
 </script>
-<div class="school" class:still={!motion} bind:this={school}>
+<div class="school" class:still={reduced} data-motion={motion} bind:this={school}>
   <RoomScene room={archive || checkingStorage || checkingBackup || checkingImport ? 'utility' : current}/>
   <a class="skip" href="#main-heading" onclick={(event) => {event.preventDefault(); heading?.focus()}}>Skip to room content</a>
   <header class="masthead">
@@ -89,7 +98,7 @@
     {#if workspace}<span class="preview-label" aria-label="Study rewards">{workspace.state.rewards.xp} XP · {workspace.state.rewards.crystals} {workspace.state.rewards.crystals === 1 ? 'crystal' : 'crystals'}</span>
     {:else}<span class="preview-label">Foundation preview</span>{/if}
     <a class="portal" href="#/archive">Scholar’s Archive</a>
-    <button class="motion-toggle" aria-label={'Reduce motion: ' + (motion ? 'Off' : 'On')} aria-pressed={!motion} onclick={() => motion = !motion}><span aria-hidden="true" class="motion-long">Reduce motion: {motion ? 'Off' : 'On'}</span><span aria-hidden="true" class="motion-short">Motion {motion ? 'on' : 'off'}</span></button>
+    <button class="motion-toggle motion-preference" aria-label={motionLabel} title="Cycle device setting, motion on, reduced motion" onclick={cycleMotion}><span>{motionLabel}</span></button>
     <button class="nav-toggle" aria-label="School rooms" aria-expanded={menuOpen} aria-controls="room-links" onclick={() => menuOpen = !menuOpen}>Rooms <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
   </header>
   <div class="school-layout">
