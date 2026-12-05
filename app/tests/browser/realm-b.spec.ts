@@ -7,6 +7,7 @@ for(const width of [390,820,1366])test('Realm B matching board and section sort 
  await expect(clue).toHaveCount(5);await expect(answer).toHaveCount(5);await expect(clue.first()).toBeInViewport()
  const id=(await clue.first().getAttribute('data-clue'))!
  await clue.first().focus();await page.keyboard.press('Enter');await expect(clue.first()).toHaveAttribute('aria-pressed','true')
+ await expect(board.locator('[data-star=answer]:focus')).toHaveCount(1)
  const wrong=board.locator('[data-star=answer]:not([data-answer-id="'+id+'"])').first()
  await expect(wrong).toBeEnabled();await wrong.focus();await page.keyboard.press('Enter');await expect(board.getByText('✗ Not quite')).toBeVisible();await expect(board.getByText(/1 first-try miss · 1 moves/)).toBeVisible()
  await page.reload();await page.getByRole('button',{name:'Resume Memory Constellation'}).click();board=page.locator('.constellation');await expect(clue.first()).toHaveAttribute('aria-pressed','true')
@@ -14,6 +15,7 @@ for(const width of [390,820,1366])test('Realm B matching board and section sort 
  for(let i=0;i<5;i++){
   const c=clue.nth(i),qid=(await c.getAttribute('data-clue'))!
   await c.focus();await page.keyboard.press('Enter');await expect(c).toHaveAttribute('aria-pressed','true')
+  await expect(board.locator('[data-star=answer]:focus')).toHaveCount(1)
   const a=board.locator('[data-answer-id="'+qid+'"]');await expect(a).toBeEnabled();await a.focus();await page.keyboard.press('Enter');await expect(c).toHaveClass(/linked/);await expect(a).toHaveClass(/linked/);await expect(c).toBeDisabled();await expect(a).toBeDisabled();await expect(board.locator('.links line[visibility=visible]')).toHaveCount(i+1)
  }
  await expect(board.getByText('4/5 first-try matches · 80%')).toBeVisible()
@@ -38,6 +40,9 @@ test('resumed constellation draws nonzero first-link geometry three consecutive 
   await c.focus();await page.keyboard.press('Enter');await expect(c).toHaveAttribute('aria-pressed','true')
   await page.reload();await page.getByRole('button',{name:'Resume Memory Constellation'}).click()
   await expect(c).toHaveAttribute('aria-pressed','true')
+  // Resume restores the selection, not DOM focus. Re-activate the saved clue before waiting for answer focus.
+  await c.focus();await page.keyboard.press('Enter')
+  await expect(board.locator('[data-star=answer]:focus')).toHaveCount(1)
   const answer=board.locator('[data-answer-id="'+id+'"]')
   await expect(answer).toBeEnabled();await answer.focus();await page.keyboard.press('Enter')
   await expect(c).toHaveClass(/linked/)
@@ -46,4 +51,16 @@ test('resumed constellation draws nonzero first-link geometry three consecutive 
   await expect.poll(()=>line.evaluate(el=>{const l=el as SVGLineElement;return l.x2.baseVal.value>l.x1.baseVal.value&&l.y1.baseVal.value>0&&l.y2.baseVal.value>0})).toBe(true)
   await expect(board.locator('.links line[visibility=visible]')).toHaveCount(i+1)
  }
+})
+
+test('constellation save never steals deliberately moved focus',async({page})=>{
+ await page.goto('/#/games')
+ await page.getByRole('button',{name:'Play Memory Constellation'}).click()
+ const board=page.locator('.constellation'),clue=board.locator('[data-star=clue]').first(),other=page.getByRole('button',{name:'Save and return to Game Realm'})
+ await page.evaluate(()=>{const open=IDBFactory.prototype.open;IDBFactory.prototype.open=function(...args:Parameters<IDBFactory['open']>){const request=open.apply(this,args);const original=Object.getOwnPropertyDescriptor(IDBRequest.prototype,'onsuccess')!;Object.defineProperty(request,'onsuccess',{configurable:true,set(fn){original.set!.call(this,(e:Event)=>setTimeout(()=>fn.call(this,e),120))},get(){return original.get!.call(this)}});return request}})
+ await clue.focus();await page.keyboard.press('Enter');await expect(board.getByText('Saving…',{exact:true})).toBeVisible()
+ await other.focus();await expect(clue).toHaveAttribute('aria-pressed','true');await expect(board.getByText('Saving…',{exact:true})).toHaveCount(0);await expect(other).toBeFocused()
+ const id=(await clue.getAttribute('data-clue'))!,answer=board.locator('[data-answer-id="'+id+'"]')
+ await answer.focus();await page.keyboard.press('Enter');await expect(board.getByText('Saving…',{exact:true})).toBeVisible()
+ await other.focus();await expect(clue).toHaveClass(/linked/);await expect(board.getByText('Saving…',{exact:true})).toHaveCount(0);await expect(other).toBeFocused()
 })

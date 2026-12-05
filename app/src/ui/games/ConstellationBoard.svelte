@@ -1,5 +1,5 @@
 <script lang="ts">
- import {tick} from 'svelte'
+ import {tick,onMount} from 'svelte'
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
  import {gamesFrom,selectMatchClue,matchStar} from '../../core/games/session'
@@ -16,6 +16,8 @@
  let summary=$derived(summarizeAnswers(r.answers))
  let busy=$state(false),issue=$state(''),expanded=$state<string[]>([]),root=$state<HTMLElement>(),grid=$state<HTMLElement>()
  let announced=$state(false),flash=$state(false)
+ let focusVersion=0
+ onMount(()=>{const moved=()=>{focusVersion++};document.addEventListener('focusin',moved);return()=>document.removeEventListener('focusin',moved)})
  let fullClue=$derived(clues.find(c=>expanded.includes(c.id)))
  function toggleFull(id:string){expanded=expanded.includes(id)?[]:[id]}
  async function change(fn:(s:WorkspaceState)=>void){
@@ -27,9 +29,22 @@
  function short(text:string){if(text.length<=90)return text;const cut=text.slice(0,87);return cut.slice(0,Math.max(cut.lastIndexOf(' '),65))+'…'}
  
  function focusStar(kind:'clue'|'answer',id?:string){const list=Array.from(grid?.querySelectorAll<HTMLButtonElement>('button[data-star="'+kind+'"]:not([disabled])')??[]);(id?list.find(e=>e.dataset.clue===id):list[0])?.focus({preventScroll:true})}
- async function chooseClue(id:string){if(b.selected===id){focusStar('answer');return}if(await change(s=>selectMatchClue(s,id))){await tick();focusStar('answer')}}
- async function chooseAnswer(choice:string){if(!b.selected)return;const id=b.selected,correct=gameQuestionById.get(id)?.answer===choice;flash=false
-  if(await change(s=>matchStar(s,choice))){await tick();flash=true;if(correct){onCorrect(root);if(r.complete){announced=!!r.grants?.seal;root?.querySelector<HTMLButtonElement>('.result-replay')?.focus()}else focusStar('clue')}else focusStar('clue',id)}
+ async function chooseClue(id:string,origin:HTMLButtonElement){
+  if(busy||b.linked.includes(id)||r.complete)return
+  const version=focusVersion,owned=document.activeElement===origin
+  if(b.selected===id){if(owned)focusStar('answer');return}
+  if(await change(s=>selectMatchClue(s,id))){await tick();if(owned&&version===focusVersion&&document.activeElement===origin)focusStar('answer')}
+ }
+ async function chooseAnswer(choice:string,origin:HTMLButtonElement){
+  if(busy||!b.selected||r.complete||b.linked.some(id=>gameQuestionById.get(id)?.answer===choice))return
+  const version=focusVersion,owned=document.activeElement===origin
+  const id=b.selected,correct=gameQuestionById.get(id)?.answer===choice;flash=false
+  if(await change(s=>matchStar(s,choice))){
+   await tick();flash=true
+   const mayMove=owned&&version===focusVersion&&(document.activeElement===origin||document.activeElement===document.body)
+   if(correct){onCorrect(root);if(r.complete){announced=!!r.grants?.seal;await tick();if(mayMove&&version===focusVersion)root?.querySelector<HTMLButtonElement>('.result-replay')?.focus()}else if(mayMove)focusStar('clue')}
+   else if(mayMove)focusStar('clue',id)
+  }
  }
  function arrows(e:KeyboardEvent){
   if(!e.key.startsWith('Arrow')||busy||!(e.target instanceof HTMLButtonElement)||!e.target.dataset.star)return
@@ -53,7 +68,7 @@
    {@const text=clue.keyClue?.trim()||clue.prompt}
    {@const linked=b.linked.includes(clue.id)}
    <div class="star-cell">
-    <button class="star clue" data-star="clue" data-clue={clue.id} class:linked class:wrong={flash&&b.last?.clue===clue.id&&!b.last.correct} aria-pressed={b.selected===clue.id} disabled={busy||linked||r.complete} onkeydown={arrows} onclick={()=>chooseClue(clue.id)}><span class="star-icon" aria-hidden="true">{linked?'✦':'✧'}</span><span>{i+1}. {short(text)}{#if linked}<small>✓ Linked</small>{/if}</span></button>
+    <button class="star clue" data-star="clue" data-clue={clue.id} class:linked class:wrong={flash&&b.last?.clue===clue.id&&!b.last.correct} aria-pressed={b.selected===clue.id} disabled={linked||r.complete} aria-disabled={busy||linked||r.complete} onkeydown={arrows} onclick={e=>chooseClue(clue.id,e.currentTarget)}><span class="star-icon" aria-hidden="true">{linked?'✦':'✧'}</span><span>{i+1}. {short(text)}{#if linked}<small>✓ Linked</small>{/if}</span></button>
     {#if text.length>90}<button class="full" aria-expanded={expanded.includes(clue.id)} aria-label={(expanded.includes(clue.id)?'Hide full':'Show full')+' clue '+(i+1)} onclick={()=>toggleFull(clue.id)}>{expanded.includes(clue.id)?'Show less':'Show full'}</button>{/if}
    </div>
   {/each}
@@ -62,7 +77,7 @@
   {#each choices as choice,i (choice)}
    {@const id=clues.find(c=>c.answer===choice)!.id}
    {@const linked=b.linked.includes(id)}
-   <button class="star answer" data-star="answer" data-answer-id={id} class:linked class:wrong={flash&&b.last?.choice===choice&&!b.last.correct} disabled={busy||linked||r.complete||!b.selected} onkeydown={arrows} onclick={()=>chooseAnswer(choice)}><span class="star-icon" aria-hidden="true">{linked?'✦':'✧'}</span><span>{String.fromCharCode(65+i)}. {choice}{#if linked}<small>✓ Linked</small>{/if}</span></button>
+   <button class="star answer" data-star="answer" data-answer-id={id} class:linked class:wrong={flash&&b.last?.choice===choice&&!b.last.correct} disabled={linked||r.complete||!b.selected} aria-disabled={busy||linked||r.complete||!b.selected} onkeydown={arrows} onclick={e=>chooseAnswer(choice,e.currentTarget)}><span class="star-icon" aria-hidden="true">{linked?'✦':'✧'}</span><span>{String.fromCharCode(65+i)}. {choice}{#if linked}<small>✓ Linked</small>{/if}</span></button>
   {/each}
   </div>
  </div>
@@ -74,5 +89,5 @@
 .constellation{padding:.7rem;background:radial-gradient(ellipse at 50% 15%,#3b285d,#21162e 68%);border:1px solid #d4b576;border-radius:12px;color:#fff0dc;min-width:0}
 h2{font-size:1.35rem;margin:.2rem 0}h3{font-size:.9rem;margin:.15rem 0;color:#ffe0a5}.board-intro{font-size:.85rem;margin:.3rem 0}.board-status{display:flex;justify-content:space-between;flex-wrap:wrap;color:#f3dca8;font-size:.8rem}
 .column-labels,.match-grid{--channel:clamp(16px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--channel)}.match-grid{position:relative;margin:.5rem 0;isolation:isolate}.links{position:absolute;left:calc(50% - var(--channel)/2);top:0;width:var(--channel);height:100%;overflow:visible;pointer-events:none;z-index:0}.links line{stroke:#ffe3a0;stroke-width:2.5;filter:drop-shadow(0 0 4px #ffc96a)}
- .star-column{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));min-width:0;z-index:1}.star-cell{min-width:0;position:relative;display:flex;align-items:center;padding-block:.18rem}.star-cell:has(.full){padding-bottom:1.35rem}.star-column>.answer{align-self:center}.star{display:flex;align-items:center;gap:.3rem;width:100%;min-height:44px;text-align:left;overflow-wrap:anywhere;border:1px solid #b89bd2;border-radius:9px;background:#35234d;color:#fff2e2;font-size:.82rem;line-height:1.3;padding:.35rem .45rem}.star-icon{color:#efd3ff;font-size:1.25rem;flex:none}.star[aria-pressed=true]{outline:2px solid #ffe0a5;background:#59407c}.star.linked{border-color:#e6c57e;background:#3b403b;color:#ffebbc;opacity:1}.linked .star-icon{color:#ffde89;text-shadow:0 0 8px #ffd27a}.star small{display:block;color:#ffe0a5;font-size:.7rem}.star:disabled:not(.linked){opacity:.65}.star.wrong{outline:2px solid #efa9af;animation:soft-miss .45s ease-out} .full{position:absolute;bottom:0;left:.3rem;background:none;border:none;color:#e7caef;text-decoration:underline;font-size:.72rem;min-height:24px}.match-feedback{background:#34264a;border:1px solid #d6bc8b;border-radius:8px;padding:.6rem;font-size:.85rem}.match-feedback.miss{border-color:#e1a6b0}.match-feedback p{margin:.25rem 0}.board-result{margin-top:.5rem}.board-result h3{font-size:1.15rem}.board-result p{margin:.3rem 0}@keyframes soft-miss{50%{box-shadow:0 0 8px #e6a3b588}}@media(prefers-reduced-motion:reduce){.star.wrong{animation:none}}:global(.school.still) .star.wrong,:global(.school.magic-paused) .star.wrong{animation:none}@media(max-width:700px){.constellation{padding:.45rem} .match-grid,.column-labels{--channel:18px}.star{font-size:.75rem;padding:.3rem;gap:.2rem}.star-icon{font-size:1rem}}
+ .star-column{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));min-width:0;z-index:1}.star-cell{min-width:0;position:relative;display:flex;align-items:center;padding-block:.18rem}.star-cell:has(.full){padding-bottom:1.35rem}.star-column>.answer{align-self:center}.star{display:flex;align-items:center;gap:.3rem;width:100%;min-height:44px;text-align:left;overflow-wrap:anywhere;border:1px solid #b89bd2;border-radius:9px;background:#35234d;color:#fff2e2;font-size:.82rem;line-height:1.3;padding:.35rem .45rem}.star-icon{color:#efd3ff;font-size:1.25rem;flex:none}.star[aria-pressed=true]{outline:2px solid #ffe0a5;background:#59407c}.star.linked{border-color:#e6c57e;background:#3b403b;color:#ffebbc;opacity:1}.linked .star-icon{color:#ffde89;text-shadow:0 0 8px #ffd27a}.star small{display:block;color:#ffe0a5;font-size:.7rem}.star:is(:disabled,[aria-disabled=true]):not(.linked){opacity:.65}.star.wrong{outline:2px solid #efa9af;animation:soft-miss .45s ease-out} .full{position:absolute;bottom:0;left:.3rem;background:none;border:none;color:#e7caef;text-decoration:underline;font-size:.72rem;min-height:24px}.match-feedback{background:#34264a;border:1px solid #d6bc8b;border-radius:8px;padding:.6rem;font-size:.85rem}.match-feedback.miss{border-color:#e1a6b0}.match-feedback p{margin:.25rem 0}.board-result{margin-top:.5rem}.board-result h3{font-size:1.15rem}.board-result p{margin:.3rem 0}@keyframes soft-miss{50%{box-shadow:0 0 8px #e6a3b588}}@media(prefers-reduced-motion:reduce){.star.wrong{animation:none}}:global(.school.still) .star.wrong,:global(.school.magic-paused) .star.wrong{animation:none}@media(max-width:700px){.constellation{padding:.45rem} .match-grid,.column-labels{--channel:18px}.star{font-size:.75rem;padding:.3rem;gap:.2rem}.star-icon{font-size:1rem}}
 </style>
