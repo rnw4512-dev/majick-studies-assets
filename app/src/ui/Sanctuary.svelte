@@ -1,6 +1,9 @@
 <script lang="ts">
+ import {tick} from "svelte"
  import {icon,rewardIcons} from './games/game-art'
- import GameBanner from './games/GameBanner.svelte'
+ import EggArt from './EggArt.svelte'
+ import HatchReveal from './HatchReveal.svelte'
+ import {resolveGuardianType,renameGuardian} from '../core/guardian-identity'
  import type { Workspace, WorkspaceState } from '../core/workspace'
  import type { LocalWorkspaceStore } from '../core/local-workspace'
  import { activeGuardian, focusEgg, guardianView, object, selectGuardian, selectEgg, eggReady, hatchGuardian, careAffection } from '../core/sanctuary'
@@ -14,9 +17,13 @@
  let affection=$derived(selected?Number(object(object(workspace.state.sanctuary.care)[selected.id]).affection??82):0)
  let action=$state<'portrait'|'walk'|'play'|'sleep'>('portrait')
  let busy=$state(false)
- let status=$state(''),hatched=$state<string>()
+ let status=$state(''),hatched=$state<{type:string|undefined;pet:ReturnType<typeof guardianView>}>(),renameId=$state(''),renameText=$state('')
  async function change(edit:(s:WorkspaceState)=>void){if(busy)return;busy=true;status='';try{onWorkspace(await store.update(workspace.localRevision,edit));status='Saved to your scholar workspace.'}catch(e){status=e instanceof Error?e.message:'Could not save.'}finally{busy=false}}
- async function reveal(id:string){if(busy)return;await change(s=>hatchGuardian(s,id));if(status==='Saved to your scholar workspace.')hatched=id}
+ async function reveal(id:string){if(busy)return;const type=resolveGuardianType(object(workspace.state.eggs[id]));busy=true;status='';try{const next=await store.update(workspace.localRevision,s=>hatchGuardian(s,id));onWorkspace(next);hatched={type,pet:guardianView('hatch:'+id,next.state.guardians['hatch:'+id])};status='Saved to your scholar workspace.'}catch(e){status=e instanceof Error?e.message:'Could not save.'}finally{busy=false}}
+ let renameInput=$state<HTMLInputElement>()
+ let renameTrigger:HTMLElement|undefined
+ async function openRename(id:string,name:string){renameTrigger=document.activeElement as HTMLElement;renameId=id;renameText=name;status='';await tick();renameInput?.focus()}
+ async function closeRename(){renameId='';status='';await tick();renameTrigger?.focus()}
  function choose(id:string){action='portrait';void change(s=>selectGuardian(s,id))}
 </script>
 <section class="sanctuary-room" aria-label="Your Celestial Sanctuary">
@@ -29,7 +36,7 @@
     {#if selected.motion&&action!=='portrait'}
      <img style:filter={'hue-rotate('+selected.hue+'deg)'} src={base+'motion/'+selected.canon+'/'+selected.slug+'/'+action+'.webp'} alt={selected.name+' — '+action}/>
     {:else}
-     <img src={base+(selected.slug?'evolution_stages/'+selected.canon+'-'+selected.slug+'.webp':'canon/'+selected.canon+'-guardian.webp')} alt={selected.name+' — '+(selected.stage??'canonical portrait')}/>
+     <img style:filter={'hue-rotate('+selected.hue+'deg)'} src={base+(selected.slug?'evolution_stages/'+selected.canon+'-'+selected.slug+'.webp':'canon/'+selected.canon+'-guardian.webp')} alt={selected.name+' — '+(selected.stage??'canonical portrait')}/>
     {/if}
    {:else}<p>Approved artwork not mapped for this Guardian.</p>{/if}
   </div>
@@ -38,17 +45,38 @@
   <div class="affection-row"><label>Affection <progress aria-label="Guardian affection" max="100" value={affection}></progress></label><button class="portal" disabled={busy} onclick={()=>{if(selected)void change(s=>careAffection(s,selected!.id,Date.now()))}}>Give affection</button></div><small class="affection-note">Affection strengthens bond once per ten minutes; no study XP is awarded.</small>
   <details><summary>Guardian memories ({selected.memories.length})</summary><ul>{#each selected.memories as memory}<li>{String(memory.text??'')}</li>{/each}</ul></details></div>
  </div>
- <div class="guardian-roster">{#each roster as pet (pet.id)}<button class="portal" aria-pressed={active===pet.id} disabled={busy} onclick={()=>choose(pet.id)}>{#if pet.canon}<img loading="lazy" alt="" style:filter={'hue-rotate('+pet.hue+'deg)'} src={base+(pet.slug?'evolution_stages/'+pet.canon+'-'+pet.slug+'.webp':'canon/'+pet.canon+'-guardian.webp')}/>{/if}<strong style:color={readableAccent(pet.accent)}>{pet.name}</strong><small>{pet.stage??'Stage unverified'}</small></button>{/each}</div>
+ <div class="guardian-roster">
+  {#each roster as pet (pet.id)}
+   <div class="guardian-card">
+    <button class="portal guardian-select" aria-pressed={active===pet.id} disabled={busy} onclick={()=>choose(pet.id)}>
+     {#if pet.canon}<img loading="lazy" alt="" style:filter={'hue-rotate('+pet.hue+'deg)'} src={base+(pet.slug?'evolution_stages/'+pet.canon+'-'+pet.slug+'.webp':'canon/'+pet.canon+'-guardian.webp')}/>{/if}
+     <strong class="guardian-name" class:long-name={pet.name.length>12} style:color={readableAccent(pet.accent)}>{pet.name}</strong>
+     <small>{pet.stage??'Stage unverified'}</small>
+    </button>
+    <button class="rename-trigger" aria-label={'Rename '+pet.name} aria-expanded={renameId===pet.id} aria-controls={renameId===pet.id?'guardian-rename-panel':undefined} disabled={busy} onclick={()=>openRename(pet.id,pet.name)}><span aria-hidden="true">✎</span> Rename</button>
+   </div>
+  {/each}
+ </div>
+ {#if renameId}
+  <form id="guardian-rename-panel" class="rename-panel" aria-label="Rename Guardian" onsubmit={async(e)=>{e.preventDefault();if(busy||!renameText.trim())return;await change(s=>renameGuardian(s,renameId,renameText));if(status==='Saved to your scholar workspace.')closeRename()}}>
+   <h3>Rename {roster.find(p=>p.id===renameId)?.name}</h3>
+   <label for="guardian-new-name">New name</label>
+   <input id="guardian-new-name" bind:this={renameInput} maxlength="80" bind:value={renameText} required disabled={busy}/>
+   {#if status&&status!=='Saved to your scholar workspace.'}<p role="alert">{status}</p>{/if}
+   <div class="rename-actions"><button class="portal" type="submit" disabled={busy||!renameText.trim()}>Save name</button><button class="portal" type="button" disabled={busy} onclick={closeRename}>Cancel</button></div>
+  </form>
+ {/if}
+
  {:else}<p>No Guardians in this workspace yet. <a href="#/archive">Bring over your old-app progress in Scholar’s Archive.</a></p>{/if}
  <h2>Celestial incubator</h2>
- {#if hatched}<div class="hatch-moment art-panel" role="status"><GameBanner game="hatch" label="Guardian hatching"/><strong>Guardian revealed!</strong><p>Your new Guardian has joined the Sanctuary.</p><button class="portal" onclick={()=>hatched=undefined}>Close hatching moment</button></div>{/if}
+ {#if hatched}<HatchReveal type={hatched.type} pet={hatched.pet} onClose={()=>hatched=undefined}/>{/if}
  <p>Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
  {#each Object.entries(workspace.state.eggs) as [id,value] (id)}
  {@const egg=object(value)}
- <article class="egg-record"><h3>{String(egg.type??'Guardian')} egg</h3><p>{Number(egg.progress??0)} / {Number(egg.goal??0)} moonlight</p><progress max={Math.max(1,Number(egg.goal??1))} value={Number(egg.progress??0)}></progress><button class="portal" disabled={busy} aria-pressed={eggFocus===id} onclick={()=>change(s=>selectEgg(s,id))}>{eggFocus===id?'Focused egg':'Focus this egg'}</button>{#if eggReady(value)}<button class="portal" disabled={busy} onclick={()=>reveal(id)}>Reveal Guardian</button>{/if}</article>
+ <article class="egg-record"><EggArt type={resolveGuardianType(egg)} progress={Math.min(1,Math.max(0,Number(egg.progress??0)/Math.max(1,Number(egg.goal??1))))} focused={eggFocus===id} ready={eggReady(value)}/>{#if !resolveGuardianType(egg)}<small>Unknown egg type — original egg retained.</small>{/if}<h3>{String(egg.type??'Guardian')} egg</h3><p>{Number(egg.progress??0)} / {Number(egg.goal??0)} moonlight</p><progress max={Math.max(1,Number(egg.goal??1))} value={Number(egg.progress??0)}></progress><button class="portal" disabled={busy} aria-pressed={eggFocus===id} onclick={()=>change(s=>selectEgg(s,id))}>{eggFocus===id?'Focused egg':'Focus this egg'}</button>{#if eggReady(value)}<button class="portal" disabled={busy} onclick={()=>reveal(id)}>Reveal Guardian</button>{/if}</article>
  {/each}
  <p role="status">{status}</p>
 </section>
 <style>
-.sanctuary-room{padding:1rem;color:#f5e7d2;background:#21162fea;border:1px solid #9c8058;border-radius:16px}.companion-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;padding:1rem;border-radius:12px;background:linear-gradient(#20152f55,#20152fe8)}.guardian-art{display:grid;place-items:center;min-height:180px}.guardian-art img{max-width:100%;max-height:340px;object-fit:contain}.guardian-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1rem 0}.guardian-roster button{display:flex;flex-direction:column;align-items:center;gap:4px}.guardian-roster img{width:80px;height:80px;object-fit:contain}.guardian-roster button[aria-pressed=true],.care-controls button[aria-pressed=true],.egg-record button[aria-pressed=true]{outline:2px solid #e8c27a}.care-controls{display:flex;flex-wrap:wrap;gap:6px}.egg-record{border:1px solid #78648b;border-radius:12px;padding:12px;margin:10px 0}.egg-record progress{width:100%;accent-color:#c2a2ef}.egg-record button{margin-top:8px}details{margin-top:12px}summary{cursor:pointer}@media(max-width:600px){.companion-stage{grid-template-columns:1fr}}
+.sanctuary-room{padding:1rem;color:#f5e7d2;background:#21162fea;border:1px solid #9c8058;border-radius:16px}.companion-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;padding:1rem;border-radius:12px;background:linear-gradient(#20152f55,#20152fe8)}.guardian-art{display:grid;place-items:center;min-height:180px}.guardian-art img{max-width:100%;max-height:340px;object-fit:contain}.guardian-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));align-items:start;gap:.6rem;margin:1rem 0}.guardian-card{display:grid;align-content:start;align-self:start;gap:2px;min-width:0}.guardian-select{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-width:0;padding:8px 5px;text-align:center}.guardian-name{max-width:100%;font-size:.95rem;line-height:1.25;overflow-wrap:normal;word-break:normal;hyphens:auto}.guardian-name.long-name{font-size:.83rem}.guardian-select small{font-size:.75rem}.rename-trigger{display:flex;justify-content:center;align-items:center;gap:.3rem;min-height:32px;height:32px;padding:2px 6px;border:1px solid transparent;background:transparent;color:#e9d6f7;font-size:.8rem;border-radius:5px;justify-self:center}.rename-trigger:hover,.rename-trigger[aria-expanded=true]{background:#49335e;border-color:#bca0dc}.rename-panel{display:grid;gap:.55rem;max-width:480px;margin:0 0 1rem;padding:1rem;background:#30203f;color:#fff0dc;border:1px solid #b99bd3;border-radius:10px}.rename-panel h3,.rename-panel p{margin:0}.rename-panel input{width:100%;min-width:0;padding:.6rem;background:#21142e;color:#fff0dc;border:1px solid #c6a6e5;border-radius:6px;font:inherit;color-scheme:dark}.rename-panel input:focus{outline:3px solid #ffdc91;outline-offset:3px}.rename-actions{display:flex;flex-wrap:wrap;gap:.5rem}.rename-panel [role=alert]{color:#ffd1d9}.guardian-roster img{width:80px;height:80px;object-fit:contain}.guardian-roster button[aria-pressed=true],.care-controls button[aria-pressed=true],.egg-record button[aria-pressed=true]{outline:2px solid #e8c27a}.care-controls{display:flex;flex-wrap:wrap;gap:6px}.egg-record{border:1px solid #78648b;border-radius:12px;padding:12px;margin:10px 0}.egg-record progress{width:100%;accent-color:#c2a2ef}.egg-record button{margin-top:8px}details{margin-top:12px}summary{cursor:pointer}@media(max-width:600px){.companion-stage{grid-template-columns:1fr}}
 .affection-row{display:flex;align-items:center;gap:.5rem;margin-top:.6rem}.affection-row label{flex:1;min-width:0}.affection-row progress{display:block;width:100%;accent-color:#d6a4e8}.affection-row button{flex:none;padding:.5rem}.affection-note{display:block;margin:.4rem 0}</style>

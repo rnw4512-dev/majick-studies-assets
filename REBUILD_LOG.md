@@ -304,6 +304,16 @@ Presentation-only mapping of existing approved game WebPs, responsive 820px vari
 
 - Claude visual review correction: replace full-card scrims with dedicated responsive 140/110px picture banners and 100px thumbnails, solid content panels, lower-edge labels and shallow bottom fades. Preserve Seal announcement text with icon and assert exactly once. No new assets or progression changes.
 
+## Guardians and eggs — implementation checkpoint
+
+Merged untouched CC0 egg art from #315. Recovery-backed identity migration v2, preserve partial fields, spread hue slots, duplicate default names, explicit custom names and rename controls; egg artwork, fallback, focus and moonlight effects, committed hatch reveal and static selected portrait hue. No changes to academic or reward logic. CI and Claude review pending. Mathematical hue separation limit: nine per species; retain all identities beyond feasible spacing.
+
+- Claude review fixes: failed or missing recovery retention postpones migration without blocking study; notice and retry on next load. Normalize missing fields on every initialize. Compare migrated incoming legacy state for exact repeat import without relaxing concurrent-edit checks. Browser fixture serialized as JSON to avoid deep type instantiation. Added retry and missing-retention tests.
+
+- Owner superseding requirement: no duplicate Guardian names, including custom names. Migration marker 3, retained recovery before name repair, roster-order first keeps name; later explicit custom names receive Roman suffixes, default duplicates use unused species names. Twelve names per species (original five preserved), rename available for every Guardian and rejects case-insensitive collisions; imports also dedupe. Hue and progression behavior unchanged. Recovery failure still defers migration rather than lock out study.
+
+- Final owner/Claude Sanctuary layout correction: independently sized roster cards, compact 32px Rename control, shared dark accessible rename panel outside grid, normal word boundaries and responsive name sizes. Added browser checks at 390/1366 for geometry, name wrapping, contrast/focus and duplicate rejection. No changes to approved identity logic.
+
 ## Step 2B checkpoint 1 — Living rooms shared foundation
 
 All ten rooms receive owner-specified Arcade sprite sets, three depth bands and room-specific ambient motifs. Full-page and portrait paintings share deterministic room mapping; navigation remounts the picture. Static sprites remain under reduced motion. Existing home/study painting anchors retained; other room anchors, precise crop calibration, actual-event reactions and Chrome frame-rate measurements remain pending. No reward/progress code or new artwork. Draft only; do not release.

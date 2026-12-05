@@ -1,4 +1,4 @@
-import { normalizeGuardianIdentities } from './guardian-identity'
+import { dedupeGuardianNames, migrateGuardianIdentities, normalizeGuardianIdentities } from './guardian-identity'
 import { validateWorkspace, WorkspaceError, type Workspace } from './workspace'
 import type { LocalWorkspaceStore } from './local-workspace'
 export const BACKUP_FORMAT = 'aetheria-workspace-backup'
@@ -44,5 +44,7 @@ export async function restoreBackup(store: LocalWorkspaceStore, owner: string, t
   return store.update(expected, draft => {
     for (const key of Object.keys(draft)) delete (draft as unknown as Record<string,unknown>)[key]
     Object.assign(draft, structuredClone(incoming.state))
+    migrateGuardianIdentities(draft)
+    dedupeGuardianNames(draft)
   })
 }

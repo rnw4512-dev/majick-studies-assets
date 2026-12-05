@@ -1,4 +1,4 @@
-import { normalizeGuardianIdentities } from './guardian-identity'
+import { dedupeGuardianNames, migrateGuardianIdentities, normalizeGuardianIdentities } from './guardian-identity'
 import { mapD669Legacy } from './legacy-d669'
 import type { LocalWorkspaceStore } from './local-workspace'
 import { BackupSizeError, exportBackup, restoreBackup } from './workspace-backup'
@@ -295,6 +295,12 @@ export function previewLegacyFixture(fixture: LegacyFixture, destination: Worksp
         if (!progressOnly) throw new WorkspaceError('invalid', 'This copy does not need a separate study materials transfer.')
         incoming = progressOnly
       }
+      // Compare the same identity representation that restoreBackup persists.
+      // Do not normalize the live destination or relax the revision conflict check.
+      incoming = structuredClone(incoming)
+      normalizeGuardianIdentities(incoming.state)
+      migrateGuardianIdentities(incoming.state)
+      dedupeGuardianNames(incoming.state)
       if (stateKey(incoming) === stateKey(current)) return current
       if (current.localRevision !== before.localRevision || stateKey(current) !== stateKey(before))
         throw new WorkspaceError('conflict', 'Destination changed. Review the import again.')
