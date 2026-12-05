@@ -5,6 +5,7 @@
  import {realmGames,type RealmId} from '../../core/games/realm-content'
  import {gamesFrom,startRealmGame} from '../../core/games/session'
  import GameCard from './GameCard.svelte'
+ import ConstellationBoard from './ConstellationBoard.svelte'
  import OracleLens from '../d669/OracleLens.svelte'
  let {workspace,store,onWorkspace,onCorrect}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
  let selected=$state<RealmId>(),oracle=$state(false),busy=$state(false),issue=$state(''),serial=$state(0)
@@ -21,7 +22,7 @@
 <section class="realm-room" aria-label="Game Realm activities">
  {#if issue}<p role="alert">{issue}</p>{/if}
  {#if selected&&info}
-  {#key serial}<GameCard {workspace} {store} game={selected} title={info.title} scenes={info.scenes} {onWorkspace} {onCorrect} onFinish={()=>selected=undefined} onReplay={()=>open(info.id,true)}/>{/key}
+  {#key serial}{#if selected==='memory-constellation'&&games.rounds[selected]?.board}<ConstellationBoard {workspace} {store} {onWorkspace} {onCorrect} onReplay={()=>open(info.id,true)} onFinish={()=>selected=undefined}/>{:else}<GameCard {workspace} {store} game={selected} title={info.title} scenes={info.scenes} {onWorkspace} {onCorrect} onFinish={()=>selected=undefined} onReplay={()=>open(info.id,true)}/>{/if}{/key}
   <button class="portal" onclick={()=>selected=undefined}>Save and return to Game Realm</button>
  {:else}
   <h2>Choose your trial</h2><p>Guardian-powered practice · {Object.keys(games.mending).length} items awaiting mending</p>

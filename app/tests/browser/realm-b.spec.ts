@@ -1,2 +1,28 @@
 import {expect,test} from '@playwright/test'
-for(const width of [390,820,1366])test('Realm B classification keyboard and layout '+width,async({page})=>{await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/games');for(const name of ['Memory Constellation','Section Sort']){await page.getByRole('button',{name:'Play '+name,exact:true}).click();const card=page.locator('.game-card');await expect(card.getByRole('heading',{level:2})).toBeInViewport();await expect(card.locator('.game-options button').first()).toBeInViewport();await expect(card.locator('.game-options button')).toHaveCount(5);await page.keyboard.press('5');await expect(card.getByRole('button',{name:'Next question'})).toBeFocused();await expect(card.getByRole('button',{name:'Review this lesson'})).toBeVisible();expect(await card.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0);await page.keyboard.press('Enter');await expect(card.getByText('Question 2 / '+(name==='Memory Constellation'?5:10))).toBeVisible();await page.getByRole('button',{name:'Save and return to Game Realm'}).click();await expect(page.getByRole('button',{name:'Resume '+name})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await expect(page.getByLabel('Study rewards')).toHaveText('0 XP · 0 crystals')}})
+import {questions,sections} from '../../src/core/d669-content'
+for(const width of [390,820,1366])test('Realm B matching board and section sort '+width,async({page})=>{
+ await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/games');
+ await page.getByRole('button',{name:'Play Memory Constellation'}).click()
+ let board=page.locator('.constellation');const clue=board.locator('[data-star=clue]'),answer=board.locator('[data-star=answer]')
+ await expect(clue).toHaveCount(5);await expect(answer).toHaveCount(5);await expect(clue.first()).toBeInViewport()
+ const id=(await clue.first().getAttribute('data-clue'))!
+ await clue.first().focus();await page.keyboard.press('Enter');await expect(clue.first()).toHaveAttribute('aria-pressed','true')
+ const wrong=board.locator('[data-star=answer]:not([data-answer-id="'+id+'"])').first()
+ await wrong.focus();await page.keyboard.press('Enter');await expect(board.getByText('✗ Not quite')).toBeVisible();await expect(board.getByText(/1 first-try miss · 1 moves/)).toBeVisible()
+ await page.reload();await page.getByRole('button',{name:'Resume Memory Constellation'}).click();board=page.locator('.constellation');await expect(clue.first()).toHaveAttribute('aria-pressed','true')
+ await expect(board.getByText(/1 first-try miss · 1 moves/)).toBeVisible()
+ for(let i=0;i<5;i++){
+  const c=clue.nth(i),qid=(await c.getAttribute('data-clue'))!
+  await c.focus();await page.keyboard.press('Enter');await expect(c).toHaveAttribute('aria-pressed','true')
+  const a=board.locator('[data-answer-id="'+qid+'"]');await a.focus();await page.keyboard.press('Enter');await expect(c).toBeDisabled();await expect(a).toBeDisabled();await expect(board.locator('.links line')).toHaveCount(i+1)
+ }
+ await expect(board.getByText('4/5 first-try matches · 80%')).toBeVisible()
+ await expect(board.getByText('✦ Realm Seal +25 XP')).toBeVisible();expect(await board.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0)
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ await board.getByRole('button',{name:'Return to Game Realm'}).click()
+ await page.getByRole('button',{name:'Play Section Sort'}).click();const card=page.locator('.game-card');await expect(card.getByRole('heading',{level:2})).toBeInViewport()
+ for(const [i,s] of sections.entries())await expect(card.locator('.game-options button').nth(i)).toContainText(s.title.replace(/^Section \d+:\s*/,''))
+ const prompt=await card.getByRole('heading',{level:2}).innerText(),q=questions.find(q=>q.prompt===prompt)!
+ await page.keyboard.press(q.section==='Section 5'?'1':'5');await expect(card.getByText('✗ Not quite')).toBeVisible();await expect(card.getByRole('button',{name:'Next question'})).toBeFocused();await expect(card.getByRole('button',{name:'Review this lesson'})).toBeVisible()
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await card.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0);await expect(page.getByLabel('Study rewards')).toHaveText('25 XP · 0 crystals')
+})
