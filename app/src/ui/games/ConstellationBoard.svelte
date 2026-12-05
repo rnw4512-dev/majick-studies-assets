@@ -84,7 +84,7 @@
  </div>
  {#if fullClue}<div class="match-feedback"><strong>Full clue</strong><p>{fullClue.keyClue?.trim()||fullClue.prompt}</p><button class="portal" onclick={()=>expanded=[]}>Close full clue</button></div>{/if}
  {#if last&&b.last}<div class="match-feedback" class:miss={!b.last.correct} role="status"><strong>{b.last.correct?'✓ Stars linked':'✗ Not quite'}</strong>{#if !b.last.correct}<p>Selected clue: {last.keyClue||last.prompt}</p><p>Your match: {b.last.choice}</p>{/if}<p>Correct match: {last.answer}</p><p>{last.why}</p>{#if guardian}<p>{guardian.name}: {guardian.lines[b.last.correct?'correct':'miss']}</p>{/if}{#if lessonPosition(last)}<button class="portal" onclick={review}>Review this lesson</button>{/if}</div>{/if}
- {#if r.complete}<section class="board-result"><h3>Constellation complete</h3><p>{summary.correct}/5 first-try matches · {summary.score}%</p>{#if announced}<p role="status"><img class="reward-icon" src={icon(rewardIcons.seal)} alt=""/> Realm Seal +25 XP</p>{/if}<button class="portal result-replay" onclick={onReplay}>Replay</button> <button class="portal" onclick={onFinish}>Return to Game Realm</button></section>{/if}
+ {#if r.complete}<section class="board-result"><h3>Constellation complete</h3><p>{summary.correct}/5 first-try matches · {summary.score}%</p>{#if announced}<p role="status"><img class="reward-icon" src={icon(rewardIcons.seal)} alt=""/> ✦ Realm Seal +25 XP</p>{/if}<button class="portal result-replay" onclick={onReplay}>Replay</button> <button class="portal" onclick={onFinish}>Return to Game Realm</button></section>{/if}
 </article>
 <style>
 .constellation{padding:.7rem;background:radial-gradient(ellipse at 50% 15%,#3b285d,#21162e 68%);border:1px solid #d4b576;border-radius:12px;color:#fff0dc;min-width:0}

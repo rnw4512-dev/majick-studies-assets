@@ -18,7 +18,7 @@ for(const width of [390,820,1366,1918]){
     const css=getComputedStyle(el)
     const rgb=(v:string)=>v.match(/[\d.]+/g)!.map(Number)
     const color=rgb(css.color).slice(0,3)
-    const background=[33,20,46].map(x=>x*(219/255)+255*(36/255))
+    const scrim=css.backgroundImage.match(/rgba\(([^)]+)\)/);if(!scrim)throw Error('Missing translucent artwork scrim');const [r,g,b,a]=rgb(scrim[1]);const background=[r,g,b].map(x=>x*a+255*(1-a))
     const lum=(v:number[])=>v.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0)
     return {image:css.backgroundImage,ratio:(lum(color)+.05)/(lum(background)+.05)}
    })
