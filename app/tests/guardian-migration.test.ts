@@ -1,0 +1,35 @@
+import {expect,it,vi} from 'vitest'
+import {newWorkspace,type JsonObject} from '../src/core/workspace'
+import {MemoryBackend,LocalWorkspaceStore} from '../src/core/local-workspace'
+import {exportBackup,parseBackup,restoreBackup} from '../src/core/workspace-backup'
+import {hueDistance,resolveGuardianType} from '../src/core/guardian-identity'
+const at='2026-12-05T00:00:00Z',owner='test'
+function fixture(){
+ const w=newWorkspace(owner,at),s=w.state
+ const pets=Array.from({length:11},(_,i)=>({id:'pet-'+i,type:i<5?'luna':['vesper','ember','nova','mallow','briar','zephyr'][i-5],displayName:i<2?'Velora':i===2||i===3?'Moonbeam':'Guardian '+i,...(i===2||i===3?{customName:'Moonbeam'}:{}),hue:i<5?24:0,bond:i+7,level:3,studyXP:80+i,familiar:{seenStage:'Apprentice'},...(i===4?{accent:'#abcdef',personality:'gentle, curious'}:{})}))
+ s.guardians=Object.fromEntries(pets.map(p=>[p.id,p]));s.extensions.legacyImportV1={fields:{legacy:{pets:structuredClone(pets)}}}
+ s.eggs={a:{type:'Moon Cat',progress:30,goal:30},b:{canon:'cascade',progress:7,goal:30},c:{species:'unknown legacy',progress:5,goal:30}}
+ s.rewards={xp:480,crystals:31,chests:2,fragments:7,receipts:{one:true}}
+ return w
+}
+it('retains the exact original before one-time migration and preserves all progression',async()=>{
+ const old=fixture(),backend=new MemoryBackend();await backend.compareAndSwap(owner,null,old)
+ const store=new LocalWorkspaceStore(backend,owner,()=>at),retained:string[]=[]
+ const next=await store.initialize(async text=>{expect(await store.read()).toEqual(old);retained.push(text)})
+ expect(retained).toHaveLength(1);expect(JSON.parse(retained[0]).workspace).toEqual(old)
+ expect(next.state.rewards).toEqual(old.state.rewards);expect(next.state.eggs).toEqual(old.state.eggs)
+ expect(Object.keys(next.state.guardians)).toEqual(Object.keys(old.state.guardians))
+ const pets=Object.values(next.state.guardians) as JsonObject[]
+ for(const [i,p] of pets.entries()){const prior=old.state.guardians[String(p.id)] as JsonObject;for(const key of ['studyXP','bond','level','familiar'])expect(p[key]).toEqual(prior[key]);if(i<5)for(const other of pets.slice(0,i))expect(hueDistance(Number(p.hue),Number(other.hue))).toBeGreaterThanOrEqual(40)}
+ expect(pets[0].hue).toBe(24);expect(pets[0].displayName).toBe('Velora');expect(pets[1].displayName).not.toBe('Velora')
+ expect(pets[2].displayName).toBe('Moonbeam');expect(pets[3].displayName).toBe('Moonbeam');expect(pets[4]).toMatchObject({accent:'#abcdef',personality:'gentle, curious'})
+ expect(resolveGuardianType(next.state.eggs.a as JsonObject)).toBe('luna');expect(resolveGuardianType(next.state.eggs.b as JsonObject)).toBe('ember');expect(resolveGuardianType(next.state.eggs.c as JsonObject)).toBeUndefined()
+ expect(await store.initialize(async()=>{throw Error('must not run twice')})).toEqual(next)
+ const portable=exportBackup(next,at);expect(parseBackup(portable,owner).state).toEqual(next.state)
+ const restored=await restoreBackup(store,owner,portable,next.localRevision,async()=>{});expect(restored.state).toEqual(next.state)
+})
+it('retention failure leaves original workspace untouched',async()=>{
+ const old=fixture(),backend=new MemoryBackend();await backend.compareAndSwap(owner,null,old);const store=new LocalWorkspaceStore(backend,owner,()=>at)
+ const retain=vi.fn(async()=>{throw Error('vault quota')})
+ await expect(store.initialize(retain)).rejects.toThrow('vault quota');expect(retain).toHaveBeenCalledOnce();expect(await store.read()).toEqual(old)
+})
