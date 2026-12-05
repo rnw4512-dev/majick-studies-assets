@@ -1,6 +1,7 @@
-/* Static, approved art. The opaque-enough scrim is above the painting and below content. */
-.school .art-panel[style][class]{background-color:#21142e;background-image:linear-gradient(#21142edb,#21142edb),var(--game-art);background-size:cover;background-position:center;min-width:0;color:#fff0dc}
-@media(max-width:820px){.school .art-panel[style][class]{background-image:linear-gradient(#21142edb,#21142edb),var(--game-art-mobile)}}
+/* Approved art lives in its own picture strip; learning content remains on solid panels. */
+.school .art-panel{min-width:0}
 .school .realm-intro{padding:.65rem .85rem;border:1px solid #b399cd;border-radius:12px;background:#21142eeb;color:#fff0dc}
 .school .reward-icon{display:inline-block;vertical-align:middle;width:1.35rem;height:1.35rem;object-fit:contain;flex:none;pointer-events:none}
 .school .hatch-moment{padding:.8rem;border:1px solid #b399cd;border-radius:12px;margin:.5rem 0}
+
+.school .hatch-moment{background:#271939;color:#fff0dc}

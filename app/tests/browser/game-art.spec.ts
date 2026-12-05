@@ -1,34 +1,49 @@
-import {test,expect} from '@playwright/test'
-const art=['gauntlet-arena-v1','hex-breaker-workshop-v1','constellation-observatory-v1','section-sort-chess-hall-v1','whispering-library-desk-v1','oracle-council-table-v1','seal-celebration-circle-v1','guardian-hatching-dome-v1']
+import {test,expect,type Locator} from '@playwright/test'
+const games=[['Guardian Gauntlet','gauntlet-arena-v1'],['Hex Breaker','hex-breaker-workshop-v1'],['Scholar Investigation','oracle-council-table-v1'],['Memory Constellation','constellation-observatory-v1'],['Section Sort','section-sort-chess-hall-v1']] as const
+const art=[...games.map(x=>x[1]),'whispering-library-desk-v1','seal-celebration-circle-v1','guardian-hatching-dome-v1']
 const icons=['puzzle-star-tokens','puzzle-gear-box','puzzle-star-chest','puzzle-crystal-pieces','puzzle-ring-lock','chess-king','chess-queen','chess-bishop','chess-knight','chess-rook','chess-pawn']
+async function checkBanner(banner:Locator,name:string,width:number){
+ await expect(banner).toBeVisible()
+ const img=banner.locator('img')
+ await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true)
+ expect(await img.evaluate((el:HTMLImageElement)=>el.currentSrc)).toContain(name+(width<=820?'-820':'')+'.webp')
+ expect((await banner.boundingBox())!.height).toBeGreaterThanOrEqual(90)
+ const metrics=await banner.evaluate(el=>{
+  const img=el.querySelector('img')!,r=img.getBoundingClientRect()
+  const rgb=(v:string)=>v.match(/[\d.]+/g)!.map(Number)
+  const lum=(v:number[])=>v.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0)
+  const label=el.querySelector('.banner-label')!,s=getComputedStyle(label)
+  const overlap=Array.from(el.querySelectorAll('*')).filter(n=>!n.contains(img)&&n!==img&&n!==label).some(n=>{
+   const b=n.getBoundingClientRect(),style=getComputedStyle(n)
+   return b.top<r.top+r.height*.65&&b.bottom>r.top&&b.right>r.left&&b.left<r.right&&Number(style.opacity)>.5
+  })
+  const panel=getComputedStyle(el.parentElement!)
+  const panelBg=panel.backgroundImage.match(/rgb\([^)]*\)/g)?.map(rgb)??[rgb(panel.backgroundColor)]
+  return {opacity:getComputedStyle(img).opacity,bannerOpacity:getComputedStyle(el).opacity,overlap,contrast:(lum(rgb(s.color))+.05)/(lum(rgb(s.backgroundColor))+.05),panelContrast:Math.min(...panelBg.map(bg=>(lum(rgb(panel.color))+.05)/(lum(bg.slice(0,3).map(x=>x*(bg[3]??1)+255*(1-(bg[3]??1))))+.05)))}
+ })
+ expect(metrics.opacity).toBe('1');expect(metrics.bannerOpacity).toBe('1');expect(metrics.overlap).toBe(false);expect(metrics.contrast).toBeGreaterThanOrEqual(4.5);expect(metrics.panelContrast).toBeGreaterThanOrEqual(4.5)
+}
 for(const width of [390,820,1366,1918]){
  test('game art loads and stays readable '+width,async({page,request})=>{
-  await page.setViewportSize({width,height:900})
-  await page.emulateMedia({reducedMotion:'reduce'})
-  await page.goto('/#/games')
+  await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/games')
   await expect(page.getByRole('heading',{name:'Choose your trial'})).toBeVisible()
   await expect(page.locator('.realm-intro')).toHaveCount(1)
-  const cards=page.locator('.realm-grid .art-panel')
-  await expect(cards).toHaveCount(5)
   const base=await page.evaluate(()=>new URL('assets/scenes/',document.baseURI).href)
   for(const name of art){const response=await request.get(base+'games/'+name+(width<=820?'-820':'')+'.webp');expect(response.ok()).toBe(true);expect(response.headers()['content-type']).toContain('image/')}
-  for(const name of icons){const response=await request.get(base+'arcade/'+name+'.webp');expect(response.ok()).toBe(true)}
-  for(const card of await cards.all()){
-   const result=await card.evaluate(el=>{
-    const css=getComputedStyle(el)
-    const rgb=(v:string)=>v.match(/[\d.]+/g)!.map(Number)
-    const color=rgb(css.color).slice(0,3)
-    const scrim=css.backgroundImage.match(/rgba\(([^)]+)\)/);if(!scrim)throw Error('Missing translucent artwork scrim');const [r,g,b,a]=rgb(scrim[1]);const background=[r,g,b].map(x=>x*a+255*(1-a))
-    const lum=(v:number[])=>v.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0)
-    return {image:css.backgroundImage,ratio:(lum(color)+.05)/(lum(background)+.05)}
-   })
-   expect(result.image).toContain(width<=820?'-820.webp': '-v1.webp')
-   expect(result.ratio).toBeGreaterThanOrEqual(4.5)
+  for(const name of icons){const response=await request.get(base+'arcade/'+name+'.webp');expect(response.ok()).toBe(true);expect(response.headers()['content-type']).toContain('image/')}
+  const overflow=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  for(const [name,file] of games){
+   await checkBanner(page.locator('.realm-grid article').filter({has:page.getByRole('heading',{name:new RegExp(name)})}).locator('.game-banner'),file,width)
   }
-  await expect(page.locator('.realm-grid .reward-icon').first()).toBeVisible()
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  await overflow()
+  for(const [name,file] of games){
+   await page.getByRole('button',{name:'Play '+name,exact:true}).click()
+   await checkBanner(page.locator('.game-card .game-banner'),file,width);await overflow()
+   await page.getByRole('button',{name:'Save and return to Game Realm'}).click()
+  }
   await page.getByRole('button',{name:'Open Oracle Lens'}).click()
-  await expect(page.locator('.oracle .art-panel').first()).toBeVisible()
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  await checkBanner(page.locator('.oracle .game-banner').first(),'oracle-council-table-v1',width);await overflow()
+  await page.getByRole('link',{name:'The Whispering Library'}).click()
+  await checkBanner(page.locator('.whispering-library .game-banner').first(),'whispering-library-desk-v1',width);await overflow()
  })
 }

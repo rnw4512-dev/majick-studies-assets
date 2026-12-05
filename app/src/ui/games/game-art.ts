@@ -13,9 +13,7 @@ export const backdrops = {
 export function backdrop(game:string,complete=false){
  const key=complete?'complete':game.startsWith('whispering-library-')?'whispering-library':game
  const name=backdrops[key as keyof typeof backdrops]
- if(!name)return ''
- const full=sceneUrl('games/'+name+'.webp'), compact=sceneUrl('games/'+name+'-820.webp')
- return '--game-art:url("'+full+'");--game-art-mobile:url("'+compact+'")'
+ return name ? {full:sceneUrl('games/'+name+'.webp'),compact:sceneUrl('games/'+name+'-820.webp')} : undefined
 }
 export const rewardIcons={seal:'puzzle-star-tokens',chest:'puzzle-gear-box',rareChest:'puzzle-star-chest',lore:'puzzle-crystal-pieces',spark:'puzzle-crystal-pieces',hex:'puzzle-ring-lock',pick:'chess-pawn'} as const
 export function icon(file:string){return sceneUrl('arcade/'+file+'.webp')}

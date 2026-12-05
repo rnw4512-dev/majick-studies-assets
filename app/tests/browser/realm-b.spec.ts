@@ -19,7 +19,7 @@ for(const width of [390,820,1366])test('Realm B matching board and section sort 
   const a=board.locator('[data-answer-id="'+qid+'"]');await expect(a).toBeEnabled();await a.focus();await page.keyboard.press('Enter');await expect(c).toHaveClass(/linked/);await expect(a).toHaveClass(/linked/);await expect(c).toBeDisabled();await expect(a).toBeDisabled();await expect(board.locator('.links line[visibility=visible]')).toHaveCount(i+1)
  }
  await expect(board.getByText('4/5 first-try matches · 80%')).toBeVisible()
- await expect(board.getByText('✦ Realm Seal +25 XP')).toBeVisible();expect(await board.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0)
+ await expect(board.getByText('Realm Seal +25 XP',{exact:true})).toHaveCount(1);await expect(board.getByText('Realm Seal +25 XP',{exact:true})).toBeVisible();expect(await board.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await board.getByRole('button',{name:'Return to Game Realm'}).click()
  await page.getByRole('button',{name:'Play Section Sort'}).click();const card=page.locator('.game-card');await expect(card.getByRole('heading',{level:2})).toBeInViewport()

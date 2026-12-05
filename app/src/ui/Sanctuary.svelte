@@ -1,5 +1,6 @@
 <script lang="ts">
- import {backdrop,icon,rewardIcons} from './games/game-art'
+ import {icon,rewardIcons} from './games/game-art'
+ import GameBanner from './games/GameBanner.svelte'
  import type { Workspace, WorkspaceState } from '../core/workspace'
  import type { LocalWorkspaceStore } from '../core/local-workspace'
  import { activeGuardian, focusEgg, guardianView, object, selectGuardian, selectEgg, eggReady, hatchGuardian, careAffection } from '../core/sanctuary'
@@ -40,7 +41,7 @@
  <div class="guardian-roster">{#each roster as pet (pet.id)}<button class="portal" aria-pressed={active===pet.id} disabled={busy} onclick={()=>choose(pet.id)}>{#if pet.canon}<img loading="lazy" alt="" style:filter={'hue-rotate('+pet.hue+'deg)'} src={base+(pet.slug?'evolution_stages/'+pet.canon+'-'+pet.slug+'.webp':'canon/'+pet.canon+'-guardian.webp')}/>{/if}<strong style:color={readableAccent(pet.accent)}>{pet.name}</strong><small>{pet.stage??'Stage unverified'}</small></button>{/each}</div>
  {:else}<p>No Guardians in this workspace yet. <a href="#/archive">Bring over your old-app progress in Scholar’s Archive.</a></p>{/if}
  <h2>Celestial incubator</h2>
- {#if hatched}<div class="hatch-moment art-panel" style={backdrop('hatch')} role="status"><strong>Guardian revealed!</strong><p>Your new Guardian has joined the Sanctuary.</p><button class="portal" onclick={()=>hatched=undefined}>Close hatching moment</button></div>{/if}
+ {#if hatched}<div class="hatch-moment art-panel" role="status"><GameBanner game="hatch" label="Guardian hatching"/><strong>Guardian revealed!</strong><p>Your new Guardian has joined the Sanctuary.</p><button class="portal" onclick={()=>hatched=undefined}>Close hatching moment</button></div>{/if}
  <p>Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
  {#each Object.entries(workspace.state.eggs) as [id,value] (id)}
  {@const egg=object(value)}

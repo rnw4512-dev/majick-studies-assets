@@ -301,3 +301,5 @@ Copied previously verified CC0/CC-BY music and spell assets by existing Git blob
 ## 2026-12-05 — Step 2A game artwork wiring
 
 Presentation-only mapping of existing approved game WebPs, responsive 820px variants, static dark scrims and Arcade reward icons; Game Realm heading panel. No new art, economy, progress or frozen legacy changes. Rare chest icon reserved for a real rare-chest presentation (no separate reward exists). Step 2B remains blocked on Claude review. Release only via Aetheria sync-upstream.yml after explicit approval.
+
+- Claude visual review correction: replace full-card scrims with dedicated responsive 140/110px picture banners and 100px thumbnails, solid content panels, lower-edge labels and shallow bottom fades. Preserve Seal announcement text with icon and assert exactly once. No new assets or progression changes.
