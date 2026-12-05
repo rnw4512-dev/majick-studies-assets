@@ -1,35 +1,45 @@
 <script lang="ts">
   import { coverRect, type CoverRect } from './cover-geometry'
+  import type {RoomReaction} from './room-reactions'
+  import type {Exclusion} from './anchor-layout'
   import AmbientScene from './AmbientScene.svelte'
   import { sceneFor, sceneUrl, type SceneId } from './scene-config'
-  let { room, portrait = false }: { room: SceneId; portrait?: boolean } = $props()
+  let { room, portrait = false, reaction }: { room: SceneId; portrait?: boolean; reaction?:RoomReaction } = $props()
   let scene = $derived(sceneFor(room))
   let image = $state<HTMLImageElement>()
   let cover = $state<CoverRect|null>(null)
+  let viewport=$state({width:0,height:0})
+  let exclusion=$state<Exclusion|null>(null)
+  let small=$state(false)
   function measure() {
     if (!portrait || !image) return
     cover = coverRect(image.clientWidth,image.clientHeight,image.naturalWidth,image.naturalHeight,getComputedStyle(image).objectPosition)
+    viewport={width:image.clientWidth,height:image.clientHeight};small=window.innerWidth<=700
+    const rect=image.getBoundingClientRect(),plaque=image.closest('.room-stage')?.querySelector('.scene-plaque')?.getBoundingClientRect()
+    exclusion=plaque?{left:plaque.left-rect.left-8,top:plaque.top-rect.top-8,right:plaque.right-rect.left+8,bottom:plaque.bottom-rect.top+8}:null
   }
   $effect(() => {
     if (!portrait || !image) return
     const observer = new ResizeObserver(measure)
     observer.observe(image)
+    const plaque=image.closest('.room-stage')?.querySelector('.scene-plaque');if(plaque)observer.observe(plaque)
     window.addEventListener('resize',measure)
     measure()
     return () => {observer.disconnect();window.removeEventListener('resize',measure)}
   })
 </script>
 <div class="college-scene" class:scene-portrait={portrait} data-scene={room} aria-hidden="true" style:--scene-focal={scene.focal} style:--scene-mobile-focal={scene.mobileFocal}>
-  <picture>
+  {#key room}<picture>
     {#if scene.compact}<source media="(max-width: 820px)" srcset={sceneUrl(scene.compact)}/>{/if}
     <img bind:this={image} onload={measure} src={sceneUrl(scene.file)} alt="" decoding="async" fetchpriority={room === 'home' ? 'high' : 'auto'}/>
-  </picture>
+  </picture>{/key}
   <div class="college-scene-light"></div>
-  {#if portrait}<AmbientScene {room} {cover}/>{/if}
+  {#if portrait}<AmbientScene {room} {cover} {viewport} {exclusion} {small} {reaction}/>{/if}
 </div>
 <style>
   .college-scene{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:#2d2041}
   .scene-portrait{position:absolute;z-index:0}
+  .college-scene:not(.scene-portrait) picture{filter:blur(9px);transform:scale(1.035)}
   picture,img{width:100%;height:100%;display:block}
   img{object-fit:cover;object-position:var(--scene-focal)}
   .college-scene-light{position:absolute;inset:0;background:linear-gradient(#2713394d,#2713394d),radial-gradient(ellipse at 50% 44%,transparent 30%,#140b207d 100%)}

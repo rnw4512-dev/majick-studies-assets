@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {emitRoomReaction} from './magic/room-reactions'
  import {tick} from "svelte"
  import {icon,rewardIcons} from './games/game-art'
  import EggArt from './EggArt.svelte'
@@ -18,11 +19,11 @@
  let action=$state<'portrait'|'walk'|'play'|'sleep'>('portrait')
  let busy=$state(false)
  let status=$state(''),hatched=$state<{type:string|undefined;pet:ReturnType<typeof guardianView>}>(),renameId=$state(''),renameText=$state('')
- async function change(edit:(s:WorkspaceState)=>void){if(busy)return;busy=true;status='';try{onWorkspace(await store.update(workspace.localRevision,edit));status='Saved to your scholar workspace.'}catch(e){status=e instanceof Error?e.message:'Could not save.'}finally{busy=false}}
+ async function change(edit:(s:WorkspaceState)=>void){if(busy)return;busy=true;status='';try{onWorkspace(await store.update(workspace.localRevision,edit));status='Saved to your scholar workspace.';return true}catch(e){status=e instanceof Error?e.message:'Could not save.'}finally{busy=false}}
  async function reveal(id:string){if(busy)return;const type=resolveGuardianType(object(workspace.state.eggs[id]));busy=true;status='';try{const next=await store.update(workspace.localRevision,s=>hatchGuardian(s,id));onWorkspace(next);hatched={type,pet:guardianView('hatch:'+id,next.state.guardians['hatch:'+id])};status='Saved to your scholar workspace.'}catch(e){status=e instanceof Error?e.message:'Could not save.'}finally{busy=false}}
  let renameInput=$state<HTMLInputElement>()
  let renameTrigger:HTMLElement|undefined
- async function openRename(id:string,name:string){renameTrigger=document.activeElement as HTMLElement;renameId=id;renameText=name;status='';await tick();renameInput?.focus()}
+ async function openRename(id:string,name:string){renameTrigger=document.activeElement as HTMLElement;renameId=id;renameText=name;status='';await tick();renameInput?.closest('form')?.scrollIntoView({block:'center',behavior:'instant'});renameInput?.focus({preventScroll:true})}
  async function closeRename(){renameId='';status='';await tick();renameTrigger?.focus()}
  function choose(id:string){action='portrait';void change(s=>selectGuardian(s,id))}
 </script>
@@ -42,7 +43,7 @@
   </div>
   <div><h3 style:color={readableAccent(selected.accent)}>{selected.name}</h3>{#if selected.personality}<p>{selected.personality}</p>{/if}<p>{selected.stage??'Saved stage unavailable'} · {selected.bond} bond · {selected.xp} study XP</p>{#if selected.level!==undefined}<p>Level {selected.level} · {selected.level===50?'Maximum level':selected.levelProgress+' / 40 XP toward next level'}</p><progress aria-label="Guardian level progress" max="40" value={selected.levelProgress}></progress>{/if}{#if selected.accessory}<p>Accessory: {selected.accessory}</p>{/if}
   {#if selected.motion}<div class="care-controls">{#each ['portrait','walk','play','sleep'] as a}<button class="portal" aria-pressed={action===a} onclick={()=>action=a as typeof action}>{a}</button>{/each}</div><small>Approved action artwork previews; no rewards or care needs changed.</small>{/if}
-  <div class="affection-row"><label>Affection <progress aria-label="Guardian affection" max="100" value={affection}></progress></label><button class="portal" disabled={busy} onclick={()=>{if(selected)void change(s=>careAffection(s,selected!.id,Date.now()))}}>Give affection</button></div><small class="affection-note">Affection strengthens bond once per ten minutes; no study XP is awarded.</small>
+  <div class="affection-row"><label>Affection <progress aria-label="Guardian affection" max="100" value={affection}></progress></label><button class="portal" disabled={busy} onclick={()=>{if(selected)void change(s=>careAffection(s,selected!.id,Date.now())).then(ok=>{if(ok)emitRoomReaction('affection','sanctuary')})}}>Give affection</button></div><small class="affection-note">Affection strengthens bond once per ten minutes; no study XP is awarded.</small>
   <details><summary>Guardian memories ({selected.memories.length})</summary><ul>{#each selected.memories as memory}<li>{String(memory.text??'')}</li>{/each}</ul></details></div>
  </div>
  <div class="guardian-roster">
@@ -69,7 +70,7 @@
 
  {:else}<p>No Guardians in this workspace yet. <a href="#/archive">Bring over your old-app progress in Scholar’s Archive.</a></p>{/if}
  <h2>Celestial incubator</h2>
- {#if hatched}<HatchReveal type={hatched.type} pet={hatched.pet} onClose={()=>hatched=undefined}/>{/if}
+ {#if hatched}<HatchReveal type={hatched.type} pet={hatched.pet} onClose={()=>hatched=undefined} onRevealed={()=>emitRoomReaction('hatch','sanctuary')}/>{/if}
  <p>Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
  {#each Object.entries(workspace.state.eggs) as [id,value] (id)}
  {@const egg=object(value)}

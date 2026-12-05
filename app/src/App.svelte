@@ -2,6 +2,7 @@
   import { onMount, tick, untrack } from 'svelte'
   import Sanctuary from './ui/Sanctuary.svelte'
   import SchoolAudio from './ui/magic/SchoolAudio.svelte'
+  import { committedReactions, emitRoomReaction, type RoomReaction, ReactionQueue } from './ui/magic/room-reactions'
   import RoomScene from './ui/magic/RoomScene.svelte'
   import { installMagic } from './ui/magic/interaction'
   import { rooms, roomFromHash, roomLink, type RoomId } from './core/router'
@@ -39,6 +40,15 @@
   let studying = $derived(!archive && !checkingBackup && !checkingStorage && !checkingImport && (current === 'study' || current === 'learn'))
   let heading = $state<HTMLHeadingElement>()
   let rewardCue = $state(0)
+  const reactionQueue=new ReactionQueue()
+  let roomReaction=$state<RoomReaction>()
+  let reactionTimer:ReturnType<typeof setTimeout>|undefined
+  function clearActiveReaction(){clearTimeout(reactionTimer);roomReaction=undefined}
+  function playReaction(reaction:RoomReaction){clearActiveReaction();if(reduced||document.hidden)return;roomReaction=reaction;reactionTimer=setTimeout(()=>{if(roomReaction?.id===reaction.id)roomReaction=undefined},1400)}
+  function visibleRoom(){return archive||checkingStorage||checkingBackup||checkingImport||storyView?undefined:current}
+  function receiveReaction(event:Event){const detail=(event as CustomEvent<Omit<RoomReaction,'id'>>).detail;if(!detail||reduced||document.hidden)return;const reaction=reactionQueue.offer(detail,visibleRoom());if(reaction)playReaction(reaction)}
+  function commitWorkspace(next:Workspace){const prior=workspace;workspace=next;if(!prior||next.localRevision!==prior.localRevision+1)return;const changes=committedReactions(prior,next);if(changes.evolved)emitRoomReaction('evolve','sanctuary');if(changes.seal){emitRoomReaction('victory','games');emitRoomReaction('trial','trials')}if(changes.test)emitRoomReaction('trial','trials')}
+  $effect(()=>{if(reduced){reactionQueue.clear();clearActiveReaction()}})
   const motionKey='aetheria-motion-preference'
   type Motion='device'|'on'|'reduced'
   function readMotion():Motion{try{const v=localStorage.getItem(motionKey);return v==='on'||v==='reduced'?v:'device'}catch{return 'device'}}
@@ -84,12 +94,16 @@
       checkingImport = importing
       checkingStorage = check
       current = next
+      clearActiveReaction()
+      const entered=visibleRoom();if(entered&&!reduced&&!document.hidden){const pending=reactionQueue.take(entered);if(pending)playReaction(pending)}
       await tick()
       heading?.focus()
       if (!nextArchive && !check && !backup && !importing) magic?.poof(heading)
     }
     window.addEventListener('hashchange', update)
-    return () => { window.removeEventListener('hashchange', update); media.removeEventListener('change',syncMotion); magic?.destroy() }
+    window.addEventListener('aetheria-room-reaction',receiveReaction)
+    const visibility=()=>{if(document.hidden)clearActiveReaction()};document.addEventListener('visibilitychange',visibility)
+    return () => { clearActiveReaction();reactionQueue.clear();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('hashchange', update);window.removeEventListener('aetheria-room-reaction',receiveReaction); media.removeEventListener('change',syncMotion); magic?.destroy() }
   })
 </script>
 <div class="school" class:still={reduced} data-motion={motion} bind:this={school}>
@@ -120,14 +134,14 @@
       {:else}
         {#if storyView}<header class="room-heading utility-heading story-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>The Whispering Library</h1></header>
         {:else}<section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
-          <RoomScene room={current} portrait={true}/>
+          <RoomScene room={current} portrait={true} reaction={roomReaction?.room===current?roomReaction:undefined}/>
           <header class="scene-plaque">
             <h1 id="main-heading" tabindex="-1" bind:this={heading}>{room.name}</h1>
             {#if current === 'home'}<p>Welcome home, Scholar. Your lessons await.</p>{/if}
           </header>
         </section>{/if}
         {#if storyView}
-          {#if workspace && studyStore}<WhisperingLibrary {workspace} store={studyStore} onWorkspace={next=>workspace=next} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Whispering Library…</p>{/if}
+          {#if workspace && studyStore}<WhisperingLibrary {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Whispering Library…</p>{/if}
         {:else if current === 'home'}
           <section class="welcome-copy" aria-label="Welcome to Aetheria">
             <p>Bring over your old-app progress in Scholar’s Archive, or begin studying here. Your original application remains untouched.</p>
@@ -137,14 +151,14 @@
             <div class="room-grid">{#each rooms.slice(1) as item}<a class="room-card" href={roomLink(item.id)}><RoomIcon room={item.id}/><span><strong>{item.name}</strong><small>{item.description}</small></span><PortalArrow/></a>{/each}</div>
           </section>
         {:else if current === 'sanctuary'}
-          {#if workspace && studyStore}<Sanctuary {workspace} store={studyStore} onWorkspace={next=>workspace=next}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Sanctuary…</p>{/if}
+          {#if workspace && studyStore}<Sanctuary {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Sanctuary…</p>{/if}
         {:else if current === 'games'}
-          {#if workspace && studyStore}<GameRealm {workspace} store={studyStore} onWorkspace={next=>workspace=next} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Game Realm…</p>{/if}
+          {#if workspace && studyStore}<GameRealm {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Game Realm…</p>{/if}
         {:else if current === 'observatory'}
-          {#if workspace && studyStore}<LearningObservatory {workspace} store={studyStore} onWorkspace={next=>workspace=next}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Learning Observatory…</p>{/if}
+          {#if workspace && studyStore}<LearningObservatory {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Learning Observatory…</p>{/if}
         {:else if studying}
           {#if workspace && studyStore}
-            <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={next => workspace = next} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>
+            <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={commitWorkspace} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>
           {:else if studyError}
             <section class="room-intro"><p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button></section>
           {:else}

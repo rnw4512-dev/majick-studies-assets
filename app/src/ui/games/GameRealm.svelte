@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {emitRoomReaction} from '../magic/room-reactions'
  import {tick} from 'svelte'
  import {icon,rewardIcons} from './game-art'
  import GameBanner from './GameBanner.svelte'
@@ -16,7 +17,7 @@
  async function open(id:RealmId,replay=false){
   if(busy)return
   busy=true;issue=''
-  try{const old=games.rounds[id];if(!old||replay)onWorkspace(await store.update(workspace.localRevision,s=>startRealmGame(s,id)));selected=id;serial++;await tick()}
+  try{const old=games.rounds[id];if(!old||replay)onWorkspace(await store.update(workspace.localRevision,s=>startRealmGame(s,id)));emitRoomReaction('portal','games',Math.max(0,realmGames.findIndex(g=>g.id===id))%4);selected=id;serial++;await tick()}
   catch(e){const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest);issue=e instanceof Error?e.message:'Save failed.'}
   finally{busy=false}
  }

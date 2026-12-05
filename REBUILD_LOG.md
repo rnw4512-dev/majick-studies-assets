@@ -313,3 +313,13 @@ Merged untouched CC0 egg art from #315. Recovery-backed identity migration v2, p
 - Owner superseding requirement: no duplicate Guardian names, including custom names. Migration marker 3, retained recovery before name repair, roster-order first keeps name; later explicit custom names receive Roman suffixes, default duplicates use unused species names. Twelve names per species (original five preserved), rename available for every Guardian and rejects case-insensitive collisions; imports also dedupe. Hue and progression behavior unchanged. Recovery failure still defers migration rather than lock out study.
 
 - Final owner/Claude Sanctuary layout correction: independently sized roster cards, compact 32px Rename control, shared dark accessible rename panel outside grid, normal word boundaries and responsive name sizes. Added browser checks at 390/1366 for geometry, name wrapping, contrast/focus and duplicate rejection. No changes to approved identity logic.
+
+## Step 2B checkpoint 1 — Living rooms shared foundation
+
+All ten rooms receive owner-specified Arcade sprite sets, three depth bands and room-specific ambient motifs. Full-page and portrait paintings share deterministic room mapping; navigation remounts the picture. Static sprites remain under reduced motion. Existing home/study painting anchors retained; other room anchors, precise crop calibration, actual-event reactions and Chrome frame-rate measurements remain pending. No reward/progress code or new artwork. Draft only; do not release.
+
+- Living rooms checkpoint: reconciled main with #317 and #316, integrated all 164 source anchors through actual cover geometry (no coordinate edits), bounded motion by viewport and safe-area exclusion; budget overflow anchors remain static and excluded anchors are hidden, not moved. Added four-width calibration and sprite regression checks; explicit rename-panel scrolling. Actual event reactions and trace measurements still pending.
+
+- Interim review: JSON import attribute; feathered screen-blended light (home moonbeams, sanctuary lily breathe candidates; no coordinate edits); committed event reaction plumbing and stricter sprite budget assertions. Local Chrome screenshots/trace not verified; CI pending.
+
+- Claude interim review reported green CI, anchor accuracy within 2% at all four widths, ~60 FPS in ten rooms at 1366, correct artwork navigation and hidden/reduced motion. Follow-up: session-only reaction queue per room, 30-minute expiry, consume once, clear on reduced motion; remove crystal-pieces sprite from all four affected room lists using existing approved sprites. Tests added; new CI pending.

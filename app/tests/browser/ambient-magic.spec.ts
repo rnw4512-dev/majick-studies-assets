@@ -1,82 +1,65 @@
 import {setMotion} from './motion-helper'
-import { test, expect } from '@playwright/test'
-for(const width of [390,820,1366]){
-  test('living magic: image anchoring, bounded effects, motion and room isolation '+width,async({page})=>{
-    await page.setViewportSize({width,height:900})
-    await page.emulateMedia({reducedMotion:'no-preference'})
-    await page.goto('/#/home')
-    const ambient=page.locator('.ambient-scene')
-    const count=(selector:string)=>page.locator(selector+':visible')
-    const mobile=width<=700
-    await expect(ambient).toHaveCount(1)
-    await expect(ambient).toHaveAttribute('data-ambient','home')
-    await expect(ambient).toHaveAttribute('aria-hidden','true')
-    await expect(ambient).toHaveCSS('pointer-events','none')
-    await expect(count('.ambient-firefly')).toHaveCount(mobile?8:14)
-    await expect(count('.ambient-wisp')).toHaveCount(mobile?2:3)
-    await expect(page.locator('.ambient-lantern')).toHaveCount(1)
-    await expect(page.locator('.ambient-moonbeam')).toHaveCount(1)
-    const delta=await page.locator('.ambient-lantern').evaluate(el=>{
-      const image=document.querySelector<HTMLImageElement>('.scene-portrait picture img')!
-      const b=image.getBoundingClientRect(),g=el.getBoundingClientRect()
-      const scale=Math.max(b.width/image.naturalWidth,b.height/image.naturalHeight)
-      const w=image.naturalWidth*scale,h=image.naturalHeight*scale
-      const [x,y]=getComputedStyle(image).objectPosition.split(' ').map(s=>parseFloat(s)/100)
-      return {x:Math.abs(g.left+g.width/2-(b.left+(b.width-w)*x+w*.13)),y:Math.abs(g.top+g.height/2-(b.top+(b.height-h)*y+h*.15))}
-    })
-    expect(delta.x).toBeLessThan(3)
-    expect(delta.y).toBeLessThan(3)
-    const moving=()=>ambient.evaluate(el=>el.getAnimations({subtree:true}).length)
-    await expect.poll(moving).toBe(mobile?12:19)
+import {test,expect} from '@playwright/test'
+import {roomAnchors} from '../../src/ui/magic/anchor-layout'
+import {rooms} from '../../src/core/router'
+const art:Record<string,string>={home:'fairy-hatch-forest',study:'learn-classroom-v2',learn:'ancient-study-library-v1',observatory:'game-observatory-v1',sanctuary:'celestial-sanctuary-v1',games:'enchanted-game-realm-v1',atelier:'enchanted-atelier-v1',journal:'scholars-journal-v1',council:'council-chamber-v1',trials:'trial-chamber-v1'}
+for(const width of [390,820,1366,1918]){
+ test('living room navigation, art, budget and motion '+width,async({page})=>{
+  test.setTimeout(120000)
+  await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/home')
+  const layer=page.locator('.ambient-scene'),motion=()=>layer.evaluate(el=>el.getAnimations({subtree:true}).length)
+  for(const room of rooms){
+   if(width<=700)await page.getByRole('button',{name:'School rooms'}).click()
+   await page.getByRole('navigation',{name:'School rooms'}).getByRole('link',{name:room.name,exact:true}).click()
+   for(const reload of [false,true]){
+    if(reload)await page.reload()
+    await expect(layer).toHaveAttribute('data-ambient',room.id)
+    await expect(layer).toHaveCSS('pointer-events','none')
+    const foreground=page.locator('.scene-portrait picture img'),background=page.locator('.college-scene:not(.scene-portrait) picture img')
+    const expected=art[room.id]+(room.id!=='home'&&width<=820?'-820':'')+'.webp'
+    for(const picture of [foreground,background])await expect.poll(()=>picture.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0?el.currentSrc:'' )).toContain(expected)
+    const sprites=layer.locator('.living-sprite:visible')
+    expect(await sprites.count()).toBeGreaterThanOrEqual(width<=700?2:3);expect(await sprites.count()).toBeLessThanOrEqual(width<=700?3:6)
+    for(const sprite of await sprites.all())await expect.poll(()=>sprite.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true)
+    const calibrated=layer.locator('.calibrated-anchor');await expect(calibrated).toHaveCount(roomAnchors[room.id].anchors.length)
+    const error=await calibrated.evaluateAll(els=>{const image=document.querySelector<HTMLImageElement>('.scene-portrait picture img')!;const b=image.getBoundingClientRect();const scale=Math.max(b.width/image.naturalWidth,b.height/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;const [px,py]=getComputedStyle(image).objectPosition.split(' ').map(s=>parseFloat(s)/100);return Math.max(...els.map(e=>{const r=e.getBoundingClientRect(),a=e as HTMLElement;return Math.max(Math.abs(r.left+r.width/2-(b.left+(b.width-w)*px+w*Number(a.dataset.x)/100))/w,Math.abs(r.top+r.height/2-(b.top+(b.height-h)*py+h*Number(a.dataset.y)/100))/h)}))});expect(error).toBeLessThan(.02)
+    await setMotion(page,'on')
+    await expect.poll(motion).toBeGreaterThan(0)
+    const durations=await layer.evaluate(el=>new Set(el.getAnimations({subtree:true}).map(a=>a.effect?.getTiming().duration)).size)
+    expect(durations).toBeGreaterThanOrEqual(3);expect(await motion()).toBeLessThanOrEqual(width<=700?12:24)
+    const overlap=await layer.evaluate(el=>{const plaque=document.querySelector('.scene-plaque')!.getBoundingClientRect();const zone=el.querySelector('.living-safe-zone')!.getBoundingClientRect();const intersects=(r:DOMRect)=>r.left<plaque.right&&r.right>plaque.left&&r.top<plaque.bottom&&r.bottom>plaque.top;return intersects(zone)||[...el.querySelectorAll<HTMLElement>('.calibrated-anchor[data-safe=true]')].some(a=>intersects(a.getBoundingClientRect()))});expect(overlap).toBe(false)
+    await setMotion(page,'reduced');await expect.poll(motion).toBe(0);await expect(sprites.first()).toBeVisible()
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
-    await setMotion(page,'reduced')
-    await expect.poll(moving).toBe(0)
-    await expect(count('.ambient-firefly').first()).toBeVisible()
-    await setMotion(page,'device')
-    await page.emulateMedia({reducedMotion:'reduce'})
-    await expect.poll(moving).toBe(0)
-    await page.emulateMedia({reducedMotion:'no-preference'})
-    await expect.poll(moving).toBe(mobile?12:19)
-    if(mobile)await page.getByRole('button',{name:'School rooms'}).click()
-    await page.getByRole('navigation',{name:'School rooms'}).getByRole('link',{name:'Scholar’s Study Hall',exact:true}).click()
-    await expect(page.getByRole('heading',{level:1})).toHaveText('Scholar’s Study Hall')
-    await expect(ambient).toHaveAttribute('data-ambient','study')
-    await expect(page.locator('.ambient-firefly')).toHaveCount(0)
-    await expect(page.locator('.ambient-candle,.ambient-quill')).toHaveCount(0)
-    await expect(page.locator('.ambient-painted-candle')).toHaveCount(3)
-    await expect(page.locator('.ambient-painted-flame')).toHaveCount(3)
-    await expect.poll(moving).toBeGreaterThan(5)
-    expect(await page.locator('.magic-spark,.magic-poof').count()).toBeLessThanOrEqual(24)
-    await expect(page.locator('.magic-poof')).toHaveCount(0)
-    await setMotion(page,'reduced')
-    await expect.poll(moving).toBe(0)
-    await page.getByRole('link',{name:'Return to Collegium'}).click()
-    await expect(ambient).toHaveAttribute('data-ambient','home')
-    await expect(page.locator('.magic-poof')).toHaveCount(0)
-    await page.getByRole('link',{name:'Explore Learning Lab'}).click()
-    await expect(ambient).toHaveAttribute('data-ambient','learn')
-    await expect(page.locator('.ambient-candle,.ambient-quill')).toHaveCount(0)
-    await expect.poll(moving).toBe(0)
-  })
+   }
+  }
+ })
 }
-test('hidden-tab state cancels ambience and transient particles, then restores motion',async({page})=>{
-  await page.setViewportSize({width:1366,height:900})
-  await page.emulateMedia({reducedMotion:'no-preference'})
-  await page.goto('/')
-  await page.evaluate(()=>{
-    Object.defineProperty(document,'hidden',{configurable:true,get:()=>true})
-    document.dispatchEvent(new Event('visibilitychange'))
-  })
-  await expect(page.locator('.school')).toHaveClass(/magic-paused/)
-  await expect.poll(()=>page.locator('.ambient-scene').evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0)
-  await expect(page.locator('.magic-spark,.magic-poof')).toHaveCount(0)
-  await page.evaluate(()=>{
-    Object.defineProperty(document,'hidden',{configurable:true,get:()=>false})
-    document.dispatchEvent(new Event('visibilitychange'))
-  })
-  await expect(page.locator('.school')).not.toHaveClass(/magic-paused/)
-  await expect.poll(()=>page.locator('.ambient-scene').evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(19)
-  await page.getByRole('link',{name:'Explore Learning Lab'}).click()
-  await expect(page.locator('.magic-poof').first()).toBeAttached()
-  await expect(page.locator('.magic-poof')).toHaveCount(0)
+test('hidden tab stops living room motion and resumes',async({page})=>{
+ await page.goto('/#/home');await setMotion(page,'on')
+ const layer=page.locator('.ambient-scene')
+ await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))})
+ await expect(page.locator('.school')).toHaveClass(/magic-paused/)
+ await expect.poll(()=>layer.evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0)
+ await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))})
+ await expect.poll(()=>layer.evaluate(el=>el.getAnimations({subtree:true}).length)).toBeGreaterThan(0)
+})
+
+test('room reactions do not overwrite one another and pending trials play once',async({page})=>{
+ await page.setViewportSize({width:1366,height:900});await page.goto('/#/games');await setMotion(page,'on')
+ const layer=page.locator('.ambient-scene');await expect(layer.locator('.calibrated-anchor')).toHaveCount(15)
+ await page.evaluate(()=>{for(const detail of [{kind:'victory',room:'games'},{kind:'trial',room:'trials'}])window.dispatchEvent(new CustomEvent('aetheria-room-reaction',{detail}))})
+ await expect(layer.locator('[data-reaction=victory]')).toBeVisible()
+ await page.evaluate(()=>location.hash='#/trials')
+ await expect(layer).toHaveAttribute('data-ambient','trials')
+ await expect(layer.locator('[data-reaction=trial]')).toBeVisible()
+ await page.evaluate(()=>location.hash='#/games');await expect(layer).toHaveAttribute('data-ambient','games')
+ await page.evaluate(()=>location.hash='#/trials');await expect(layer).toHaveAttribute('data-ambient','trials')
+ await expect(layer.locator('.room-reaction')).toHaveCount(0)
+})
+test('reduced motion clears pending reactions',async({page})=>{
+ await page.setViewportSize({width:1366,height:900});await page.goto('/#/games');await setMotion(page,'on')
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('aetheria-room-reaction',{detail:{kind:'trial',room:'trials'}})))
+ await setMotion(page,'reduced');await setMotion(page,'on')
+ await page.evaluate(()=>location.hash='#/trials');await expect(page.locator('.ambient-scene')).toHaveAttribute('data-ambient','trials')
+ await expect(page.locator('.room-reaction')).toHaveCount(0)
 })

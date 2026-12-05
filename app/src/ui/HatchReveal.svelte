@@ -3,10 +3,10 @@
  import {backdrop} from './games/game-art'
  import type {guardianView} from '../core/sanctuary'
  import EggArt from './EggArt.svelte'
- let {type,pet,onClose}:{type?:string;pet:ReturnType<typeof guardianView>;onClose:()=>void}=$props()
+ let {type,pet,onClose,onRevealed}:{type?:string;pet:ReturnType<typeof guardianView>;onClose:()=>void;onRevealed?:()=>void}=$props()
  let revealed=$state(false),root=$state<HTMLElement>(),skip=$state<HTMLButtonElement>()
  const art=backdrop('hatch')!
- function finish(){revealed=true}
+ function finish(){if(revealed)return;revealed=true;onRevealed?.()}
  onMount(()=>{const school=root?.closest('.school');if(school?.classList.contains('still'))finish();skip?.focus();const timer=setTimeout(finish,3000);const observer=new MutationObserver(()=>{if(school?.classList.contains('still'))finish()});if(school)observer.observe(school,{attributes:true,attributeFilter:['class']});return()=>{clearTimeout(timer);observer.disconnect()}})
 </script>
 <svelte:window onkeydown={(e)=>{if(e.key==='Escape'&&!revealed){e.preventDefault();finish()}}}/>
