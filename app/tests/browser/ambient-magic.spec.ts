@@ -1,9 +1,11 @@
 import {setMotion} from './motion-helper'
 import {test,expect} from '@playwright/test'
+import {roomAnchors} from '../../src/ui/magic/anchor-layout'
 import {rooms} from '../../src/core/router'
 const art:Record<string,string>={home:'fairy-hatch-forest',study:'learn-classroom-v2',learn:'ancient-study-library-v1',observatory:'game-observatory-v1',sanctuary:'celestial-sanctuary-v1',games:'enchanted-game-realm-v1',atelier:'enchanted-atelier-v1',journal:'scholars-journal-v1',council:'council-chamber-v1',trials:'trial-chamber-v1'}
 for(const width of [390,820,1366,1918]){
  test('living room navigation, art, budget and motion '+width,async({page})=>{
+  test.setTimeout(120000)
   await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/home')
   const layer=page.locator('.ambient-scene'),motion=()=>layer.evaluate(el=>el.getAnimations({subtree:true}).length)
   for(const room of rooms){
@@ -19,10 +21,13 @@ for(const width of [390,820,1366,1918]){
     const sprites=layer.locator('.living-sprite:visible')
     expect(await sprites.count()).toBeGreaterThanOrEqual(width<=700?2:3)
     for(const sprite of await sprites.all())await expect.poll(()=>sprite.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true)
+    const calibrated=layer.locator('.calibrated-anchor');await expect(calibrated).toHaveCount(roomAnchors[room.id].anchors.length)
+    const error=await calibrated.evaluateAll(els=>{const image=document.querySelector<HTMLImageElement>('.scene-portrait picture img')!;const b=image.getBoundingClientRect();const scale=Math.max(b.width/image.naturalWidth,b.height/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;const [px,py]=getComputedStyle(image).objectPosition.split(' ').map(s=>parseFloat(s)/100);return Math.max(...els.map(e=>{const r=e.getBoundingClientRect(),a=e as HTMLElement;return Math.max(Math.abs(r.left+r.width/2-(b.left+(b.width-w)*px+w*Number(a.dataset.x)/100))/w,Math.abs(r.top+r.height/2-(b.top+(b.height-h)*py+h*Number(a.dataset.y)/100))/h)}))});expect(error).toBeLessThan(.02)
     await setMotion(page,'on')
     await expect.poll(motion).toBeGreaterThan(0)
     const durations=await layer.evaluate(el=>new Set(el.getAnimations({subtree:true}).map(a=>a.effect?.getTiming().duration)).size)
     expect(durations).toBeGreaterThanOrEqual(3);expect(await motion()).toBeLessThanOrEqual(width<=700?12:24)
+    const overlap=await layer.evaluate(el=>{const plaque=document.querySelector('.scene-plaque')!.getBoundingClientRect();const zone=el.querySelector('.living-safe-zone')!.getBoundingClientRect();const intersects=(r:DOMRect)=>r.left<plaque.right&&r.right>plaque.left&&r.top<plaque.bottom&&r.bottom>plaque.top;return intersects(zone)||[...el.querySelectorAll<HTMLElement>('.calibrated-anchor[data-safe=true]')].some(a=>intersects(a.getBoundingClientRect()))});expect(overlap).toBe(false)
     await setMotion(page,'reduced');await expect.poll(motion).toBe(0);await expect(sprites.first()).toBeVisible()
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
    }

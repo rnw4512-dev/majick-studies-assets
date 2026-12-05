@@ -317,3 +317,5 @@ Merged untouched CC0 egg art from #315. Recovery-backed identity migration v2, p
 ## Step 2B checkpoint 1 — Living rooms shared foundation
 
 All ten rooms receive owner-specified Arcade sprite sets, three depth bands and room-specific ambient motifs. Full-page and portrait paintings share deterministic room mapping; navigation remounts the picture. Static sprites remain under reduced motion. Existing home/study painting anchors retained; other room anchors, precise crop calibration, actual-event reactions and Chrome frame-rate measurements remain pending. No reward/progress code or new artwork. Draft only; do not release.
+
+- Living rooms checkpoint: reconciled main with #317 and #316, integrated all 164 source anchors through actual cover geometry (no coordinate edits), bounded motion by viewport and safe-area exclusion; budget overflow anchors remain static and excluded anchors are hidden, not moved. Added four-width calibration and sprite regression checks; explicit rename-panel scrolling. Actual event reactions and trace measurements still pending.

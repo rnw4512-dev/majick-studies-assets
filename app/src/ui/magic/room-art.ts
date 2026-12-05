@@ -11,15 +11,3 @@ export const roomSprites:Partial<Record<SceneId,readonly string[]>>={
  council:['puzzle-star-tokens','feather-starplum-quill','candle-pendant-candle','candle-sconce'],
  trials:['chess-king','chess-bishop','puzzle-ring-lock','puzzle-crystal-pieces']
 }
-export const roomEffects:Partial<Record<SceneId,readonly string[]>>={
- home:['fairy','fairy','wisp','fairy'],
- learn:['mote','thread','mote','wisp'],
- study:['mote','thread','mote','fairy'],
- observatory:['star','ring','star','star'],
- sanctuary:['fairy','ripple','flower','fairy','flower'],
- games:['dice','rune','ring','rune','dice'],
- atelier:['bubble','thread','bubble','thread','bubble'],
- journal:['page','thread','page','mote'],
- council:['page','ring','page','star'],
- trials:['ring','energy','target','energy','target']
-}

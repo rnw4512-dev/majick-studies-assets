@@ -1,19 +1,27 @@
 <script lang="ts">
   import { coverRect, type CoverRect } from './cover-geometry'
+  import type {Exclusion} from './anchor-layout'
   import AmbientScene from './AmbientScene.svelte'
   import { sceneFor, sceneUrl, type SceneId } from './scene-config'
   let { room, portrait = false }: { room: SceneId; portrait?: boolean } = $props()
   let scene = $derived(sceneFor(room))
   let image = $state<HTMLImageElement>()
   let cover = $state<CoverRect|null>(null)
+  let viewport=$state({width:0,height:0})
+  let exclusion=$state<Exclusion|null>(null)
+  let small=$state(false)
   function measure() {
     if (!portrait || !image) return
     cover = coverRect(image.clientWidth,image.clientHeight,image.naturalWidth,image.naturalHeight,getComputedStyle(image).objectPosition)
+    viewport={width:image.clientWidth,height:image.clientHeight};small=window.innerWidth<=700
+    const rect=image.getBoundingClientRect(),plaque=image.closest('.room-stage')?.querySelector('.scene-plaque')?.getBoundingClientRect()
+    exclusion=plaque?{left:plaque.left-rect.left-8,top:plaque.top-rect.top-8,right:plaque.right-rect.left+8,bottom:plaque.bottom-rect.top+8}:null
   }
   $effect(() => {
     if (!portrait || !image) return
     const observer = new ResizeObserver(measure)
     observer.observe(image)
+    const plaque=image.closest('.room-stage')?.querySelector('.scene-plaque');if(plaque)observer.observe(plaque)
     window.addEventListener('resize',measure)
     measure()
     return () => {observer.disconnect();window.removeEventListener('resize',measure)}
@@ -25,7 +33,7 @@
     <img bind:this={image} onload={measure} src={sceneUrl(scene.file)} alt="" decoding="async" fetchpriority={room === 'home' ? 'high' : 'auto'}/>
   </picture>{/key}
   <div class="college-scene-light"></div>
-  {#if portrait}<AmbientScene {room} {cover}/>{/if}
+  {#if portrait}<AmbientScene {room} {cover} {viewport} {exclusion} {small}/>{/if}
 </div>
 <style>
   .college-scene{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:#2d2041}

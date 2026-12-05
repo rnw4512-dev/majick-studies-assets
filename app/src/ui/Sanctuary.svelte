@@ -22,7 +22,7 @@
  async function reveal(id:string){if(busy)return;const type=resolveGuardianType(object(workspace.state.eggs[id]));busy=true;status='';try{const next=await store.update(workspace.localRevision,s=>hatchGuardian(s,id));onWorkspace(next);hatched={type,pet:guardianView('hatch:'+id,next.state.guardians['hatch:'+id])};status='Saved to your scholar workspace.'}catch(e){status=e instanceof Error?e.message:'Could not save.'}finally{busy=false}}
  let renameInput=$state<HTMLInputElement>()
  let renameTrigger:HTMLElement|undefined
- async function openRename(id:string,name:string){renameTrigger=document.activeElement as HTMLElement;renameId=id;renameText=name;status='';await tick();renameInput?.focus()}
+ async function openRename(id:string,name:string){renameTrigger=document.activeElement as HTMLElement;renameId=id;renameText=name;status='';await tick();renameInput?.closest('form')?.scrollIntoView({block:'center',behavior:'instant'});renameInput?.focus({preventScroll:true})}
  async function closeRename(){renameId='';status='';await tick();renameTrigger?.focus()}
  function choose(id:string){action='portrait';void change(s=>selectGuardian(s,id))}
 </script>

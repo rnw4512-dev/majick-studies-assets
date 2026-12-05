@@ -42,7 +42,7 @@ for(const width of [390,1366])test('Guardian roster stays compact during rename 
  const panel=page.getByRole('form',{name:'Rename Guardian'});await expect(panel).toBeVisible()
  expect(await heights()).toEqual(before)
  await expect(cards.locator('input')).toHaveCount(0)
- const input=panel.getByRole('textbox',{name:'New name'});await expect(input).toBeFocused()
+ const input=panel.getByRole('textbox',{name:'New name'});await expect(input).toBeFocused();await expect(input).toBeInViewport()
  const styles=await input.evaluate(el=>{const s=getComputedStyle(el);const lum=(v:string)=>v.match(/[\d.]+/g)!.slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);return {contrast:(lum(s.color)+.05)/(lum(s.backgroundColor)+.05),outline:s.outlineStyle,width:parseFloat(s.outlineWidth)}})
  expect(styles.contrast).toBeGreaterThanOrEqual(4.5);expect(styles.outline).not.toBe('none');expect(styles.width).toBeGreaterThanOrEqual(2)
  for(const name of await page.locator('.guardian-name').all()){
