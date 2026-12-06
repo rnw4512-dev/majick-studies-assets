@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte'
+  import PotionWorkshop from './ui/alchemy/PotionWorkshop.svelte'
   import Sanctuary from './ui/Sanctuary.svelte'
   import SchoolAudio from './ui/magic/SchoolAudio.svelte'
   import { committedReactions, emitRoomReaction, type RoomReaction, ReactionQueue } from './ui/magic/room-reactions'
@@ -75,7 +76,7 @@
       studyError = 'Could not open your new study workspace. Check that browser storage is available, then retry.'
     }
   }
-  $effect(() => { if (studying || archive || (current === 'sanctuary' || current === 'observatory' || current === 'games' || current === 'trials')) untrack(() => void openStudyWorkspace()) })
+  $effect(() => { if (studying || archive || (current === 'sanctuary' || current === 'observatory' || current === 'games' || current === 'trials' || current === 'atelier')) untrack(() => void openStudyWorkspace()) })
   let room = $derived(rooms.find(item => item.id === current) ?? rooms[0])
   onMount(() => {
     const syncMotion=()=>deviceReduced=media.matches
@@ -152,6 +153,8 @@
           <section aria-labelledby="rooms-heading"><h2 id="rooms-heading" class="section-heading">Explore the Collegium</h2>
             <div class="room-grid">{#each rooms.slice(1) as item}<a class="room-card" href={roomLink(item.id)}><RoomIcon room={item.id}/><span><strong>{item.name}</strong><small>{item.description}</small></span><PortalArrow/></a>{/each}</div>
           </section>
+        {:else if current === 'atelier'}
+          {#if workspace && studyStore}<PotionWorkshop {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Potion Workshop…</p>{/if}
         {:else if current === 'sanctuary'}
           {#if workspace && studyStore}<Sanctuary {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Sanctuary…</p>{/if}
         {:else if current === 'games'}

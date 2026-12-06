@@ -66,6 +66,7 @@ export function startRealmGame(s:WorkspaceState,id:RealmId){
   startGame(s,id,ids)
  }else startRotatingGame(s,id,realmPool(id),realmCount(id))
 }
+export function recordAlchemyMending(s:WorkspaceState,id:string,correct:boolean){if(!academicBankIds.has(id))return;edit(s,g=>{updateMending(s,g.mending,id,correct,true)})}
 export function recordOracleMending(s:WorkspaceState,mode:'diagnosis'|'classroom',id:string,correct:boolean,independent:boolean){
  const key='oracle:'+mode+':'+id
  if(!mendKnown(key))return
