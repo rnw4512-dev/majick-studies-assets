@@ -339,3 +339,5 @@ Room-native configuration and grounded Sanctuary corner, approved original props
 - CI #102 caught recursive Playwright serialization typing in the test-only workspace fixture; pass JSON strings as in existing Exam Day fixtures. Visual review runner pinned to Ubuntu 24.04 for Playwright 1.56 compatibility. No runtime changes.
 
 - Claude final visual corrections: Sanctuary corner uses only existing transparent canon cutouts, stage adjusts width 7/8/9, feet unchanged; browser alpha test replaces evolution-card expectation. Temporary read-only conversion workflow generates exact 64×64 quality-85 WebP bytes from approved original bubble assets; remove workflow after committing converted blobs.
+
+- Final Room Life v2 bubble conversion: read-only CI #47677894011 generated quality-85 RGBA WebPs from the approved licensed source; committed all three actual 64×64 binaries (purple 2660 bytes, blue 2618, white 1684). Added RIFF/WebP header dimensions, alpha, size and SHA256 unit assertions; retained CC BY credit. Removed temporary conversion workflow. Await final foundation and screenshot CI and Claude review; no release.

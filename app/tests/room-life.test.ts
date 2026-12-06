@@ -28,3 +28,21 @@ it('keeps all anchor coordinates except the explicitly recalibrated portal and m
  for(const [room,old] of Object.entries(baseline)){const next=roomAnchors[room].anchors;expect(next).toHaveLength(old.length);old.forEach((p,i)=>{expect(next[i].label).toBe(p.label);if(next[i].fx!=='portal'&&!(room==='trials'&&p.label==='floor rune circle (large)'))expect([next[i].x,next[i].y]).toEqual([p.x,p.y])})}
  expect(roomAnchors.games.anchors.filter(a=>a.fx==='portal').map(a=>a.color)).toEqual(['violet','green','teal','orange'])
 })
+
+it('ships exact 64 by 64 optimized transparent bubble WebPs',()=>{
+ const expected={"purple":{"bytes":2660,"sha256":"d1896b5610c2d0d5b2a39afcf910b22a5ec94f94fca03bfcbc6afef772797746"},"blue":{"bytes":2618,"sha256":"f7f14484d715f8ca1a69b69c9d8d0d89282f86aa29cbc2b032e4e7ddf4bf253b"},"white":{"bytes":1684,"sha256":"fd3848a0a64c750a0a6e27289c54ddf84bb86c94ab1a064c16e6414a27ade14e"}}
+ for(const [color,check] of Object.entries(expected)){
+  const bytes=readFileSync(path('life/bubble-'+color+'.webp'))
+  expect(bytes.length).toBeLessThan(6144)
+  expect(bytes.length).toBe(check.bytes)
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe(check.sha256)
+  expect(bytes.toString('ascii',0,4)).toBe('RIFF')
+  expect(bytes.toString('ascii',8,12)).toBe('WEBP')
+  const chunk=bytes.toString('ascii',12,16)
+  let width=0,height=0,alpha=false
+  if(chunk==='VP8X'){width=1+bytes.readUIntLE(24,3);height=1+bytes.readUIntLE(27,3);alpha=(bytes[20]&16)!==0}
+  else if(chunk==='VP8L'){expect(bytes[20]).toBe(0x2f);const bits=bytes.readUInt32LE(21);width=(bits&0x3fff)+1;height=((bits>>>14)&0x3fff)+1;alpha=((bits>>>28)&1)===1}
+  expect([width,height]).toEqual([64,64])
+  expect(alpha).toBe(true)
+ }
+})
