@@ -41,3 +41,14 @@ jobs:
           name: aetheria-storage-console
           path: app/dist/storage-check-console.js
           retention-days: 7
+      - name: Retain Vault browser visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vault-visual-review
+          path: |
+            app/test-results/**/amber-*.png
+            app/test-results/**/vault-*.png
+            app/test-results/**/error-context.md
+          retention-days: 7
+          if-no-files-found: warn
