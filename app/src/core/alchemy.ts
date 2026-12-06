@@ -30,8 +30,7 @@ export function usePotion(s:WorkspaceState,id:string,opId:string,target?:string,
  case 'affection-philter':cap('affection-day');t.affection=day;break
  case 'moonmilk-elixir':{const e=target&&Object.hasOwn(s.eggs,target)?s.eggs[target]:undefined;if(!object(e)||typeof e.goal!=='number'||typeof e.progress!=='number'||e.progress>=e.goal)throw Error('Focus an incubating egg');cap('moonmilk');e.progress=Math.min(e.goal,e.progress+3);break}
  case 'moonfocus-elixir':needPet();queue('moonfocus',5);break
- case 'starlight-tonic':queue('starlight',3);break
- case 'nest-warmth':queue('nest-warmth',3);break
+ case 'starlight-tonic':case 'nest-warmth':{if(!Object.values(s.eggs).some(e=>object(e)&&typeof e.goal==='number'&&typeof e.progress==='number'&&e.progress<e.goal))throw Error('Focus an incubating egg');queue(id==='starlight-tonic'?'starlight':'nest-warmth',3);break}
  case 'hourglass-tonic':queue('hourglass',1);break
  case 'warding-elixir':queue('warding',1);break
  case 'swiftwing-brew':queue('swiftwing',1);break
@@ -41,3 +40,11 @@ export function usePotion(s:WorkspaceState,id:string,opId:string,target?:string,
 }
 export function consumeActivityPotion(s:WorkspaceState,id:string,opId:string){const a=alchemy(s),key=receipt(s,opId);if(s.rewards.receipts[key])return false;if(!count(a.potions,id))throw Error('No potion available');a.potions[id]--;log(a,'use',id,-1);save(s,a);s.rewards.receipts[key]=true;return true}
 export function affectionBonus(s:WorkspaceState,now:Date){const a=alchemy(s);if(a.effects.timers.affection!==localDay(now))return 0;delete a.effects.timers.affection;save(s,a);return 4}
+
+export function applyCorrectPotions(s:WorkspaceState,active:string|undefined,egg:string|undefined,bondGain:number,first:boolean){
+ const a=alchemy(s),t=a.effects.timers
+ let changed=false
+ if(active&&timer(s,'moonfocus')){const g=s.guardians[active];if(object(g)){const bonus=Math.ceil(bondGain*.25);g.bond=Number(g.bond??0)+bonus;t.moonfocus=timer(s,'moonfocus')-1;changed=true}}
+ if(egg){const e=s.eggs[egg];if(object(e)&&typeof e.goal==='number'&&typeof e.progress==='number'&&e.progress<e.goal){for(const key of ['starlight','nest-warmth'])if((key!=='nest-warmth'||first)&&timer(s,key)&&e.progress<e.goal){e.progress=Math.min(e.goal,e.progress+1);t[key]=timer(s,key)-1;changed=true}}}
+ if(changed)save(s,a)
+}

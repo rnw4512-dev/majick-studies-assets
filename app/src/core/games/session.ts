@@ -1,3 +1,4 @@
+import {takeTimer,consumeActivityPotion,alchemy,count} from '../alchemy'
 import {assessmentEligible,questions} from '../d669-content'
 import {academicBankIds,investigationById,realmPool,realmCount,isClassification,sectionChoices,matchKey,type RealmId} from './realm-content'
 import {updateStudy,recordStudyAnswer} from '../d669-study'
@@ -9,7 +10,7 @@ import {emptyRotation,rotatedBank,reserveBank,promptKey,shuffledOptions,type Rot
 export type RoundGrants={seal:boolean;fragment:boolean;lore:number;sparks:number}
 type Slot={id:string;repair:boolean;options?:string[];claim?:string;judgment?:'valid'|'hexed';inspected?:number[]}
 export type MatchBoard={selected:string|null;linked:string[];misses:string[];last:{clue:string;choice:string;correct:boolean}|null}
-export type GameRound={board?:MatchBoard;game:string;slots:Slot[];index:number;answers:GameAnswer[];usedAssist:boolean;assistId:string|null;removed:string|null;streak:number;bestStreak:number;moves:number;lightning:boolean;due:Record<string,number>;complete:boolean;guided:boolean;routes?:Record<string,string>;grants?:RoundGrants}
+export type GameRound={potionHearts?:number;potionWard?:boolean;potionRevealUntil?:number;potionHint?:string;potionFlourish?:boolean;board?:MatchBoard;game:string;slots:Slot[];index:number;answers:GameAnswer[];usedAssist:boolean;assistId:string|null;removed:string|null;streak:number;bestStreak:number;moves:number;lightning:boolean;due:Record<string,number>;complete:boolean;guided:boolean;routes?:Record<string,string>;grants?:RoundGrants}
 export type Best={score:number;streak:number;moves:number}
 export type GameState={rounds:Record<string,GameRound>;mending:MendQueue;bests:Record<string,Best>;rotation?:Rotation}
 const KEY='sharedGamesV1'
@@ -107,7 +108,7 @@ export function startGame(state:WorkspaceState,game:string,ids:string[],lightnin
   const allowed=new Set(repairPool)
   const carry=(isClassification(game)?[]:Object.keys(g.mending)).filter(id=>{const q=gameQuestionById.get(id);if(!q||!allowed.has(id)||keys.has(promptKey(q)))return false;keys.add(promptKey(q));return true}).slice(0,3)
   for(const id of carry)slots.push(makeSlot(game,id,true,rotation.clock+slots.length))
-  g.rounds[game]={game,slots,index:0,answers:[],usedAssist:false,assistId:null,removed:null,streak:0,bestStreak:0,moves:0,lightning,due:{},complete:false,guided,...(game==='memory-constellation'?{board:{selected:null,linked:[],misses:[],last:null}}:{})}
+  g.rounds[game]={...(game==='guardian-gauntlet'?{potionHearts:takeTimer(state,'hourglass')?1:0,potionWard:takeTimer(state,'warding')}:game==='memory-constellation'&&takeTimer(state,'swiftwing')?{potionRevealUntil:Date.now()+3000}:{}),game,slots,index:0,answers:[],usedAssist:false,assistId:null,removed:null,streak:0,bestStreak:0,moves:0,lightning,due:{},complete:false,guided,...(game==='memory-constellation'?{board:{selected:null,linked:[],misses:[],last:null}}:{})}
  })
 }
 export function restoreGuidedRound(s:WorkspaceState,game:string,ids:string[],index:number,choices:string[],routes:string[]){
@@ -137,8 +138,8 @@ function recordGameDecision(state:WorkspaceState,g:GameState,r:GameRound,q:NonNu
  if(judgmentCorrect!==undefined)r.answers[r.answers.length-1].judgmentCorrect=judgmentCorrect
  const gameCorrect=correct&&judgmentCorrect!==false
  r.streak=gameCorrect?r.streak+1:0;r.bestStreak=Math.max(r.bestStreak,r.streak)
- if(academicBankIds.has(q.id)&&!isClassification(r.game))updateStudy(state,study=>recordStudyAnswer(state,study,q,choice,independent?'independent':'guided'))
- if(isClassification(r.game))return
+ if(academicBankIds.has(q.id)&&!isClassification(r.game)&&!r.potionHint)updateStudy(state,study=>recordStudyAnswer(state,study,q,choice,independent?'independent':'guided'))
+ if(isClassification(r.game)||r.potionHint)return
  const spark='game:mending:'+q.id,hadSpark=!!state.rewards.receipts[spark]
  const mended=updateMending(state,g.mending,q.id,gameCorrect,independent)
  if(!hadSpark&&state.rewards.receipts[spark]){const grants=r.grants??(r.grants={seal:false,fragment:false,lore:0,sparks:0});grants.sparks++}
@@ -150,7 +151,7 @@ export function gauntletWard(r:GameRound,answered=r.answers.length){const hits=r
 export function advanceGame(state:WorkspaceState,game:string){
  edit(state,g=>{const r=g.rounds[game]
  if(!r||r.board||r.complete||r.answers.length!==r.index+1)return
- r.index++;r.assistId=null;r.removed=null
+ r.index++;r.assistId=null;r.removed=null;delete r.potionHint
  const due=Object.entries(r.due).filter(([id,at])=>at<=r.index&&Object.hasOwn(g.mending,id)).sort((a,b)=>a[1]-b[1])
  if(due.length&&r.index<=r.slots.length){const [id]=due[0];delete r.due[id];r.slots.splice(r.index,0,makeSlot(game,id,true,(g.rotation?.clock??0)+r.index))}
  if(r.index<r.slots.length)return
@@ -164,6 +165,7 @@ function finishGame(state:WorkspaceState,g:GameState,r:GameRound){
  g.bests[game]={score:Math.max(prior?.score??0,result.score),streak:Math.max(prior?.streak??0,r.bestStreak),moves:result.score>=80?Math.min(prior?.moves||Infinity,r.moves):prior?.moves??0}
  const grants=r.grants??(r.grants={seal:false,fragment:false,lore:0,sparks:0})
  grants.seal=grantSeal(state,game,result.correct,result.total)
+ if(grants.seal&&takeTimer(state,'phoenix'))r.potionFlourish=true
  const chapter=/^whispering-library-([1-9])$/.exec(game)
  if(chapter){grants.fragment=grantLegacyChapterFragment(state,Number(chapter[1]),result.correct===result.total);if(result.correct*100>=result.total*80)for(let i=1;i<=result.total;i++){const id=game+':page-'+i,had=Object.hasOwn(gameCollection(state),'game:lore:'+id);unlockLore(state,id,'Chapter '+chapter[1]+' · Page '+i);if(!had&&Object.hasOwn(gameCollection(state),'game:lore:'+id))grants.lore++}}
 }
@@ -185,3 +187,13 @@ export function matchStar(state:WorkspaceState,choice:string){
  })
 }
 export function previewBank(){return questions.filter(q=>assessmentEligible(q)&&q.options.length<=4).slice(0,9).map(q=>q.id)}
+
+export function gauntletHearts(r:GameRound){const misses=r.answers.filter(a=>!a.correct&&!a.repair).length;return Math.max(0,5+(r.potionHearts===1?1:0)-Math.max(0,misses-(r.potionWard?1:0)))}
+export function availablePotion(s:WorkspaceState,r:GameRound,id:string){
+ const q=currentGameQuestion(r);if(!q||r.complete||r.answers.length!==r.index||r.assistId||!['guardian-gauntlet','hex-breaker','scholar-investigation'].includes(r.game)||!count(alchemy(s).potions,id))return false
+ return id==='clarity-potion'?!!q.keyClue:id==='echo-draught'?r.slots[r.index].repair&&!!q.keyClue:id==='truthseer-tincture'?r.game==='scholar-investigation':id==='crystal-sight-potion'?gameOptions(r).some(o=>o!==q.answer&&o!==r.slots[r.index].claim):false
+}
+export function applyGamePotion(s:WorkspaceState,game:string,id:string,opId:string){
+ edit(s,g=>{const r=g.rounds[game];if(!r||!availablePotion(s,r,id))throw Error('Potion is not available for this question');const q=currentGameQuestion(r)!;if(!consumeActivityPotion(s,id,opId))return;r.assistId=q.id;r.potionHint=id;if(id==='crystal-sight-potion')r.removed=gameOptions(r).find(o=>o!==q.answer&&o!==r.slots[r.index].claim)??null
+ if(id==='truthseer-tincture'){const index=q.id==='realm-investigation-1'?0:0;r.slots[r.index].inspected=[...new Set([...(r.slots[r.index].inspected??[]),index])]}})
+}

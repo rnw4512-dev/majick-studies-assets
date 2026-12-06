@@ -1,6 +1,7 @@
 import type { StoryState } from './d669-story'
 import type { OracleState } from './d669-oracle'
-import { growFromStudy, growFromEffort } from './sanctuary'
+import {applyCorrectPotions} from './alchemy'
+import {activeGuardian,focusEgg,growFromStudy, growFromEffort } from './sanctuary'
 import { assessmentEligible, questions, sections, type D669Question } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
 
@@ -57,7 +58,8 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
 
     // Guided and ungraded responses cannot earn independent reward receipts.
     const receipt = 'd669:first-correct:' + question.id
-    if (correct && mode !== 'guided' && !state.rewards.receipts[receipt]) {
+    const first=correct&&mode!=='guided'&&!state.rewards.receipts[receipt]
+    if (first) {
       state.rewards.receipts[receipt] = true
       state.rewards.xp += 10
       state.rewards.crystals += 1
@@ -67,6 +69,7 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
       state.rewards.receipts['d669:first-effort:'+question.id] = true
       growFromEffort(state)
     }
+    if(correct&&mode!=='guided')applyCorrectPotions(state,activeGuardian(state),focusEgg(state),(question.difficulty??3)>=4?4:3,first)
 }
 export function advanceStudy(study: Study) {
   const session = study.session

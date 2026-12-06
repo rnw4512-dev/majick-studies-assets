@@ -1,3 +1,4 @@
+import {affectionBonus} from './alchemy'
 import { guardianPresentation, normalizeGuardianIdentities, resolveGuardianType } from './guardian-identity'
 import type { Json, JsonObject, WorkspaceState } from './workspace'
 export const object = (v: Json | undefined): JsonObject => v && typeof v === 'object' && !Array.isArray(v) ? v : {}
@@ -74,7 +75,7 @@ export function careAffection(state:WorkspaceState,id:string,now:number){
  const until=Math.max(amount(care.affectionCooldownUntil),amount(old.affectionCooldownUntil))
  const ready=now>=until
  care.affection=Math.min(100,amount(care.affection??old.affection??82)+(ready?28:5))
- if(ready){p.bond=amount(p.bond)+4;care.affectionCooldownUntil=now+600000}
+ if(ready){p.bond=amount(p.bond)+4+affectionBonus(state,new Date(now));care.affectionCooldownUntil=now+600000}
  all[id]=care;state.sanctuary.care=all
 }
 

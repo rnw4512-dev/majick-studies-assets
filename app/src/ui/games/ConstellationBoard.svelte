@@ -17,7 +17,8 @@
  let last=$derived(b.last&&gameQuestionById.get(b.last.clue))
  let summary=$derived(summarizeAnswers(r.answers))
  let busy=$state(false),issue=$state(''),expanded=$state<string[]>([]),root=$state<HTMLElement>(),grid=$state<HTMLElement>()
- let announced=$state(false),flash=$state(false)
+ let announced=$state(false),flash=$state(false),reveal=$state(false)
+ onMount(()=>{if(!r.potionRevealUntil||r.potionRevealUntil<=Date.now())return;reveal=true;const t=setTimeout(()=>reveal=false,Math.max(0,r.potionRevealUntil!-Date.now()));return()=>clearTimeout(t)})
  let focusVersion=0
  onMount(()=>{const moved=()=>{focusVersion++};document.addEventListener('focusin',moved);return()=>document.removeEventListener('focusin',moved)})
  let fullClue=$derived(clues.find(c=>expanded.includes(c.id)))
@@ -71,7 +72,7 @@
    {@const text=clue.keyClue?.trim()||clue.prompt}
    {@const linked=b.linked.includes(clue.id)}
    <div class="star-cell">
-    <button class="star clue" data-star="clue" data-clue={clue.id} class:linked class:wrong={flash&&b.last?.clue===clue.id&&!b.last.correct} aria-pressed={b.selected===clue.id} disabled={linked||r.complete} aria-disabled={busy||linked||r.complete} onkeydown={arrows} onclick={e=>chooseClue(clue.id,e.currentTarget)}><span class="star-icon" aria-hidden="true">{linked?'✦':'✧'}</span><span>{i+1}. {short(text)}{#if linked}<small>✓ Linked</small>{/if}</span></button>
+    <button class="star clue" data-star="clue" data-clue={clue.id} class:linked class:wrong={flash&&b.last?.clue===clue.id&&!b.last.correct} aria-pressed={b.selected===clue.id} disabled={linked||r.complete} aria-disabled={busy||linked||r.complete} onkeydown={arrows} onclick={e=>chooseClue(clue.id,e.currentTarget)}><span class="star-icon" aria-hidden="true">{linked?'✦':'✧'}</span><span>{i+1}. {short(text)}{#if linked}<small>✓ Linked</small>{/if}{#if reveal}<small>Match {i+1}</small>{/if}</span></button>
     {#if text.length>90}<button class="full" aria-expanded={expanded.includes(clue.id)} aria-label={(expanded.includes(clue.id)?'Hide full':'Show full')+' clue '+(i+1)} onclick={()=>toggleFull(clue.id)}>{expanded.includes(clue.id)?'Show less':'Show full'}</button>{/if}
    </div>
   {/each}
