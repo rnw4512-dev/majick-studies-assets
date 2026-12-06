@@ -30,7 +30,7 @@ import {gameGuardian} from '../../src/core/games/guardian'
 import type {Page} from '@playwright/test'
 const owner='aetheria-local-scholar'
 async function writeSeed(page:Page,w:Workspace){
- await page.evaluate(async({w,dbName,storeName,owner})=>{const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open(dbName);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});await new Promise<void>((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite');tx.objectStore(storeName).put(w,owner);tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error)});db.close()},{w,dbName:LOCAL_DB,storeName:LOCAL_STORE,owner})
+ await page.evaluate(async({json,dbName,storeName,owner})=>{const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open(dbName);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});await new Promise<void>((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite');tx.objectStore(storeName).put(JSON.parse(json),owner);tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error)});db.close()},{json:JSON.stringify(w),dbName:LOCAL_DB,storeName:LOCAL_STORE,owner})
 }
 async function readSeed(page:Page):Promise<Workspace>{
  return page.evaluate(async({dbName,storeName,owner})=>{const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open(dbName);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});try{return await new Promise<Workspace>((resolve,reject)=>{const req=db.transaction(storeName,'readonly').objectStore(storeName).get(owner);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}finally{db.close()}},{dbName:LOCAL_DB,storeName:LOCAL_STORE,owner})
