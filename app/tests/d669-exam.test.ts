@@ -55,14 +55,14 @@ it('only reports accuracy improvement in previously assessed sections',()=>{
  d.attempts.push(attempt(q[0].id,true),attempt(q[1].id,false),attempt(q[2].id,true),attempt(q[3].id,false),attempt(q[4].id,true))
  expect(improvedSections(d,before).map(x=>x.title)).toEqual([sections[0].title])
 })
-it('timestamps new answers without changing first-correct receipts or rewards',()=>{
+it('timestamps answers and grants one first-correct and one repair receipt',()=>{
  const w=newWorkspace('exam-test','2026-12-06T00:00:00Z'),d=empty(),q=eligible[0]
  d.attempts.push(attempt(q.id,false));const old=structuredClone(d.attempts[0])
  const before=Date.now();recordStudyAnswer(w.state,d,q,q.answer,'independent')
  expect(Date.parse(d.attempts[1].at!)).toBeGreaterThanOrEqual(before)
  expect(d.attempts[0]).toEqual(old)
- expect(w.state.rewards.xp).toBe(10);expect(w.state.rewards.crystals).toBe(1)
- expect(w.state.rewards.receipts).toEqual({['d669:first-correct:'+q.id]:true})
+ expect(w.state.rewards.xp).toBe(10);expect(w.state.rewards.crystals).toBe(2)
+ expect(w.state.rewards.receipts).toEqual({['d669:first-correct:'+q.id]:true,['vault:repair:'+q.id]:true})
  const rewards=structuredClone(w.state.rewards)
  recordStudyAnswer(w.state,d,q,q.answer,'independent');recordStudyAnswer(w.state,d,q,q.answer,'guided')
  expect(w.state.rewards).toEqual(rewards)

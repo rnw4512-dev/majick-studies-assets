@@ -2,6 +2,7 @@ import {existsSync,readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {resolve} from 'node:path'
 import {describe,it,expect} from 'vitest'
+import {chestWeights} from '../src/core/vault'
 import {INGREDIENTS,vault,usePotion,potionCount,readVault,localDay} from '../src/core/alchemy'
 import {purchaseIngredient,ingredientPrice,recordDailyAnswer,earnRepairCrystals,earnSealCrystals,chestOdds,openTreasureChest} from '../src/core/vault'
 import {newWorkspace,validateWorkspace} from '../src/core/workspace'
@@ -31,3 +32,5 @@ describe('Vault economy and Luck potions',()=>{
  it('awards five Seal crystals once',()=>{const s=seed().state;expect(earnSealCrystals(s,'guardian-gauntlet')).toBe(5);expect(earnSealCrystals(s,'guardian-gauntlet')).toBe(0)})
  it('Wishclover doubles rare weights before normalization and consumes only on an earned chest',()=>{const s=seed().state;stock(s,'wishclover-brew');const before=chestOdds(s);expect(usePotion(s,'wishclover-brew',undefined,now,'use').ok).toBe(true);const after=chestOdds(s);expect(after.reduce((n,r)=>n+r.probability,0)).toBeCloseTo(1);const odds=(rows:typeof before,r:string)=>rows.find(x=>x.rarity===r)!.probability;expect(odds(after,'arcane')/odds(after,'rare')).toBeCloseTo(2*odds(before,'arcane')/odds(before,'rare'));expect(()=>openTreasureChest(s,'empty',.5,.5)).toThrow();expect(vault(s).effects.timers.wishclover).toBe(1);s.rewards.chests=1;const t=openTreasureChest(s,'open',.999,.2)!;expect(vaultFrom(s).owned[t.id]).toBeDefined();expect(s.rewards.chests).toBe(0);expect(vault(s).effects.timers.wishclover).toBe(0);expect(openTreasureChest(s,'open',.2,.2)).toBeUndefined();expect(potionCount(readVault(s),'wishclover-brew')).toBe(0);expect(s.rewards.xp).toBe(0)})
 })
+
+it('chest weights match the legacy table and exclude exhausted rarities',()=>{expect(chestWeights).toEqual({common:54,enchanted:26,rare:13,arcane:6,celestial:1});const s=seed().state;const available=chestOdds(s);expect(available.reduce((n,r)=>n+r.probability,0)).toBeCloseTo(1);for(const t of treasures.filter(t=>t.rarity==='enchanted'))purchaseTreasure(s,t.id,'exhaust-'+t.id);expect(chestOdds(s).some(r=>r.rarity==='enchanted')).toBe(false);expect(chestOdds(s).reduce((n,r)=>n+r.probability,0)).toBeCloseTo(1)})
