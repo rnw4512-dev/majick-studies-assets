@@ -352,3 +352,6 @@ Inspected all 31 approved question tag assignments against actual topic text; no
 - CI #109: all 113 unit tests and 79 browser tests passed, eight new guided navigation tests timed out resolving exact Lesson labels. Give the two native selectors explicit accessible names and locate their combobox roles. No change to selection, rewards, or workspace data.
 
 - CI #110: all 113 unit tests, Svelte 0/0 and 84/87 browser tests passed. The Multisensory test incorrectly expected only the five newly linked items; it must also retain three previously linked supplemental questions. Assert the exact eight IDs and complete the real session. Wait for saved answer feedback and enabled Next question before testing reload, avoiding navigation before the asynchronous CAS commit. No application logic or course changes.
+
+## Guardian art display repair (after D669 release)
+Copied ten exact locked evolution banners; provenance SHA256 recorded. Replaced cropped opaque stage-card creature references with existing canon cutouts in hatch, Sanctuary, GameCard, Exam Day, Oracle and Study. Added native stage text and untinted species reference banner. No progression, identity, reward or persistence logic changed. Retained all original stage cards and protected motion previews.
