@@ -344,3 +344,5 @@ Room-native configuration and grounded Sanctuary corner, approved original props
 
 ## D669 priority practice scope repair
 Inspected all 31 approved question tag assignments against actual topic text; no disagreements. Restored Section 2 Lesson 1 id (12 questions). Only lessonId metadata changed; all 254 question IDs, answers and remaining question fields preserved. Scoped topic/lesson/section review, current-lesson Quick 10, mode-specific unseen/wrong/oldest-correct ordering, no duplicates. Normal unlinked skill topics cannot silently fall back. 3B paused. Await CI and Claude approval.
+
+- Fixed changed topicPractice return contract in Exam Day and regression tests, replaced outdated generic fallback copy, added guided Multisensory/Fluency, saved-session rotation and explicit fallback browser tests. Existing test expectations now reflect intentional scope rules; no persistence changes.

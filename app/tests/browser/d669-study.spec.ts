@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import { sections, sectionPractice, wholeCourseTest } from '../../src/core/d669-content'
+import { quickPractice, sectionPractice, wholeCourseTest } from '../../src/core/d669-content'
 
 test('reads a D669 lesson, answers in independent mode and resumes with a single reward', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 })
@@ -9,8 +9,7 @@ test('reads a D669 lesson, answers in independent mode and resumes with a single
   await page.getByRole('button', { name: 'Open section 1' }).click()
   await expect(page.getByRole('heading', { name: 'Lesson 1.1: Introduction to Literacy Education' })).toBeVisible()
 
-  const topic = sections[0].lessons[0].sublessons?.[0]
-  const first = sectionPractice(0, 'independent', topic)[0]
+  const first = sectionPractice(0, 'independent')[0]
   await page.getByLabel('Practice mode').selectOption('independent')
   await page.getByRole('button', { name: 'Whole section' }).click()
   await expect(page.getByRole('heading', { name: first.prompt })).toBeFocused()
@@ -51,7 +50,7 @@ test('real Scholar Archive exports, restores and retains a durable recovery copy
   await page.getByRole('button', { name: 'Open section 1' }).click()
   await page.getByLabel('Practice mode').selectOption('independent')
   await page.getByRole('button', { name: 'Quick 10' }).click()
-  const bank = sectionPractice(0, 'independent')
+  const bank = quickPractice(0, 'independent',0)
   await page.getByRole('button', { name: bank[0].answer, exact: true }).click()
   await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 1 crystal')
   await page.goto('/#/archive')

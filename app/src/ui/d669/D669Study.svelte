@@ -178,8 +178,9 @@
       <button class="portal" disabled={busy || !previousTopic} onclick={() => previousTopic && openLesson(previousTopic.section, previousTopic.lesson, previousTopic.topic)}>← Previous topic</button>
       <button class="portal" disabled={busy || !nextTopic} onclick={() => nextTopic && openLesson(nextTopic.section, nextTopic.lesson, nextTopic.topic)}>Next topic →</button>
       <button class="portal" disabled={busy || !canStart || !linkedQuestions.questions.length} onclick={() => start(practiceMode, 'topic')}>Practice this topic</button>
-      <small>Uses topic questions when available, then related lesson or section questions.</small>
-      {#if !linkedQuestions.length}<small>No eligible questions in this section.</small>{/if}
+      {#if !linkedQuestions.questions.length}<small>No practice questions are linked to this topic yet.</small>
+      {:else if linkedQuestions.scope === 'lesson'}<small>{topic ? (topic.title.toLowerCase().includes('summary') ? 'This summary has no questions of its own — practicing ' : 'This topic has no questions of its own — practicing ') : 'Practicing '}{lesson.title.split(':')[0]} questions.</small>
+      {:else if linkedQuestions.scope === 'section-review'}<small>This section review has no questions of its own — practicing section review questions.</small>{/if}
     </nav>
     {#if !topic && lesson.guidedPractice}<details class="d669-glass"><summary>Supplied guided practice</summary><StudyResource value={lesson.guidedPractice}/></details>{/if}
     {#if section.rows?.length || section.practice?.length}<details class="d669-glass"><summary>Section study guide and review</summary>{#each section.rows ?? [] as row}<h4>{row[0]}</h4>{#each row.slice(1) as text}<p>{text}</p>{/each}{/each}{#each section.practice ?? [] as item}<details><summary>{item.question}</summary><p>{item.answer}</p></details>{/each}</details>{/if}

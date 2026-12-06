@@ -114,7 +114,7 @@ export function topicPractice(section:number,mode:PracticeMode,topic?:LessonTopi
  const lesson=lessonIndex===undefined?sections[section]?.lessons.find(l=>l.sublessons?.some(t=>t.id===topic?.id)):sections[section]?.lessons[lessonIndex]
  if(!lesson)return {questions:[],scope:'topic'}
  const related=pool.filter(q=>belongsToLesson(q,lesson))
- if((!topic||isLessonReview(topic.title))&&related.length)return {questions:related,scope:'lesson'}
+ if((!topic||isLessonReview(topic.title))&&related.length&&!isSectionReview(topic?.title??''))return {questions:related,scope:'lesson'}
  if(isSectionReview(lesson.title)||!!topic&&isSectionReview(topic.title))return {questions:pool,scope:'section-review'}
  return {questions:[],scope:'topic'}
 }

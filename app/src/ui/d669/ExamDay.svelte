@@ -18,7 +18,7 @@
  let busy=$state(false),issue=$state('')
  async function launch(edit:(s:WorkspaceState)=>void){if(busy||unfinished)return;busy=true;issue='';try{onWorkspace(await store.update(workspace.localRevision,s=>{const current=studyFrom(s.progress);if(current.session&&current.session.index<current.session.ids.length)throw Error('Resume your saved session first.');edit(s)}));location.hash='#/study'}catch{issue='Could not start practice. Your saved checkpoint is protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
  function repair(i:number){void launch(s=>updateStudy(s,d=>{selectLesson(d,i,0,0);startStudy(d,'independent',targetedBank(d,i,5))}))}
- function practice(i:number,li:number,ti:number){void launch(s=>updateStudy(s,d=>{selectLesson(d,i,li,ti);startStudy(d,'independent',topicPractice(i,'independent',sections[i].lessons[li].sublessons?.[ti],li))}))}
+ function practice(i:number,li:number,ti:number){void launch(s=>updateStudy(s,d=>{selectLesson(d,i,li,ti);startStudy(d,'independent',topicPractice(i,'independent',sections[i].lessons[li].sublessons?.[ti],li,d.attempts).questions)}))}
  function moon(){void launch(s=>updateStudy(s,d=>{const baseline=sectionEvidence(d),bank=finalMoonBank(d,d.attempts.length);if(bank.length!==15)throw Error('Review unavailable');startStudy(d,'independent',bank);d.session!.review={kind:'final-moon',baseline}}))}
  function test(){void launch(s=>updateStudy(s,d=>startStudy(d,'test',wholeCourseTest(d.attempts))))}
 </script>
