@@ -28,7 +28,7 @@
   <p class="exam-eyebrow">D669 · Early Literacy Methods</p>
   <h2>Exam Day</h2>
   <p>Practice evidence only — not an official WGU score or passing prediction.</p>
-  {#if guardian}<div class="exam-companion">{#if guardian.canon}<img alt="" src={import.meta.env.BASE_URL+'assets/guardians/'+(guardian.slug?'evolution_stages/'+guardian.canon+'-'+guardian.slug+'.webp':'canon/'+guardian.canon+'-guardian.webp')} style:filter={'hue-rotate('+guardian.hue+'deg)'}/>{/if}<p><strong>{guardian.name}</strong> · {guardian.lines.correct}</p></div>{/if}
+  {#if guardian}<div class="exam-companion">{#if guardian.canon}<img alt="" src={import.meta.env.BASE_URL+'assets/guardians/'+('canon/'+guardian.canon+'-guardian.webp')} style:filter={'hue-rotate('+guardian.hue+'deg)'}/>{/if}<p><strong>{guardian.name}</strong> · {guardian.stage??'Stage unverified'} · {guardian.lines.correct}</p></div>{/if}
   {#if fatigue}<p role="status" class="fatigue">{fatigue==='rest'?'Fatigue signal: rest before another full test.':'Keep sessions short and finite.'}</p>{/if}
   {#if unfinished}<p>Resume your unfinished saved session before starting another.</p><a class="portal" href="#/study">Resume saved session</a>{/if}
   {#if issue}<p role="alert">{issue}</p>{/if}
