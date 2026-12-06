@@ -23,7 +23,9 @@ test.beforeEach(async({page})=>{test.setTimeout(90000);await page.setViewportSiz
 test('guided multisensory and fluency questions match exact open topic '+width,async({page})=>{
  await open(page,0,1,2)
  const t=sections[0].lessons[1].sublessons![2],bank=topicPractice(0,'guided',t,1).questions
- expect(bank).toHaveLength(5);expect(bank.every(q=>q.id.startsWith('d669-s1-l2-multi-')||q.id==='d669-s1-l2-word-map-cat'||q.id==='d669-s1-l2-learning-styles')).toBe(true)
+ // Five repaired links plus three previously linked supplemental scenarios.
+ expect(bank.map(q=>q.id).sort()).toEqual(['d669-oa-multi-01','d669-oa-multi-02','d669-oa-multi-03','d669-s1-l2-learning-styles','d669-s1-l2-multi-listen','d669-s1-l2-multi-sort','d669-s1-l2-multi-trace','d669-s1-l2-word-map-cat'].sort())
+ expect(bank.every(q=>belongsToTopic(q,t))).toBe(true)
  await page.getByRole('button',{name:'Practice this topic',exact:true}).click();await finish(page,bank)
  await page.getByRole('button',{name:'Course home'}).click();await page.getByRole('button',{name:'Open section 2'}).click();await page.getByRole('combobox',{name:'Lesson',exact:true}).selectOption('2')
  const fluency=sections[1].lessons[2].sublessons![0],fluencyBank=topicPractice(1,'guided',fluency,2).questions
@@ -39,7 +41,7 @@ test('guided session resumes and rotates completed answers behind unseen questio
  for(const [i,q] of bank.entries()){
   await expect(page.getByRole('heading',{name:q.prompt,exact:true})).toBeVisible()
   await page.getByRole('button',{name:i<2?q.answer:q.options.find(o=>o!==q.answer)!,exact:true}).click()
-  if(i===0){await page.reload();await expect(page.getByText(q.why,{exact:true})).toBeVisible()}
+  if(i===0){await expect(page.getByText(q.why,{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Next question'})).toBeEnabled();await page.reload();await expect(page.getByText(q.why,{exact:true})).toBeVisible()}
   await page.getByRole('button',{name:i===bank.length-1?'View score':'Next question'}).click()
  }
  await page.getByRole('button',{name:'Return to lesson'}).click()
