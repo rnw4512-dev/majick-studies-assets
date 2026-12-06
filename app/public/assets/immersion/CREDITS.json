@@ -108,6 +108,30 @@
       "author": "Matthew Pablo",
       "license": "CC-BY-3.0",
       "source": "https://opengameart.org/content/enchanted-festival"
+    },
+    {
+      "path": "../scenes/life/bubble-purple.webp",
+      "author": "HorrorPen",
+      "license": "CC-BY-3.0",
+      "source": "https://opengameart.org/content/bubbles8-colors",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "notes": "Original WebP copied from existing licensed assets; resize pending."
+    },
+    {
+      "path": "../scenes/life/bubble-blue.webp",
+      "author": "HorrorPen",
+      "license": "CC-BY-3.0",
+      "source": "https://opengameart.org/content/bubbles8-colors",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "notes": "Original WebP copied from existing licensed assets; resize pending."
+    },
+    {
+      "path": "../scenes/life/bubble-white.webp",
+      "author": "HorrorPen",
+      "license": "CC-BY-3.0",
+      "source": "https://opengameart.org/content/bubbles8-colors",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "notes": "Original WebP copied from existing licensed assets; resize pending."
     }
   ]
 }

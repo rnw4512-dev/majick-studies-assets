@@ -131,3 +131,32 @@
 .room-reaction:is([data-reaction=evolve],[data-reaction=trial],[data-reaction=portal]){background:radial-gradient(ellipse,transparent 28%,#ffe9a6bb 43%,#d9b4ff44 52%,transparent 70%)}
 @keyframes room-react{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
 .school:is(.still,.magic-paused) .room-reaction{display:none;animation:none}
+
+/* Room Life v2 — original drawn particles, grounded owner artwork. */
+.ambient-scene>.room-life-layer{inset:0;pointer-events:none}
+.room-floater{position:absolute;display:block;transform:translate(-50%,-50%);pointer-events:none;opacity:.65;animation:life-drift var(--duration) ease-in-out var(--delay) infinite}
+.room-floater img,.room-floater svg{width:100%;height:100%;object-fit:contain;display:block}
+.room-floater[data-kind=firefly]{background:radial-gradient(circle,#fff7bb 0 12%,#f7ce6877 22%,transparent 70%);mix-blend-mode:screen}
+.room-floater:is([data-kind=dust],[data-kind=chalk],[data-kind=thread-spark],[data-kind=ember]){background:radial-gradient(circle,#ffe5a8 0 15%,#f6c77777 28%,transparent 68%);mix-blend-mode:screen}
+.room-floater[data-kind=chalk]{background:radial-gradient(circle,#fff 0 15%,#d3d9ff88 25%,transparent 65%)}
+.room-floater[data-kind=orb]{background:radial-gradient(circle,#e9ffe5 0%,#9ae8c480 24%,transparent 68%);mix-blend-mode:screen}
+.room-floater[data-kind=water-sparkle]{background:radial-gradient(ellipse,#d8ffffbb,transparent 70%);height:3px!important;mix-blend-mode:screen}
+.room-floater:is([data-kind=ember],[data-kind=bubble],[data-kind=petal]){animation-name:life-rise}
+.room-floater[data-kind=star-link]{mix-blend-mode:screen}
+.room-floater[data-kind=sprite]{filter:drop-shadow(0 0 3px #efc88055)}
+@keyframes life-drift{0%,100%{transform:translate(-50%,-50%);opacity:.32}50%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:.8}}
+@keyframes life-rise{0%{transform:translate(-50%,-50%);opacity:0}25%{opacity:.65}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:0}}
+.room-prop{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
+.room-prop img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.contact-shadow{position:absolute;bottom:-7%;left:5%;width:90%;height:14%;background:#0a00148c;filter:blur(4px);border-radius:50%}
+.den-glow{position:absolute;inset:-15%;background:radial-gradient(ellipse,#c9a2ff35,transparent 66%);animation:anchor-pulse 6s ease-in-out infinite;mix-blend-mode:screen}
+.guardian-corner img{transform-origin:bottom center;animation:guardian-breathe 4.5s ease-in-out infinite}
+@keyframes guardian-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.02)}}
+.anchor-effect[data-fx=portal]{background:conic-gradient(from 0deg,transparent 0 10%,var(--anchor-color) 15%,transparent 30%,var(--anchor-color) 50%,transparent 65%,var(--anchor-color) 80%,transparent 95%);mask-image:radial-gradient(ellipse,transparent 20%,#000 32%,#000 56%,transparent 72%);mix-blend-mode:screen;opacity:.68}
+.anchor-effect[data-fx=portal].ambient-motion{animation:anchor-spin 10s linear infinite}
+.anchor-effect[data-fx=floor-ring]{background:repeating-conic-gradient(var(--anchor-color) 0 2deg,transparent 2deg 12deg);mask-image:radial-gradient(ellipse,transparent 43%,#000 47%,#000 53%,transparent 59%);mix-blend-mode:screen;opacity:.7}
+.anchor-effect[data-fx=floor-ring].ambient-motion{animation:anchor-spin 40s linear infinite}
+.anchor-effect[data-fx=mushroom]{background:radial-gradient(ellipse,#e9dcff66,transparent 65%);mix-blend-mode:screen}
+.anchor-effect[data-fx=mushroom].ambient-motion{animation:anchor-pulse 6s ease-in-out var(--delay) infinite}
+.school.still .room-floater{display:none}
+.school:is(.still,.magic-paused) :is(.room-floater,.den-glow,.guardian-corner img,.anchor-effect){animation:none!important}
