@@ -1,4 +1,3 @@
-import {localDay} from '../src/core/alchemy'
 import {describe,expect,it} from 'vitest'
 import {assessmentEligible,questions,sections} from '../src/core/d669-content'
 import {finalMoonBank,fatigueSignal,improvedSections,sectionEvidence} from '../src/core/d669-exam'
@@ -62,8 +61,8 @@ it('timestamps new answers without changing first-correct receipts or rewards',(
  const before=Date.now();recordStudyAnswer(w.state,d,q,q.answer,'independent')
  expect(Date.parse(d.attempts[1].at!)).toBeGreaterThanOrEqual(before)
  expect(d.attempts[0]).toEqual(old)
- expect(w.state.rewards.xp).toBe(10);expect(w.state.rewards.crystals).toBe(4) // 1 first-correct + 2 daily study bonus + 1 mistake repair
- expect(w.state.rewards.receipts).toEqual({['d669:first-correct:'+q.id]:true,['vault:daily:'+localDay(Date.now())]:true,['vault:repair:'+q.id]:true})
+ expect(w.state.rewards.xp).toBe(10);expect(w.state.rewards.crystals).toBe(2) // 1 first-correct + 1 mistake repair
+ expect(w.state.rewards.receipts).toEqual({['d669:first-correct:'+q.id]:true,['vault:repair:'+q.id]:true})
  const rewards=structuredClone(w.state.rewards)
  recordStudyAnswer(w.state,d,q,q.answer,'independent');recordStudyAnswer(w.state,d,q,q.answer,'guided')
  expect(w.state.rewards).toEqual(rewards)

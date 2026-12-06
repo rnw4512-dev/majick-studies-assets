@@ -1,7 +1,7 @@
 <script lang="ts">
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
- import {TREASURES,treasureById,readTreasury,buy,openChest,itemPrice,potionPrice,INGREDIENT_PRICE,CHEST_PRICE,EARN,sellablePotions,type Purchase,type ChestLoot,type Treasure} from '../../core/treasury'
+ import {TREASURES,treasureById,readTreasury,buy,openChest,itemPrice,potionPrice,INGREDIENT_PRICE,CHEST_PRICE,EARN,sellablePotions,dailyProgress,luckLeft,type Purchase,type ChestLoot,type Treasure} from '../../core/treasury'
  import {INGREDIENTS,ingredientById,readVault,have,potionCount} from '../../core/alchemy'
  import {icon,rewardIcons} from '../games/game-art'
  import BottleSvg from './BottleSvg.svelte'
@@ -11,6 +11,7 @@
  let root=$state<HTMLElement>()
  const still=()=>{const s=root?.closest('.school');return !s||s.classList.contains('still')||s.classList.contains('magic-paused')}
  let crystals=$derived(workspace.state.rewards.crystals),chests=$derived(workspace.state.rewards.chests)
+ let today=$derived(dailyProgress(workspace.state)),wish=$derived(luckLeft(workspace.state,'wishclover')),fortune=$derived(luckLeft(workspace.state,'fortune')),mending=$derived(luckLeft(workspace.state,'mending'))
  let owned=$derived(readTreasury(workspace.state).owned),v=$derived(readVault(workspace.state))
  let busy=$state(false),issue=$state(''),notice=$state(''),confirming=$state<string|null>(null),bought=$state<string|null>(null)
  let confirmTimer=0
@@ -58,7 +59,9 @@
    <span class="coin"><img src={art('assets/vault/legacy/cluster-7.webp')} alt=""/><b data-testid="crystal-balance">{crystals}</b> crystals</span>
    <span class="coin"><img src={icon(rewardIcons.rareChest)} alt=""/><b>{chests}</b> chests</span>
   </div>
-  <p class="earn">Earn crystals: <span>+1 first correct answer</span><span>+{EARN.daily} daily study bonus</span><span>+{EARN.repair} each mistake you fix</span><span>+{EARN.seal} per Realm Seal</span></p>
+  <p class="earn">Earn crystals: <span>+1 first correct answer</span><span>+{EARN.daily} for {EARN.dailyAnswers} answers a day</span><span>+{EARN.repair} each mistake you fix</span><span>+{EARN.seal} per Realm Seal</span></p>
+  <div class="daily" aria-label="Today's study bonus"><span>Today's study bonus</span><span class="dots" aria-hidden="true">{#each Array(EARN.dailyAnswers) as _,i}<i class:lit={i<today}></i>{/each}</span><b>{today>=EARN.dailyAnswers?'Collected ✓':today+' / '+EARN.dailyAnswers+' answers'}</b></div>
+  {#if wish||fortune||mending}<p class="luck">Luck active: {#if wish}<span>🍀 Wishclover (next chest)</span>{/if}{#if fortune}<span>☀ Fortune (next daily bonus ×2)</span>{/if}{#if mending}<span>✚ Mending ×{mending}</span>{/if}</p>{/if}
  </header>
  {#if issue}<p role="alert" class="v-alert">{issue}</p>{/if}
  {#if notice}<p role="status" class="v-notice">{notice}</p>{/if}
@@ -107,6 +110,7 @@
     <img class="chest" src={icon(rewardIcons.rareChest)} alt="Treasure chest"/>
     {#if opening==='reveal'&&loot}
      <div class="loot" role="status">
+      {#if loot.lucky}<small class="lucky">🍀 Wishclover luck used</small>{/if}
       {#if lootItem}<div class="loot-item {lootItem.rarity}"><img src={art(lootItem.art)} alt=""/><strong>{lootItem.name}</strong><small class="rarity {lootItem.rarity}">{lootItem.rarity} {lootItem.kind}</small></div>
       {:else}<strong>+{loot.crystals} crystals — you own every treasure!</strong>{/if}
       <p class="loot-ings">{#each loot.ingredients as id}{@const ing=ingredientById.get(id)!}<span class="token mini" class:raster={ing.token}><img src={art(ing.art)} alt=""/></span>{ing.name} {/each}</p>
@@ -127,6 +131,8 @@
 .v-head{display:grid;gap:.4rem}.purse{display:flex;flex-wrap:wrap;gap:.6rem}
 .coin{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .7rem;border-radius:999px;background:#2f1f45;border:1px solid #d4b576}.coin img{width:28px;height:28px;object-fit:contain}.coin b{color:#ffe1a2;font-size:1.15rem}
 .earn{margin:0;font-size:.8rem;color:#d9c3f5;display:flex;flex-wrap:wrap;gap:.25rem .6rem}.earn span{white-space:nowrap}
+.daily{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.82rem}.daily b{color:#ffe1a2}.dots{display:inline-flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:1px solid #d4b576;background:#21162f}.dots i.lit{background:radial-gradient(circle,#fff3c4,#ffd36b);box-shadow:0 0 6px #ffd36b}
+.luck{margin:0;font-size:.8rem;color:#c9f7cf;display:flex;flex-wrap:wrap;gap:.2rem .7rem}.lucky{color:#9fe3b0}
 .v-alert{color:#ffb3b3}.v-notice{color:#c9f7cf}
 .v-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0 .5rem}
 .v-tabs button{min-height:40px;padding:.3rem .8rem;border-radius:999px;border:1px solid #6e5590;background:#2a1d3d;color:#f5e7d2;cursor:pointer;font:inherit;font-size:.85rem}

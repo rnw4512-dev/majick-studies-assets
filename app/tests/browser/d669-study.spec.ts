@@ -16,10 +16,10 @@ test('reads a D669 lesson, answers in independent mode and resumes with a single
   await page.getByRole('button', { name: first.answer, exact: true }).click()
   await expect(page.getByText(first.why, { exact: true })).toBeVisible()
   await expect(page.locator('.magic-poof')).toHaveCount(0)
-  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 3 crystals') // 1 first-correct + 2 daily study bonus
+  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 1 crystal')
   await page.reload()
   await expect(page.getByText(first.why, { exact: true })).toBeVisible()
-  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 3 crystals') // 1 first-correct + 2 daily study bonus
+  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 1 crystal')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
@@ -52,7 +52,7 @@ test('real Scholar Archive exports, restores and retains a durable recovery copy
   await page.getByRole('button', { name: 'Quick 10' }).click()
   const bank = quickPractice(0, 'independent',0)
   await page.getByRole('button', { name: bank[0].answer, exact: true }).click()
-  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 3 crystals') // 1 first-correct + 2 daily study bonus
+  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 1 crystal')
   await page.goto('/#/archive')
   const exporting = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Export my progress' }).click()
@@ -62,16 +62,16 @@ test('real Scholar Archive exports, restores and retains a durable recovery copy
   await page.goto('/#/study')
   await page.getByRole('button', { name: 'Next question' }).click()
   await page.getByRole('button', { name: bank[1].answer, exact: true }).click()
-  await expect(page.getByLabel('Study rewards')).toHaveText('20 XP · 4 crystals') // 2 first-correct + one daily bonus
+  await expect(page.getByLabel('Study rewards')).toHaveText('20 XP · 2 crystals')
   await page.goto('/#/archive')
   await page.getByLabel('Import backup — choose a file to preview').setInputFiles({ name: 'earlier.json', mimeType: 'application/json', buffer: Buffer.from(original) })
   const restore = page.getByRole('button', { name: 'Restore selected backup' })
   await expect(restore).toBeDisabled()
   await page.getByRole('checkbox', { name: /I understand this replaces/ }).check()
   await restore.click()
-  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 3 crystals') // 1 first-correct + 2 daily study bonus
+  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 1 crystal')
   await page.reload()
-  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 3 crystals') // 1 first-correct + 2 daily study bonus
+  await expect(page.getByLabel('Study rewards')).toHaveText('10 XP · 1 crystal')
   const retaining = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Download latest retained recovery copy' }).click()
   const retained = await retaining
