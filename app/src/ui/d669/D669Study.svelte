@@ -4,7 +4,7 @@
   import { emitRoomReaction } from '../magic/room-reactions'
   import { tick } from 'svelte'
   import {
-    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, sourceLink, topicPractice, wholeCourseTest
+    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, quickPractice, sourceLink, topicPractice, wholeCourseTest
   } from '../../core/d669-content'
   import {
     advanceStudy, masterySummary, mistakeBank, sectionProgress, selectLesson, startStudy, studyFrom, studyQuestion, studyScore, submitAnswer, updateStudy,
@@ -45,7 +45,8 @@
   let previousTopic = $derived(adjacentTopic(study.section, study.lesson, study.topic, -1))
   let nextTopic = $derived(adjacentTopic(study.section, study.lesson, study.topic, 1))
   let practiceMode = $state<'guided' | 'independent'>('guided')
-  let linkedQuestions = $derived(topicPractice(study.section, practiceMode, topic, study.lesson))
+  let linkedQuestions = $derived(topicPractice(study.section, practiceMode, topic, study.lesson, study.attempts))
+  let lastScope = $state<'quick' | 'section' | 'topic'>('section')
   let mistakes = $derived(mistakeBank(study))
   let canStart = $derived(!session || session.index === session.ids.length)
   let modeName = $derived(session?.review?.kind==='final-moon'?'Final Moon Review':session?.mode === 'test' ? 'Whole-course practice test' :
@@ -76,8 +77,9 @@
 
   async function start(mode: StudyMode, scope: 'quick' | 'section' | 'topic' = 'section') {
     if (!canStart) return
-    const pool = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic, study.lesson) : sectionPractice(study.section, mode)
-    const bank = mode !== 'test' && scope === 'quick' ? pool.slice(0, 10) : pool
+    const bank = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic, study.lesson, study.attempts).questions : scope === 'quick' ? quickPractice(study.section, mode, study.lesson, study.attempts) : sectionPractice(study.section, mode, study.attempts)
+    if (!bank.length) return
+    lastScope = scope
     if (await change(state => updateStudy(state, draft => startStudy(draft, mode, bank)), 'session')) {
       await tick()
       anchor?.focus()
@@ -175,7 +177,7 @@
     <nav class="d669-glass d669-controls" aria-label="Topic navigation">
       <button class="portal" disabled={busy || !previousTopic} onclick={() => previousTopic && openLesson(previousTopic.section, previousTopic.lesson, previousTopic.topic)}>← Previous topic</button>
       <button class="portal" disabled={busy || !nextTopic} onclick={() => nextTopic && openLesson(nextTopic.section, nextTopic.lesson, nextTopic.topic)}>Next topic →</button>
-      <button class="portal" disabled={busy || !canStart || !linkedQuestions.length} onclick={() => start(practiceMode, 'topic')}>Practice this topic</button>
+      <button class="portal" disabled={busy || !canStart || !linkedQuestions.questions.length} onclick={() => start(practiceMode, 'topic')}>Practice this topic</button>
       <small>Uses topic questions when available, then related lesson or section questions.</small>
       {#if !linkedQuestions.length}<small>No eligible questions in this section.</small>{/if}
     </nav>
@@ -229,7 +231,7 @@
           <a class="portal" href="#/archive">Export my progress</a>
           <div class="d669-controls">
             <button class="portal" onclick={() => panel = 'lesson'}>Return to lesson</button>
-            {#if !session.review}<button class="portal" disabled={busy} onclick={() => start(session!.mode)}>Try again</button>{/if}
+            {#if !session.review}<button class="portal" disabled={busy} onclick={() => start(session!.mode, lastScope)}>Try again</button>{/if}
           </div>
         {/if}
       </article>
