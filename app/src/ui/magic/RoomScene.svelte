@@ -1,11 +1,13 @@
 <script lang="ts">
+  import VaultPlacement from '../vault/VaultPlacement.svelte'
+  import type {WorkspaceState} from '../../core/workspace'
   import { coverRect, type CoverRect } from './cover-geometry'
   import type {gameGuardian} from '../../core/games/guardian'
   import type {RoomReaction} from './room-reactions'
   import type {Exclusion} from './anchor-layout'
   import AmbientScene from './AmbientScene.svelte'
   import { sceneFor, sceneUrl, type SceneId } from './scene-config'
-  let { room, portrait = false, reaction, guardian }: { room: SceneId; portrait?: boolean; reaction?:RoomReaction; guardian?:ReturnType<typeof gameGuardian> } = $props()
+  let { room, portrait = false, reaction, guardian,vaultState }: { room: SceneId; portrait?: boolean; reaction?:RoomReaction; guardian?:ReturnType<typeof gameGuardian>;vaultState?:WorkspaceState } = $props()
   let scene = $derived(sceneFor(room))
   let image = $state<HTMLImageElement>()
   let cover = $state<CoverRect|null>(null)
@@ -36,6 +38,7 @@
   </picture>{/key}
   <div class="college-scene-light"></div>
   {#if portrait}<AmbientScene {room} {cover} {viewport} {exclusion} {small} {reaction} {guardian}/>{/if}
+  {#if portrait&&room==='sanctuary'&&vaultState}<VaultPlacement state={vaultState} {cover} {viewport} {exclusion}/>{/if}
 </div>
 <style>
   .college-scene{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:#2d2041}

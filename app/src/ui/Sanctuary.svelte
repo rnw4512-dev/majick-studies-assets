@@ -1,4 +1,7 @@
 <script lang="ts">
+ import VaultPanel from './vault/VaultPanel.svelte'
+ import TreasureArt from './vault/TreasureArt.svelte'
+ import {vaultFrom,treasureById,originalColor} from '../core/vault'
  import {emitRoomReaction} from './magic/room-reactions'
  import {tick} from "svelte"
  import {icon,rewardIcons} from './games/game-art'
@@ -13,6 +16,9 @@
  let roster=$derived(Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)))
  let active=$derived(activeGuardian(workspace.state))
  let selected=$derived(roster.find(p=>p.id===active))
+ let v=$derived(vaultFrom(workspace.state))
+ let equipped=$derived(selected?treasureById.get(v.equipped[selected.id]):undefined)
+ let showVault=$state(false)
  let eggFocus=$derived(focusEgg(workspace.state))
  function readableAccent(hex:string){const m=/^#([0-9a-f]{6})$/i.exec(hex);if(!m)return '#ffe0aa';const rgb=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16));const lum=(v:number[])=>v.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);for(let n=0;n<=20;n++){const c=rgb.map(x=>Math.round(x+(255-x)*n/20));if((lum(c)+.05)/(lum([36,72,59])+.05)>=4.5)return '#'+c.map(x=>x.toString(16).padStart(2,'0')).join('')}return '#fff0dc'}
  let affection=$derived(selected?Number(object(object(workspace.state.sanctuary.care)[selected.id]).affection??82):0)
@@ -41,7 +47,7 @@
     {/if}
    {:else}<p>Approved artwork not mapped for this Guardian.</p>{/if}
   </div>
-  <div><h3 style:color={readableAccent(selected.accent)}>{selected.name}</h3>{#if selected.personality}<p>{selected.personality}</p>{/if}<p>{selected.stage??'Saved stage unavailable'} · {selected.bond} bond · {selected.xp} study XP</p>{#if selected.level!==undefined}<p>Level {selected.level} · {selected.level===50?'Maximum level':selected.levelProgress+' / 40 XP toward next level'}</p><progress aria-label="Guardian level progress" max="40" value={selected.levelProgress}></progress>{/if}{#if selected.accessory}<p>Accessory: {selected.accessory}</p>{/if}
+  <div><h3 style:color={readableAccent(selected.accent)}>{selected.name}</h3>{#if selected.personality}<p>{selected.personality}</p>{/if}<p>{selected.stage??'Saved stage unavailable'} · {selected.bond} bond · {selected.xp} study XP</p>{#if selected.level!==undefined}<p>Level {selected.level} · {selected.level===50?'Maximum level':selected.levelProgress+' / 40 XP toward next level'}</p><progress aria-label="Guardian level progress" max="40" value={selected.levelProgress}></progress>{/if}{#if selected.accessory}<p>Accessory: {selected.accessory}</p>{/if}{#if equipped}<div class="vault-chip"><TreasureArt item={equipped} color={v.owned[equipped.id]?.color??originalColor}/><span>Equipped: {equipped.name}</span></div>{/if}
   {#if selected.motion}<div class="care-controls">{#each ['portrait','walk','play','sleep'] as a}<button class="portal" aria-pressed={action===a} onclick={()=>action=a as typeof action}>{a}</button>{/each}</div><small>Approved action artwork previews; no rewards or care needs changed.</small>{/if}
   <div class="affection-row"><label>Affection <progress aria-label="Guardian affection" max="100" value={affection}></progress></label><button class="portal" disabled={busy} onclick={()=>{if(selected)void change(s=>careAffection(s,selected!.id,Date.now())).then(ok=>{if(ok)emitRoomReaction('affection','sanctuary')})}}>Give affection</button></div><small class="affection-note">Affection strengthens bond once per ten minutes; no study XP is awarded.</small>
   <details><summary>Guardian memories ({selected.memories.length})</summary><ul>{#each selected.memories as memory}<li>{String(memory.text??'')}</li>{/each}</ul></details></div>
@@ -70,6 +76,8 @@
  {/if}
 
  {:else}<p>No Guardians in this workspace yet. <a href="#/archive">Bring over your old-app progress in Scholar’s Archive.</a></p>{/if}
+ <button class="portal" aria-expanded={showVault} onclick={()=>showVault=!showVault}>{showVault?'Hide':'Open'} wardrobe & room decorations</button>
+ {#if showVault}<VaultPanel {workspace} {store} {onWorkspace} initial="Wardrobe" compact/>{/if}
  <h2>Celestial incubator</h2>
  {#if hatched}<HatchReveal type={hatched.type} pet={hatched.pet} onClose={()=>hatched=undefined} onRevealed={()=>emitRoomReaction('hatch','sanctuary')}/>{/if}
  <p>Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
@@ -81,4 +89,4 @@
 </section>
 <style>
 .sanctuary-room{padding:1rem;color:#f5e7d2;background:#21162fea;border:1px solid #9c8058;border-radius:16px}.companion-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;padding:1rem;border-radius:12px;background:linear-gradient(#20152f55,#20152fe8)}.guardian-art{display:grid;place-items:center;min-height:180px}.guardian-art img{max-width:100%;max-height:340px;object-fit:contain}.evolution-path{margin:1rem 0;min-width:0;padding:.75rem;border:1px solid #78648b;border-radius:10px}.evolution-path h3,.evolution-path p{margin:.35rem 0;color:#ffe0aa}.evolution-path img{display:block;width:100%;height:auto;object-fit:contain;filter:none}.guardian-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));align-items:start;gap:.6rem;margin:1rem 0}.guardian-card{display:grid;align-content:start;align-self:start;gap:2px;min-width:0}.guardian-select{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-width:0;padding:8px 5px;text-align:center}.guardian-name{max-width:100%;font-size:.95rem;line-height:1.25;overflow-wrap:normal;word-break:normal;hyphens:auto}.guardian-name.long-name{font-size:.83rem}.guardian-select small{font-size:.75rem}.rename-trigger{display:flex;justify-content:center;align-items:center;gap:.3rem;min-height:32px;height:32px;padding:2px 6px;border:1px solid transparent;background:transparent;color:#e9d6f7;font-size:.8rem;border-radius:5px;justify-self:center}.rename-trigger:hover,.rename-trigger[aria-expanded=true]{background:#49335e;border-color:#bca0dc}.rename-panel{display:grid;gap:.55rem;max-width:480px;margin:0 0 1rem;padding:1rem;background:#30203f;color:#fff0dc;border:1px solid #b99bd3;border-radius:10px}.rename-panel h3,.rename-panel p{margin:0}.rename-panel input{width:100%;min-width:0;padding:.6rem;background:#21142e;color:#fff0dc;border:1px solid #c6a6e5;border-radius:6px;font:inherit;color-scheme:dark}.rename-panel input:focus{outline:3px solid #ffdc91;outline-offset:3px}.rename-actions{display:flex;flex-wrap:wrap;gap:.5rem}.rename-panel [role=alert]{color:#ffd1d9}.guardian-roster img{width:80px;height:80px;object-fit:contain}.guardian-roster button[aria-pressed=true],.care-controls button[aria-pressed=true],.egg-record button[aria-pressed=true]{outline:2px solid #e8c27a}.care-controls{display:flex;flex-wrap:wrap;gap:6px}.egg-record{border:1px solid #78648b;border-radius:12px;padding:12px;margin:10px 0}.egg-record progress{width:100%;accent-color:#c2a2ef}.egg-record button{margin-top:8px}details{margin-top:12px}summary{cursor:pointer}@media(max-width:600px){.companion-stage{grid-template-columns:1fr}}
-.affection-row{display:flex;align-items:center;gap:.5rem;margin-top:.6rem}.affection-row label{flex:1;min-width:0}.affection-row progress{display:block;width:100%;accent-color:#d6a4e8}.affection-row button{flex:none;padding:.5rem}.affection-note{display:block;margin:.4rem 0}</style>
+.affection-row{display:flex;align-items:center;gap:.5rem;margin-top:.6rem}.affection-row label{flex:1;min-width:0}.affection-row progress{display:block;width:100%;accent-color:#d6a4e8}.affection-row button{flex:none;padding:.5rem}.affection-note{display:block;margin:.4rem 0}.vault-chip{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:.5rem;border:1px solid #b99a64;padding:.4rem;border-radius:8px}</style>

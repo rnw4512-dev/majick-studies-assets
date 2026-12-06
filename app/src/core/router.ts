@@ -5,7 +5,7 @@ export const rooms = [
   { id: 'trials', name: 'Trial Chamber', description: 'Reasoning challenges and misconception repair.' },
   { id: 'games', name: 'Game Realm', description: 'Interactive academic games and magical adventures.' },
   { id: 'sanctuary', name: 'Celestial Sanctuary', description: 'Guardian care, eggs and your personal magical space.' },
-  { id: 'atelier', name: 'Enchanted Atelier', description: 'Crafting, wardrobe and magical discoveries.' },
+  { id: 'atelier', name: 'Magic Vault & Atelier', description: 'Moon Crystal market, crafting, wardrobe and magical discoveries.' },
   { id: 'journal', name: 'Scholar’s Journal', description: 'Achievements, learning memories and goals.' },
   { id: 'council', name: 'Council Chamber', description: 'IEP collaboration and professional simulations.' },
   { id: 'observatory', name: 'Learning Observatory', description: 'Review progress and identify next learning steps.' },
