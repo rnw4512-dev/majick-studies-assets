@@ -10,7 +10,7 @@ async function read(page:Page):Promise<Workspace>{return page.evaluate(async({db
 function fixture(){const w=newWorkspace(owner,'2026-12-06T00:00:00Z');w.state.guardians.g={type:'luna',displayName:'Velora',bond:17,studyXP:120};w.state.sanctuary.activeGuardianId='g';normalizeGuardianIdentities(w.state);migrateGuardianIdentities(w.state);dedupeGuardianNames(w.state);return w}
 const vaultOf=(w:Workspace)=>w.state.inventory.vaultV1 as {ingredients:Record<string,number>;potions:Record<string,number>}|undefined
 async function open(page:Page,motion:'on'|'reduced'){
- await page.goto('/#/atelier');await setMotion(page,motion)
+ await page.goto('/#/atelier');await page.reload();await setMotion(page,motion)
  await expect(page.getByRole('region',{name:'Potion Workshop'})).toBeVisible()
 }
 async function answer(page:Page,right:boolean){

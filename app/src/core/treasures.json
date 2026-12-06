@@ -1,0 +1,618 @@
+[
+ {
+  "id": "velvet-study-chair",
+  "name": "Velvet Study Chair",
+  "kind": "furniture",
+  "rarity": "enchanted",
+  "collection": "scholar",
+  "art": "assets/rewards/items/velvet-study-chair.webp"
+ },
+ {
+  "id": "constellation-rug",
+  "name": "Constellation Rug",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "scholar",
+  "art": "assets/rewards/items/constellation-rug.webp"
+ },
+ {
+  "id": "moon-phase-wall-hanging",
+  "name": "Moon-Phase Wall Hanging",
+  "kind": "decor",
+  "rarity": "enchanted",
+  "collection": "scholar",
+  "art": "assets/rewards/items/moon-phase-wall-hanging.webp"
+ },
+ {
+  "id": "potion-shelf",
+  "name": "Potion Shelf",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "scholar",
+  "art": "assets/rewards/items/potion-shelf.webp"
+ },
+ {
+  "id": "crystal-lamp",
+  "name": "Crystal Lamp",
+  "kind": "decor",
+  "rarity": "rare",
+  "collection": "scholar",
+  "art": "assets/rewards/items/crystal-lamp.webp"
+ },
+ {
+  "id": "guardian-toy-chest",
+  "name": "Guardian Toy Chest",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "scholar",
+  "art": "assets/rewards/items/guardian-toy-chest.webp"
+ },
+ {
+  "id": "enchanted-fireplace",
+  "name": "Enchanted Fireplace",
+  "kind": "furniture",
+  "rarity": "celestial",
+  "collection": "scholar",
+  "art": "assets/rewards/items/enchanted-fireplace.webp"
+ },
+ {
+  "id": "moonflower-planter",
+  "name": "Moonflower Planter",
+  "kind": "decor",
+  "rarity": "enchanted",
+  "collection": "scholar",
+  "art": "assets/rewards/items/moonflower-planter.webp"
+ },
+ {
+  "id": "canopy-bed-curtains",
+  "name": "Canopy-Bed Curtains",
+  "kind": "decor",
+  "rarity": "rare",
+  "collection": "scholar",
+  "art": "assets/rewards/items/canopy-bed-curtains.webp"
+ },
+ {
+  "id": "memory-moon-brooch",
+  "name": "Memory Moon Brooch",
+  "kind": "accessory",
+  "rarity": "rare",
+  "collection": "scholar",
+  "art": "assets/rewards/items/memory-moon-brooch.webp"
+ },
+ {
+  "id": "scholar-rune-circlet",
+  "name": "Scholar's Rune Circlet",
+  "kind": "accessory",
+  "rarity": "arcane",
+  "collection": "scholar",
+  "art": "assets/rewards/items/scholar-rune-circlet.webp"
+ },
+ {
+  "id": "fortune-seer-monocle",
+  "name": "Fortune-Seer's Monocle",
+  "kind": "accessory",
+  "rarity": "rare",
+  "collection": "scholar",
+  "art": "assets/rewards/items/fortune-seer-monocle.webp"
+ },
+ {
+  "id": "celestial-dice-charm",
+  "name": "Celestial Dice Charm",
+  "kind": "accessory",
+  "rarity": "rare",
+  "collection": "scholar",
+  "art": "assets/rewards/items/celestial-dice-charm.webp"
+ },
+ {
+  "id": "star-cartographer-glasses",
+  "name": "Star Cartographer Glasses",
+  "kind": "accessory",
+  "rarity": "arcane",
+  "collection": "scholar",
+  "art": "assets/rewards/items/star-cartographer-glasses.webp"
+ },
+ {
+  "id": "probability-scholar-cape",
+  "name": "Probability Scholar Cape",
+  "kind": "accessory",
+  "rarity": "celestial",
+  "collection": "scholar",
+  "art": "assets/rewards/items/probability-scholar-cape.webp"
+ },
+ {
+  "id": "aurelia-bunny-ear-reading-chair",
+  "name": "Aurelia’s Bunny-Ear Reading Chair",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/bunny-ear-reading-chair.webp"
+ },
+ {
+  "id": "aurelia-wingback-reading-chaise",
+  "name": "Aurelia’s Wingback Reading Chaise",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/wingback-reading-chaise.webp"
+ },
+ {
+  "id": "aurelia-quilted-ruby-canopy-bed",
+  "name": "Aurelia’s Quilted Ruby Canopy Bed",
+  "kind": "furniture",
+  "rarity": "celestial",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/quilted-ruby-canopy-bed.webp"
+ },
+ {
+  "id": "aurelia-burrow-hammock",
+  "name": "Aurelia’s Burrow Hammock",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/burrow-hammock.webp"
+ },
+ {
+  "id": "aurelia-velvet-footstool",
+  "name": "Aurelia’s Velvet Footstool",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/velvet-footstool.webp"
+ },
+ {
+  "id": "aurelia-scholar-writing-desk",
+  "name": "Aurelia’s Scholar Writing Desk",
+  "kind": "furniture",
+  "rarity": "arcane",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/scholar-writing-desk.webp"
+ },
+ {
+  "id": "aurelia-arched-bookcase",
+  "name": "Aurelia’s Arched Bookcase",
+  "kind": "furniture",
+  "rarity": "enchanted",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/arched-bookcase.webp"
+ },
+ {
+  "id": "aurelia-rose-crystal-lamp",
+  "name": "Aurelia’s Rose Crystal Lamp",
+  "kind": "decor",
+  "rarity": "enchanted",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/rose-crystal-lamp.webp"
+ },
+ {
+  "id": "aurelia-wing-framed-moon-mirror",
+  "name": "Aurelia’s Wing-Framed Moon Mirror",
+  "kind": "decor",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/wing-framed-moon-mirror.webp"
+ },
+ {
+  "id": "aurelia-feather-lantern",
+  "name": "Aurelia’s Feather Lantern",
+  "kind": "decor",
+  "rarity": "arcane",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/feather-lantern.webp"
+ },
+ {
+  "id": "aurelia-flowering-sage-planter",
+  "name": "Aurelia’s Flowering Sage Planter",
+  "kind": "decor",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/flowering-sage-planter.webp"
+ },
+ {
+  "id": "aurelia-feeding-and-water-station",
+  "name": "Aurelia’s Feeding and Water Station",
+  "kind": "decor",
+  "rarity": "enchanted",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/feeding-and-water-station.webp"
+ },
+ {
+  "id": "aurelia-potion-apothecary",
+  "name": "Aurelia’s Potion Apothecary",
+  "kind": "decor",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/potion-apothecary.webp"
+ },
+ {
+  "id": "aurelia-wing-embroidered-rug",
+  "name": "Aurelia’s Wing-Embroidered Rug",
+  "kind": "decor",
+  "rarity": "arcane",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/wing-embroidered-rug.webp"
+ },
+ {
+  "id": "aurelia-rose-tea-table",
+  "name": "Aurelia’s Rose Tea Table",
+  "kind": "toy",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/rose-tea-table.webp"
+ },
+ {
+  "id": "aurelia-feather-play-wand",
+  "name": "Aurelia’s Feather Play Wand",
+  "kind": "toy",
+  "rarity": "enchanted",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/feather-play-wand.webp"
+ },
+ {
+  "id": "aurelia-rune-play-ball",
+  "name": "Aurelia’s Rune Play Ball",
+  "kind": "toy",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/rune-play-ball.webp"
+ },
+ {
+  "id": "aurelia-treat-puzzle-carousel",
+  "name": "Aurelia’s Treat Puzzle Carousel",
+  "kind": "toy",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/treat-puzzle-carousel.webp"
+ },
+ {
+  "id": "aurelia-bunny-toy-trunk",
+  "name": "Aurelia’s Bunny Toy Trunk",
+  "kind": "toy",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/bunny-toy-trunk.webp"
+ },
+ {
+  "id": "aurelia-hopping-stones",
+  "name": "Aurelia’s Hopping Stones",
+  "kind": "toy",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/hopping-stones.webp"
+ },
+ {
+  "id": "aurelia-rose-and-star-mobile",
+  "name": "Aurelia’s Rose and Star Mobile",
+  "kind": "toy",
+  "rarity": "arcane",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/rose-and-star-mobile.webp"
+ },
+ {
+  "id": "aurelia-ruby-rose-circlet",
+  "name": "Aurelia’s Ruby Rose Circlet",
+  "kind": "accessory",
+  "rarity": "celestial",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/ruby-rose-circlet.webp"
+ },
+ {
+  "id": "aurelia-sage-moon-collar",
+  "name": "Aurelia’s Sage Moon Collar",
+  "kind": "accessory",
+  "rarity": "enchanted",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/sage-moon-collar.webp"
+ },
+ {
+  "id": "aurelia-scholar-glasses",
+  "name": "Aurelia’s Scholar Glasses",
+  "kind": "accessory",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/scholar-glasses.webp"
+ },
+ {
+  "id": "aurelia-wing-and-petal-cloak",
+  "name": "Aurelia’s Wing-and-Petal Cloak",
+  "kind": "accessory",
+  "rarity": "celestial",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/wing-and-petal-cloak.webp"
+ },
+ {
+  "id": "aurelia-scholar-satchel",
+  "name": "Aurelia’s Scholar Satchel",
+  "kind": "accessory",
+  "rarity": "rare",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/scholar-satchel.webp"
+ },
+ {
+  "id": "aurelia-rose-heart-arcane-orb",
+  "name": "Aurelia’s Rose-Heart Arcane Orb",
+  "kind": "decor",
+  "rarity": "arcane",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/rose-heart-arcane-orb.webp"
+ },
+ {
+  "id": "aurelia-celestial-rabbit-dream-altar",
+  "name": "Aurelia’s Celestial Rabbit Dream Altar",
+  "kind": "decor",
+  "rarity": "celestial",
+  "collection": "aurelia",
+  "art": "assets/rewards/aurelia/celestial-rabbit-dream-altar.webp"
+ },
+ {
+  "id": "solstice-reading-chaise",
+  "name": "Solstice’s Reading Chaise",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/reading-chaise.webp"
+ },
+ {
+  "id": "solstice-star-pouf",
+  "name": "Solstice’s Star Pouf",
+  "kind": "furniture",
+  "rarity": "enchanted",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/star-pouf.webp"
+ },
+ {
+  "id": "solstice-explorer-telescope",
+  "name": "Solstice’s Explorer Telescope",
+  "kind": "furniture",
+  "rarity": "arcane",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/explorer-telescope.webp"
+ },
+ {
+  "id": "solstice-starlight-hammock",
+  "name": "Solstice’s Starlight Hammock",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/starlight-hammock.webp"
+ },
+ {
+  "id": "solstice-galaxy-vanity",
+  "name": "Solstice’s Galaxy Vanity",
+  "kind": "furniture",
+  "rarity": "arcane",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/galaxy-vanity.webp"
+ },
+ {
+  "id": "solstice-nebula-bowl",
+  "name": "Solstice’s Nebula Bowl",
+  "kind": "decor",
+  "rarity": "arcane",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/nebula-bowl.webp"
+ },
+ {
+  "id": "solstice-solar-orrery",
+  "name": "Solstice’s Solar Orrery",
+  "kind": "toy",
+  "rarity": "celestial",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/solar-orrery.webp"
+ },
+ {
+  "id": "solstice-astronomy-bookshelf",
+  "name": "Solstice’s Astronomy Bookshelf",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/astronomy-bookshelf.webp"
+ },
+ {
+  "id": "solstice-fox-star-den",
+  "name": "Solstice’s Fox Star Den",
+  "kind": "furniture",
+  "rarity": "celestial",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/fox-star-den.webp"
+ },
+ {
+  "id": "solstice-constellation-rug",
+  "name": "Solstice’s Constellation Rug",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/constellation-rug.webp"
+ },
+ {
+  "id": "solstice-exploration-chest",
+  "name": "Solstice’s Exploration Chest",
+  "kind": "toy",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/exploration-chest.webp"
+ },
+ {
+  "id": "solstice-planet-climbing-tower",
+  "name": "Solstice’s Planet Climbing Tower",
+  "kind": "toy",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/planet-climbing-tower.webp"
+ },
+ {
+  "id": "solstice-amber-canopy-bed",
+  "name": "Solstice’s Amber Canopy Bed",
+  "kind": "furniture",
+  "rarity": "celestial",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/amber-canopy-bed.webp"
+ },
+ {
+  "id": "solstice-star-perch-tree",
+  "name": "Solstice’s Star Perch Tree",
+  "kind": "toy",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/star-perch-tree.webp"
+ },
+ {
+  "id": "solstice-moon-writing-desk",
+  "name": "Solstice’s Moon Writing Desk",
+  "kind": "furniture",
+  "rarity": "arcane",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/moon-writing-desk.webp"
+ },
+ {
+  "id": "solstice-fox-ear-reading-chair",
+  "name": "Solstice’s Fox-Ear Reading Chair",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/fox-ear-reading-chair.webp"
+ },
+ {
+  "id": "solstice-crescent-lantern",
+  "name": "Solstice’s Crescent Lantern",
+  "kind": "decor",
+  "rarity": "enchanted",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/crescent-lantern.webp"
+ },
+ {
+  "id": "solstice-astral-doorway",
+  "name": "Solstice’s Astral Doorway",
+  "kind": "decor",
+  "rarity": "arcane",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/astral-doorway.webp"
+ },
+ {
+  "id": "solstice-galaxy-folding-screen",
+  "name": "Solstice’s Galaxy Folding Screen",
+  "kind": "furniture",
+  "rarity": "arcane",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/galaxy-folding-screen.webp"
+ },
+ {
+  "id": "solstice-orbit-play-ball",
+  "name": "Solstice’s Orbit Play Ball",
+  "kind": "toy",
+  "rarity": "enchanted",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/orbit-play-ball.webp"
+ },
+ {
+  "id": "solstice-star-charm-rack",
+  "name": "Solstice’s Star Charm Rack",
+  "kind": "toy",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/star-charm-rack.webp"
+ },
+ {
+  "id": "solstice-solar-circlet",
+  "name": "Solstice’s Solar Circlet",
+  "kind": "accessory",
+  "rarity": "celestial",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/solar-circlet.webp"
+ },
+ {
+  "id": "solstice-moon-collar",
+  "name": "Solstice’s Moon Collar",
+  "kind": "accessory",
+  "rarity": "enchanted",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/moon-collar.webp"
+ },
+ {
+  "id": "solstice-nebula-wand",
+  "name": "Solstice’s Nebula Wand",
+  "kind": "accessory",
+  "rarity": "arcane",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/nebula-wand.webp"
+ },
+ {
+  "id": "solstice-star-glasses",
+  "name": "Solstice’s Star Glasses",
+  "kind": "accessory",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/star-glasses.webp"
+ },
+ {
+  "id": "solstice-orbit-bracelet",
+  "name": "Solstice’s Orbit Bracelet",
+  "kind": "accessory",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/orbit-bracelet.webp"
+ },
+ {
+  "id": "solstice-explorer-satchel",
+  "name": "Solstice’s Explorer Satchel",
+  "kind": "accessory",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/explorer-satchel.webp"
+ },
+ {
+  "id": "solstice-galaxy-cape",
+  "name": "Solstice’s Galaxy Cape",
+  "kind": "accessory",
+  "rarity": "celestial",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/galaxy-cape.webp"
+ },
+ {
+  "id": "solstice-astronomy-book-stack",
+  "name": "Solstice’s Astronomy Book Stack",
+  "kind": "decor",
+  "rarity": "enchanted",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/astronomy-book-stack.webp"
+ },
+ {
+  "id": "solstice-planet-mobile",
+  "name": "Solstice’s Planet Mobile",
+  "kind": "decor",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/planet-mobile.webp"
+ },
+ {
+  "id": "solstice-starlight-tea-table",
+  "name": "Solstice’s Starlight Tea Table",
+  "kind": "furniture",
+  "rarity": "rare",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/starlight-tea-table.webp"
+ },
+ {
+  "id": "solstice-cosmic-orbit-puzzle",
+  "name": "Solstice’s Cosmic Orbit Puzzle",
+  "kind": "toy",
+  "rarity": "arcane",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/cosmic-orbit-puzzle.webp"
+ },
+ {
+  "id": "solstice-sun-globe-lamp",
+  "name": "Solstice’s Sun Globe Lamp",
+  "kind": "decor",
+  "rarity": "arcane",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/sun-globe-lamp.webp"
+ },
+ {
+  "id": "solstice-celestial-fox-gateway",
+  "name": "Solstice’s Celestial Fox Gateway",
+  "kind": "decor",
+  "rarity": "celestial",
+  "collection": "solstice",
+  "art": "assets/rewards/solstice/celestial-fox-gateway.webp"
+ }
+]

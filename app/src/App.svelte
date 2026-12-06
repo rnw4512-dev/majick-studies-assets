@@ -19,7 +19,7 @@
   import GameRealm from './ui/games/GameRealm.svelte'
   import LearningObservatory from './ui/d669/LearningObservatory.svelte'
   import ExamDay from './ui/d669/ExamDay.svelte'
-  import PotionWorkshop from './ui/vault/PotionWorkshop.svelte'
+  import AtelierRoom from './ui/vault/AtelierRoom.svelte'
   import D669Study from './ui/d669/D669Study.svelte'
   import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
   import type { Workspace } from './core/workspace'
@@ -162,7 +162,7 @@
         {:else if current === 'trials'}
           {#if workspace && studyStore}<ExamDay {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Exam Day…</p>{/if}
         {:else if current === 'atelier'}
-          {#if workspace && studyStore}<PotionWorkshop {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Potion Workshop…</p>{/if}
+          {#if workspace && studyStore}<AtelierRoom {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Enchanted Atelier…</p>{/if}
         {:else if studying}
           {#if workspace && studyStore}
             <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={commitWorkspace} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>
