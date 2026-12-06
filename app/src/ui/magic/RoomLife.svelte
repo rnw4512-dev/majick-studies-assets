@@ -7,7 +7,7 @@
  let {room,cover,viewport,exclusion,small,guardian}:{room:SceneId;cover:CoverRect|null;viewport:{width:number;height:number};exclusion:Exclusion|null;small:boolean;guardian?:ReturnType<typeof gameGuardian>}=$props()
  let floating=$derived(floaterLayout(room,cover,viewport,exclusion,small))
  let companion=$derived(guardian?.canon?{file:import.meta.env.BASE_URL+'assets/guardians/'+(guardian.slug?'evolution_stages/'+guardian.canon+'-'+guardian.slug+'.webp':'canon/'+guardian.canon+'-guardian.webp'),hue:guardian.hue}:undefined)
- let props=$derived(propLayout(room,cover,viewport,exclusion,small,companion))
+ let grounded=$derived(propLayout(room,cover,viewport,exclusion,small,companion))
 </script>
 <div class="room-life-layer">
  {#each floating as p (room+p.key)}
@@ -20,7 +20,7 @@
   </span>
   {/if}
  {/each}
- {#each props as p (p.file)}
+ {#each grounded as p (p.file)}
  <div class="room-prop" class:guardian-corner={p.guardian} data-prop={p.guardian?'guardian':p.file} data-x={p.x} data-y={p.y} data-safe={p.safe} style:left={p.px+'px'} style:top={p.py+'px'} style:width={p.width+'px'} style:height={p.height+'px'} style:visibility={p.safe?'visible':'hidden'}>
   <span class="contact-shadow"></span>
   {#if p.file==='fox-star-den.webp'}<span class="den-glow ambient-motion"></span>{/if}

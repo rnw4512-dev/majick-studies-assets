@@ -331,3 +331,5 @@ All ten rooms receive owner-specified Arcade sprite sets, three depth bands and 
 
 ## Room Life v2 checkpoint
 Room-native configuration and grounded Sanctuary corner, approved original props, HorrorPen bubble attribution, recalibrated portal/floor/mushroom effects. All workspace reads only. Bubble resize and browser validation pending. 3B paused.
+
+- Room Life v2 follow-up: corrected Svelte props rune naming collision found by CI #100; updated existing motion and arcade tests for native floaters and added asset hash/budget/anchor unit tests plus desktop and phone screenshot browser tests. Green CI and actual screenshot retention pending.
