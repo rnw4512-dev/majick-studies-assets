@@ -1,8 +1,9 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { CHEST_PRICE, CHEST_WEIGHT, chestOdds, EARN, INGREDIENT_PRICE, TREASURES, buy, crystalBonuses, itemPrice, openChest, placedDecor, potionPrice, readTreasury, toggleAccessory, toggleDecor, wornBy, MAX_DECOR } from '../src/core/treasury'
+import { CHEST_PRICE, CHEST_WEIGHT, chestOdds, EARN, INGREDIENT_PRICE, TREASURES, buy, crystalBonuses, itemPrice, openChest, placedDecor, potionPrice, readTreasury, toggleAccessory, toggleDecor, wornBy, MAX_DECOR,guardianTreasureColor,recolorTreasure,treasureColor } from '../src/core/treasury'
 import { POTIONS, have, ingredientById, localDay, potionCount, readVault, vault, usePotion, luckRemaining } from '../src/core/alchemy'
+import {recolorPixels} from '../src/core/treasure-color'
 import { grantSeal } from '../src/core/games/rewards'
 import { newWorkspace, type WorkspaceState } from '../src/core/workspace'
 
@@ -140,4 +141,20 @@ describe('canonical Luck integration',()=>{
   expect(s.rewards.crystals).toBe(11);expect(luckRemaining(s,'mending')).toBe(0);expect(luckRemaining(s,'fortune')).toBe(0)
   crystalBonuses(s,'e',false,now+86400e3);expect(s.rewards.crystals).toBe(13);expect(s.rewards.xp).toBe(0)
  })
+})
+
+it('persists individual palette snapshots in the existing treasury, preserves purchases and costs nothing',()=>{
+ const s=withGuardians(fresh(100));s.guardians.a={type:'luna',accent:'#b79ad9',hue:0};s.guardians.b={type:'luna',accent:'#8eb7e8',hue:72}
+ buy(s,{kind:'item',id:accessory.id},'buy');toggleAccessory(s,'b',accessory.id)
+ const balance=s.rewards.crystals,guardians=structuredClone(s.guardians),choice=guardianTreasureColor(s,'b')
+ recolorTreasure(s,accessory.id,choice);expect(treasureColor(s,accessory.id)).toEqual(choice);expect(treasureColor(s,accessory.id)).not.toEqual(guardianTreasureColor(s,'a'))
+ expect(treasureColor(JSON.parse(JSON.stringify(s)),accessory.id)).toEqual(choice)
+ expect(wornBy(s,'b')).toEqual([accessory.id]);expect(s.guardians).toEqual(guardians);expect(s.rewards.crystals).toBe(balance)
+ recolorTreasure(s,accessory.id,{mode:'original'});expect(treasureColor(s,accessory.id)).toEqual({mode:'original'})
+ expect(()=>recolorTreasure(s,pieces[0].id,choice)).toThrow()
+})
+it('selectively recolors amber shadows without changing gold highlights, alpha or neutral highlights',()=>{
+ const pixels=new Uint8ClampedArray([147,83,29,255,210,165,70,255,248,248,248,255,0,0,0,0]);const before=[...pixels]
+ recolorPixels(pixels,{mode:'custom',color:'#6199d4'})
+ expect([...pixels.slice(0,3)]).not.toEqual(before.slice(0,3));expect([...pixels.slice(3)]).toEqual(before.slice(3))
 })

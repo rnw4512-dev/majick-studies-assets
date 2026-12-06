@@ -3,6 +3,7 @@
 // Seals (games/rewards.ts), the daily study bonus and mistake repair (crystalBonuses, called from recordStudyAnswer).
 import catalog from './treasures.json' with { type: 'json' }
 import { INGREDIENTS, POTIONS, have, ingredientById, potionById, potionCount, vault, localDay, luckRemaining, consumeLuck, type Rarity } from './alchemy'
+import {guardianPresentation} from './guardian-identity'
 import { object } from './sanctuary'
 import type { JsonObject, WorkspaceState } from './workspace'
 
@@ -24,19 +25,24 @@ export const potionPrice = (id: string) => {
 }
 export const itemPrice = (id: string) => { const t = treasureById.get(id); return t ? ITEM_PRICE[t.rarity] : 0 }
 
-export type Treasury = { schemaVersion: 1; owned: Record<string, true>; wardrobe: Record<string, string[]>; decor: string[]; chestsOpened: number }
-export function readTreasury(state: WorkspaceState): Pick<Treasury, 'owned' | 'wardrobe' | 'decor'> {
+export type TreasureColor={mode:'original'}|{mode:'guardian';guardianId:string;color:string;hue:number}|{mode:'custom';color:string}
+export const ORIGINAL_COLOR:TreasureColor={mode:'original'}
+export const TREASURE_PALETTES={amethyst:'#b79ad9',forest:'#679c76',ruby:'#c45b75',sapphire:'#6199d4',teal:'#56b4b0',amber:'#dba76a',rose:'#e7a9c9',moonlight:'#bbc5e2'} as const
+function validColor(raw:unknown):raw is TreasureColor {if(!raw||typeof raw!=='object')return false;const c=raw as Record<string,unknown>;return c.mode==='original'||((c.mode==='custom'||c.mode==='guardian')&&typeof c.color==='string'&&/^#[0-9a-f]{6}$/i.test(c.color)&&(c.mode==='custom'||(typeof c.guardianId==='string'&&typeof c.hue==='number'&&Number.isFinite(c.hue))))}
+export type Treasury = { schemaVersion: 1; owned: Record<string, true>; wardrobe: Record<string, string[]>; decor: string[]; colors:Record<string,TreasureColor>; chestsOpened: number }
+export function readTreasury(state: WorkspaceState): Pick<Treasury, 'owned' | 'wardrobe' | 'decor' | 'colors'> {
   const raw = object(state.inventory.treasuryV1)
   const wardrobe = object(raw.wardrobe)
   return {
     owned: object(raw.owned) as unknown as Record<string, true>,
     wardrobe: Object.fromEntries(Object.entries(wardrobe).map(([g, ids]) => [g, Array.isArray(ids) ? ids.filter(id => typeof id === 'string') as string[] : []])),
+    colors:Object.fromEntries(Object.entries(object(raw.colors)).filter((entry):entry is [string,TreasureColor]=>validColor(entry[1]))),
     decor: Array.isArray(raw.decor) ? (raw.decor as unknown[]).filter(id => typeof id === 'string') as string[] : [],
   }
 }
 function treasury(state: WorkspaceState): Treasury {
   const r = readTreasury(state)
-  const t: Treasury = { schemaVersion: 1, owned: r.owned, wardrobe: r.wardrobe, decor: r.decor, chestsOpened: Math.max(0, Number(object(state.inventory.treasuryV1).chestsOpened) || 0) }
+  const t: Treasury = { ...object(state.inventory.treasuryV1), schemaVersion: 1, owned: r.owned, wardrobe: r.wardrobe, decor: r.decor, colors:r.colors, chestsOpened: Math.max(0, Number(object(state.inventory.treasuryV1).chestsOpened) || 0) }
   state.inventory.treasuryV1 = t as unknown as JsonObject
   return t
 }
@@ -154,3 +160,16 @@ export function crystalBonuses(state: WorkspaceState, questionId: string, hadEar
   return notes
 }
 export const sellablePotions = () => POTIONS.filter(p => p.active)
+
+export function treasureColor(state:WorkspaceState,id:string):TreasureColor{return readTreasury(state).colors[id]??ORIGINAL_COLOR}
+export function guardianTreasureColor(state:WorkspaceState,id:string):TreasureColor {
+ if(!Object.hasOwn(state.guardians,id))throw Error('Choose an owned Guardian.')
+ const p=guardianPresentation(id,object(state.guardians[id]))
+ return {mode:'guardian',guardianId:id,color:p.accent,hue:p.hue}
+}
+export function recolorTreasure(state:WorkspaceState,id:string,choice:TreasureColor){
+ if(!treasureById.has(id)||!owns(state,id))throw Error('You do not own this treasure.')
+ if(!validColor(choice))throw Error('Invalid treasure palette.')
+ const saved=choice.mode==='guardian'?guardianTreasureColor(state,choice.guardianId):choice.mode==='custom'?{mode:'custom' as const,color:choice.color.toLowerCase()}:ORIGINAL_COLOR
+ treasury(state).colors[id]=saved
+}

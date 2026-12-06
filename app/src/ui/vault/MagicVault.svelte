@@ -1,9 +1,10 @@
 <script lang="ts">
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
- import {TREASURES,treasureById,readTreasury,buy,openChest,chestOdds,itemPrice,potionPrice,INGREDIENT_PRICE,CHEST_PRICE,EARN,sellablePotions,type Purchase,type ChestLoot,type Treasure} from '../../core/treasury'
+ import {TREASURES,treasureById,readTreasury,buy,openChest,chestOdds,itemPrice,potionPrice,INGREDIENT_PRICE,CHEST_PRICE,EARN,sellablePotions,ORIGINAL_COLOR,type Purchase,type ChestLoot,type Treasure} from '../../core/treasury'
  import {INGREDIENTS,ingredientById,readVault,have,potionCount,luckRemaining} from '../../core/alchemy'
  import {icon,rewardIcons} from '../games/game-art'
+ import TreasureArt from './TreasureArt.svelte'
  import BottleSvg from './BottleSvg.svelte'
  let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
  const base=import.meta.env.BASE_URL,art=(p:string)=>base+p
@@ -11,7 +12,7 @@
  let root=$state<HTMLElement>()
  const still=()=>{const s=root?.closest('.school');return !s||s.classList.contains('still')||s.classList.contains('magic-paused')}
  let crystals=$derived(workspace.state.rewards.crystals),chests=$derived(workspace.state.rewards.chests)
- let owned=$derived(readTreasury(workspace.state).owned),v=$derived(readVault(workspace.state))
+ let owned=$derived(readTreasury(workspace.state).owned),colors=$derived(readTreasury(workspace.state).colors),v=$derived(readVault(workspace.state))
  let busy=$state(false),issue=$state(''),notice=$state(''),confirming=$state<string|null>(null),bought=$state<string|null>(null)
  let confirmTimer=0
  async function change(fn:(s:WorkspaceState)=>void){
@@ -70,7 +71,7 @@
    {#each items as t (t.id)}
     {@const price=itemPrice(t.id)}{@const k='item:'+t.id}
     <article class="ware {t.rarity}" class:owned={owned[t.id]} class:sold={bought===k} aria-label={t.name} data-item={t.id}>
-     <div class="ware-art"><img src={art(t.art)} alt="" loading="lazy"/></div>
+     <div class="ware-art"><TreasureArt item={t} color={colors[t.id]??ORIGINAL_COLOR}/></div>
      <h4>{short(t.name)}</h4><small class="rarity {t.rarity}">{t.rarity} · {t.collection}</small>
      {#if owned[t.id]}<span class="have">Owned ✓</span>
      {:else}<button class="portal buy" class:confirm={confirming===k} disabled={busy||crystals<price} onclick={()=>purchase({kind:'item',id:t.id},short(t.name),price)}>{confirming===k?'Confirm '+price+' ✦':crystals<price?'Need '+need(price)+' more':'Buy · '+price+' ✦'}</button>{/if}
