@@ -21,10 +21,10 @@ export function sectionEvidence(study:Study){return sections.map((_,i)=>{const m
 export function improvedSections(study:Study,baseline:ReturnType<typeof sectionEvidence>){
  return sectionEvidence(study).map((after,i)=>({title:sections[i].title,before:baseline[i],after})).filter(({before,after})=>before&&before.attempted>0&&after.attempted>0&&after.correct/after.attempted>before.correct/before.attempted)
 }
-// No guessed dates: if any independent/test attempt lacks a valid timestamp, today's evidence is incomplete.
+// No guessed dates: use only genuinely timestamped independent/test evidence.
 export function fatigueSignal(study:Study,now=new Date()):'rest'|'short'|null{
- const attempts=study.attempts.filter(a=>a.mode!=='guided')
- if(!attempts.length||attempts.some(a=>!a.at||!Number.isFinite(Date.parse(a.at))))return null
+ const attempts=study.attempts.filter(a=>a.mode!=='guided'&&typeof a.at==='string'&&Number.isFinite(Date.parse(a.at)))
+ if(!attempts.length)return null
  const today=attempts.filter(a=>{const d=new Date(a.at!);return d<=now&&d.toDateString()===now.toDateString()}).sort((a,b)=>Date.parse(a.at!)-Date.parse(b.at!))
  if(today.length>=60)return 'rest'
  if(today.length>20){const earlier=today.slice(0,-20),recent=today.slice(-20);const rate=(a:typeof today)=>a.filter(x=>x.correct).length/a.length;if(rate(earlier)-rate(recent)>=.2-1e-10)return 'rest'}

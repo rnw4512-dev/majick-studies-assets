@@ -326,3 +326,5 @@ All ten rooms receive owner-specified Arcade sprite sets, three depth bands and 
 
 ## Part 3A — Exam Day and Final Moon Review (D669 only)
 - Trials now displays read-only readiness, risk sections, missed topics, Guardian encouragement, decision rules and fatigue based only on real timestamps. Existing session and answer transaction reused; optional attempt timestamps recorded only on new answers. Final Moon Review uses 15 unique eligible items and stores starting section evidence in the existing session; completion reports actual improvement and emits the existing Trials reaction. No reward rules changed. 3B and 3C not started. CI and screenshots pending.
+
+- 3A Claude interim follow-up: fatigue uses valid dated independent/test attempts only (legacy undated records are ignored, not backfilled); unassessed priority topic card no longer calls a section weak. Added deterministic selection, fatigue, improvement, timestamp/reward unit tests and 390/1366 browser coverage with screenshot attachments, full review, motion, unfinished-session guard and read-only visit checks. New CI pending.

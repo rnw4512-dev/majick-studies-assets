@@ -38,8 +38,9 @@
   <div class="risk-list">{#each risks as item}<div class="risk-row" data-section={item.index}><div><h4>{item.title}</h4><p>{item.accuracy===null?'Not yet assessed':item.accuracy+'% accuracy'} · {item.coverage}% coverage · {item.missed} missed</p></div><button class="portal" disabled={busy||unfinished||!item.total} onclick={()=>repair(item.index)}>5-minute repair</button></div>{/each}</div>
  </article>
  <article class="d669-glass">
-  <h3>Weakest topics</h3><p>{risks[0].title}</p>
-  {#if topics.length}{#each topics as topic}<div class="risk-row"><div><h4>{topic.title}</h4><p>{topic.missed} missed</p></div><button class="portal" disabled={busy||unfinished} onclick={()=>practice(risks[0].index,topic.lesson,topic.topic)}>Practice this topic</button></div>{/each}{:else}<p>No linked missed topics recorded yet. Build independent evidence with a section repair.</p>{/if}
+  <h3>Weakest topics</h3>
+  {#if risks[0].attempted===0}<p>Weakest topics appear after you answer independent questions.</p>{:else}<p>{risks[0].title}</p>
+  {#if topics.length}{#each topics as topic}<div class="risk-row"><div><h4>{topic.title}</h4><p>{topic.missed} missed</p></div><button class="portal" disabled={busy||unfinished} onclick={()=>practice(risks[0].index,topic.lesson,topic.topic)}>Practice this topic</button></div>{/each}{:else}<p>No linked missed topics recorded yet. Build independent evidence with a section repair.</p>{/if}{/if}
  </article>
  <article class="d669-glass moon-review">
   <h3>☾ Final Moon Review</h3><p>15 independent questions: repair missed evidence first, then unseen questions, then older correct answers. Review your score and section improvement afterward.</p>
