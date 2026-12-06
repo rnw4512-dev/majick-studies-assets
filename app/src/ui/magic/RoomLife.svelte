@@ -6,7 +6,8 @@
  import type {gameGuardian} from '../../core/games/guardian'
  let {room,cover,viewport,exclusion,small,guardian}:{room:SceneId;cover:CoverRect|null;viewport:{width:number;height:number};exclusion:Exclusion|null;small:boolean;guardian?:ReturnType<typeof gameGuardian>}=$props()
  let floating=$derived(floaterLayout(room,cover,viewport,exclusion,small))
- let companion=$derived(guardian?.canon?{file:import.meta.env.BASE_URL+'assets/guardians/'+(guardian.slug?'evolution_stages/'+guardian.canon+'-'+guardian.slug+'.webp':'canon/'+guardian.canon+'-guardian.webp'),hue:guardian.hue}:undefined)
+ const canonCutouts=import.meta.env.VITE_GUARDIAN_CUTOUTS as string[]
+ let companion=$derived(guardian?.canon&&canonCutouts.includes(guardian.canon)?{file:import.meta.env.BASE_URL+'assets/guardians/canon/'+guardian.canon+'-guardian.webp',hue:guardian.hue,w:guardian.stage==='Ascendant'||guardian.stage==='Celestial'?9:guardian.stage==='Guardian'?8:7}:undefined)
  let grounded=$derived(propLayout(room,cover,viewport,exclusion,small,companion))
 </script>
 <div class="room-life-layer">

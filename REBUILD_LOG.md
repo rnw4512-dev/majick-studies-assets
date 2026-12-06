@@ -337,3 +337,5 @@ Room-native configuration and grounded Sanctuary corner, approved original props
 - Claude interim review #101: repositioned Sanctuary den/Guardian/bowl; circular clipped swirl/rune plane scaled by painted aspect ratio; teal opacity .4 and area narrowed. Added four-width placement, active Guardian art/hue, two full room tours with exact saved-record equality, circular rotation bounds, and dedicated screenshot artifact CI. Bubble conversion still pending; no production or workspace code changed.
 
 - CI #102 caught recursive Playwright serialization typing in the test-only workspace fixture; pass JSON strings as in existing Exam Day fixtures. Visual review runner pinned to Ubuntu 24.04 for Playwright 1.56 compatibility. No runtime changes.
+
+- Claude final visual corrections: Sanctuary corner uses only existing transparent canon cutouts, stage adjusts width 7/8/9, feet unchanged; browser alpha test replaces evolution-card expectation. Temporary read-only conversion workflow generates exact 64×64 quality-85 WebP bytes from approved original bubble assets; remove workflow after committing converted blobs.

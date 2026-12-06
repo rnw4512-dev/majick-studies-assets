@@ -20,10 +20,10 @@ export function floaterLayout(room:SceneId,cover:CoverRect|null,viewport:{width:
   return {...f,x,y,size,dx,dy,safe}
  })
 }
-export function propLayout(room:SceneId,cover:CoverRect|null,viewport:{width:number;height:number},exclusion:Exclusion|null,small:boolean,guardian?:{file:string;hue:number}){
+export function propLayout(room:SceneId,cover:CoverRect|null,viewport:{width:number;height:number},exclusion:Exclusion|null,small:boolean,guardian?:{file:string;hue:number;w:number}){
  if(room!=='sanctuary'||!cover)return []
  const source:(Prop & {guardian?:boolean;hue?:number})[]=[...(roomLife[room]?.props??[])]
- if(guardian)source.push({file:guardian.file,x:56,y:80,w:8,ratio:1,guardian:true,hue:guardian.hue})
+ if(guardian)source.push({file:guardian.file,x:56,y:80,w:guardian.w,ratio:1,guardian:true,hue:guardian.hue})
  const placed=source.sort((a,b)=>a.y-b.y).map(p=>{const x=cover.left+cover.width*p.x/100,y=cover.top+cover.height*p.y/100,w=cover.width*p.w/100,h=w/p.ratio;return {...p,px:x,py:y,width:w,height:h,safe:(!p.desktop||!small)&&safeBox(x-w/2,y-h,w,h+w*.07,viewport,exclusion)}})
  if(small)for(let i=0;i<placed.length;i++)for(let j=0;j<i;j++){const a=placed[i],b=placed[j];if(a.safe&&b.safe&&Math.abs(a.px-b.px)<(a.width+b.width)/2*.85&&a.py>b.py-b.height&&b.py>a.py-a.height)a.safe=false}
  return placed
