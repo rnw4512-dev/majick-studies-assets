@@ -19,6 +19,16 @@
  let rest=$derived<Frame>(phase==='low'?'stagger':blink?'idle-blink':'idle')
  let shown=$derived<Frame>(action?frame:rest)
  let timers:ReturnType<typeof setTimeout>[]=[]
+ // Living arena: effects are placed in painting % (gauntlet-arena-v1, 1672x941, object-position center 68%)
+ let box=$state({w:0,h:0})
+ const NW=1672,NH=941,POS_Y=.68
+ let cover=$derived.by(()=>{const {w,h}=box;if(!w||!h)return null;const k=Math.max(w/NW,h/NH),cw=NW*k,ch=NH*k;return {l:(w-cw)/2,t:(h-ch)*POS_Y,cw,ch}})
+ const at=(x:number,y:number)=>cover?{left:cover.l+cover.cw*x/100,top:cover.t+cover.ch*y/100}:null
+ const size=(pw:number)=>cover?cover.cw*pw/100:0
+ const fires=[[41.8,34.6,1],[58.3,34.6,1],[42,49.2,.6],[58,49.2,.6]] as const
+ const crystals=[[8.5,33,5],[31.5,36,3.6],[68.5,36,3.6],[91.5,33,5],[2.6,68,7],[97.4,70,7]] as const
+ const halos=[[8.5,40.5,9],[31.5,40.5,6.2],[68.5,40.5,6.2],[91.5,40.5,9]] as const
+ const motes=[[22,70],[34,82],[47,66],[61,78],[74,69],[86,80],[55,58],[28,60]] as const
  let seen=-1,counter=0
  const later=(ms:number,fn:()=>void)=>{timers.push(setTimeout(fn,ms))}
  function still(){const s=root?.closest('.school');return !s||s.classList.contains('still')||s.classList.contains('magic-paused')||document.hidden}
@@ -47,14 +57,25 @@
   if(ok)strike();else counterAttack()
  })
  onMount(()=>{
+  const ro=new ResizeObserver(()=>{if(root)box={w:root.clientWidth,h:root.clientHeight}});if(root)ro.observe(root)
   for(const f of frames){const i=new Image();i.src=base+f+'.webp'}
   if(answered===0&&!still())play([['walk-a',180],['walk-b',180],['walk-a',180],['walk-b',180],['walk-a',180],['walk-b',180],['idle',1]],'enter')
   const tick=setInterval(()=>{if(!action&&phase!=='low'&&!still()){blink=true;setTimeout(()=>blink=false,160)}},3600)
-  return()=>{clear();clearInterval(tick)}
+  return()=>{clear();clearInterval(tick);ro.disconnect()}
  })
 </script>
 <div class="battle-stage boss-arena" class:mid={phase==='mid'} class:low={phase==='low'} class:defeated={phase==='defeated'} class:entering={action==='enter'} bind:this={root} aria-hidden="true">
  {#if art}<picture class="arena-bg"><source media="(max-width: 820px)" srcset={art.compact}/><img src={art.full} alt=""/></picture>{/if}
+ {#if cover}<div class="arena-life">
+  <span class="floor-ring" class:flare={phase==='defeated'} style:left={at(50,73)!.left+'px'} style:top={at(50,73)!.top+'px'} style:width={size(84)+'px'} style:--squash={(cover.ch*.33)/size(84)}><i></i><b></b></span>
+  <span class="floor-ring inner" style:left={at(50,63)!.left+'px'} style:top={at(50,63)!.top+'px'} style:width={size(32)+'px'} style:--squash={(cover.ch*.13)/size(32)}><i></i></span>
+  {#each halos as [x,y,w],i}<span class="halo" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(w)+'px'} style:--squash={.32} style:--d={(i*.9)+'s'}><i></i></span>{/each}
+  {#each crystals as [x,y,w],i}<span class="crystal-glow" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(w)+'px'} style:height={size(w)*1.6+'px'} style:--d={(-i*.7)+'s'}></span>{/each}
+  {#each fires as [x,y,k],i}<span class="fire" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(3.2*k)+'px'} style:--d={(-i*.37)+'s'}>
+   <i class="flame"></i>{#each [0,1,2] as e}<i class="ember" style:--e={e}></i>{/each}{#if k===1}{#each [0,1] as m}<i class="smoke" style:--e={m}></i>{/each}{/if}
+  </span>{/each}
+  {#each motes as [x,y],i}<span class="mote" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:--d={(-i*1.3)+'s'} style:--dx={(i%2?-1:1)*(10+i*2)+'px'}></span>{/each}
+ </div>{/if}
  <div class="boss-plate"><strong>Professor Grivven</strong><small>The Arcane Provost</small><span class="hp"><span style:width={ward+'%'}></span></span></div>
  <div class="hero" class:lunge={action==='hit'} class:shielded={action==='cast'}>
   {#if guardian?.canon}<img class="hero-art" alt="" src={import.meta.env.BASE_URL+'assets/guardians/canon/'+guardian.canon+'-guardian.webp'} style:filter={'hue-rotate('+guardian.hue+'deg)'}/>{:else}<span class="battle-star">✧</span>{/if}
@@ -97,6 +118,30 @@
 .defeat-burst{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;color:#fff1c4;text-shadow:0 0 20px #ffd36b;animation:defeat-burst 1.2s ease-out forwards;pointer-events:none}
 .victory{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);margin:0;padding:.35rem .8rem;border-radius:8px;background:#1d1030dd;border:1px solid #f2cf7e;color:#ffe7a6;font:700 1rem Georgia,serif;white-space:nowrap}
 .battle-star{font-size:2rem;color:#f4d797}
+.arena-life{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen}
+.arena-life>span{position:absolute;transform:translate(-50%,-50%)}
+.floor-ring{aspect-ratio:1;transform:translate(-50%,-50%) scaleY(var(--squash))!important}
+.floor-ring i,.floor-ring b,.halo i{position:absolute;inset:0;border-radius:50%}
+.floor-ring i{background:repeating-conic-gradient(#d9a8ff 0 1.6deg,transparent 1.6deg 10deg);mask:radial-gradient(circle,transparent 60%,#000 63%,#000 67%,transparent 70%);opacity:.32;animation:ring-spin 60s linear infinite}
+.floor-ring b{background:conic-gradient(from 0deg,transparent 0 70%,#fff0c4 85%,transparent 100%);mask:radial-gradient(circle,transparent 66%,#000 69%,#000 72%,transparent 75%);opacity:.7;animation:ring-spin 9s linear infinite reverse}
+.floor-ring.inner i{background:conic-gradient(from 0deg,transparent 0 60%,#ffd27a 80%,transparent 100%);mask:radial-gradient(circle,transparent 58%,#000 64%,#000 70%,transparent 76%);opacity:.75;animation:ring-spin 7s linear infinite}
+.floor-ring{animation:ring-pulse 5s ease-in-out infinite}
+.floor-ring.flare{filter:brightness(1.9) drop-shadow(0 0 12px #ffd27a)}
+.halo{aspect-ratio:1;transform:translate(-50%,-50%) scaleY(var(--squash))!important}
+.halo i{background:conic-gradient(from 0deg,transparent 0 55%,#ffe3a1 75%,transparent 95%);mask:radial-gradient(circle,transparent 62%,#000 66%,#000 71%,transparent 75%);animation:ring-spin 3.6s linear var(--d) infinite}
+.crystal-glow{border-radius:50%;background:radial-gradient(ellipse,#c58bff88,#9b5cff33 45%,transparent 70%);animation:crystal-breathe 4.5s ease-in-out var(--d) infinite}
+.fire{aspect-ratio:1}
+.fire .flame{position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 12%,#ffb347aa 30%,#ff7a2a44 50%,transparent 70%);animation:fire-flicker 1.6s ease-in-out var(--d) infinite}
+.fire .ember{position:absolute;left:calc(35% + var(--e)*12%);top:20%;width:3px;height:3px;border-radius:50%;background:#ffcf6b;box-shadow:0 0 5px #ff9a3d;animation:ember-up calc(2.2s + var(--e)*.6s) ease-out calc(var(--e)*-.8s) infinite}
+.fire .smoke{position:absolute;left:10%;top:-40%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e2d4ff5c,transparent 70%);animation:smoke-up calc(5s + var(--e)*1.5s) ease-out calc(var(--e)*-2.5s) infinite;mix-blend-mode:normal}
+.mote{width:4px;height:4px;border-radius:50%;background:#f3dcff;box-shadow:0 0 6px #c58bff;animation:mote-drift 7s ease-in-out var(--d) infinite}
+@keyframes ring-spin{to{transform:rotate(360deg)}}
+@keyframes ring-pulse{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes crystal-breathe{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes fire-flicker{0%,100%{opacity:.85;transform:scale(1,1)}25%{opacity:1;transform:scale(1.08,.94)}55%{opacity:.7;transform:scale(.94,1.1)}80%{opacity:.95;transform:scale(1.04,1)}}
+@keyframes ember-up{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(8px,-46px);opacity:0}}
+@keyframes smoke-up{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:.8}100%{transform:translate(-6px,-60px) scale(1.8);opacity:0}}
+@keyframes mote-drift{0%,100%{transform:translate(-50%,-50%);opacity:.2}50%{transform:translate(calc(-50% + var(--dx)),calc(-50% - 14px));opacity:.95}}
 @keyframes boss-enter{from{transform:translateX(40%);opacity:.2}to{transform:none;opacity:1}}
 @keyframes hero-lunge{40%{transform:translateX(22%) translateY(-4%)}100%{transform:none}}
 @keyframes boss-shake{0%,100%{transform:none}20%{transform:translateX(5%)}45%{transform:translateX(-3%)}70%{transform:translateX(2%)}}
@@ -107,5 +152,5 @@
 @keyframes defeat-burst{0%{opacity:0;transform:scale(.4)}40%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
 @media(max-width:700px){.boss-plate{font-size:.72rem;width:48%;padding:.2rem .4rem}.hero{height:50%}}
 :global(.school.still) .boss-arena *,:global(.school.magic-paused) .boss-arena *,:global(.school.still) .boss-arena,:global(.school.magic-paused) .boss-arena{animation:none!important;transition:none!important}
-:global(.school.still) .boss-arena .shot,:global(.school.still) .boss-arena .damage,:global(.school.still) .boss-arena .defeat-burst{display:none}
+:global(.school.still) .boss-arena .ember,:global(.school.still) .boss-arena .smoke,:global(.school.still) .boss-arena .mote,:global(.school.still) .boss-arena .shot,:global(.school.still) .boss-arena .damage,:global(.school.still) .boss-arena .defeat-burst{display:none}
 </style>
