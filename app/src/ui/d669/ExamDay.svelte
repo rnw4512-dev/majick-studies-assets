@@ -1,0 +1,54 @@
+<script lang="ts">
+ import type {Workspace,WorkspaceState} from '../../core/workspace'
+ import type {LocalWorkspaceStore} from '../../core/local-workspace'
+ import {studyFrom,updateStudy,startStudy,selectLesson} from '../../core/d669-study'
+ import {targetedBank,missedTopics} from '../../core/d669-observatory'
+ import {riskSections,finalMoonBank,sectionEvidence,fatigueSignal} from '../../core/d669-exam'
+ import {sections,topicPractice,wholeCourseTest} from '../../core/d669-content'
+ import {gameGuardian} from '../../core/games/guardian'
+ import GameBanner from '../games/GameBanner.svelte'
+ import './d669.css'
+ let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
+ let study=$derived(studyFrom(workspace.state.progress))
+ let risks=$derived(riskSections(study))
+ let topics=$derived(missedTopics(study,risks[0].index).slice(0,3))
+ let fatigue=$derived(fatigueSignal(study))
+ let guardian=$derived(gameGuardian(workspace.state))
+ let unfinished=$derived(!!study.session&&study.session.index<study.session.ids.length)
+ let busy=$state(false),issue=$state('')
+ async function launch(edit:(s:WorkspaceState)=>void){if(busy||unfinished)return;busy=true;issue='';try{onWorkspace(await store.update(workspace.localRevision,s=>{const current=studyFrom(s.progress);if(current.session&&current.session.index<current.session.ids.length)throw Error('Resume your saved session first.');edit(s)}));location.hash='#/study'}catch{issue='Could not start practice. Your saved checkpoint is protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
+ function repair(i:number){void launch(s=>updateStudy(s,d=>{selectLesson(d,i,0,0);startStudy(d,'independent',targetedBank(d,i,5))}))}
+ function practice(i:number,li:number,ti:number){void launch(s=>updateStudy(s,d=>{selectLesson(d,i,li,ti);startStudy(d,'independent',topicPractice(i,'independent',sections[i].lessons[li].sublessons?.[ti],li))}))}
+ function moon(){void launch(s=>updateStudy(s,d=>{const baseline=sectionEvidence(d),bank=finalMoonBank(d,d.attempts.length);if(bank.length!==15)throw Error('Review unavailable');startStudy(d,'independent',bank);d.session!.review={kind:'final-moon',baseline}}))}
+ function test(){void launch(s=>updateStudy(s,d=>startStudy(d,'test',wholeCourseTest(d.attempts))))}
+</script>
+<section class="d669-course exam-day" aria-label="D669 Exam Day">
+ <article class="d669-glass">
+  <GameBanner game="exam-day" label="Exam Day · Final Moon Review"/>
+  <p class="exam-eyebrow">D669 · Early Literacy Methods</p>
+  <h2>Exam Day</h2>
+  <p>Practice evidence only — not an official WGU score or passing prediction.</p>
+  {#if guardian}<div class="exam-companion">{#if guardian.canon}<img alt="" src={import.meta.env.BASE_URL+'assets/guardians/'+(guardian.slug?'evolution_stages/'+guardian.canon+'-'+guardian.slug+'.webp':'canon/'+guardian.canon+'-guardian.webp')} style:filter={'hue-rotate('+guardian.hue+'deg)'}/>{/if}<p><strong>{guardian.name}</strong> · {guardian.lines.correct}</p></div>{/if}
+  {#if fatigue}<p role="status" class="fatigue">{fatigue==='rest'?'Fatigue signal: rest before another full test.':'Keep sessions short and finite.'}</p>{/if}
+  {#if unfinished}<p>Resume your unfinished saved session before starting another.</p><a class="portal" href="#/study">Resume saved session</a>{/if}
+  {#if issue}<p role="alert">{issue}</p>{/if}
+ </article>
+ <article class="d669-glass">
+  <h3>Highest-risk sections</h3>
+  <div class="risk-list">{#each risks as item}<div class="risk-row" data-section={item.index}><div><h4>{item.title}</h4><p>{item.accuracy===null?'Not yet assessed':item.accuracy+'% accuracy'} · {item.coverage}% coverage · {item.missed} missed</p></div><button class="portal" disabled={busy||unfinished||!item.total} onclick={()=>repair(item.index)}>5-minute repair</button></div>{/each}</div>
+ </article>
+ <article class="d669-glass">
+  <h3>Weakest topics</h3>
+  {#if risks[0].attempted===0}<p>Weakest topics appear after you answer independent questions.</p>{:else}<p>{risks[0].title}</p>
+  {#if topics.length}{#each topics as topic}<div class="risk-row"><div><h4>{topic.title}</h4><p>{topic.missed} missed</p></div><button class="portal" disabled={busy||unfinished} onclick={()=>practice(risks[0].index,topic.lesson,topic.topic)}>Practice this topic</button></div>{/each}{:else}<p>No linked missed topics recorded yet. Build independent evidence with a section repair.</p>{/if}{/if}
+ </article>
+ <article class="d669-glass moon-review">
+  <h3>☾ Final Moon Review</h3><p>15 independent questions: repair missed evidence first, then unseen questions, then older correct answers. Review your score and section improvement afterward.</p>
+  <button class="portal" disabled={busy||unfinished} onclick={moon}>Begin Final Moon Review</button>
+ </article>
+ <article class="d669-glass"><h3>Five decision rules</h3><ol><li>Read the stem before choosing an answer.</li><li>Find the clue that controls the decision.</li><li>Eliminate true statements that do not answer the question.</li><li>Choose the response that fits the exact decision being asked.</li><li>Change an answer only when you can identify a reason in the stem.</li></ol></article>
+ <article class="d669-glass"><h3>Whole-course rehearsal</h3><p>Use the existing 50-question practice test when you have enough time and energy.</p><button class="portal" disabled={busy||unfinished} onclick={test}>Take the 50-question practice test</button></article>
+</section>
+<style>
+.exam-day{min-width:0}.exam-day article{min-width:0}.exam-eyebrow{font-size:.8rem;letter-spacing:.08em;color:#e7c78b;text-transform:uppercase}.exam-day h2{color:#ffe1a2;margin:.2rem 0}.risk-list{display:grid;gap:.6rem}.risk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;border:1px solid #937ca9;background:#21162f;border-radius:9px;padding:.75rem;margin:.35rem 0}.risk-row>div{flex:1 1 14rem;min-width:0}.risk-row h4,.risk-row p{margin:.2rem 0}.risk-row h4{color:#ffe1a2}.exam-day .portal{max-width:100%;min-height:44px;white-space:normal}.exam-companion{display:flex;align-items:center;gap:.6rem;background:#21162f;border-radius:9px;padding:.5rem}.exam-companion img{width:56px;height:56px;object-fit:contain}.fatigue{border-left:3px solid #d9ba81;padding:.5rem}.moon-review{background:linear-gradient(135deg,#392650,#21162f)}.exam-day li{margin:.5rem 0}
+</style>
