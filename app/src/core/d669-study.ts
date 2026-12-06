@@ -3,6 +3,7 @@ import type { OracleState } from './d669-oracle'
 import { growFromStudy, growFromEffort } from './sanctuary'
 import { assessmentEligible, questions, sections, type D669Question } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
+import { applyGrowthPotions } from './alchemy'
 
 export type StudyMode = 'guided' | 'independent' | 'test'
 type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode; at?:string }
@@ -62,6 +63,7 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
       state.rewards.xp += 10
       state.rewards.crystals += 1
       growFromStudy(state, (question.difficulty ?? 3) >= 4)
+      if (mode === 'independent' || mode === 'test') { const growth = Array.isArray(state.sanctuary.lastStudyGrowth) ? state.sanctuary.lastStudyGrowth as string[] : []; applyGrowthPotions(state, growth); state.sanctuary.lastStudyGrowth = growth }
     } else if (!correct && mode !== 'guided' && assessmentEligible(question) && !previouslyAttempted && !state.rewards.receipts[receipt] && !state.rewards.receipts['d669:first-effort:'+question.id]) {
       // Only the first independent encounter can grant consolation growth. Never replay imported history.
       state.rewards.receipts['d669:first-effort:'+question.id] = true
