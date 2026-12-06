@@ -7,6 +7,7 @@
  import {resolveGuardianType,renameGuardian} from '../core/guardian-identity'
  import type { Workspace, WorkspaceState } from '../core/workspace'
  import type { LocalWorkspaceStore } from '../core/local-workspace'
+ import { activeAura } from '../core/alchemy'
  import { activeGuardian, focusEgg, guardianView, object, selectGuardian, selectEgg, eggReady, hatchGuardian, careAffection } from '../core/sanctuary'
  let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
  const base=import.meta.env.BASE_URL+'assets/guardians/'
@@ -14,6 +15,8 @@
  let active=$derived(activeGuardian(workspace.state))
  let selected=$derived(roster.find(p=>p.id===active))
  let eggFocus=$derived(focusEgg(workspace.state))
+ let aura=$derived(selected?activeAura(workspace.state,selected.id,Date.now()):undefined)
+ const glow=(hue:number)=>'hue-rotate('+hue+'deg)'+(aura?' drop-shadow(0 0 14px '+aura.color+') drop-shadow(0 0 5px '+aura.color+')':'')
  function readableAccent(hex:string){const m=/^#([0-9a-f]{6})$/i.exec(hex);if(!m)return '#ffe0aa';const rgb=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16));const lum=(v:number[])=>v.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);for(let n=0;n<=20;n++){const c=rgb.map(x=>Math.round(x+(255-x)*n/20));if((lum(c)+.05)/(lum([36,72,59])+.05)>=4.5)return '#'+c.map(x=>x.toString(16).padStart(2,'0')).join('')}return '#fff0dc'}
  let affection=$derived(selected?Number(object(object(workspace.state.sanctuary.care)[selected.id]).affection??82):0)
  let action=$state<'portrait'|'walk'|'play'|'sleep'>('portrait')
@@ -35,9 +38,9 @@
   <div class="guardian-art">
    {#if selected.canon}
     {#if selected.motion&&action!=='portrait'}
-     <img style:filter={'hue-rotate('+selected.hue+'deg)'} src={base+'motion/'+selected.canon+'/'+selected.slug+'/'+action+'.webp'} alt={selected.name+' — '+action}/>
+     <img data-aura={aura?.color} style:filter={glow(selected.hue)} src={base+'motion/'+selected.canon+'/'+selected.slug+'/'+action+'.webp'} alt={selected.name+' — '+action}/>
     {:else}
-     <img style:filter={'hue-rotate('+selected.hue+'deg)'} src={base+('canon/'+selected.canon+'-guardian.webp')} alt={selected.name+' — '+(selected.stage??'canonical portrait')}/>
+     <img data-aura={aura?.color} style:filter={glow(selected.hue)} src={base+('canon/'+selected.canon+'-guardian.webp')} alt={selected.name+' — '+(selected.stage??'canonical portrait')}/>
     {/if}
    {:else}<p>Approved artwork not mapped for this Guardian.</p>{/if}
   </div>
