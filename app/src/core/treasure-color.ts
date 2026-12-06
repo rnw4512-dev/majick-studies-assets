@@ -20,8 +20,11 @@ export function recolorPixels(data:Uint8ClampedArray,choice:ColorChoice):void{
  for(let i=0;i<data.length;i+=4){
   if(!data[i+3])continue
   const [h,s,l]=hsl(data[i],data[i+1],data[i+2])
-  if(s<.18||l<.10||l>.90||(h>=30&&h<=58))continue
-  const strength=clamp((s-.18)/.28)*clamp((l-.10)/.15)*clamp((.90-l)/.14)
+  // Bright gold highlights stay original; lower-luminance amber textile can be remapped.
+  const gold=h>=30&&h<=58&&l>=.50
+  if(s<.18||l<.10||l>.90||gold)continue
+  const warm=h>=25&&h<=65?clamp((.50-l)/.22):1
+  const strength=warm*clamp((s-.18)/.28)*clamp((l-.10)/.15)*clamp((.90-l)/.14)
   const [r,g,b]=rgb(hue,clamp(s*.65+sat*.35),l)
   data[i]=Math.round(data[i]+(r-data[i])*strength);data[i+1]=Math.round(data[i+1]+(g-data[i+1])*strength);data[i+2]=Math.round(data[i+2]+(b-data[i+2])*strength)
  }

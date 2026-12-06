@@ -355,3 +355,9 @@ Inspected all 31 approved question tag assignments against actual topic text; no
 
 ## Guardian art display repair (after D669 release)
 Copied ten exact locked evolution banners; provenance SHA256 recorded. Replaced cropped opaque stage-card creature references with existing canon cutouts in hatch, Sanctuary, GameCard, Exam Day, Oracle and Study. Added native stage text and untinted species reference banner. No progression, identity, reward or persistence logic changed. Retained all original stage cards and protected motion previews.
+
+## Vault A — universal treasures (development branch)
+
+- Exact 80 approved asset copies, universal compatibility, saved original/Guardian/custom palettes, atomic purchase, equipment and placement; marketplace and Sanctuary controls.
+- Added selective chroma recoloring and 390/1366 browser screenshot tests. Gold protection is a luminance/hue heuristic, not a hand-authored material mask; visual inspection required before approval.
+- Branch based on 0299fa1; Claude's Potion Workshop is being developed separately. Reconcile Atelier entry point and integrate ingredient market, Luck effects and earning receipts only after Workshop baseline is approved.
