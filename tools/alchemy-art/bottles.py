@@ -1,10 +1,12 @@
 """Empty magical potion bottles with a fillable liquid layer.
 
-Each SVG has <g class="potion-liquid"> clipped to the glass interior. When the SVG is inlined in the app,
+Each SVG has <g class="potion-liquid"> clipped to the glass interior, with a rolling wave surface, a slosh and rising bubbles. When the SVG is inlined in the app,
 set CSS custom properties on the <svg> (or an ancestor):
   --potion-color : liquid colour (default lavender)
   --potion-level : 0 (empty) .. 1 (full); default 0, so the file renders EMPTY when used as an <img>.
+  --potion-motion: running | paused (default paused) — set running while mixing/pouring for the wave, slosh and bubbles.
 The liquid group translates down by (1 - level) * fill height, so level can be animated with a CSS transition.
+Motion also stops under prefers-reduced-motion; the app must also set --potion-motion: paused under .school.still.
 """
 import math
 from common import *
@@ -12,14 +14,29 @@ from common import *
 GLASS_FILL = 'rgba(214,228,255,.13)'
 GLASS_EDGE = '#efe6ff'
 
+# Motion is OFF unless the host sets --potion-motion: running (e.g. while mixing/bottling).
+MOTION_CSS = '''<style>
+.potion-wave{animation:potion-wave 2.2s linear infinite;animation-play-state:var(--potion-motion,paused)}
+.potion-slosh{animation:potion-slosh 2.8s ease-in-out infinite;animation-play-state:var(--potion-motion,paused)}
+.potion-bubble{animation:potion-bubble 2.6s ease-in infinite;animation-play-state:var(--potion-motion,paused)}
+@keyframes potion-wave{from{transform:translateX(0)}to{transform:translateX(-64px)}}
+@keyframes potion-slosh{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes potion-bubble{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-BUBBLE_RISEpx);opacity:0}}
+@media (prefers-reduced-motion:reduce){.potion-wave,.potion-slosh,.potion-bubble{animation:none}}
+</style>'''
+
 
 def bottle(body, top, bottom, neck='', stopper='', extra='', defs=''):
     H = bottom - top
+    wave = 'q16 -7 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0'
+    bub = ''.join(f'<circle class="potion-bubble" cx="{x}" cy="{bottom-10}" r="{r}" fill="#ffffff" opacity="0" style="animation-delay:{dl}s"/>'
+                  for x, r, dl in [(112, 3, 0), (130, 2.2, .9), (146, 2.8, 1.7), (122, 1.8, 2.4)])
     liquid = (f'<g clip-path="url(#inside)"><g class="potion-liquid" style="transform:translateY(calc((1 - var(--potion-level, 0)) * {H + 14}px));transition:transform 1.2s ease">'
-              f'<path d="M0 {top+6} q16 -7 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V256 H0Z" fill="var(--potion-color, #c39bff)" opacity=".88"/>'
-              f'<path d="M0 {top+6} q16 -7 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" fill="none"/>'
-              f'</g></g>')
-    d = f'<clipPath id="inside"><path d="{body}"/></clipPath>' + defs + \
+              f'<g class="potion-slosh" style="transform-origin:128px {bottom}px"><g class="potion-wave">'
+              f'<path d="M-64 {top+6} {wave} V300 H-64Z" fill="var(--potion-color, #c39bff)" opacity=".88"/>'
+              f'<path d="M-64 {top+6} {wave}" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" fill="none"/>'
+              f'</g>{bub}</g></g></g>')
+    d = f'<clipPath id="inside"><path d="{body}"/></clipPath>' + defs + MOTION_CSS.replace('BUBBLE_RISE', str(round(H*0.55))) + \
         radial('glassshine', [(0, 'rgba(255,255,255,.35)'), (1, 'rgba(255,255,255,0)')], cx='32%', cy='30%', r='60%') + \
         linear('cork', [(0, '#e7b98a'), (1, '#8a5a34')])
     out = shadow(rx=60, op=.3) + liquid + \

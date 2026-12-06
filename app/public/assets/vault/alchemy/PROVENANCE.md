@@ -15,7 +15,9 @@ Bottle liquid: each bottle has <g class="potion-liquid"> clipped to the glass in
 - When the SVG is used inline, set CSS custom properties on the <svg> or an ancestor:
   - --potion-color: the liquid colour;
   - --potion-level: 0 (empty) to 1 (full). Animatable: it has a 1.2s transform transition.
-- As a plain <img>, the variables are unset, so the bottle renders empty.
+  - --potion-motion: running | paused (default paused). Set it to running while mixing or pouring to get the rolling wave surface, the slosh and rising bubbles.
+- As a plain <img>, the variables are unset, so the bottle renders empty and still.
+- Motion also stops under prefers-reduced-motion. The app must additionally set --potion-motion: paused under .school.still / .magic-paused.
 - Note: every bottle uses the ids "inside" and "glassshine". If more than one bottle is inlined on the same page, prefix the ids per instance.
 
 Repository locations:
