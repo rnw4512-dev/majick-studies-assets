@@ -1,3 +1,4 @@
+import {earnSealCrystals} from '../vault'
 import {object} from '../sanctuary'
 import type {WorkspaceState} from '../workspace'
 // Central game reward policy. Academic XP/crystals and growth remain owned by recordStudyAnswer.
@@ -13,7 +14,7 @@ export function grantSeal(state:WorkspaceState,id:string,correct:number,total:nu
  if(!isRewardGame(id)||!Number.isInteger(correct)||!Number.isInteger(total)||total<1||correct<0||correct>total||correct*100<total*GAME_REWARDS.sealThreshold)return false
  const receipt='game:seal:'+id
  if(state.rewards.receipts[receipt])return false
- state.rewards.receipts[receipt]=true;state.rewards.xp+=GAME_REWARDS.sealXp
+ state.rewards.receipts[receipt]=true;state.rewards.xp+=GAME_REWARDS.sealXp;earnSealCrystals(state,id)
  collectible(state,receipt,id.replaceAll('-',' ')+' Realm Seal','seal')
  collectible(state,'game:flourish:'+id,id.replaceAll('-',' ')+' aura','flourish')
  return true

@@ -68,9 +68,9 @@ export const POTIONS: Potion[] = [
   P('affection-philter', 'Affection Philter', 'care', { 'twilight-rose': 1, 'moon-lily': 1 }, 'heart-bottle', '#ff6f9a', 'Your next "Give affection" today gives double bond.', false, later.sanctuary),
   P('moonmilk-elixir', 'Moonmilk Elixir', 'egg', { moonpetal: 2, 'frost-diamond': 1 }, 'round-flask', '#f4f1ff', '+3 moonlight to your focused egg (once per day, never past its goal).'),
   P('nest-warmth', 'Nest Warmth', 'egg', { 'ember-vine': 1, 'coral-fungus': 1 }, 'erlenmeyer-flask', '#ffb07a', 'Your next 3 first-time correct independent answers give +1 extra moonlight.'),
-  P('wishclover-brew', 'Wishclover Brew', 'luck', { starbloom: 1, 'coral-fungus': 1, 'sunstone-dust': 1 }, 'hourglass-bottle', '#7fdc6b', 'Next treasure chest: arcane and celestial odds doubled.', false, later.vault),
-  P('mending-draught', 'Mending Draught', 'luck', { 'frost-mint': 1, 'crystal-gill': 1 }, 'wax-ampoule', '#c45cff', 'Your next 3 mistake-repair crystals give +1 extra.', false, later.vault),
-  P('fortune-philter', 'Fortune Philter', 'luck', { 'sun-thistle': 1, 'sunstone-chunk': 1 }, 'round-flask', '#ffe066', 'Your next daily study bonus is doubled.', false, later.vault),
+  P('wishclover-brew', 'Wishclover Brew', 'luck', { starbloom: 1, 'coral-fungus': 1, 'sunstone-dust': 1 }, 'hourglass-bottle', '#7fdc6b', 'Next treasure chest: arcane and celestial odds doubled.', true),
+  P('mending-draught', 'Mending Draught', 'luck', { 'frost-mint': 1, 'crystal-gill': 1 }, 'wax-ampoule', '#c45cff', 'Your next 3 mistake-repair crystals give +1 extra.', true),
+  P('fortune-philter', 'Fortune Philter', 'luck', { 'sun-thistle': 1, 'sunstone-chunk': 1 }, 'round-flask', '#ffe066', 'Your next daily study bonus is doubled.', true),
   P('hourglass-tonic', 'Hourglass Tonic', 'helper', { 'ember-vine': 1, 'storm-sapphire': 1 }, 'hourglass-bottle', '#e8c27a', 'Next Guardian Gauntlet run starts with +1 Focus heart (visual only).', false, later.game),
   P('echo-draught', 'Echo Draught', 'helper', { 'whisper-willow': 1, 'crystal-gill': 1 }, 'tall-vial', '#a8d8ff', 'Shows the key clue of your next Mending question (assisted).', false, later.game),
   P('warding-elixir', 'Warding Elixir', 'helper', { 'bloodmoon-garnet': 1, 'mandrake-root': 1 }, 'crystal-decanter', '#d8384f', 'In your next Gauntlet run, the first miss costs no Focus heart (visual only).', false, later.game),
@@ -179,6 +179,12 @@ export function usePotion(state: WorkspaceState, potionId: string, guardianId: s
   if (needsGuardian && !gid) return { ok: false, message: 'Hatch or choose a Guardian first.' }
   let message = ''
   switch (potionId) {
+    case 'wishclover-brew': case 'mending-draught': case 'fortune-philter': {
+      const key = potionId === 'wishclover-brew' ? 'wishclover' : potionId === 'mending-draught' ? 'mending' : 'fortune'
+      if (count(v.effects.timers[key]) > 0) return { ok: false, message: 'Finish your active Luck potion first.' }
+      v.effects.timers[key] = key === 'mending' ? 3 : 1
+      message = potion.name + ' activated.'; break
+    }
     case 'moonfocus-elixir': v.effects.timers.moonfocus = count(v.effects.timers.moonfocus) + 5; message = 'Moonfocus is active for your next 5 first-time correct answers.'; break
     case 'starlight-tonic': v.effects.timers.starlight = count(v.effects.timers.starlight) + 3; message = 'Starlight is active for your next 3 first-time correct answers.'; break
     case 'nest-warmth': v.effects.timers.nest = count(v.effects.timers.nest) + 3; message = 'Nest Warmth is active for your next 3 first-time correct answers.'; break

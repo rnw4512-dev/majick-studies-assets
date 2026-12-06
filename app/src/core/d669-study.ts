@@ -3,6 +3,7 @@ import type { OracleState } from './d669-oracle'
 import { growFromStudy, growFromEffort } from './sanctuary'
 import { assessmentEligible, questions, sections, type D669Question } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
+import {recordDailyAnswer,earnRepairCrystals} from './vault'
 import { applyGrowthPotions } from './alchemy'
 
 export type StudyMode = 'guided' | 'independent' | 'test'
@@ -52,10 +53,13 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
 // Shared academic evidence and existing first-correct / effort ledger. Caller validates choices.
 export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669Question,choice:string,mode:StudyMode){
     const correct = question.answer === choice
+    const latest = study.attempts.findLast(a=>a.question===question.id&&a.mode!=='guided')
     const previouslyAttempted = study.attempts.some(a => a.question === question.id && a.mode !== 'guided')
     state.sanctuary.lastStudyGrowth = []
     study.attempts.push({ question: question.id, chosen: choice, correct, mode: mode, at:new Date().toISOString() })
 
+    recordDailyAnswer(state)
+    if(correct&&mode!=='guided'&&latest?.correct===false&&assessmentEligible(question))earnRepairCrystals(state,question.id)
     // Guided and ungraded responses cannot earn independent reward receipts.
     const receipt = 'd669:first-correct:' + question.id
     if (correct && mode !== 'guided' && !state.rewards.receipts[receipt]) {
