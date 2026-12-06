@@ -59,6 +59,32 @@ export function extractD669() {
   const handsOnPath = 'universal-hands-on.js'
   run(between(handsOnPath, 'const catalog=', '\nconst safe=') + '\nwindow.handsOn = catalog.D669;', handsOnPath, context)
 
+  // Approved metadata-only corrections for D669 practice scope (PR #320).
+  // Keep frozen current-site untouched; compare every other extracted field byte-for-byte.
+  const practiceLinks = {
+  "d669-s1-l1-1": "d669-s1-l1-dyslexia-myth",
+  "d669-s1-l1-2": "d669-depth-20261126-1 d669-s1-l1-discovery d669-s1-l2-sequence d669-s1-l2-diagnostic d669-s1-l2-materials d669-s1-l2-mtss",
+  "d669-s1-l1-3": "d669-s1-l3-unpack d669-s1-l3-content-performance",
+  "d669-s1-l1-4": "d669-depth-20261126-0 d669-s1-l4-alignment d669-s1-l4-progress",
+  "d669-s1-l2-1": "d669-s1-l2-rich-relevance d669-s1-l2-rich-inclusive d669-s1-l2-rich-creative d669-s1-l2-rich-hands-on",
+  "d669-s1-l2-2": "d669-s1-l2-multi-trace d669-s1-l2-multi-listen d669-s1-l2-multi-sort d669-s1-l2-word-map-cat d669-s1-l2-learning-styles",
+  "d669-s2-phonics-detail": "d669-depth-20261126-2",
+  "d669-s2-l3-7": "d669-depth-20261126-4",
+  "d669-s2-l3-8": "d669-depth-20261126-5",
+  "d669-s2-l3-9": "d669-depth-20261126-3",
+  "d669-s3-l1-3": "d669-s3-competency-20261126-oral-digital",
+  "d669-s3-l2-1": "d669-oa-oral-01 d669-depth-20261126-6",
+  "d669-s3-l2-2": "d669-depth-20261126-7",
+  "d669-s3-l3-1": "d669-depth-20261126-8 d669-depth-20261126-9"
+}
+  course.studySections[1].lessons[0].id = 'd669-s2-l1'
+  for (const [lessonId, ids] of Object.entries(practiceLinks)) {
+    for (const id of ids.split(' ')) {
+      const matches = course.questionBank.filter(q => q.id === id)
+      assert.equal(matches.length, 1, 'Missing or duplicate approved question: ' + id)
+      matches[0].lessonId = lessonId
+    }
+  }
   return JSON.parse(JSON.stringify({
     course,
     activities: { packs: activities, tasks },

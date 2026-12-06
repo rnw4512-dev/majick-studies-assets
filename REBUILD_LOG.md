@@ -341,3 +341,14 @@ Room-native configuration and grounded Sanctuary corner, approved original props
 - Claude final visual corrections: Sanctuary corner uses only existing transparent canon cutouts, stage adjusts width 7/8/9, feet unchanged; browser alpha test replaces evolution-card expectation. Temporary read-only conversion workflow generates exact 64×64 quality-85 WebP bytes from approved original bubble assets; remove workflow after committing converted blobs.
 
 - Final Room Life v2 bubble conversion: read-only CI #47677894011 generated quality-85 RGBA WebPs from the approved licensed source; committed all three actual 64×64 binaries (purple 2660 bytes, blue 2618, white 1684). Added RIFF/WebP header dimensions, alpha, size and SHA256 unit assertions; retained CC BY credit. Removed temporary conversion workflow. Await final foundation and screenshot CI and Claude review; no release.
+
+## D669 priority practice scope repair
+Inspected all 31 approved question tag assignments against actual topic text; no disagreements. Restored Section 2 Lesson 1 id (12 questions). Only lessonId metadata changed; all 254 question IDs, answers and remaining question fields preserved. Scoped topic/lesson/section review, current-lesson Quick 10, mode-specific unseen/wrong/oldest-correct ordering, no duplicates. Normal unlinked skill topics cannot silently fall back. 3B paused. Await CI and Claude approval.
+
+- Fixed changed topicPractice return contract in Exam Day and regression tests, replaced outdated generic fallback copy, added guided Multisensory/Fluency, saved-session rotation and explicit fallback browser tests. Existing test expectations now reflect intentional scope rules; no persistence changes.
+
+- CI #108: Svelte 0 errors/0 warnings, practice 7/7, 112/113 unit tests. Legacy extraction exact comparison detected intentional metadata corrections. Apply only the approved mapping and lesson ID to the deterministic extractor before its unchanged exact check; frozen current-site remains untouched. Extended browser suite to 390 and 1366, lesson quiz note, Quick 10 and seeded Exam Day topic launch. Scope notes match Claude review wording.
+
+- CI #109: all 113 unit tests and 79 browser tests passed, eight new guided navigation tests timed out resolving exact Lesson labels. Give the two native selectors explicit accessible names and locate their combobox roles. No change to selection, rewards, or workspace data.
+
+- CI #110: all 113 unit tests, Svelte 0/0 and 84/87 browser tests passed. The Multisensory test incorrectly expected only the five newly linked items; it must also retain three previously linked supplemental questions. Assert the exact eight IDs and complete the real session. Wait for saved answer feedback and enabled Next question before testing reload, avoiding navigation before the asynchronous CAS commit. No application logic or course changes.

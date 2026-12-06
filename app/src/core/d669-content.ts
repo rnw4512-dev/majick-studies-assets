@@ -69,22 +69,59 @@ export function adjacentTopic(section: number, lesson: number, topic: number, di
   return index < 0 ? undefined : positions[index + direction]
 }
 
-export function topicPractice(section: number, mode: 'guided' | 'independent', topic?: LessonTopic, lessonIndex?: number) {
-  const pool = sectionPractice(section, mode)
-  const matches = (q: D669Question, t: LessonTopic) => q.lessonId === t.id || q.topicId === t.id || t.quizIds?.includes(q.id)
-  const exact = topic ? pool.filter(q => matches(q, topic)) : []
-  if (exact.length) return exact
-  const lesson = lessonIndex === undefined ? sections[section]?.lessons.find(l => l.sublessons?.some(t => t.id === topic?.id)) : sections[section]?.lessons[lessonIndex]
-  const related = pool.filter(q => lesson?.sublessons?.some(t => matches(q,t)))
-  return related.length ? related : pool
+export type PracticeMode = 'guided' | 'independent'
+export type PracticeAttempt = {question:string; correct:boolean; mode:string}
+export type PracticeScope = 'topic' | 'lesson' | 'section-review'
+export type PracticeSelection = {questions:D669Question[]; scope:PracticeScope}
+export const belongsToTopic=(q:D669Question,t:LessonTopic)=>q.lessonId===t.id||q.topicId===t.id||!!t.quizIds?.includes(q.id)
+export const belongsToLesson=(q:D669Question,l:Lesson)=>!!(l.id&&q.lessonId===l.id)||!!l.sublessons?.some(t=>belongsToTopic(q,t))||!!l.quizIds?.includes(q.id)
+const isSectionReview=(title:string)=>/^Section\s+\d+\s*:\s*(Introduction|Summary|Competency|Test)/i.test(title)||/^Supplied Competency Self-Check/i.test(title)
+const isLessonReview=(title:string)=>/\b(introduction|summary|review|quiz|test|self-check|readiness)\b/i.test(title)
+function curriculumPosition(section:number,q:D669Question):number[]{
+ const lessons=sections[section]?.lessons??[]
+ for(let li=0;li<lessons.length;li++){
+  const l=lessons[li];if(!belongsToLesson(q,l))continue
+  // Prefer explicit topic tags over review quiz cross-links.
+  const ts=l.sublessons??[]
+  let ti=ts.findIndex(t=>q.lessonId===t.id||q.topicId===t.id)
+  if(ti<0)ti=ts.findIndex(t=>belongsToTopic(q,t))
+  const position=ts[ti]?.quizIds?.indexOf(q.id)??-1
+  return [li,ti<0?ts.length:ti,position<0?Number.MAX_SAFE_INTEGER:position]
+ }
+ return [Number.MAX_SAFE_INTEGER,0,0]
 }
-
-export function sectionPractice(section: number, mode: 'guided' | 'independent', topic?: LessonTopic) {
-  const pool = questions.filter(q => q.section === 'Section ' + (section + 1)
-    && (mode === 'guided' || assessmentEligible(q)))
-  if (!topic) return pool
-  const linked = pool.filter(q => q.lessonId === topic?.id || topic?.quizIds?.includes(q.id))
-  return linked.length ? linked : pool
+export function orderPractice(section:number,mode:PracticeMode,pool:readonly D669Question[],attempts:readonly PracticeAttempt[]=[]){
+ const history=new Map<string,{correct:boolean;last:number}>()
+ attempts.forEach((a,last)=>{if(a.mode===mode)history.set(a.question,{correct:a.correct,last})})
+ const rank=(id:string)=>!history.has(id)?0:history.get(id)!.correct?2:1
+ const unique=[...new Map(pool.map(q=>[q.id,q])).values()]
+ const positions=new Map(unique.map(q=>[q.id,curriculumPosition(section,q)]))
+ return unique.sort((a,b)=>{
+  const ra=rank(a.id),rb=rank(b.id)
+  if(ra!==rb)return ra-rb
+  if(ra===2){const age=history.get(a.id)!.last-history.get(b.id)!.last;if(age)return age}
+  const x=positions.get(a.id)!,y=positions.get(b.id)!
+  return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]||a.id.localeCompare(b.id,undefined,{numeric:true})
+ })
+}
+export function sectionPractice(section:number,mode:PracticeMode,attempts:readonly PracticeAttempt[]=[]){
+ return orderPractice(section,mode,questions.filter(q=>q.section==='Section '+(section+1)&&(mode==='guided'||assessmentEligible(q))),attempts)
+}
+export function topicPractice(section:number,mode:PracticeMode,topic?:LessonTopic,lessonIndex?:number,attempts:readonly PracticeAttempt[]=[]):PracticeSelection{
+ const pool=sectionPractice(section,mode,attempts)
+ const exact=topic?pool.filter(q=>belongsToTopic(q,topic)):[]
+ if(exact.length)return {questions:exact,scope:'topic'}
+ const lesson=lessonIndex===undefined?sections[section]?.lessons.find(l=>l.sublessons?.some(t=>t.id===topic?.id)):sections[section]?.lessons[lessonIndex]
+ if(!lesson)return {questions:[],scope:'topic'}
+ const related=pool.filter(q=>belongsToLesson(q,lesson))
+ if((!topic||isLessonReview(topic.title))&&related.length&&!isSectionReview(topic?.title??''))return {questions:related,scope:'lesson'}
+ if(isSectionReview(lesson.title)||!!topic&&isSectionReview(topic.title))return {questions:pool,scope:'section-review'}
+ return {questions:[],scope:'topic'}
+}
+export function quickPractice(section:number,mode:PracticeMode,lessonIndex:number,attempts:readonly PracticeAttempt[]=[]){
+ const pool=sectionPractice(section,mode,attempts),lesson=sections[section]?.lessons[lessonIndex]
+ if(!lesson)return pool.slice(0,10)
+ return [...pool.filter(q=>belongsToLesson(q,lesson)),...pool.filter(q=>!belongsToLesson(q,lesson))].slice(0,10)
 }
 
 export function sourceLink(url: string): boolean {
