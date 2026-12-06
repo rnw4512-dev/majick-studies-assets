@@ -43,7 +43,7 @@ export const ingredientById = new Map(INGREDIENTS.map(i => [i.id, i]))
 
 export type Category = 'classic' | 'aura' | 'care' | 'egg' | 'luck' | 'helper' | 'celestial'
 export type Potion = { id: string; name: string; category: Category; cost: Record<string, number>; bottle: string; color: string; legacyBottle?: string; effect: string; active: boolean; later?: string }
-const later = { game: 'Activates in the Game Realm in an upcoming update.', vault: 'Activates when the Vault Market opens.', sanctuary: 'Activates in the Sanctuary in an upcoming update.' }
+const later = { game: 'Activates in the Game Realm in an upcoming update.', sanctuary: 'Activates in the Sanctuary in an upcoming update.' }
 const P = (id: string, name: string, category: Category, cost: Record<string, number>, bottle: string, color: string, effect: string, active = true, note?: string, legacyBottle?: string): Potion =>
   ({ id, name, category, cost, bottle, color, effect, active, later: note, legacyBottle })
 
@@ -68,9 +68,9 @@ export const POTIONS: Potion[] = [
   P('affection-philter', 'Affection Philter', 'care', { 'twilight-rose': 1, 'moon-lily': 1 }, 'heart-bottle', '#ff6f9a', 'Your next "Give affection" today gives double bond.', false, later.sanctuary),
   P('moonmilk-elixir', 'Moonmilk Elixir', 'egg', { moonpetal: 2, 'frost-diamond': 1 }, 'round-flask', '#f4f1ff', '+3 moonlight to your focused egg (once per day, never past its goal).'),
   P('nest-warmth', 'Nest Warmth', 'egg', { 'ember-vine': 1, 'coral-fungus': 1 }, 'erlenmeyer-flask', '#ffb07a', 'Your next 3 first-time correct independent answers give +1 extra moonlight.'),
-  P('wishclover-brew', 'Wishclover Brew', 'luck', { starbloom: 1, 'coral-fungus': 1, 'sunstone-dust': 1 }, 'hourglass-bottle', '#7fdc6b', 'Next treasure chest: arcane and celestial odds doubled.', false, later.vault),
-  P('mending-draught', 'Mending Draught', 'luck', { 'frost-mint': 1, 'crystal-gill': 1 }, 'wax-ampoule', '#c45cff', 'Your next 3 mistake-repair crystals give +1 extra.', false, later.vault),
-  P('fortune-philter', 'Fortune Philter', 'luck', { 'sun-thistle': 1, 'sunstone-chunk': 1 }, 'round-flask', '#ffe066', 'Your next daily study bonus is doubled.', false, later.vault),
+  P('wishclover-brew', 'Wishclover Brew', 'luck', { starbloom: 1, 'coral-fungus': 1, 'sunstone-dust': 1 }, 'hourglass-bottle', '#7fdc6b', 'Next treasure chest: arcane and celestial odds doubled.', true),
+  P('mending-draught', 'Mending Draught', 'luck', { 'frost-mint': 1, 'crystal-gill': 1 }, 'wax-ampoule', '#c45cff', 'Your next 3 mistake-repair crystals give +1 extra.', true),
+  P('fortune-philter', 'Fortune Philter', 'luck', { 'sun-thistle': 1, 'sunstone-chunk': 1 }, 'round-flask', '#ffe066', 'Your next daily study bonus is doubled.', true),
   P('hourglass-tonic', 'Hourglass Tonic', 'helper', { 'ember-vine': 1, 'storm-sapphire': 1 }, 'hourglass-bottle', '#e8c27a', 'Next Guardian Gauntlet run starts with +1 Focus heart (visual only).', false, later.game),
   P('echo-draught', 'Echo Draught', 'helper', { 'whisper-willow': 1, 'crystal-gill': 1 }, 'tall-vial', '#a8d8ff', 'Shows the key clue of your next Mending question (assisted).', false, later.game),
   P('warding-elixir', 'Warding Elixir', 'helper', { 'bloodmoon-garnet': 1, 'mandrake-root': 1 }, 'crystal-decanter', '#d8384f', 'In your next Gauntlet run, the first miss costs no Focus heart (visual only).', false, later.game),
@@ -153,6 +153,15 @@ export function brewPotion(state: WorkspaceState, potionId: string, opId: string
 }
 
 const AURA_MS = 24 * 3600 * 1000
+export const LUCK: Record<string, 'wishclover' | 'mending' | 'fortune'> = { 'wishclover-brew': 'wishclover', 'mending-draught': 'mending', 'fortune-philter': 'fortune' }
+// Spend one charge of a luck potion. Used by the Magic Vault (treasury.ts) inside the same save transaction.
+export function spendLuck(state: WorkspaceState, key: 'wishclover' | 'mending' | 'fortune') {
+  const raw = object(object(object(state.inventory.vaultV1).effects).timers)
+  if (count(raw[key]) < 1) return false
+  const v = vault(state); v.effects.timers[key] = count(v.effects.timers[key]) - 1
+  return true
+}
+export const luckLeft = (state: WorkspaceState, key: 'wishclover' | 'mending' | 'fortune') => count(object(object(object(state.inventory.vaultV1).effects).timers)[key])
 export function activeAura(state: WorkspaceState, guardianId: string, now: number) {
   const a = object(object(object(state.inventory.vaultV1).effects).auras)[guardianId]
   const aura = object(a)
@@ -179,6 +188,13 @@ export function usePotion(state: WorkspaceState, potionId: string, guardianId: s
   if (needsGuardian && !gid) return { ok: false, message: 'Hatch or choose a Guardian first.' }
   let message = ''
   switch (potionId) {
+    case 'wishclover-brew': case 'mending-draught': case 'fortune-philter': {
+      const key = LUCK[potionId]
+      if (count(v.effects.timers[key]) > 0) return { ok: false, message: 'This luck is already active. Use it up first.' }
+      v.effects.timers[key] = key === 'mending' ? 3 : 1
+      message = key === 'wishclover' ? 'Your next treasure chest has doubled arcane and celestial odds.' : key === 'mending' ? 'Your next 3 mistake-repair crystals give +1 extra.' : 'Your next daily study bonus is doubled.'
+      break
+    }
     case 'moonfocus-elixir': v.effects.timers.moonfocus = count(v.effects.timers.moonfocus) + 5; message = 'Moonfocus is active for your next 5 first-time correct answers.'; break
     case 'starlight-tonic': v.effects.timers.starlight = count(v.effects.timers.starlight) + 3; message = 'Starlight is active for your next 3 first-time correct answers.'; break
     case 'nest-warmth': v.effects.timers.nest = count(v.effects.timers.nest) + 3; message = 'Nest Warmth is active for your next 3 first-time correct answers.'; break

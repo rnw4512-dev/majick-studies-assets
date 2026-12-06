@@ -2,8 +2,8 @@
 // Crystals are only spent here. Earning extra crystals happens in three receipt-guarded places:
 // Seals (games/rewards.ts), the daily study bonus and mistake repair (crystalBonuses, called from recordStudyAnswer).
 import catalog from './treasures.json' with { type: 'json' }
-import { INGREDIENTS, POTIONS, have, ingredientById, potionById, potionCount, vault, localDay, type Rarity } from './alchemy'
-import { object } from './sanctuary'
+import { INGREDIENTS, POTIONS, have, ingredientById, potionById, potionCount, vault, localDay, spendLuck, luckLeft, type Rarity } from './alchemy'
+import { guardianView, object } from './sanctuary'
 import type { JsonObject, WorkspaceState } from './workspace'
 
 export type TreasureKind = 'accessory' | 'furniture' | 'decor' | 'toy'
@@ -14,7 +14,7 @@ export const treasureById = new Map(TREASURES.map(t => [t.id, t]))
 export const ITEM_PRICE: Record<Rarity, number> = { common: 3, enchanted: 6, rare: 10, arcane: 18, celestial: 30 }
 export const INGREDIENT_PRICE: Record<Rarity, number> = { common: 2, enchanted: 4, rare: 6, arcane: 9, celestial: 14 }
 export const CHEST_PRICE = 12
-export const EARN = { seal: 5, daily: 2, repair: 1 } as const
+export const EARN = { seal: 5, daily: 2, repair: 1, dailyAnswers: 5 } as const
 export const MAX_ACCESSORIES = 3
 export const MAX_DECOR = 8
 // Buying a ready-made potion costs its ingredients plus a small brewer's fee, so brewing it yourself is always cheaper.
@@ -24,19 +24,30 @@ export const potionPrice = (id: string) => {
 }
 export const itemPrice = (id: string) => { const t = treasureById.get(id); return t ? ITEM_PRICE[t.rarity] : 0 }
 
-export type Treasury = { schemaVersion: 1; owned: Record<string, true>; wardrobe: Record<string, string[]>; decor: string[]; chestsOpened: number }
-export function readTreasury(state: WorkspaceState): Pick<Treasury, 'owned' | 'wardrobe' | 'decor'> {
+export type ColorChoice = { mode: 'original' } | { mode: 'guardian'; guardianId: string; color: string; hue: number } | { mode: 'palette'; color: string }
+export const PALETTES = { amethyst: '#b79ad9', forest: '#679c76', ruby: '#c45b75', sapphire: '#6199d4', teal: '#56b4b0', amber: '#dba76a', rose: '#e7a9c9', moonlight: '#bbc5e2' } as const
+export const ORIGINAL: ColorChoice = { mode: 'original' }
+export type Treasury = { schemaVersion: 1; owned: Record<string, true>; wardrobe: Record<string, string[]>; decor: string[]; colors: Record<string, ColorChoice>; chestsOpened: number }
+const HEX = /^#[0-9a-f]{6}$/i
+function cleanColor(x: unknown): ColorChoice {
+  const c = object(x as never)
+  if (c.mode === 'palette' && HEX.test(String(c.color))) return { mode: 'palette', color: String(c.color).toLowerCase() }
+  if (c.mode === 'guardian' && HEX.test(String(c.color)) && typeof c.guardianId === 'string') return { mode: 'guardian', guardianId: c.guardianId, color: String(c.color).toLowerCase(), hue: Number.isFinite(c.hue) ? Number(c.hue) : 0 }
+  return ORIGINAL
+}
+export function readTreasury(state: WorkspaceState): Pick<Treasury, 'owned' | 'wardrobe' | 'decor' | 'colors'> {
   const raw = object(state.inventory.treasuryV1)
   const wardrobe = object(raw.wardrobe)
   return {
     owned: object(raw.owned) as unknown as Record<string, true>,
     wardrobe: Object.fromEntries(Object.entries(wardrobe).map(([g, ids]) => [g, Array.isArray(ids) ? ids.filter(id => typeof id === 'string') as string[] : []])),
     decor: Array.isArray(raw.decor) ? (raw.decor as unknown[]).filter(id => typeof id === 'string') as string[] : [],
+    colors: Object.fromEntries(Object.entries(object(raw.colors)).map(([id, c]) => [id, cleanColor(c)]).filter(([, c]) => (c as ColorChoice).mode !== 'original')),
   }
 }
 function treasury(state: WorkspaceState): Treasury {
   const r = readTreasury(state)
-  const t: Treasury = { schemaVersion: 1, owned: r.owned, wardrobe: r.wardrobe, decor: r.decor, chestsOpened: Math.max(0, Number(object(state.inventory.treasuryV1).chestsOpened) || 0) }
+  const t: Treasury = { schemaVersion: 1, owned: r.owned, wardrobe: r.wardrobe, decor: r.decor, colors: r.colors, chestsOpened: Math.max(0, Number(object(state.inventory.treasuryV1).chestsOpened) || 0) }
   state.inventory.treasuryV1 = t as unknown as JsonObject
   return t
 }
@@ -84,7 +95,7 @@ export function buy(state: WorkspaceState, purchase: Purchase, opId: string) {
 
 // Treasure chest: one unowned treasure (weighted by rarity) plus three ingredients. rng is injectable for tests.
 const CHEST_WEIGHT: Record<Rarity, number> = { common: 30, enchanted: 30, rare: 24, arcane: 11, celestial: 5 }
-export type ChestLoot = { treasure?: string; ingredients: string[]; crystals: number }
+export type ChestLoot = { treasure?: string; ingredients: string[]; crystals: number; lucky?: boolean }
 export function openChest(state: WorkspaceState, opId: string, rng: () => number = Math.random): ChestLoot | false {
   if (state.rewards.receipts['vault:op:' + opId]) return false
   if (state.rewards.chests < 1) throw Error('You have no treasure chests.')
@@ -92,9 +103,13 @@ export function openChest(state: WorkspaceState, opId: string, rng: () => number
   const pool = TREASURES.filter(x => !t.owned[x.id])
   const loot: ChestLoot = { ingredients: [], crystals: 0 }
   if (pool.length) {
-    const total = pool.reduce((s, x) => s + CHEST_WEIGHT[x.rarity], 0)
+    // Wishclover Brew: one chest with doubled arcane and celestial odds.
+    const lucky = spendLuck(state, 'wishclover')
+    if (lucky) loot.lucky = true
+    const weight = (x: Treasure) => CHEST_WEIGHT[x.rarity] * (lucky && (x.rarity === 'arcane' || x.rarity === 'celestial') ? 2 : 1)
+    const total = pool.reduce((s, x) => s + weight(x), 0)
     let roll = rng() * total
-    const pick = pool.find(x => (roll -= CHEST_WEIGHT[x.rarity]) < 0) ?? pool[pool.length - 1]
+    const pick = pool.find(x => (roll -= weight(x)) < 0) ?? pool[pool.length - 1]
     t.owned[pick.id] = true; loot.treasure = pick.id
   } else { loot.crystals = 8; state.rewards.crystals += 8 }
   const v = vault(state), common = INGREDIENTS.filter(i => i.rarity !== 'celestial')
@@ -132,15 +147,50 @@ export function toggleDecor(state: WorkspaceState, id: string) {
 }
 export const placedDecor = (state: WorkspaceState) => readTreasury(state).decor.filter(id => { const t = treasureById.get(id); return !!t && t.kind !== 'accessory' })
 
-// Extra crystals, called inside recordStudyAnswer for a CORRECT non-guided answer. Returns notices.
-export function crystalBonuses(state: WorkspaceState, questionId: string, hadEarlierMistake: boolean, now = Date.now()) {
-  const notes: string[] = []
-  const daily = 'vault:daily:' + localDay(now)
-  if (!state.rewards.receipts[daily]) { state.rewards.receipts[daily] = true; state.rewards.crystals += EARN.daily; notes.push('Daily study bonus +' + EARN.daily + ' crystals') }
-  if (hadEarlierMistake) {
-    const repair = 'vault:repair:' + questionId
-    if (!state.rewards.receipts[repair]) { state.rewards.receipts[repair] = true; state.rewards.crystals += EARN.repair; notes.push('Mistake repaired +' + EARN.repair + ' crystal') }
-  }
-  return notes
+// Daily study bonus: every answered question (any mode) counts toward today's goal of five; the fifth pays once per local day.
+export function countDailyAnswer(state: WorkspaceState, now = Date.now()) {
+  const day = localDay(now), receipt = 'vault:daily:' + day
+  if (state.rewards.receipts[receipt]) return 0
+  const p = object(state.progress.vaultDailyV1)
+  const count = Math.min(EARN.dailyAnswers, (p.day === day && typeof p.count === 'number' ? p.count : 0) + 1)
+  state.progress.vaultDailyV1 = { day, count }
+  if (count < EARN.dailyAnswers) return 0
+  state.rewards.receipts[receipt] = true
+  const amount = EARN.daily * (spendLuck(state, 'fortune') ? 2 : 1)
+  state.rewards.crystals += amount
+  return amount
 }
+export function dailyProgress(state: WorkspaceState, now = Date.now()) {
+  const day = localDay(now), p = object(state.progress.vaultDailyV1)
+  if (state.rewards.receipts['vault:daily:' + day]) return EARN.dailyAnswers
+  return p.day === day && typeof p.count === 'number' ? Math.min(EARN.dailyAnswers, p.count) : 0
+}
+// Mistake repair: a correct non-guided answer to a question you missed before pays once per question.
+export function repairCrystal(state: WorkspaceState, questionId: string) {
+  const receipt = 'vault:repair:' + questionId
+  if (state.rewards.receipts[receipt]) return 0
+  state.rewards.receipts[receipt] = true
+  const amount = EARN.repair + (spendLuck(state, 'mending') ? 1 : 0)
+  state.rewards.crystals += amount
+  return amount
+}
+
+// Colours: free and reversible. "Match Guardian" stores the Guardian's accent and hue at the time it is chosen.
+export function setTreasureColor(state: WorkspaceState, id: string, choice: ColorChoice) {
+  if (!owns(state, id)) throw Error('You do not own this yet.')
+  const t = treasury(state)
+  let saved: ColorChoice
+  if (choice.mode === 'original') saved = ORIGINAL
+  else if (choice.mode === 'guardian') {
+    if (!Object.hasOwn(state.guardians, choice.guardianId)) throw Error('Unknown Guardian.')
+    const g = guardianView(choice.guardianId, state.guardians[choice.guardianId])
+    if (!HEX.test(g.accent)) throw Error('This Guardian has no colour to match.')
+    saved = { mode: 'guardian', guardianId: choice.guardianId, color: g.accent.toLowerCase(), hue: Number.isFinite(g.hue) ? g.hue : 0 }
+  } else if (choice.mode === 'palette' && HEX.test(choice.color)) saved = { mode: 'palette', color: choice.color.toLowerCase() }
+  else throw Error('Choose a colour.')
+  if (saved.mode === 'original') delete t.colors[id]; else t.colors[id] = saved
+  return saved
+}
+export const treasureColor = (state: WorkspaceState, id: string): ColorChoice => readTreasury(state).colors[id] ?? ORIGINAL
+export { luckLeft }
 export const sellablePotions = () => POTIONS.filter(p => p.active)
