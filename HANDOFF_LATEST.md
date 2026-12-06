@@ -1,6 +1,14 @@
 # Aetheria rebuild — current handoff for Claude and ChatGPT
 
-## CURRENT STATE — 2026-12-03
+## CURRENT STATE — 2026-12-06 (supersedes historical entries)
+
+- Canonical rebuild is app/ on main a03f8137; PR #329 merged Claude's Magic Vault A. PR #328 is closed unmerged and must never be merged or copied wholesale.
+- One treasure catalog: app/src/core/treasures.json (77 entries), one market/economy owner treasury.ts, one treasury ownership record inventory.treasuryV1. Potion/ingredient inventory stays in existing alchemy.ts / inventory.vaultV1; AtelierRoom, MagicVault, WardrobeDecor and WornAccessories are canonical.
+- Do not duplicate routes, inventory, marketplace, wardrobe, receipts or art. Keep all saved ownership, Guardian identities and progress. Existing main rules (three accessories, eight décor pieces, daily first independent correct) retained unless user explicitly approves a change; reconcile earlier five-answer specification before changing it.
+- Follow-up review/vault-canonical-luck activates three existing Luck recipes in alchemy.ts; treasury.ts alone consumes charges in chest/daily/repair transactions. Chest rarity weights restored to original legacy table (54/26/13/6/1), normalized across nonexhausted rarities; existing chest ingredients, purchase and completion fallback retained. No production release pending review and exact-SHA green CI.
+- Missing work: persistent recoloring using canonical treasury records and existing artwork, painting-coordinate placement via existing RoomLife owner, reconcile three legacy Scholar assets not in 77-item catalog without copying duplicates. Claude merges/releases after review.
+
+## Historical rebuild state — 2026-12-03
 
 - Claude approved Library 1c84eb3 locally (77 unit, 37 browser), conditional on exact SHA CI. Arcade 697cec0 remote CI 47239140357 failed three reduced-motion assertions: browser test manually called CSSAnimation.play(), overriding stylesheet animation lifecycle. Revised test observes natural movement without changing animation ownership; zero-motion assertion retained. Polish includes per-round newly granted rewards, live announcements, next unlocked chapter/replay, parchment answer tiles, Guardian reaction, combo meter, correct poof, topic summary and practice link. Review and CI required on new SHA; production remains b62816c. Real arcade artwork still missing and unapproved.
 

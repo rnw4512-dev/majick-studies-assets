@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { CHEST_PRICE, EARN, INGREDIENT_PRICE, TREASURES, buy, crystalBonuses, itemPrice, openChest, placedDecor, potionPrice, readTreasury, toggleAccessory, toggleDecor, wornBy, MAX_DECOR } from '../src/core/treasury'
-import { POTIONS, have, ingredientById, localDay, potionCount, readVault } from '../src/core/alchemy'
+import { CHEST_PRICE, CHEST_WEIGHT, chestOdds, EARN, INGREDIENT_PRICE, TREASURES, buy, crystalBonuses, itemPrice, openChest, placedDecor, potionPrice, readTreasury, toggleAccessory, toggleDecor, wornBy, MAX_DECOR } from '../src/core/treasury'
+import { POTIONS, have, ingredientById, localDay, potionCount, readVault, vault, usePotion, luckRemaining } from '../src/core/alchemy'
 import { grantSeal } from '../src/core/games/rewards'
 import { newWorkspace, type WorkspaceState } from '../src/core/workspace'
 
@@ -118,4 +118,26 @@ describe('earning', () => {
     expect(grantSeal(s, 'hex-breaker', 10, 10)).toBe(false)
     expect(s.rewards.crystals).toBe(EARN.seal)
   })
+})
+
+describe('canonical Luck integration',()=>{
+ const now=Date.UTC(2026,11,6,15)
+ function activate(s:WorkspaceState,id:string){vault(s).potions[id]=2;expect(usePotion(s,id,undefined,now,'activate-'+id).ok).toBe(true);expect(usePotion(s,id,undefined,now,'again-'+id).ok).toBe(false);expect(potionCount(readVault(s),id)).toBe(1)}
+ it('uses legacy rarity weights normalized over available rarities, and consumes Wishclover once',()=>{
+  const s=fresh();expect(CHEST_WEIGHT).toEqual({common:54,enchanted:26,rare:13,arcane:6,celestial:1})
+  const before=chestOdds(s);activate(s,'wishclover-brew');const after=chestOdds(s)
+  expect(after.reduce((sum,x)=>sum+x.probability,0)).toBeCloseTo(1)
+  const odds=(rows:typeof before,r:string)=>rows.find(x=>x.rarity===r)!.probability
+  expect(odds(after,'arcane')/odds(after,'rare')).toBeCloseTo(2*odds(before,'arcane')/odds(before,'rare'))
+  expect(()=>openChest(s,'empty')).toThrow();expect(luckRemaining(s,'wishclover')).toBe(1)
+  s.rewards.chests=1;expect(openChest(s,'first',()=>.99)).toBeTruthy();expect(luckRemaining(s,'wishclover')).toBe(0);expect(openChest(s,'first')).toBe(false)
+ })
+ it('doubles one daily bonus and boosts exactly three unique repairs, without XP or duplicate receipts',()=>{
+  const s=fresh();activate(s,'fortune-philter');activate(s,'mending-draught')
+  crystalBonuses(s,'a',true,now);expect(s.rewards.crystals).toBe(6)
+  crystalBonuses(s,'a',true,now);expect(s.rewards.crystals).toBe(6)
+  crystalBonuses(s,'b',true,now);crystalBonuses(s,'c',true,now);crystalBonuses(s,'d',true,now)
+  expect(s.rewards.crystals).toBe(11);expect(luckRemaining(s,'mending')).toBe(0);expect(luckRemaining(s,'fortune')).toBe(0)
+  crystalBonuses(s,'e',false,now+86400e3);expect(s.rewards.crystals).toBe(13);expect(s.rewards.xp).toBe(0)
+ })
 })

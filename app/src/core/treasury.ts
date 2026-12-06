@@ -2,7 +2,7 @@
 // Crystals are only spent here. Earning extra crystals happens in three receipt-guarded places:
 // Seals (games/rewards.ts), the daily study bonus and mistake repair (crystalBonuses, called from recordStudyAnswer).
 import catalog from './treasures.json' with { type: 'json' }
-import { INGREDIENTS, POTIONS, have, ingredientById, potionById, potionCount, vault, localDay, type Rarity } from './alchemy'
+import { INGREDIENTS, POTIONS, have, ingredientById, potionById, potionCount, vault, localDay, luckRemaining, consumeLuck, type Rarity } from './alchemy'
 import { object } from './sanctuary'
 import type { JsonObject, WorkspaceState } from './workspace'
 
@@ -83,7 +83,14 @@ export function buy(state: WorkspaceState, purchase: Purchase, opId: string) {
 }
 
 // Treasure chest: one unowned treasure (weighted by rarity) plus three ingredients. rng is injectable for tests.
-const CHEST_WEIGHT: Record<Rarity, number> = { common: 30, enchanted: 30, rare: 24, arcane: 11, celestial: 5 }
+export const CHEST_WEIGHT: Record<Rarity, number> = { common: 54, enchanted: 26, rare: 13, arcane: 6, celestial: 1 }
+export function chestOdds(state:WorkspaceState) {
+  const owned=readTreasury(state).owned, pool=TREASURES.filter(t=>!owned[t.id])
+  const boost=luckRemaining(state,'wishclover')>0
+  const rows=(Object.keys(CHEST_WEIGHT) as Rarity[]).filter(r=>pool.some(t=>t.rarity===r)).map(r=>({rarity:r,weight:CHEST_WEIGHT[r]*(boost&&(r==='arcane'||r==='celestial')?2:1)}))
+  const total=rows.reduce((n,r)=>n+r.weight,0)
+  return rows.map(r=>({rarity:r.rarity,probability:r.weight/total}))
+}
 export type ChestLoot = { treasure?: string; ingredients: string[]; crystals: number }
 export function openChest(state: WorkspaceState, opId: string, rng: () => number = Math.random): ChestLoot | false {
   if (state.rewards.receipts['vault:op:' + opId]) return false
@@ -92,10 +99,13 @@ export function openChest(state: WorkspaceState, opId: string, rng: () => number
   const pool = TREASURES.filter(x => !t.owned[x.id])
   const loot: ChestLoot = { ingredients: [], crystals: 0 }
   if (pool.length) {
-    const total = pool.reduce((s, x) => s + CHEST_WEIGHT[x.rarity], 0)
-    let roll = rng() * total
-    const pick = pool.find(x => (roll -= CHEST_WEIGHT[x.rarity]) < 0) ?? pool[pool.length - 1]
+    const odds=chestOdds(state)
+    let roll=rng()
+    const rarity=(odds.find(row=>(roll-=row.probability)<0)??odds[odds.length-1]).rarity
+    const eligible=pool.filter(item=>item.rarity===rarity)
+    const pick=eligible[Math.min(eligible.length-1,Math.max(0,Math.floor(rng()*eligible.length)))]
     t.owned[pick.id] = true; loot.treasure = pick.id
+    consumeLuck(state,'wishclover')
   } else { loot.crystals = 8; state.rewards.crystals += 8 }
   const v = vault(state), common = INGREDIENTS.filter(i => i.rarity !== 'celestial')
   for (let n = 0; n < 3; n++) { const i = common[Math.min(common.length - 1, Math.floor(rng() * common.length))]; v.ingredients[i.id] = have(v, i.id) + 1; loot.ingredients.push(i.id) }
@@ -136,10 +146,10 @@ export const placedDecor = (state: WorkspaceState) => readTreasury(state).decor.
 export function crystalBonuses(state: WorkspaceState, questionId: string, hadEarlierMistake: boolean, now = Date.now()) {
   const notes: string[] = []
   const daily = 'vault:daily:' + localDay(now)
-  if (!state.rewards.receipts[daily]) { state.rewards.receipts[daily] = true; state.rewards.crystals += EARN.daily; notes.push('Daily study bonus +' + EARN.daily + ' crystals') }
+  if (!state.rewards.receipts[daily]) { state.rewards.receipts[daily] = true; const amount=EARN.daily*(consumeLuck(state,'fortune')?2:1); state.rewards.crystals += amount; notes.push('Daily study bonus +' + amount + ' crystals') }
   if (hadEarlierMistake) {
     const repair = 'vault:repair:' + questionId
-    if (!state.rewards.receipts[repair]) { state.rewards.receipts[repair] = true; state.rewards.crystals += EARN.repair; notes.push('Mistake repaired +' + EARN.repair + ' crystal') }
+    if (!state.rewards.receipts[repair]) { state.rewards.receipts[repair] = true; const amount=EARN.repair+(consumeLuck(state,'mending')?1:0); state.rewards.crystals += amount; notes.push('Mistake repaired +' + amount + (amount===1?' crystal':' crystals')) }
   }
   return notes
 }

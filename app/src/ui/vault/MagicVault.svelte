@@ -1,8 +1,8 @@
 <script lang="ts">
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
- import {TREASURES,treasureById,readTreasury,buy,openChest,itemPrice,potionPrice,INGREDIENT_PRICE,CHEST_PRICE,EARN,sellablePotions,type Purchase,type ChestLoot,type Treasure} from '../../core/treasury'
- import {INGREDIENTS,ingredientById,readVault,have,potionCount} from '../../core/alchemy'
+ import {TREASURES,treasureById,readTreasury,buy,openChest,chestOdds,itemPrice,potionPrice,INGREDIENT_PRICE,CHEST_PRICE,EARN,sellablePotions,type Purchase,type ChestLoot,type Treasure} from '../../core/treasury'
+ import {INGREDIENTS,ingredientById,readVault,have,potionCount,luckRemaining} from '../../core/alchemy'
  import {icon,rewardIcons} from '../games/game-art'
  import BottleSvg from './BottleSvg.svelte'
  let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
@@ -102,6 +102,7 @@
   </div>
  {:else}
   <div class="chest-room" role="tabpanel">
+   <div aria-label="Current chest rarity odds" class="odds"><h4>Treasure rarity odds</h4><p>{luckRemaining(workspace.state,'wishclover')?'Wishclover active — arcane and celestial weights doubled.':'Normal rarity weights.'}</p>{#each chestOdds(workspace.state) as row}<span>{row.rarity}: {(row.probability*100).toFixed(2)}%</span>{:else}<p>All treasures owned. Chest grants crystals and ingredients; Wishclover remains active until a treasure draw.</p>{/each}</div>
    <div class="chest-stage" class:shake={opening==='shake'} class:burst={opening==='burst'||opening==='reveal'}>
     <span class="rays" aria-hidden="true"></span>
     <img class="chest" src={icon(rewardIcons.rareChest)} alt="Treasure chest"/>
@@ -162,4 +163,4 @@
 @keyframes rise{from{transform:translateY(20px) scale(.8);opacity:0}to{transform:none;opacity:1}}
 @keyframes sold{0%{box-shadow:0 0 0 0 #ffd36b}40%{box-shadow:0 0 18px 6px #ffd36b88}100%{box-shadow:none}}
 :global(.school.still) .vault *,:global(.school.still) .vault *::before,:global(.school.magic-paused) .vault *,:global(.school.magic-paused) .vault *::before{animation:none!important;transition:none!important}
-</style>
+.odds{width:100%;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;font-size:.85rem;color:#f5e7d2}.odds h4,.odds p{width:100%;margin:.1rem;text-align:center}.odds span{border:1px solid #6e5590;border-radius:8px;padding:.3rem;text-transform:capitalize}</style>
