@@ -23,6 +23,6 @@ it('keeps guided and independent attempts distinct and grants stable first-corre
   }
   const study = studyFrom(state.progress)
   expect(study.attempts.map(attempt => attempt.mode)).toEqual(['guided', 'independent', 'independent'])
-  expect(state.rewards).toMatchObject({ xp: 10, crystals: 1, receipts: { ['d669:first-correct:' + question.id]: true } })
+  expect(state.rewards).toMatchObject({ xp: 10, crystals: 3, /* 1 first-correct + 2 daily bonus */ receipts: { ['d669:first-correct:' + question.id]: true } })
   expect(studyScore(study.session!)).toBe(1)
 })

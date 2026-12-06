@@ -4,6 +4,7 @@ import { growFromStudy, growFromEffort } from './sanctuary'
 import { assessmentEligible, questions, sections, type D669Question } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
 import { applyGrowthPotions } from './alchemy'
+import { crystalBonuses } from './treasury'
 
 export type StudyMode = 'guided' | 'independent' | 'test'
 type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode; at?:string }
@@ -53,11 +54,14 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
 export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669Question,choice:string,mode:StudyMode){
     const correct = question.answer === choice
     const previouslyAttempted = study.attempts.some(a => a.question === question.id && a.mode !== 'guided')
+    const earlierMistake = study.attempts.some(a => a.question === question.id && a.mode !== 'guided' && !a.correct)
     state.sanctuary.lastStudyGrowth = []
     study.attempts.push({ question: question.id, chosen: choice, correct, mode: mode, at:new Date().toISOString() })
 
     // Guided and ungraded responses cannot earn independent reward receipts.
     const receipt = 'd669:first-correct:' + question.id
+    // Magic Vault crystals: daily study bonus and mistake repair (each receipt-guarded, never from guided mode).
+    if (correct && mode !== 'guided') crystalBonuses(state, question.id, earlierMistake)
     if (correct && mode !== 'guided' && !state.rewards.receipts[receipt]) {
       state.rewards.receipts[receipt] = true
       state.rewards.xp += 10

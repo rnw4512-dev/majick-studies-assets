@@ -1,7 +1,7 @@
 import {object} from '../sanctuary'
 import type {WorkspaceState} from '../workspace'
 // Central game reward policy. Academic XP/crystals and growth remain owned by recordStudyAnswer.
-export const GAME_REWARDS={sealXp:25,sealThreshold:80,mendingXp:0,legacyPerfectChapterFragments:1} as const
+export const GAME_REWARDS={sealXp:25,sealCrystals:5,sealThreshold:80,mendingXp:0,legacyPerfectChapterFragments:1} as const
 export const GAME_IDS=['whispering-library-1','whispering-library-2','whispering-library-3','whispering-library-4','whispering-library-5','whispering-library-6','whispering-library-7','whispering-library-8','whispering-library-9','guardian-gauntlet','memory-constellation','hex-breaker','section-sort','scholar-investigation','oracle-lens'] as const
 export type GameId=typeof GAME_IDS[number]
 export function isRewardGame(id:string):id is GameId{return GAME_IDS.some(g=>g===id)}
@@ -13,7 +13,7 @@ export function grantSeal(state:WorkspaceState,id:string,correct:number,total:nu
  if(!isRewardGame(id)||!Number.isInteger(correct)||!Number.isInteger(total)||total<1||correct<0||correct>total||correct*100<total*GAME_REWARDS.sealThreshold)return false
  const receipt='game:seal:'+id
  if(state.rewards.receipts[receipt])return false
- state.rewards.receipts[receipt]=true;state.rewards.xp+=GAME_REWARDS.sealXp
+ state.rewards.receipts[receipt]=true;state.rewards.xp+=GAME_REWARDS.sealXp;state.rewards.crystals+=GAME_REWARDS.sealCrystals
  collectible(state,receipt,id.replaceAll('-',' ')+' Realm Seal','seal')
  collectible(state,'game:flourish:'+id,id.replaceAll('-',' ')+' aura','flourish')
  return true

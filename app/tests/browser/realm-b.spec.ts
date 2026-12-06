@@ -26,7 +26,7 @@ for(const width of [390,820,1366])test('Realm B matching board and section sort 
  for(const [i,s] of sections.entries())await expect(card.locator('.game-options button').nth(i)).toContainText(s.title.replace(/^Section \d+:\s*/,''))
  const prompt=await card.getByRole('heading',{level:2}).innerText(),q=questions.find(q=>q.prompt===prompt)!
  await page.keyboard.press(q.section==='Section 5'?'1':'5');await expect(card.getByText('✗ Not quite')).toBeVisible();await expect(card.getByRole('button',{name:'Next question'})).toBeFocused();await expect(card.getByRole('button',{name:'Review this lesson'})).toBeVisible()
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await card.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0);await expect(page.getByLabel('Study rewards')).toHaveText('25 XP · 0 crystals')
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await card.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0);await expect(page.getByLabel('Study rewards')).toHaveText('25 XP · 5 crystals')
 })
 
 test('resumed constellation draws nonzero first-link geometry three consecutive times',async({page})=>{
