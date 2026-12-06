@@ -361,3 +361,5 @@ Copied ten exact locked evolution banners; provenance SHA256 recorded. Replaced 
 - Exact 80 approved asset copies, universal compatibility, saved original/Guardian/custom palettes, atomic purchase, equipment and placement; marketplace and Sanctuary controls.
 - Added selective chroma recoloring and 390/1366 browser screenshot tests. Gold protection is a luminance/hue heuristic, not a hand-authored material mask; visual inspection required before approval.
 - Branch based on 0299fa1; Claude's Potion Workshop is being developed separately. Reconcile Atelier entry point and integrate ingredient market, Luck effects and earning receipts only after Workshop baseline is approved.
+
+- Synced released Workshop baseline bed4bf4c; preserved Workshop default tab and added Magic Vault tab. Shared ingredient art/catalog, ledger id format, ingredient purchases, three active Luck potions, daily/repair/Seal crystal receipts and earned-chest odds. All economy changes remain in the draft branch.

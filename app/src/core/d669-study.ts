@@ -53,7 +53,7 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
 // Shared academic evidence and existing first-correct / effort ledger. Caller validates choices.
 export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669Question,choice:string,mode:StudyMode){
     const correct = question.answer === choice
-    const latest = study.attempts.findLast(a=>a.question===question.id&&a.mode!=='guided')
+    const latest = [...study.attempts].reverse().find(a=>a.question===question.id&&a.mode!=='guided')
     const previouslyAttempted = study.attempts.some(a => a.question === question.id && a.mode !== 'guided')
     state.sanctuary.lastStudyGrowth = []
     study.attempts.push({ question: question.id, chosen: choice, correct, mode: mode, at:new Date().toISOString() })

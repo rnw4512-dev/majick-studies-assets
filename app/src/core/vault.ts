@@ -76,7 +76,7 @@ export function purchaseIngredient(s:WorkspaceState,id:string,qty:number,op:stri
  const cost=ingredientPrice(id)*qty
  return transact(s,op,'ingredient-purchase',id,-cost,v=>{if(s.rewards.crystals<cost)throw Error('Need '+(cost-s.rewards.crystals)+' more Moon Crystals');v.ingredients[id]=have(readVault(s),id)+qty;s.rewards.crystals-=cost})
 }
-function luckCount(v:Vault,key:string){const n=v.effects.timers[key];return typeof n==='number'&&Number.isSafeInteger(n)&&n>0?n:0}
+export function luckCount(v:Vault,key:string){const n=v.effects.timers[key];return typeof n==='number'&&Number.isSafeInteger(n)&&n>0?n:0}
 function useLuck(v:Vault,key:string){const n=luckCount(v,key);if(!n)return false;v.effects.timers[key]=n-1;return true}
 function earn(s:WorkspaceState,key:string,kind:string,id:string,base:number,boost?:string){
  if(s.rewards.receipts[key])return 0
@@ -93,7 +93,7 @@ export function recordDailyAnswer(s:WorkspaceState,now=Date.now()){
  return n===5?earn(s,receipt,'daily-crystals',day,2,'fortune'):0
 }
 // Original legacy rarity weights, normalized over currently unowned treasures.
-export const chestWeights:Record<Rarity,number>={common:45,enchanted:30,rare:16,arcane:7,celestial:2}
+export const chestWeights:Record<Rarity,number>={common:54,enchanted:26,rare:13,arcane:6,celestial:1}
 export function chestOdds(s:WorkspaceState){
  const v=vaultFrom(s),available=treasures.filter(t=>!Object.hasOwn(v.owned,t.id))
  const rows=(Object.keys(chestWeights) as Rarity[]).filter(r=>available.some(t=>t.rarity===r)).map(r=>({rarity:r,weight:chestWeights[r]*(luckCount(v,'wishclover')&&['arcane','celestial'].includes(r)?2:1)}))
