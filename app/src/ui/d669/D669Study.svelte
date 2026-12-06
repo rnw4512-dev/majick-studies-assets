@@ -158,11 +158,11 @@
     <div class="d669-glass">
       <h3 tabindex="-1" bind:this={anchor}>{section.title}</h3>
       <div class="d669-controls">
-        <label>Lesson<select value={study.lesson} disabled={busy} onchange={event => openLesson(study.section, Number(event.currentTarget.value))}>
+        <label>Lesson<select aria-label="Lesson" value={study.lesson} disabled={busy} onchange={event => openLesson(study.section, Number(event.currentTarget.value))}>
           {#each section.lessons as item, index}<option value={index}>{item.title}</option>{/each}
         </select></label>
         {#if lesson.sublessons?.length}
-          <label>Topic<select value={study.topic} disabled={busy} onchange={event => openLesson(study.section, study.lesson, Number(event.currentTarget.value))}>
+          <label>Topic<select aria-label="Topic" value={study.topic} disabled={busy} onchange={event => openLesson(study.section, study.lesson, Number(event.currentTarget.value))}>
             {#each lesson.sublessons as item, index}<option value={index}>{item.title}</option>{/each}
           </select></label>
         {/if}

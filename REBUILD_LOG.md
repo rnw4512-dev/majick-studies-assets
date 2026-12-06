@@ -348,3 +348,5 @@ Inspected all 31 approved question tag assignments against actual topic text; no
 - Fixed changed topicPractice return contract in Exam Day and regression tests, replaced outdated generic fallback copy, added guided Multisensory/Fluency, saved-session rotation and explicit fallback browser tests. Existing test expectations now reflect intentional scope rules; no persistence changes.
 
 - CI #108: Svelte 0 errors/0 warnings, practice 7/7, 112/113 unit tests. Legacy extraction exact comparison detected intentional metadata corrections. Apply only the approved mapping and lesson ID to the deterministic extractor before its unchanged exact check; frozen current-site remains untouched. Extended browser suite to 390 and 1366, lesson quiz note, Quick 10 and seeded Exam Day topic launch. Scope notes match Claude review wording.
+
+- CI #109: all 113 unit tests and 79 browser tests passed, eight new guided navigation tests timed out resolving exact Lesson labels. Give the two native selectors explicit accessible names and locate their combobox roles. No change to selection, rewards, or workspace data.

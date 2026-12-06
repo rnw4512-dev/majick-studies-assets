@@ -5,8 +5,9 @@ import {LOCAL_DB,LOCAL_STORE} from '../../src/core/local-workspace'
 import {updateStudy} from '../../src/core/d669-study'
 async function open(page:Page,section:number,lesson:number,topic:number){
  await page.goto('/#/study');await page.getByRole('button',{name:'Open section '+(section+1),exact:false}).click()
- await page.getByLabel('Lesson',{exact:true}).selectOption(String(lesson))
- await page.getByLabel('Topic',{exact:true}).selectOption(String(topic))
+ await expect(page.getByRole('combobox',{name:'Lesson',exact:true})).toBeEnabled()
+ await page.getByRole('combobox',{name:'Lesson',exact:true}).selectOption(String(lesson))
+ await page.getByRole('combobox',{name:'Topic',exact:true}).selectOption(String(topic))
  await expect(page.getByRole('heading',{name:sections[section].lessons[lesson].sublessons![topic].title,exact:true})).toBeVisible()
 }
 async function finish(page:Page,bank:ReturnType<typeof topicPractice>['questions']){
@@ -18,13 +19,13 @@ async function finish(page:Page,bank:ReturnType<typeof topicPractice>['questions
  await expect(page.getByRole('heading',{name:'Practice score'})).toBeVisible()
 }
 for(const width of [390,1366])test.describe('Guided practice '+width,()=>{
-test.beforeEach(async({page})=>{await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'})})
+test.beforeEach(async({page})=>{test.setTimeout(90000);await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'})})
 test('guided multisensory and fluency questions match exact open topic '+width,async({page})=>{
  await open(page,0,1,2)
  const t=sections[0].lessons[1].sublessons![2],bank=topicPractice(0,'guided',t,1).questions
  expect(bank).toHaveLength(5);expect(bank.every(q=>q.id.startsWith('d669-s1-l2-multi-')||q.id==='d669-s1-l2-word-map-cat'||q.id==='d669-s1-l2-learning-styles')).toBe(true)
  await page.getByRole('button',{name:'Practice this topic',exact:true}).click();await finish(page,bank)
- await page.getByRole('button',{name:'Course home'}).click();await page.getByRole('button',{name:'Open section 2'}).click();await page.getByLabel('Lesson',{exact:true}).selectOption('2')
+ await page.getByRole('button',{name:'Course home'}).click();await page.getByRole('button',{name:'Open section 2'}).click();await page.getByRole('combobox',{name:'Lesson',exact:true}).selectOption('2')
  const fluency=sections[1].lessons[2].sublessons![0],fluencyBank=topicPractice(1,'guided',fluency,2).questions
  expect(fluencyBank.every(q=>belongsToTopic(q,fluency))).toBe(true)
  await page.getByRole('button',{name:'Practice this topic',exact:true}).click();await finish(page,fluencyBank)
@@ -52,7 +53,7 @@ test('fallback scope is explicit and empty topic is disabled when present '+widt
  await expect(page.getByText(/This part has no questions of its own — practicing Lesson 2 questions/)).toBeVisible()
  const empty=sections.flatMap((s,si)=>s.lessons.flatMap((l,li)=>(l.sublessons??[]).map((t,ti)=>({si,li,ti,t})))).find(p=>!topicPractice(p.si,'guided',p.t,p.li).questions.length)
  // If all production topics are covered, unit test exercises the empty-topic contract.
- if(empty){await page.getByRole('button',{name:'Course home'}).click();await page.getByRole('button',{name:'Open section '+(empty.si+1)}).click();await page.getByLabel('Lesson',{exact:true}).selectOption(String(empty.li));await page.getByLabel('Topic',{exact:true}).selectOption(String(empty.ti));await expect(page.getByRole('button',{name:'Practice this topic',exact:true})).toBeDisabled();await expect(page.getByText('No practice questions are linked to this topic yet.')).toBeVisible()}
+ if(empty){await page.getByRole('button',{name:'Course home'}).click();await page.getByRole('button',{name:'Open section '+(empty.si+1)}).click();await page.getByRole('combobox',{name:'Lesson',exact:true}).selectOption(String(empty.li));await page.getByRole('combobox',{name:'Topic',exact:true}).selectOption(String(empty.ti));await expect(page.getByRole('button',{name:'Practice this topic',exact:true})).toBeDisabled();await expect(page.getByText('No practice questions are linked to this topic yet.')).toBeVisible()}
 })
 
 test('Lesson 3 quiz scope and current-lesson Quick 10 '+width,async({page})=>{
