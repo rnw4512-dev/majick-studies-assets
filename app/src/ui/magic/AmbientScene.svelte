@@ -16,7 +16,7 @@
 <div class="ambient-scene living-room" data-ambient={room} data-painted={painted} aria-hidden="true">
  {#each anchors as entry (room+':'+entry.index)}
   <div class="calibrated-anchor" data-anchor={entry.index} data-kind={entry.anchor.kind} data-label={entry.anchor.label} data-x={entry.anchor.x} data-y={entry.anchor.y} data-safe={entry.safe} style:left={entry.x+'px'} style:top={entry.y+'px'} style:width={entry.w+'px'} style:height={entry.h+'px'} style:visibility={entry.safe?'visible':'hidden'}>
-   <span class="anchor-effect" class:ambient-motion={entry.moving} data-effect-kind={entry.anchor.kind} data-fx={entry.anchor.fx} style:--anchor-color={colors[entry.anchor.color??'warm']??colors.warm} style:--duration={(entry.anchor.speed==='slow'?15:5+entry.index%9)+'s'} style:--delay={-entry.index*.73+'s'} class:anchor-sway={!!entry.anchor.sway} class:anchor-pulse={!!entry.anchor.pulse} class:anchor-embers={!!entry.anchor.embers}></span>
+   <span class="anchor-effect" class:ambient-motion={entry.moving} data-effect-kind={entry.anchor.kind} data-fx={entry.anchor.fx} data-color={entry.anchor.color} style:--squash={entry.w>0?entry.h/entry.w:1} style:--anchor-color={colors[entry.anchor.color??'warm']??colors.warm} style:--duration={(entry.anchor.speed==='slow'?15:5+entry.index%9)+'s'} style:--delay={-entry.index*.73+'s'} class:anchor-sway={!!entry.anchor.sway} class:anchor-pulse={!!entry.anchor.pulse} class:anchor-embers={!!entry.anchor.embers}></span>
   </div>
  {/each}
  {#if reaction&&reactionAnchor?.safe}{#key reaction.id}<span class="room-reaction" data-reaction={reaction.kind} style:left={reactionAnchor.x+'px'} style:top={reactionAnchor.y+'px'}>{reaction.kind==='affection'?'♡ ♥ ♡':''}</span>{/key}{/if}

@@ -161,16 +161,18 @@
 .school.still .room-floater{display:none}
 .school:is(.still,.magic-paused) :is(.room-floater,.den-glow,.guardian-corner img,.anchor-effect){animation:none!important}
 
-/* Keep spinning artwork inside its elliptical painted aperture. */
-.anchor-effect[data-fx=portal],.anchor-effect[data-fx=floor-ring]{overflow:hidden;background:none;mask-image:none;animation:none!important}
-.anchor-effect[data-fx=portal]::before,.anchor-effect[data-fx=floor-ring]::before{content:'';position:absolute;inset:0;border-radius:50%;mask-image:radial-gradient(ellipse,transparent 20%,#000 32%,#000 56%,transparent 72%);background:conic-gradient(transparent 0 10%,var(--anchor-color) 15%,transparent 30%,var(--anchor-color) 50%,transparent 65%,var(--anchor-color) 80%,transparent 95%)}
-.anchor-effect[data-fx=portal]::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,var(--anchor-color),transparent 60%);opacity:.35}
-.anchor-effect[data-fx=floor-ring]::before{background:repeating-conic-gradient(var(--anchor-color) 0 2deg,transparent 2deg 12deg);mask-image:radial-gradient(ellipse,transparent 43%,#000 47%,#000 53%,transparent 60%)}
-.anchor-effect[data-fx=floor-ring]::after{content:'';position:absolute;inset:16%;background:repeating-conic-gradient(var(--anchor-color) 0 1deg,transparent 1deg 15deg);mask-image:radial-gradient(ellipse,transparent 40%,#000 48%,#000 54%,transparent 62%)}
+/* Rotate circular artwork in its own plane, then project into the painted ellipse.
+   The calibrated anchor remains fixed; only its circular inner layer rotates. */
+.anchor-effect:is([data-fx=portal],[data-fx=floor-ring]){position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;transform:translateY(-50%) scaleY(var(--squash,1));transform-origin:center;overflow:hidden;clip-path:circle(50%);border-radius:50%;background:none;mask-image:none;animation:none!important}
+.anchor-effect:is([data-fx=portal],[data-fx=floor-ring])::before{content:'';position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1;border-radius:50%;mask-image:radial-gradient(circle,transparent 20%,#000 32%,#000 56%,transparent 72%);background:conic-gradient(transparent 0 10%,var(--anchor-color) 15%,transparent 30%,var(--anchor-color) 50%,transparent 65%,var(--anchor-color) 80%,transparent 95%)}
+.anchor-effect[data-fx=portal]::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--anchor-color),transparent 60%);opacity:.35}
+.anchor-effect[data-fx=floor-ring]::before{background:repeating-conic-gradient(var(--anchor-color) 0 2deg,transparent 2deg 12deg);mask-image:radial-gradient(circle,transparent 43%,#000 47%,#000 53%,transparent 60%)}
+.anchor-effect[data-fx=floor-ring]::after{content:'';position:absolute;inset:16%;border-radius:50%;background:repeating-conic-gradient(var(--anchor-color) 0 1deg,transparent 1deg 15deg);mask-image:radial-gradient(circle,transparent 40%,#000 48%,#000 54%,transparent 62%)}
 .anchor-effect[data-fx=portal].ambient-motion::before{animation:life-swirl 10s linear infinite}
 .anchor-effect[data-fx=floor-ring].ambient-motion::before{animation:life-swirl 40s linear infinite}
 .anchor-effect[data-fx=floor-ring].ambient-motion::after{animation:life-swirl 40s linear infinite reverse}
 .anchor-effect[data-fx=portal].ambient-motion::after{animation:life-breathe 4s ease-in-out infinite}
+.anchor-effect[data-fx=portal][data-color=teal]{opacity:.4}
 @keyframes life-swirl{to{transform:rotate(360deg)}}
 @keyframes life-breathe{0%,100%{opacity:.25}50%{opacity:.65}}
 .school:is(.still,.magic-paused) .anchor-effect::before,.school:is(.still,.magic-paused) .anchor-effect::after{animation:none!important}

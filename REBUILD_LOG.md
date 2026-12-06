@@ -333,3 +333,5 @@ All ten rooms receive owner-specified Arcade sprite sets, three depth bands and 
 Room-native configuration and grounded Sanctuary corner, approved original props, HorrorPen bubble attribution, recalibrated portal/floor/mushroom effects. All workspace reads only. Bubble resize and browser validation pending. 3B paused.
 
 - Room Life v2 follow-up: corrected Svelte props rune naming collision found by CI #100; updated existing motion and arcade tests for native floaters and added asset hash/budget/anchor unit tests plus desktop and phone screenshot browser tests. Green CI and actual screenshot retention pending.
+
+- Claude interim review #101: repositioned Sanctuary den/Guardian/bowl; circular clipped swirl/rune plane scaled by painted aspect ratio; teal opacity .4 and area narrowed. Added four-width placement, active Guardian art/hue, two full room tours with exact saved-record equality, circular rotation bounds, and dedicated screenshot artifact CI. Bubble conversion still pending; no production or workspace code changed.
