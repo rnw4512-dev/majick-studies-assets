@@ -25,7 +25,7 @@
  <div class="room-prop" class:guardian-corner={p.guardian} data-prop={p.guardian?'guardian':p.file} data-x={p.x} data-y={p.y} data-safe={p.safe} style:left={p.px+'px'} style:top={p.py+'px'} style:width={p.width+'px'} style:height={p.height+'px'} style:visibility={p.safe?'visible':'hidden'}>
   <span class="contact-shadow"></span>
   {#if p.file==='fox-star-den.webp'}<span class="den-glow ambient-motion"></span>{/if}
-  <img class:ambient-motion={p.guardian} src={p.guardian?p.file:sceneUrl('props/'+p.file)} alt="" style:filter={p.guardian?'brightness(.85) hue-rotate('+p.hue+'deg)':'brightness(.8) saturate(.9)'}/>
+  <img class:ambient-motion={p.guardian} src={p.guardian?p.file:sceneUrl('props/'+p.file)} alt="" data-aura={p.guardian?guardian?.aura:undefined} style:filter={p.guardian?'brightness(.85) hue-rotate('+p.hue+'deg)'+(guardian?.aura?' drop-shadow(0 0 10px '+guardian.aura+') drop-shadow(0 0 4px '+guardian.aura+')':''):'brightness(.8) saturate(.9)'}/>
  </div>
  {/each}
 </div>

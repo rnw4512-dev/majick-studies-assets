@@ -20,10 +20,12 @@
   import GameRealm from './ui/games/GameRealm.svelte'
   import LearningObservatory from './ui/d669/LearningObservatory.svelte'
   import ExamDay from './ui/d669/ExamDay.svelte'
+  import PotionWorkshop from './ui/vault/PotionWorkshop.svelte'
   import D669Study from './ui/d669/D669Study.svelte'
   import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
   import type { Workspace } from './core/workspace'
   import PortalArrow from './ui/PortalArrow.svelte'
+  let atelierTab=$state<'market'|'workshop'>('workshop')
   let current = $state<RoomId>(roomFromHash(window.location.hash))
   const owner = 'aetheria-local-scholar'
   const vault = new BackupVault(window.indexedDB, owner)
@@ -153,8 +155,6 @@
           <section aria-labelledby="rooms-heading"><h2 id="rooms-heading" class="section-heading">Explore the Collegium</h2>
             <div class="room-grid">{#each rooms.slice(1) as item}<a class="room-card" href={roomLink(item.id)}><RoomIcon room={item.id}/><span><strong>{item.name}</strong><small>{item.description}</small></span><PortalArrow/></a>{/each}</div>
           </section>
-        {:else if current === 'atelier'}
-          {#if workspace && studyStore}<VaultPanel {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Magic Vault…</p>{/if}
         {:else if current === 'sanctuary'}
           {#if workspace && studyStore}<Sanctuary {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Sanctuary…</p>{/if}
         {:else if current === 'games'}
@@ -163,6 +163,8 @@
           {#if workspace && studyStore}<LearningObservatory {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Learning Observatory…</p>{/if}
         {:else if current === 'trials'}
           {#if workspace && studyStore}<ExamDay {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Exam Day…</p>{/if}
+        {:else if current === 'atelier'}
+          {#if workspace && studyStore}<div class="atelier-tabs" aria-label="Atelier activities"><button class="portal" aria-pressed={atelierTab==='market'} onclick={()=>atelierTab='market'}>Magic Vault</button><button class="portal" aria-pressed={atelierTab==='workshop'} onclick={()=>atelierTab='workshop'}>Potion Workshop</button></div>{#if atelierTab==='market'}<VaultPanel {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else}<PotionWorkshop {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{/if}{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Potion Workshop…</p>{/if}
         {:else if studying}
           {#if workspace && studyStore}
             <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={commitWorkspace} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>
