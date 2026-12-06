@@ -328,3 +328,16 @@ All ten rooms receive owner-specified Arcade sprite sets, three depth bands and 
 - Trials now displays read-only readiness, risk sections, missed topics, Guardian encouragement, decision rules and fatigue based only on real timestamps. Existing session and answer transaction reused; optional attempt timestamps recorded only on new answers. Final Moon Review uses 15 unique eligible items and stores starting section evidence in the existing session; completion reports actual improvement and emits the existing Trials reaction. No reward rules changed. 3B and 3C not started. CI and screenshots pending.
 
 - 3A Claude interim follow-up: fatigue uses valid dated independent/test attempts only (legacy undated records are ignored, not backfilled); unassessed priority topic card no longer calls a section weak. Added deterministic selection, fatigue, improvement, timestamp/reward unit tests and 390/1366 browser coverage with screenshot attachments, full review, motion, unfinished-session guard and read-only visit checks. New CI pending.
+
+## Room Life v2 checkpoint
+Room-native configuration and grounded Sanctuary corner, approved original props, HorrorPen bubble attribution, recalibrated portal/floor/mushroom effects. All workspace reads only. Bubble resize and browser validation pending. 3B paused.
+
+- Room Life v2 follow-up: corrected Svelte props rune naming collision found by CI #100; updated existing motion and arcade tests for native floaters and added asset hash/budget/anchor unit tests plus desktop and phone screenshot browser tests. Green CI and actual screenshot retention pending.
+
+- Claude interim review #101: repositioned Sanctuary den/Guardian/bowl; circular clipped swirl/rune plane scaled by painted aspect ratio; teal opacity .4 and area narrowed. Added four-width placement, active Guardian art/hue, two full room tours with exact saved-record equality, circular rotation bounds, and dedicated screenshot artifact CI. Bubble conversion still pending; no production or workspace code changed.
+
+- CI #102 caught recursive Playwright serialization typing in the test-only workspace fixture; pass JSON strings as in existing Exam Day fixtures. Visual review runner pinned to Ubuntu 24.04 for Playwright 1.56 compatibility. No runtime changes.
+
+- Claude final visual corrections: Sanctuary corner uses only existing transparent canon cutouts, stage adjusts width 7/8/9, feet unchanged; browser alpha test replaces evolution-card expectation. Temporary read-only conversion workflow generates exact 64×64 quality-85 WebP bytes from approved original bubble assets; remove workflow after committing converted blobs.
+
+- Final Room Life v2 bubble conversion: read-only CI #47677894011 generated quality-85 RGBA WebPs from the approved licensed source; committed all three actual 64×64 binaries (purple 2660 bytes, blue 2618, white 1684). Added RIFF/WebP header dimensions, alpha, size and SHA256 unit assertions; retained CC BY credit. Removed temporary conversion workflow. Await final foundation and screenshot CI and Claude review; no release.

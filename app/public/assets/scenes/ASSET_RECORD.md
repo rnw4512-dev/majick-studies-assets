@@ -62,3 +62,11 @@ Owner's original file names are listed so each file can be traced.
 
 Not imported (kept by the owner as spares): ChatGPT_Image_Dec_4_2026_09_59_02_PM-2, _09_59_05_PM-3, _09_53_20_PM-1 … _09_53_28_PM-6.
 
+
+## Room Life v2 — 2026-12-06
+Owner confirmed ChatGPT-generated, 2026-12-06: current-site/assets/rewards/items, current-site/assets/rewards/aurelia/items, current-site/assets/rewards/solstice/items (77 painted items). Only selected Solstice props copied byte-identically; source untouched.
+- `props/fox-star-den.webp` — `current-site/assets/rewards/solstice/items/fox-star-den.webp`; owner confirmed ChatGPT-generated 2026-12-06; expected SHA256 `217cc1c1b714d7db0297c82d070cae4b75396271493b7f81b631b7c93e007d1b`.
+- `props/nebula-bowl.webp` — `current-site/assets/rewards/solstice/items/nebula-bowl.webp`; owner confirmed ChatGPT-generated 2026-12-06; expected SHA256 `3e43d62cf412da2ce31ab4aaf689ed1a6d6d3e9630cb4009794c2c062fe1541a`.
+- `props/star-perch-tree.webp` — `current-site/assets/rewards/solstice/items/star-perch-tree.webp`; owner confirmed ChatGPT-generated 2026-12-06; expected SHA256 `88f42fd96cdc7913cb03f77325f85d8d087a75f05f09c2ad5b520ebdcb904a4c`.
+- Bubbles (8 colors) — HorrorPen, CC BY 3.0, https://opengameart.org/content/bubbles8-colors, https://creativecommons.org/licenses/by/3.0/. Purple, blue and white WebP copied from current-site/assets/licensed/Bubbles; resized to 64×64 WebP, quality 85, alpha preserved (Pillow 11.3.0, Lanczos). purple: 2660 bytes, SHA256 d1896b5610c2d0d5b2a39afcf910b22a5ec94f94fca03bfcbc6afef772797746; blue: 2618 bytes, SHA256 f7f14484d715f8ca1a69b69c9d8d0d89282f86aa29cbc2b032e4e7ddf4bf253b; white: 1684 bytes, SHA256 fd3848a0a64c750a0a6e27289c54ddf84bb86c94ab1a064c16e6414a27ade14e.
+- Original SVG/CSS particle drawings. Forest and ingredients packs excluded.

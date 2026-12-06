@@ -1,0 +1,842 @@
+{
+  "home": [
+    {
+      "x": 14,
+      "y": 18,
+      "label": "lantern left"
+    },
+    {
+      "x": 93,
+      "y": 33,
+      "label": "lantern right"
+    },
+    {
+      "x": 6,
+      "y": 77,
+      "label": "glowing mushroom"
+    },
+    {
+      "x": 9,
+      "y": 80,
+      "label": "glowing mushroom"
+    },
+    {
+      "x": 93,
+      "y": 83,
+      "label": "glowing mushroom"
+    },
+    {
+      "x": 96,
+      "y": 80,
+      "label": "glowing mushroom"
+    },
+    {
+      "x": 89,
+      "y": 35,
+      "label": "stone archway portal"
+    },
+    {
+      "x": 67,
+      "y": 25,
+      "label": "moonbeams"
+    },
+    {
+      "x": 50,
+      "y": 52,
+      "label": "fireflies drifting"
+    },
+    {
+      "x": 5,
+      "y": 50,
+      "label": "foxglove"
+    },
+    {
+      "x": 12,
+      "y": 45,
+      "label": "foxglove"
+    },
+    {
+      "x": 95,
+      "y": 50,
+      "label": "foxglove"
+    },
+    {
+      "x": 30,
+      "y": 35,
+      "label": "waterfall"
+    },
+    {
+      "x": 25,
+      "y": 20,
+      "label": "castle windows"
+    }
+  ],
+  "learn": [
+    {
+      "x": 20,
+      "y": 13,
+      "label": "hanging potion orb"
+    },
+    {
+      "x": 28,
+      "y": 22,
+      "label": "hanging potion orb"
+    },
+    {
+      "x": 25,
+      "y": 30,
+      "label": "hanging potion orb"
+    },
+    {
+      "x": 98,
+      "y": 30,
+      "label": "hanging potion orb"
+    },
+    {
+      "x": 10,
+      "y": 35,
+      "label": "candle"
+    },
+    {
+      "x": 23,
+      "y": 47,
+      "label": "candle"
+    },
+    {
+      "x": 11,
+      "y": 62,
+      "label": "candle"
+    },
+    {
+      "x": 72,
+      "y": 47,
+      "label": "candle"
+    },
+    {
+      "x": 74,
+      "y": 62,
+      "label": "candle"
+    },
+    {
+      "x": 98,
+      "y": 74,
+      "label": "candle"
+    },
+    {
+      "x": 21,
+      "y": 64,
+      "label": "crystal ball"
+    },
+    {
+      "x": 38,
+      "y": 73,
+      "label": "open book page shimmer"
+    },
+    {
+      "x": 61,
+      "y": 63,
+      "label": "quill"
+    },
+    {
+      "x": 43,
+      "y": 22,
+      "label": "moon"
+    },
+    {
+      "x": 52,
+      "y": 3,
+      "label": "chandelier ring"
+    },
+    {
+      "x": 73,
+      "y": 70,
+      "label": "crystals"
+    }
+  ],
+  "study": [
+    {
+      "x": 53,
+      "y": 27,
+      "label": "potion bottle"
+    },
+    {
+      "x": 49,
+      "y": 33,
+      "label": "potion bottle"
+    },
+    {
+      "x": 58,
+      "y": 33,
+      "label": "potion bottle"
+    },
+    {
+      "x": 5,
+      "y": 43,
+      "label": "armillary"
+    },
+    {
+      "x": 47,
+      "y": 8,
+      "label": "armillary"
+    },
+    {
+      "x": 45,
+      "y": 52,
+      "label": "crystal ball"
+    },
+    {
+      "x": 31,
+      "y": 68,
+      "label": "crystal ball"
+    },
+    {
+      "x": 98,
+      "y": 66,
+      "label": "crystal ball"
+    },
+    {
+      "x": 67,
+      "y": 23,
+      "label": "moon"
+    },
+    {
+      "x": 25,
+      "y": 30,
+      "label": "chalkboard chalk glints"
+    }
+  ],
+  "observatory": [
+    {
+      "x": 33,
+      "y": 22,
+      "label": "wall star chart"
+    },
+    {
+      "x": 46,
+      "y": 26,
+      "label": "wall star chart"
+    },
+    {
+      "x": 75,
+      "y": 16,
+      "label": "moon"
+    },
+    {
+      "x": 52,
+      "y": 4,
+      "label": "armillary chandelier"
+    },
+    {
+      "x": 52,
+      "y": 60,
+      "label": "table star map"
+    },
+    {
+      "x": 60,
+      "y": 33,
+      "label": "telescope lens"
+    },
+    {
+      "x": 3,
+      "y": 90,
+      "label": "crystal"
+    },
+    {
+      "x": 97,
+      "y": 51,
+      "label": "crystal"
+    },
+    {
+      "x": 9,
+      "y": 43,
+      "label": "candle"
+    },
+    {
+      "x": 9,
+      "y": 62,
+      "label": "candle"
+    },
+    {
+      "x": 97,
+      "y": 72,
+      "label": "candle"
+    }
+  ],
+  "sanctuary": [
+    {
+      "x": 20,
+      "y": 45,
+      "label": "waterfall"
+    },
+    {
+      "x": 28,
+      "y": 53,
+      "label": "pond"
+    },
+    {
+      "x": 27,
+      "y": 25,
+      "label": "star lantern"
+    },
+    {
+      "x": 16,
+      "y": 17,
+      "label": "nest"
+    },
+    {
+      "x": 2,
+      "y": 65,
+      "label": "crystal"
+    },
+    {
+      "x": 18,
+      "y": 50,
+      "label": "crystal"
+    },
+    {
+      "x": 26,
+      "y": 46,
+      "label": "crystal"
+    },
+    {
+      "x": 93,
+      "y": 87,
+      "label": "crystal"
+    },
+    {
+      "x": 8,
+      "y": 85,
+      "label": "white lily"
+    },
+    {
+      "x": 44,
+      "y": 28,
+      "label": "white lily"
+    },
+    {
+      "x": 59,
+      "y": 32,
+      "label": "white lily"
+    },
+    {
+      "x": 88,
+      "y": 78,
+      "label": "white lily"
+    },
+    {
+      "x": 87,
+      "y": 35,
+      "label": "star chart"
+    },
+    {
+      "x": 93,
+      "y": 23,
+      "label": "hanging basket"
+    },
+    {
+      "x": 60,
+      "y": 3,
+      "label": "moon"
+    },
+    {
+      "x": 50,
+      "y": 45,
+      "label": "fairies looping"
+    }
+  ],
+  "games": [
+    {
+      "x": 82,
+      "y": 42,
+      "label": "portal"
+    },
+    {
+      "x": 71,
+      "y": 40,
+      "label": "portal"
+    },
+    {
+      "x": 91,
+      "y": 45,
+      "label": "portal"
+    },
+    {
+      "x": 97,
+      "y": 45,
+      "label": "portal"
+    },
+    {
+      "x": 67,
+      "y": 25,
+      "label": "floating d20"
+    },
+    {
+      "x": 57,
+      "y": 5,
+      "label": "armillary + crystal"
+    },
+    {
+      "x": 63,
+      "y": 40,
+      "label": "puzzle cube"
+    },
+    {
+      "x": 6,
+      "y": 45,
+      "label": "prize wheel"
+    },
+    {
+      "x": 17,
+      "y": 40,
+      "label": "target cabinet"
+    },
+    {
+      "x": 44,
+      "y": 22,
+      "label": "phoenix"
+    },
+    {
+      "x": 40,
+      "y": 30,
+      "label": "scroll banner"
+    },
+    {
+      "x": 49,
+      "y": 53,
+      "label": "dragon table"
+    },
+    {
+      "x": 74,
+      "y": 15,
+      "label": "floating crystal"
+    },
+    {
+      "x": 85,
+      "y": 18,
+      "label": "floating crystal"
+    },
+    {
+      "x": 97,
+      "y": 26,
+      "label": "floating crystal"
+    }
+  ],
+  "atelier": [
+    {
+      "x": 12,
+      "y": 45,
+      "label": "cauldron bubbles"
+    },
+    {
+      "x": 15,
+      "y": 30,
+      "label": "violet smoke"
+    },
+    {
+      "x": 23,
+      "y": 40,
+      "label": "potion bottle"
+    },
+    {
+      "x": 26,
+      "y": 45,
+      "label": "potion bottle"
+    },
+    {
+      "x": 29,
+      "y": 42,
+      "label": "potion bottle"
+    },
+    {
+      "x": 44,
+      "y": 35,
+      "label": "levitating quill"
+    },
+    {
+      "x": 54,
+      "y": 32,
+      "label": "levitating compass"
+    },
+    {
+      "x": 64,
+      "y": 30,
+      "label": "levitating magnifier"
+    },
+    {
+      "x": 78,
+      "y": 40,
+      "label": "golden thread around gown"
+    },
+    {
+      "x": 63,
+      "y": 4,
+      "label": "armillary"
+    },
+    {
+      "x": 5,
+      "y": 55,
+      "label": "crystal"
+    },
+    {
+      "x": 27,
+      "y": 58,
+      "label": "crystal"
+    },
+    {
+      "x": 31,
+      "y": 52,
+      "label": "candle"
+    },
+    {
+      "x": 33,
+      "y": 48,
+      "label": "candle"
+    },
+    {
+      "x": 35,
+      "y": 50,
+      "label": "candle"
+    },
+    {
+      "x": 51,
+      "y": 45,
+      "label": "candle"
+    },
+    {
+      "x": 93,
+      "y": 50,
+      "label": "butterfly dome"
+    },
+    {
+      "x": 51,
+      "y": 63,
+      "label": "spool"
+    }
+  ],
+  "journal": [
+    {
+      "x": 49,
+      "y": 23,
+      "label": "floating book"
+    },
+    {
+      "x": 63,
+      "y": 35,
+      "label": "floating book"
+    },
+    {
+      "x": 67,
+      "y": 23,
+      "label": "page"
+    },
+    {
+      "x": 49,
+      "y": 38,
+      "label": "page"
+    },
+    {
+      "x": 57,
+      "y": 28,
+      "label": "quill self-writing"
+    },
+    {
+      "x": 41,
+      "y": 43,
+      "label": "quill self-writing"
+    },
+    {
+      "x": 68,
+      "y": 8,
+      "label": "constellation creature"
+    },
+    {
+      "x": 25,
+      "y": 42,
+      "label": "armillary"
+    },
+    {
+      "x": 63,
+      "y": 52,
+      "label": "teacup steam"
+    },
+    {
+      "x": 16,
+      "y": 30,
+      "label": "candle"
+    },
+    {
+      "x": 13,
+      "y": 38,
+      "label": "candle"
+    },
+    {
+      "x": 7,
+      "y": 42,
+      "label": "candle"
+    },
+    {
+      "x": 54,
+      "y": 43,
+      "label": "candle"
+    },
+    {
+      "x": 56,
+      "y": 42,
+      "label": "candle"
+    },
+    {
+      "x": 58,
+      "y": 46,
+      "label": "candle"
+    },
+    {
+      "x": 6,
+      "y": 79,
+      "label": "candle"
+    },
+    {
+      "x": 8,
+      "y": 83,
+      "label": "candle"
+    },
+    {
+      "x": 92,
+      "y": 65,
+      "label": "candle"
+    },
+    {
+      "x": 95,
+      "y": 30,
+      "label": "crystal ball"
+    },
+    {
+      "x": 96,
+      "y": 58,
+      "label": "flower dome"
+    },
+    {
+      "x": 17,
+      "y": 67,
+      "label": "sparkle trail along desk"
+    }
+  ],
+  "council": [
+    {
+      "x": 50,
+      "y": 10,
+      "label": "crystal chandelier rings"
+    },
+    {
+      "x": 38,
+      "y": 7,
+      "label": "chandelier crystal"
+    },
+    {
+      "x": 44,
+      "y": 18,
+      "label": "chandelier crystal"
+    },
+    {
+      "x": 50,
+      "y": 15,
+      "label": "chandelier crystal"
+    },
+    {
+      "x": 61,
+      "y": 15,
+      "label": "chandelier crystal"
+    },
+    {
+      "x": 35,
+      "y": 43,
+      "label": "floating scroll"
+    },
+    {
+      "x": 48,
+      "y": 39,
+      "label": "floating scroll"
+    },
+    {
+      "x": 53,
+      "y": 32,
+      "label": "floating scroll"
+    },
+    {
+      "x": 58,
+      "y": 30,
+      "label": "floating scroll"
+    },
+    {
+      "x": 73,
+      "y": 36,
+      "label": "magic circle"
+    },
+    {
+      "x": 80,
+      "y": 10,
+      "label": "constellation tapestry"
+    },
+    {
+      "x": 81,
+      "y": 30,
+      "label": "star map"
+    },
+    {
+      "x": 3,
+      "y": 23,
+      "label": "crystal sconce"
+    },
+    {
+      "x": 97,
+      "y": 23,
+      "label": "crystal sconce"
+    },
+    {
+      "x": 63,
+      "y": 42,
+      "label": "hourglass"
+    },
+    {
+      "x": 39,
+      "y": 53,
+      "label": "candle"
+    },
+    {
+      "x": 57,
+      "y": 52,
+      "label": "candle"
+    },
+    {
+      "x": 65,
+      "y": 53,
+      "label": "candle"
+    },
+    {
+      "x": 98,
+      "y": 48,
+      "label": "candle"
+    },
+    {
+      "x": 26,
+      "y": 15,
+      "label": "stained-glass moon"
+    }
+  ],
+  "trials": [
+    {
+      "x": 50,
+      "y": 10,
+      "label": "giant spell rings"
+    },
+    {
+      "x": 52,
+      "y": 62,
+      "label": "floor rune circle (large)"
+    },
+    {
+      "x": 19,
+      "y": 75,
+      "label": "floor rune circle"
+    },
+    {
+      "x": 40,
+      "y": 78,
+      "label": "floor rune circle"
+    },
+    {
+      "x": 66,
+      "y": 77,
+      "label": "floor rune circle"
+    },
+    {
+      "x": 85,
+      "y": 75,
+      "label": "floor rune circle"
+    },
+    {
+      "x": 13,
+      "y": 48,
+      "label": "training figure target"
+    },
+    {
+      "x": 22,
+      "y": 48,
+      "label": "training figure target"
+    },
+    {
+      "x": 28,
+      "y": 48,
+      "label": "training figure target"
+    },
+    {
+      "x": 77,
+      "y": 45,
+      "label": "floating weapons ring"
+    },
+    {
+      "x": 23,
+      "y": 31,
+      "label": "floating book"
+    },
+    {
+      "x": 85,
+      "y": 33,
+      "label": "floating book"
+    },
+    {
+      "x": 3,
+      "y": 62,
+      "label": "brazier"
+    },
+    {
+      "x": 97,
+      "y": 62,
+      "label": "brazier"
+    },
+    {
+      "x": 41,
+      "y": 47,
+      "label": "brazier"
+    },
+    {
+      "x": 65,
+      "y": 47,
+      "label": "brazier"
+    },
+    {
+      "x": 32,
+      "y": 52,
+      "label": "brazier"
+    },
+    {
+      "x": 7,
+      "y": 45,
+      "label": "crystal"
+    },
+    {
+      "x": 10,
+      "y": 86,
+      "label": "crystal"
+    },
+    {
+      "x": 93,
+      "y": 86,
+      "label": "crystal"
+    },
+    {
+      "x": 83,
+      "y": 48,
+      "label": "crystal"
+    },
+    {
+      "x": 95,
+      "y": 42,
+      "label": "spectral griffin"
+    },
+    {
+      "x": 35,
+      "y": 25,
+      "label": "violet energy swirls"
+    }
+  ]
+}

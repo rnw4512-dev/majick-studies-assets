@@ -108,6 +108,36 @@
       "author": "Matthew Pablo",
       "license": "CC-BY-3.0",
       "source": "https://opengameart.org/content/enchanted-festival"
+    },
+    {
+      "path": "assets/scenes/life/bubble-purple.webp",
+      "author": "HorrorPen",
+      "license": "CC-BY-3.0",
+      "source": "https://opengameart.org/content/bubbles8-colors",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "notes": "Resized to 64×64 WebP, quality 85; alpha preserved.",
+      "bytes": 2660,
+      "sha256": "d1896b5610c2d0d5b2a39afcf910b22a5ec94f94fca03bfcbc6afef772797746"
+    },
+    {
+      "path": "assets/scenes/life/bubble-blue.webp",
+      "author": "HorrorPen",
+      "license": "CC-BY-3.0",
+      "source": "https://opengameart.org/content/bubbles8-colors",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "notes": "Resized to 64×64 WebP, quality 85; alpha preserved.",
+      "bytes": 2618,
+      "sha256": "f7f14484d715f8ca1a69b69c9d8d0d89282f86aa29cbc2b032e4e7ddf4bf253b"
+    },
+    {
+      "path": "assets/scenes/life/bubble-white.webp",
+      "author": "HorrorPen",
+      "license": "CC-BY-3.0",
+      "source": "https://opengameart.org/content/bubbles8-colors",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "notes": "Resized to 64×64 WebP, quality 85; alpha preserved.",
+      "bytes": 1684,
+      "sha256": "fd3848a0a64c750a0a6e27289c54ddf84bb86c94ab1a064c16e6414a27ade14e"
     }
   ]
 }

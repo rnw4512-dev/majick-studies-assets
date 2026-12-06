@@ -131,3 +131,51 @@
 .room-reaction:is([data-reaction=evolve],[data-reaction=trial],[data-reaction=portal]){background:radial-gradient(ellipse,transparent 28%,#ffe9a6bb 43%,#d9b4ff44 52%,transparent 70%)}
 @keyframes room-react{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
 .school:is(.still,.magic-paused) .room-reaction{display:none;animation:none}
+
+/* Room Life v2 — original drawn particles, grounded owner artwork. */
+.ambient-scene>.room-life-layer{inset:0;pointer-events:none}
+.room-floater{position:absolute;display:block;transform:translate(-50%,-50%);pointer-events:none;opacity:.65;animation:life-drift var(--duration) ease-in-out var(--delay) infinite}
+.room-floater img,.room-floater svg{width:100%;height:100%;object-fit:contain;display:block}
+.room-floater[data-kind=firefly]{background:radial-gradient(circle,#fff7bb 0 12%,#f7ce6877 22%,transparent 70%);mix-blend-mode:screen}
+.room-floater:is([data-kind=dust],[data-kind=chalk],[data-kind=thread-spark],[data-kind=ember]){background:radial-gradient(circle,#ffe5a8 0 15%,#f6c77777 28%,transparent 68%);mix-blend-mode:screen}
+.room-floater[data-kind=chalk]{background:radial-gradient(circle,#fff 0 15%,#d3d9ff88 25%,transparent 65%)}
+.room-floater[data-kind=orb]{background:radial-gradient(circle,#e9ffe5 0%,#9ae8c480 24%,transparent 68%);mix-blend-mode:screen}
+.room-floater[data-kind=water-sparkle]{background:radial-gradient(ellipse,#d8ffffbb,transparent 70%);height:3px!important;mix-blend-mode:screen}
+.room-floater:is([data-kind=ember],[data-kind=bubble],[data-kind=petal]){animation-name:life-rise}
+.room-floater[data-kind=star-link]{mix-blend-mode:screen}
+.room-floater[data-kind=sprite]{filter:drop-shadow(0 0 3px #efc88055)}
+@keyframes life-drift{0%,100%{transform:translate(-50%,-50%);opacity:.32}50%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:.8}}
+@keyframes life-rise{0%{transform:translate(-50%,-50%);opacity:0}25%{opacity:.65}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:0}}
+.room-prop{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
+.room-prop img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.contact-shadow{position:absolute;bottom:-7%;left:5%;width:90%;height:14%;background:#0a00148c;filter:blur(4px);border-radius:50%}
+.den-glow{position:absolute;inset:-15%;background:radial-gradient(ellipse,#c9a2ff35,transparent 66%);animation:anchor-pulse 6s ease-in-out infinite;mix-blend-mode:screen}
+.guardian-corner img{transform-origin:bottom center;animation:guardian-breathe 4.5s ease-in-out infinite}
+@keyframes guardian-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.02)}}
+.anchor-effect[data-fx=portal]{background:conic-gradient(from 0deg,transparent 0 10%,var(--anchor-color) 15%,transparent 30%,var(--anchor-color) 50%,transparent 65%,var(--anchor-color) 80%,transparent 95%);mask-image:radial-gradient(ellipse,transparent 20%,#000 32%,#000 56%,transparent 72%);mix-blend-mode:screen;opacity:.68}
+.anchor-effect[data-fx=portal].ambient-motion{animation:anchor-spin 10s linear infinite}
+.anchor-effect[data-fx=floor-ring]{background:repeating-conic-gradient(var(--anchor-color) 0 2deg,transparent 2deg 12deg);mask-image:radial-gradient(ellipse,transparent 43%,#000 47%,#000 53%,transparent 59%);mix-blend-mode:screen;opacity:.7}
+.anchor-effect[data-fx=floor-ring].ambient-motion{animation:anchor-spin 40s linear infinite}
+.anchor-effect[data-fx=mushroom]{background:radial-gradient(ellipse,#e9dcff66,transparent 65%);mix-blend-mode:screen}
+.anchor-effect[data-fx=mushroom].ambient-motion{animation:anchor-pulse 6s ease-in-out var(--delay) infinite}
+.school.still .room-floater{display:none}
+.school:is(.still,.magic-paused) :is(.room-floater,.den-glow,.guardian-corner img,.anchor-effect){animation:none!important}
+
+/* Rotate circular artwork in its own plane, then project into the painted ellipse.
+   The calibrated anchor remains fixed; only its circular inner layer rotates. */
+.anchor-effect:is([data-fx=portal],[data-fx=floor-ring]){position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;transform:translateY(-50%) scaleY(var(--squash,1));transform-origin:center;overflow:hidden;clip-path:circle(50%);border-radius:50%;background:none;mask-image:none;animation:none!important}
+.anchor-effect:is([data-fx=portal],[data-fx=floor-ring])::before{content:'';position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1;border-radius:50%;mask-image:radial-gradient(circle,transparent 20%,#000 32%,#000 56%,transparent 72%);background:conic-gradient(transparent 0 10%,var(--anchor-color) 15%,transparent 30%,var(--anchor-color) 50%,transparent 65%,var(--anchor-color) 80%,transparent 95%)}
+.anchor-effect[data-fx=portal]::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--anchor-color),transparent 60%);opacity:.35}
+.anchor-effect[data-fx=floor-ring]::before{background:repeating-conic-gradient(var(--anchor-color) 0 2deg,transparent 2deg 12deg);mask-image:radial-gradient(circle,transparent 43%,#000 47%,#000 53%,transparent 60%)}
+.anchor-effect[data-fx=floor-ring]::after{content:'';position:absolute;inset:16%;border-radius:50%;background:repeating-conic-gradient(var(--anchor-color) 0 1deg,transparent 1deg 15deg);mask-image:radial-gradient(circle,transparent 40%,#000 48%,#000 54%,transparent 62%)}
+.anchor-effect[data-fx=portal].ambient-motion::before{animation:life-swirl 10s linear infinite}
+.anchor-effect[data-fx=floor-ring].ambient-motion::before{animation:life-swirl 40s linear infinite}
+.anchor-effect[data-fx=floor-ring].ambient-motion::after{animation:life-swirl 40s linear infinite reverse}
+.anchor-effect[data-fx=portal].ambient-motion::after{animation:life-breathe 4s ease-in-out infinite}
+.anchor-effect[data-fx=portal][data-color=teal]{opacity:.4}
+@keyframes life-swirl{to{transform:rotate(360deg)}}
+@keyframes life-breathe{0%,100%{opacity:.25}50%{opacity:.65}}
+.school:is(.still,.magic-paused) .anchor-effect::before,.school:is(.still,.magic-paused) .anchor-effect::after{animation:none!important}
+.room-floater[data-kind=star-link] path{stroke-dasharray:32;animation:life-trace 8s ease-in-out infinite}
+@keyframes life-trace{0%,100%{stroke-dashoffset:32;opacity:0}50%{stroke-dashoffset:0;opacity:.65}}
+.school:is(.still,.magic-paused) .room-floater path{animation:none!important}

@@ -1,1154 +1,1252 @@
 {
- "schemaVersion": 1,
- "calibratedBy": "Claude, 2026-12-05, from 10%-grid overlays of each painting at full size",
- "units": "x,y are percent of the painting's own full width/height (before cover cropping); area is [x1,y1,x2,y2] in the same units",
- "kinds": [
-  "flicker",
-  "glow-pulse",
-  "portal-swirl",
-  "ripple",
-  "rising",
-  "orbit",
-  "bob",
-  "trace",
-  "ring-spin",
-  "twinkle",
-  "shimmer",
-  "glint",
-  "breathe",
-  "sway",
-  "drift",
-  "trail",
-  "fireflies",
-  "fairies"
- ],
- "rooms": {
-  "home": {
-   "painting": "fairy-hatch-forest.webp",
-   "size": [
-    1672,
-    941
-   ],
-   "anchors": [
-    {
-     "x": 14,
-     "y": 18,
-     "kind": "glow-pulse",
-     "label": "lantern left"
+  "schemaVersion": 1,
+  "calibratedBy": "Claude, 2026-12-05, from 10%-grid overlays of each painting at full size",
+  "units": "x,y are percent of the painting's own full width/height (before cover cropping); area is [x1,y1,x2,y2] in the same units",
+  "kinds": [
+    "flicker",
+    "glow-pulse",
+    "portal-swirl",
+    "ripple",
+    "rising",
+    "orbit",
+    "bob",
+    "trace",
+    "ring-spin",
+    "twinkle",
+    "shimmer",
+    "glint",
+    "breathe",
+    "sway",
+    "drift",
+    "trail",
+    "fireflies",
+    "fairies"
+  ],
+  "rooms": {
+    "home": {
+      "painting": "fairy-hatch-forest.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "anchors": [
+        {
+          "x": 14,
+          "y": 18,
+          "kind": "glow-pulse",
+          "label": "lantern left"
+        },
+        {
+          "x": 93,
+          "y": 33,
+          "kind": "glow-pulse",
+          "label": "lantern right"
+        },
+        {
+          "x": 6,
+          "y": 77,
+          "kind": "glow-pulse",
+          "label": "glowing mushroom",
+          "fx": "mushroom",
+          "area": [
+            3.5,
+            74.5,
+            8.5,
+            79.5
+          ]
+        },
+        {
+          "x": 9,
+          "y": 80,
+          "kind": "glow-pulse",
+          "label": "glowing mushroom",
+          "fx": "mushroom",
+          "area": [
+            6.5,
+            77.5,
+            11.5,
+            82.5
+          ]
+        },
+        {
+          "x": 93,
+          "y": 83,
+          "kind": "glow-pulse",
+          "label": "glowing mushroom",
+          "fx": "mushroom",
+          "area": [
+            90.5,
+            80.5,
+            95.5,
+            85.5
+          ]
+        },
+        {
+          "x": 96,
+          "y": 80,
+          "kind": "glow-pulse",
+          "label": "glowing mushroom",
+          "fx": "mushroom",
+          "area": [
+            93.5,
+            77.5,
+            98.5,
+            82.5
+          ]
+        },
+        {
+          "x": 91.5,
+          "y": 33,
+          "kind": "portal-swirl",
+          "label": "stone archway portal",
+          "color": "violet",
+          "area": [
+            88,
+            20,
+            95,
+            46
+          ],
+          "fx": "portal"
+        },
+        {
+          "x": 67,
+          "y": 25,
+          "kind": "shimmer",
+          "label": "moonbeams",
+          "area": [
+            60,
+            5,
+            75,
+            45
+          ]
+        },
+        {
+          "x": 50,
+          "y": 52,
+          "kind": "fireflies",
+          "label": "fireflies drifting",
+          "area": [
+            20,
+            35,
+            80,
+            70
+          ]
+        },
+        {
+          "x": 5,
+          "y": 50,
+          "kind": "glow-pulse",
+          "label": "foxglove"
+        },
+        {
+          "x": 12,
+          "y": 45,
+          "kind": "glow-pulse",
+          "label": "foxglove"
+        },
+        {
+          "x": 95,
+          "y": 50,
+          "kind": "glow-pulse",
+          "label": "foxglove"
+        },
+        {
+          "x": 30,
+          "y": 35,
+          "kind": "shimmer",
+          "label": "waterfall"
+        },
+        {
+          "x": 25,
+          "y": 20,
+          "kind": "twinkle",
+          "label": "castle windows"
+        }
+      ]
     },
-    {
-     "x": 93,
-     "y": 33,
-     "kind": "glow-pulse",
-     "label": "lantern right"
+    "learn": {
+      "painting": "ancient-study-library-v1.webp",
+      "size": [
+        1774,
+        887
+      ],
+      "anchors": [
+        {
+          "x": 20,
+          "y": 13,
+          "kind": "glow-pulse",
+          "label": "hanging potion orb",
+          "color": "purple",
+          "sway": true
+        },
+        {
+          "x": 28,
+          "y": 22,
+          "kind": "glow-pulse",
+          "label": "hanging potion orb",
+          "color": "green",
+          "sway": true
+        },
+        {
+          "x": 25,
+          "y": 30,
+          "kind": "glow-pulse",
+          "label": "hanging potion orb",
+          "color": "blue",
+          "sway": true
+        },
+        {
+          "x": 98,
+          "y": 30,
+          "kind": "glow-pulse",
+          "label": "hanging potion orb",
+          "color": "green",
+          "sway": true
+        },
+        {
+          "x": 10,
+          "y": 35,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 23,
+          "y": 47,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 11,
+          "y": 62,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 72,
+          "y": 47,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 74,
+          "y": 62,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 98,
+          "y": 74,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 21,
+          "y": 64,
+          "kind": "glow-pulse",
+          "label": "crystal ball"
+        },
+        {
+          "x": 38,
+          "y": 73,
+          "kind": "rising",
+          "label": "open book page shimmer"
+        },
+        {
+          "x": 61,
+          "y": 63,
+          "kind": "glow-pulse",
+          "label": "quill"
+        },
+        {
+          "x": 43,
+          "y": 22,
+          "kind": "glow-pulse",
+          "label": "moon"
+        },
+        {
+          "x": 52,
+          "y": 3,
+          "kind": "ring-spin",
+          "label": "chandelier ring"
+        },
+        {
+          "x": 73,
+          "y": 70,
+          "kind": "twinkle",
+          "label": "crystals"
+        }
+      ]
     },
-    {
-     "x": 6,
-     "y": 77,
-     "kind": "glow-pulse",
-     "label": "glowing mushroom"
+    "study": {
+      "painting": "learn-classroom-v2.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "note": "keep existing painted-candle flames",
+      "anchors": [
+        {
+          "x": 53,
+          "y": 27,
+          "kind": "orbit",
+          "label": "potion bottle",
+          "color": "purple"
+        },
+        {
+          "x": 49,
+          "y": 33,
+          "kind": "orbit",
+          "label": "potion bottle",
+          "color": "blue"
+        },
+        {
+          "x": 58,
+          "y": 33,
+          "kind": "orbit",
+          "label": "potion bottle",
+          "color": "green"
+        },
+        {
+          "x": 5,
+          "y": 43,
+          "kind": "ring-spin",
+          "label": "armillary"
+        },
+        {
+          "x": 47,
+          "y": 8,
+          "kind": "ring-spin",
+          "label": "armillary"
+        },
+        {
+          "x": 45,
+          "y": 52,
+          "kind": "glow-pulse",
+          "label": "crystal ball"
+        },
+        {
+          "x": 31,
+          "y": 68,
+          "kind": "glow-pulse",
+          "label": "crystal ball"
+        },
+        {
+          "x": 98,
+          "y": 66,
+          "kind": "glow-pulse",
+          "label": "crystal ball"
+        },
+        {
+          "x": 67,
+          "y": 23,
+          "kind": "glow-pulse",
+          "label": "moon"
+        },
+        {
+          "x": 25,
+          "y": 30,
+          "kind": "twinkle",
+          "label": "chalkboard chalk glints"
+        }
+      ]
     },
-    {
-     "x": 9,
-     "y": 80,
-     "kind": "glow-pulse",
-     "label": "glowing mushroom"
+    "observatory": {
+      "painting": "game-observatory-v1.webp",
+      "size": [
+        1774,
+        887
+      ],
+      "anchors": [
+        {
+          "x": 33,
+          "y": 22,
+          "kind": "trace",
+          "label": "wall star chart"
+        },
+        {
+          "x": 46,
+          "y": 26,
+          "kind": "trace",
+          "label": "wall star chart"
+        },
+        {
+          "x": 75,
+          "y": 16,
+          "kind": "glow-pulse",
+          "label": "moon"
+        },
+        {
+          "x": 52,
+          "y": 4,
+          "kind": "ring-spin",
+          "label": "armillary chandelier"
+        },
+        {
+          "x": 52,
+          "y": 60,
+          "kind": "twinkle",
+          "label": "table star map"
+        },
+        {
+          "x": 60,
+          "y": 33,
+          "kind": "glint",
+          "label": "telescope lens"
+        },
+        {
+          "x": 3,
+          "y": 90,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 97,
+          "y": 51,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 9,
+          "y": 43,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 9,
+          "y": 62,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 97,
+          "y": 72,
+          "kind": "flicker",
+          "label": "candle"
+        }
+      ]
     },
-    {
-     "x": 93,
-     "y": 83,
-     "kind": "glow-pulse",
-     "label": "glowing mushroom"
+    "sanctuary": {
+      "painting": "celestial-sanctuary-v1.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "anchors": [
+        {
+          "x": 20,
+          "y": 45,
+          "kind": "shimmer",
+          "label": "waterfall"
+        },
+        {
+          "x": 28,
+          "y": 53,
+          "kind": "ripple",
+          "label": "pond"
+        },
+        {
+          "x": 27,
+          "y": 25,
+          "kind": "glow-pulse",
+          "label": "star lantern"
+        },
+        {
+          "x": 16,
+          "y": 17,
+          "kind": "glow-pulse",
+          "label": "nest",
+          "color": "warm"
+        },
+        {
+          "x": 2,
+          "y": 65,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 18,
+          "y": 50,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 26,
+          "y": 46,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 93,
+          "y": 87,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 8,
+          "y": 85,
+          "kind": "breathe",
+          "label": "white lily"
+        },
+        {
+          "x": 44,
+          "y": 28,
+          "kind": "breathe",
+          "label": "white lily"
+        },
+        {
+          "x": 59,
+          "y": 32,
+          "kind": "breathe",
+          "label": "white lily"
+        },
+        {
+          "x": 88,
+          "y": 78,
+          "kind": "breathe",
+          "label": "white lily"
+        },
+        {
+          "x": 87,
+          "y": 35,
+          "kind": "twinkle",
+          "label": "star chart"
+        },
+        {
+          "x": 93,
+          "y": 23,
+          "kind": "sway",
+          "label": "hanging basket"
+        },
+        {
+          "x": 60,
+          "y": 3,
+          "kind": "glow-pulse",
+          "label": "moon"
+        },
+        {
+          "x": 50,
+          "y": 45,
+          "kind": "fairies",
+          "label": "fairies looping",
+          "area": [
+            10,
+            15,
+            90,
+            70
+          ]
+        }
+      ]
     },
-    {
-     "x": 96,
-     "y": 80,
-     "kind": "glow-pulse",
-     "label": "glowing mushroom"
+    "games": {
+      "painting": "enchanted-game-realm-v1.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "anchors": [
+        {
+          "x": 81,
+          "y": 38,
+          "kind": "portal-swirl",
+          "label": "portal",
+          "color": "violet",
+          "area": [
+            75,
+            24,
+            87,
+            52
+          ],
+          "fx": "portal"
+        },
+        {
+          "x": 70.5,
+          "y": 41.5,
+          "kind": "portal-swirl",
+          "label": "portal",
+          "color": "green",
+          "area": [
+            67,
+            33,
+            74,
+            50
+          ],
+          "fx": "portal"
+        },
+        {
+          "x": 90.8,
+          "y": 40.5,
+          "kind": "portal-swirl",
+          "label": "portal",
+          "color": "teal",
+          "area": [
+            89,
+            31,
+            93,
+            44
+          ],
+          "fx": "portal"
+        },
+        {
+          "x": 96.8,
+          "y": 41,
+          "kind": "portal-swirl",
+          "label": "portal",
+          "color": "orange",
+          "area": [
+            94,
+            30,
+            99.5,
+            52
+          ],
+          "fx": "portal"
+        },
+        {
+          "x": 67,
+          "y": 25,
+          "kind": "bob",
+          "label": "floating d20"
+        },
+        {
+          "x": 57,
+          "y": 5,
+          "kind": "ring-spin",
+          "label": "armillary + crystal"
+        },
+        {
+          "x": 63,
+          "y": 40,
+          "kind": "orbit",
+          "label": "puzzle cube"
+        },
+        {
+          "x": 6,
+          "y": 45,
+          "kind": "ring-spin",
+          "label": "prize wheel"
+        },
+        {
+          "x": 17,
+          "y": 40,
+          "kind": "glow-pulse",
+          "label": "target cabinet"
+        },
+        {
+          "x": 44,
+          "y": 22,
+          "kind": "shimmer",
+          "label": "phoenix"
+        },
+        {
+          "x": 40,
+          "y": 30,
+          "kind": "glint",
+          "label": "scroll banner"
+        },
+        {
+          "x": 49,
+          "y": 53,
+          "kind": "glow-pulse",
+          "label": "dragon table"
+        },
+        {
+          "x": 74,
+          "y": 15,
+          "kind": "twinkle",
+          "label": "floating crystal"
+        },
+        {
+          "x": 85,
+          "y": 18,
+          "kind": "twinkle",
+          "label": "floating crystal"
+        },
+        {
+          "x": 97,
+          "y": 26,
+          "kind": "twinkle",
+          "label": "floating crystal"
+        }
+      ]
     },
-    {
-     "x": 89,
-     "y": 35,
-     "kind": "portal-swirl",
-     "label": "stone archway portal",
-     "color": "violet"
+    "atelier": {
+      "painting": "enchanted-atelier-v1.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "anchors": [
+        {
+          "x": 12,
+          "y": 45,
+          "kind": "rising",
+          "label": "cauldron bubbles"
+        },
+        {
+          "x": 15,
+          "y": 30,
+          "kind": "rising",
+          "label": "violet smoke"
+        },
+        {
+          "x": 23,
+          "y": 40,
+          "kind": "orbit",
+          "label": "potion bottle"
+        },
+        {
+          "x": 26,
+          "y": 45,
+          "kind": "orbit",
+          "label": "potion bottle"
+        },
+        {
+          "x": 29,
+          "y": 42,
+          "kind": "orbit",
+          "label": "potion bottle"
+        },
+        {
+          "x": 44,
+          "y": 35,
+          "kind": "bob",
+          "label": "levitating quill"
+        },
+        {
+          "x": 54,
+          "y": 32,
+          "kind": "bob",
+          "label": "levitating compass"
+        },
+        {
+          "x": 64,
+          "y": 30,
+          "kind": "bob",
+          "label": "levitating magnifier"
+        },
+        {
+          "x": 78,
+          "y": 40,
+          "kind": "trace",
+          "label": "golden thread around gown"
+        },
+        {
+          "x": 63,
+          "y": 4,
+          "kind": "glow-pulse",
+          "label": "armillary"
+        },
+        {
+          "x": 5,
+          "y": 55,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 27,
+          "y": 58,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 31,
+          "y": 52,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 33,
+          "y": 48,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 35,
+          "y": 50,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 51,
+          "y": 45,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 93,
+          "y": 50,
+          "kind": "glow-pulse",
+          "label": "butterfly dome"
+        },
+        {
+          "x": 51,
+          "y": 63,
+          "kind": "glint",
+          "label": "spool"
+        }
+      ]
     },
-    {
-     "x": 67,
-     "y": 25,
-     "kind": "shimmer",
-     "label": "moonbeams",
-     "area": [
-      60,
-      5,
-      75,
-      45
-     ]
+    "journal": {
+      "painting": "scholars-journal-v1.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "anchors": [
+        {
+          "x": 49,
+          "y": 23,
+          "kind": "bob",
+          "label": "floating book"
+        },
+        {
+          "x": 63,
+          "y": 35,
+          "kind": "bob",
+          "label": "floating book"
+        },
+        {
+          "x": 67,
+          "y": 23,
+          "kind": "drift",
+          "label": "page"
+        },
+        {
+          "x": 49,
+          "y": 38,
+          "kind": "drift",
+          "label": "page"
+        },
+        {
+          "x": 57,
+          "y": 28,
+          "kind": "trail",
+          "label": "quill self-writing"
+        },
+        {
+          "x": 41,
+          "y": 43,
+          "kind": "trail",
+          "label": "quill self-writing"
+        },
+        {
+          "x": 68,
+          "y": 8,
+          "kind": "trace",
+          "label": "constellation creature"
+        },
+        {
+          "x": 25,
+          "y": 42,
+          "kind": "orbit",
+          "label": "armillary"
+        },
+        {
+          "x": 63,
+          "y": 52,
+          "kind": "rising",
+          "label": "teacup steam"
+        },
+        {
+          "x": 16,
+          "y": 30,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 13,
+          "y": 38,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 7,
+          "y": 42,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 54,
+          "y": 43,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 56,
+          "y": 42,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 58,
+          "y": 46,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 6,
+          "y": 79,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 8,
+          "y": 83,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 92,
+          "y": 65,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 95,
+          "y": 30,
+          "kind": "glow-pulse",
+          "label": "crystal ball"
+        },
+        {
+          "x": 96,
+          "y": 58,
+          "kind": "glow-pulse",
+          "label": "flower dome"
+        },
+        {
+          "x": 17,
+          "y": 67,
+          "kind": "twinkle",
+          "label": "sparkle trail along desk",
+          "area": [
+            5,
+            60,
+            30,
+            75
+          ]
+        }
+      ]
     },
-    {
-     "x": 50,
-     "y": 52,
-     "kind": "fireflies",
-     "label": "fireflies drifting",
-     "area": [
-      20,
-      35,
-      80,
-      70
-     ]
+    "council": {
+      "painting": "council-chamber-v1.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "anchors": [
+        {
+          "x": 50,
+          "y": 10,
+          "kind": "ring-spin",
+          "label": "crystal chandelier rings"
+        },
+        {
+          "x": 38,
+          "y": 7,
+          "kind": "glow-pulse",
+          "label": "chandelier crystal"
+        },
+        {
+          "x": 44,
+          "y": 18,
+          "kind": "glow-pulse",
+          "label": "chandelier crystal"
+        },
+        {
+          "x": 50,
+          "y": 15,
+          "kind": "glow-pulse",
+          "label": "chandelier crystal"
+        },
+        {
+          "x": 61,
+          "y": 15,
+          "kind": "glow-pulse",
+          "label": "chandelier crystal"
+        },
+        {
+          "x": 35,
+          "y": 43,
+          "kind": "drift",
+          "label": "floating scroll"
+        },
+        {
+          "x": 48,
+          "y": 39,
+          "kind": "drift",
+          "label": "floating scroll"
+        },
+        {
+          "x": 53,
+          "y": 32,
+          "kind": "drift",
+          "label": "floating scroll"
+        },
+        {
+          "x": 58,
+          "y": 30,
+          "kind": "drift",
+          "label": "floating scroll"
+        },
+        {
+          "x": 73,
+          "y": 36,
+          "kind": "portal-swirl",
+          "label": "magic circle",
+          "speed": "slow"
+        },
+        {
+          "x": 80,
+          "y": 10,
+          "kind": "trace",
+          "label": "constellation tapestry"
+        },
+        {
+          "x": 81,
+          "y": 30,
+          "kind": "twinkle",
+          "label": "star map"
+        },
+        {
+          "x": 3,
+          "y": 23,
+          "kind": "glow-pulse",
+          "label": "crystal sconce"
+        },
+        {
+          "x": 97,
+          "y": 23,
+          "kind": "glow-pulse",
+          "label": "crystal sconce"
+        },
+        {
+          "x": 63,
+          "y": 42,
+          "kind": "glow-pulse",
+          "label": "hourglass"
+        },
+        {
+          "x": 39,
+          "y": 53,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 57,
+          "y": 52,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 65,
+          "y": 53,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 98,
+          "y": 48,
+          "kind": "flicker",
+          "label": "candle"
+        },
+        {
+          "x": 26,
+          "y": 15,
+          "kind": "glow-pulse",
+          "label": "stained-glass moon"
+        }
+      ]
     },
-    {
-     "x": 5,
-     "y": 50,
-     "kind": "glow-pulse",
-     "label": "foxglove"
-    },
-    {
-     "x": 12,
-     "y": 45,
-     "kind": "glow-pulse",
-     "label": "foxglove"
-    },
-    {
-     "x": 95,
-     "y": 50,
-     "kind": "glow-pulse",
-     "label": "foxglove"
-    },
-    {
-     "x": 30,
-     "y": 35,
-     "kind": "shimmer",
-     "label": "waterfall"
-    },
-    {
-     "x": 25,
-     "y": 20,
-     "kind": "twinkle",
-     "label": "castle windows"
+    "trials": {
+      "painting": "trial-chamber-v1.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "anchors": [
+        {
+          "x": 50,
+          "y": 10,
+          "kind": "ring-spin",
+          "label": "giant spell rings"
+        },
+        {
+          "x": 51,
+          "y": 63,
+          "kind": "ring-spin",
+          "label": "floor rune circle (large)",
+          "pulse": true,
+          "area": [
+            22,
+            56,
+            80,
+            70
+          ],
+          "fx": "floor-ring"
+        },
+        {
+          "x": 19,
+          "y": 75,
+          "kind": "ring-spin",
+          "label": "floor rune circle",
+          "pulse": true,
+          "area": [
+            12,
+            71,
+            28,
+            81
+          ],
+          "fx": "floor-ring"
+        },
+        {
+          "x": 40,
+          "y": 78,
+          "kind": "ring-spin",
+          "label": "floor rune circle",
+          "pulse": true,
+          "area": [
+            31,
+            72,
+            49,
+            83
+          ],
+          "fx": "floor-ring"
+        },
+        {
+          "x": 66,
+          "y": 77,
+          "kind": "ring-spin",
+          "label": "floor rune circle",
+          "pulse": true,
+          "area": [
+            57,
+            72,
+            76,
+            83
+          ],
+          "fx": "floor-ring"
+        },
+        {
+          "x": 85,
+          "y": 75,
+          "kind": "ring-spin",
+          "label": "floor rune circle",
+          "pulse": true,
+          "area": [
+            77,
+            70,
+            95,
+            80
+          ],
+          "fx": "floor-ring"
+        },
+        {
+          "x": 13,
+          "y": 48,
+          "kind": "glow-pulse",
+          "label": "training figure target"
+        },
+        {
+          "x": 22,
+          "y": 48,
+          "kind": "glow-pulse",
+          "label": "training figure target"
+        },
+        {
+          "x": 28,
+          "y": 48,
+          "kind": "glow-pulse",
+          "label": "training figure target"
+        },
+        {
+          "x": 77,
+          "y": 45,
+          "kind": "orbit",
+          "label": "floating weapons ring"
+        },
+        {
+          "x": 23,
+          "y": 31,
+          "kind": "bob",
+          "label": "floating book"
+        },
+        {
+          "x": 85,
+          "y": 33,
+          "kind": "bob",
+          "label": "floating book"
+        },
+        {
+          "x": 3,
+          "y": 62,
+          "kind": "flicker",
+          "label": "brazier",
+          "embers": true
+        },
+        {
+          "x": 97,
+          "y": 62,
+          "kind": "flicker",
+          "label": "brazier",
+          "embers": true
+        },
+        {
+          "x": 41,
+          "y": 47,
+          "kind": "flicker",
+          "label": "brazier",
+          "embers": true
+        },
+        {
+          "x": 65,
+          "y": 47,
+          "kind": "flicker",
+          "label": "brazier",
+          "embers": true
+        },
+        {
+          "x": 32,
+          "y": 52,
+          "kind": "flicker",
+          "label": "brazier",
+          "embers": true
+        },
+        {
+          "x": 7,
+          "y": 45,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 10,
+          "y": 86,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 93,
+          "y": 86,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 83,
+          "y": 48,
+          "kind": "glow-pulse",
+          "label": "crystal"
+        },
+        {
+          "x": 95,
+          "y": 42,
+          "kind": "shimmer",
+          "label": "spectral griffin"
+        },
+        {
+          "x": 35,
+          "y": 25,
+          "kind": "drift",
+          "label": "violet energy swirls"
+        }
+      ]
     }
-   ]
-  },
-  "learn": {
-   "painting": "ancient-study-library-v1.webp",
-   "size": [
-    1774,
-    887
-   ],
-   "anchors": [
-    {
-     "x": 20,
-     "y": 13,
-     "kind": "glow-pulse",
-     "label": "hanging potion orb",
-     "color": "purple",
-     "sway": true
-    },
-    {
-     "x": 28,
-     "y": 22,
-     "kind": "glow-pulse",
-     "label": "hanging potion orb",
-     "color": "green",
-     "sway": true
-    },
-    {
-     "x": 25,
-     "y": 30,
-     "kind": "glow-pulse",
-     "label": "hanging potion orb",
-     "color": "blue",
-     "sway": true
-    },
-    {
-     "x": 98,
-     "y": 30,
-     "kind": "glow-pulse",
-     "label": "hanging potion orb",
-     "color": "green",
-     "sway": true
-    },
-    {
-     "x": 10,
-     "y": 35,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 23,
-     "y": 47,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 11,
-     "y": 62,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 72,
-     "y": 47,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 74,
-     "y": 62,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 98,
-     "y": 74,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 21,
-     "y": 64,
-     "kind": "glow-pulse",
-     "label": "crystal ball"
-    },
-    {
-     "x": 38,
-     "y": 73,
-     "kind": "rising",
-     "label": "open book page shimmer"
-    },
-    {
-     "x": 61,
-     "y": 63,
-     "kind": "glow-pulse",
-     "label": "quill"
-    },
-    {
-     "x": 43,
-     "y": 22,
-     "kind": "glow-pulse",
-     "label": "moon"
-    },
-    {
-     "x": 52,
-     "y": 3,
-     "kind": "ring-spin",
-     "label": "chandelier ring"
-    },
-    {
-     "x": 73,
-     "y": 70,
-     "kind": "twinkle",
-     "label": "crystals"
-    }
-   ]
-  },
-  "study": {
-   "painting": "learn-classroom-v2.webp",
-   "size": [
-    1672,
-    941
-   ],
-   "note": "keep existing painted-candle flames",
-   "anchors": [
-    {
-     "x": 53,
-     "y": 27,
-     "kind": "orbit",
-     "label": "potion bottle",
-     "color": "purple"
-    },
-    {
-     "x": 49,
-     "y": 33,
-     "kind": "orbit",
-     "label": "potion bottle",
-     "color": "blue"
-    },
-    {
-     "x": 58,
-     "y": 33,
-     "kind": "orbit",
-     "label": "potion bottle",
-     "color": "green"
-    },
-    {
-     "x": 5,
-     "y": 43,
-     "kind": "ring-spin",
-     "label": "armillary"
-    },
-    {
-     "x": 47,
-     "y": 8,
-     "kind": "ring-spin",
-     "label": "armillary"
-    },
-    {
-     "x": 45,
-     "y": 52,
-     "kind": "glow-pulse",
-     "label": "crystal ball"
-    },
-    {
-     "x": 31,
-     "y": 68,
-     "kind": "glow-pulse",
-     "label": "crystal ball"
-    },
-    {
-     "x": 98,
-     "y": 66,
-     "kind": "glow-pulse",
-     "label": "crystal ball"
-    },
-    {
-     "x": 67,
-     "y": 23,
-     "kind": "glow-pulse",
-     "label": "moon"
-    },
-    {
-     "x": 25,
-     "y": 30,
-     "kind": "twinkle",
-     "label": "chalkboard chalk glints"
-    }
-   ]
-  },
-  "observatory": {
-   "painting": "game-observatory-v1.webp",
-   "size": [
-    1774,
-    887
-   ],
-   "anchors": [
-    {
-     "x": 33,
-     "y": 22,
-     "kind": "trace",
-     "label": "wall star chart"
-    },
-    {
-     "x": 46,
-     "y": 26,
-     "kind": "trace",
-     "label": "wall star chart"
-    },
-    {
-     "x": 75,
-     "y": 16,
-     "kind": "glow-pulse",
-     "label": "moon"
-    },
-    {
-     "x": 52,
-     "y": 4,
-     "kind": "ring-spin",
-     "label": "armillary chandelier"
-    },
-    {
-     "x": 52,
-     "y": 60,
-     "kind": "twinkle",
-     "label": "table star map"
-    },
-    {
-     "x": 60,
-     "y": 33,
-     "kind": "glint",
-     "label": "telescope lens"
-    },
-    {
-     "x": 3,
-     "y": 90,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 97,
-     "y": 51,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 9,
-     "y": 43,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 9,
-     "y": 62,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 97,
-     "y": 72,
-     "kind": "flicker",
-     "label": "candle"
-    }
-   ]
-  },
-  "sanctuary": {
-   "painting": "celestial-sanctuary-v1.webp",
-   "size": [
-    1672,
-    941
-   ],
-   "anchors": [
-    {
-     "x": 20,
-     "y": 45,
-     "kind": "shimmer",
-     "label": "waterfall"
-    },
-    {
-     "x": 28,
-     "y": 53,
-     "kind": "ripple",
-     "label": "pond"
-    },
-    {
-     "x": 27,
-     "y": 25,
-     "kind": "glow-pulse",
-     "label": "star lantern"
-    },
-    {
-     "x": 16,
-     "y": 17,
-     "kind": "glow-pulse",
-     "label": "nest",
-     "color": "warm"
-    },
-    {
-     "x": 2,
-     "y": 65,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 18,
-     "y": 50,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 26,
-     "y": 46,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 93,
-     "y": 87,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 8,
-     "y": 85,
-     "kind": "breathe",
-     "label": "white lily"
-    },
-    {
-     "x": 44,
-     "y": 28,
-     "kind": "breathe",
-     "label": "white lily"
-    },
-    {
-     "x": 59,
-     "y": 32,
-     "kind": "breathe",
-     "label": "white lily"
-    },
-    {
-     "x": 88,
-     "y": 78,
-     "kind": "breathe",
-     "label": "white lily"
-    },
-    {
-     "x": 87,
-     "y": 35,
-     "kind": "twinkle",
-     "label": "star chart"
-    },
-    {
-     "x": 93,
-     "y": 23,
-     "kind": "sway",
-     "label": "hanging basket"
-    },
-    {
-     "x": 60,
-     "y": 3,
-     "kind": "glow-pulse",
-     "label": "moon"
-    },
-    {
-     "x": 50,
-     "y": 45,
-     "kind": "fairies",
-     "label": "fairies looping",
-     "area": [
-      10,
-      15,
-      90,
-      70
-     ]
-    }
-   ]
-  },
-  "games": {
-   "painting": "enchanted-game-realm-v1.webp",
-   "size": [
-    1672,
-    941
-   ],
-   "anchors": [
-    {
-     "x": 82,
-     "y": 42,
-     "kind": "portal-swirl",
-     "label": "portal",
-     "color": "violet"
-    },
-    {
-     "x": 71,
-     "y": 40,
-     "kind": "portal-swirl",
-     "label": "portal",
-     "color": "green"
-    },
-    {
-     "x": 91,
-     "y": 45,
-     "kind": "portal-swirl",
-     "label": "portal",
-     "color": "teal"
-    },
-    {
-     "x": 97,
-     "y": 45,
-     "kind": "portal-swirl",
-     "label": "portal",
-     "color": "orange"
-    },
-    {
-     "x": 67,
-     "y": 25,
-     "kind": "bob",
-     "label": "floating d20"
-    },
-    {
-     "x": 57,
-     "y": 5,
-     "kind": "ring-spin",
-     "label": "armillary + crystal"
-    },
-    {
-     "x": 63,
-     "y": 40,
-     "kind": "orbit",
-     "label": "puzzle cube"
-    },
-    {
-     "x": 6,
-     "y": 45,
-     "kind": "ring-spin",
-     "label": "prize wheel"
-    },
-    {
-     "x": 17,
-     "y": 40,
-     "kind": "glow-pulse",
-     "label": "target cabinet"
-    },
-    {
-     "x": 44,
-     "y": 22,
-     "kind": "shimmer",
-     "label": "phoenix"
-    },
-    {
-     "x": 40,
-     "y": 30,
-     "kind": "glint",
-     "label": "scroll banner"
-    },
-    {
-     "x": 49,
-     "y": 53,
-     "kind": "glow-pulse",
-     "label": "dragon table"
-    },
-    {
-     "x": 74,
-     "y": 15,
-     "kind": "twinkle",
-     "label": "floating crystal"
-    },
-    {
-     "x": 85,
-     "y": 18,
-     "kind": "twinkle",
-     "label": "floating crystal"
-    },
-    {
-     "x": 97,
-     "y": 26,
-     "kind": "twinkle",
-     "label": "floating crystal"
-    }
-   ]
-  },
-  "atelier": {
-   "painting": "enchanted-atelier-v1.webp",
-   "size": [
-    1672,
-    941
-   ],
-   "anchors": [
-    {
-     "x": 12,
-     "y": 45,
-     "kind": "rising",
-     "label": "cauldron bubbles"
-    },
-    {
-     "x": 15,
-     "y": 30,
-     "kind": "rising",
-     "label": "violet smoke"
-    },
-    {
-     "x": 23,
-     "y": 40,
-     "kind": "orbit",
-     "label": "potion bottle"
-    },
-    {
-     "x": 26,
-     "y": 45,
-     "kind": "orbit",
-     "label": "potion bottle"
-    },
-    {
-     "x": 29,
-     "y": 42,
-     "kind": "orbit",
-     "label": "potion bottle"
-    },
-    {
-     "x": 44,
-     "y": 35,
-     "kind": "bob",
-     "label": "levitating quill"
-    },
-    {
-     "x": 54,
-     "y": 32,
-     "kind": "bob",
-     "label": "levitating compass"
-    },
-    {
-     "x": 64,
-     "y": 30,
-     "kind": "bob",
-     "label": "levitating magnifier"
-    },
-    {
-     "x": 78,
-     "y": 40,
-     "kind": "trace",
-     "label": "golden thread around gown"
-    },
-    {
-     "x": 63,
-     "y": 4,
-     "kind": "glow-pulse",
-     "label": "armillary"
-    },
-    {
-     "x": 5,
-     "y": 55,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 27,
-     "y": 58,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 31,
-     "y": 52,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 33,
-     "y": 48,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 35,
-     "y": 50,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 51,
-     "y": 45,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 93,
-     "y": 50,
-     "kind": "glow-pulse",
-     "label": "butterfly dome"
-    },
-    {
-     "x": 51,
-     "y": 63,
-     "kind": "glint",
-     "label": "spool"
-    }
-   ]
-  },
-  "journal": {
-   "painting": "scholars-journal-v1.webp",
-   "size": [
-    1672,
-    941
-   ],
-   "anchors": [
-    {
-     "x": 49,
-     "y": 23,
-     "kind": "bob",
-     "label": "floating book"
-    },
-    {
-     "x": 63,
-     "y": 35,
-     "kind": "bob",
-     "label": "floating book"
-    },
-    {
-     "x": 67,
-     "y": 23,
-     "kind": "drift",
-     "label": "page"
-    },
-    {
-     "x": 49,
-     "y": 38,
-     "kind": "drift",
-     "label": "page"
-    },
-    {
-     "x": 57,
-     "y": 28,
-     "kind": "trail",
-     "label": "quill self-writing"
-    },
-    {
-     "x": 41,
-     "y": 43,
-     "kind": "trail",
-     "label": "quill self-writing"
-    },
-    {
-     "x": 68,
-     "y": 8,
-     "kind": "trace",
-     "label": "constellation creature"
-    },
-    {
-     "x": 25,
-     "y": 42,
-     "kind": "orbit",
-     "label": "armillary"
-    },
-    {
-     "x": 63,
-     "y": 52,
-     "kind": "rising",
-     "label": "teacup steam"
-    },
-    {
-     "x": 16,
-     "y": 30,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 13,
-     "y": 38,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 7,
-     "y": 42,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 54,
-     "y": 43,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 56,
-     "y": 42,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 58,
-     "y": 46,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 6,
-     "y": 79,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 8,
-     "y": 83,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 92,
-     "y": 65,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 95,
-     "y": 30,
-     "kind": "glow-pulse",
-     "label": "crystal ball"
-    },
-    {
-     "x": 96,
-     "y": 58,
-     "kind": "glow-pulse",
-     "label": "flower dome"
-    },
-    {
-     "x": 17,
-     "y": 67,
-     "kind": "twinkle",
-     "label": "sparkle trail along desk",
-     "area": [
-      5,
-      60,
-      30,
-      75
-     ]
-    }
-   ]
-  },
-  "council": {
-   "painting": "council-chamber-v1.webp",
-   "size": [
-    1672,
-    941
-   ],
-   "anchors": [
-    {
-     "x": 50,
-     "y": 10,
-     "kind": "ring-spin",
-     "label": "crystal chandelier rings"
-    },
-    {
-     "x": 38,
-     "y": 7,
-     "kind": "glow-pulse",
-     "label": "chandelier crystal"
-    },
-    {
-     "x": 44,
-     "y": 18,
-     "kind": "glow-pulse",
-     "label": "chandelier crystal"
-    },
-    {
-     "x": 50,
-     "y": 15,
-     "kind": "glow-pulse",
-     "label": "chandelier crystal"
-    },
-    {
-     "x": 61,
-     "y": 15,
-     "kind": "glow-pulse",
-     "label": "chandelier crystal"
-    },
-    {
-     "x": 35,
-     "y": 43,
-     "kind": "drift",
-     "label": "floating scroll"
-    },
-    {
-     "x": 48,
-     "y": 39,
-     "kind": "drift",
-     "label": "floating scroll"
-    },
-    {
-     "x": 53,
-     "y": 32,
-     "kind": "drift",
-     "label": "floating scroll"
-    },
-    {
-     "x": 58,
-     "y": 30,
-     "kind": "drift",
-     "label": "floating scroll"
-    },
-    {
-     "x": 73,
-     "y": 36,
-     "kind": "portal-swirl",
-     "label": "magic circle",
-     "speed": "slow"
-    },
-    {
-     "x": 80,
-     "y": 10,
-     "kind": "trace",
-     "label": "constellation tapestry"
-    },
-    {
-     "x": 81,
-     "y": 30,
-     "kind": "twinkle",
-     "label": "star map"
-    },
-    {
-     "x": 3,
-     "y": 23,
-     "kind": "glow-pulse",
-     "label": "crystal sconce"
-    },
-    {
-     "x": 97,
-     "y": 23,
-     "kind": "glow-pulse",
-     "label": "crystal sconce"
-    },
-    {
-     "x": 63,
-     "y": 42,
-     "kind": "glow-pulse",
-     "label": "hourglass"
-    },
-    {
-     "x": 39,
-     "y": 53,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 57,
-     "y": 52,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 65,
-     "y": 53,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 98,
-     "y": 48,
-     "kind": "flicker",
-     "label": "candle"
-    },
-    {
-     "x": 26,
-     "y": 15,
-     "kind": "glow-pulse",
-     "label": "stained-glass moon"
-    }
-   ]
-  },
-  "trials": {
-   "painting": "trial-chamber-v1.webp",
-   "size": [
-    1672,
-    941
-   ],
-   "anchors": [
-    {
-     "x": 50,
-     "y": 10,
-     "kind": "ring-spin",
-     "label": "giant spell rings"
-    },
-    {
-     "x": 52,
-     "y": 62,
-     "kind": "ring-spin",
-     "label": "floor rune circle (large)",
-     "pulse": true
-    },
-    {
-     "x": 19,
-     "y": 75,
-     "kind": "ring-spin",
-     "label": "floor rune circle",
-     "pulse": true
-    },
-    {
-     "x": 40,
-     "y": 78,
-     "kind": "ring-spin",
-     "label": "floor rune circle",
-     "pulse": true
-    },
-    {
-     "x": 66,
-     "y": 77,
-     "kind": "ring-spin",
-     "label": "floor rune circle",
-     "pulse": true
-    },
-    {
-     "x": 85,
-     "y": 75,
-     "kind": "ring-spin",
-     "label": "floor rune circle",
-     "pulse": true
-    },
-    {
-     "x": 13,
-     "y": 48,
-     "kind": "glow-pulse",
-     "label": "training figure target"
-    },
-    {
-     "x": 22,
-     "y": 48,
-     "kind": "glow-pulse",
-     "label": "training figure target"
-    },
-    {
-     "x": 28,
-     "y": 48,
-     "kind": "glow-pulse",
-     "label": "training figure target"
-    },
-    {
-     "x": 77,
-     "y": 45,
-     "kind": "orbit",
-     "label": "floating weapons ring"
-    },
-    {
-     "x": 23,
-     "y": 31,
-     "kind": "bob",
-     "label": "floating book"
-    },
-    {
-     "x": 85,
-     "y": 33,
-     "kind": "bob",
-     "label": "floating book"
-    },
-    {
-     "x": 3,
-     "y": 62,
-     "kind": "flicker",
-     "label": "brazier",
-     "embers": true
-    },
-    {
-     "x": 97,
-     "y": 62,
-     "kind": "flicker",
-     "label": "brazier",
-     "embers": true
-    },
-    {
-     "x": 41,
-     "y": 47,
-     "kind": "flicker",
-     "label": "brazier",
-     "embers": true
-    },
-    {
-     "x": 65,
-     "y": 47,
-     "kind": "flicker",
-     "label": "brazier",
-     "embers": true
-    },
-    {
-     "x": 32,
-     "y": 52,
-     "kind": "flicker",
-     "label": "brazier",
-     "embers": true
-    },
-    {
-     "x": 7,
-     "y": 45,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 10,
-     "y": 86,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 93,
-     "y": 86,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 83,
-     "y": 48,
-     "kind": "glow-pulse",
-     "label": "crystal"
-    },
-    {
-     "x": 95,
-     "y": 42,
-     "kind": "shimmer",
-     "label": "spectral griffin"
-    },
-    {
-     "x": 35,
-     "y": 25,
-     "kind": "drift",
-     "label": "violet energy swirls"
-    }
-   ]
   }
- }
 }

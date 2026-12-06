@@ -1,0 +1,473 @@
+{
+  "home": {
+    "floaters": [
+      {
+        "kind": "firefly",
+        "area": [
+          25,
+          55,
+          70,
+          82
+        ],
+        "count": 4,
+        "phone": 2
+      },
+      {
+        "kind": "petal",
+        "area": [
+          2,
+          8,
+          24,
+          40
+        ],
+        "count": 2,
+        "phone": 1
+      },
+      {
+        "kind": "petal",
+        "area": [
+          80,
+          40,
+          98,
+          70
+        ],
+        "count": 1,
+        "phone": 1
+      }
+    ],
+    "props": []
+  },
+  "learn": {
+    "floaters": [
+      {
+        "kind": "dust",
+        "area": [
+          30,
+          55,
+          75,
+          80
+        ],
+        "count": 4,
+        "phone": 2
+      },
+      {
+        "kind": "page",
+        "area": [
+          55,
+          15,
+          80,
+          40
+        ],
+        "count": 1,
+        "phone": 1
+      }
+    ],
+    "props": []
+  },
+  "study": {
+    "floaters": [
+      {
+        "kind": "orb",
+        "area": [
+          45,
+          25,
+          60,
+          40
+        ],
+        "count": 3,
+        "phone": 2
+      },
+      {
+        "kind": "chalk",
+        "area": [
+          8,
+          20,
+          37,
+          45
+        ],
+        "count": 3,
+        "phone": 1
+      }
+    ],
+    "props": []
+  },
+  "observatory": {
+    "floaters": [
+      {
+        "kind": "sprite",
+        "area": [
+          55,
+          15,
+          80,
+          35
+        ],
+        "count": 1,
+        "phone": 1,
+        "file": "puzzle-star-tokens"
+      },
+      {
+        "kind": "star-link",
+        "area": [
+          30,
+          55,
+          75,
+          75
+        ],
+        "count": 4,
+        "phone": 2
+      }
+    ],
+    "props": []
+  },
+  "sanctuary": {
+    "floaters": [
+      {
+        "kind": "firefly",
+        "area": [
+          15,
+          40,
+          85,
+          70
+        ],
+        "count": 4,
+        "phone": 2
+      },
+      {
+        "kind": "petal",
+        "area": [
+          35,
+          5,
+          65,
+          30
+        ],
+        "count": 2,
+        "phone": 1
+      },
+      {
+        "kind": "water-sparkle",
+        "area": [
+          17,
+          48,
+          32,
+          54
+        ],
+        "count": 2,
+        "phone": 1
+      }
+    ],
+    "props": [
+      {
+        "file": "star-perch-tree.webp",
+        "x": 72,
+        "y": 72,
+        "w": 9,
+        "ratio": 0.93359375
+      },
+      {
+        "file": "fox-star-den.webp",
+        "x": 47,
+        "y": 78,
+        "w": 13,
+        "ratio": 1.501466275659824
+      },
+      {
+        "file": "nebula-bowl.webp",
+        "x": 61.5,
+        "y": 79,
+        "w": 4.5,
+        "ratio": 1.210401891252955,
+        "desktop": true
+      }
+    ]
+  },
+  "games": {
+    "floaters": [
+      {
+        "kind": "sprite",
+        "area": [
+          10,
+          10,
+          62,
+          45
+        ],
+        "count": 1,
+        "phone": 1,
+        "file": "chess-knight"
+      },
+      {
+        "kind": "sprite",
+        "area": [
+          10,
+          10,
+          62,
+          45
+        ],
+        "count": 1,
+        "phone": 1,
+        "file": "chess-queen"
+      },
+      {
+        "kind": "sprite",
+        "area": [
+          10,
+          10,
+          62,
+          45
+        ],
+        "count": 1,
+        "phone": 1,
+        "file": "chess-rook"
+      },
+      {
+        "kind": "sprite",
+        "area": [
+          10,
+          10,
+          62,
+          45
+        ],
+        "count": 1,
+        "phone": 0,
+        "file": "puzzle-rune-tiles"
+      },
+      {
+        "kind": "sprite",
+        "area": [
+          10,
+          10,
+          62,
+          45
+        ],
+        "count": 1,
+        "phone": 0,
+        "file": "puzzle-star-tokens"
+      }
+    ],
+    "props": []
+  },
+  "atelier": {
+    "floaters": [
+      {
+        "kind": "bubble",
+        "area": [
+          5,
+          25,
+          12,
+          45
+        ],
+        "count": 1,
+        "phone": 1,
+        "file": "bubble-purple"
+      },
+      {
+        "kind": "bubble",
+        "area": [
+          5,
+          25,
+          12,
+          45
+        ],
+        "count": 1,
+        "phone": 1,
+        "file": "bubble-blue"
+      },
+      {
+        "kind": "bubble",
+        "area": [
+          5,
+          25,
+          12,
+          45
+        ],
+        "count": 1,
+        "phone": 0,
+        "file": "bubble-white"
+      },
+      {
+        "kind": "page",
+        "area": [
+          25,
+          20,
+          45,
+          40
+        ],
+        "count": 1,
+        "phone": 1
+      },
+      {
+        "kind": "thread-spark",
+        "area": [
+          65,
+          30,
+          75,
+          55
+        ],
+        "count": 2,
+        "phone": 1
+      },
+      {
+        "kind": "sprite",
+        "area": [
+          40,
+          15,
+          60,
+          35
+        ],
+        "count": 1,
+        "phone": 0,
+        "file": "puzzle-gear-box"
+      }
+    ],
+    "props": []
+  },
+  "journal": {
+    "floaters": [
+      {
+        "kind": "sprite",
+        "area": [
+          55,
+          15,
+          75,
+          35
+        ],
+        "count": 1,
+        "phone": 1,
+        "file": "feather-moon-quill"
+      },
+      {
+        "kind": "page",
+        "area": [
+          55,
+          15,
+          75,
+          35
+        ],
+        "count": 2,
+        "phone": 1
+      },
+      {
+        "kind": "dust",
+        "area": [
+          40,
+          40,
+          75,
+          65
+        ],
+        "count": 2,
+        "phone": 1
+      }
+    ],
+    "props": []
+  },
+  "council": {
+    "floaters": [
+      {
+        "kind": "scroll",
+        "area": [
+          25,
+          20,
+          45,
+          40
+        ],
+        "count": 2,
+        "phone": 1
+      },
+      {
+        "kind": "star-link",
+        "area": [
+          30,
+          50,
+          70,
+          65
+        ],
+        "count": 3,
+        "phone": 2
+      },
+      {
+        "kind": "sprite",
+        "area": [
+          40,
+          8,
+          60,
+          22
+        ],
+        "count": 1,
+        "phone": 1,
+        "file": "puzzle-star-tokens"
+      }
+    ],
+    "props": []
+  },
+  "trials": {
+    "floaters": [
+      {
+        "kind": "ember",
+        "area": [
+          41,
+          47,
+          41,
+          47
+        ],
+        "count": 1,
+        "phone": 1
+      },
+      {
+        "kind": "ember",
+        "area": [
+          65,
+          47,
+          65,
+          47
+        ],
+        "count": 1,
+        "phone": 1
+      },
+      {
+        "kind": "ember",
+        "area": [
+          32,
+          52,
+          32,
+          52
+        ],
+        "count": 1,
+        "phone": 0
+      },
+      {
+        "kind": "ember",
+        "area": [
+          3,
+          62,
+          3,
+          62
+        ],
+        "count": 1,
+        "phone": 0
+      },
+      {
+        "kind": "ember",
+        "area": [
+          97,
+          62,
+          97,
+          62
+        ],
+        "count": 1,
+        "phone": 0
+      },
+      {
+        "kind": "sprite",
+        "area": [
+          30,
+          15,
+          70,
+          35
+        ],
+        "count": 1,
+        "phone": 1,
+        "file": "puzzle-rune-tiles"
+      }
+    ],
+    "props": []
+  }
+}
