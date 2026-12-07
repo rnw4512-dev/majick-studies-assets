@@ -109,3 +109,7 @@ export function masterySummary(study: Study, section: number) {
   for (const attempt of study.attempts) if (attempt.mode !== 'guided') latest.set(attempt.question, attempt)
   return { total: pool.length, attempted: pool.filter(q => latest.has(q.id)).length, correct: pool.filter(q => latest.get(q.id)?.correct).length, missed: pool.filter(q => latest.get(q.id)?.correct === false).length }
 }
+
+// A 50-question practice exam that has started but not been submitted. While true, nothing may reveal answers
+// (Oracle error reviews, Grimoire cards or study sheets), so the rehearsal stays independent.
+export const examInProgress=(study:Study)=>study.session?.mode==='test'&&study.session.index<study.session.ids.length

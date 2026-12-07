@@ -3,12 +3,13 @@
  import {searchGlossary,searchComparisons} from '../../core/grimoire-study-tools'
  import type {Workspace} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
- import {studyFrom} from '../../core/d669-study'
+ import {studyFrom,examInProgress} from '../../core/d669-study'
  import {grimoireEntries,adaptivePool} from '../../core/adaptive-learning'
  import {readGrimoire,saveGrimoire} from '../../core/scholars-grimoire'
  let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
  let draft=$state(untrack(()=>readGrimoire(workspace.state))),busy=$state(false),notice=$state(''),issue=$state('')
  let filter=$state<'unresolved'|'all'|'pinned'>('unresolved'),revealed=$state<string[]>([])
+ let locked=$derived(examInProgress(studyFrom(workspace.state.progress)))
  let entries=$derived(grimoireEntries(studyFrom(workspace.state.progress),Date.now()))
  let cards=$derived(filter==='pinned'?adaptivePool.filter(q=>draft.pins.includes(q.id)):entries.filter(e=>filter==='all'||!e.evidence.correct).map(e=>e.question))
  let tab=$state<'mistakes'|'glossary'|'comparisons'|'print'>('mistakes'),search=$state(''),section=$state('all'),termIndex=$state(0),termOpen=$state(false)
@@ -25,6 +26,7 @@
 </script>
 <section class="grimoire" aria-label="Scholar's Grimoire">
  <header><small>MOONLIT COLLEGIUM · PERSONAL STUDY BOOK</small><h2>Scholar's Grimoire</h2><p>Turn your independent mistakes into retrieval-practice flashcards. Reading or revealing a card does not count as academic evidence.</p></header>
+ {#if locked}<p class="exam-lock" role="status">Your 50-question rehearsal is in progress. The Grimoire opens again after you submit it, so the practice exam stays independent.</p><a class="portal" href="#/study">Resume your rehearsal</a>{:else}
  <nav class="tabs" aria-label="Grimoire sections">{#each ['mistakes','glossary','comparisons','print'] as t}<button class="portal" aria-pressed={tab===t} onclick={()=>switchTab(t as typeof tab)}>{t==='mistakes'?'Mistakes & notes':t==='glossary'?'Enchanted Lexicon':t==='comparisons'?'Compare concepts':'Study sheets'}</button>{/each}</nav>
  {#if tab==='mistakes'}
  <label>Personal notes<textarea rows="5" maxlength="12000" bind:value={draft.notes} oninput={()=>notice=''} disabled={busy}></textarea></label>
@@ -59,6 +61,7 @@
  {#each printCards as q,i}<article><h3>{i+1}. {q.prompt}</h3><p><strong>Answer:</strong> {q.answer}</p><p>{q.why}</p>{#if q.keyClue}<p><strong>Clue:</strong> {q.keyClue}</p>{/if}</article>{/each}
  <h2>Concept comparisons</h2>{#each printPairs as pair}<article><h3>{pair.a} vs. {pair.b}</h3><p>{pair.a}: {pair.left}</p><p>{pair.b}: {pair.right}</p><p><strong>Exam clue:</strong> {pair.clue}</p></article>{/each}
  {#if includeNotes&&draft.notes}<h2>Personal notes</h2><p class="note-text">{draft.notes}</p>{/if}</div>
+ {/if}
  {/if}
  <a class="portal" href="#/trials">Open Exam Day and Oracle</a>
 </section>
