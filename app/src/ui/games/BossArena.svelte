@@ -1,14 +1,21 @@
 <script lang="ts">
- // Guardian Gauntlet boss battle (visual only). Scoring, XP, crystals, Seals and evidence are owned by the game session;
+ // Shared boss battle (visual only): Professor Grivven in the Guardian Gauntlet, Magister Veyl in Hex Breaker. Scoring, XP, crystals, Seals and evidence are owned by the game session;
  // this component only animates what already happened: a correct answer is a strike, a miss is the boss's turn.
  import {onMount} from 'svelte'
  import {backdrop} from './game-art'
  type Guardian={canon?:string;hue:number;name:string}|undefined
- let {ward,hearts,damage,answered,lastCorrect,guardian}:{ward:number;hearts:number;damage:number;answered:number;lastCorrect:boolean|undefined;guardian:Guardian}=$props()
- const base=import.meta.env.BASE_URL+'assets/scenes/battles/grivven/'
+ type BossId='grivven'|'veyl'
+ let {ward,hearts,damage,answered,lastCorrect,guardian,boss='grivven'}:{ward:number;hearts:number;damage:number;answered:number;lastCorrect:boolean|undefined;guardian:Guardian;boss?:BossId}=$props()
+ // Each boss: art folder, name plate, the game whose painting is the arena, and how that painting is framed.
+ const BOSSES={
+  grivven:{name:'Professor Grivven',title:'The Arcane Provost',game:'guardian-gauntlet',posY:.68},
+  veyl:{name:'Magister Veyl',title:'The Runeweaver',game:'hex-breaker',posY:.72},
+ } as const
+ let info=$derived(BOSSES[boss])
+ let base=$derived(import.meta.env.BASE_URL+'assets/scenes/battles/'+boss+'/')
  const frames=['idle','idle-blink','walk-a','walk-b','cast','hit','stagger','taunt'] as const
  type Frame=typeof frames[number]
- const art=backdrop('guardian-gauntlet')
+ let art=$derived(backdrop(info.game))
  let root=$state<HTMLElement>()
  let action=$state<'enter'|'hit'|'cast'|'taunt'|'stagger'|null>(null)
  let frame=$state<Frame>('idle')
@@ -19,16 +26,21 @@
  let rest=$derived<Frame>(phase==='low'?'stagger':blink?'idle-blink':'idle')
  let shown=$derived<Frame>(action?frame:rest)
  let timers:ReturnType<typeof setTimeout>[]=[]
- // Living arena: effects are placed in painting % (gauntlet-arena-v1, 1672x941, object-position center 68%)
+ // Living arena: effects are placed in painting % of the arena painting (both 1672x941), framed at object-position center posY
  let box=$state({w:0,h:0})
- const NW=1672,NH=941,POS_Y=.68
- let cover=$derived.by(()=>{const {w,h}=box;if(!w||!h)return null;const k=Math.max(w/NW,h/NH),cw=NW*k,ch=NH*k;return {l:(w-cw)/2,t:(h-ch)*POS_Y,cw,ch}})
+ const NW=1672,NH=941
+ let cover=$derived.by(()=>{const {w,h}=box;if(!w||!h)return null;const k=Math.max(w/NW,h/NH),cw=NW*k,ch=NH*k;return {l:(w-cw)/2,t:(h-ch)*info.posY,cw,ch}})
  const at=(x:number,y:number)=>cover?{left:cover.l+cover.cw*x/100,top:cover.t+cover.ch*y/100}:null
  const size=(pw:number)=>cover?cover.cw*pw/100:0
  const fires=[[41.8,34.6,1],[58.3,34.6,1],[42,49.2,.6],[58,49.2,.6]] as const
  const crystals=[[8.5,33,5],[31.5,36,3.6],[68.5,36,3.6],[91.5,33,5],[2.6,68,7],[97.4,70,7]] as const
  const halos=[[8.5,40.5,9],[31.5,40.5,6.2],[68.5,40.5,6.2],[91.5,40.5,9]] as const
  const motes=[[22,70],[34,82],[47,66],[61,78],[74,69],[86,80],[55,58],[28,60]] as const
+ // Hex Breaker workshop (hex-breaker-workshop-v1): lanterns and candles, the bubbling cauldron, the amethyst cluster,
+ // the crystal ball, starlight in the windows and the compass rug as a rune circle.
+ const lamps=[[22.5,19,2.6],[39.5,22,2.6],[1.6,27,2.2],[45,43,1.2],[54,49,1.4],[54,76,1.4],[34,51,1]] as const
+ const glows=[[6,72,11],[21,62,4],[12,36,7]] as const
+ const stars=[[52,14],[57,31],[63,20],[69,37],[78,24],[84,11],[66,44],[88,30],[48,26]] as const
  let seen=-1,counter=0
  const later=(ms:number,fn:()=>void)=>{timers.push(setTimeout(fn,ms))}
  function still(){const s=root?.closest('.school');return !s||s.classList.contains('still')||s.classList.contains('magic-paused')||document.hidden}
@@ -64,9 +76,17 @@
   return()=>{clear();clearInterval(tick);ro.disconnect()}
  })
 </script>
-<div class="battle-stage boss-arena" class:mid={phase==='mid'} class:low={phase==='low'} class:defeated={phase==='defeated'} class:entering={action==='enter'} bind:this={root} aria-hidden="true">
+<div class="battle-stage boss-arena {boss}" data-boss={boss} class:mid={phase==='mid'} class:low={phase==='low'} class:defeated={phase==='defeated'} class:entering={action==='enter'} bind:this={root} aria-hidden="true">
  {#if art}<picture class="arena-bg"><source media="(max-width: 820px)" srcset={art.compact}/><img src={art.full} alt=""/></picture>{/if}
- {#if cover}<div class="arena-life">
+ {#if cover&&boss==='veyl'}<div class="arena-life workshop">
+  <span class="floor-ring rug" class:flare={phase==='defeated'} style:left={at(75,86)!.left+'px'} style:top={at(75,86)!.top+'px'} style:width={size(56)+'px'} style:--squash={(cover.ch*.22)/size(56)}><i></i><b></b></span>
+  {#each glows as [x,y,w],i}<span class="crystal-glow" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(w)+'px'} style:height={size(w)*1.4+'px'} style:--d={(-i*1.1)+'s'}></span>{/each}
+  <span class="orb" style:left={at(87.5,43)!.left+'px'} style:top={at(87.5,43)!.top+'px'} style:width={size(7)+'px'}></span>
+  <span class="cauldron-brew" style:left={at(22.5,49)!.left+'px'} style:top={at(22.5,49)!.top+'px'} style:width={size(7)+'px'}>{#each [0,1,2,3] as b}<i class="bubble" style:--e={b}></i>{/each}{#each [0,1] as m}<i class="smoke" style:--e={m}></i>{/each}</span>
+  {#each lamps as [x,y,k],i}<span class="fire lamp" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(k)+'px'} style:--d={(-i*.41)+'s'}><i class="flame"></i></span>{/each}
+  {#each stars as [x,y],i}<span class="twinkle" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:--d={(-i*.9)+'s'}></span>{/each}
+  {#each motes as [x,y],i}<span class="mote" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:--d={(-i*1.3)+'s'} style:--dx={(i%2?-1:1)*(10+i*2)+'px'}></span>{/each}
+ </div>{:else if cover}<div class="arena-life">
   <span class="floor-ring" class:flare={phase==='defeated'} style:left={at(50,73)!.left+'px'} style:top={at(50,73)!.top+'px'} style:width={size(84)+'px'} style:--squash={(cover.ch*.33)/size(84)}><i></i><b></b></span>
   <span class="floor-ring inner" style:left={at(50,63)!.left+'px'} style:top={at(50,63)!.top+'px'} style:width={size(32)+'px'} style:--squash={(cover.ch*.13)/size(32)}><i></i></span>
   {#each halos as [x,y,w],i}<span class="halo" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(w)+'px'} style:--squash={.32} style:--d={(i*.9)+'s'}><i></i></span>{/each}
@@ -76,23 +96,24 @@
   </span>{/each}
   {#each motes as [x,y],i}<span class="mote" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:--d={(-i*1.3)+'s'} style:--dx={(i%2?-1:1)*(10+i*2)+'px'}></span>{/each}
  </div>{/if}
- <div class="boss-plate"><strong>Professor Grivven</strong><small>The Arcane Provost</small><span class="hp"><span style:width={ward+'%'}></span></span></div>
+ <div class="boss-plate"><strong>{info.name}</strong><small>{info.title}</small><span class="hp"><span style:width={ward+'%'}></span></span></div>
  <div class="hero" class:lunge={action==='hit'} class:shielded={action==='cast'}>
   {#if guardian?.canon}<img class="hero-art" alt="" src={import.meta.env.BASE_URL+'assets/guardians/canon/'+guardian.canon+'-guardian.webp'} style:filter={'hue-rotate('+guardian.hue+'deg)'}/>{:else}<span class="battle-star">✧</span>{/if}
   <span class="hearts">{#each Array.from({length:5}) as _,i}<span class:lost={i>=hearts}>♥</span>{/each}</span>
  </div>
  <div class="foe" class:shake={action==='hit'}>
-  <img class="boss" src={base+shown+'.webp'} alt="Professor Grivven" data-frame={shown}/>
+  <img class="boss" src={base+shown+'.webp'} alt={info.name} data-frame={shown}/>
   {#if float}{#key float.id}<span class="damage">{float.text}</span>{/key}{/if}
   {#if phase==='defeated'}<span class="defeat-burst">✦ ✧ ✦</span>{/if}
  </div>
  {#if shot}{#key shot.id}<span class="shot {shot.kind}"></span>{/key}{/if}
- {#if phase==='defeated'}<p class="victory">✦ Professor Grivven is defeated!</p>{/if}
+ {#if phase==='defeated'}<p class="victory">✦ {info.name} is defeated!</p>{/if}
 </div>
 <style>
 .boss-arena{position:relative;width:100%;height:clamp(210px,30vw,300px);border-radius:10px;overflow:hidden;isolation:isolate;margin:.4rem 0;border:1px solid #b391d6;box-shadow:inset 0 0 40px #12061f99}
 .arena-bg,.arena-bg img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .arena-bg img{object-fit:cover;object-position:center 68%;filter:brightness(.8) saturate(1.1)}
+.veyl .arena-bg img{object-position:center 72%;filter:brightness(.72) saturate(1.05)}
 .boss-arena::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#12061faa,transparent 45%)}
 .boss-plate{position:absolute;left:3%;top:5%;width:min(42%,260px);display:grid;gap:.1rem;padding:.3rem .5rem;border-radius:8px;background:#1d1030cc;border:1px solid #c9a2ff66;color:#ffe9bd;font-size:.8rem;line-height:1.1}
 .boss-plate small{color:#d9c3f5;font-size:.68rem}
@@ -134,6 +155,14 @@
 .fire .flame{position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 12%,#ffb347aa 30%,#ff7a2a44 50%,transparent 70%);animation:fire-flicker 1.6s ease-in-out var(--d) infinite}
 .fire .ember{position:absolute;left:calc(35% + var(--e)*12%);top:20%;width:3px;height:3px;border-radius:50%;background:#ffcf6b;box-shadow:0 0 5px #ff9a3d;animation:ember-up calc(2.2s + var(--e)*.6s) ease-out calc(var(--e)*-.8s) infinite}
 .fire .smoke{position:absolute;left:10%;top:-40%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e2d4ff5c,transparent 70%);animation:smoke-up calc(5s + var(--e)*1.5s) ease-out calc(var(--e)*-2.5s) infinite;mix-blend-mode:normal}
+.rug i{opacity:.22}.rug b{opacity:.45;animation-duration:14s}
+.orb{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff2c4aa 0 18%,#ffc76b55 40%,transparent 70%);animation:crystal-breathe 3.2s ease-in-out infinite}
+.lamp .flame{inset:-90%;background:radial-gradient(circle,#fff3c4 0 10%,#ffbf5c88 28%,#ff8a3a33 50%,transparent 70%)}
+.cauldron-brew{aspect-ratio:1.6}
+.cauldron-brew .bubble{position:absolute;left:calc(18% + var(--e)*18%);bottom:30%;width:6px;height:6px;border-radius:50%;background:#e9c8ff;box-shadow:0 0 6px #c86bff;animation:ember-up calc(1.6s + var(--e)*.4s) ease-out calc(var(--e)*-.5s) infinite}
+.cauldron-brew .smoke{position:absolute;left:5%;top:-80%;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d7a8ff66,transparent 70%);animation:smoke-up calc(4.5s + var(--e)*1.5s) ease-out calc(var(--e)*-2.2s) infinite}
+.twinkle{width:5px;height:5px;background:radial-gradient(circle,#fff 0 30%,#bfe3ff88 50%,transparent 72%);border-radius:50%;animation:twinkle 3.4s ease-in-out var(--d) infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:translate(-50%,-50%) scale(.6)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}}
 .mote{width:4px;height:4px;border-radius:50%;background:#f3dcff;box-shadow:0 0 6px #c58bff;animation:mote-drift 7s ease-in-out var(--d) infinite}
 @keyframes ring-spin{to{transform:rotate(360deg)}}
 @keyframes ring-pulse{0%,100%{opacity:.75}50%{opacity:1}}
@@ -152,5 +181,5 @@
 @keyframes defeat-burst{0%{opacity:0;transform:scale(.4)}40%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
 @media(max-width:700px){.boss-plate{font-size:.72rem;width:48%;padding:.2rem .4rem}.hero{height:50%}}
 :global(.school.still) .boss-arena *,:global(.school.magic-paused) .boss-arena *,:global(.school.still) .boss-arena,:global(.school.magic-paused) .boss-arena{animation:none!important;transition:none!important}
-:global(.school.still) .boss-arena .ember,:global(.school.still) .boss-arena .smoke,:global(.school.still) .boss-arena .mote,:global(.school.still) .boss-arena .shot,:global(.school.still) .boss-arena .damage,:global(.school.still) .boss-arena .defeat-burst{display:none}
+:global(.school.still) .boss-arena .bubble,:global(.school.still) .boss-arena .ember,:global(.school.still) .boss-arena .smoke,:global(.school.still) .boss-arena .mote,:global(.school.still) .boss-arena .shot,:global(.school.still) .boss-arena .damage,:global(.school.still) .boss-arena .defeat-burst{display:none}
 </style>

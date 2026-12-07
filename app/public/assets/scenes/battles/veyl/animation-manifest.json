@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "veyl",
+  "name": "Magister Veyl",
+  "subtitle": "The Runeweaver",
+  "status": "approved by owner 2026-12-06; integrated in the Hex Breaker battle (BossArena)",
+  "frameSize": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    474
+  ],
+  "source": {
+    "spriteSheet": "a_high_detail_game_art_sprite_sheet_a_transparent.png",
+    "spriteSheetSha256": "00743d7aa9cffd85ca590a4542baafaa6c0c5a590475d052810379fc085a89f7",
+    "portrait": "derived from idle source cell [0,0]",
+    "portraitSha256": "e4b2d071f43637b3a5cb32847a9b11e8a757ae1743f95d4262b5bce80a9a7e56",
+    "approvalDate": "2026-12-06"
+  },
+  "assets": [
+    {
+      "file": "idle.webp",
+      "sha256": "b777bc1d0392b86eaa5f7c5593afbfcaa5af8ef36e7a7c07e386d0b09d86a5ff",
+      "bytes": 28696,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.7903,
+      "sourceCell": [
+        0,
+        0
+      ],
+      "anchor": [
+        256,
+        474
+      ]
+    },
+    {
+      "file": "idle-blink.webp",
+      "sha256": "cb5bb7118f992981c4730d3ea7d4fe058bd7134ee31ca4cef6d421c488836355",
+      "bytes": 30490,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.7907,
+      "sourceCell": [
+        1,
+        0
+      ],
+      "anchor": [
+        256,
+        474
+      ],
+      "derived": "idle.webp with the closed-eye region (ellipse 224,83\u2013262,101, 3px feather) from the original blink cell; original sha256 c5a0e1adf70e94ff022bdd7893627ff31d24a700a3ae8910c337085094ad82ac"
+    },
+    {
+      "file": "walk-a.webp",
+      "sha256": "ac2ee980660a1a11cdb8629e1e5d3f015d8c3fa0274c101f8df59e13f22685a7",
+      "bytes": 29862,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.784,
+      "sourceCell": [
+        2,
+        0
+      ],
+      "anchor": [
+        256,
+        474
+      ]
+    },
+    {
+      "file": "walk-b.webp",
+      "sha256": "a2306679061ccb9c0051b2d29be3b8065171cd40623e51b1d4cf3acfb6653b49",
+      "bytes": 29586,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.7895,
+      "sourceCell": [
+        3,
+        0
+      ],
+      "anchor": [
+        256,
+        474
+      ]
+    },
+    {
+      "file": "cast.webp",
+      "sha256": "4850a73fae3775f838a55e326bc2569dcbaf8370a4cdfca6b7ed0d6cff7c8558",
+      "bytes": 52802,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.6334,
+      "sourceCell": [
+        0,
+        1
+      ],
+      "anchor": [
+        256,
+        474
+      ]
+    },
+    {
+      "file": "hit.webp",
+      "sha256": "256e0145d08eff2424f7808fb214a4c7dd5d6bdaf90b9a8f795b9a634281ec79",
+      "bytes": 38684,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.7342,
+      "sourceCell": [
+        1,
+        1
+      ],
+      "anchor": [
+        256,
+        474
+      ]
+    },
+    {
+      "file": "stagger.webp",
+      "sha256": "ed0a9e150b7f349a61df7af88153ea40d77bded590c1bb2a035928fcd693943b",
+      "bytes": 28044,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.7945,
+      "sourceCell": [
+        2,
+        1
+      ],
+      "anchor": [
+        256,
+        474
+      ]
+    },
+    {
+      "file": "taunt.webp",
+      "sha256": "115d885d882f29963da13ead4f2ffe7492b0f4d0c327422dedc8cac0e30da9e9",
+      "bytes": 35974,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.7378,
+      "sourceCell": [
+        3,
+        1
+      ],
+      "anchor": [
+        256,
+        474
+      ]
+    },
+    {
+      "file": "portrait.webp",
+      "sha256": "e4b2d071f43637b3a5cb32847a9b11e8a757ae1743f95d4262b5bce80a9a7e56",
+      "bytes": 81378,
+      "width": 960,
+      "height": 960,
+      "alpha": true,
+      "transparentFraction": 0.5804
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": [
+        "idle.webp",
+        "idle-blink.webp",
+        "idle.webp"
+      ],
+      "durationsMs": [
+        1800,
+        140,
+        1800
+      ],
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk-a.webp",
+        "walk-b.webp"
+      ],
+      "durationsMs": [
+        180,
+        180
+      ],
+      "loop": true
+    },
+    "cast": {
+      "frames": [
+        "cast.webp",
+        "taunt.webp"
+      ],
+      "durationsMs": [
+        450,
+        220
+      ],
+      "loop": false
+    },
+    "hit": {
+      "frames": [
+        "hit.webp",
+        "stagger.webp",
+        "idle.webp"
+      ],
+      "durationsMs": [
+        200,
+        300,
+        200
+      ],
+      "loop": false
+    },
+    "defeated": {
+      "frames": [
+        "stagger.webp"
+      ],
+      "durationsMs": [
+        450
+      ],
+      "loop": false,
+      "note": "Future ward break and fade only."
+    }
+  },
+  "integrationNotes": [
+    "Rendered by the shared BossArena component (boss=\"veyl\") in Hex Breaker; visual only, no scoring or runtime reward changes.",
+    "Respects .school.still and .school.magic-paused."
+  ]
+}
