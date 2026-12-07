@@ -75,3 +75,19 @@ for(const width of [390,1366]){
   await page.evaluate(()=>location.hash='#/trials');await expect(panel).toBeVisible();await expect(reaction).toHaveCount(0)
  })
 }
+
+for(const width of [390,1366])test('Exam Day chamber: proctor, owl only before and after a test '+width,async({page},info)=>{
+ await page.setViewportSize({width,height:900});await page.goto('/#/trials');await setMotion(page,'on')
+ const panel=page.getByRole('region',{name:'D669 Exam Day'}),chamber=panel.locator('.exam-chamber')
+ await expect(chamber.getByRole('img',{name:'The Moon Scholar, exam proctor'})).toBeVisible()
+ await expect(chamber.locator('.hall img')).toHaveAttribute('src',/moonlit-exam-hall-v1/)
+ await expect(chamber.getByTestId('exam-owl')).toContainText("You've got this")
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ await chamber.screenshot({path:info.outputPath('exam-chamber-'+width+'.png')});await info.attach('Exam chamber '+width,{path:info.outputPath('exam-chamber-'+width+'.png'),contentType:'image/png'})
+ const w=empty();updateStudy(w.state,d=>{d.assessments=[{ids:[],choices:[],score:72,sectionScores:[]}]});await seed(page,w)
+ await expect(chamber.getByTestId('exam-owl')).toContainText('latest practice test: 72%')
+ const t=empty();updateStudy(t.state,d=>startStudy(d,'test',eligible.slice(0,50)));await seed(page,t)
+ await expect(chamber.getByTestId('exam-owl')).toHaveCount(0);await expect(chamber.getByText(/owl waits quietly/)).toBeVisible()
+ await setMotion(page,'reduced');expect(await chamber.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0)
+})
+

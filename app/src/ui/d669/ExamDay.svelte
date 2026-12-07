@@ -6,7 +6,7 @@
  import {riskSections,finalMoonBank,sectionEvidence,fatigueSignal} from '../../core/d669-exam'
  import {sections,topicPractice,wholeCourseTest} from '../../core/d669-content'
  import {gameGuardian} from '../../core/games/guardian'
- import GameBanner from '../games/GameBanner.svelte'
+ import ExamChamber from './ExamChamber.svelte'
  import './d669.css'
  let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
  let study=$derived(studyFrom(workspace.state.progress))
@@ -24,7 +24,7 @@
 </script>
 <section class="d669-course exam-day" aria-label="D669 Exam Day">
  <article class="d669-glass">
-  <GameBanner game="exam-day" label="Exam Day · Final Moon Review"/>
+  <ExamChamber {study}/>
   <p class="exam-eyebrow">D669 · Early Literacy Methods</p>
   <h2>Exam Day</h2>
   <p>Practice evidence only — not an official WGU score or passing prediction.</p>
