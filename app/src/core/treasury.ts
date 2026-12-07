@@ -93,8 +93,16 @@ export function buy(state: WorkspaceState, purchase: Purchase, opId: string) {
   return true
 }
 
-// Treasure chest: one unowned treasure (weighted by rarity) plus three ingredients. rng is injectable for tests.
-const CHEST_WEIGHT: Record<Rarity, number> = { common: 30, enchanted: 30, rare: 24, arcane: 11, celestial: 5 }
+// Treasure chest: one unowned treasure plus three ingredients. rng is injectable for tests.
+// Rarity odds use the original Aetheria table, normalised over the rarities you still have treasures left in.
+// Wishclover Brew doubles the arcane and celestial weights for one chest.
+export const CHEST_WEIGHT: Record<Rarity, number> = { common: 54, enchanted: 26, rare: 13, arcane: 6, celestial: 1 }
+export function chestOdds(state: WorkspaceState) {
+  const owned = readTreasury(state).owned, pool = TREASURES.filter(t => !owned[t.id]), lucky = luckLeft(state, 'wishclover') > 0
+  const rows = (Object.keys(CHEST_WEIGHT) as Rarity[]).filter(r => pool.some(t => t.rarity === r)).map(r => ({ rarity: r, weight: CHEST_WEIGHT[r] * (lucky && (r === 'arcane' || r === 'celestial') ? 2 : 1) }))
+  const total = rows.reduce((n, r) => n + r.weight, 0)
+  return rows.map(r => ({ rarity: r.rarity, probability: r.weight / total }))
+}
 export type ChestLoot = { treasure?: string; ingredients: string[]; crystals: number; lucky?: boolean }
 export function openChest(state: WorkspaceState, opId: string, rng: () => number = Math.random): ChestLoot | false {
   if (state.rewards.receipts['vault:op:' + opId]) return false
@@ -103,13 +111,12 @@ export function openChest(state: WorkspaceState, opId: string, rng: () => number
   const pool = TREASURES.filter(x => !t.owned[x.id])
   const loot: ChestLoot = { ingredients: [], crystals: 0 }
   if (pool.length) {
-    // Wishclover Brew: one chest with doubled arcane and celestial odds.
-    const lucky = spendLuck(state, 'wishclover')
-    if (lucky) loot.lucky = true
-    const weight = (x: Treasure) => CHEST_WEIGHT[x.rarity] * (lucky && (x.rarity === 'arcane' || x.rarity === 'celestial') ? 2 : 1)
-    const total = pool.reduce((s, x) => s + weight(x), 0)
-    let roll = rng() * total
-    const pick = pool.find(x => (roll -= weight(x)) < 0) ?? pool[pool.length - 1]
+    const odds = chestOdds(state)
+    if (spendLuck(state, 'wishclover')) loot.lucky = true
+    let roll = rng()
+    const rarity = (odds.find(row => (roll -= row.probability) < 0) ?? odds[odds.length - 1]).rarity
+    const tier = pool.filter(x => x.rarity === rarity)
+    const pick = tier[Math.min(tier.length - 1, Math.floor(rng() * tier.length))]
     t.owned[pick.id] = true; loot.treasure = pick.id
   } else { loot.crystals = 8; state.rewards.crystals += 8 }
   const v = vault(state), common = INGREDIENTS.filter(i => i.rarity !== 'celestial')

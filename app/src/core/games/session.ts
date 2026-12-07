@@ -64,6 +64,12 @@ export function startRealmGame(s:WorkspaceState,id:RealmId){
   const groups=sectionChoices.map(section=>rotatedBank(s,rotation,id,pool.filter(q=>gameQuestionById.get(q)?.section===section),2))
   const ids=[...groups.map(g=>g[0]),...groups.map(g=>g[1])]
   startGame(s,id,ids)
+ }else if(id==='guardian-gauntlet'){
+  // The boss grows stronger: rotate through the challenge set, then order the round from harder to hardest.
+  const rotation=gamesFrom(s).rotation??emptyRotation(),pool=realmPool(id)
+  const ids=rotatedBank(s,rotation,id,pool,realmCount(id))
+  const rank=(q:string)=>gameQuestionById.get(q)?.difficulty??3
+  startGame(s,id,[...ids].sort((a,b)=>rank(a)-rank(b)),false,false,pool)
  }else startRotatingGame(s,id,realmPool(id),realmCount(id))
 }
 export function recordOracleMending(s:WorkspaceState,mode:'diagnosis'|'classroom',id:string,correct:boolean,independent:boolean){

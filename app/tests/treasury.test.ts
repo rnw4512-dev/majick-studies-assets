@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { CHEST_PRICE, EARN, INGREDIENT_PRICE, TREASURES, buy, countDailyAnswer, dailyProgress, repairCrystal, setTreasureColor, treasureColor, itemPrice, openChest, placedDecor, potionPrice, readTreasury, toggleAccessory, toggleDecor, wornBy, MAX_DECOR } from '../src/core/treasury'
+import { chestOdds, CHEST_PRICE, EARN, INGREDIENT_PRICE, TREASURES, buy, countDailyAnswer, dailyProgress, repairCrystal, setTreasureColor, treasureColor, itemPrice, openChest, placedDecor, potionPrice, readTreasury, toggleAccessory, toggleDecor, wornBy, MAX_DECOR } from '../src/core/treasury'
 import { POTIONS, have, ingredientById, localDay, luckLeft, potionCount, readVault, usePotion, vault } from '../src/core/alchemy'
 import { grantSeal } from '../src/core/games/rewards'
 import { newWorkspace, type WorkspaceState } from '../src/core/workspace'
@@ -74,6 +74,23 @@ describe('chests', () => {
     const loot = openChest(s, 'last', () => .5)
     expect(loot && loot.treasure).toBeUndefined()
     expect(s.rewards.crystals).toBe(crystals + 8)
+  })
+})
+
+describe('chest odds', () => {
+  it('use the original rarity table normalised over remaining rarities, doubled by Wishclover', () => {
+    const s = fresh()
+    const odds = chestOdds(s), total = 26 + 13 + 6 + 1
+    expect(odds.map(o => o.rarity)).toEqual(['enchanted', 'rare', 'arcane', 'celestial'])
+    expect(odds.find(o => o.rarity === 'celestial')!.probability).toBeCloseTo(1 / total)
+    expect(odds.reduce((n, o) => n + o.probability, 0)).toBeCloseTo(1)
+    vault(s).effects.timers.wishclover = 1
+    expect(chestOdds(s).find(o => o.rarity === 'celestial')!.probability).toBeCloseTo(2 / (26 + 13 + 12 + 2))
+  })
+  it('drop rarities you already own completely', () => {
+    const s = fresh(1000)
+    for (const t of TREASURES.filter(t => t.rarity === 'celestial')) buy(s, { kind: 'item', id: t.id }, 'own-' + t.id)
+    expect(chestOdds(s).some(o => o.rarity === 'celestial')).toBe(false)
   })
 })
 

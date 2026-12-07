@@ -1,7 +1,7 @@
 <script lang="ts">
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
- import {TREASURES,treasureById,readTreasury,buy,openChest,itemPrice,potionPrice,INGREDIENT_PRICE,CHEST_PRICE,EARN,sellablePotions,dailyProgress,luckLeft,type Purchase,type ChestLoot,type Treasure} from '../../core/treasury'
+ import {TREASURES,treasureById,readTreasury,buy,openChest,itemPrice,potionPrice,INGREDIENT_PRICE,CHEST_PRICE,EARN,sellablePotions,dailyProgress,luckLeft,chestOdds,type Purchase,type ChestLoot,type Treasure} from '../../core/treasury'
  import {INGREDIENTS,ingredientById,readVault,have,potionCount} from '../../core/alchemy'
  import {icon,rewardIcons} from '../games/game-art'
  import BottleSvg from './BottleSvg.svelte'
@@ -121,7 +121,10 @@
     <button class="portal" disabled={busy||chests<1||opening==='shake'||opening==='burst'} onclick={open}>{chests<1?'No chests to open':'Open a chest ✦'}</button>
     <button class="portal" class:confirm={confirming==='chest:chest'} disabled={busy||crystals<CHEST_PRICE} onclick={()=>purchase({kind:'chest',id:'chest'},'A treasure chest',CHEST_PRICE)}>{confirming==='chest:chest'?'Confirm '+CHEST_PRICE+' ✦':crystals<CHEST_PRICE?'Need '+need(CHEST_PRICE)+' more':'Buy a chest · '+CHEST_PRICE+' ✦'}</button>
    </div>
-   <p class="hint">Each chest holds one treasure you don't own yet (rarer ones are harder to find) and three ingredients.</p>
+   <p class="hint">Each chest holds one treasure you don't own yet and three ingredients.</p>
+   <div class="odds" aria-label="Chest rarity odds"><h4>Rarity odds{#if wish} · 🍀 Wishclover active{/if}</h4>
+    {#each chestOdds(workspace.state) as row (row.rarity)}<span class="rarity {row.rarity}">{row.rarity} <b>{(row.probability*100).toFixed(row.probability<.1?1:0)}%</b></span>{:else}<p>You own every treasure! Chests now give crystals and ingredients.</p>{/each}
+   </div>
   </div>
  {/if}
 </section>
@@ -162,6 +165,7 @@
 .loot-item{display:grid;justify-items:center;gap:.2rem}.loot-item img{width:130px;height:110px;object-fit:contain;filter:drop-shadow(0 0 14px #ffd36b)}
 .loot-item.celestial img{filter:drop-shadow(0 0 22px #ffd36b)}.loot-item strong{color:#ffe1a2}
 .loot-ings{margin:0;font-size:.78rem}
+.odds{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;font-size:.8rem}.odds h4{width:100%;text-align:center;margin:.2rem 0;color:#ffe1a2}.odds span{padding:.2rem .55rem;border:1px solid #6e5590;border-radius:999px;background:#2a1d3d}.odds b{color:#f5e7d2}.odds p{margin:0}
 .chest-actions{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
 @keyframes shake{25%{transform:rotate(-6deg) translateY(-3px)}75%{transform:rotate(6deg) translateY(-3px)}}
 @keyframes spin{to{transform:rotate(360deg)}}

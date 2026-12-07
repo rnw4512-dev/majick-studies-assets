@@ -22,7 +22,7 @@ describe('D669 practice scope and history',()=>{
   for(const [topic,ids] of Object.entries(map))for(const id of ids.split(' '))expect(questions.find(q=>q.id===id)?.lessonId).toBe(topic)
   expect(sections[1].lessons[0].id).toBe('d669-s2-l1')
   for(const q of questions.filter(q=>/^Section [123]$/.test(q.section)))expect(sections[Number(q.section.slice(-1))-1].lessons.some(l=>belongsToLesson(q,l)),q.id).toBe(true)
-  expect(new Set(questions.map(q=>q.id)).size).toBe(254)
+  expect(new Set(questions.map(q=>q.id)).size).toBe(299) // 254 course items + 45 WGU-format challenge items
  })
  it('serves only exact topic items where available',()=>{
   for(const mode of modes)sections.forEach((s,si)=>s.lessons.forEach((l,li)=>l.sublessons?.forEach(t=>{
@@ -34,7 +34,7 @@ describe('D669 practice scope and history',()=>{
  })
  it('links the Science of Reading lesson directly',()=>{
   const result=topicPractice(1,'guided',undefined,0)
-  expect(result.scope).toBe('lesson');expect(result.questions).toHaveLength(12);expect(result.questions.every(q=>q.lessonId==='d669-s2-l1')).toBe(true)
+  expect(result.scope).toBe('lesson');expect(result.questions).toHaveLength(13);expect(result.questions.every(q=>q.lessonId==='d669-s2-l1')).toBe(true)
  })
  it('orders unseen, latest wrong, oldest correct using only the same mode',()=>{
   const topic=sections[0].lessons[0].sublessons![1],pool=topicPractice(0,'guided',topic,0).questions

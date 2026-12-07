@@ -23,8 +23,8 @@ test.beforeEach(async({page})=>{test.setTimeout(90000);await page.setViewportSiz
 test('guided multisensory and fluency questions match exact open topic '+width,async({page})=>{
  await open(page,0,1,2)
  const t=sections[0].lessons[1].sublessons![2],bank=topicPractice(0,'guided',t,1).questions
- // Five repaired links plus three previously linked supplemental scenarios.
- expect(bank.map(q=>q.id).sort()).toEqual(['d669-oa-multi-01','d669-oa-multi-02','d669-oa-multi-03','d669-s1-l2-learning-styles','d669-s1-l2-multi-listen','d669-s1-l2-multi-sort','d669-s1-l2-multi-trace','d669-s1-l2-word-map-cat'].sort())
+ // Five repaired links, three previously linked supplemental scenarios and two WGU-format challenge items.
+ expect(bank.map(q=>q.id).sort()).toEqual(['d669-oa-multi-01','d669-oa-multi-02','d669-oa-multi-03','d669-s1-l2-learning-styles','d669-s1-l2-multi-listen','d669-s1-l2-multi-sort','d669-s1-l2-multi-trace','d669-s1-l2-word-map-cat','d669-wgu-s1-03','d669-wgu-s1-04'].sort())
  expect(bank.every(q=>belongsToTopic(q,t))).toBe(true)
  await page.getByRole('button',{name:'Practice this topic',exact:true}).click();await finish(page,bank)
  await page.getByRole('button',{name:'Course home'}).click();await page.getByRole('button',{name:'Open section 2'}).click();await page.getByRole('combobox',{name:'Lesson',exact:true}).selectOption('2')
