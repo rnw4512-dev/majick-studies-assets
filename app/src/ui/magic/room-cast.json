@@ -1,0 +1,374 @@
+{
+ "note": "Living cast per room painting. x,y,w are % of the painting's full width/height (like room-anchors.json). Anchor: flame/helper = bottom centre; quill = nib; others = centre. 'to' = far end of a path. phone:false = desktop only. Claude, 2026-12-07, from 10% grid overlays.",
+ "sanctuary": [
+  {
+   "actor": "weather",
+   "x": 70,
+   "y": 4,
+   "w": 16,
+   "h": 30,
+   "phone": false
+  },
+  {
+   "actor": "weather",
+   "x": 38,
+   "y": 2,
+   "w": 30,
+   "h": 24,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 27,
+   "y": 29,
+   "w": 4.2
+  },
+  {
+   "actor": "flame",
+   "x": 37.6,
+   "y": 42.5,
+   "w": 2.2,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 52.1,
+   "y": 42.5,
+   "w": 2.2,
+   "phone": false
+  },
+  {
+   "actor": "book",
+   "x": 90,
+   "y": 33,
+   "w": 5.4,
+   "phone": false
+  },
+  {
+   "actor": "butterfly",
+   "art": "nature/violet-butterfly",
+   "x": 8,
+   "y": 70,
+   "to": [
+    28,
+    58
+   ],
+   "w": 3.9
+  },
+  {
+   "actor": "butterfly",
+   "art": "nature/luna-moth",
+   "x": 86,
+   "y": 62,
+   "to": [
+    70,
+    50
+   ],
+   "w": 4.5,
+   "phone": false
+  },
+  {
+   "actor": "petals",
+   "x": 40,
+   "y": 8,
+   "to": [
+    44,
+    40
+   ],
+   "w": 4.2
+  },
+  {
+   "actor": "helper",
+   "art": "bramble-sprite-a",
+   "x": 24,
+   "y": 67,
+   "to": [
+    38,
+    67
+   ],
+   "w": 9.0
+  },
+  {
+   "actor": "helper",
+   "art": "lumen-fairy-a",
+   "x": 22,
+   "y": 44,
+   "to": [
+    33,
+    36
+   ],
+   "w": 7.5,
+   "fly": true,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 3,
+   "y": 63,
+   "w": 6
+  },
+  {
+   "actor": "glow",
+   "x": 93,
+   "y": 86,
+   "w": 8,
+   "phone": false
+  }
+ ],
+ "study": [
+  {
+   "actor": "weather",
+   "x": 80.5,
+   "y": 4,
+   "w": 9.5,
+   "h": 40,
+   "phone": false
+  },
+  {
+   "actor": "weather",
+   "x": 60,
+   "y": 4,
+   "w": 9.5,
+   "h": 44,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 81.6,
+   "y": 48.5,
+   "w": 2.2
+  },
+  {
+   "actor": "book",
+   "x": 24,
+   "y": 62,
+   "w": 10.2
+  },
+  {
+   "actor": "book",
+   "x": 69,
+   "y": 55,
+   "w": 7.8,
+   "phone": false
+  },
+  {
+   "actor": "quill",
+   "x": 44,
+   "y": 85,
+   "w": 6.8
+  },
+  {
+   "actor": "quill",
+   "x": 30,
+   "y": 73,
+   "w": 5.8,
+   "phone": false
+  },
+  {
+   "actor": "helper",
+   "art": "lumen-fairy-b",
+   "x": 44,
+   "y": 24,
+   "to": [
+    52,
+    31
+   ],
+   "w": 10.2,
+   "fly": true
+  },
+  {
+   "actor": "helper",
+   "art": "bramble-sprite-b",
+   "x": 55,
+   "y": 64,
+   "to": [
+    60,
+    64
+   ],
+   "w": 10.2,
+   "phone": false
+  },
+  {
+   "actor": "bubbles",
+   "x": 68.5,
+   "y": 60,
+   "w": 2.7,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 45,
+   "y": 52,
+   "w": 3
+  },
+  {
+   "actor": "flame",
+   "x": 4.6,
+   "y": 40,
+   "w": 2,
+   "phone": false
+  }
+ ],
+ "atelier": [
+  {
+   "actor": "weather",
+   "x": 72,
+   "y": 5,
+   "w": 22,
+   "h": 26,
+   "phone": false
+  },
+  {
+   "actor": "weather",
+   "x": 56,
+   "y": 5,
+   "w": 13,
+   "h": 30,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 13.2,
+   "y": 65,
+   "w": 4.6
+  },
+  {
+   "actor": "book",
+   "x": 33,
+   "y": 24,
+   "w": 5.7,
+   "phone": false
+  },
+  {
+   "actor": "quill",
+   "x": 47,
+   "y": 66,
+   "w": 4.8
+  },
+  {
+   "actor": "butterfly",
+   "art": "nature/violet-butterfly",
+   "x": 92,
+   "y": 52,
+   "to": [
+    78,
+    30
+   ],
+   "w": 3.6
+  },
+  {
+   "actor": "helper",
+   "art": "bramble-sprite-a",
+   "x": 80,
+   "y": 79,
+   "to": [
+    92,
+    77
+   ],
+   "w": 9.0
+  },
+  {
+   "actor": "helper",
+   "art": "lumen-fairy-b",
+   "x": 60,
+   "y": 22,
+   "to": [
+    70,
+    36
+   ],
+   "w": 6.8,
+   "fly": true,
+   "phone": false
+  },
+  {
+   "actor": "bubbles",
+   "x": 12,
+   "y": 44,
+   "w": 3.9
+  },
+  {
+   "actor": "glow",
+   "x": 6,
+   "y": 60,
+   "w": 5
+  }
+ ],
+ "games": [
+  {
+   "actor": "weather",
+   "x": 20,
+   "y": 2,
+   "w": 12,
+   "h": 26,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 4.8,
+   "y": 68,
+   "w": 2.8
+  },
+  {
+   "actor": "flame",
+   "x": 11,
+   "y": 22,
+   "w": 2.4,
+   "phone": false
+  },
+  {
+   "actor": "book",
+   "x": 88,
+   "y": 52,
+   "w": 5.2
+  },
+  {
+   "actor": "quill",
+   "x": 79,
+   "y": 88,
+   "w": 4.8,
+   "phone": false
+  },
+  {
+   "actor": "helper",
+   "art": "bramble-sprite-b",
+   "x": 42,
+   "y": 83,
+   "to": [
+    58,
+    83
+   ],
+   "w": 8.2
+  },
+  {
+   "actor": "helper",
+   "art": "lumen-fairy-a",
+   "x": 70,
+   "y": 26,
+   "to": [
+    86,
+    30
+   ],
+   "w": 6.8,
+   "fly": true,
+   "phone": false
+  },
+  {
+   "actor": "butterfly",
+   "art": "nature/luna-moth",
+   "x": 25,
+   "y": 15,
+   "to": [
+    40,
+    25
+   ],
+   "w": 3.6,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 67,
+   "y": 25,
+   "w": 4
+  }
+ ]
+}

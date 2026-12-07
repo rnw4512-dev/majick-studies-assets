@@ -7,7 +7,7 @@ for(const width of [390,820,1366,1918]){
  test('living room navigation, art, budget and motion '+width,async({page})=>{
   test.setTimeout(120000)
   await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/home')
-  const layer=page.locator('.ambient-scene'),motion=()=>layer.evaluate(el=>el.getAnimations({subtree:true}).length)
+  const layer=page.locator('.ambient-scene'),motion=()=>layer.evaluate(el=>el.getAnimations({subtree:true}).filter(x=>!(x.effect as KeyframeEffect).target?.closest('.room-cast')).length),castMotion=()=>layer.evaluate(el=>el.getAnimations({subtree:true}).filter(x=>!!(x.effect as KeyframeEffect).target?.closest('.room-cast')).length)
   for(const room of rooms){
    if(width<=700)await page.getByRole('button',{name:'School rooms'}).click()
    await page.getByRole('navigation',{name:'School rooms'}).getByRole('link',{name:room.name,exact:true}).click()
@@ -26,9 +26,9 @@ for(const width of [390,820,1366,1918]){
     await setMotion(page,'on')
     await expect.poll(motion).toBeGreaterThan(0)
     const durations=await layer.evaluate(el=>new Set(el.getAnimations({subtree:true}).map(a=>a.effect?.getTiming().duration)).size)
-    expect(durations).toBeGreaterThanOrEqual(1);expect(await motion()).toBeLessThanOrEqual(width<=700?16:30)
+    expect(durations).toBeGreaterThanOrEqual(1);expect(await motion()).toBeLessThanOrEqual(width<=700?16:30);expect(await castMotion()).toBeLessThanOrEqual(width<=700?24:72)
     const overlap=await layer.evaluate(el=>{const plaque=document.querySelector('.scene-plaque')!.getBoundingClientRect();const intersects=(r:DOMRect)=>r.left<plaque.right&&r.right>plaque.left&&r.top<plaque.bottom&&r.bottom>plaque.top;return [...el.querySelectorAll<HTMLElement>('.calibrated-anchor[data-safe=true],.room-floater,.room-prop[data-safe=true]')].some(a=>intersects(a.getBoundingClientRect()))});expect(overlap).toBe(false)
-    await setMotion(page,'reduced');await expect.poll(motion).toBe(0);await expect(sprites).toHaveCount(0)
+    await setMotion(page,'reduced');await expect.poll(motion).toBe(0);await expect.poll(castMotion).toBe(0);await expect(sprites).toHaveCount(0)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
    }
   }
