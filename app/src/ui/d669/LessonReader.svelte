@@ -3,6 +3,7 @@
   import packs from '../../../content/courses/d669/activities.json'
   import StudyResource from './StudyResource.svelte'
   import RoomScene from '../magic/RoomScene.svelte'
+  import StarScholarGuide from './StarScholarGuide.svelte'
 
   let { title, objective, summary, topics, topic }: {
     title: string; objective?: string; summary?: string; topics?: string[]; topic?: LessonTopic
@@ -24,6 +25,7 @@
   <RoomScene room="study" portrait/>
   <article class="d669-paper">
     <h3>{topic?.title ?? title}</h3>
+    <StarScholarGuide {topic} {objective} ideas={topic ? undefined : topics}/>
     {#if objective}<p>{objective}</p>{/if}
     {#if summary && !topic}<p>{summary}</p>{/if}
     {#if (topic?.keyIdeas ?? topics)?.length}

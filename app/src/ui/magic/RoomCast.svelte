@@ -1,6 +1,6 @@
 <script lang="ts">
  // Living cast for painted rooms (visual only): arcane flames that light their surroundings, books that open and close,
- // quills that write, butterflies and moths, falling petals, wandering helpers (Lumen and Bramble), bubbling potions
+ // quills that write, butterflies and moths, fireflies, falling petals, wandering helpers (Lumen and Bramble), bubbling potions
  // and pulsing crystal light. Positions are painting % (room-cast.json), mapped through the cover rect like RoomLife.
  // Static art only: motion is CSS transforms and cross-fades. Everything stops under .school.still / .magic-paused.
  import data from './room-cast.json' with {type:'json'}
@@ -8,7 +8,10 @@
  import {safeBox} from './particles'
  import type {CoverRect} from './cover-geometry'
  import type {Exclusion} from './anchor-layout'
- type Actor={actor:string;x:number;y:number;w:number;h?:number;to?:number[];art?:string;fly?:boolean;phone?:boolean}
+ type Actor={actor:string;x:number;y:number;w:number;h?:number;to?:number[];art?:string;fly?:boolean;phone?:boolean;n?:number;phoneN?:number}
+ // Firefly dots: deterministic spread (golden-ratio steps) so every visit looks the same and tests are stable.
+ const dots=(n:number)=>Array.from({length:n},(_,i)=>({fx:((i*.618+.07)%1)*100,fy:((i*.382+.21)%1)*100,ax:(((i*7)%5)-2)*14+8,ay:(((i*3)%5)-2)*12-10,t:5.5+(i%4)*1.3,d:-((i*1.7)%6)}))
+ const minPx:Record<string,number>={flame:28,book:44,quill:36,butterfly:30,petals:34,helper:58,bubbles:24,glow:30}
  let {room,cover,viewport,exclusion,small}:{room:SceneId;cover:CoverRect|null;viewport:{width:number;height:number};exclusion:Exclusion|null;small:boolean}=$props()
  const cast=data as unknown as Record<string,Actor[]>
  const art=(f:string)=>sceneUrl('cast/'+f+'.webp')
@@ -17,12 +20,13 @@
   const c=cover
   if(!c||!Array.isArray(cast[room]))return []
   return cast[room].filter(a=>!small||a.phone!==false).map((a,i)=>{
-   if(a.actor==='weather'){const l=c.left+c.width*a.x/100,t=c.top+c.height*a.y/100,w=c.width*a.w/100,h=c.height*(a.h??10)/100;return {...a,key:room+':'+i,px:l,py:t,pw:w,ph:h,dx:0,dy:0,delay:-((i*3.7)%13),safe:l+w>0&&l<viewport.width&&t+h>0&&t<viewport.height}}
-   const x=c.left+c.width*a.x/100,y=c.top+c.height*a.y/100,w=Math.max(14,c.width*a.w/100),h=w*(ratio[a.actor]??1)
+   if(a.actor==='weather'||a.actor==='fireflies'){const l=c.left+c.width*a.x/100,t=c.top+c.height*a.y/100,w=c.width*a.w/100,h=c.height*(a.h??10)/100;return {...a,key:room+':'+i,px:l,py:t,pw:w,ph:h,dx:0,dy:0,delay:-((i*3.7)%13),dots:a.actor==='fireflies'?dots(small?(a.phoneN??6):(a.n??10)):[],safe:l+w>0&&l<viewport.width&&t+h>0&&t<viewport.height}}
+   const x=c.left+c.width*a.x/100,y=c.top+c.height*a.y/100,w=Math.max(minPx[a.actor]??14,c.width*a.w/100),h=w*(ratio[a.actor]??1)
    const dx=a.to?c.width*(a.to[0]-a.x)/100:0,dy=a.to?c.height*(a.to[1]-a.y)/100:0
    const base=a.actor==='flame'||a.actor==='helper'
-   const box={l:x-w/2+Math.min(0,dx),t:(base?y-h:y-h/2)+Math.min(0,dy),w:w+Math.abs(dx),h:h+Math.abs(dy)}
-   return {...a,key:room+':'+i,px:x,py:y,pw:w,ph:h,dx,dy,delay:-((i*2.3)%7),safe:safeBox(box.l,box.t,box.w,box.h,viewport,exclusion)}
+   // Only the starting pose must clear the plaque: the plaque is stacked above the cast, so a path may pass behind it.
+   const box={l:x-w/2,t:base?y-h:y-h/2,w,h}
+   return {...a,key:room+':'+i,px:x,py:y,pw:w,ph:h,dx,dy,delay:-((i*2.3)%7),dots:[],safe:safeBox(box.l,box.t,box.w,box.h,viewport,exclusion)}
   }).filter(a=>a.safe)
  })
 </script>
@@ -31,6 +35,8 @@
   <span class="actor {a.actor}" class:fly={a.fly} data-actor={a.actor} data-art={a.art} style:left={a.px+'px'} style:top={a.py+'px'} style:width={a.pw+'px'} style:height={a.ph+'px'} style:--dx={a.dx+'px'} style:--dy={a.dy+'px'} style:--delay={a.delay+'s'}>
    {#if a.actor==='weather'}
     <i class="clouds"></i><i class="rain"></i><i class="mist"></i><i class="bolt"></i>
+   {:else if a.actor==='fireflies'}
+    {#each a.dots as f}<i class="firefly" style:left={f.fx+'%'} style:top={f.fy+'%'} style:--ax={f.ax+'px'} style:--ay={f.ay+'px'} style:--t={f.t+'s'} style:--d={f.d+'s'}></i>{/each}
    {:else if a.actor==='flame'}
     <i class="light"></i><span class="flicker">{#each [1,2,3,4] as n}<img class="frame f{n}" src={art('flames/arcane-'+n)} alt=""/>{/each}</span>
    {:else if a.actor==='book'}
@@ -106,6 +112,13 @@
 @keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.85}50%{transform:translate(calc(var(--dx)*.5 + 12px),calc(var(--dy)*.5)) rotate(25deg)}90%{opacity:.7}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(-10deg)}}
 /* Helpers wander between two spots (fairies float, sprites hop). */
 @keyframes path{0%,6%{transform:translate(0,0)}44%,56%{transform:translate(var(--dx),var(--dy))}94%,100%{transform:translate(0,0)}}
+.helper .path{animation-duration:13s}.helper .face{animation-duration:13s}
+.helper.fly .path{animation-name:flypath}
+@keyframes flypath{0%,4%{transform:translate(0,0)}18%{transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.3 - 40px))}34%{transform:translate(calc(var(--dx)*.75),calc(var(--dy)*.7 + 18px))}46%,54%{transform:translate(var(--dx),var(--dy))}68%{transform:translate(calc(var(--dx)*.65),calc(var(--dy)*.6 - 34px))}84%{transform:translate(calc(var(--dx)*.25),calc(var(--dy)*.3 + 14px))}96%,100%{transform:translate(0,0)}}
+/* Fireflies: warm points of light that wander and blink. */
+.fireflies{transform:none;mix-blend-mode:screen}
+.firefly{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0 25%,#ffe58a 45%,#ffd34d00 72%);box-shadow:0 0 10px 3px #ffe07a88;opacity:0;animation:firefly var(--t) ease-in-out var(--d) infinite}
+@keyframes firefly{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}35%{transform:translate(var(--ax),calc(var(--ay)*.4))}50%{opacity:.25}60%{opacity:1;transform:translate(calc(var(--ax)*.3),var(--ay))}80%{opacity:.9}100%{opacity:0;transform:translate(0,0)}}
 .helper .walker{transform-origin:50% 100%;animation:hop .55s ease-in-out infinite alternate;filter:drop-shadow(0 5px 4px #0007)}
 .helper.fly .walker{animation:hover 2.4s ease-in-out infinite;filter:drop-shadow(0 0 10px #b9d4ff99)}
 @keyframes hop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6%) rotate(2deg)}}
