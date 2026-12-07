@@ -11,11 +11,12 @@
  type Actor={actor:string;x:number;y:number;w:number;h?:number;to?:number[];art?:string;fly?:boolean;phone?:boolean;n?:number;phoneN?:number}
  // Firefly dots: deterministic spread (golden-ratio steps) so every visit looks the same and tests are stable.
  const dots=(n:number)=>Array.from({length:n},(_,i)=>({fx:((i*.618+.07)%1)*100,fy:((i*.382+.21)%1)*100,ax:(((i*7)%5)-2)*14+8,ay:(((i*3)%5)-2)*12-10,t:5.5+(i%4)*1.3,d:-((i*1.7)%6)}))
- const minPx:Record<string,number>={flame:28,book:44,quill:36,butterfly:30,petals:34,helper:58,bubbles:24,glow:30}
+ const minPx:Record<string,number>={flame:28,book:44,quill:36,butterfly:30,petals:34,helper:58,bubbles:24,glow:30,drift:30,float:36,comet:44}
+ const helperArt=(a:string)=>a.includes('/')?art('stickers/'+a):art('assistants/'+a)
  let {room,cover,viewport,exclusion,small}:{room:SceneId;cover:CoverRect|null;viewport:{width:number;height:number};exclusion:Exclusion|null;small:boolean}=$props()
  const cast=data as unknown as Record<string,Actor[]>
  const art=(f:string)=>sceneUrl('cast/'+f+'.webp')
- const ratio:Record<string,number>={flame:1.35,book:.8,quill:1,butterfly:.8,petals:1,helper:1,bubbles:2.5,glow:1}
+ const ratio:Record<string,number>={flame:1.35,book:.8,quill:1,butterfly:.8,petals:1,helper:1,bubbles:2.5,glow:1,drift:.9,float:.85,comet:.72}
  let actors=$derived.by(()=>{
   const c=cover
   if(!c||!Array.isArray(cast[room]))return []
@@ -49,7 +50,13 @@
    {:else if a.actor==='petals'}
     <img class="fall" src={art('stickers/nature/drifting-petals')} alt=""/>
    {:else if a.actor==='helper'}
-    <span class="path"><span class="face"><img class="walker" src={art('assistants/'+a.art)} alt=""/></span></span>
+    <span class="path"><span class="face"><img class="walker" src={helperArt(a.art??'')} alt=""/></span></span>
+   {:else if a.actor==='drift'}
+    <img class="drifter" src={art('stickers/'+a.art)} alt=""/>
+   {:else if a.actor==='float'}
+    <img class="levitate" src={art('stickers/'+a.art)} alt=""/>
+   {:else if a.actor==='comet'}
+    <img class="streak" src={art('stickers/celestial/comet')} alt=""/>
    {:else if a.actor==='bubbles'}
     {#each [0,1,2,3] as b}<i class="bubble" style:--b={b}></i>{/each}
    {:else}<i class="pulse"></i>{/if}
@@ -123,6 +130,15 @@
 .helper.fly .walker{animation:hover 2.4s ease-in-out infinite;filter:drop-shadow(0 0 10px #b9d4ff99)}
 @keyframes hop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6%) rotate(2deg)}}
 @keyframes hover{50%{transform:translateY(-10%)}}
+/* Feathers, parchment and scrolls drift down on the air, swaying as they fall. */
+.drifter{opacity:0;filter:drop-shadow(0 4px 5px #0007);animation:drift 15s ease-in-out var(--delay) infinite}
+@keyframes drift{0%{opacity:0;transform:translate(0,0) rotate(-12deg)}10%{opacity:1}30%{transform:translate(calc(var(--dx)*.3 + 22px),calc(var(--dy)*.3)) rotate(16deg)}55%{transform:translate(calc(var(--dx)*.55 - 20px),calc(var(--dy)*.55)) rotate(-14deg)}80%{transform:translate(calc(var(--dx)*.8 + 14px),calc(var(--dy)*.8)) rotate(10deg)}90%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(-4deg)}}
+/* Levitating relics bob and turn in a soft glow. */
+.levitate{filter:drop-shadow(0 0 12px #b9a2ffaa);animation:levitate 5.5s ease-in-out var(--delay) infinite}
+@keyframes levitate{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14%) rotate(4deg)}}
+/* A comet streaks across the night sky now and then. */
+.streak{opacity:0;filter:drop-shadow(0 0 8px #bcd8ff);animation:streak 12s ease-in var(--delay) infinite}
+@keyframes streak{0%,78%{opacity:0;transform:translate(0,0)}80%{opacity:1}92%{opacity:.9}97%,100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 /* Potion bubbles rise; crystal light pulses. */
 .bubble{position:absolute;left:calc(20% + var(--b)*18%);bottom:0;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d6b3ff 60%,#9b6bff00);box-shadow:0 0 6px #c79bff;opacity:0;animation:rise calc(2.2s + var(--b)*.4s) ease-out calc(var(--b)*-.6s) infinite}
 @keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-260%) translateX(6px) scale(1.1)}}

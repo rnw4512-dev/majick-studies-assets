@@ -1,5 +1,5 @@
 {
- "note": "Living cast per room painting. x,y,w are % of the painting's full width/height (like room-anchors.json). Anchor: flame/helper = bottom centre; quill = nib; others = centre. 'to' = far end of a path. phone:false = desktop only. Claude, 2026-12-07, from 10% grid overlays. 2026-12-07 pass 2: larger actors, room-crossing helper and butterfly paths, firefly swarms (n desktop / phoneN phone); only an actor's start box must clear the plaque (the plaque sits above the cast).",
+ "note": "Living cast per room painting. x,y,w are % of the painting's full width/height (like room-anchors.json). Anchor: flame/helper = bottom centre; quill = nib; others = centre. 'to' = far end of a path. phone:false = desktop only. Claude, 2026-12-07, from 10% grid overlays. 2026-12-07 pass 2: larger actors, room-crossing helper and butterfly paths, firefly swarms (n desktop / phoneN phone); only an actor's start box must clear the plaque (the plaque sits above the cast). Pass 3: all ten rooms; new actors drift (feathers, parchment, scrolls), float (levitating relics) and comet (night-sky windows); helpers may use a sticker (e.g. nature/wisp).",
  "sanctuary": [
   {
    "actor": "weather",
@@ -435,6 +435,817 @@
    "h": 58,
    "n": 12,
    "phoneN": 7
+  }
+ ],
+ "home": [
+  {
+   "actor": "flame",
+   "x": 13.5,
+   "y": 21,
+   "w": 2.6
+  },
+  {
+   "actor": "flame",
+   "x": 93.4,
+   "y": 35.5,
+   "w": 2,
+   "phone": false
+  },
+  {
+   "actor": "fireflies",
+   "x": 8,
+   "y": 32,
+   "w": 84,
+   "h": 55,
+   "n": 16,
+   "phoneN": 9
+  },
+  {
+   "actor": "butterfly",
+   "x": 30,
+   "y": 70,
+   "w": 5.4,
+   "art": "nature/violet-butterfly",
+   "to": [
+    55,
+    50
+   ]
+  },
+  {
+   "actor": "butterfly",
+   "x": 76,
+   "y": 46,
+   "w": 5.4,
+   "art": "nature/luna-moth",
+   "to": [
+    56,
+    30
+   ],
+   "phone": false
+  },
+  {
+   "actor": "helper",
+   "x": 22,
+   "y": 46,
+   "w": 12.5,
+   "art": "lumen-fairy-a",
+   "to": [
+    58,
+    34
+   ],
+   "fly": true
+  },
+  {
+   "actor": "helper",
+   "x": 40,
+   "y": 76,
+   "w": 13,
+   "art": "bramble-sprite-a",
+   "to": [
+    64,
+    75
+   ]
+  },
+  {
+   "actor": "helper",
+   "x": 84,
+   "y": 60,
+   "w": 6,
+   "art": "nature/wisp",
+   "to": [
+    70,
+    46
+   ],
+   "fly": true,
+   "phone": false
+  },
+  {
+   "actor": "petals",
+   "x": 40,
+   "y": 14,
+   "w": 6,
+   "to": [
+    46,
+    44
+   ]
+  },
+  {
+   "actor": "petals",
+   "x": 66,
+   "y": 14,
+   "w": 6,
+   "to": [
+    72,
+    46
+   ],
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 6,
+   "y": 75,
+   "w": 8
+  },
+  {
+   "actor": "glow",
+   "x": 93,
+   "y": 76,
+   "w": 8,
+   "phone": false
+  },
+  {
+   "actor": "comet",
+   "x": 64,
+   "y": 12,
+   "w": 7,
+   "to": [
+    42,
+    24
+   ],
+   "phone": false
+  }
+ ],
+ "learn": [
+  {
+   "actor": "weather",
+   "x": 40,
+   "y": 12,
+   "w": 8,
+   "h": 32,
+   "phone": false
+  },
+  {
+   "actor": "weather",
+   "x": 48.5,
+   "y": 14,
+   "w": 5,
+   "h": 28,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 9.5,
+   "y": 35.0,
+   "w": 2
+  },
+  {
+   "actor": "flame",
+   "x": 22.5,
+   "y": 49.0,
+   "w": 1.8,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 73.5,
+   "y": 50.0,
+   "w": 1.8,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 71,
+   "y": 62.5,
+   "w": 1.8,
+   "phone": false
+  },
+  {
+   "actor": "book",
+   "x": 62,
+   "y": 26,
+   "w": 7,
+   "phone": false
+  },
+  {
+   "actor": "quill",
+   "x": 46,
+   "y": 79,
+   "w": 6
+  },
+  {
+   "actor": "drift",
+   "x": 60,
+   "y": 52,
+   "w": 4.2,
+   "art": "nature/feather",
+   "to": [
+    52,
+    72
+   ]
+  },
+  {
+   "actor": "drift",
+   "x": 30,
+   "y": 18,
+   "w": 4,
+   "art": "nature/feather",
+   "to": [
+    36,
+    52
+   ],
+   "phone": false
+  },
+  {
+   "actor": "drift",
+   "x": 80,
+   "y": 18,
+   "w": 4.5,
+   "art": "nature/parchment-scrap",
+   "to": [
+    74,
+    48
+   ],
+   "phone": false
+  },
+  {
+   "actor": "helper",
+   "x": 30,
+   "y": 22,
+   "w": 12,
+   "art": "lumen-fairy-b",
+   "to": [
+    56,
+    40
+   ],
+   "fly": true
+  },
+  {
+   "actor": "helper",
+   "x": 66,
+   "y": 74,
+   "w": 10,
+   "art": "bramble-sprite-b",
+   "to": [
+    80,
+    74
+   ],
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 20.5,
+   "y": 7,
+   "w": 4
+  },
+  {
+   "actor": "glow",
+   "x": 28,
+   "y": 22,
+   "w": 3.5,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 88,
+   "y": 45,
+   "w": 5,
+   "phone": false
+  },
+  {
+   "actor": "fireflies",
+   "x": 28,
+   "y": 8,
+   "w": 44,
+   "h": 40,
+   "n": 8,
+   "phoneN": 5
+  }
+ ],
+ "observatory": [
+  {
+   "actor": "weather",
+   "x": 67,
+   "y": 8,
+   "w": 14,
+   "h": 32,
+   "phone": false
+  },
+  {
+   "actor": "weather",
+   "x": 53,
+   "y": 12,
+   "w": 8,
+   "h": 30,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 8.5,
+   "y": 44.0,
+   "w": 1.8,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 10,
+   "y": 63.5,
+   "w": 1.8
+  },
+  {
+   "actor": "flame",
+   "x": 97.5,
+   "y": 72.0,
+   "w": 1.8,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 82,
+   "y": 45.5,
+   "w": 1.6,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 33,
+   "y": 20,
+   "w": 11
+  },
+  {
+   "actor": "glow",
+   "x": 5,
+   "y": 88,
+   "w": 6,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 97.5,
+   "y": 50,
+   "w": 4,
+   "phone": false
+  },
+  {
+   "actor": "float",
+   "x": 52,
+   "y": 48,
+   "w": 6.5,
+   "art": "celestial/orbiting-crystal"
+  },
+  {
+   "actor": "comet",
+   "x": 82,
+   "y": 5,
+   "w": 6,
+   "to": [
+    66,
+    22
+   ],
+   "phone": false
+  },
+  {
+   "actor": "helper",
+   "x": 28,
+   "y": 34,
+   "w": 12,
+   "art": "lumen-fairy-a",
+   "to": [
+    58,
+    28
+   ],
+   "fly": true
+  },
+  {
+   "actor": "helper",
+   "x": 44,
+   "y": 62,
+   "w": 10,
+   "art": "bramble-sprite-a",
+   "to": [
+    62,
+    62
+   ]
+  },
+  {
+   "actor": "book",
+   "x": 20,
+   "y": 34,
+   "w": 6,
+   "phone": false
+  },
+  {
+   "actor": "drift",
+   "x": 88,
+   "y": 38,
+   "w": 4,
+   "art": "nature/feather",
+   "to": [
+    84,
+    52
+   ],
+   "phone": false
+  },
+  {
+   "actor": "fireflies",
+   "x": 30,
+   "y": 4,
+   "w": 40,
+   "h": 36,
+   "n": 10,
+   "phoneN": 6
+  }
+ ],
+ "journal": [
+  {
+   "actor": "weather",
+   "x": 23,
+   "y": 4,
+   "w": 17,
+   "h": 40,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 15.8,
+   "y": 31,
+   "w": 1.8,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 17.6,
+   "y": 33.5,
+   "w": 1.8
+  },
+  {
+   "actor": "flame",
+   "x": 54.1,
+   "y": 41,
+   "w": 1.6,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 92.3,
+   "y": 64,
+   "w": 1.8,
+   "phone": false
+  },
+  {
+   "actor": "book",
+   "x": 62,
+   "y": 30,
+   "w": 7,
+   "phone": false
+  },
+  {
+   "actor": "quill",
+   "x": 41,
+   "y": 62,
+   "w": 6
+  },
+  {
+   "actor": "drift",
+   "x": 52,
+   "y": 20,
+   "w": 4.2,
+   "art": "nature/feather",
+   "to": [
+    56,
+    46
+   ]
+  },
+  {
+   "actor": "drift",
+   "x": 66,
+   "y": 16,
+   "w": 4.5,
+   "art": "nature/parchment-scrap",
+   "to": [
+    62,
+    42
+   ],
+   "phone": false
+  },
+  {
+   "actor": "drift",
+   "x": 30,
+   "y": 10,
+   "w": 4,
+   "art": "relics/violet-quill",
+   "to": [
+    34,
+    40
+   ],
+   "phone": false
+  },
+  {
+   "actor": "bubbles",
+   "x": 63,
+   "y": 52,
+   "w": 3
+  },
+  {
+   "actor": "helper",
+   "x": 30,
+   "y": 34,
+   "w": 12,
+   "art": "lumen-fairy-b",
+   "to": [
+    50,
+    24
+   ],
+   "fly": true
+  },
+  {
+   "actor": "helper",
+   "x": 70,
+   "y": 90,
+   "w": 11,
+   "art": "bramble-sprite-a",
+   "to": [
+    84,
+    88
+   ]
+  },
+  {
+   "actor": "glow",
+   "x": 14,
+   "y": 58,
+   "w": 5
+  },
+  {
+   "actor": "glow",
+   "x": 96,
+   "y": 57,
+   "w": 6,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 96,
+   "y": 30,
+   "w": 5,
+   "phone": false
+  },
+  {
+   "actor": "fireflies",
+   "x": 20,
+   "y": 10,
+   "w": 60,
+   "h": 40,
+   "n": 10,
+   "phoneN": 6
+  }
+ ],
+ "council": [
+  {
+   "actor": "glow",
+   "x": 51,
+   "y": 10,
+   "w": 7
+  },
+  {
+   "actor": "glow",
+   "x": 39,
+   "y": 4,
+   "w": 4,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 73,
+   "y": 37,
+   "w": 10
+  },
+  {
+   "actor": "flame",
+   "x": 39,
+   "y": 52.5,
+   "w": 1.6,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 57,
+   "y": 52.5,
+   "w": 1.6
+  },
+  {
+   "actor": "flame",
+   "x": 65.7,
+   "y": 54.0,
+   "w": 1.6,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 97.5,
+   "y": 49.0,
+   "w": 1.8,
+   "phone": false
+  },
+  {
+   "actor": "drift",
+   "x": 47,
+   "y": 26,
+   "w": 4.5,
+   "art": "nature/parchment-scrap",
+   "to": [
+    55,
+    40
+   ]
+  },
+  {
+   "actor": "drift",
+   "x": 34,
+   "y": 22,
+   "w": 5.5,
+   "art": "relics/sealed-scroll",
+   "to": [
+    40,
+    34
+   ],
+   "phone": false
+  },
+  {
+   "actor": "quill",
+   "x": 63,
+   "y": 62,
+   "w": 5,
+   "phone": false
+  },
+  {
+   "actor": "comet",
+   "x": 86,
+   "y": 3,
+   "w": 6,
+   "to": [
+    74,
+    14
+   ],
+   "phone": false
+  },
+  {
+   "actor": "helper",
+   "x": 20,
+   "y": 26,
+   "w": 12,
+   "art": "lumen-fairy-a",
+   "to": [
+    44,
+    40
+   ],
+   "fly": true
+  },
+  {
+   "actor": "helper",
+   "x": 22,
+   "y": 90,
+   "w": 11,
+   "art": "bramble-sprite-b",
+   "to": [
+    46,
+    92
+   ]
+  },
+  {
+   "actor": "book",
+   "x": 10,
+   "y": 36,
+   "w": 5.5,
+   "phone": false
+  },
+  {
+   "actor": "fireflies",
+   "x": 10,
+   "y": 28,
+   "w": 80,
+   "h": 40,
+   "n": 10,
+   "phoneN": 6
+  }
+ ],
+ "trials": [
+  {
+   "actor": "flame",
+   "x": 32.5,
+   "y": 48.5,
+   "w": 2.6,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 65,
+   "y": 48.5,
+   "w": 2.6
+  },
+  {
+   "actor": "flame",
+   "x": 3.5,
+   "y": 61,
+   "w": 5,
+   "phone": false
+  },
+  {
+   "actor": "flame",
+   "x": 97.5,
+   "y": 63,
+   "w": 4.5,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 52,
+   "y": 13,
+   "w": 8
+  },
+  {
+   "actor": "glow",
+   "x": 4,
+   "y": 45,
+   "w": 6,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 9,
+   "y": 80,
+   "w": 8
+  },
+  {
+   "actor": "glow",
+   "x": 94,
+   "y": 82,
+   "w": 8,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 22,
+   "y": 73,
+   "w": 10,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 39,
+   "y": 78,
+   "w": 10
+  },
+  {
+   "actor": "glow",
+   "x": 61,
+   "y": 78,
+   "w": 10,
+   "phone": false
+  },
+  {
+   "actor": "glow",
+   "x": 85,
+   "y": 73,
+   "w": 10,
+   "phone": false
+  },
+  {
+   "actor": "helper",
+   "x": 70,
+   "y": 30,
+   "w": 12,
+   "art": "lumen-fairy-b",
+   "to": [
+    46,
+    22
+   ],
+   "fly": true
+  },
+  {
+   "actor": "helper",
+   "x": 30,
+   "y": 68,
+   "w": 11,
+   "art": "bramble-sprite-a",
+   "to": [
+    55,
+    68
+   ]
+  },
+  {
+   "actor": "book",
+   "x": 20,
+   "y": 30,
+   "w": 6,
+   "phone": false
+  },
+  {
+   "actor": "comet",
+   "x": 28,
+   "y": 3,
+   "w": 6,
+   "to": [
+    20,
+    16
+   ],
+   "phone": false
+  },
+  {
+   "actor": "fireflies",
+   "x": 5,
+   "y": 50,
+   "w": 90,
+   "h": 45,
+   "n": 10,
+   "phoneN": 6
   }
  ]
 }
