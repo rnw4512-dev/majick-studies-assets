@@ -2,8 +2,8 @@ import {sceneUrl} from '../magic/scene-config'
 export const backdrops = {
  'guardian-gauntlet':'gauntlet-arena-v1',
  'hex-breaker':'hex-breaker-workshop-v1',
- 'memory-constellation':'constellation-observatory-v1',
- 'section-sort':'section-sort-chess-hall-v1',
+ 'memory-constellation':'starbound-observatory-v1',
+ 'section-sort':'five-gate-hall-v1',
  'scholar-investigation':'oracle-council-table-v1',
  'oracle':'oracle-council-table-v1',
  'whispering-library':'whispering-library-desk-v1',

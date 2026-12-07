@@ -4,15 +4,18 @@
  import {onMount} from 'svelte'
  import {backdrop} from './game-art'
  type Guardian={canon?:string;hue:number;name:string}|undefined
- type BossId='grivven'|'veyl'|'orwyn'
+ type BossId='grivven'|'veyl'|'orwyn'|'astrologer'|'sorting-master'
  let {ward,hearts,damage,answered,lastCorrect,guardian,boss='grivven',rematch=false}:{ward:number;hearts:number;damage:number;answered:number;lastCorrect:boolean|undefined;guardian:Guardian;boss?:BossId;rematch?:boolean}=$props()
  // Each boss: art folder, name plate, the game whose painting is the arena, and how that painting is framed.
  const BOSSES={
   grivven:{name:'Professor Grivven',title:'The Arcane Provost',game:'guardian-gauntlet',posY:.68},
   veyl:{name:'Magister Veyl',title:'The Runeweaver',game:'hex-breaker',posY:.72},
   orwyn:{name:'Archkeeper Orwyn',title:'The Keeper of Sealed Knowledge',game:'scholar-investigation',posY:.66},
+  // Single painted characters (no animation frames): reactions are CSS transforms on one image. flip = face the hero.
+  astrologer:{name:'The Star Astrologer',title:'Keeper of the Constellations',game:'memory-constellation',posY:.62,still:'star-astrologer',flip:true},
+  'sorting-master':{name:'The Sorting Master',title:'Warden of the Five Gates',game:'section-sort',posY:.5,still:'sorting-master',flip:false},
  } as const
- let info=$derived(BOSSES[boss])
+ let info=$derived(BOSSES[boss] as {name:string;title:string;game:string;posY:number;still?:string;flip?:boolean})
  let base=$derived(import.meta.env.BASE_URL+'assets/scenes/battles/'+boss+'/')
  const frames=['idle','idle-blink','walk-a','walk-b','cast','hit','stagger','taunt'] as const
  type Frame=typeof frames[number]
@@ -39,11 +42,13 @@
  const motes=[[22,70],[34,82],[47,66],[61,78],[74,69],[86,80],[55,58],[28,60]] as const
  // Living layers for painted rooms, in painting %: ring [x,y,width%,height% of painting], glows/orbs [x,y,width%],
  // lamps [x,y,width%] (flickering flames), stars [x,y] (window twinkles), brew [x,y,width%] (bubbling cauldron).
- type Scene={ring:readonly [number,number,number,number];glows:readonly (readonly [number,number,number])[];orbs:readonly (readonly [number,number,number])[];lamps:readonly (readonly [number,number,number])[];stars:readonly (readonly [number,number])[];brew?:readonly [number,number,number];cool?:boolean}
+ type Scene={gates?:readonly (readonly [number,string,string])[];ring:readonly [number,number,number,number];glows:readonly (readonly [number,number,number])[];orbs:readonly (readonly [number,number,number])[];lamps:readonly (readonly [number,number,number])[];stars:readonly (readonly [number,number])[];brew?:readonly [number,number,number];cool?:boolean}
  const SCENES:Partial<Record<BossId,Scene>>={
   // Hex Breaker workshop (hex-breaker-workshop-v1): lanterns, candles, cauldron, amethyst, crystal ball, windows, compass rug.
   veyl:{ring:[75,86,56,22],glows:[[6,72,11],[21,62,4],[12,36,7]],orbs:[[87.5,43,7]],lamps:[[22.5,19,2.6],[39.5,22,2.6],[1.6,27,2.2],[45,43,1.2],[54,49,1.4],[54,76,1.4],[34,51,1]],stars:[[52,14],[57,31],[63,20],[69,37],[78,24],[84,11],[66,44],[88,30],[48,26]],brew:[22.5,49,7]},
   // Oracle Council (oracle-council-table-v1): wall sconces, cyan table crystals, the star orb, moonlit windows, rune floor circle.
+  astrologer:{ring:[49,93,56,10],glows:[[47.5,20,4],[53,35,4],[43,42,3.6],[66,24,3.4],[73,30,3],[77,38,3],[84,24,3],[53,50,3]],orbs:[[73,62,9]],lamps:[[9,84,3],[26,31,1.6],[1.2,16,1.8]],stars:[[38,8],[45,12],[61,6],[88,12],[93,40],[35,30],[58,44],[80,46]],cool:true},
+  'sorting-master':{ring:[52,80,70,22],glows:[[25,42,9],[38.5,42,9],[52,42,9],[66.5,42,9],[80.5,42,9]],orbs:[[6,54,3.4],[90,10,8]],lamps:[[2.5,50,1.6],[14,30,1.6],[15,46,1.4],[93,42,1.6],[89,74,1.6]],stars:[],gates:[[25,'1','Standards & Resources'],[38.5,'2','Phonics, Fluency & Comprehension'],[52,'3','Oral, Print & Digital Literacy'],[66.5,'4','Genres'],[80.5,'5','Writing']]},
   orwyn:{ring:[54,78,84,27],glows:[[34.7,52,3.2],[43,55,3.2],[47.3,49,2.6],[67.5,55,3.2],[70.5,50,2.6],[14,44,4],[88,90,7],[62.5,18,6]],orbs:[[54,44,8]],lamps:[[10,17,2.4],[35.4,28,1.8],[48.5,28,1.8],[73.5,27,1.8],[94.5,22,2.4]],stars:[[40,15],[45,25],[56,8],[66,30],[78,15],[83,22],[52,35],[71,10]],cool:true},
  }
  let scene=$derived(SCENES[boss])
@@ -76,7 +81,7 @@
  })
  onMount(()=>{
   const ro=new ResizeObserver(()=>{if(root)box={w:root.clientWidth,h:root.clientHeight}});if(root)ro.observe(root)
-  for(const f of frames){const i=new Image();i.src=base+f+'.webp'}
+  if(!info.still)for(const f of frames){const i=new Image();i.src=base+f+'.webp'}
   if(answered===0&&!still())play([['walk-a',180],['walk-b',180],['walk-a',180],['walk-b',180],['walk-a',180],['walk-b',180],['idle',1]],'enter')
   const tick=setInterval(()=>{if(!action&&phase!=='low'&&!still()){blink=true;setTimeout(()=>blink=false,160)}},3600)
   return()=>{clear();clearInterval(tick);ro.disconnect()}
@@ -108,10 +113,11 @@
   <span class="hearts">{#each Array.from({length:5}) as _,i}<span class:lost={i>=hearts}>♥</span>{/each}</span>
  </div>
  <div class="foe" class:shake={action==='hit'}>
-  <img class="boss" src={base+shown+'.webp'} alt={info.name} data-frame={shown}/>
+  <img class="boss" class:still-art={!!info.still} class:flip={info.flip} src={info.still?import.meta.env.BASE_URL+'assets/scenes/cast/characters/'+info.still+'.webp':base+shown+'.webp'} alt={info.name} data-frame={shown}/>
   {#if float}{#key float.id}<span class="damage">{float.text}</span>{/key}{/if}
   {#if phase==='defeated'}<span class="defeat-burst">✦ ✧ ✦</span>{/if}
  </div>
+ {#if cover&&scene?.gates}<div class="gate-row" aria-label="Section gates">{#each scene.gates as [x,n,label]}<span class="gate-label" title={'Section '+n+': '+label} style:left={at(x,59)!.left+'px'} style:top={at(x,59)!.top+'px'}><b>{n}</b><small>{label}</small></span>{/each}</div>{/if}
  {#if shot}{#key shot.id}<span class="shot {shot.kind}"></span>{/key}{/if}
  {#if phase==='defeated'}<p class="victory">✦ {info.name} is defeated!</p>{/if}
 </div>
@@ -180,6 +186,21 @@
 @keyframes ember-up{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(8px,-46px);opacity:0}}
 @keyframes smoke-up{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:.8}100%{transform:translate(-6px,-60px) scale(1.8);opacity:0}}
 @keyframes mote-drift{0%,100%{transform:translate(-50%,-50%);opacity:.2}50%{transform:translate(calc(-50% + var(--dx)),calc(-50% - 14px));opacity:.95}}
+.gate-row{position:absolute;inset:0;z-index:3;pointer-events:none}
+.gate-label{position:absolute;transform:translate(-50%,0);display:grid;justify-items:center;gap:1px;padding:2px 6px;border-radius:8px;background:#1b1030cc;border:1px solid #d4b57699;color:#fff4d8;font-size:.62rem;line-height:1.1;text-align:center;max-width:12%;z-index:4}
+.gate-label b{font-size:.8rem;color:#ffe1a2}
+@media(max-width:700px){.gate-label small{display:none}}
+/* Single-image bosses react with transforms instead of frames. */
+.boss.still-art{transform-origin:50% 100%}
+.boss.still-art.flip{scale:-1 1}
+.boss.still-art[data-frame=hit]{animation:still-hit .5s ease-out;filter:brightness(1.6) saturate(.6)}
+.boss.still-art[data-frame=cast]{animation:still-cast .7s ease-in-out;filter:drop-shadow(0 0 16px #c58cff) brightness(1.15)}
+.boss.still-art[data-frame=taunt]{animation:still-taunt .6s ease-in-out}
+.boss.still-art[data-frame=stagger]{rotate:-6deg;filter:saturate(.7) brightness(.85)}
+.boss.still-art:is([data-frame=walk-a],[data-frame=walk-b]){translate:0 -2%}
+@keyframes still-hit{0%{translate:0 0}25%{translate:6% 0;rotate:4deg}60%{translate:-2% 0;rotate:-2deg}100%{translate:0 0;rotate:0deg}}
+@keyframes still-cast{50%{translate:-4% -3%;scale:1.04}}
+@keyframes still-taunt{25%,75%{translate:0 -5%}50%{translate:0 0}}
 @keyframes boss-enter{from{transform:translateX(40%);opacity:.2}to{transform:none;opacity:1}}
 @keyframes hero-lunge{40%{transform:translateX(22%) translateY(-4%)}100%{transform:none}}
 @keyframes boss-shake{0%,100%{transform:none}20%{transform:translateX(5%)}45%{transform:translateX(-3%)}70%{transform:translateX(2%)}}

@@ -1,5 +1,5 @@
 import {test,expect,type Locator} from '@playwright/test'
-const games=[['Guardian Gauntlet','gauntlet-arena-v1'],['Hex Breaker','hex-breaker-workshop-v1'],['Scholar Investigation','oracle-council-table-v1'],['Memory Constellation','constellation-observatory-v1'],['Section Sort','section-sort-chess-hall-v1']] as const
+const games=[['Guardian Gauntlet','gauntlet-arena-v1'],['Hex Breaker','hex-breaker-workshop-v1'],['Scholar Investigation','oracle-council-table-v1'],['Memory Constellation','starbound-observatory-v1'],['Section Sort','five-gate-hall-v1']] as const
 const art=[...games.map(x=>x[1]),'whispering-library-desk-v1','seal-celebration-circle-v1','guardian-hatching-dome-v1']
 const icons=['puzzle-star-tokens','puzzle-gear-box','puzzle-star-chest','puzzle-crystal-pieces','puzzle-ring-lock','chess-king','chess-queen','chess-bishop','chess-knight','chess-rook','chess-pawn']
 async function checkBanner(banner:Locator,name:string,width:number){
