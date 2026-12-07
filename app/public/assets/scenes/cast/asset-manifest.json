@@ -1,0 +1,496 @@
+{
+ "schemaVersion": 1,
+ "status": "approved by owner 2026-12-07",
+ "files": [
+  {
+   "file": "assets/scenes/cast/flames/arcane-1.webp",
+   "from": "flames/app/public/assets/scenes/ambient/flames/arcane/flame-01.png",
+   "srcSha256": "25d0d52ccae200dba0956080ccebb15ade1272333219a31258f467aef003c3ae",
+   "size": [
+    256,
+    256
+   ],
+   "sha256": "234cc6e547baba9153d206a8814802da0c999abf2f6c98199425a41155ff444b"
+  },
+  {
+   "file": "assets/scenes/cast/flames/arcane-2.webp",
+   "from": "flames/app/public/assets/scenes/ambient/flames/arcane/flame-02.png",
+   "srcSha256": "90fece5ef10c4fdece38a34ff978e7230d6a51147b65e1a6cf0c605eb94f6d52",
+   "size": [
+    256,
+    256
+   ],
+   "sha256": "529210b09675844cb444eedfc9d75732590fd6e7b1757f618a8cf3af39cf50f3"
+  },
+  {
+   "file": "assets/scenes/cast/flames/arcane-3.webp",
+   "from": "flames/app/public/assets/scenes/ambient/flames/arcane/flame-03.png",
+   "srcSha256": "b0a4f8c32708eda7218149bf2dfaee4b2c991150aaea12c862941ee42a2f808d",
+   "size": [
+    256,
+    256
+   ],
+   "sha256": "4723884747b9073549157498723617a18fe6e39cd18471896d377e231180a738"
+  },
+  {
+   "file": "assets/scenes/cast/flames/arcane-4.webp",
+   "from": "flames/app/public/assets/scenes/ambient/flames/arcane/flame-04.png",
+   "srcSha256": "89973e50dc2e398d9fe3b7e79b335a1a0d1ec8fec0c015df3d33be3dffbc2b19",
+   "size": [
+    256,
+    256
+   ],
+   "sha256": "4906a9cd18f295ac185d5545432327bddc47a98c4acb38ca7e89371f82c2a3cd"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/amethyst-goblet.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "7c0304704429fc8aeb7d4587966f98a4598a2716e38d7dd1114e22017781c8a7"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/crescent-flask.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "b2e55c66311c362ab3755aa6c754d6711ebf67e1ddc108acb151913a15e6d7e8"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/crescent-teacup.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "8a21e41919a36c3545f7445e5c46d1332635b254cfbfcae7ab1f98336d14c303"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/crystal-decanter.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "1958aade744d87b7ba833ed5f3b7fa293000c822c0c29a7e272a4e5120b40a36"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/herb-beaker.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "01be6032d300851c8868d6e1f2c9cb81a0d4b0d734bd471beb40717140058df6"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/herbal-tonic-bottle.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "067afe1b514298bf378a847919469cd839947a5b259b353b20196758b8dca265"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/ivy-mug.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "0c3fc00a0150c7f89aff4d822290c4d8fd0636f23e02efa85f125d24943c9fa1"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/jeweled-elixir-flask.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "228df78a8b208579091e4254953ad751a130183700b4da159b620228bbec0651"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/moon-tea-tray.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "8649a82a1946cde0a7ac7e94551f16b3395222a94ce7da827caa2153325dc032"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/moonlit-cloud-flask.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "77ff6fcb37ab37d4a985c2e99afcee4f41e08aae2d3ce97634520abb39941be5"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/star-flask.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "281bf50da15732477e180348ad2ee8c4980829f35a6d4c2059dce429f2884f7f"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/starlight-vial.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "c3291ff514467b28dfb7d61af2d8f88a16b44c6fe74340e073d37b460c3b0faf"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/verdant-globe-flask.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "0a8c4b664d1869a1462963fd40cd6c8f796f72b2efaaba221ac435c795fe2a8e"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/apothecary/violet-teacup.webp",
+   "from": "filler sheet apothecary (cut by Claude)",
+   "sha256": "10ae5d3f5cedfc4b310e3a2e4a9b82811167dd5e064354224dd115b35dd6e698"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/armillary.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "f1aa26b0c1f43f60b2b969f28344a2f83354a263e7cd56a69816a3a8686e85fd"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/comet.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "8a0672bf82ce2ed41e3fd6361bc6a94cab0f5b1f1af195af08f73585d2fcc054"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/compass-star.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "3988ed16611120b21bd3422dcad509db39a1a3101731dcfb86e1c49d07778373"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/constellation.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "662c0350f6fbd4c9cb753053cea6b639b972cbc3142798854a2b861e105813f1"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/crescent-charm.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "48039421784e84c7ff4028c889b5a087762cb1a8101fc0e11e523129dbda89e1"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/moon-medallion.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "9dc3e76a752822926e42af9ae908eb693f0eeefe4cea567077a573cc0608baf9"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/north-star.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "6b6bde7acc243b6cc899022496bd5b1619cfe282c263586ae69284bd6297f5e1"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/orbiting-crystal.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "139381e07930629ee98f88c0014aa1b703edc21b4decdbade8584639670aa731"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/rune-sigil.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "ee3373ac1cd44c374c869b19ab2eefd10e6b8df5f8f5877876bea134826b7b80"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/scholar-crest.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "52c57cf3c392f2d034df3e95ecaad6fb0294b8af20983d7105c4e576e105e6eb"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/scrying-orb.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "7987726f05d2c10ee24c6d5cceb59da5a9164eb5f7248c81ffda1f05ab0c4cf8"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/star-key.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "38f3f938ba2b55290099fce882fa2ef8b73c1d48df92c654f197a96960afac58"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/star-trail.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "60d08493da538d17e7ce21c5f59566417c21adb988fb7361ecfa48eeb823109f"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/starburst.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "83e3922c1c09b7e6644153fbeaa4836ae0eb4fcede1d87fc7db1ee1f629b73e8"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/triple-moon.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "34383736cafd538d8140c233e9f8cbc030f98f0bcdb87121f5d9702da52aeda4"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/celestial/twin-sparkles.webp",
+   "from": "filler sheet celestial (cut by Claude)",
+   "sha256": "d1e32ed59196d4464f0ea50c28ba59f20cf039e33b38c382fd99746782d06e0e"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/drifting-petals.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "66d7e6db0adb061433f4229983aa84f8b877bdb30f0236a767cf8fd8250966df"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/fairy-lights.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "34d806a7de36b5f18920148e39faf95b2baa19e0f608ba437fe219df407a87ba"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/feather-trio.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "7942e9fd01cd5644c59aba88df1592f9fe378e6e695144bd7616ae49fbd6a757"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/feather.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "88d0d80c1abb6d6c595dc1fa15688032e379ce8bdaa8574c6f3d219fc9d2bb93"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/firefly-swarm.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "108b79c4e625f671aab2e6c693082a8686da692c3affb345a9e026ac559aa6e4"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/firefly.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "165b8309f325022ac7c30acc92d82cbc72d28a78d3e49e9274b2a12bff2c064a"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/glow-mushrooms.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "5b2e11fdabd3269caeb5c5894f4188b4a596e17a2bf430b2860564b701b7ffdb"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/glowing-blossom.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "b6a20ce6c3108dfa1682e87eda35271a014b1247c8dfd6832b1dc5f42bdbce6d"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/ivy-lantern.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "022881883a05fac4204de438a582e3b8a2bcda55aec7495a1c4f86413ddfbccb"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/ivy-vine.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "156242f4a8405bb46b47c3de707e7b5707233e2fe391b8091079a127042d6160"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/leaf-sprig.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "1159a46543b820dbc54f1e906bb3315aa609bf38cab3eb4edebce1f7062d8025"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/luna-moth.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "dcfa3260408bce3dfbaa3d2053d05ae686cf72f26ccdc57300f0decfae90134c"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/parchment-scrap.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "a0818ca6e2e08dee52b0a473dc02ca27855ab4c5b94816acf19886a39d624d15"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/sparkle-trail.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "7ea088cb47d5555a7b798ab1ff5971b40aca5c056e6c1e0d43b4d9e41c375d43"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/violet-butterfly.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "6ff0bef3058979a53f656ef47d1dac90315b593f361cd195207e92f6153ea2f9"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/nature/wisp.webp",
+   "from": "filler sheet nature (cut by Claude)",
+   "sha256": "9fdcf7d9b86968342f1310f40325446e3b4e21b597d77c947060b4d000e8b6b7"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/book-stack.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "ce0e7680a79284971088eab1eea1cf6e472caf2e7d2abf07d11cb2c2700a6b58"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/jeweled-spectacles.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "33771c5a05f8784037cda2145aa276f8826326c5fcf8704ce4cc118fb864cc18"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/magnifying-glass.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "e5b55574d1a529f74e923d4b1f341431575633f98792fa24729c361cf692f2c6"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/open-star-atlas.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "3d7aa7f7b7fd61da3a86f876983f2a2bd47155da8334494db6c57a69fcb0d39c"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/pen-cup.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "c610901314b142dbde8dff714f58516e6f27e64ee50726cf4b10b1ca6ef9458d"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/round-spectacles.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "15a867f0874924a747a32ad59b4e5404188037cd04cad9e0aec6466286f8df03"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/scroll-bundle.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "f931351199761983b404945eb0d9f46cf1f5e741ae18adc892d91f772286e971"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/seal-stamp.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "ce35fe8e537936d81343dc527f409bccfaf5f6acdc50019c25fb52088cb17f6c"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/sealed-scroll.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "53668f3d646dd0e16425fea52c3e756df88c5b0530c2079fca00b57df4e5735f"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/star-grimoire.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "6a07bf5f5672185dfc3c955a324b2c3e1d8342aba8fed43979f4d94a6794d2b0"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/star-inkwell.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "47903c467145354b9864d28cd0534adbb711e97574cf599e9c5b8c9ba9482740"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/star-monocle.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "d3c4ea096b277baddf94bbd061e8ef6030be803e0d475b43141796598eb785b0"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/starlit-quill.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "aaced45a69783b03587431a678ac27862bdc2fc18962f70629c8408f9ebfe2d6"
+  },
+  {
+   "file": "assets/scenes/cast/stickers/relics/violet-quill.webp",
+   "from": "filler sheet relics (cut by Claude)",
+   "sha256": "60d51603aea9145508bae3b05c4ee4dc8c8272166e850bc83aa896ea4ab02d94"
+  },
+  {
+   "file": "assets/scenes/cast/assistants/bramble-sprite-a.webp",
+   "from": "assets/assistants/bramble-sprite-a.webp",
+   "srcSha256": "cde4a19352fea8041169a4b5703db667de50f8c901f702f4034d4a432d510353",
+   "size": [
+    320,
+    320
+   ],
+   "sha256": "6ccb6a7d9bbf574490f0cfa95636198a0f0c3ec9d64acc0250a7c17811900ad3"
+  },
+  {
+   "file": "assets/scenes/cast/assistants/bramble-sprite-b.webp",
+   "from": "assets/assistants/bramble-sprite-b.webp",
+   "srcSha256": "56b241aef661bc91ef4583d1eddd4a073f1a3f67b09dbafcbcf86e60421ba584",
+   "size": [
+    320,
+    320
+   ],
+   "sha256": "8ea5120e0b9ae2fc86c9de37a5e5752aeee68c32967983b5d7bd99b2c76d2693"
+  },
+  {
+   "file": "assets/scenes/cast/assistants/lumen-fairy-a.webp",
+   "from": "assets/assistants/lumen-fairy-a.webp",
+   "srcSha256": "1a76a39e4fddd790da4488ef0331d8725c865b947400daad410bb4e4ea27a516",
+   "size": [
+    320,
+    320
+   ],
+   "sha256": "83719b901f2df86a3a517cd9039e64e7c231c493155aac9da6aea8dc9ac9f237"
+  },
+  {
+   "file": "assets/scenes/cast/assistants/lumen-fairy-b.webp",
+   "from": "assets/assistants/lumen-fairy-b.webp",
+   "srcSha256": "b423ea27f87017a132da49c14b6ee88e33717e699e4dbbedb1882c06175cc6c4",
+   "size": [
+    320,
+    320
+   ],
+   "sha256": "3a8b96c1b5a7ab2e2f55d7409454a4ddf1fa294e680f04fd6523e2f1219a5ef5"
+  },
+  {
+   "file": "assets/scenes/cast/characters/moon-scholar.webp",
+   "from": "assets/characters/moon-scholar.webp",
+   "srcSha256": "55def4a9582371b71cfa073a4a960d7b135a56871989fd9ab4c0ebcd7eced361",
+   "size": [
+    640,
+    640
+   ],
+   "sha256": "33fec949fc2f16fa04e5e0ebec1a70bd7c95f5c1e786600f89466acd8e9922a9"
+  },
+  {
+   "file": "assets/scenes/cast/characters/owl-assistant.webp",
+   "from": "assets/characters/owl-assistant.webp",
+   "srcSha256": "7d798ce7efb5b8e516d88728fb930c289f19623f9c92ebfc52a2059fc799e985",
+   "size": [
+    640,
+    640
+   ],
+   "sha256": "4f00e9baae25e66757b701fdea15ae2a54a03a0ac69d7ffcafc283b3d932b4b8"
+  },
+  {
+   "file": "assets/scenes/cast/characters/sorting-master.webp",
+   "from": "assets/characters/sorting-master.webp",
+   "srcSha256": "089792f24b02bebbbfbd77dad0c6caeb5ba18945756c2fc79cf6aab117d5254a",
+   "size": [
+    640,
+    640
+   ],
+   "sha256": "5ed6b9089dbceb0a8bdf8177cb088f667c459b1c69dfdbbfab595d16a090cd68"
+  },
+  {
+   "file": "assets/scenes/cast/characters/star-astrologer.webp",
+   "from": "assets/characters/star-astrologer.webp",
+   "srcSha256": "58c33a004936d24ef5317ddf906b586e8fa578f84861179320318db972192344",
+   "size": [
+    640,
+    640
+   ],
+   "sha256": "dacad89162201a8083b536060551bb061a9ac6cb0f0242abaabf30349f13b518"
+  },
+  {
+   "file": "assets/scenes/cast/characters/star-scholar.webp",
+   "from": "assets/characters/star-scholar.webp",
+   "srcSha256": "b7d723f675e62c90c6d9f0fcbbacdcd2bcad016ad7935ef0cf5da5e7257aa6a1",
+   "size": [
+    640,
+    640
+   ],
+   "sha256": "3fc3b547628b72a6b74bf9298fbc999b96eb332bd1c5fad16aafc5517361f717"
+  },
+  {
+   "file": "assets/scenes/games/moonlit-exam-hall-v1.webp",
+   "from": "assets/backgrounds/exam-day.webp",
+   "srcSha256": "f9e64d42665972ae25fca0f20185c738ae8f7a90bcbeef9f0e22c164f5285b1a",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "18957fccfee0d59dca983ee4322d7a71c264b1b8919dfafc9c5d84b275f4d6f7"
+  },
+  {
+   "file": "assets/scenes/games/moonlit-exam-hall-v1-820.webp",
+   "from": "assets/backgrounds/exam-day.webp",
+   "srcSha256": "f9e64d42665972ae25fca0f20185c738ae8f7a90bcbeef9f0e22c164f5285b1a",
+   "size": [
+    820,
+    461
+   ],
+   "sha256": "bbd43ed7d8e59dcb3c624a2cc3ba136d547320b8b0861d7c37beaab4af6f8b1e"
+  },
+  {
+   "file": "assets/scenes/games/starbound-observatory-v1.webp",
+   "from": "assets/backgrounds/memory-constellation.webp",
+   "srcSha256": "23503de6abcfa8c4c8a4443128af349a0d9a70e8cb08806700be8adcd1094d86",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9fee615d200e61fb17fb6b9e6c3ac42e53314dc0320a05d4cd43473afe4207fc"
+  },
+  {
+   "file": "assets/scenes/games/starbound-observatory-v1-820.webp",
+   "from": "assets/backgrounds/memory-constellation.webp",
+   "srcSha256": "23503de6abcfa8c4c8a4443128af349a0d9a70e8cb08806700be8adcd1094d86",
+   "size": [
+    820,
+    461
+   ],
+   "sha256": "7a49172fa8bea265ef1a73c9f10a9c168b69506af937d372669f2db366e082c2"
+  },
+  {
+   "file": "assets/scenes/games/five-gate-hall-v1.webp",
+   "from": "assets/backgrounds/section-sort.webp",
+   "srcSha256": "2551807acb0e026328cca573ad75ed371ab07c717db0e8b8488f3f7923fa86c3",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "10d62cfd24c0fdbfe0096b1b5b749b5d6094a59ca1b8c68fbce4725b34c51922"
+  },
+  {
+   "file": "assets/scenes/games/five-gate-hall-v1-820.webp",
+   "from": "assets/backgrounds/section-sort.webp",
+   "srcSha256": "2551807acb0e026328cca573ad75ed371ab07c717db0e8b8488f3f7923fa86c3",
+   "size": [
+    820,
+    461
+   ],
+   "sha256": "5b03d1c9ee8cb11300b5e12d217bd5402fdbed096345a2732dbbb6a21411f440"
+  }
+ ]
+}

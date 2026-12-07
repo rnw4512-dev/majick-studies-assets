@@ -1,0 +1,119 @@
+<script lang="ts">
+ // Living cast for painted rooms (visual only): arcane flames that light their surroundings, books that open and close,
+ // quills that write, butterflies and moths, falling petals, wandering helpers (Lumen and Bramble), bubbling potions
+ // and pulsing crystal light. Positions are painting % (room-cast.json), mapped through the cover rect like RoomLife.
+ // Static art only: motion is CSS transforms and cross-fades. Everything stops under .school.still / .magic-paused.
+ import data from './room-cast.json' with {type:'json'}
+ import {sceneUrl,type SceneId} from './scene-config'
+ import {safeBox} from './particles'
+ import type {CoverRect} from './cover-geometry'
+ import type {Exclusion} from './anchor-layout'
+ type Actor={actor:string;x:number;y:number;w:number;h?:number;to?:number[];art?:string;fly?:boolean;phone?:boolean}
+ let {room,cover,viewport,exclusion,small}:{room:SceneId;cover:CoverRect|null;viewport:{width:number;height:number};exclusion:Exclusion|null;small:boolean}=$props()
+ const cast=data as unknown as Record<string,Actor[]>
+ const art=(f:string)=>sceneUrl('cast/'+f+'.webp')
+ const ratio:Record<string,number>={flame:1.35,book:.8,quill:1,butterfly:.8,petals:1,helper:1,bubbles:2.5,glow:1}
+ let actors=$derived.by(()=>{
+  const c=cover
+  if(!c||!Array.isArray(cast[room]))return []
+  return cast[room].filter(a=>!small||a.phone!==false).map((a,i)=>{
+   if(a.actor==='weather'){const l=c.left+c.width*a.x/100,t=c.top+c.height*a.y/100,w=c.width*a.w/100,h=c.height*(a.h??10)/100;return {...a,key:room+':'+i,px:l,py:t,pw:w,ph:h,dx:0,dy:0,delay:-((i*3.7)%13),safe:l+w>0&&l<viewport.width&&t+h>0&&t<viewport.height}}
+   const x=c.left+c.width*a.x/100,y=c.top+c.height*a.y/100,w=Math.max(14,c.width*a.w/100),h=w*(ratio[a.actor]??1)
+   const dx=a.to?c.width*(a.to[0]-a.x)/100:0,dy=a.to?c.height*(a.to[1]-a.y)/100:0
+   const base=a.actor==='flame'||a.actor==='helper'
+   const box={l:x-w/2+Math.min(0,dx),t:(base?y-h:y-h/2)+Math.min(0,dy),w:w+Math.abs(dx),h:h+Math.abs(dy)}
+   return {...a,key:room+':'+i,px:x,py:y,pw:w,ph:h,dx,dy,delay:-((i*2.3)%7),safe:safeBox(box.l,box.t,box.w,box.h,viewport,exclusion)}
+  }).filter(a=>a.safe)
+ })
+</script>
+<div class="room-cast" aria-hidden="true">
+ {#each actors as a (a.key)}
+  <span class="actor {a.actor}" class:fly={a.fly} data-actor={a.actor} data-art={a.art} style:left={a.px+'px'} style:top={a.py+'px'} style:width={a.pw+'px'} style:height={a.ph+'px'} style:--dx={a.dx+'px'} style:--dy={a.dy+'px'} style:--delay={a.delay+'s'}>
+   {#if a.actor==='weather'}
+    <i class="clouds"></i><i class="rain"></i><i class="mist"></i><i class="bolt"></i>
+   {:else if a.actor==='flame'}
+    <i class="light"></i><span class="flicker">{#each [1,2,3,4] as n}<img class="frame f{n}" src={art('flames/arcane-'+n)} alt=""/>{/each}</span>
+   {:else if a.actor==='book'}
+    <span class="bob"><img class="closed" src={art('stickers/relics/star-grimoire')} alt=""/><img class="open" src={art('stickers/relics/open-star-atlas')} alt=""/></span>
+   {:else if a.actor==='quill'}
+    <svg class="ink" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 20 C10 8 14 26 22 16 S34 8 40 18 S54 24 60 12 S74 10 80 20 S92 22 98 14" /></svg>
+    <img class="pen" src={art('stickers/relics/starlit-quill')} alt=""/>
+   {:else if a.actor==='butterfly'}
+    <span class="path"><span class="face"><img class="wings" src={art('stickers/'+a.art)} alt=""/></span></span>
+   {:else if a.actor==='petals'}
+    <img class="fall" src={art('stickers/nature/drifting-petals')} alt=""/>
+   {:else if a.actor==='helper'}
+    <span class="path"><span class="face"><img class="walker" src={art('assistants/'+a.art)} alt=""/></span></span>
+   {:else if a.actor==='bubbles'}
+    {#each [0,1,2,3] as b}<i class="bubble" style:--b={b}></i>{/each}
+   {:else}<i class="pulse"></i>{/if}
+  </span>
+ {/each}
+</div>
+<style>
+.room-cast{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.actor{position:absolute;display:block;transform:translate(-50%,-50%)}
+.actor img{width:100%;height:100%;object-fit:contain;display:block}
+/* Flames: four painted poses cross-fade with a gentle sway; a soft light falls on nearby objects. */
+.flame,.helper{transform:translate(-50%,-100%)}
+.flame .light{position:absolute;left:50%;top:60%;width:420%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#c79bff55,#ffcf8a22 35%,transparent 68%);mix-blend-mode:screen;animation:light 2.6s ease-in-out var(--delay) infinite}
+.flicker{position:absolute;inset:0;display:block;transform-origin:50% 100%;animation:sway 1.9s ease-in-out var(--delay) infinite}
+.frame{position:absolute;inset:0;filter:drop-shadow(0 0 6px #c58cff)}
+.frame:not(.f1){opacity:0}
+.f1{animation:f1 1.3s linear infinite}.f2{animation:f2 1.3s linear infinite}.f3{animation:f3 1.3s linear infinite}.f4{animation:f4 1.3s linear infinite}
+@keyframes f1{0%,20%{opacity:1}30%,90%{opacity:0}100%{opacity:1}}
+@keyframes f2{0%,15%{opacity:0}25%,45%{opacity:1}55%,100%{opacity:0}}
+@keyframes f3{0%,40%{opacity:0}50%,70%{opacity:1}80%,100%{opacity:0}}
+@keyframes f4{0%,65%{opacity:0}75%,90%{opacity:1}100%{opacity:0}}
+@keyframes sway{0%,100%{transform:scaleY(1) skewX(0)}30%{transform:scaleY(1.05) skewX(-2deg)}65%{transform:scaleY(.96) skewX(2deg)}}
+@keyframes light{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+/* Weather seen through windows: drifting clouds, slanted rain, low mist and a rare lightning flash. Clipped to the pane. */
+.weather{transform:none;overflow:hidden;border-radius:40% 40% 4% 4%/12% 12% 2% 2%;mix-blend-mode:screen;opacity:.9}
+.weather i{position:absolute;inset:0}
+.clouds{inset:0 -60% 0 -60%!important;background:radial-gradient(ellipse 22% 14% at 20% 18%,#c9c3ef55,transparent 70%),radial-gradient(ellipse 26% 12% at 55% 10%,#b7b0e655,transparent 70%),radial-gradient(ellipse 20% 12% at 85% 22%,#d2ccf544,transparent 70%);animation:clouds 46s linear var(--delay) infinite}
+.rain{inset:-46px 0 0 -46px!important;background:repeating-linear-gradient(105deg,transparent 0 9px,#d6e4ff55 9px 10px,transparent 10px 23px);background-size:46px 46px;animation:rain .6s linear infinite;opacity:.55;will-change:transform}
+.mist{top:62%!important;background:linear-gradient(transparent,#d8d4f544 60%,#e6e2ff55);filter:blur(4px);animation:mist 9s ease-in-out var(--delay) infinite}
+.bolt{background:linear-gradient(#f3f0ffdd,#cfc6ff66);opacity:0;animation:bolt 13s linear var(--delay) infinite}
+@keyframes clouds{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
+@keyframes rain{to{transform:translate(-10px,46px)}}
+@keyframes mist{50%{transform:translateX(6%);opacity:.7}}
+@keyframes bolt{0%,91%,100%{opacity:0}92%{opacity:.85}93%{opacity:.1}94%{opacity:.6}96%{opacity:0}}
+/* Floating book: closed grimoire opens to the star atlas and closes again. */
+.book .bob{position:absolute;inset:0;display:block;animation:bob 4.2s ease-in-out var(--delay) infinite;filter:drop-shadow(0 6px 6px #0008)}
+.book img{position:absolute;inset:0}
+.book .open{opacity:0;transform:scaleX(.2)}
+.book .closed{animation:closed 11s ease-in-out var(--delay) infinite}.book .open{animation:open 11s ease-in-out var(--delay) infinite}
+@keyframes closed{0%,38%{opacity:1;transform:scaleX(1)}46%,88%{opacity:0;transform:scaleX(.2)}96%,100%{opacity:1;transform:scaleX(1)}}
+@keyframes open{0%,40%{opacity:0;transform:scaleX(.2)}50%,86%{opacity:1;transform:scaleX(1.25)}94%,100%{opacity:0;transform:scaleX(.2)}}
+@keyframes bob{50%{transform:translateY(-12%) rotate(-2deg)}}
+/* Quill: the nib writes a line of ink, lifts and starts again. */
+.quill .pen{position:absolute;left:0;bottom:0;width:100%;height:100%;transform-origin:8% 92%;animation:write 6s ease-in-out var(--delay) infinite}
+.quill .ink{position:absolute;left:4%;top:78%;width:260%;height:34%;overflow:visible}
+.quill .ink path{fill:none;stroke:#3b2a5a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140;opacity:.75;animation:ink 6s ease-in-out var(--delay) infinite;vector-effect:non-scaling-stroke}
+@keyframes write{0%{transform:translate(0,0) rotate(0)}10%{transform:translate(20%,-6%) rotate(-4deg)}20%{transform:translate(45%,3%) rotate(2deg)}30%{transform:translate(70%,-5%) rotate(-3deg)}40%{transform:translate(100%,2%) rotate(2deg)}50%{transform:translate(130%,-4%) rotate(-3deg)}60%{transform:translate(160%,2%) rotate(1deg)}72%{transform:translate(160%,-40%) rotate(-12deg)}90%,100%{transform:translate(0,-10%) rotate(0)}}
+@keyframes ink{0%{stroke-dashoffset:140;opacity:.75}60%{stroke-dashoffset:0;opacity:.75}85%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:140;opacity:0}}
+/* Butterflies and moths: a looping flight with flapping wings, turning at each end. */
+.butterfly .path,.helper .path{position:absolute;inset:0;display:block;animation:path 16s ease-in-out var(--delay) infinite}
+.butterfly .path{animation-name:flutter;animation-duration:13s}
+.face{position:absolute;inset:0;display:block;animation:face 16s steps(1) var(--delay) infinite}
+.butterfly .face{animation-duration:13s}
+.wings{animation:flap .28s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px #f5d9ff77)}
+@keyframes flap{to{transform:scaleX(.35)}}
+@keyframes flutter{0%,100%{transform:translate(0,0)}15%{transform:translate(calc(var(--dx)*.2),calc(var(--dy)*.3 - 14px))}30%{transform:translate(calc(var(--dx)*.45),calc(var(--dy)*.4 + 8px))}50%{transform:translate(var(--dx),var(--dy))}70%{transform:translate(calc(var(--dx)*.6),calc(var(--dy)*.8 - 10px))}85%{transform:translate(calc(var(--dx)*.25),calc(var(--dy)*.2 + 6px))}}
+@keyframes face{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+/* Petals drift down and fade. */
+.petals .fall{animation:fall 10s linear var(--delay) infinite;opacity:0}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.85}50%{transform:translate(calc(var(--dx)*.5 + 12px),calc(var(--dy)*.5)) rotate(25deg)}90%{opacity:.7}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(-10deg)}}
+/* Helpers wander between two spots (fairies float, sprites hop). */
+@keyframes path{0%,6%{transform:translate(0,0)}44%,56%{transform:translate(var(--dx),var(--dy))}94%,100%{transform:translate(0,0)}}
+.helper .walker{transform-origin:50% 100%;animation:hop .55s ease-in-out infinite alternate;filter:drop-shadow(0 5px 4px #0007)}
+.helper.fly .walker{animation:hover 2.4s ease-in-out infinite;filter:drop-shadow(0 0 10px #b9d4ff99)}
+@keyframes hop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6%) rotate(2deg)}}
+@keyframes hover{50%{transform:translateY(-10%)}}
+/* Potion bubbles rise; crystal light pulses. */
+.bubble{position:absolute;left:calc(20% + var(--b)*18%);bottom:0;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d6b3ff 60%,#9b6bff00);box-shadow:0 0 6px #c79bff;opacity:0;animation:rise calc(2.2s + var(--b)*.4s) ease-out calc(var(--b)*-.6s) infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-260%) translateX(6px) scale(1.1)}}
+.pulse{position:absolute;inset:-40%;border-radius:50%;background:radial-gradient(circle,#a8f3ff66,#b48cff33 40%,transparent 70%);mix-blend-mode:screen;animation:pulse 3.4s ease-in-out var(--delay) infinite}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+:global(.school:is(.still,.magic-paused)) .room-cast *{animation:none!important}
+</style>

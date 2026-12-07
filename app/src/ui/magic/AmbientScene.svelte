@@ -2,6 +2,7 @@
  import type {RoomReaction} from './room-reactions'
  import {arcadeReady,sceneFor,type SceneId} from './scene-config'
  import RoomLife from './RoomLife.svelte'
+ import RoomCast from './RoomCast.svelte'
  import {floaters} from './particles'
  import type {gameGuardian} from '../../core/games/guardian'
  import {anchorLayout,type Exclusion} from './anchor-layout'
@@ -21,4 +22,5 @@
  {/each}
  {#if reaction&&reactionAnchor?.safe}{#key reaction.id}<span class="room-reaction" data-reaction={reaction.kind} style:left={reactionAnchor.x+'px'} style:top={reactionAnchor.y+'px'}>{reaction.kind==='affection'?'♡ ♥ ♡':''}</span>{/key}{/if}
  <RoomLife {room} {cover} {viewport} {exclusion} {small} {guardian}/>
+ <RoomCast {room} {cover} {viewport} {exclusion} {small}/>
 </div>
