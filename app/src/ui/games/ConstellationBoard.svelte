@@ -2,9 +2,10 @@
  import {tick,onMount} from 'svelte'
  import {icon,rewardIcons} from './game-art'
  import GameBanner from './GameBanner.svelte'
+ import BossArena from './BossArena.svelte'
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
- import {gamesFrom,selectMatchClue,matchStar} from '../../core/games/session'
+ import {gamesFrom,selectMatchClue,matchStar,bossRematch} from '../../core/games/session'
  import {gameQuestionById,lessonPosition,summarizeAnswers} from '../../core/games/analytics'
  import {gameGuardian} from '../../core/games/guardian'
  import {updateStudy,selectLesson} from '../../core/d669-study'
@@ -16,6 +17,11 @@
  let guardian=$derived(gameGuardian(workspace.state))
  let last=$derived(b.last&&gameQuestionById.get(b.last.clue))
  let summary=$derived(summarizeAnswers(r.answers))
+ // The Star Astrologer guards the constellation: each linked star breaks part of her ward; each wrong link costs a focus heart.
+ let wrongLinks=$derived(Math.max(0,r.moves-b.linked.length))
+ let ward=$derived(Math.max(0,100-Math.floor(b.linked.length*100/Math.max(1,r.slots.length))))
+ let hearts=$derived(Math.max(0,5-wrongLinks))
+ let starDamage=$derived(b.last?.correct?Math.floor(100/Math.max(1,r.slots.length)):0)
  let busy=$state(false),issue=$state(''),expanded=$state<string[]>([]),root=$state<HTMLElement>(),grid=$state<HTMLElement>()
  let announced=$state(false),flash=$state(false)
  let focusVersion=0
@@ -59,6 +65,7 @@
 </script>
 <article class="game-card constellation art-panel" bind:this={root}>
  <GameBanner game="memory-constellation" complete={r.complete} label={r.complete?"Constellation complete":"Memory Constellation"}/>
+ <BossArena boss="astrologer" rematch={bossRematch(workspace.state,'memory-constellation')} {ward} {hearts} damage={r.complete?0:starDamage} answered={r.moves} lastCorrect={r.complete?undefined:b.last?.correct} {guardian}/>
  <h2>Memory Constellation</h2>
  <p class="board-intro">Choose a clue star, then its matching answer. Link all five pairs. First-try accuracy earns a Seal at 80% or higher. No academic XP or Mending.</p>
  <div class="board-status" role="status"><span>{b.linked.length}/5 linked · {b.misses.length} first-try {b.misses.length===1?'miss':'misses'} · {r.moves} moves</span>{#if busy}<span>Saving…</span>{/if}</div>

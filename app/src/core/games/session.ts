@@ -58,8 +58,11 @@ function makeSlot(game:string,id:string,repair:boolean,seed:number):Slot{
  if(game==='scholar-investigation')slot.inspected=[]
  return slot
 }
-export const isBossGame=(id:string)=>id==='guardian-gauntlet'||id==='hex-breaker'||id==='scholar-investigation'
-export const bossRematch=(s:WorkspaceState,id:string)=>isBossGame(id)&&!!s.rewards.receipts['game:seal:'+id]
+export const BOSS_FOR={'guardian-gauntlet':'grivven','hex-breaker':'veyl','scholar-investigation':'orwyn','memory-constellation':'astrologer','section-sort':'sorting-master'} as const
+export const isBossGame=(id:string):id is keyof typeof BOSS_FOR=>Object.hasOwn(BOSS_FOR,id)
+// Games whose question pool is the challenge set (rotated, ordered harder → hardest, hardest-only rematches).
+const challengeGame=(id:string)=>id==='guardian-gauntlet'||id==='hex-breaker'||id==='scholar-investigation'
+export const bossRematch=(s:WorkspaceState,id:string)=>challengeGame(id)&&!!s.rewards.receipts['game:seal:'+id]
 function bossPool(s:WorkspaceState,id:RealmId){
  const pool=realmPool(id)
  if(!bossRematch(s,id))return pool
@@ -72,7 +75,7 @@ export function startRealmGame(s:WorkspaceState,id:RealmId){
   const groups=sectionChoices.map(section=>rotatedBank(s,rotation,id,pool.filter(q=>gameQuestionById.get(q)?.section===section),2))
   const ids=[...groups.map(g=>g[0]),...groups.map(g=>g[1])]
   startGame(s,id,ids)
- }else if(isBossGame(id)){
+ }else if(challengeGame(id)){
   // Boss battles rotate through the WGU-format challenge set, ordered harder → hardest.
   // After the Realm Seal is earned the boss returns for rematches using only the hardest items.
   const rotation=gamesFrom(s).rotation??emptyRotation(),pool=bossPool(s,id)
