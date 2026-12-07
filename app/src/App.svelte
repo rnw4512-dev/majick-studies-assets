@@ -161,6 +161,8 @@
           {#if workspace && studyStore}<LearningObservatory {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Learning Observatory…</p>{/if}
         {:else if current === 'trials'}
           {#if workspace && studyStore}<ExamDay {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Exam Day…</p>{/if}
+        {:else if current === 'journal'}
+          {#await import('./ui/focus/FocusTools.svelte')}<p role="status">Opening Focus Tools…</p>{:then module}<module.default store={studyStore} onWorkspace={commitWorkspace}/>{:catch}<p role="alert">Focus Tools could not open. Try refreshing.</p>{/await}
         {:else if current === 'atelier'}
           {#if workspace && studyStore}<AtelierRoom {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Enchanted Atelier…</p>{/if}
         {:else if studying}
