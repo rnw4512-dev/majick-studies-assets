@@ -23,6 +23,11 @@ export const realmQuestions:D669Question[]=[...questions,...investigationItems]
 export function realmPool(id:RealmId){
  if(id==='scholar-investigation')return investigationItems.map(q=>q.id)
  const eligible=questions.filter(q=>assessmentEligible(q)&&q.options.length<=4)
+ if(id==='guardian-gauntlet'){
+  // Boss battle: the WGU-format challenge set (scenario stem, four plausible options), never easier items.
+  const challenge=eligible.filter(q=>q.format==='wgu-scenario'&&q.options.length===4)
+  if(challenge.length>=12)return challenge.map(q=>q.id)
+ }
  const applied=eligible.filter(q=>/\b(student|child|teacher|classroom|learner|reader|writer|instruction|lesson)\b/i.test(q.prompt))
  return (id==='guardian-gauntlet'&&applied.length>=12?applied:eligible).map(q=>q.id)
 }

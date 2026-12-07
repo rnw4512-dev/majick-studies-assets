@@ -1,4 +1,5 @@
 import source from '../../content/courses/d669/course.json' with { type: 'json' }
+import wguFormat from '../../content/courses/d669/wgu-format-practice.json' with { type: 'json' }
 
 type TextResource = { label?: string; title?: string; url: string }
 export type LessonTopic = {
@@ -27,6 +28,7 @@ export type D669Question = {
   sourceVerification?: string
   source?: string
   difficulty?: number
+  format?: string
   prompt: string
   options: string[]
   answer: string
@@ -36,7 +38,9 @@ export type D669Question = {
 }
 
 export const sections: Section[] = source.studySections
-export const questions: D669Question[] = source.questionBank
+// Course bank (generated from the legacy course) plus original challenge items written in the WGU objective-assessment format.
+export const wguFormatQuestions: D669Question[] = wguFormat.questions
+export const questions: D669Question[] = [...source.questionBank, ...wguFormatQuestions]
 export const glossary = Object.entries(source.glossary).sort(([a], [b]) => a.localeCompare(b))
 
 export function assessmentEligible(question: D669Question): boolean {
