@@ -36,7 +36,7 @@ for(const width of [390,1366]){
   const {w,q,topic}=missedFixture();w.state.rewards.xp=42;w.state.rewards.crystals=7;w.state.guardians.g={type:'luna',name:'Velora',bond:12,studyXP:50}
   await seed(page,w)
   const row=panel.locator('.risk-list .risk-row').first();await expect(row).toHaveAttribute('data-section','2')
-  await expect(panel.getByText(topic,{exact:true})).toBeVisible()
+  await expect(panel.locator('article:not(.oracle)').getByText(topic,{exact:true})).toBeVisible()
   const before=await saved(page)
   await page.evaluate(()=>location.hash='#/home');await expect(page.locator('.ambient-scene')).toHaveAttribute('data-ambient','home')
   await page.evaluate(()=>location.hash='#/trials');await expect(panel).toBeVisible()
