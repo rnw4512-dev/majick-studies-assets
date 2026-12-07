@@ -4,12 +4,13 @@
  import {onMount} from 'svelte'
  import {backdrop} from './game-art'
  type Guardian={canon?:string;hue:number;name:string}|undefined
- type BossId='grivven'|'veyl'
+ type BossId='grivven'|'veyl'|'orwyn'
  let {ward,hearts,damage,answered,lastCorrect,guardian,boss='grivven',rematch=false}:{ward:number;hearts:number;damage:number;answered:number;lastCorrect:boolean|undefined;guardian:Guardian;boss?:BossId;rematch?:boolean}=$props()
  // Each boss: art folder, name plate, the game whose painting is the arena, and how that painting is framed.
  const BOSSES={
   grivven:{name:'Professor Grivven',title:'The Arcane Provost',game:'guardian-gauntlet',posY:.68},
   veyl:{name:'Magister Veyl',title:'The Runeweaver',game:'hex-breaker',posY:.72},
+  orwyn:{name:'Archkeeper Orwyn',title:'The Keeper of Sealed Knowledge',game:'scholar-investigation',posY:.66},
  } as const
  let info=$derived(BOSSES[boss])
  let base=$derived(import.meta.env.BASE_URL+'assets/scenes/battles/'+boss+'/')
@@ -36,11 +37,16 @@
  const crystals=[[8.5,33,5],[31.5,36,3.6],[68.5,36,3.6],[91.5,33,5],[2.6,68,7],[97.4,70,7]] as const
  const halos=[[8.5,40.5,9],[31.5,40.5,6.2],[68.5,40.5,6.2],[91.5,40.5,9]] as const
  const motes=[[22,70],[34,82],[47,66],[61,78],[74,69],[86,80],[55,58],[28,60]] as const
- // Hex Breaker workshop (hex-breaker-workshop-v1): lanterns and candles, the bubbling cauldron, the amethyst cluster,
- // the crystal ball, starlight in the windows and the compass rug as a rune circle.
- const lamps=[[22.5,19,2.6],[39.5,22,2.6],[1.6,27,2.2],[45,43,1.2],[54,49,1.4],[54,76,1.4],[34,51,1]] as const
- const glows=[[6,72,11],[21,62,4],[12,36,7]] as const
- const stars=[[52,14],[57,31],[63,20],[69,37],[78,24],[84,11],[66,44],[88,30],[48,26]] as const
+ // Living layers for painted rooms, in painting %: ring [x,y,width%,height% of painting], glows/orbs [x,y,width%],
+ // lamps [x,y,width%] (flickering flames), stars [x,y] (window twinkles), brew [x,y,width%] (bubbling cauldron).
+ type Scene={ring:readonly [number,number,number,number];glows:readonly (readonly [number,number,number])[];orbs:readonly (readonly [number,number,number])[];lamps:readonly (readonly [number,number,number])[];stars:readonly (readonly [number,number])[];brew?:readonly [number,number,number];cool?:boolean}
+ const SCENES:Partial<Record<BossId,Scene>>={
+  // Hex Breaker workshop (hex-breaker-workshop-v1): lanterns, candles, cauldron, amethyst, crystal ball, windows, compass rug.
+  veyl:{ring:[75,86,56,22],glows:[[6,72,11],[21,62,4],[12,36,7]],orbs:[[87.5,43,7]],lamps:[[22.5,19,2.6],[39.5,22,2.6],[1.6,27,2.2],[45,43,1.2],[54,49,1.4],[54,76,1.4],[34,51,1]],stars:[[52,14],[57,31],[63,20],[69,37],[78,24],[84,11],[66,44],[88,30],[48,26]],brew:[22.5,49,7]},
+  // Oracle Council (oracle-council-table-v1): wall sconces, cyan table crystals, the star orb, moonlit windows, rune floor circle.
+  orwyn:{ring:[54,78,84,27],glows:[[34.7,52,3.2],[43,55,3.2],[47.3,49,2.6],[67.5,55,3.2],[70.5,50,2.6],[14,44,4],[88,90,7],[62.5,18,6]],orbs:[[54,44,8]],lamps:[[10,17,2.4],[35.4,28,1.8],[48.5,28,1.8],[73.5,27,1.8],[94.5,22,2.4]],stars:[[40,15],[45,25],[56,8],[66,30],[78,15],[83,22],[52,35],[71,10]],cool:true},
+ }
+ let scene=$derived(SCENES[boss])
  let seen=-1,counter=0
  const later=(ms:number,fn:()=>void)=>{timers.push(setTimeout(fn,ms))}
  function still(){const s=root?.closest('.school');return !s||s.classList.contains('still')||s.classList.contains('magic-paused')||document.hidden}
@@ -78,13 +84,13 @@
 </script>
 <div class="battle-stage boss-arena {boss}" data-boss={boss} class:mid={phase==='mid'} class:low={phase==='low'} class:defeated={phase==='defeated'} class:entering={action==='enter'} bind:this={root} aria-hidden="true">
  {#if art}<picture class="arena-bg"><source media="(max-width: 820px)" srcset={art.compact}/><img src={art.full} alt=""/></picture>{/if}
- {#if cover&&boss==='veyl'}<div class="arena-life workshop">
-  <span class="floor-ring rug" class:flare={phase==='defeated'} style:left={at(75,86)!.left+'px'} style:top={at(75,86)!.top+'px'} style:width={size(56)+'px'} style:--squash={(cover.ch*.22)/size(56)}><i></i><b></b></span>
-  {#each glows as [x,y,w],i}<span class="crystal-glow" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(w)+'px'} style:height={size(w)*1.4+'px'} style:--d={(-i*1.1)+'s'}></span>{/each}
-  <span class="orb" style:left={at(87.5,43)!.left+'px'} style:top={at(87.5,43)!.top+'px'} style:width={size(7)+'px'}></span>
-  <span class="cauldron-brew" style:left={at(22.5,49)!.left+'px'} style:top={at(22.5,49)!.top+'px'} style:width={size(7)+'px'}>{#each [0,1,2,3] as b}<i class="bubble" style:--e={b}></i>{/each}{#each [0,1] as m}<i class="smoke" style:--e={m}></i>{/each}</span>
-  {#each lamps as [x,y,k],i}<span class="fire lamp" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(k)+'px'} style:--d={(-i*.41)+'s'}><i class="flame"></i></span>{/each}
-  {#each stars as [x,y],i}<span class="twinkle" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:--d={(-i*.9)+'s'}></span>{/each}
+ {#if cover&&scene}<div class="arena-life workshop" class:cool={scene.cool}>
+  <span class="floor-ring rug" class:flare={phase==='defeated'} style:left={at(scene.ring[0],scene.ring[1])!.left+'px'} style:top={at(scene.ring[0],scene.ring[1])!.top+'px'} style:width={size(scene.ring[2])+'px'} style:--squash={(cover.ch*scene.ring[3]/100)/size(scene.ring[2])}><i></i><b></b></span>
+  {#each scene.glows as [x,y,w],i}<span class="crystal-glow" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(w)+'px'} style:height={size(w)*1.4+'px'} style:--d={(-i*1.1)+'s'}></span>{/each}
+  {#each scene.orbs as [x,y,w]}<span class="orb" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(w)+'px'}></span>{/each}
+  {#if scene.brew}<span class="cauldron-brew" style:left={at(scene.brew[0],scene.brew[1])!.left+'px'} style:top={at(scene.brew[0],scene.brew[1])!.top+'px'} style:width={size(scene.brew[2])+'px'}>{#each [0,1,2,3] as b}<i class="bubble" style:--e={b}></i>{/each}{#each [0,1] as m}<i class="smoke" style:--e={m}></i>{/each}</span>{/if}
+  {#each scene.lamps as [x,y,k],i}<span class="fire lamp" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:width={size(k)+'px'} style:--d={(-i*.41)+'s'}><i class="flame"></i></span>{/each}
+  {#each scene.stars as [x,y],i}<span class="twinkle" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:--d={(-i*.9)+'s'}></span>{/each}
   {#each motes as [x,y],i}<span class="mote" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:--d={(-i*1.3)+'s'} style:--dx={(i%2?-1:1)*(10+i*2)+'px'}></span>{/each}
  </div>{:else if cover}<div class="arena-life">
   <span class="floor-ring" class:flare={phase==='defeated'} style:left={at(50,73)!.left+'px'} style:top={at(50,73)!.top+'px'} style:width={size(84)+'px'} style:--squash={(cover.ch*.33)/size(84)}><i></i><b></b></span>
@@ -114,6 +120,9 @@
 .arena-bg,.arena-bg img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .arena-bg img{object-fit:cover;object-position:center 68%;filter:brightness(.8) saturate(1.1)}
 .veyl .arena-bg img{object-position:center 72%;filter:brightness(.72) saturate(1.05)}
+.orwyn .arena-bg img{object-position:center 66%;filter:brightness(.7) saturate(1.05)}
+.cool .crystal-glow{background:radial-gradient(ellipse,#8ff7ff88,#4fd9ff33 45%,transparent 70%)}
+.cool .orb{background:radial-gradient(circle,#f2e6ffaa 0 18%,#b68cff55 40%,transparent 70%)}
 .boss-arena::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#12061faa,transparent 45%)}
 .boss-plate{position:absolute;left:3%;top:5%;width:min(42%,260px);display:grid;gap:.1rem;padding:.3rem .5rem;border-radius:8px;background:#1d1030cc;border:1px solid #c9a2ff66;color:#ffe9bd;font-size:.8rem;line-height:1.1}
 .boss-plate small{color:#d9c3f5;font-size:.68rem}.rematch{color:#ffb3c6;font-weight:700}
