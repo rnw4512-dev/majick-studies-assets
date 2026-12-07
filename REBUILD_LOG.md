@@ -1,5 +1,10 @@
 # Aetheria | Moonlit Collegium — shared rebuild log
 
+## OA readiness increment — 2026-12-07
+
+Based on integrated Oracle/Grimoire main fb15b8f. Adds read-only verified 50-item assessment analysis, percentage-point comparison, new-to-recorded-rehearsal item results, latest errors with existing course explanations and linked topic names, validated independent repair priorities in existing Oracle. Four unit tests added. No timer, exam navigation or scoring changes yet. No storage, rewards, Guardian, bank or artwork changes. CI and Claude review required; production release of preceding integration not independently verified.
+
+
 ## 2026-12-07 — Grimoire study tools candidate
 
 Stacked on #341 (itself dependent on #340). Existing Grimoire gains searchable full D669 glossary, reveal cards, 14 reviewed comparison pairs, section-filtered printable mistake/pin sheets and optional draft notes. No new storage, academic evidence, rewards, art or course-bank writes. Glossary reveal state is temporary; no persistent vocabulary ratings in this increment. Unit tests added, not executed locally; browser/print verification and Claude reconciliation with current main required. Do not release until dependencies and exact candidate pass review and CI.
