@@ -18,6 +18,7 @@
   import WhisperingLibrary from './ui/d669/WhisperingLibrary.svelte'
   import GameRealm from './ui/games/GameRealm.svelte'
   import LearningObservatory from './ui/d669/LearningObservatory.svelte'
+  import ScholarsGrimoire from './ui/oracle/ScholarsGrimoire.svelte'
   import ExamDay from './ui/d669/ExamDay.svelte'
   import AtelierRoom from './ui/vault/AtelierRoom.svelte'
   import FocusTools from './ui/focus/FocusTools.svelte'
@@ -163,7 +164,7 @@
         {:else if current === 'trials'}
           {#if workspace && studyStore}<ExamDay {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Exam Day…</p>{/if}
         {:else if current === 'journal'}
-          {#if workspace && studyStore}<FocusTools {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Focus Tools…</p>{/if}
+          {#if workspace && studyStore}<ScholarsGrimoire {workspace} store={studyStore} onWorkspace={commitWorkspace}/><FocusTools {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Focus Tools…</p>{/if}
         {:else if current === 'atelier'}
           {#if workspace && studyStore}<AtelierRoom {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Enchanted Atelier…</p>{/if}
         {:else if studying}

@@ -7,6 +7,8 @@
  import {sections,topicPractice,wholeCourseTest} from '../../core/d669-content'
  import {gameGuardian} from '../../core/games/guardian'
  import ExamChamber from './ExamChamber.svelte'
+ import ScholarsOracle from '../oracle/ScholarsOracle.svelte'
+ import {oracleMission} from '../../core/scholars-oracle'
  import './d669.css'
  let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
  let study=$derived(studyFrom(workspace.state.progress))
@@ -17,6 +19,7 @@
  let unfinished=$derived(!!study.session&&study.session.index<study.session.ids.length)
  let busy=$state(false),issue=$state('')
  async function launch(edit:(s:WorkspaceState)=>void){if(busy||unfinished)return;busy=true;issue='';try{onWorkspace(await store.update(workspace.localRevision,s=>{const current=studyFrom(s.progress);if(current.session&&current.session.index<current.session.ids.length)throw Error('Resume your saved session first.');edit(s)}));location.hash='#/study'}catch{issue='Could not start practice. Your saved checkpoint is protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
+ function mission(){void launch(s=>updateStudy(s,d=>{const plan=oracleMission(d);if(!plan.questions.length)throw Error('No eligible practice');startStudy(d,'independent',plan.questions)}))}
  function repair(i:number){void launch(s=>updateStudy(s,d=>{selectLesson(d,i,0,0);startStudy(d,'independent',targetedBank(d,i,5))}))}
  function practice(i:number,li:number,ti:number){void launch(s=>updateStudy(s,d=>{selectLesson(d,i,li,ti);startStudy(d,'independent',topicPractice(i,'independent',sections[i].lessons[li].sublessons?.[ti],li,d.attempts).questions)}))}
  function moon(){void launch(s=>updateStudy(s,d=>{const baseline=sectionEvidence(d),bank=finalMoonBank(d,d.attempts.length);if(bank.length!==15)throw Error('Review unavailable');startStudy(d,'independent',bank);d.session!.review={kind:'final-moon',baseline}}))}
@@ -33,6 +36,7 @@
   {#if unfinished}<p>Resume your unfinished saved session before starting another.</p><a class="portal" href="#/study">Resume saved session</a>{/if}
   {#if issue}<p role="alert">{issue}</p>{/if}
  </article>
+ <ScholarsOracle {study} disabled={busy||unfinished} onMission={mission} onRehearsal={test}/>
  <article class="d669-glass">
   <h3>Highest-risk sections</h3>
   <div class="risk-list">{#each risks as item}<div class="risk-row" data-section={item.index}><div><h4>{item.title}</h4><p>{item.accuracy===null?'Not yet assessed':item.accuracy+'% accuracy'} · {item.coverage}% coverage · {item.missed} missed</p></div><button class="portal" disabled={busy||unfinished||!item.total} onclick={()=>repair(item.index)}>5-minute repair</button></div>{/each}</div>
