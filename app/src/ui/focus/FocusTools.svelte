@@ -1,24 +1,16 @@
 <script lang="ts">
- import {onMount} from 'svelte'
- import {IndexedWorkspaceBackend,LocalWorkspaceStore} from '../../core/local-workspace'
+ // Focus Tools (3B). Uses the app's single workspace store, like every other room. A visit never writes;
+ // only "Save focus settings" changes the save, and only state.extensions.focusV1.
+ import {untrack} from 'svelte'
+ import type {LocalWorkspaceStore} from '../../core/local-workspace'
  import type {Workspace} from '../../core/workspace'
- import {normalizeGuardianIdentities,dedupeGuardianNames,IDENTITY_MIGRATION} from '../../core/guardian-identity'
- import {FOCUS_DEFAULTS,readFocus,saveFocus,makeClock,startClock,pauseClock,tickClock,clockText,duration,type FocusSettings,type FocusPhase} from '../../core/focus'
- let {store:shared,onWorkspace}:{store?:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
- let local=$state.raw<Workspace>(),ownedStore:LocalWorkspaceStore|undefined
- let settings=$state<FocusSettings>({...FOCUS_DEFAULTS,checklist:[]})
- let clock=$state(makeClock(FOCUS_DEFAULTS)),ready=$state(false),busy=$state(false),issue=$state(''),notice=$state('')
+ import {readFocus,saveFocus,makeClock,startClock,pauseClock,tickClock,clockText,duration,type FocusSettings,type FocusPhase} from '../../core/focus'
+ let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
+ let settings=$state<FocusSettings>(untrack(()=>readFocus(workspace.state)))
+ let clock=$state(makeClock(untrack(()=>readFocus(workspace.state)))),busy=$state(false),issue=$state(''),notice=$state('')
+ const ready=true
  let task=$state(''),checked=$state<string[]>([]),completed=$state(0)
  const phases:[FocusPhase,string][]=[['focus','Focus'],['shortBreak','Short break'],['longBreak','Long break']]
- const activeStore=()=>shared??ownedStore
- onMount(()=>{
-  let alive=true
-  async function load(){
-   try{ownedStore=shared??new LocalWorkspaceStore(new IndexedWorkspaceBackend(window.indexedDB),'aetheria-local-scholar');const saved=await ownedStore.read();if(!alive)return;local=saved??undefined;if(saved){settings=readFocus(saved.state);clock=makeClock(settings)}ready=true}
-   catch{if(alive){issue='Could not read saved settings. You can still use the timer without saving.';ready=true}}
-  }
-  void load();return()=>{alive=false}
- })
  $effect(()=>{
   if(clock.deadline===null)return
   const id=window.setInterval(()=>{const next=tickClock(clock,Date.now());if(next.finished&&!clock.finished&&next.phase==='focus')completed++;clock=next},250)
@@ -30,16 +22,9 @@
  function removeTask(i:number){const value=settings.checklist[i];settings.checklist=settings.checklist.filter((_,j)=>j!==i);checked=checked.filter(x=>x!==value)}
  async function persist(){
   if(busy)return;busy=true;issue='';notice=''
-  try{
-   const store=activeStore();if(!store)throw Error('Local storage unavailable.')
-   const current=await store.read();if(!current)throw Error('Open Study Hall once to create your scholar workspace, then return to save focus settings.')
-   if(local&&current.localRevision!==local.localRevision){local=current;throw Error('Your workspace changed. Review your focus settings and press Save again.')}
-   // Existing update() normalizes Guardian records. Refuse rather than let a focus-only save repair unrelated data.
-   const probe=structuredClone(current.state),before=JSON.stringify(probe)
-   normalizeGuardianIdentities(probe);if(probe.extensions.guardianIdentityMigration===IDENTITY_MIGRATION)dedupeGuardianNames(probe)
-   if(JSON.stringify(probe)!==before)throw Error('Open Study Hall to finish the existing Guardian maintenance before saving focus settings.')
-   const next=await store.update(current.localRevision,s=>saveFocus(s,$state.snapshot(settings)));local=next;onWorkspace(next);notice='Focus settings saved.'
-  }catch(e){issue=e instanceof Error?e.message:'Save failed. Your previous settings are safe.'}finally{busy=false}
+  try{onWorkspace(await store.update(workspace.localRevision,s=>saveFocus(s,$state.snapshot(settings))));notice='Focus settings saved.'}
+  catch(e){const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest);issue=e instanceof Error&&/Invalid|newer/.test(e.message)?e.message:'Save failed. Your previous settings are safe — press Save again.'}
+  finally{busy=false}
  }
 </script>
 <section class="focus-tools" aria-label="Focus Tools">
