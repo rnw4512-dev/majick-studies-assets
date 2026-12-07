@@ -1,5 +1,10 @@
 # Aetheria | Moonlit Collegium — shared rebuild log
 
+## 2026-12-07 — Grimoire study tools candidate
+
+Stacked on #341 (itself dependent on #340). Existing Grimoire gains searchable full D669 glossary, reveal cards, 14 reviewed comparison pairs, section-filtered printable mistake/pin sheets and optional draft notes. No new storage, academic evidence, rewards, art or course-bank writes. Glossary reveal state is temporary; no persistent vocabulary ratings in this increment. Unit tests added, not executed locally; browser/print verification and Claude reconciliation with current main required. Do not release until dependencies and exact candidate pass review and CI.
+
+
 ## CURRENT STATE — 2026-12-04
 
 - Part 1C-A 0bab207 approved and synchronized to production; Pages run 47447616398 was running when this branch was prepared. Part 1C-B candidate only: shared classification rounds (no academic attempts or receipts), constellation links, five-section sort, Oracle Mending and Guardian lines preserving response schema, automatic same-question queued answer key, locked evidence answer styling, perfect-round recommendation cleanup, redundant test cleanup. New regression tests pending CI and Claude review. Do not merge or deploy B.
