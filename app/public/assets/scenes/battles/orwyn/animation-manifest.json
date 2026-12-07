@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "id": "orwyn",
+  "name": "Archkeeper Orwyn",
+  "subtitle": "The Keeper of Sealed Knowledge",
+  "status": "approved by owner 2026-12-06; integrated in Scholar Investigation (BossArena)",
+  "frameSize": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    474
+  ],
+  "source": {
+    "spriteSheet": "a_high_detail_fantasy_character_sprite_sheet_illus.png",
+    "spriteSheetSha256": "17abfea601689f88ae170d04eb0a067bbf91d36a90a474bd915aa802bb44ee92",
+    "portrait": "derived from idle source cell [0,0]",
+    "portraitSha256": "503229d8852e391f475875df65849987f303a72a300c907267fbac1f936ddeb4",
+    "approvalDate": "2026-12-06"
+  },
+  "assets": [
+    {
+      "file": "idle.webp",
+      "sha256": "479a1515c0b3cf931bba70eab2be9430175be1f844ec3b1c10b049c3ee64cdec",
+      "bytes": 182018,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.6058,
+      "sourceCell": [
+        0,
+        0
+      ],
+      "anchor": [
+        256,
+        474
+      ],
+      "suppliedSha256": "2f8a841b7b8e09861f203d7f7a7cbdf7bc50d1f681ac481e4892305e7e2019df"
+    },
+    {
+      "file": "idle-blink.webp",
+      "sha256": "4e3896c81949d000f3b4ca24ee692e297165aaa834b2e3344e9666591e6f727c",
+      "bytes": 181582,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.6058,
+      "sourceCell": [
+        1,
+        0
+      ],
+      "anchor": [
+        256,
+        474
+      ],
+      "derived": "Idle frame with only two feathered eye-region patches from the closed-eye source cell; identical placement and alpha.",
+      "suppliedSha256": "2e808827ff23548ff297f93cee548b32f490d7a94153da4295a4a89e994e1f17"
+    },
+    {
+      "file": "walk-a.webp",
+      "sha256": "73bb439d935d3a96c424266eb7a0d3594551723773b5ab712a74344190cf1b3d",
+      "bytes": 161778,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.6513,
+      "sourceCell": [
+        2,
+        0
+      ],
+      "anchor": [
+        256,
+        474
+      ],
+      "suppliedSha256": "afc05e99f82bdc69f8e52e6e2fdc44d492744808e1ca6d478d16aac7c83667db"
+    },
+    {
+      "file": "walk-b.webp",
+      "sha256": "83abb16e1d80841ae107247d32d9e129e4f95fc488b688b8060f3f2f1e8c59ff",
+      "bytes": 152934,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.6646,
+      "sourceCell": [
+        3,
+        0
+      ],
+      "anchor": [
+        256,
+        474
+      ],
+      "suppliedSha256": "c10c5bd74ec5d22d202dccb990adc2bae11c1de8e1e85f01d879136d5b25e9df"
+    },
+    {
+      "file": "cast.webp",
+      "sha256": "2908e67f9f92e0afd1b5ffac82520263115dda12edbb45d6b381affff1608066",
+      "bytes": 258788,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.4422,
+      "sourceCell": [
+        0,
+        1
+      ],
+      "anchor": [
+        256,
+        474
+      ],
+      "suppliedSha256": "c18088f2a79554469e1338a3428862d1597f5f4da390f3c0f0b6a6e52b1246ef"
+    },
+    {
+      "file": "hit.webp",
+      "sha256": "f98ac0434ea124c8d4a168f9fb25cd75b930e6da3c30ed280b951f385c6092c0",
+      "bytes": 193942,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.5953,
+      "sourceCell": [
+        1,
+        1
+      ],
+      "anchor": [
+        256,
+        474
+      ],
+      "suppliedSha256": "787c1f08ba0f07d4ba491cf994d8070306d27a5006eb78928fc476a54b935416"
+    },
+    {
+      "file": "stagger.webp",
+      "sha256": "5bcfd4333bfe8df8ca690b9e021e1567eed0f6b3a16362dbd6babf94b9691ac4",
+      "bytes": 163754,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.6609,
+      "sourceCell": [
+        2,
+        1
+      ],
+      "anchor": [
+        256,
+        474
+      ],
+      "suppliedSha256": "f6cd0617f7ae459681194d5b01244337ea3c6fac47f6c7a021fe9de520990142"
+    },
+    {
+      "file": "taunt.webp",
+      "sha256": "bd07fb1d5470028469bfd71476a0c0fce526f7f9e7d5883ac073696d1c7da045",
+      "bytes": 193926,
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "transparentFraction": 0.5681,
+      "sourceCell": [
+        3,
+        1
+      ],
+      "anchor": [
+        256,
+        474
+      ],
+      "suppliedSha256": "734be3b3371bc4ef0b06cd7f74df4896d41b13cd333aaeb5cfac51f265b812d7"
+    },
+    {
+      "file": "portrait.webp",
+      "sha256": "503229d8852e391f475875df65849987f303a72a300c907267fbac1f936ddeb4",
+      "bytes": 100890,
+      "width": 960,
+      "height": 960,
+      "alpha": true,
+      "transparentFraction": 0.6138
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": [
+        "idle.webp",
+        "idle-blink.webp",
+        "idle.webp"
+      ],
+      "durationsMs": [
+        1800,
+        140,
+        1800
+      ],
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk-a.webp",
+        "walk-b.webp"
+      ],
+      "durationsMs": [
+        180,
+        180
+      ],
+      "loop": true
+    },
+    "cast": {
+      "frames": [
+        "cast.webp",
+        "taunt.webp"
+      ],
+      "durationsMs": [
+        450,
+        220
+      ],
+      "loop": false
+    },
+    "hit": {
+      "frames": [
+        "hit.webp",
+        "stagger.webp",
+        "idle.webp"
+      ],
+      "durationsMs": [
+        200,
+        300,
+        200
+      ],
+      "loop": false
+    },
+    "defeated": {
+      "frames": [
+        "stagger.webp"
+      ],
+      "durationsMs": [
+        450
+      ],
+      "loop": false,
+      "note": "Future ward break and fade only."
+    }
+  },
+  "integrationNotes": [
+    "Rendered by the shared BossArena component (boss=\"orwyn\") in Scholar Investigation; visual only, no scoring or reward changes.",
+    "Respects .school.still and .school.magic-paused."
+  ]
+}

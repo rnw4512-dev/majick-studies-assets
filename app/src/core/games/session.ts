@@ -58,7 +58,7 @@ function makeSlot(game:string,id:string,repair:boolean,seed:number):Slot{
  if(game==='scholar-investigation')slot.inspected=[]
  return slot
 }
-export const isBossGame=(id:string)=>id==='guardian-gauntlet'||id==='hex-breaker'
+export const isBossGame=(id:string)=>id==='guardian-gauntlet'||id==='hex-breaker'||id==='scholar-investigation'
 export const bossRematch=(s:WorkspaceState,id:string)=>isBossGame(id)&&!!s.rewards.receipts['game:seal:'+id]
 function bossPool(s:WorkspaceState,id:RealmId){
  const pool=realmPool(id)
