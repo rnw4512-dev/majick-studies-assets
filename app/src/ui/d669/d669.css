@@ -34,3 +34,5 @@
 .earned-reward{display:flex;align-items:center;gap:.5rem;color:#315c36;font-weight:700}.earned-reward img{width:32px;height:32px;object-fit:contain}.school:not(.still) .earned-reward{animation:reward-glimmer .65s ease-out}@keyframes reward-glimmer{0%{text-shadow:0 0 12px #c39a37;opacity:.65}100%{text-shadow:none;opacity:1}}.magic-paused .earned-reward{animation:none!important}
 
 .d669-glass .d669-paper :is(h1,h2,h3,h4,h5,h6){color:#3a2050}
+.d669-feedback .scholar-explains { display:flex; gap:.6rem; align-items:flex-start; }
+.scholar-face { flex:none; width:46px; height:46px; border-radius:50%; border:2px solid #d9b46f; background-color:#3a2152; background-position:52% 0%; background-size:400%; background-repeat:no-repeat; box-shadow:0 2px 6px #2a124055; }

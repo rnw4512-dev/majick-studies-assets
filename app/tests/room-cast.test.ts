@@ -5,7 +5,7 @@ import cast from '../src/ui/magic/room-cast.json' with { type: 'json' }
 
 const pub = join(__dirname, '..', 'public', 'assets', 'scenes', 'cast')
 const rooms = cast as unknown as Record<string, { actor: string; x: number; y: number; w: number; h?: number; to?: number[]; art?: string }[]>
-const ACTORS = ['weather', 'flame', 'book', 'quill', 'butterfly', 'petals', 'helper', 'bubbles', 'glow']
+const ACTORS = ['weather', 'flame', 'book', 'quill', 'butterfly', 'petals', 'helper', 'bubbles', 'glow', 'fireflies']
 
 describe('room cast', () => {
   it('places actors inside the painting for the four living rooms', () => {
@@ -15,7 +15,7 @@ describe('room cast', () => {
       for (const a of list) {
         expect(ACTORS, room).toContain(a.actor)
         for (const v of [a.x, a.y, ...(a.to ?? [])]) expect(v >= 0 && v <= 100, `${room} ${a.actor}`).toBe(true)
-        expect(a.w > 0 && a.w <= 30).toBe(true)
+        expect(a.w > 0 && a.w <= (a.actor === 'fireflies' ? 100 : 30)).toBe(true)
       }
       for (const kind of ['flame', 'helper', 'book']) expect(list.some(a => a.actor === kind), `${room} ${kind}`).toBe(true)
     }

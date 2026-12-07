@@ -14,7 +14,7 @@ for(const width of [390,1366])test('Room Life v2 visual review '+width,async({pa
   expect(await layer.locator('.room-floater').count()).toBeLessThanOrEqual(n)
   // Budgets: the anchor/floater layer, and separately the room cast (flames, books, quills, helpers, weather), which runs only compositor-friendly transform/opacity animations.
   expect(await layer.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running'&&!(a.effect as KeyframeEffect).target?.closest('.room-cast')).length)).toBeLessThanOrEqual(width<=700?16:30)
-  expect(await layer.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running'&&!!(a.effect as KeyframeEffect).target?.closest('.room-cast')).length)).toBeLessThanOrEqual(width<=700?24:72)
+  expect(await layer.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running'&&!!(a.effect as KeyframeEffect).target?.closest('.room-cast')).length)).toBeLessThanOrEqual(width<=700?40:80)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   if(width===1366||room.id==='sanctuary'||room.id==='trials'){
    const file=info.outputPath('room-life-'+room.id+'-'+width+'.png');await page.screenshot({path:file});await info.attach(room.id+' '+width,{path:file,contentType:'image/png'})

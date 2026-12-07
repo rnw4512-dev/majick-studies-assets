@@ -8,7 +8,7 @@ for(const width of [390,1366])test.describe('Room cast '+width,()=>{
   expect(await cast.count()).toBeGreaterThan(width===390?0:4)
   if(width===1366){await expect(page.locator('.room-cast [data-actor=helper]').first()).toBeAttached();await expect(page.locator('.room-cast [data-actor=flame]').first()).toBeAttached()}
   const plaque=await page.locator('.room-plaque,.scene-plaque').first().boundingBox().catch(()=>null)
-  if(plaque)for(const box of await cast.evaluateAll(els=>els.filter(e=>e.getAttribute('data-actor')!=='weather').map(e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom}})))
+  if(plaque)for(const box of await cast.evaluateAll(els=>els.filter(e=>!['weather','fireflies'].includes(e.getAttribute('data-actor')??'')).map(e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom}})))
    expect(box.r<=plaque.x+2||box.l>=plaque.x+plaque.width-2||box.b<=plaque.y+2||box.t>=plaque.y+plaque.height-2).toBe(true)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  })
