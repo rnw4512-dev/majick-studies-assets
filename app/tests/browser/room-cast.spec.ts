@@ -2,7 +2,7 @@ import {expect,test} from '@playwright/test'
 import {setMotion} from './motion-helper'
 for(const width of [390,1366])test.describe('Room cast '+width,()=>{
  test.beforeEach(async({page})=>{await page.setViewportSize({width,height:900})})
- for(const room of ['sanctuary','study','atelier','games'])test(`${room} comes alive without covering the room plaque ${width}`,async({page})=>{
+ for(const room of ['home','learn','study','trials','games','sanctuary','atelier','journal','council','observatory'])test(`${room} comes alive without covering the room plaque ${width}`,async({page})=>{
   await page.goto('/#/'+room);await setMotion(page,'on')
   const cast=page.locator('.room-cast .actor');await expect(cast.first()).toBeAttached()
   expect(await cast.count()).toBeGreaterThan(width===390?0:4)
