@@ -5,7 +5,7 @@
  import {backdrop} from './game-art'
  type Guardian={canon?:string;hue:number;name:string}|undefined
  type BossId='grivven'|'veyl'
- let {ward,hearts,damage,answered,lastCorrect,guardian,boss='grivven'}:{ward:number;hearts:number;damage:number;answered:number;lastCorrect:boolean|undefined;guardian:Guardian;boss?:BossId}=$props()
+ let {ward,hearts,damage,answered,lastCorrect,guardian,boss='grivven',rematch=false}:{ward:number;hearts:number;damage:number;answered:number;lastCorrect:boolean|undefined;guardian:Guardian;boss?:BossId;rematch?:boolean}=$props()
  // Each boss: art folder, name plate, the game whose painting is the arena, and how that painting is framed.
  const BOSSES={
   grivven:{name:'Professor Grivven',title:'The Arcane Provost',game:'guardian-gauntlet',posY:.68},
@@ -96,7 +96,7 @@
   </span>{/each}
   {#each motes as [x,y],i}<span class="mote" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:--d={(-i*1.3)+'s'} style:--dx={(i%2?-1:1)*(10+i*2)+'px'}></span>{/each}
  </div>{/if}
- <div class="boss-plate"><strong>{info.name}</strong><small>{info.title}</small><span class="hp"><span style:width={ward+'%'}></span></span></div>
+ <div class="boss-plate"><strong>{info.name}</strong><small>{info.title}{#if rematch} · <b class="rematch">Rematch · hardest questions</b>{/if}</small><span class="hp"><span style:width={ward+'%'}></span></span></div>
  <div class="hero" class:lunge={action==='hit'} class:shielded={action==='cast'}>
   {#if guardian?.canon}<img class="hero-art" alt="" src={import.meta.env.BASE_URL+'assets/guardians/canon/'+guardian.canon+'-guardian.webp'} style:filter={'hue-rotate('+guardian.hue+'deg)'}/>{:else}<span class="battle-star">✧</span>{/if}
   <span class="hearts">{#each Array.from({length:5}) as _,i}<span class:lost={i>=hearts}>♥</span>{/each}</span>
@@ -116,7 +116,7 @@
 .veyl .arena-bg img{object-position:center 72%;filter:brightness(.72) saturate(1.05)}
 .boss-arena::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#12061faa,transparent 45%)}
 .boss-plate{position:absolute;left:3%;top:5%;width:min(42%,260px);display:grid;gap:.1rem;padding:.3rem .5rem;border-radius:8px;background:#1d1030cc;border:1px solid #c9a2ff66;color:#ffe9bd;font-size:.8rem;line-height:1.1}
-.boss-plate small{color:#d9c3f5;font-size:.68rem}
+.boss-plate small{color:#d9c3f5;font-size:.68rem}.rematch{color:#ffb3c6;font-weight:700}
 .hp{display:block;height:8px;border-radius:5px;background:#3a1f4f;overflow:hidden;margin-top:.15rem}
 .hp span{display:block;height:100%;background:linear-gradient(90deg,#ff5f7a,#c86bff);transition:width .5s ease}
 .hero{position:absolute;left:5%;bottom:5%;height:58%;aspect-ratio:1;display:grid;place-items:end center}

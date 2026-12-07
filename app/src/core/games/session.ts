@@ -58,15 +58,24 @@ function makeSlot(game:string,id:string,repair:boolean,seed:number):Slot{
  if(game==='scholar-investigation')slot.inspected=[]
  return slot
 }
+export const isBossGame=(id:string)=>id==='guardian-gauntlet'||id==='hex-breaker'
+export const bossRematch=(s:WorkspaceState,id:string)=>isBossGame(id)&&!!s.rewards.receipts['game:seal:'+id]
+function bossPool(s:WorkspaceState,id:RealmId){
+ const pool=realmPool(id)
+ if(!bossRematch(s,id))return pool
+ const hardest=pool.filter(q=>(gameQuestionById.get(q)?.difficulty??0)>=5)
+ return hardest.length>=realmCount(id)*1.5?hardest:pool
+}
 export function startRealmGame(s:WorkspaceState,id:RealmId){
  if(id==='section-sort'){
   const rotation=gamesFrom(s).rotation??emptyRotation(),pool=realmPool(id)
   const groups=sectionChoices.map(section=>rotatedBank(s,rotation,id,pool.filter(q=>gameQuestionById.get(q)?.section===section),2))
   const ids=[...groups.map(g=>g[0]),...groups.map(g=>g[1])]
   startGame(s,id,ids)
- }else if(id==='guardian-gauntlet'){
-  // The boss grows stronger: rotate through the challenge set, then order the round from harder to hardest.
-  const rotation=gamesFrom(s).rotation??emptyRotation(),pool=realmPool(id)
+ }else if(isBossGame(id)){
+  // Boss battles rotate through the WGU-format challenge set, ordered harder → hardest.
+  // After the Realm Seal is earned the boss returns for rematches using only the hardest items.
+  const rotation=gamesFrom(s).rotation??emptyRotation(),pool=bossPool(s,id)
   const ids=rotatedBank(s,rotation,id,pool,realmCount(id))
   const rank=(q:string)=>gameQuestionById.get(q)?.difficulty??3
   startGame(s,id,[...ids].sort((a,b)=>rank(a)-rank(b)),false,false,pool)
@@ -151,7 +160,8 @@ function recordGameDecision(state:WorkspaceState,g:GameState,r:GameRound,q:NonNu
  // At most one repeat per question per round. A late miss stays queued for the next round.
  if(!gameCorrect&&!repair)r.due[q.id]=r.index+MENDING_DELAY+1
 }
-export function gauntletWard(r:GameRound,answered=r.answers.length){const hits=r.answers.slice(0,answered).filter(a=>a.correct).length;return Math.max(0,100-Math.floor(hits*100/Math.max(1,r.slots.filter(s=>!s.repair).length)))}
+// Only scored questions damage the boss; mending repeats and carried-over repairs never do.
+export function gauntletWard(r:GameRound,answered=r.answers.length){const hits=r.answers.slice(0,answered).filter(a=>a.correct&&!a.repair).length;return Math.max(0,100-Math.floor(hits*100/Math.max(1,r.slots.filter(s=>!s.repair).length)))}
 export function advanceGame(state:WorkspaceState,game:string){
  edit(state,g=>{const r=g.rounds[game]
  if(!r||r.board||r.complete||r.answers.length!==r.index+1)return
