@@ -24,6 +24,7 @@ test('reads a D669 lesson, answers in independent mode and resumes with a single
 })
 
 test('resumes a 50-question test and shows its score', async ({ page }) => {
+  test.setTimeout(90000) // 50 answers; slow under parallel load
   await page.goto('/#/study')
   await page.getByRole('button', { name: 'Start 50-question practice test' }).click()
   const bank = wholeCourseTest()

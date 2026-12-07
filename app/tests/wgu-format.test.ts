@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { assessmentEligible, questions, sections, belongsToLesson, wguFormatQuestions } from '../src/core/d669-content'
 import { realmPool } from '../src/core/games/realm-content'
-import { startRealmGame, gamesFrom } from '../src/core/games/session'
+import { startRealmGame, gamesFrom, gauntletWard, bossRematch, answerGame, advanceGame, currentGameQuestion } from '../src/core/games/session'
+import { grantSeal } from '../src/core/games/rewards'
 import { newWorkspace } from '../src/core/workspace'
 
 describe('WGU-format challenge items', () => {
@@ -31,5 +32,45 @@ describe('WGU-format challenge items', () => {
     expect(slots).toHaveLength(12)
     const d = slots.map(x => questions.find(q => q.id === x.id)!.difficulty!)
     expect(d).toEqual([...d].sort((a, b) => a - b))
+  })
+
+  it('Hex Breaker also draws only WGU-format challenge items', () => {
+    expect(new Set(realmPool('hex-breaker'))).toEqual(new Set(wguFormatQuestions.map(q => q.id)))
+    const s = newWorkspace('t', '2026-12-06T00:00:00Z').state
+    startRealmGame(s, 'hex-breaker')
+    expect(gamesFrom(s).rounds['hex-breaker'].slots.filter(x => !x.repair)).toHaveLength(8)
+  })
+  it('after the Realm Seal, rematches use only the hardest items', () => {
+    const s = newWorkspace('t', '2026-12-06T00:00:00Z').state
+    expect(bossRematch(s, 'hex-breaker')).toBe(false)
+    grantSeal(s, 'hex-breaker', 8, 8)
+    expect(bossRematch(s, 'hex-breaker')).toBe(true)
+    for (let run = 0; run < 3; run++) {
+      startRealmGame(s, 'hex-breaker')
+      const r = gamesFrom(s).rounds['hex-breaker']
+      expect(r.slots.filter(x => !x.repair).every(x => questions.find(q => q.id === x.id)!.difficulty === 5)).toBe(true)
+      r.complete = true
+    }
+  })
+})
+
+describe('boss ward', () => {
+  it('ignores mending repeats, so a missed question answered later never breaks the ward early', () => {
+    const s = newWorkspace('t', '2026-12-06T00:00:00Z').state
+    startRealmGame(s, 'guardian-gauntlet')
+    let misses = 0
+    for (let i = 0; i < 40; i++) {
+      const r = gamesFrom(s).rounds['guardian-gauntlet']
+      if (r.complete) break
+      const q = currentGameQuestion(r)!, slot = r.slots[r.index]
+      const wrong = !slot.repair && misses < 3
+      if (wrong) misses++
+      answerGame(s, 'guardian-gauntlet', wrong ? q.options.find(o => o !== q.answer)! : q.answer)
+      advanceGame(s, 'guardian-gauntlet')
+    }
+    const r = gamesFrom(s).rounds['guardian-gauntlet']
+    expect(r.answers.some(a => a.repair && a.correct)).toBe(true)
+    expect(gauntletWard(r)).toBe(100 - Math.floor(9 * 100 / 12))
+    expect(gauntletWard(r)).toBeGreaterThan(0)
   })
 })

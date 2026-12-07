@@ -23,8 +23,8 @@ export const realmQuestions:D669Question[]=[...questions,...investigationItems]
 export function realmPool(id:RealmId){
  if(id==='scholar-investigation')return investigationItems.map(q=>q.id)
  const eligible=questions.filter(q=>assessmentEligible(q)&&q.options.length<=4)
- if(id==='guardian-gauntlet'){
-  // Boss battle: the WGU-format challenge set (scenario stem, four plausible options), never easier items.
+ if(id==='guardian-gauntlet'||id==='hex-breaker'){
+  // Boss battles: the WGU-format challenge set (scenario stem, four plausible options), never easier items.
   const challenge=eligible.filter(q=>q.format==='wgu-scenario'&&q.options.length===4)
   if(challenge.length>=12)return challenge.map(q=>q.id)
  }
