@@ -1,5 +1,7 @@
 <script lang="ts">
   import { activeGuardian, guardianView, focusEgg, object } from '../../core/sanctuary'
+  import ExamSimulator from './ExamSimulator.svelte'
+  import { examMove,examChoose,examFlag,finishExam,examInProgress } from '../../core/d669-study'
   import { improvedSections } from '../../core/d669-exam'
   import { emitRoomReaction } from '../magic/room-reactions'
   import { tick } from 'svelte'
@@ -120,6 +122,10 @@
 </script>
 
 <section class="d669-course" aria-label="D669 Early Literacy Methods">
+  {#if session?.exam && examInProgress(study)}
+    {#if issue}<p role="alert">{issue}</p>{/if}
+    <ExamSimulator {study} {busy} onChoose={choice=>{void change(s=>updateStudy(s,d=>examChoose(d,choice)))}} onMove={i=>{void change(s=>updateStudy(s,d=>examMove(d,i)))}} onFlag={()=>{void change(s=>updateStudy(s,examFlag))}} onFinish={()=>{void change(finishExam,'session')}}/>
+  {:else}
   <div class="d669-glass d669-toolbar">
     <div class="d669-title"><RoomIcon room={lab ? 'learn' : 'study'}/><h2>D669 · Early Literacy Methods</h2></div>
     <button class="portal" onclick={() => panel = 'home'} disabled={busy}>Course home</button>
@@ -237,5 +243,6 @@
         {/if}
       </article>
     </div>
+  {/if}
   {/if}
 </section>
