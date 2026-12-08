@@ -201,3 +201,27 @@ export function setTreasureColor(state: WorkspaceState, id: string, choice: Colo
 export const treasureColor = (state: WorkspaceState, id: string): ColorChoice => readTreasury(state).colors[id] ?? ORIGINAL
 export { luckLeft }
 export const sellablePotions = () => POTIONS.filter(p => p.active)
+
+// Earned loot shares the existing inventory and never charges crystals.
+export function studyLoot(state:WorkspaceState,key:string,hard:boolean,repair=false){
+ const receipt='study:loot:'+key
+ if(state.rewards.receipts[receipt])return ''
+ state.rewards.receipts[receipt]=true
+ const roll=(salt:string)=>{let h=2166136261;for(const ch of key+'|'+salt)h=Math.imul(h^ch.charCodeAt(0),16777619);return (h>>>0)/4294967296}
+ if(!repair&&roll('drop')> (hard?.14:.115))return ''
+ const weights=Object.entries(CHEST_WEIGHT) as [Rarity,number][]
+ let r=roll('rarity')*100
+ const rarity=(weights.find(([,n])=>(r-=n)<0)??weights[0])[0]
+ const t=treasury(state),pool=TREASURES.filter(x=>x.rarity===rarity&&!t.owned[x.id])
+ if(!repair&&roll('kind')>=.55&&pool.length){const item=pool[Math.floor(roll('treasure')*pool.length)];t.owned[item.id]=true;return item.name}
+ const ingredients=INGREDIENTS.filter(x=>x.rarity===rarity&&!x.token)
+ if(!ingredients.length)return ''
+ const item=ingredients[Math.floor(roll('ingredient')*ingredients.length)],v=vault(state),qty=rarity==='common'?2:1
+ v.ingredients[item.id]=have(v,item.id)+qty
+ return '+'+qty+' '+item.name
+}
+export function earnedStudyChest(state:WorkspaceState,key:string){
+ const receipt='study:chest:'+key
+ if(state.rewards.receipts[receipt])return false
+ state.rewards.receipts[receipt]=true;state.rewards.chests++;return true
+}
