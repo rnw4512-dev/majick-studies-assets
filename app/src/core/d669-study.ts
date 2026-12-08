@@ -1,10 +1,11 @@
 import type { StoryState } from './d669-story'
 import type { OracleState } from './d669-oracle'
 import { growFromStudy, growFromEffort } from './sanctuary'
+import {awardStudyFragment} from './egg-fragments'
 import { assessmentEligible, questions, sections, type D669Question, currentOption } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
 import { applyGrowthPotions } from './alchemy'
-import { countDailyAnswer, repairCrystal } from './treasury'
+import { countDailyAnswer, repairCrystal, studyLoot, earnedStudyChest } from './treasury'
 
 export type StudyMode = 'guided' | 'independent' | 'test'
 type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode; at?:string }
@@ -73,10 +74,27 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
     const previouslyAttempted = study.attempts.some(a => a.question === question.id && a.mode !== 'guided')
     const earlierMistake = study.attempts.some(a => a.question === question.id && a.mode !== 'guided' && !a.correct)
     state.sanctuary.lastStudyGrowth = []
+    state.sanctuary.lastLoot = []
     study.attempts.push({ question: question.id, chosen: choice, correct, mode: mode, at:new Date().toISOString() })
 
     // Guided and ungraded responses cannot earn independent reward receipts.
     const receipt = 'd669:first-correct:' + question.id
+    // The legacy fragment bridge awarded one fragment per five distinct correct items.
+    // Count only new eligible independent receipts; preserve imported balance and partial progress.
+    const newlyCorrect=correct && mode !== 'guided' && assessmentEligible(question) && !state.rewards.receipts[receipt] && !study.attempts.slice(0,-1).some(a=>a.question===question.id&&a.mode!=='guided'&&a.correct)
+    const loot:string[]=[]
+    if(newlyCorrect){
+      awardStudyFragment(state,question.id)
+      const drop=studyLoot(state,question.id,(question.difficulty??3)>=4)
+      if(drop)loot.push(drop)
+      const count=Object.keys(state.rewards.receipts).filter(k=>k.startsWith('d669:fragment-evidence:')).length
+      if(count%10===0&&earnedStudyChest(state,'d669:ten:'+count))loot.push('Treasure chest')
+    }
+    if(correct&&mode!=='guided'&&assessmentEligible(question)&&earlierMistake&&!state.rewards.receipts['vault:repair:'+question.id]){
+      const drop=studyLoot(state,'repair:'+question.id,true,true)
+      if(drop)loot.push(drop)
+    }
+    state.sanctuary.lastLoot=loot
     // Magic Vault crystals: daily goal of five answers, and mistake repair (never from guided mode). Both receipt-guarded.
     countDailyAnswer(state)
     if (correct && mode !== 'guided' && earlierMistake) repairCrystal(state, question.id)
@@ -156,6 +174,7 @@ export const examInProgress=(study:Study)=>study.session?.mode==='test'&&study.s
    s.choices=answers
    for(let i=0;i<s.ids.length;i++)recordStudyAnswer(state,study,byId.get(s.ids[i])!,answers[i],'test')
    s.index=s.ids.length
+   if(studyScore(s)>=40&&earnedStudyChest(state,'d669:exam-first-80'))state.sanctuary.lastLoot=[...((state.sanctuary.lastLoot as string[]|undefined)??[]),'Exam treasure chest']
    const sectionScores=sections.map((_,i)=>({total:s.ids.filter(id=>byId.get(id)?.section==='Section '+(i+1)).length,correct:s.ids.filter((id,j)=>byId.get(id)?.section==='Section '+(i+1)&&byId.get(id)?.answer===answers[j]).length}))
    ;(study.assessments??=[]).push({ids:[...s.ids],choices:answers,score:studyScore(s),sectionScores})
   })

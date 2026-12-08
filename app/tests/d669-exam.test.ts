@@ -62,7 +62,8 @@ it('timestamps new answers without changing first-correct receipts or rewards',(
  expect(Date.parse(d.attempts[1].at!)).toBeGreaterThanOrEqual(before)
  expect(d.attempts[0]).toEqual(old)
  expect(w.state.rewards.xp).toBe(10);expect(w.state.rewards.crystals).toBe(2) // 1 first-correct + 1 mistake repair
- expect(w.state.rewards.receipts).toEqual({['d669:first-correct:'+q.id]:true,['vault:repair:'+q.id]:true})
+ // Plus the one-time egg-fragment evidence and study/repair loot receipts for this newly correct item.
+ expect(w.state.rewards.receipts).toEqual({['d669:first-correct:'+q.id]:true,['vault:repair:'+q.id]:true,['d669:fragment-evidence:'+q.id]:true,['study:loot:'+q.id]:true,['study:loot:repair:'+q.id]:true})
  const rewards=structuredClone(w.state.rewards)
  recordStudyAnswer(w.state,d,q,q.answer,'independent');recordStudyAnswer(w.state,d,q,q.answer,'guided')
  expect(w.state.rewards).toEqual(rewards)
