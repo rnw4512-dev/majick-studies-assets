@@ -1,10 +1,14 @@
 <script lang="ts">
+ import {onMount} from 'svelte'
  import type {guardianView} from '../../core/sanctuary'
  import type {Exclusion} from './anchor-layout'
  import {seed} from './particles'
  let {guardians,viewport,exclusion}:{guardians:ReturnType<typeof guardianView>[];viewport:{width:number;height:number};exclusion:Exclusion|null}=$props()
  const base=import.meta.env.BASE_URL+'assets/guardians/'
  const approved=import.meta.env.VITE_GUARDIAN_CUTOUTS as string[]
+ let seconds=$state(0),motionEnabled=$state(true)
+ onMount(()=>{const media=matchMedia('(prefers-reduced-motion: reduce)');const sync=()=>motionEnabled=!media.matches&&!document.hidden;sync();media.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);const timer=setInterval(()=>{if(motionEnabled)seconds++},1000);return()=>{clearInterval(timer);media.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)}})
+ function behavior(id:string){const phase=(seconds+Math.floor(seed(id)*30))%30;return phase<17?'walk':phase<22?'play':phase<27?'sleep':'idle'}
  let pets=$derived(guardians.filter(p=>p.canon&&approved.includes(p.canon)))
  let layout=$derived.by(()=>{
   const w=viewport.width,h=viewport.height
@@ -22,15 +26,16 @@
 </script>
 <div class="habitat" aria-hidden="true">
  {#each layout as p (p.pet.id)}
- <div class="walker" data-guardian-id={p.pet.id} data-guardian-name={p.pet.name} style:left={p.x+'px'} style:top={p.y+'px'} style:width={p.size+'px'} style:height={p.size+'px'} style:--dx={p.dx+'px'} style:--dy={p.dy+'px'} style:--duration={p.duration+'s'} style:--delay={(-seed(p.pet.id+'phase')*p.duration)+'s'}>
+ {@const action=motionEnabled?behavior(p.pet.id):'idle'}
+ <div class="walker" data-action={action} class:resting={action==='sleep'||action==='idle'} data-guardian-id={p.pet.id} data-guardian-name={p.pet.name} style:left={p.x+'px'} style:top={p.y+'px'} style:width={p.size+'px'} style:height={p.size+'px'} style:--dx={p.dx+'px'} style:--dy={p.dy+'px'} style:--duration={p.duration+'s'} style:--delay={(-seed(p.pet.id+'phase')*p.duration)+'s'}>
   <span class="shadow"></span>
-  <img alt="" src={base+'canon/'+p.pet.canon+'-guardian.webp'} style:filter={'hue-rotate('+p.pet.hue+'deg) drop-shadow(0 3px 4px #130b20aa)'}/>
+  <img alt="" src={p.pet.motion&&action!=='idle'?base+'motion/'+p.pet.canon+'/'+p.pet.slug+'/'+action+'.webp':base+'canon/'+p.pet.canon+'-guardian.webp'} style:filter={'hue-rotate('+p.pet.hue+'deg) drop-shadow(0 3px 4px #130b20aa)'}/>
   <span class="name">{p.pet.name}</span>
  </div>
  {/each}
 </div>
 <style>
-.habitat{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}.walker{position:absolute;transform:translate(-50%,-50%);animation:wander var(--duration) ease-in-out var(--delay) infinite;display:grid;place-items:center}.walker img{width:100%;height:100%;object-fit:contain;animation:step 1.1s ease-in-out var(--delay) infinite}.shadow{position:absolute;bottom:5%;width:68%;height:12%;border-radius:50%;background:#11081d88;filter:blur(3px)}.name{position:absolute;bottom:0;max-width:150%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(8px,1.1vw,12px);background:#21162fdf;color:#ffe3b0;border-radius:4px;padding:1px 4px;text-align:center}
+.habitat{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}.walker{position:absolute;transform:translate(-50%,-50%);animation:wander var(--duration) ease-in-out var(--delay) infinite;display:grid;place-items:center}.walker img{width:100%;height:100%;object-fit:contain;animation:step 1.1s ease-in-out var(--delay) infinite}.shadow{position:absolute;bottom:5%;width:68%;height:12%;border-radius:50%;background:#11081d88;filter:blur(3px)}.walker.resting,.walker.resting img{animation-play-state:paused}.name{position:absolute;bottom:0;max-width:150%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(8px,1.1vw,12px);background:#21162fdf;color:#ffe3b0;border-radius:4px;padding:1px 4px;text-align:center}
 @keyframes wander{0%,100%{translate:calc(-1 * var(--dx)) 0}25%{translate:0 calc(-1 * var(--dy))}50%{translate:var(--dx) 0}75%{translate:0 var(--dy)}}
 @keyframes step{0%,100%{translate:0 0}50%{translate:0 -3px}}
 @media(prefers-reduced-motion:reduce){.walker,.walker img{animation:none!important}}
