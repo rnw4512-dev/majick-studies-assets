@@ -1,4 +1,4 @@
-import {assessmentEligible,questions} from '../d669-content'
+import {assessmentEligible,questions,currentOption} from '../d669-content'
 import {academicBankIds,investigationById,realmPool,realmCount,isClassification,sectionChoices,matchKey,type RealmId} from './realm-content'
 import {updateStudy,recordStudyAnswer} from '../d669-study'
 import type {WorkspaceState,JsonObject} from '../workspace'
@@ -43,12 +43,27 @@ function validMatchBoard(v:Record<string,unknown>,slots:Slot[]){
 export function gamesFrom(state:WorkspaceState):GameState{
  const raw=state.progress[KEY],out:GameState={rounds:{},mending:{},bests:{}}
  if(!record(raw))return out
- if(record(raw.rounds))for(const [id,r] of Object.entries(raw.rounds))if(validGame(id)&&validRound(r,id))out.rounds[id]=r
+ if(record(raw.rounds))for(const [id,saved] of Object.entries(raw.rounds)){const r=withCurrentOptions(saved);if(validGame(id)&&validRound(r,id))out.rounds[id]=r}
  if(record(raw.mending))for(const [id,m] of Object.entries(raw.mending))if(mendKnown(id)&&record(m)&&m.id===id&&nat(m.misses))out.mending[id]={id,misses:m.misses}
  if(record(raw.bests))for(const [id,b] of Object.entries(raw.bests))if(validGame(id)&&record(b)&&nat(b.score)&&b.score<=100&&nat(b.streak)&&nat(b.moves))out.bests[id]={score:b.score,streak:b.streak,moves:b.moves}
  const r=raw.rotation
  if(record(r)&&nat(r.clock)&&record(r.seen)&&record(r.lastBank)&&Object.values(r.seen).every(x=>record(x)&&nat(x.count)&&nat(x.last))&&Object.entries(r.lastBank).every(([id,b])=>validGame(id)&&Array.isArray(b)&&b.every(known)))out.rotation=r as unknown as Rotation
  return out
+}
+// Former option wordings (see currentOption) inside a saved round read as the current wording, so a reworded
+// challenge item never invalidates a round in progress. Copies only when something changed.
+function withCurrentOptions(saved:unknown):unknown{
+ if(!record(saved)||!Array.isArray(saved.slots))return saved
+ const r=JSON.parse(JSON.stringify(saved)) as Record<string,unknown>,slots=r.slots as Record<string,unknown>[]
+ let changed=false
+ const map=(id:unknown,text:unknown)=>{const next=currentOption(id,text);if(next!==text)changed=true;return next}
+ const ids=slots.map(s=>record(s)?s.id:undefined)
+ for(const s of slots)if(record(s)){if(Array.isArray(s.options))s.options=s.options.map(o=>map(s.id,o));if('claim' in s)s.claim=map(s.id,s.claim)}
+ // Constellation answers and the board pair one clue with another slot's answer, so try each slot in the round.
+ if(Array.isArray(r.answers))for(const a of r.answers)if(record(a))a.choice=r.game==='memory-constellation'?ids.reduce((t,id)=>map(id,t),a.choice):map(a.id,a.choice)
+ if(typeof r.removed==='string')r.removed=map(r.assistId,r.removed)
+ if(record(r.board)&&record(r.board.last))r.board.last.choice=ids.reduce((t,id)=>map(id,t),r.board.last.choice)
+ return changed?r:saved
 }
 function edit(state:WorkspaceState,fn:(g:GameState)=>void){const g=gamesFrom(state);fn(g);state.progress[KEY]=g as unknown as JsonObject}
 const validGame=(id:string)=>/^[a-z0-9-]{1,64}$/.test(id)&&!['constructor','prototype','__proto__'].includes(id)

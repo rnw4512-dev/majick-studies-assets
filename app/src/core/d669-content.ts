@@ -1,5 +1,6 @@
 import source from '../../content/courses/d669/course.json' with { type: 'json' }
 import wguFormat from '../../content/courses/d669/wgu-format-practice.json' with { type: 'json' }
+import optionAliasFile from '../../content/courses/d669/wgu-option-aliases.json' with { type: 'json' }
 
 type TextResource = { label?: string; title?: string; url: string }
 export type LessonTopic = {
@@ -41,6 +42,14 @@ export const sections: Section[] = source.studySections
 // Course bank (generated from the legacy course) plus original challenge items written in the WGU objective-assessment format.
 export const wguFormatQuestions: D669Question[] = wguFormat.questions
 export const questions: D669Question[] = [...source.questionBank, ...wguFormatQuestions]
+// Saved answers hold option text. When an option is reworded, its former wording maps to the current one for that
+// question only (the same short text can be a valid, unchanged option elsewhere), so saved history stays valid.
+const optionAliases = optionAliasFile.aliases as Record<string, Record<string, string>>
+export function currentOption(questionId: unknown, text: unknown): unknown {
+  if (typeof questionId !== 'string' || typeof text !== 'string' || !Object.hasOwn(optionAliases, questionId)) return text
+  const map = optionAliases[questionId]
+  return Object.hasOwn(map, text) ? map[text] : text
+}
 export const glossary = Object.entries(source.glossary).sort(([a], [b]) => a.localeCompare(b))
 
 export function assessmentEligible(question: D669Question): boolean {
