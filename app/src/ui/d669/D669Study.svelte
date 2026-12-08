@@ -98,13 +98,14 @@
     const beforeXp = workspace.state.rewards.xp
     const beforeCrystals = workspace.state.rewards.crystals
     const beforeFragments = workspace.state.rewards.fragments
+    const beforeChests = workspace.state.rewards.chests
     rewardNotice = ''
     growthNotice = []
     if (await change(state => submitAnswer(state, choice))) {
       const xp = workspace.state.rewards.xp - beforeXp
       const crystals = workspace.state.rewards.crystals - beforeCrystals
       const fragments = workspace.state.rewards.fragments - beforeFragments
-      rewardNotice = [xp>0?'+'+xp+' XP':'',crystals>0?'+'+crystals+' crystals':'',fragments>0?'+'+fragments+' egg fragment'+(fragments===1?'':'s'):''].filter(Boolean).join(' · ')
+      rewardNotice = [xp>0?'+'+xp+' XP':'',crystals>0?'+'+crystals+' crystals':'',fragments>0?'+'+fragments+' egg fragment'+(fragments===1?'':'s'):'',workspace.state.rewards.chests>beforeChests?'+'+(workspace.state.rewards.chests-beforeChests)+' treasure chest(s)':'',...(Array.isArray(workspace.state.sanctuary.lastLoot)?workspace.state.sanctuary.lastLoot.filter(x=>typeof x==='string'&&x!=='Treasure chest'):[])].filter(Boolean).join(' · ')
       { const growth = workspace.state.sanctuary.lastStudyGrowth; if (Array.isArray(growth)) growthNotice = growth.filter((x): x is string => typeof x === 'string') }
       await tick()
       feedback?.focus()
@@ -113,11 +114,12 @@
   }
 
   async function submitExam(){
-    const before=workspace.state.rewards.fragments
+    const before=workspace.state.rewards.fragments,beforeChests=workspace.state.rewards.chests
     rewardNotice=''
     if(await change(finishExam,'session')){
       const gained=workspace.state.rewards.fragments-before
-      if(gained>0)rewardNotice='+'+gained+' egg fragments earned'
+      const chests=workspace.state.rewards.chests-beforeChests
+      rewardNotice=[gained>0?'+'+gained+' egg fragments':'',chests>0?'+'+chests+' treasure chests':''].filter(Boolean).join(' · ')
     }
   }
   async function next() {
