@@ -1084,14 +1084,14 @@
    "format": "wgu-scenario",
    "prompt": "A school selects a supplemental literacy resource for a class whose core curriculum already teaches phonics systematically. Which resource criterion should the team prioritize?",
    "options": [
-    "Materials that introduce a different phonics sequence to expose students to more patterns.",
-    "Materials that provide broad reading activities selected mainly by student interest.",
-    "Materials that emphasize independent reading time regardless of assessed instructional needs.",
+    "Materials that provide explicit phonics practice following a different sequence from the core.",
+    "Materials that provide broad comprehension practice selected by student interest.",
+    "Materials that emphasize independent reading in texts matched to general reading levels.",
     "Materials that provide explicit practice in the identified skill gaps and align with the core sequence."
    ],
    "answer": "Materials that provide explicit practice in the identified skill gaps and align with the core sequence.",
    "correctIndex": 3,
-   "why": "A supplement should address demonstrated gaps coherently with core instruction; an unrelated sequence may fragment cumulative learning."
+   "why": "A supplement should address demonstrated gaps coherently with core instruction; a different phonics sequence may fragment cumulative learning."
   },
   {
    "id": "d669-wgu-s1-16",
@@ -1315,14 +1315,14 @@
    "format": "wgu-scenario",
    "prompt": "A first-grade teacher wants students to distinguish the hard and soft sounds of c. Which activity best teaches a useful spelling-to-sound generalization?",
    "options": [
-    "Sort pictures by their first sound without displaying any written words.",
+    "Sort pictures by their initial sounds and discuss the two pronunciations of c orally.",
     "Sort and read words such as cat, cot, cent and city, discussing the letters following c.",
-    "Practice reading a list of words that all begin with the hard sound of c.",
-    "Copy sentences containing c words without comparing their pronunciations."
+    "Practice a mixed list of hard- and soft-c words by memorizing each pronunciation.",
+    "Copy and reread sentences containing both pronunciations without analyzing the patterns."
    ],
    "answer": "Sort and read words such as cat, cot, cent and city, discussing the letters following c.",
    "correctIndex": 1,
-   "why": "Comparing written contexts and pronunciations supports the generalization; oral picture sorting alone does not reveal the following-letter pattern."
+   "why": "Comparing written contexts and pronunciations supports the generalization; memorizing individual pronunciations may build word familiarity without explaining when each sound is likely."
   },
   {
    "id": "d669-wgu-s2-24",
@@ -1546,14 +1546,14 @@
    "format": "wgu-scenario",
    "prompt": "Students must communicate an explanation of a plant experiment to a partner class that cannot attend live. Which format best supports asynchronous communication with both visual and oral evidence?",
    "options": [
-    "Conduct an unrecorded video discussion at the original classroom meeting time.",
+    "Schedule a live video discussion with slides for the partner class at the original meeting time.",
     "Create a narrated recording showing the experiment and its results for later viewing.",
-    "Post a short written title without the demonstration or spoken explanation.",
-    "Hold a face-to-face demonstration for students in the original classroom only."
+    "Post a written experiment report with labeled photographs and a transcript.",
+    "Share a photo slideshow with captions explaining the experiment's results."
    ],
    "answer": "Create a narrated recording showing the experiment and its results for later viewing.",
    "correctIndex": 1,
-   "why": "A recording preserves oral explanation and visual evidence for later access; an unrecorded live call requires simultaneous participation."
+   "why": "A narrated recording preserves spoken explanation and visual evidence for later access; a written report with photographs supports asynchronous access but does not retain oral evidence."
   },
   {
    "id": "d669-wgu-s3-18",
@@ -1694,13 +1694,13 @@
    "prompt": "A report states that a school's recycling increased after new bins were installed. A graph shows recycling totals rose before installation as well. Which reading task best develops evaluation of the author's causal claim?",
    "options": [
     "Compare the timing in the graph with the claim and identify what further evidence would support causation.",
-    "Identify the highest recycling total and use it as proof that the bins caused the increase.",
-    "Summarize the report's conclusion and omit the graph because it is supplemental.",
-    "Calculate the final recycling total and compare it with the report's word count."
+    "Compare the final recycling total with the preinstallation average and attribute the entire increase to the bins.",
+    "Summarize the graph's upward trend and use that trend to confirm the author's causal claim.",
+    "Compare recycling totals before and after installation without examining the earlier trend."
    ],
    "answer": "Compare the timing in the graph with the claim and identify what further evidence would support causation.",
    "correctIndex": 0,
-   "why": "The prior increase complicates causal attribution; a high final total alone cannot isolate the effect of the bins."
+   "why": "The prior increase complicates causal attribution; comparing before-and-after averages alone without accounting for the existing trend cannot establish the effect of the bins."
   },
   {
    "id": "d669-wgu-s4-15",
@@ -1735,9 +1735,9 @@
    "format": "wgu-scenario",
    "prompt": "A poem describes a crowded market with rapid short lines and repeated action verbs, then uses longer quiet lines when the speaker reaches home. Which discussion prompt best connects poetic form to meaning?",
    "options": [
-    "Which words at the ends of lines rhyme with one another throughout the poem?",
-    "How many syllables appear in the longest line compared with the shortest line?",
-    "Which details identify the market and the home as the poem's two locations?",
+    "How do words at the ends of lines create any patterns of rhyme in the poem?",
+    "How does the syllable count vary across the poem's shortest and longest lines?",
+    "How do the images identify the market and home as two different places?",
     "How do the changes in line length and repeated verbs influence the pace and feeling of each scene?"
    ],
    "answer": "How do the changes in line length and repeated verbs influence the pace and feeling of each scene?",
@@ -1820,13 +1820,13 @@
    "prompt": "A teacher presents an article describing how a desert fox and an arctic fox are alike and different in their adaptations. Which graphic organizer most directly represents the article's structure?",
    "options": [
     "A Venn diagram with shared and distinct adaptations.",
-    "A flowchart with sequential stages of one adaptation.",
-    "A cause-and-effect chain with one event producing another.",
-    "A story map with characters, conflict and resolution."
+    "A two-column chart listing each fox's adaptations without marking shared features.",
+    "A concept web grouping adaptations by body structures and behaviors.",
+    "A flowchart tracing how one fox responds to seasonal changes."
    ],
    "answer": "A Venn diagram with shared and distinct adaptations.",
    "correctIndex": 0,
-   "why": "The article compares two subjects, so shared and distinct categories fit; a cause-and-effect chain would emphasize causal relationships instead."
+   "why": "A Venn diagram explicitly represents similarities and differences; separate lists describe each fox but do not directly mark shared adaptations."
   },
   {
    "id": "d669-wgu-s4-21",
@@ -1882,14 +1882,14 @@
    "format": "wgu-scenario",
    "prompt": "A story repeatedly describes a locked gate that the protagonist fears approaching. At the end, opening the gate allows the protagonist to reconnect with a friend. Which interpretation best addresses the gate's literary function?",
    "options": [
-    "The gate establishes the narrator's use of first-person perspective.",
+    "The gate primarily establishes the physical layout of the story's setting.",
     "The gate can symbolize the barrier created by the protagonist's fear.",
-    "The gate identifies the genre as a procedural text.",
-    "The gate primarily provides a chronological transition between paragraphs."
+    "The gate serves mainly as a recurring detail that helps readers sequence events.",
+    "The gate functions mainly as a clue foreshadowing a later change of location."
    ],
    "answer": "The gate can symbolize the barrier created by the protagonist's fear.",
    "correctIndex": 1,
-   "why": "The repeated object gains meaning through the character's changing relationship to it; narration perspective is not established by the presence of an object."
+   "why": "The repeated gate gains symbolic significance as the protagonist moves from fear to reconnection; its role goes beyond establishing the physical setting."
   },
   {
    "id": "d669-wgu-s5-09",
@@ -2029,14 +2029,14 @@
    "format": "wgu-scenario",
    "prompt": "Before drafting a letter to a local librarian, students have chosen their audience and purpose and brainstormed several requests. Which activity best supports the planning stage?",
    "options": [
-    "Write the completed letter immediately using the first idea on the list.",
-    "Correct punctuation in a previously published letter about a different topic.",
+    "Draft the opening paragraph using the first request on the brainstorming list.",
+    "Review a mentor letter for punctuation conventions before applying them to a draft.",
     "Select relevant requests and arrange them with supporting reasons in an outline.",
-    "Read the final letter aloud to an audience and collect reactions."
+    "Read a sample letter aloud and discuss how its audience might respond."
    ],
    "answer": "Select relevant requests and arrange them with supporting reasons in an outline.",
    "correctIndex": 2,
-   "why": "Planning organizes selected ideas before drafting; writing the completed letter moves into composition without deliberately organizing the requests."
+   "why": "Planning organizes selected ideas and reasons before drafting; beginning the opening paragraph moves into composition without completing that organization."
   },
   {
    "id": "d669-wgu-s5-16",
@@ -2050,14 +2050,14 @@
    "format": "wgu-scenario",
    "prompt": "A student writes that the class should adopt a reading buddy program and supports the claim with reasons. Which feedback most directly strengthens the conclusion of this opinion piece?",
    "options": [
-    "Introduce an unrelated opinion about how the school should schedule lunch.",
-    "Add a new character and describe the events of a fictional reading adventure.",
+    "Introduce a new reason for the position without explaining how it supports the argument.",
+    "Repeat each reason from the body using the same wording in a longer list.",
     "Restate the position in fresh language and connect it to the strongest supporting reason.",
-    "List additional background facts without linking them to the stated position."
+    "End with a general statement about reading without returning to the proposed program."
    ],
    "answer": "Restate the position in fresh language and connect it to the strongest supporting reason.",
    "correctIndex": 2,
-   "why": "A conclusion reinforces the supported position; unrelated facts or new claims can weaken coherence rather than close the argument."
+   "why": "A conclusion reinforces the supported position with synthesis; simply repeating the full list may be redundant and does not create as focused a closing statement."
   },
   {
    "id": "d669-wgu-s5-17",
@@ -2072,13 +2072,13 @@
    "prompt": "A teacher asks students to write an explanation of how rainwater reaches a reservoir. Which writing feature most directly supports readers' understanding of the process?",
    "options": [
     "Use precise sequence and causal transitions to connect the stages.",
-    "Use a surprise ending that resolves a character's personal conflict.",
-    "Use rhetorical questions urging readers to agree with an opinion.",
-    "Use unrelated descriptive details arranged by personal preference."
+    "Group details by the appearance of water at different locations.",
+    "Compare the reservoir with another local source of drinking water.",
+    "Arrange supporting facts by their importance to the community."
    ],
    "answer": "Use precise sequence and causal transitions to connect the stages.",
    "correctIndex": 0,
-   "why": "Sequence and causal transitions make a process understandable; persuasion or narrative resolution serves a different genre purpose."
+   "why": "Sequence and causal transitions make the process understandable; grouping by location might describe components but could obscure the order and causal links."
   },
   {
    "id": "d669-wgu-s5-18",
