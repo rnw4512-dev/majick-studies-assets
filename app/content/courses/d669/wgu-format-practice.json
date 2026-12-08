@@ -370,12 +370,12 @@
    "format": "wgu-scenario",
    "prompt": "While reading, a student stops and says, “That doesn’t make sense—the character was angry a page ago,” and then rereads the previous page. Which comprehension strategy is the student using?",
    "options": [
-    "Summarizing ideas",
-    "Monitoring and repairing comprehension",
-    "Visualizing passage details",
-    "Recognizing text structure"
+    "Summarizing the important ideas",
+    "Monitoring comprehension",
+    "Visualizing details in the passage",
+    "Recognizing the narrative text structure"
    ],
-   "answer": "Monitoring and repairing comprehension",
+   "answer": "Monitoring comprehension",
    "correctIndex": 1,
    "why": "Comprehension monitoring is noticing when meaning breaks down and using a fix-up strategy such as rereading."
   },
@@ -664,7 +664,7 @@
    "format": "wgu-scenario",
    "prompt": "A teacher asks, “How did the main character change from the beginning of the story to the end, and what caused that change?” Which element of fiction is the focus?",
    "options": [
-    "Setting and its influence on events",
+    "Setting and its influence on the sequence of events",
     "Narrative point of view",
     "Theme or central message",
     "Character development across events"
@@ -706,10 +706,10 @@
    "format": "wgu-scenario",
    "prompt": "A fourth grader writing a report on sea turtles wants to support the claim that plastic pollution harms them. Which evidence is strongest?",
    "options": [
-    "A personal story about seeing a turtle at an aquarium",
+    "A personal account of a student’s encounter with a sea turtle at an aquarium",
     "A statistic from a marine research organization’s published report",
-    "A classmate’s opinion that plastic is bad for animals",
-    "A fictional story about a turtle’s ocean adventure"
+    "A classmate’s opinion about the impact of discarded plastic on marine animals",
+    "A fictional account of a sea turtle encountering plastic during an ocean adventure"
    ],
    "answer": "A statistic from a marine research organization’s published report",
    "correctIndex": 1,
@@ -1231,12 +1231,12 @@
    "format": "wgu-scenario",
    "prompt": "Students can select the dictionary definition of reluctant but rarely use the word accurately in discussion or recognize it in a new story. Which next vocabulary activity best deepens their knowledge?",
    "options": [
-    "Copy the dictionary definition of reluctant and complete a definition-matching exercise.",
-    "Compare examples and nonexamples, then explain uses of reluctant in varied oral contexts.",
-    "Spell reluctant from memory and mark its syllable boundaries.",
-    "Reread a passage containing reluctant and record oral reading rate."
+    "Copy the dictionary definition of reluctant and complete a matching exercise with the unit vocabulary.",
+    "Compare examples and nonexamples, then explain varied oral uses of reluctant.",
+    "Spell reluctant from memory, mark its syllable boundaries and check the written word.",
+    "Reread a passage containing reluctant and record changes in oral reading rate."
    ],
-   "answer": "Compare examples and nonexamples, then explain uses of reluctant in varied oral contexts.",
+   "answer": "Compare examples and nonexamples, then explain varied oral uses of reluctant.",
    "correctIndex": 1,
    "why": "Flexible contextual use and semantic distinctions deepen word knowledge; matching a definition measures recognition rather than productive understanding."
   },
@@ -1378,12 +1378,12 @@
    "format": "wgu-scenario",
    "prompt": "During presentations, students give accurate explanations but classmates ask questions because the speakers use vague pronouns and omit referents. Which instructional change best addresses the communication problem?",
    "options": [
-    "Extend presentation time and have students include more research details.",
-    "Rehearse written notes aloud and give feedback on speaking rate.",
-    "Model naming referents and supplying context; rehearse explanations with peer feedback.",
-    "Redesign presentation slides with consistent headings, images and readable text."
+    "Extend presentation time and have students include more factual details from their research.",
+    "Rehearse written notes aloud and provide feedback on speaking rate and fluency.",
+    "Model clear referents and context, then rehearse explanations with peer feedback.",
+    "Redesign presentation slides with consistent headings, supporting images and readable text."
    ],
-   "answer": "Model naming referents and supplying context; rehearse explanations with peer feedback.",
+   "answer": "Model clear referents and context, then rehearse explanations with peer feedback.",
    "correctIndex": 2,
    "why": "The audience cannot resolve references, so explicit language and context are needed; longer presentations do not necessarily clarify ambiguous pronouns."
   },
@@ -1441,10 +1441,10 @@
    "format": "wgu-scenario",
    "prompt": "A multilingual student uses detailed explanations in a home language and understands a science demonstration but produces brief English responses. Which instructional approach best develops English oral language while preserving access to the content?",
    "options": [
-    "Provide simpler science activities until the student produces longer English responses.",
-    "Require written English definitions before the oral science discussion.",
+    "Provide simpler science activities with basic vocabulary until the student produces longer English responses.",
+    "Require students to write English definitions independently before participating in the oral discussion.",
     "Use visuals, modeled English structures and partner rehearsal, allowing home-language planning.",
-    "Give grammatical feedback during each explanation of the demonstration to the class."
+    "Give corrective feedback on grammatical errors during each explanation of the demonstration to the class."
    ],
    "answer": "Use visuals, modeled English structures and partner rehearsal, allowing home-language planning.",
    "correctIndex": 2,
@@ -1630,12 +1630,12 @@
    "format": "wgu-scenario",
    "prompt": "A narrative opens with a child hiding a broken trophy, then returns to the previous afternoon to reveal how it broke. Students assume the opening happened before the accident. Which teaching strategy best clarifies the author's organization?",
    "options": [
-    "Draw a character map of the people involved in the accident.",
-    "Identify each scene’s setting and compare its descriptive details.",
-    "Create separate timelines for the narration order and chronological event order.",
-    "Summarize each paragraph in its published order, listing major events."
+    "Draw a character map showing the relationships among the people involved in the accident.",
+    "Identify each scene’s setting and compare the details used to describe it.",
+    "Create separate timelines for narration order and chronological event order.",
+    "Summarize each paragraph in its published order and list the major events."
    ],
-   "answer": "Create separate timelines for the narration order and chronological event order.",
+   "answer": "Create separate timelines for narration order and chronological event order.",
    "correctIndex": 2,
    "why": "A flashback separates narrative order from event chronology; paragraph summaries alone preserve the presentation order that caused confusion."
   },
@@ -1735,12 +1735,12 @@
    "format": "wgu-scenario",
    "prompt": "A poem describes a crowded market with rapid short lines and repeated action verbs, then uses longer quiet lines when the speaker reaches home. Which discussion prompt best connects poetic form to meaning?",
    "options": [
-    "How do the words at line endings create rhyme patterns in the two scenes?",
-    "How do the syllable counts of the shortest and longest lines compare?",
-    "How do the descriptive images establish the market and home settings?",
-    "How do changes in line length and repeated verbs shape each scene’s pace and feeling?"
+    "How do words at the ends of the lines establish patterns of rhyme in the two scenes?",
+    "How do the syllable counts of the shortest and longest lines compare across the poem?",
+    "How do the descriptive images establish the market and home as distinct physical settings?",
+    "How do line length and repeated verbs shape each scene’s pace and feeling?"
    ],
-   "answer": "How do changes in line length and repeated verbs shape each scene’s pace and feeling?",
+   "answer": "How do line length and repeated verbs shape each scene’s pace and feeling?",
    "correctIndex": 3,
    "why": "The form changes alongside the scene's emotional pace; counting syllables may describe form but does not explain its effect."
   },
@@ -1945,9 +1945,9 @@
    "format": "wgu-scenario",
    "prompt": "A student drafts an explanation of how a class garden grows but discovers that a claim about watering contradicts her observation notes. Which response best reflects an effective recursive writing process?",
    "options": [
-    "Complete the original draft, then correct punctuation and spelling during editing.",
-    "Publish the current explanation and ask classmates about its presentation.",
-    "Expand descriptive vocabulary without revisiting the contradictory claim.",
+    "Complete the original draft as planned, then correct punctuation and spelling during the final editing stage.",
+    "Publish the current explanation and ask classmates to comment on its presentation and organization.",
+    "Expand the descriptive vocabulary in the draft without revisiting the claim that contradicts the observations.",
     "Return to the observation notes and revise the plan and draft to match the evidence."
    ],
    "answer": "Return to the observation notes and revise the plan and draft to match the evidence.",
@@ -2071,12 +2071,12 @@
    "format": "wgu-scenario",
    "prompt": "A teacher asks students to write an explanation of how rainwater reaches a reservoir. Which writing feature most directly supports readers' understanding of the process?",
    "options": [
-    "Use precise sequence and causal transitions to connect the stages of the process.",
-    "Group details by the appearance of water at different locations.",
-    "Compare the reservoir with another local source of drinking water.",
-    "Arrange the facts by importance to community members."
+    "Use precise sequence and causal transitions to connect the stages.",
+    "Group details by the appearance of water at different locations along its journey.",
+    "Compare the reservoir’s characteristics with those of another local drinking-water source.",
+    "Arrange the supporting facts by their importance to community members and officials."
    ],
-   "answer": "Use precise sequence and causal transitions to connect the stages of the process.",
+   "answer": "Use precise sequence and causal transitions to connect the stages.",
    "correctIndex": 0,
    "why": "Sequence and causal transitions make the process understandable; grouping by location might describe components but could obscure the order and causal links."
   },
