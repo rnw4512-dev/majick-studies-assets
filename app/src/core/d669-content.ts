@@ -1,6 +1,7 @@
 import source from '../../content/courses/d669/course.json' with { type: 'json' }
 import wguFormat from '../../content/courses/d669/wgu-format-practice.json' with { type: 'json' }
 import optionAliasFile from '../../content/courses/d669/wgu-option-aliases.json' with { type: 'json' }
+import optionBalance from '../../content/courses/d669/option-balance.json' with { type: 'json' }
 
 type TextResource = { label?: string; title?: string; url: string }
 export type LessonTopic = {
@@ -41,7 +42,16 @@ export type D669Question = {
 export const sections: Section[] = source.studySections
 // Course bank (generated from the legacy course) plus original challenge items written in the WGU objective-assessment format.
 export const wguFormatQuestions: D669Question[] = wguFormat.questions
-export const questions: D669Question[] = [...source.questionBank, ...wguFormatQuestions]
+// course.json stays an exact extraction of the legacy course; option-balance.json rewords options (same positions)
+// so that option length gives no clue. The correct option keeps its position, so the answer follows it.
+const balanced = optionBalance.questions as Record<string, string[]>
+const courseQuestions: D669Question[] = source.questionBank.map(q => {
+  if (!Object.hasOwn(balanced, q.id)) return q
+  const options = balanced[q.id], at = q.options.indexOf(q.answer)
+  if (options.length !== q.options.length || at < 0) throw Error('Option balance does not fit ' + q.id)
+  return { ...q, options, answer: options[at] }
+})
+export const questions: D669Question[] = [...courseQuestions, ...wguFormatQuestions]
 // Saved answers hold option text. When an option is reworded, its former wording maps to the current one for that
 // question only (the same short text can be a valid, unchanged option elsewhere), so saved history stays valid.
 const optionAliases = optionAliasFile.aliases as Record<string, Record<string, string>>
