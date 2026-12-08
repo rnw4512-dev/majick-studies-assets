@@ -1,7 +1,7 @@
 <script lang="ts">
  import type {Workspace,WorkspaceState} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
- import {studyFrom,updateStudy,startStudy,selectLesson} from '../../core/d669-study'
+ import {studyFrom,updateStudy,startStudy,selectLesson,startExam} from '../../core/d669-study'
  import {targetedBank,missedTopics} from '../../core/d669-observatory'
  import {riskSections,finalMoonBank,sectionEvidence,fatigueSignal} from '../../core/d669-exam'
  import {sections,topicPractice,wholeCourseTest} from '../../core/d669-content'
@@ -17,13 +17,13 @@
  let fatigue=$derived(fatigueSignal(study))
  let guardian=$derived(gameGuardian(workspace.state))
  let unfinished=$derived(!!study.session&&study.session.index<study.session.ids.length)
- let busy=$state(false),issue=$state('')
+ let busy=$state(false),issue=$state(''),minutes=$state(0)
  async function launch(edit:(s:WorkspaceState)=>void){if(busy||unfinished)return;busy=true;issue='';try{onWorkspace(await store.update(workspace.localRevision,s=>{const current=studyFrom(s.progress);if(current.session&&current.session.index<current.session.ids.length)throw Error('Resume your saved session first.');edit(s)}));location.hash='#/study'}catch{issue='Could not start practice. Your saved checkpoint is protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
  function mission(){void launch(s=>updateStudy(s,d=>{const plan=oracleMission(d);if(!plan.questions.length)throw Error('No eligible practice');startStudy(d,'independent',plan.questions)}))}
  function repair(i:number){void launch(s=>updateStudy(s,d=>{selectLesson(d,i,0,0);startStudy(d,'independent',targetedBank(d,i,5))}))}
  function practice(i:number,li:number,ti:number){void launch(s=>updateStudy(s,d=>{selectLesson(d,i,li,ti);startStudy(d,'independent',topicPractice(i,'independent',sections[i].lessons[li].sublessons?.[ti],li,d.attempts).questions)}))}
  function moon(){void launch(s=>updateStudy(s,d=>{const baseline=sectionEvidence(d),bank=finalMoonBank(d,d.attempts.length);if(bank.length!==15)throw Error('Review unavailable');startStudy(d,'independent',bank);d.session!.review={kind:'final-moon',baseline}}))}
- function test(){void launch(s=>updateStudy(s,d=>startStudy(d,'test',wholeCourseTest(d.attempts))))}
+ function test(){void launch(s=>updateStudy(s,d=>startExam(d,wholeCourseTest(d.attempts),minutes)))}
 </script>
 <section class="d669-course exam-day" aria-label="D669 Exam Day">
  <article class="d669-glass">
@@ -51,7 +51,7 @@
   <button class="portal" disabled={busy||unfinished} onclick={moon}>Begin Final Moon Review</button>
  </article>
  <article class="d669-glass"><h3>Five decision rules</h3><ol><li>Read the stem before choosing an answer.</li><li>Find the clue that controls the decision.</li><li>Eliminate true statements that do not answer the question.</li><li>Choose the response that fits the exact decision being asked.</li><li>Change an answer only when you can identify a reason in the stem.</li></ol></article>
- <article class="d669-glass"><h3>Whole-course rehearsal</h3><p>Use the existing 50-question practice test when you have enough time and energy.</p><button class="portal" disabled={busy||unfinished} onclick={test}>Take the 50-question practice test</button></article>
+ <article class="d669-glass"><h3>Whole-course rehearsal</h3><p>Independent simulation: change answers, flag questions and review before final submission. The optional timer continues while away; overtime is permitted.</p><label>Practice time <select bind:value={minutes} disabled={busy||unfinished}><option value={0}>Untimed</option>{#each [30,60,90,120] as m}<option value={m}>{m} minutes</option>{/each}</select></label><button class="portal" disabled={busy||unfinished} onclick={test}>Take the 50-question practice test</button></article>
 </section>
 <style>
 .exam-day{min-width:0}.exam-day article{min-width:0}.exam-eyebrow{font-size:.8rem;letter-spacing:.08em;color:#e7c78b;text-transform:uppercase}.exam-day h2{color:#ffe1a2;margin:.2rem 0}.risk-list{display:grid;gap:.6rem}.risk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;border:1px solid #937ca9;background:#21162f;border-radius:9px;padding:.75rem;margin:.35rem 0}.risk-row>div{flex:1 1 14rem;min-width:0}.risk-row h4,.risk-row p{margin:.2rem 0}.risk-row h4{color:#ffe1a2}.exam-day .portal{max-width:100%;min-height:44px;white-space:normal}.exam-companion{display:flex;align-items:center;gap:.6rem;background:#21162f;border-radius:9px;padding:.5rem}.exam-companion img{width:56px;height:56px;object-fit:contain}.fatigue{border-left:3px solid #d9ba81;padding:.5rem}.moon-review{background:linear-gradient(135deg,#392650,#21162f)}.exam-day li{margin:.5rem 0}
