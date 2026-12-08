@@ -1,15 +1,15 @@
 import {describe,it,expect} from 'vitest'
 import {execSync} from 'node:child_process'
 import aliasFile from '../content/courses/d669/wgu-option-aliases.json' with {type:'json'}
-import {wguFormatQuestions,currentOption} from '../src/core/d669-content'
+import {wguFormatQuestions,questions,currentOption} from '../src/core/d669-content'
 import {newWorkspace} from '../src/core/workspace'
 import {studyFrom,updateStudy,startExam,finishExam,mistakeBank} from '../src/core/d669-study'
 import {gamesFrom} from '../src/core/games/session'
 // Saved answers hold option text; reworded challenge options must keep every saved answer valid.
 const aliases=aliasFile.aliases as Record<string,Record<string,string>>
-const byId=new Map(wguFormatQuestions.map(q=>[q.id,q]))
+const byId=new Map(questions.map(q=>[q.id,q]))
 const formerAnswer=(id:string)=>Object.entries(aliases[id]??{}).find(([,now])=>now===byId.get(id)!.answer)?.[0]??byId.get(id)!.answer
-const reworded=Object.keys(aliases).filter(id=>Object.values(aliases[id]).includes(byId.get(id)!.answer))
+const reworded=Object.keys(aliases).filter(id=>id.startsWith('d669-wgu-')&&Object.values(aliases[id]).includes(byId.get(id)!.answer))
 describe('reworded option aliases',()=>{
  it('map every former wording to a current option of the same question, never to another position',()=>{
   for(const [id,map] of Object.entries(aliases)){const q=byId.get(id)!;expect(q,id).toBeTruthy();for(const [was,now] of Object.entries(map)){expect(q.options,id).toContain(now);expect(q.options,id).not.toContain(was)}}
