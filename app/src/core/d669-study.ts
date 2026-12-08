@@ -1,6 +1,7 @@
 import type { StoryState } from './d669-story'
 import type { OracleState } from './d669-oracle'
 import { growFromStudy, growFromEffort } from './sanctuary'
+import {awardStudyFragment} from './egg-fragments'
 import { assessmentEligible, questions, sections, type D669Question } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
 import { applyGrowthPotions } from './alchemy'
@@ -61,16 +62,9 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
 
     // Guided and ungraded responses cannot earn independent reward receipts.
     const receipt = 'd669:first-correct:' + question.id
-    // Fragment receipts are separate from the existing XP ledger. Previously rewarded questions
-    // are not retroactively credited or farmable; only newly earned first-correct receipts qualify.
-    const earnsFragment = correct && mode !== 'guided' && assessmentEligible(question) && !state.rewards.receipts[receipt] && !study.attempts.slice(0,-1).some(a=>a.question===question.id&&a.mode!=='guided'&&a.correct)
-    if(earnsFragment){
-      const fragmentReceipt='d669:fragment:'+question.id
-      if(!state.rewards.receipts[fragmentReceipt]){
-        state.rewards.receipts[fragmentReceipt]=true
-        state.rewards.fragments+=1
-      }
-    }
+    // The legacy fragment bridge awarded one fragment per five distinct correct items.
+    // Count only new eligible independent receipts; preserve imported balance and partial progress.
+    if(correct && mode !== 'guided' && assessmentEligible(question) && !state.rewards.receipts[receipt] && !study.attempts.slice(0,-1).some(a=>a.question===question.id&&a.mode!=='guided'&&a.correct)) awardStudyFragment(state,question.id)
     // Magic Vault crystals: daily goal of five answers, and mistake repair (never from guided mode). Both receipt-guarded.
     countDailyAnswer(state)
     if (correct && mode !== 'guided' && earlierMistake) repairCrystal(state, question.id)
