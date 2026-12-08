@@ -1,5 +1,10 @@
 # Aetheria | Moonlit Collegium — shared rebuild log
 
+## Exam simulator increment — 2026-12-07
+
+Based on OA integration a03d00f. Exam Day launches a new optional simulator draft inside existing d669StudyV1 session; selections, cursor, flags and optional deadline are persisted using existing CAS. Final submission requires all 50 valid choices and records final choices exactly once through existing academic/reward owner. Old study/test entry points and saved legacy sessions retain prior behavior. Timer is advisory with overtime, not an enforced cutoff. Existing Oracle/Grimoire locks reused; full cross-room examination integrity is not certified. Moon Scholar chamber collapsible below questions; no feedback until simulator submission. Four unit and two responsive browser tests added, not executed locally. Claude review and exact-head CI required before merge/release. No artwork, question bank, cloud, MTSS or economy rule changes.
+
+
 ## OA readiness increment — 2026-12-07
 
 Based on integrated Oracle/Grimoire main fb15b8f. Adds read-only verified 50-item assessment analysis, percentage-point comparison, new-to-recorded-rehearsal item results, latest errors with existing course explanations and linked topic names, validated independent repair priorities in existing Oracle. Four unit tests added. No timer, exam navigation or scoring changes yet. No storage, rewards, Guardian, bank or artwork changes. CI and Claude review required; production release of preceding integration not independently verified.
