@@ -238,7 +238,7 @@
           <a class="portal" href="#/archive">Export my progress</a>
           <div class="d669-controls">
             <button class="portal" onclick={() => panel = 'lesson'}>Return to lesson</button>
-            {#if !session.review}<button class="portal" disabled={busy} onclick={() => start(session!.mode, lastScope)}>Try again</button>{/if}
+            {#if session.exam}<a class="portal" href="#/trials">Review results in the Oracle and Exam Day</a>{:else if !session.review}<button class="portal" disabled={busy} onclick={() => start(session!.mode, lastScope)}>Try again</button>{/if}
           </div>
         {/if}
       </article>
