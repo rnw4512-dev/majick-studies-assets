@@ -13,12 +13,12 @@
    "format": "wgu-scenario",
    "prompt": "A second-grade teacher is unpacking the standard “Describe how characters in a story respond to major events and challenges.” Which learning target best captures both the skill and the content of this standard?",
    "options": [
-    "“I can explain how characters respond to major story events.”",
-    "“I can identify the main characters and describe where the story takes place.”",
-    "“I can retell the important events in the order they happen.”",
-    "“I can explain similarities and differences between characters in two stories.”"
+    "“I can explain how a character reacts to important events in the story.”",
+    "“I can name the main characters and identify where the story takes place.”",
+    "“I can retell the major story events in the order in which they happen.”",
+    "“I can compare characters from two different stories.”"
    ],
-   "answer": "“I can explain how characters respond to major story events.”",
+   "answer": "“I can explain how a character reacts to important events in the story.”",
    "correctIndex": 0,
    "why": "The target requires explaining a character’s response to major events. Retelling events in order, although useful for comprehension, does not explain the character’s response."
   },
@@ -97,12 +97,12 @@
    "format": "wgu-scenario",
    "prompt": "A weekly check shows that three students still confuse the vowel teams ai and ay, so the teacher reteaches the pattern to that small group before moving on. Which principle of structured literacy does this decision show most directly?",
    "options": [
-    "Diagnostic",
-    "Explicit",
-    "Systematic and cumulative",
-    "Multisensory"
+    "Diagnostic teaching",
+    "Explicit teaching",
+    "Cumulative sequencing",
+    "Multisensory teaching"
    ],
-   "answer": "Diagnostic",
+   "answer": "Diagnostic teaching",
    "correctIndex": 0,
    "why": "Diagnostic teaching uses ongoing assessment to decide what to teach next. The other principles describe how content is presented and sequenced, not how data changes the plan."
   },
@@ -181,12 +181,12 @@
    "format": "wgu-scenario",
    "prompt": "A teacher says the word “ship.” Students tap once for each sound and then write s-h-i-p under three sound boxes, placing sh in the first box. Which literacy pillar does the writing step address?",
    "options": [
-    "Phonics",
+    "Phonics instruction",
     "Phonemic awareness",
-    "Vocabulary",
-    "Fluency"
+    "Vocabulary instruction",
+    "Fluency practice"
    ],
-   "answer": "Phonics",
+   "answer": "Phonics instruction",
    "correctIndex": 0,
    "why": "Tapping sounds alone is phonemic awareness. Writing graphemes for each phoneme, including the digraph sh for one sound, connects sounds to letters, which is phonics (encoding)."
   },
@@ -223,10 +223,10 @@
    "format": "wgu-scenario",
    "prompt": "Which teacher prompt asks students to perform phoneme substitution rather than deletion, addition, or segmentation?",
    "options": [
-    "“Say plate slowly. Now repeat the word without the /l/ sound.”",
-    "“Say ate. Now add the /p/ sound at the beginning and say the new word.”",
+    "“Say plate. Repeat the word without the /l/ sound.”",
+    "“Say ate. Add /p/ at the beginning and say the new word.”",
     "“Say plate. Replace /t/ with /n/. Say the new word.”",
-    "“Say plate slowly. Separate its sounds and tell me how many you hear.”"
+    "“Say plate. Separate its sounds and tell me how many you hear.”"
    ],
    "answer": "“Say plate. Replace /t/ with /n/. Say the new word.”",
    "correctIndex": 2,
@@ -307,12 +307,12 @@
    "format": "wgu-scenario",
    "prompt": "A second grader reads a passage with 98% accuracy at a grade-appropriate rate, but in a flat voice that ignores punctuation and phrasing. Which component of fluency needs instruction?",
    "options": [
-    "Accuracy",
-    "Rate",
-    "Prosody",
-    "Automaticity"
+    "Word-reading accuracy",
+    "Reading rate",
+    "Expressive prosody",
+    "Word-reading automaticity"
    ],
-   "answer": "Prosody",
+   "answer": "Expressive prosody",
    "correctIndex": 2,
    "why": "Prosody is expression, intonation and phrasing. Accuracy and rate are already on target."
   },
@@ -370,12 +370,12 @@
    "format": "wgu-scenario",
    "prompt": "While reading, a student stops and says, “That doesn’t make sense—the character was angry a page ago,” and then rereads the previous page. Which comprehension strategy is the student using?",
    "options": [
-    "Summarizing important ideas",
-    "Monitoring comprehension",
-    "Visualizing details in a passage",
-    "Recognizing narrative text structure"
+    "Summarizing ideas",
+    "Monitoring and repairing comprehension",
+    "Visualizing passage details",
+    "Recognizing text structure"
    ],
-   "answer": "Monitoring comprehension",
+   "answer": "Monitoring and repairing comprehension",
    "correctIndex": 1,
    "why": "Comprehension monitoring is noticing when meaning breaks down and using a fix-up strategy such as rereading."
   },
@@ -454,10 +454,10 @@
    "format": "wgu-scenario",
    "prompt": "A principal must tell all families today about a schedule change for tomorrow and wants a record that families can check later. Which method is most effective and efficient?",
    "options": [
-    "A printed letter distributed in student backpacks during the following week’s regular mailing",
+    "A printed letter distributed in backpacks during the following week",
     "A school digital message sent today and posted on the school website",
-    "An oral announcement during morning meeting for students to communicate to families at dismissal",
-    "Individual phone calls from classroom teachers to every family explaining the schedule change"
+    "An announcement at morning meeting for students to relay at home",
+    "Individual phone calls from each teacher to every student’s family"
    ],
    "answer": "A school digital message sent today and posted on the school website",
    "correctIndex": 1,
@@ -667,9 +667,9 @@
     "Setting and its influence on events",
     "Narrative point of view",
     "Theme or central message",
-    "Character development"
+    "Character development across events"
    ],
-   "answer": "Character development",
+   "answer": "Character development across events",
    "correctIndex": 3,
    "why": "The question traces changes in a character and their causes, which is character development. Theme is a broader message inferred from the narrative."
   },
@@ -727,12 +727,12 @@
    "format": "wgu-scenario",
    "prompt": "A story is told by a narrator who is not a character and who reveals the thoughts and feelings of several characters. Which point of view is used?",
    "options": [
-    "First-person character narrator",
-    "Second-person narrative address",
-    "Third-person omniscient",
+    "First-person narrator",
+    "Second-person narrator",
+    "Third-person omniscient narrator",
     "Third-person limited narrator"
    ],
-   "answer": "Third-person omniscient",
+   "answer": "Third-person omniscient narrator",
    "correctIndex": 2,
    "why": "An outside narrator who knows several characters’ thoughts is omniscient. A limited narrator follows only one character’s thoughts."
   },
@@ -748,12 +748,12 @@
    "format": "wgu-scenario",
    "prompt": "Students reading a nonfiction book need to quickly find the page that explains photosynthesis. Which text feature should the teacher direct them to?",
    "options": [
-    "Glossary",
-    "Table of contents",
-    "Caption",
-    "Index"
+    "A glossary of terms",
+    "A table of contents",
+    "An illustration caption",
+    "An alphabetical index"
    ],
-   "answer": "Index",
+   "answer": "An alphabetical index",
    "correctIndex": 3,
    "why": "An index lists specific topics with page numbers. A glossary defines words, a table of contents lists chapters, and a caption explains an image."
   },
@@ -790,12 +790,12 @@
    "format": "wgu-scenario",
    "prompt": "A first grader writes KAM for came and BOT for boat, representing each sound with a letter but not yet using vowel patterns or silent letters. Which spelling stage does this suggest?",
    "options": [
-    "Precommunicative",
-    "Phonetic",
-    "Semiphonetic",
-    "Transitional"
+    "Precommunicative stage",
+    "Phonetic spelling stage",
+    "Semiphonetic stage",
+    "Transitional spelling stage"
    ],
-   "answer": "Phonetic",
+   "answer": "Phonetic spelling stage",
    "correctIndex": 1,
    "why": "Phonetic spellers represent every sound they hear with a letter. Transitional spellers begin using conventional vowel patterns and silent letters, such as CAME or BOTE."
   },
@@ -854,9 +854,9 @@
    "prompt": "Which task belongs in the editing stage rather than the revising stage?",
    "options": [
     "Correcting capitalization, punctuation and spelling",
-    "Adding a concluding paragraph that reinforces the writer’s central idea",
-    "Moving paragraphs to create a more logical sequence of supporting ideas",
-    "Adding specific examples that clarify and support the central idea"
+    "Adding a paragraph to strengthen the conclusion",
+    "Moving paragraphs to clarify the sequence of ideas",
+    "Adding examples to support the central idea"
    ],
    "answer": "Correcting capitalization, punctuation and spelling",
    "correctIndex": 0,
@@ -874,10 +874,10 @@
    "format": "wgu-scenario",
    "prompt": "A fifth grader’s opinion essay lists three facts about school uniforms but never states a position. What should the teacher help the student add first?",
    "options": [
-    "A title page with an illustration representing the topic of the essay",
+    "An illustrated title page introducing the topic",
     "A clear thesis stating the writer’s opinion",
-    "Transition words showing relationships between the three facts already presented",
-    "A list of the sources consulted while collecting information about uniforms"
+    "Transitions connecting the facts already given",
+    "A list of sources used in researching uniforms"
    ],
    "answer": "A clear thesis stating the writer’s opinion",
    "correctIndex": 1,
@@ -1021,12 +1021,12 @@
    "format": "wgu-scenario",
    "prompt": "A teacher wants a literacy center to promote purposeful reading and writing during a class study of neighborhood businesses. Which arrangement best supports that goal?",
    "options": [
-    "Display alphabet posters and have students name letters associated with businesses before free play.",
-    "Provide leveled stories about jobs and a worksheet for copying weekly spelling words.",
-    "Offer a listening station with recorded stories and picture-response cards for choice time.",
-    "Provide menus, maps and order forms for a pretend neighborhood shop."
+    "Display alphabet posters and practice letter names before free play.",
+    "Provide leveled stories about jobs and weekly spelling worksheets.",
+    "Offer recorded stories and picture responses during choice time.",
+    "Provide menus, maps and blank order forms for pretend shop activities."
    ],
-   "answer": "Provide menus, maps and order forms for a pretend neighborhood shop.",
+   "answer": "Provide menus, maps and blank order forms for pretend shop activities.",
    "correctIndex": 3,
    "why": "Authentic texts and writing tools make literacy functional within play; alphabet displays support print exposure but do not create a meaningful communication purpose."
   },
@@ -1147,12 +1147,12 @@
    "format": "wgu-scenario",
    "prompt": "A first grader accurately reads taught CVC words but reads unfamiliar words such as stop as sop and milk as mik. Oral segmentation of the same words is also incomplete. Which intervention best addresses the source of the errors?",
    "options": [
-    "Segment each cluster phoneme explicitly, map sounds to letters and blend.",
-    "Teach common consonant digraphs as single phonemes and practice reading words with those patterns.",
-    "Reread a familiar passage containing consonant clusters and measure changes in oral reading rate.",
-    "Teach initial and final letter identification and use sentence context to predict the remaining word."
+    "Explicitly segment every cluster phoneme, map each sound to its letter and blend the word.",
+    "Teach common consonant digraphs as single sounds and practice words with those patterns.",
+    "Reread a familiar cluster passage and measure oral reading rate.",
+    "Identify initial and final letters, then predict the word from sentence context."
    ],
-   "answer": "Segment each cluster phoneme explicitly, map sounds to letters and blend.",
+   "answer": "Explicitly segment every cluster phoneme, map each sound to its letter and blend the word.",
    "correctIndex": 0,
    "why": "The missing phonemes occur orally and in print, so both segmentation and mapping need instruction; digraphs represent a different sound-letter relationship."
   },
@@ -1231,12 +1231,12 @@
    "format": "wgu-scenario",
    "prompt": "Students can select the dictionary definition of reluctant but rarely use the word accurately in discussion or recognize it in a new story. Which next vocabulary activity best deepens their knowledge?",
    "options": [
-    "Copy the dictionary definition of reluctant and complete a definition-matching exercise with other vocabulary words.",
-    "Compare examples and nonexamples, then explain varied oral uses of reluctant.",
-    "Practice spelling reluctant from memory, mark its syllable boundaries and check the written word.",
-    "Reread a passage containing reluctant and record changes in correct words per minute."
+    "Copy the dictionary definition of reluctant and complete a definition-matching exercise.",
+    "Compare examples and nonexamples, then explain uses of reluctant in varied oral contexts.",
+    "Spell reluctant from memory and mark its syllable boundaries.",
+    "Reread a passage containing reluctant and record oral reading rate."
    ],
-   "answer": "Compare examples and nonexamples, then explain varied oral uses of reluctant.",
+   "answer": "Compare examples and nonexamples, then explain uses of reluctant in varied oral contexts.",
    "correctIndex": 1,
    "why": "Flexible contextual use and semantic distinctions deepen word knowledge; matching a definition measures recognition rather than productive understanding."
   },
@@ -1252,12 +1252,12 @@
    "format": "wgu-scenario",
    "prompt": "A class reads a passage about an unfamiliar ecosystem. Students decode its words accurately and recall isolated sentences but misunderstand how the organisms depend on one another. Which lesson should the teacher prioritize?",
    "options": [
-    "Use repeated oral readings of the ecosystem passage to increase reading rate and phrasing.",
-    "Review sound-spelling correspondences in the scientific terms and practice decoding those words.",
-    "Build ecosystem knowledge and model causal links across sentences.",
-    "Have students memorize the passage sentence by sentence and recite its information in the original order."
+    "Use repeated oral readings of the ecosystem passage to improve speed and phrasing.",
+    "Review sound-spelling correspondences in the unfamiliar scientific terms.",
+    "Build ecosystem background knowledge and model causal relationships across sentences.",
+    "Memorize the passage sentence by sentence and recite it in order."
    ],
-   "answer": "Build ecosystem knowledge and model causal links across sentences.",
+   "answer": "Build ecosystem background knowledge and model causal relationships across sentences.",
    "correctIndex": 2,
    "why": "The difficulty is integrating meaning and relevant knowledge, not recognizing words; faster reading alone would not supply the missing conceptual relationships."
   },
@@ -1378,12 +1378,12 @@
    "format": "wgu-scenario",
    "prompt": "During presentations, students give accurate explanations but classmates ask questions because the speakers use vague pronouns and omit referents. Which instructional change best addresses the communication problem?",
    "options": [
-    "Extend presentation time and have students include more factual details from their research notes.",
-    "Have students rehearse their written notes aloud and provide feedback on speaking rate and fluency.",
-    "Model clear referents and context; rehearse explanations with peer feedback.",
-    "Teach students to redesign presentation slides using consistent headings, images and readable text."
+    "Extend presentation time and have students include more research details.",
+    "Rehearse written notes aloud and give feedback on speaking rate.",
+    "Model naming referents and supplying context; rehearse explanations with peer feedback.",
+    "Redesign presentation slides with consistent headings, images and readable text."
    ],
-   "answer": "Model clear referents and context; rehearse explanations with peer feedback.",
+   "answer": "Model naming referents and supplying context; rehearse explanations with peer feedback.",
    "correctIndex": 2,
    "why": "The audience cannot resolve references, so explicit language and context are needed; longer presentations do not necessarily clarify ambiguous pronouns."
   },
@@ -1441,12 +1441,12 @@
    "format": "wgu-scenario",
    "prompt": "A multilingual student uses detailed explanations in a home language and understands a science demonstration but produces brief English responses. Which instructional approach best develops English oral language while preserving access to the content?",
    "options": [
-    "Provide simpler science activities with basic vocabulary until the student produces longer English responses.",
-    "Require students to write independent English definitions before participating in the oral science discussion.",
-    "Use visuals, modeled English structures, partner rehearsal and home-language planning.",
-    "Give corrective feedback on each grammatical error as the student explains the demonstration to the class."
+    "Provide simpler science activities until the student produces longer English responses.",
+    "Require written English definitions before the oral science discussion.",
+    "Use visuals, modeled English structures and partner rehearsal, allowing home-language planning.",
+    "Give grammatical feedback during each explanation of the demonstration to the class."
    ],
-   "answer": "Use visuals, modeled English structures, partner rehearsal and home-language planning.",
+   "answer": "Use visuals, modeled English structures and partner rehearsal, allowing home-language planning.",
    "correctIndex": 2,
    "why": "The evidence shows conceptual understanding and a language-production need; reducing content difficulty would underestimate knowledge rather than scaffold expression."
   },
@@ -1462,12 +1462,12 @@
    "format": "wgu-scenario",
    "prompt": "In a book discussion, students take turns but respond only to the teacher, repeating similar observations without examining disagreements. Which routine would most effectively strengthen collaborative discourse?",
    "options": [
-    "Allocate equal speaking time and ask each student to present a separate observation from the reading.",
-    "Have students paraphrase a peer’s claim, cite evidence and respond to it.",
-    "Collect individual written summaries of each student’s interpretation at the end of the discussion.",
-    "Pose additional teacher-led recall questions and provide immediate evaluation of each student’s response."
+    "Allocate equal speaking time for students to report individual observations.",
+    "Ask students to paraphrase a peer’s claim, cite evidence and respond directly to it.",
+    "Collect written summaries of each student’s interpretation after the discussion.",
+    "Ask teacher-led recall questions and evaluate each response immediately."
    ],
-   "answer": "Have students paraphrase a peer’s claim, cite evidence and respond to it.",
+   "answer": "Ask students to paraphrase a peer’s claim, cite evidence and respond directly to it.",
    "correctIndex": 1,
    "why": "The missing feature is interaction among ideas; equal speaking time alone does not require students to build on or challenge peers' reasoning."
   },
@@ -1567,10 +1567,10 @@
    "format": "wgu-scenario",
    "prompt": "During a partner conversation, a listener is unsure whether the speaker means the first experiment or the second one. Which response best demonstrates active listening?",
    "options": [
-    "Repeat the speaker’s words exactly and continue listening without resolving the reference to the experiment.",
+    "Repeat the speaker’s exact words without resolving the reference.",
     "Ask which experiment the speaker means and restate the clarified idea.",
-    "Share a personal observation about the experiment before clarifying which one the speaker means.",
-    "Record both experiment titles in notes and continue listening without checking the intended reference."
+    "Share a personal observation before clarifying the intended experiment.",
+    "Record both experiment titles and continue without checking the reference."
    ],
    "answer": "Ask which experiment the speaker means and restate the clarified idea.",
    "correctIndex": 1,
@@ -1630,12 +1630,12 @@
    "format": "wgu-scenario",
    "prompt": "A narrative opens with a child hiding a broken trophy, then returns to the previous afternoon to reveal how it broke. Students assume the opening happened before the accident. Which teaching strategy best clarifies the author's organization?",
    "options": [
-    "Draw a character map showing the relationships among the people involved in the accident.",
-    "Identify the setting in each scene and compare details describing the classroom and trophy.",
-    "Make timelines for the narration order and the chronological event order.",
-    "Summarize each paragraph in its published order and list the major events as they appear."
+    "Draw a character map of the people involved in the accident.",
+    "Identify each scene’s setting and compare its descriptive details.",
+    "Create separate timelines for the narration order and chronological event order.",
+    "Summarize each paragraph in its published order, listing major events."
    ],
-   "answer": "Make timelines for the narration order and the chronological event order.",
+   "answer": "Create separate timelines for the narration order and chronological event order.",
    "correctIndex": 2,
    "why": "A flashback separates narrative order from event chronology; paragraph summaries alone preserve the presentation order that caused confusion."
   },
@@ -1735,12 +1735,12 @@
    "format": "wgu-scenario",
    "prompt": "A poem describes a crowded market with rapid short lines and repeated action verbs, then uses longer quiet lines when the speaker reaches home. Which discussion prompt best connects poetic form to meaning?",
    "options": [
-    "How do the words at the ends of lines establish rhyme patterns across the market and home scenes?",
-    "How does the number of syllables in the shortest lines compare with the longest lines in the poem?",
-    "How do the descriptive images establish the market and home as two distinct physical settings?",
-    "How do line length and repeated verbs shape each scene’s pace and feeling?"
+    "How do the words at line endings create rhyme patterns in the two scenes?",
+    "How do the syllable counts of the shortest and longest lines compare?",
+    "How do the descriptive images establish the market and home settings?",
+    "How do changes in line length and repeated verbs shape each scene’s pace and feeling?"
    ],
-   "answer": "How do line length and repeated verbs shape each scene’s pace and feeling?",
+   "answer": "How do changes in line length and repeated verbs shape each scene’s pace and feeling?",
    "correctIndex": 3,
    "why": "The form changes alongside the scene's emotional pace; counting syllables may describe form but does not explain its effect."
   },
@@ -1819,12 +1819,12 @@
    "format": "wgu-scenario",
    "prompt": "A teacher presents an article describing how a desert fox and an arctic fox are alike and different in their adaptations. Which graphic organizer most directly represents the article's structure?",
    "options": [
-    "A Venn diagram with shared and distinct adaptations.",
-    "A two-column chart listing each fox's adaptations without marking shared features.",
-    "A concept web grouping adaptations by body structures and behaviors.",
-    "A flowchart tracing how one fox responds to seasonal changes."
+    "A Venn diagram separating each fox’s unique adaptations from shared ones.",
+    "A two-column chart listing adaptations without marking shared features.",
+    "A concept web grouping adaptations by body structure and behavior.",
+    "A flowchart tracing one fox’s responses to seasonal changes."
    ],
-   "answer": "A Venn diagram with shared and distinct adaptations.",
+   "answer": "A Venn diagram separating each fox’s unique adaptations from shared ones.",
    "correctIndex": 0,
    "why": "A Venn diagram explicitly represents similarities and differences; separate lists describe each fox but do not directly mark shared adaptations."
   },
@@ -1945,12 +1945,12 @@
    "format": "wgu-scenario",
    "prompt": "A student drafts an explanation of how a class garden grows but discovers that a claim about watering contradicts her observation notes. Which response best reflects an effective recursive writing process?",
    "options": [
-    "Complete the original draft as planned, then focus on punctuation and spelling in the editing stage.",
-    "Publish the explanation in its current form and ask classmates to comment on the presentation.",
-    "Expand the descriptive vocabulary in the draft without revisiting the claim that contradicts the observations.",
-    "Revisit the notes and revise the plan and draft to match the evidence."
+    "Complete the original draft, then correct punctuation and spelling during editing.",
+    "Publish the current explanation and ask classmates about its presentation.",
+    "Expand descriptive vocabulary without revisiting the contradictory claim.",
+    "Return to the observation notes and revise the plan and draft to match the evidence."
    ],
-   "answer": "Revisit the notes and revise the plan and draft to match the evidence.",
+   "answer": "Return to the observation notes and revise the plan and draft to match the evidence.",
    "correctIndex": 3,
    "why": "The contradiction calls for rethinking content and revising the draft; mechanical editing would leave the inaccurate claim intact."
   },
@@ -2071,12 +2071,12 @@
    "format": "wgu-scenario",
    "prompt": "A teacher asks students to write an explanation of how rainwater reaches a reservoir. Which writing feature most directly supports readers' understanding of the process?",
    "options": [
-    "Connect the stages with precise sequence and causal transitions.",
-    "Group details by the appearance and physical properties of water at different locations.",
-    "Compare the reservoir’s features with those of another local drinking-water source.",
-    "Arrange supporting facts according to their importance to community members and local officials."
+    "Use precise sequence and causal transitions to connect the stages of the process.",
+    "Group details by the appearance of water at different locations.",
+    "Compare the reservoir with another local source of drinking water.",
+    "Arrange the facts by importance to community members."
    ],
-   "answer": "Connect the stages with precise sequence and causal transitions.",
+   "answer": "Use precise sequence and causal transitions to connect the stages of the process.",
    "correctIndex": 0,
    "why": "Sequence and causal transitions make the process understandable; grouping by location might describe components but could obscure the order and causal links."
   },
