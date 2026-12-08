@@ -23,6 +23,20 @@ describe('WGU-format challenge items', () => {
     expect(new Set(prompts).size).toBe(prompts.length)
     expect(new Set(wguFormatQuestions.map(q => q.correctIndex)).size).toBe(4)
   })
+  it('does not signal the correct answer through option length', () => {
+    // Count ties conservatively; measure trimmed character lengths and average per-item ratios.
+    const metrics = wguFormatQuestions.map(q => {
+      const lengths = q.options.map(option => option.trim().length)
+      const correct = lengths[q.correctIndex!]
+      const distractors = lengths.filter((_, index) => index !== q.correctIndex)
+      const mean = distractors.reduce((sum, length) => sum + length, 0) / distractors.length
+      return { longest: correct >= Math.max(...distractors), ratio: correct / mean }
+    })
+    expect(metrics.filter(item => item.longest).length / metrics.length).toBeLessThanOrEqual(0.30)
+    const meanRatio = metrics.reduce((sum, item) => sum + item.ratio, 0) / metrics.length
+    expect(meanRatio).toBeGreaterThanOrEqual(0.9)
+    expect(meanRatio).toBeLessThanOrEqual(1.1)
+  })
   it('make up the Guardian Gauntlet pool, ordered from harder to hardest', () => {
     const pool = realmPool('guardian-gauntlet')
     expect(new Set(pool)).toEqual(new Set(wguFormatQuestions.map(q => q.id)))
