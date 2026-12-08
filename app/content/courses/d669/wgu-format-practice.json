@@ -36,8 +36,8 @@
    "options": [
     "Students mark facts in an article and sort them by the subtopics they support.",
     "Students explain how reasons and evidence support one of the author’s points.",
-    "Students identify the article’s main idea and summarize its supporting details.",
-    "Students state their own opinion about the topic and support it with reasons."
+    "Students identify the main idea and summarize its supporting details.",
+    "Students state their opinion about the topic and support it with reasons."
    ],
    "answer": "Students explain how reasons and evidence support one of the author’s points.",
    "correctIndex": 1,
@@ -55,10 +55,10 @@
    "format": "wgu-scenario",
    "prompt": "A kindergarten standard states that students will recognize and name all uppercase and lowercase letters. Which activity is both multisensory and directly aligned with this standard?",
    "options": [
-    "Students listen to an alphabet song and color pictures representing familiar words.",
-    "Students sort picture cards by initial sound and explain their sorting choices.",
+    "Students listen to an alphabet song and color pictures of familiar words.",
+    "Students sort picture cards by initial sound and explain their choices.",
     "Students trace a letter, say its name and locate the matching printed letter.",
-    "Students watch an animated letter video and draw a picture of their favorite scene."
+    "Students watch an animated letter video and draw a favorite scene."
    ],
    "answer": "Students trace a letter, say its name and locate the matching printed letter.",
    "correctIndex": 2,
@@ -118,10 +118,10 @@
    "format": "wgu-scenario",
    "prompt": "Fall universal screening shows that a second grader is well below benchmark in oral reading fluency even though core classroom instruction is strong. Within a multi-tiered system of supports (MTSS), what is the most appropriate next step?",
    "options": [
-    "Refer the student for a special education evaluation immediately after reviewing the screening results.",
+    "Refer the student immediately for a special education evaluation after screening.",
     "Add targeted small-group intervention to core instruction and monitor progress frequently.",
-    "Arrange reading instruction in a lower-grade classroom using that grade’s core curriculum.",
-    "Continue core instruction alone and review the student’s progress at the next universal screening."
+    "Arrange instruction in a lower-grade classroom using that grade’s core curriculum.",
+    "Continue core instruction alone and review progress at the next universal screening."
    ],
    "answer": "Add targeted small-group intervention to core instruction and monitor progress frequently.",
    "correctIndex": 1,
@@ -139,10 +139,10 @@
    "format": "wgu-scenario",
    "prompt": "A first-year teacher wants the classroom library to meet the “Inclusive” part of the RICH criteria. Which addition does the most to accomplish this?",
    "options": [
-    "Additional copies of popular series selected from the class’s recent reading-interest survey",
-    "Leveled readers sorted by difficulty, with labels students can use when selecting books",
+    "Extra copies of popular series selected through a class reading-interest survey",
+    "Leveled readers sorted by difficulty, with labels guiding students’ book selections",
     "Books reflecting students’ families and languages while introducing other perspectives",
-    "A reading-log display where students record completed books and personal reading milestones"
+    "A reading-log display recording completed books and personal reading milestones"
    ],
    "answer": "Books reflecting students’ families and languages while introducing other perspectives",
    "correctIndex": 2,
@@ -391,10 +391,10 @@
    "format": "wgu-scenario",
    "prompt": "Which teacher practice is most likely to build students’ intrinsic motivation to read?",
    "options": [
-    "Award a monthly prize for reading the most pages and announce each winner to the class.",
-    "Require nightly reading minutes and have students submit a completed weekly reading log.",
+    "Award a monthly prize for reading the most pages and announce the winner.",
+    "Require nightly reading minutes and have students submit a weekly reading log.",
     "Offer texts matching students’ interests and give specific feedback on reading goals.",
-    "Display students’ reading levels on a class chart and celebrate progress toward higher levels."
+    "Display students’ reading levels on a chart and celebrate progress toward higher levels."
    ],
    "answer": "Offer texts matching students’ interests and give specific feedback on reading goals.",
    "correctIndex": 2,
@@ -475,10 +475,10 @@
    "format": "wgu-scenario",
    "prompt": "Which feature most clearly distinguishes oral communication from print communication?",
    "options": [
-    "It preserves a permanent record of a message for an audience to review independently.",
-    "It can distribute a message to large audiences across considerable geographical distances.",
+    "It preserves a permanent record for an audience to review independently.",
+    "It distributes a message to large audiences across considerable distances.",
     "It permits immediate adjustment through tone, pauses and listener reactions.",
-    "It uses punctuation and visual text features to signal relationships and clarify meaning."
+    "It uses punctuation and visual text features to clarify relationships and meaning."
    ],
    "answer": "It permits immediate adjustment through tone, pauses and listener reactions.",
    "correctIndex": 2,
@@ -518,9 +518,9 @@
    "prompt": "During a small-group discussion, a teacher prompts, “Can you add on to what Maya said?” and “Do you agree or disagree, and why?” What is the primary purpose of these prompts?",
    "options": [
     "Build academic discourse through listening, responding to peers and justifying ideas.",
-    "Reduce the teacher’s speaking time so more students can complete their individual responses.",
-    "Assess oral reading fluency through the accuracy and expression of students’ spoken responses.",
-    "Encourage students to incorporate specialized Tier Three vocabulary when presenting their individual ideas."
+    "Reduce teacher talk so more students can complete individual responses.",
+    "Assess oral reading fluency through students’ accuracy and expression.",
+    "Encourage students to use specialized Tier Three vocabulary in their responses."
    ],
    "answer": "Build academic discourse through listening, responding to peers and justifying ideas.",
    "correctIndex": 0,
@@ -559,10 +559,10 @@
    "format": "wgu-scenario",
    "prompt": "A teacher audits the classroom library and finds that few books feature characters with disabilities or from the students’ home cultures. Why does closing this gap matter for literacy development?",
    "options": [
-    "It introduces social studies topics that can be discussed separately from literacy instruction.",
-    "It allows students to practice decoding with texts selected for familiar characters and settings.",
+    "It introduces social studies topics for discussion outside literacy instruction.",
+    "It offers decoding practice in texts with familiar characters and settings.",
     "It strengthens engagement and connections between texts and students’ own experiences.",
-    "It provides culturally relevant reading experiences that can take the place of explicit literacy skills instruction."
+    "It offers culturally relevant reading experiences that can replace explicit skills instruction."
    ],
    "answer": "It strengthens engagement and connections between texts and students’ own experiences.",
    "correctIndex": 2,
@@ -580,9 +580,9 @@
    "format": "wgu-scenario",
    "prompt": "How does frequent teacher read-aloud modeling most directly support students’ reading fluency?",
    "options": [
-    "It gives students access to text through listening instead of practicing independent decoding.",
-    "It helps students memorize the wording of a passage for later recitation to the teacher.",
-    "It increases the amount of text students encounter to improve their silent reading speed.",
+    "It gives students access to text through listening instead of independent decoding.",
+    "It helps students memorize the wording of a passage for later recitation.",
+    "It increases text exposure to improve students’ silent reading speed.",
     "It models appropriate phrasing, expression and pace for students to imitate."
    ],
    "answer": "It models appropriate phrasing, expression and pace for students to imitate.",
@@ -643,10 +643,10 @@
    "format": "wgu-scenario",
    "prompt": "An informational article explains that heavy rains made a river flood, which then damaged nearby farms. Which text structure, with which signal words, should the teacher highlight?",
    "options": [
-    "Compare and contrast, using similarly, in contrast and however to link different features",
-    "Problem and solution, using one answer is and a possible solution to identify responses",
+    "Compare and contrast, using similarly and however to link different features",
+    "Problem and solution, using one answer is to identify possible responses",
     "Cause and effect, using because, as a result and therefore to link events",
-    "Chronological sequence, using first, subsequently and finally to indicate the order of events"
+    "Chronological sequence, using first, next and finally to indicate event order"
    ],
    "answer": "Cause and effect, using because, as a result and therefore to link events",
    "correctIndex": 2,
@@ -770,9 +770,9 @@
    "prompt": "A text uses emotional language, states a clear claim, and ends with a call to action asking readers to sign a petition. What type of text is this, and what should students evaluate?",
    "options": [
     "Persuasive text; evaluate whether reasons and evidence support the claim.",
-    "Narrative text; analyze how the characters’ actions contribute to the climax and resolution.",
-    "Procedural text; determine whether the instructions contain all steps in the correct sequence.",
-    "Descriptive text; use the author’s sensory details to visualize the subject being described."
+    "Narrative text; analyze how characters’ actions contribute to the climax.",
+    "Procedural text; determine whether instructions include steps in the correct order.",
+    "Descriptive text; use sensory details to visualize the subject being described."
    ],
    "answer": "Persuasive text; evaluate whether reasons and evidence support the claim.",
    "correctIndex": 0,
@@ -895,10 +895,10 @@
    "format": "wgu-scenario",
    "prompt": "While planning an argument, a student finds a credible source that contradicts her claim. What is the strongest next step?",
    "options": [
-    "Omit the contradictory source and select credible sources that support the original position.",
+    "Omit the contradictory source and select credible sources supporting the position.",
     "Select a related topic and gather evidence for a different argument.",
     "Acknowledge the counterclaim and address it with reasons and evidence.",
-    "Replace the conflicting evidence with an emotional appeal to the intended audience."
+    "Replace the conflicting evidence with an emotional appeal to the audience."
    ],
    "answer": "Acknowledge the counterclaim and address it with reasons and evidence.",
    "correctIndex": 2,
@@ -938,9 +938,9 @@
    "prompt": "A student is writing an informational piece about volcanoes. Which organization best fits this genre?",
    "options": [
     "Headings for formation, eruptions and safety, with supporting facts",
-    "A first-person story about a character facing a volcanic eruption and resolving a problem",
-    "Rhyming stanzas using sensory imagery to describe a volcanic eruption",
-    "A paragraph stating the writer’s opinion about volcanoes and supporting it with reasons"
+    "A first-person story about a character confronting a volcanic eruption",
+    "Rhyming stanzas using imagery to describe a volcanic eruption",
+    "A paragraph stating and supporting the writer’s opinions about volcanoes"
    ],
    "answer": "Headings for formation, eruptions and safety, with supporting facts",
    "correctIndex": 0,
@@ -1084,9 +1084,9 @@
    "format": "wgu-scenario",
    "prompt": "A school selects a supplemental literacy resource for a class whose core curriculum already teaches phonics systematically. Which resource criterion should the team prioritize?",
    "options": [
-    "Explicit phonics materials using a different instructional sequence from the core curriculum",
-    "Broad comprehension materials organized by topics selected from students’ reading interests",
-    "Independent-reading materials matched to each student’s general instructional reading level",
+    "Explicit phonics materials following a different sequence from the core curriculum",
+    "Broad comprehension materials organized around students’ reading interests",
+    "Independent-reading materials matched to students’ general instructional reading levels",
     "Explicit materials addressing assessed skill gaps and aligned with the core sequence"
    ],
    "answer": "Explicit materials addressing assessed skill gaps and aligned with the core sequence",
@@ -1105,9 +1105,9 @@
    "format": "wgu-scenario",
    "prompt": "A grade-level team notices that its spring plan includes several weeks of character description but no instruction on comparing characters, although both appear in the grade-level standards. Which planning action best ensures coverage?",
    "options": [
-    "Maintain the pacing plan and provide character comparison activities as optional enrichment after regular lessons.",
-    "Replace the remaining character-description lessons with worksheets on comparing characters.",
-    "Use end-of-year assessment results to determine which comparison skills need instruction next year.",
+    "Keep the pacing plan and offer comparison activities as optional enrichment after lessons.",
+    "Replace remaining character-description lessons with worksheets on comparing characters.",
+    "Use end-of-year assessment results to identify comparison skills for next year.",
     "Map both standards to instructional and assessment dates, adding explicit comparison tasks."
    ],
    "answer": "Map both standards to instructional and assessment dates, adding explicit comparison tasks.",
@@ -1168,9 +1168,9 @@
    "format": "wgu-scenario",
    "prompt": "A teacher presents cake, bike and hope. A student reads the first two correctly but pronounces hope with a short vowel, and also reads unfamiliar silent-e words inconsistently. Which response best promotes generalization?",
    "options": [
-    "Have the student memorize the three original words and assess their recognition from a shuffled list.",
-    "Teach common vowel-team patterns and compare the vowel spellings in a new set of words.",
-    "Practice reading a picture-supported passage containing familiar silent-e words and monitor fluency.",
+    "Memorize the three original words and assess recognition from a shuffled list.",
+    "Teach common vowel-team patterns and compare spellings in a new set of words.",
+    "Practice a picture-supported passage containing familiar silent-e words and monitor fluency.",
     "Contrast CVC and CVCe pairs, model vowel changes and practice unfamiliar pairs."
    ],
    "answer": "Contrast CVC and CVCe pairs, model vowel changes and practice unfamiliar pairs.",
@@ -1399,10 +1399,10 @@
    "format": "wgu-scenario",
    "prompt": "Students write instructions for a science activity. Partners who hear the writers explain the directions can complete the task, but partners who receive only the written directions cannot. Which revision lesson is most appropriate?",
    "options": [
-    "Teach writers to improve their spoken explanations while demonstrating the activity to another group.",
-    "Have writers proofread spelling and handwriting before sharing their directions with another partner.",
+    "Teach writers to improve spoken explanations while demonstrating the activity to partners.",
+    "Have writers proofread spelling and handwriting before sharing the written directions.",
     "Specify materials and sequence in writing, then test the directions with a new reader.",
-    "Ask writers to add illustrations of the activity without checking for missing procedural steps."
+    "Add illustrations of the activity without checking for missing procedural steps."
    ],
    "answer": "Specify materials and sequence in writing, then test the directions with a new reader.",
    "correctIndex": 2,
@@ -1420,9 +1420,9 @@
    "format": "wgu-scenario",
    "prompt": "A class creates a shared digital research document. The teacher notices that students replace classmates' text without discussion and cannot identify who contributed evidence. Which digital communication routine best addresses both problems?",
    "options": [
-    "Assign separate presentation slides and combine each student’s work into a single class presentation.",
-    "Require printed drafts for teacher review before allowing students to format their digital contributions.",
-    "Allow independent editing and assess the visual consistency of the completed shared research document.",
+    "Assign separate slides and combine each student’s work into a class presentation.",
+    "Require printed drafts for review before students format their digital contributions.",
+    "Allow independent editing and assess visual consistency of the completed document.",
     "Use attributed comments, revision protocols and version history during shared drafting."
    ],
    "answer": "Use attributed comments, revision protocols and version history during shared drafting.",
@@ -1589,9 +1589,9 @@
    "prompt": "Students read a museum placard explaining an artifact's origin and a museum brochure urging visitors to donate. Both contain accurate historical facts. Which comparison best helps students distinguish the texts' primary purposes?",
    "options": [
     "Compare how the placard informs while the brochure uses facts to encourage action.",
-    "Count historical dates in both texts and classify the one with more dates as informational.",
-    "Examine the headings and visual organization of both texts and classify them by their layouts.",
-    "Compare the texts’ sentence lengths and identify the one with shorter sentences as persuasive."
+    "Count historical dates and classify the text with more dates as informational.",
+    "Examine headings in both texts and classify them according to their layout.",
+    "Compare sentence lengths and classify the text with shorter sentences as persuasive."
    ],
    "answer": "Compare how the placard informs while the brochure uses facts to encourage action.",
    "correctIndex": 0,
@@ -1609,9 +1609,9 @@
    "format": "wgu-scenario",
    "prompt": "In a story, a girl refuses help repairing a kite, loses the kite in a tree, then accepts her brother's assistance and succeeds. Students say the theme is kites. Which instructional response best advances their interpretation?",
    "options": [
-    "List the objects mentioned in the narrative and discuss which object appears most often.",
-    "Retell the major events chronologically, focusing on the actions that move the story forward.",
-    "Identify the story’s setting and explain how the weather affects the kite’s movement.",
+    "List objects in the narrative and identify which object appears most often.",
+    "Retell the events chronologically, focusing on actions that move the story forward.",
+    "Identify the setting and explain how the weather affects the kite’s movement.",
     "Trace the girl’s choices and consequences to infer a message about accepting help."
    ],
    "answer": "Trace the girl’s choices and consequences to infer a message about accepting help.",
@@ -1715,9 +1715,9 @@
    "prompt": "A nonfiction book includes a map of bird migration routes and a paragraph describing why birds migrate. Students can explain the paragraph but overlook that one route crosses a large body of water. Which task best integrates the text features?",
    "options": [
     "Combine map legend, route and paragraph evidence to explain a migration challenge.",
-    "Copy the map title and identify the continents crossed by each of the displayed migration routes.",
-    "Retell the paragraph’s reasons for bird migration and identify its key supporting sentences.",
-    "Define migration using a classroom dictionary and write sentences about migration in other contexts."
+    "Copy the map title and identify continents crossed by the displayed migration routes.",
+    "Retell the paragraph’s migration reasons and identify its supporting sentences.",
+    "Define migration using a dictionary and use the word in other contexts."
    ],
    "answer": "Combine map legend, route and paragraph evidence to explain a migration challenge.",
    "correctIndex": 0,
@@ -1861,10 +1861,10 @@
    "format": "wgu-scenario",
    "prompt": "A class reads a newspaper review that describes a new children's play, evaluates the acting and recommends whether families should attend. Which reading focus best matches the text type?",
    "options": [
-    "Identify the sequence of tasks needed to prepare the play and organize them chronologically.",
+    "Identify the sequence of tasks needed to stage the play and organize them chronologically.",
     "Identify the reviewer’s criteria and evidence supporting the recommendation.",
-    "Trace the fictional characters’ conflicts and explain how the play brings those conflicts to resolution.",
-    "Locate theater vocabulary in a reference source and identify definitions relevant to the performance."
+    "Trace the characters’ conflicts and explain how the play resolves them.",
+    "Locate theater terms in a reference source and identify relevant definitions."
    ],
    "answer": "Identify the reviewer’s criteria and evidence supporting the recommendation.",
    "correctIndex": 1,
@@ -1903,10 +1903,10 @@
    "format": "wgu-scenario",
    "prompt": "A kindergarten teacher observes that a child writes M for moon, S for sun and D for dog, while explaining each intended word orally. Which next instructional step best fits the child's spelling evidence?",
    "options": [
-    "Assign whole-word memorization using a weekly list of common words and practice recalling their spellings.",
-    "Introduce silent-e and vowel-team spelling conventions using word lists before revisiting simple words.",
+    "Assign whole-word memorization using a weekly list and practice recalling the spellings.",
+    "Introduce silent-e and vowel-team conventions before revisiting simple words.",
     "Model stretching words to hear additional phonemes and map each to a known letter.",
-    "Provide copying practice with model words, focusing on letter formation, size and spacing."
+    "Provide copying practice with model words, focusing on letter formation and spacing."
    ],
    "answer": "Model stretching words to hear additional phonemes and map each to a known letter.",
    "correctIndex": 2,
@@ -1987,10 +1987,10 @@
    "format": "wgu-scenario",
    "prompt": "A third grader's narrative includes an engaging problem and several actions but abruptly ends before readers learn whether the problem is resolved. Which revision prompt is most appropriate?",
    "options": [
-    "Develop the opening setting with sensory details that help readers visualize where the first action occurs.",
+    "Develop the opening setting with details helping readers visualize the first action.",
     "Show how the character’s final choice affects the problem and what happens afterward.",
-    "Add dialogue to the opening scene to establish the characters’ relationships before the problem begins.",
-    "Correct shifts in verb tense and revise punctuation in the narrative’s existing final sentences."
+    "Add dialogue to the opening scene to establish relationships before the problem begins.",
+    "Correct shifts in verb tense and revise punctuation in the existing final sentences."
    ],
    "answer": "Show how the character’s final choice affects the problem and what happens afterward.",
    "correctIndex": 1,
@@ -2050,10 +2050,10 @@
    "format": "wgu-scenario",
    "prompt": "A student writes that the class should adopt a reading buddy program and supports the claim with reasons. Which feedback most directly strengthens the conclusion of this opinion piece?",
    "options": [
-    "Introduce an additional reason for the program without explaining its connection to the stated position.",
-    "Repeat the body’s supporting reasons in the same wording as an extended concluding list.",
+    "Introduce a new reason without explaining its connection to the position.",
+    "Repeat the body’s supporting reasons using the same wording in a concluding list.",
     "Restate the position in fresh language and connect it to the strongest reason.",
-    "Close with a general statement about the value of reading without returning to the proposed program."
+    "Close with a general statement about reading without returning to the proposed program."
    ],
    "answer": "Restate the position in fresh language and connect it to the strongest reason.",
    "correctIndex": 2,
