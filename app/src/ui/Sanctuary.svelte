@@ -83,7 +83,7 @@
  {:else}<p>No Guardians in this workspace yet. <a href="#/archive">Bring over your old-app progress in Scholar’s Archive.</a></p>{/if}
  <h2>Celestial incubator</h2>
  {#if hatched}<HatchReveal type={hatched.type} pet={hatched.pet} onClose={()=>hatched=undefined} onRevealed={()=>emitRoomReaction('hatch','sanctuary')}/>{/if}
- <p>Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
+ <p>Earn one egg fragment for each newly correct eligible independent question. Exam fragments arrive after final submission. Guided answers and previously rewarded questions do not grant duplicates. Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
  {#each Object.entries(workspace.state.eggs) as [id,value] (id)}
  {@const egg=object(value)}
  <article class="egg-record"><EggArt type={resolveGuardianType(egg)} progress={Math.min(1,Math.max(0,Number(egg.progress??0)/Math.max(1,Number(egg.goal??1))))} focused={eggFocus===id} ready={eggReady(value)}/>{#if !resolveGuardianType(egg)}<small>Unknown egg type — original egg retained.</small>{/if}<h3>{String(egg.type??'Guardian')} egg</h3><p>{Number(egg.progress??0)} / {Number(egg.goal??0)} moonlight</p><progress max={Math.max(1,Number(egg.goal??1))} value={Number(egg.progress??0)}></progress><button class="portal" disabled={busy} aria-pressed={eggFocus===id} onclick={()=>change(s=>selectEgg(s,id))}>{eggFocus===id?'Focused egg':'Focus this egg'}</button>{#if eggReady(value)}<button class="portal" disabled={busy} onclick={()=>reveal(id)}>Reveal Guardian</button>{/if}</article>
