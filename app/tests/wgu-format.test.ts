@@ -6,8 +6,8 @@ import { grantSeal } from '../src/core/games/rewards'
 import { newWorkspace } from '../src/core/workspace'
 
 describe('WGU-format challenge items', () => {
-  it('are 45 well-formed, original, single-best-answer items across all five sections', () => {
-    expect(wguFormatQuestions).toHaveLength(45)
+  it('are 100 well-formed, original, single-best-answer items across all five sections', () => {
+    expect(wguFormatQuestions).toHaveLength(100)
     for (const q of wguFormatQuestions) {
       expect(assessmentEligible(q), q.id).toBe(true)
       expect(q.options).toHaveLength(4)
@@ -18,7 +18,7 @@ describe('WGU-format challenge items', () => {
       expect(q.options.some(o => /all of the above|none of the above/i.test(o))).toBe(false)
       expect(sections[Number(q.section.slice(-1)) - 1].lessons.some(l => belongsToLesson(q, l)), q.id).toBe(true)
     }
-    for (const s of [1, 2, 3, 4, 5]) expect(wguFormatQuestions.filter(q => q.section === 'Section ' + s).length).toBeGreaterThanOrEqual(8)
+    for (const s of [1, 2, 3, 4, 5]) expect(wguFormatQuestions.filter(q => q.section === 'Section ' + s).length).toBeGreaterThanOrEqual([16, 25, 18, 23, 18][s - 1])
     const prompts = questions.map(q => q.prompt.trim().toLowerCase())
     expect(new Set(prompts).size).toBe(prompts.length)
     expect(new Set(wguFormatQuestions.map(q => q.correctIndex)).size).toBe(4)
