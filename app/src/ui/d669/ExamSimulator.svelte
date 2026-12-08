@@ -1,0 +1,29 @@
+<script lang="ts">
+ import {onMount,tick} from 'svelte'
+ import {examQuestion,type Study} from '../../core/d669-study'
+ import ExamChamber from './ExamChamber.svelte'
+ let {study,busy,onChoose,onMove,onFlag,onFinish}:{study:Study;busy:boolean;onChoose:(choice:string)=>void;onMove:(index:number)=>void;onFlag:()=>void;onFinish:()=>void}=$props()
+ let draft=$derived(study.session!.exam!)
+ let question=$derived(examQuestion(study))
+ let answered=$derived(draft.answers.filter(Boolean).length)
+ let review=$state(false),now=$state(Date.now()),heading=$state<HTMLElement>()
+ let remaining=$derived(draft.deadline===null?null:Math.max(0,Math.ceil((draft.deadline-now)/1000)))
+ onMount(()=>{const timer=setInterval(()=>now=Date.now(),1000);return()=>clearInterval(timer)})
+ async function move(i:number){review=false;onMove(i);await tick();heading?.focus()}
+</script>
+<section class="simulator d669-glass" aria-label="Independent exam simulator">
+ <ExamChamber {study}/>
+ <h3 tabindex="-1" bind:this={heading}>Question {draft.cursor+1} of 50</h3>
+ <div class="status"><span>{answered}/50 answered · {draft.flags.length} flagged</span>{#if remaining!==null}<span aria-label="Time remaining">{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,'0')}</span>{:else}<span>Untimed rehearsal</span>{/if}</div>
+ {#if remaining===0}<p role="status">Practice time elapsed. You may finish in overtime; no answers or progress are discarded.</p>{/if}
+ {#if !review && question}
+ <article class="d669-paper"><h3>{question.prompt}</h3><div class="d669-answers">{#each question.options as option}<button class="portal" aria-pressed={draft.answers[draft.cursor]===option} disabled={busy} onclick={()=>onChoose(option)}>{option}</button>{/each}</div></article>
+ <div class="controls"><button class="portal" disabled={busy||draft.cursor===0} onclick={()=>move(draft.cursor-1)}>Previous question</button><button class="portal" disabled={busy} aria-pressed={draft.flags.includes(draft.cursor)} onclick={onFlag}>{draft.flags.includes(draft.cursor)?'Remove flag':'Flag for review'}</button><button class="portal" disabled={busy||draft.cursor===49} onclick={()=>move(draft.cursor+1)}>Next question</button></div>
+ {/if}
+ <button class="portal" disabled={busy} onclick={()=>review=!review}>{review?'Return to question':'Review exam'}</button>
+ {#if review}<div class="review"><h4>Review before submission</h4><p>{50-answered} unanswered · {draft.flags.length} flagged. Select any question to revisit it.</p><div class="numbers">{#each draft.answers as answer,i}<button class="portal" disabled={busy} aria-label={'Question '+(i+1)+(answer?', answered':', unanswered')+(draft.flags.includes(i)?', flagged':'')} onclick={()=>move(i)}>{i+1}{answer?' ✓':' —'}{draft.flags.includes(i)?' ⚑':''}</button>{/each}</div><button class="portal" disabled={busy||answered!==50} onclick={onFinish}>Submit final exam</button><p>All 50 answers are required. Your final selections are scored once, after submission.</p></div>{/if}
+ <p role="status">{busy?'Saving checkpoint…':'Answers and flags saved on this device.'}</p>
+</section>
+<style>
+.simulator{display:grid;gap:.7rem;min-width:0;color:#fff0dc}.simulator h3{margin:.15rem 0}.status,.controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}.simulator .portal{min-height:44px;white-space:normal;max-width:100%}.simulator [aria-pressed=true]{outline:3px solid #dfb86b;outline-offset:2px}.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:.35rem}.review{display:grid;gap:.5rem}.simulator .d669-paper{min-width:0}.simulator .d669-answers button[aria-pressed=true]{background:#e5d4f7;color:#271838}
+</style>

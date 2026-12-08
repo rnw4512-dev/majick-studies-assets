@@ -8,7 +8,8 @@ import { countDailyAnswer, repairCrystal } from './treasury'
 
 export type StudyMode = 'guided' | 'independent' | 'test'
 type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode; at?:string }
-type StudySession = { mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
+export type ExamDraft = {cursor:number;answers:string[];flags:number[];startedAt:number;deadline:number|null}
+type StudySession = { exam?:ExamDraft; mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
 export type AssessmentResult = { ids: string[]; choices: string[]; score: number; sectionScores: { correct: number; total: number }[] }
 export type Study = { story?: StoryState; oracle?: OracleState; assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
 const key = 'd669StudyV1'
@@ -44,7 +45,7 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
   updateStudy(state, study => {
     const session = study.session
     const question = session && studyQuestion(session)
-    if (!session || !question || session.choices.length !== session.index || !question.options.includes(choice)) return
+    if (!session || session.exam || !question || session.choices.length !== session.index || !question.options.includes(choice)) return
     session.choices.push(choice)
     recordStudyAnswer(state,study,question,choice,session.mode)
   })
@@ -77,7 +78,7 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
 }
 export function advanceStudy(study: Study) {
   const session = study.session
-  if (session && session.index < session.ids.length && session.choices.length === session.index + 1) {
+  if (session && !session.exam && session.index < session.ids.length && session.choices.length === session.index + 1) {
     session.index++
     if(session.mode==='test' && session.index===session.ids.length) {
       const sectionScores=sections.map((_,i)=>({total:session.ids.filter(id=>byId.get(id)?.section==='Section '+(i+1)).length,correct:session.ids.filter((id,j)=>byId.get(id)?.section==='Section '+(i+1)&&byId.get(id)?.answer===session.choices[j]).length}))
@@ -113,3 +114,33 @@ export function masterySummary(study: Study, section: number) {
 // A 50-question practice exam that has started but not been submitted. While true, nothing may reveal answers
 // (Oracle error reviews, Grimoire cards or study sheets), so the rehearsal stays independent.
 export const examInProgress=(study:Study)=>study.session?.mode==='test'&&study.session.index<study.session.ids.length
+
+ // New simulator drafts never generate academic evidence until atomic final submission.
+ export function startExam(study:Study,bank:D669Question[],minutes:number,now=Date.now()){
+  if(study.session&&study.session.index<study.session.ids.length)throw Error('Resume the existing session first.')
+  if(![0,30,60,90,120].includes(minutes)||!Number.isFinite(now)||bank.length!==50||new Set(bank.map(q=>q.id)).size!==50||bank.some(q=>!byId.has(q.id)||!assessmentEligible(byId.get(q.id)!)))throw Error('Invalid examination setup')
+  startStudy(study,'test',bank)
+  study.session!.exam={cursor:0,answers:Array<string>(50).fill(''),flags:[],startedAt:now,deadline:minutes?now+minutes*60000:null}
+ }
+ function activeExam(study:Study){
+  const s=study.session
+  if(!s?.exam||s.mode!=='test'||s.index!==0||s.choices.length!==0||s.ids.length!==50)throw Error('No active simulator')
+  return {s,d:s.exam}
+ }
+ export function examMove(study:Study,index:number){const {s,d}=activeExam(study);if(!Number.isInteger(index)||index<0||index>=s.ids.length)throw Error('Invalid question');d.cursor=index}
+ export function examChoose(study:Study,choice:string){const {s,d}=activeExam(study);if(!byId.get(s.ids[d.cursor])?.options.includes(choice))throw Error('Invalid choice');d.answers[d.cursor]=choice}
+ export function examFlag(study:Study){const {d}=activeExam(study);d.flags=d.flags.includes(d.cursor)?d.flags.filter(i=>i!==d.cursor):[...d.flags,d.cursor].sort((a,b)=>a-b)}
+ export function examQuestion(study:Study){const s=study.session;return s?.exam?byId.get(s.ids[s.exam.cursor]):undefined}
+ export function finishExam(state:WorkspaceState){
+  updateStudy(state,study=>{
+   const {s,d}=activeExam(study)
+   if(d.answers.length!==50||new Set(s.ids).size!==50||s.ids.some((id,i)=>!byId.get(id)||!assessmentEligible(byId.get(id)!)||!byId.get(id)!.options.includes(d.answers[i])))throw Error('Answer all 50 questions before submitting.')
+   const answers=[...d.answers]
+   // Only the final choices enter the existing attempt/reward ledger, exactly once.
+   s.choices=answers
+   for(let i=0;i<s.ids.length;i++)recordStudyAnswer(state,study,byId.get(s.ids[i])!,answers[i],'test')
+   s.index=s.ids.length
+   const sectionScores=sections.map((_,i)=>({total:s.ids.filter(id=>byId.get(id)?.section==='Section '+(i+1)).length,correct:s.ids.filter((id,j)=>byId.get(id)?.section==='Section '+(i+1)&&byId.get(id)?.answer===answers[j]).length}))
+   ;(study.assessments??=[]).push({ids:[...s.ids],choices:answers,score:studyScore(s),sectionScores})
+  })
+ }
