@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { LOCAL_DB } from './core/local-workspace'
+  import RewardLedger from './ui/magic/RewardLedger.svelte'
   import { onMount, tick, untrack } from 'svelte'
   import Sanctuary from './ui/Sanctuary.svelte'
   import SchoolAudio from './ui/magic/SchoolAudio.svelte'
@@ -78,6 +80,8 @@
       studyError = 'Could not open your new study workspace. Check that browser storage is available, then retry.'
     }
   }
+  // Home shows Bramble's Reward Ledger only for an existing save: a first visit never creates browser storage.
+  $effect(() => { if (current === 'home' && !workspace) untrack(() => void (async () => { try { const names = (await indexedDB.databases?.())?.map(d => d.name) ?? []; if (names.includes(LOCAL_DB) && current === 'home') await openStudyWorkspace() } catch { /* no ledger without a readable save */ } })()) })
   $effect(() => { if (studying || archive || (current === 'sanctuary' || current === 'observatory' || current === 'games' || current === 'trials' || current === 'atelier' || current === 'journal')) untrack(() => void openStudyWorkspace()) })
   let room = $derived(rooms.find(item => item.id === current) ?? rooms[0])
   onMount(() => {
@@ -148,6 +152,7 @@
         {#if storyView}
           {#if workspace && studyStore}<WhisperingLibrary {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Whispering Library…</p>{/if}
         {:else if current === 'home'}
+          {#if workspace}<RewardLedger state={workspace.state}/>{/if}
           <section class="welcome-copy" aria-label="Welcome to Aetheria">
             <p>Bring over your old-app progress in Scholar’s Archive, or begin studying here. Your original application remains untouched.</p>
             <a class="portal" href={roomLink('learn')}>Explore Learning Lab <PortalArrow/></a>

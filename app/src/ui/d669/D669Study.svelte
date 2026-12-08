@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RewardLedger from '../magic/RewardLedger.svelte'
   import { activeGuardian, guardianView, focusEgg, object } from '../../core/sanctuary'
   import ExamSimulator from './ExamSimulator.svelte'
   import { examMove,examChoose,examFlag,finishExam,examInProgress } from '../../core/d669-study'
@@ -228,6 +229,7 @@
                   {#if chosen !== question.answer}<p>Your answer: {chosen}</p><p>The correct answer is <strong>{question.answer}</strong></p>{/if}
                   {#if session.mode === 'guided'}<p class="scholar-explains" data-testid="scholar-explains"><span class="scholar-face" aria-hidden="true" style:background-image={'url('+import.meta.env.BASE_URL+'assets/scenes/cast/characters/star-scholar.webp)'}></span><span><strong>The Star Scholar explains:</strong> <span>{question.why}</span></span></p>{:else}<p><strong>Why:</strong> <span>{question.why}</span></p>{/if}
                   {#if rewardNotice}<p class="earned-reward" role="status"><img alt="" src={import.meta.env.BASE_URL+'assets/immersion/licensed/gems/emerald.webp'}/>{rewardNotice}</p>{/if}
+                  {#if session.mode !== 'guided'}<RewardLedger state={workspace.state} compact/>{/if}
                   {#if growthNotice.length}<div class="guardian-growth" role="status">{#each growthNotice as message}<p>{message}</p>{/each}<a href="#/sanctuary">Visit Sanctuary</a></div>{/if}
                   {#if question.source}<small>{question.source}</small>{/if}
                 </div>
