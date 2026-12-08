@@ -1,5 +1,10 @@
 # Aetheria | Moonlit Collegium — shared rebuild log
 
+## Legacy reward restoration candidate
+
+PR #357: restore five newly correct independent questions per fragment, 10 fragments per conjured egg, legacy 28 moonlight goal and unowned-species preference. Add guaranteed chest per ten new correct items (not strict streak), first 80% submitted exam chest, deterministic eligible answer loot and repair ingredient rewards through current treasury and vault. No retroactive grants. Reuse existing stage walk/play/sleep art in mapped full-roster room. Furniture interactions, all-species motion coverage and game completion fragment bonuses remain incomplete. Main option alias compatibility retained in study code. Exact head review, conflict reconciliation, CI and production verification required before deployment.
+
+
 ## Exam simulator increment — 2026-12-07
 
 Based on OA integration a03d00f. Exam Day launches a new optional simulator draft inside existing d669StudyV1 session; selections, cursor, flags and optional deadline are persisted using existing CAS. Final submission requires all 50 valid choices and records final choices exactly once through existing academic/reward owner. Old study/test entry points and saved legacy sessions retain prior behavior. Timer is advisory with overtime, not an enforced cutoff. Existing Oracle/Grimoire locks reused; full cross-room examination integrity is not certified. Moon Scholar chamber collapsible below questions; no feedback until simulator submission. Four unit and two responsive browser tests added, not executed locally. Claude review and exact-head CI required before merge/release. No artwork, question bank, cloud, MTSS or economy rule changes.

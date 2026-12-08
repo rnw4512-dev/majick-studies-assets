@@ -3,7 +3,7 @@
   import Sanctuary from './ui/Sanctuary.svelte'
   import SchoolAudio from './ui/magic/SchoolAudio.svelte'
   import { committedReactions, emitRoomReaction, type RoomReaction, ReactionQueue } from './ui/magic/room-reactions'
-  import {gameGuardian} from './core/games/guardian'
+  import {guardianView} from './core/sanctuary'
   import RoomScene from './ui/magic/RoomScene.svelte'
   import { installMagic } from './ui/magic/interaction'
   import { rooms, roomFromHash, roomLink, type RoomId } from './core/router'
@@ -139,7 +139,7 @@
       {:else}
         {#if storyView}<header class="room-heading utility-heading story-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>The Whispering Library</h1></header>
         {:else}<section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
-          <RoomScene room={current} portrait={true} guardian={current==='sanctuary'&&workspace?gameGuardian(workspace.state):undefined} reaction={roomReaction?.room===current?roomReaction:undefined}/>
+          <RoomScene room={current} portrait={true} guardians={current==='sanctuary'&&workspace?Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)):[]} reaction={roomReaction?.room===current?roomReaction:undefined}/>
           <header class="scene-plaque">
             <h1 id="main-heading" tabindex="-1" bind:this={heading}>{room.name}</h1>
             {#if current === 'home'}<p>Welcome home, Scholar. Your lessons await.</p>{/if}

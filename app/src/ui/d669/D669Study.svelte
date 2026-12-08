@@ -97,12 +97,15 @@
     const correct = question?.answer === choice
     const beforeXp = workspace.state.rewards.xp
     const beforeCrystals = workspace.state.rewards.crystals
+    const beforeFragments = workspace.state.rewards.fragments
+    const beforeChests = workspace.state.rewards.chests
     rewardNotice = ''
     growthNotice = []
     if (await change(state => submitAnswer(state, choice))) {
       const xp = workspace.state.rewards.xp - beforeXp
       const crystals = workspace.state.rewards.crystals - beforeCrystals
-      if (xp > 0 || crystals > 0) rewardNotice = '+' + xp + ' XP · +' + crystals + ' crystals'
+      const fragments = workspace.state.rewards.fragments - beforeFragments
+      rewardNotice = [xp>0?'+'+xp+' XP':'',crystals>0?'+'+crystals+' crystals':'',fragments>0?'+'+fragments+' egg fragment'+(fragments===1?'':'s'):'',workspace.state.rewards.chests>beforeChests?'+'+(workspace.state.rewards.chests-beforeChests)+' treasure chest(s)':'',...(Array.isArray(workspace.state.sanctuary.lastLoot)?workspace.state.sanctuary.lastLoot.filter(x=>typeof x==='string'&&x!=='Treasure chest'):[])].filter(Boolean).join(' · ')
       { const growth = workspace.state.sanctuary.lastStudyGrowth; if (Array.isArray(growth)) growthNotice = growth.filter((x): x is string => typeof x === 'string') }
       await tick()
       feedback?.focus()
@@ -110,6 +113,15 @@
     }
   }
 
+  async function submitExam(){
+    const before=workspace.state.rewards.fragments,beforeChests=workspace.state.rewards.chests
+    rewardNotice=''
+    if(await change(finishExam,'session')){
+      const gained=workspace.state.rewards.fragments-before
+      const chests=workspace.state.rewards.chests-beforeChests
+      rewardNotice=[gained>0?'+'+gained+' egg fragments':'',chests>0?'+'+chests+' treasure chests':''].filter(Boolean).join(' · ')
+    }
+  }
   async function next() {
     rewardNotice = ''
     growthNotice = []
@@ -124,7 +136,7 @@
 <section class="d669-course" aria-label="D669 Early Literacy Methods">
   {#if session?.exam && examInProgress(study)}
     {#if issue}<p role="alert">{issue}</p>{/if}
-    <ExamSimulator {study} {busy} onChoose={choice=>{void change(s=>updateStudy(s,d=>examChoose(d,choice)))}} onMove={i=>{void change(s=>updateStudy(s,d=>examMove(d,i)))}} onFlag={()=>{void change(s=>updateStudy(s,examFlag))}} onFinish={()=>{void change(finishExam,'session')}}/>
+    <ExamSimulator {study} {busy} onChoose={choice=>{void change(s=>updateStudy(s,d=>examChoose(d,choice)))}} onMove={i=>{void change(s=>updateStudy(s,d=>examMove(d,i)))}} onFlag={()=>{void change(s=>updateStudy(s,examFlag))}} onFinish={()=>{void submitExam()}}/>
   {:else}
   <div class="d669-glass d669-toolbar">
     <div class="d669-title"><RoomIcon room={lab ? 'learn' : 'study'}/><h2>D669 · Early Literacy Methods</h2></div>
@@ -226,6 +238,7 @@
         {:else}
           <h3 tabindex="-1" bind:this={anchor}>{session.review?.kind==='final-moon'?'Final Moon Review score':session.mode === 'test' ? 'D669 test score' : 'Practice score'}</h3>
           <p class="d669-score">{studyScore(session)} / {session.ids.length} correct</p>
+          {#if rewardNotice}<p role="status">{rewardNotice}</p>{/if}
           {#if session.review?.kind==='final-moon'}
             {@const improved=improvedSections(study,session.review.baseline)}
             <p>Practice evidence only — not an official WGU score or passing prediction.</p>

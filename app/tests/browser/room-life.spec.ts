@@ -45,30 +45,33 @@ function fixture(){
 for(const width of [390,820,1366,1918])test('Sanctuary grounded prop accuracy and visibility '+width,async({page},info)=>{
  await page.setViewportSize({width,height:900});await page.goto('/#/trials');await expect(page.getByRole('region',{name:'D669 Exam Day'})).toBeVisible()
  const w=fixture();await writeSeed(page,w);await page.goto('/#/sanctuary');await page.reload()
- const layer=page.locator('.room-stage .ambient-scene');await expect(layer.locator('[data-prop=guardian]')).toHaveCount(1);await setMotion(page,'on')
+ const layer=page.locator('.room-stage .ambient-scene');await setMotion(page,'on')
+ // The whole bonded roster now lives in the Sanctuary habitat instead of a single grounded Guardian prop.
+ await expect(layer.locator('[data-prop=guardian]')).toHaveCount(0);await expect(page.locator('.room-stage .habitat .walker')).toHaveCount(Object.keys(w.state.guardians).length)
  const visible=layer.locator('.room-prop[data-safe=true]')
- if(width===390||width===1366){for(const name of ['fox-star-den.webp','guardian','star-perch-tree.webp',...(width===1366?['nebula-bowl.webp']:[])])await expect(layer.locator('[data-prop="'+name+'"][data-safe=true]')).toBeVisible()}
+ if(width===390||width===1366){for(const name of ['fox-star-den.webp','star-perch-tree.webp',...(width===1366?['nebula-bowl.webp']:[])])await expect(layer.locator('[data-prop="'+name+'"][data-safe=true]')).toBeVisible()}
  for(const p of await visible.all()){
   const result=await p.evaluate(el=>{const image=document.querySelector<HTMLImageElement>('.scene-portrait picture img')!;const b=image.getBoundingClientRect(),scale=Math.max(b.width/image.naturalWidth,b.height/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;const [px,py]=getComputedStyle(image).objectPosition.split(' ').map(s=>parseFloat(s)/100);const r=el.getBoundingClientRect(),a=el as HTMLElement,p=document.querySelector('.scene-plaque')!.getBoundingClientRect();return {error:Math.max(Math.abs(r.left+r.width/2-(b.left+(b.width-w)*px+w*Number(a.dataset.x)/100))/w,Math.abs(r.bottom-(b.top+(b.height-h)*py+h*Number(a.dataset.y)/100))/h),overlap:r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top}})
   expect(result.error).toBeLessThan(.02);expect(result.overlap).toBe(false)
  }
- const g=gameGuardian(w.state)!;const img=layer.locator('[data-prop=guardian] img');await expect(img).toHaveAttribute('src',/canon\/[a-z]+-guardian\.webp$/);expect(await img.evaluate(el=>getComputedStyle(el).filter)).toContain('hue-rotate('+g.hue+'deg)')
+ const g=gameGuardian(w.state)!;const img=page.locator('.room-stage .habitat .walker img').first();await expect(img).toHaveAttribute('src',/(canon\/[a-z]+-guardian|motion\/[a-z]+\/[a-z0-9-]+\/(walk|play|sleep))\.webp$/);expect(await img.evaluate(el=>getComputedStyle(el).filter)).toContain('hue-rotate('+g.hue+'deg)')
  await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>{if(!el.complete||!el.naturalWidth)return -1;const canvas=document.createElement('canvas');canvas.width=el.naturalWidth;canvas.height=el.naturalHeight;const ctx=canvas.getContext('2d')!;ctx.drawImage(el,0,0);return ctx.getImageData(0,0,1,1).data[3]})).toBe(0)
- expect(await img.getAttribute('src')).toContain('/canon/'+g.canon+'-guardian.webp')
  await setMotion(page,'reduced');await expect.poll(()=>layer.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0)
+ // In reduced motion the roster rests in its approved canon pose.
+ await expect.poll(()=>img.getAttribute('src')).toContain('/canon/'+g.canon+'-guardian.webp')
  await setMotion(page,'on');if(width===390||width===1366){const file=info.outputPath('room-life-sanctuary-guardian-'+width+'.png');await page.screenshot({path:file});await info.attach('Sanctuary Guardian '+width,{path:file,contentType:'image/png'})}
 })
 test('Room visits never mutate a normalized saved workspace',async({page})=>{
  test.setTimeout(120000);await page.setViewportSize({width:1366,height:900});const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
  await page.goto('/#/trials');await expect(page.getByRole('region',{name:'D669 Exam Day'})).toBeVisible()
  const w=fixture();await writeSeed(page,w);await page.goto('/#/sanctuary');await page.reload()
- const layer=page.locator('.room-stage .ambient-scene');await expect(layer.locator('[data-prop=guardian]')).toBeVisible()
+ const layer=page.locator('.room-stage .ambient-scene');await expect(page.locator('.room-stage .habitat .walker').first()).toBeVisible()
  const keys=await page.evaluate(()=>Object.keys(localStorage).sort());await setMotion(page,'on')
- for(let pass=0;pass<2;pass++)for(const room of rooms){await page.evaluate(id=>location.hash='#/'+id,room.id);await expect(layer).toHaveAttribute('data-ambient',room.id);await expect(layer.locator('[data-prop=guardian]')).toHaveCount(room.id==='sanctuary'?1:0)}
- await page.evaluate(()=>location.hash='#/sanctuary');await expect(layer.locator('[data-prop=guardian]')).toBeVisible()
+ for(let pass=0;pass<2;pass++)for(const room of rooms){await page.evaluate(id=>location.hash='#/'+id,room.id);await expect(layer).toHaveAttribute('data-ambient',room.id);await expect(page.locator('.room-stage .habitat .walker')).toHaveCount(room.id==='sanctuary'?1:0)}
+ await page.evaluate(()=>location.hash='#/sanctuary');await expect(page.locator('.room-stage .habitat .walker')).toBeVisible()
  expect(await readSeed(page)).toEqual(w)
  expect((await page.evaluate(()=>Object.keys(localStorage).sort())).filter(k=>k!=='aetheria-motion-preference')).toEqual(keys.filter(k=>k!=='aetheria-motion-preference'))
- const empty=newWorkspace(owner,'2026-12-06T00:00:00Z');await writeSeed(page,empty);await page.reload();await expect(layer.locator('[data-prop="fox-star-den.webp"]')).toBeVisible();await expect(layer.locator('[data-prop=guardian]')).toHaveCount(0);expect(errors).toEqual([])
+ const empty=newWorkspace(owner,'2026-12-06T00:00:00Z');await writeSeed(page,empty);await page.reload();await expect(layer.locator('[data-prop="fox-star-den.webp"]')).toBeVisible();await expect(page.locator('.room-stage .habitat .walker')).toHaveCount(0);expect(errors).toEqual([])
 })
 test('Circular portal and floor-ring wrappers stay fixed through rotation',async({page})=>{
  await page.setViewportSize({width:1366,height:900});await page.goto('/#/games');await setMotion(page,'on')

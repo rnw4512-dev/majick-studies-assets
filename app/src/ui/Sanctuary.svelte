@@ -2,6 +2,7 @@
  import {emitRoomReaction} from './magic/room-reactions'
  import {tick} from "svelte"
  import {icon,rewardIcons} from './games/game-art'
+ import {conjureEgg,fragmentProgress,availableEggTypes} from '../core/egg-fragments'
  import EggArt from './EggArt.svelte'
  import HatchReveal from './HatchReveal.svelte'
  import {resolveGuardianType,renameGuardian} from '../core/guardian-identity'
@@ -82,8 +83,16 @@
 
  {:else}<p>No Guardians in this workspace yet. <a href="#/archive">Bring over your old-app progress in Scholar’s Archive.</a></p>{/if}
  <h2>Celestial incubator</h2>
+ <section class="egg-record egg-conjure" aria-label="Celestial egg conjuring">
+ <h3>Seal a new egg bond</h3>
+ <p>{workspace.state.rewards.fragments} fragments available · 10 per egg</p>
+ <p>{fragmentProgress(workspace.state)} / 5 correct answers toward your next fragment</p>
+ <progress max="5" value={fragmentProgress(workspace.state)} aria-label="Next egg fragment progress"></progress>
+ <button class="portal" disabled={busy||workspace.state.rewards.fragments<10||!availableEggTypes(workspace.state).length} onclick={()=>{if(confirm('Spend 10 fragments to conjure a mystery Guardian egg?'))void change(s=>{conjureEgg(s,crypto.randomUUID())})}}>Conjure mystery egg · 10 fragments</button>
+ <p>New species are prioritized. A new egg needs 28 moonlight. <a href="#/atelier">Visit the Magic Vault for chests and ingredients.</a></p>
+ </section>
  {#if hatched}<HatchReveal type={hatched.type} pet={hatched.pet} onClose={()=>hatched=undefined} onRevealed={()=>emitRoomReaction('hatch','sanctuary')}/>{/if}
- <p>Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
+ <p>Earn one egg fragment for every five newly correct eligible independent questions. Exam rewards arrive after final submission. Choose which egg receives moonlight from first correct independent answers. Reveal a ready egg whenever you wish.</p>
  {#each Object.entries(workspace.state.eggs) as [id,value] (id)}
  {@const egg=object(value)}
  <article class="egg-record"><EggArt type={resolveGuardianType(egg)} progress={Math.min(1,Math.max(0,Number(egg.progress??0)/Math.max(1,Number(egg.goal??1))))} focused={eggFocus===id} ready={eggReady(value)}/>{#if !resolveGuardianType(egg)}<small>Unknown egg type — original egg retained.</small>{/if}<h3>{String(egg.type??'Guardian')} egg</h3><p>{Number(egg.progress??0)} / {Number(egg.goal??0)} moonlight</p><progress max={Math.max(1,Number(egg.goal??1))} value={Number(egg.progress??0)}></progress><button class="portal" disabled={busy} aria-pressed={eggFocus===id} onclick={()=>change(s=>selectEgg(s,id))}>{eggFocus===id?'Focused egg':'Focus this egg'}</button>{#if eggReady(value)}<button class="portal" disabled={busy} onclick={()=>reveal(id)}>Reveal Guardian</button>{/if}</article>
