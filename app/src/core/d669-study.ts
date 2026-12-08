@@ -1,7 +1,7 @@
 import type { StoryState } from './d669-story'
 import type { OracleState } from './d669-oracle'
 import { growFromStudy, growFromEffort } from './sanctuary'
-import { assessmentEligible, questions, sections, type D669Question } from './d669-content'
+import { assessmentEligible, questions, sections, type D669Question, currentOption } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
 import { applyGrowthPotions } from './alchemy'
 import { countDailyAnswer, repairCrystal } from './treasury'
@@ -17,7 +17,23 @@ const byId = new Map(questions.map(question => [question.id, question]))
 
 export function studyFrom(progress: JsonObject): Study {
   const saved = progress[key] as unknown as Study | undefined
-  return saved ?? { section: 0, lesson: 0, topic: 0, attempts: [], session: null }
+  return saved ? withCurrentOptions(saved) : { section: 0, lesson: 0, topic: 0, attempts: [], session: null }
+}
+// Former option wordings in saved attempts, sessions, exam drafts and assessments read as their current wording.
+// Returns the same object when nothing changed (never mutates the saved state).
+function withCurrentOptions(study: Study): Study {
+  let changed = false
+  const map = (id: unknown, text: unknown) => { const next = currentOption(id, text); if (next !== text) changed = true; return next as string }
+  const attempts = Array.isArray(study.attempts) ? study.attempts.map(a => a && typeof a === 'object' ? { ...a, chosen: map(a.question, a.chosen) } : a) : study.attempts
+  let session = study.session
+  if (session && Array.isArray(session.ids)) {
+    const ids = session.ids
+    const choices = Array.isArray(session.choices) ? session.choices.map((c, i) => map(ids[i], c)) : session.choices
+    const exam = session.exam && Array.isArray(session.exam.answers) ? { ...session.exam, answers: session.exam.answers.map((c, i) => map(ids[i], c)) } : session.exam
+    session = { ...session, choices, ...(exam ? { exam } : {}) }
+  }
+  const assessments = Array.isArray(study.assessments) ? study.assessments.map(a => a && Array.isArray(a.ids) && Array.isArray(a.choices) ? { ...a, choices: a.choices.map((c, i) => map(a.ids[i], c)) } : a) : study.assessments
+  return changed ? { ...study, attempts, session, ...(assessments ? { assessments } : {}) } : study
 }
 
 export function updateStudy(state: WorkspaceState, edit: (study: Study) => void) {

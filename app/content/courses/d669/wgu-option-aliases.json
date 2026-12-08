@@ -1,0 +1,468 @@
+{
+ "note": "Saved answers store the option text. When challenge options are reworded, map each former wording (by question id and position) to its current wording so learner history, exams and game rounds stay valid. Append; never remove. Claude, 2026-12-07, from the #355 length rebalance.",
+ "aliases": {
+  "d669-wgu-s1-01": {
+   "“I can explain how a character reacts when something important happens in the story.”": "“I can explain how a character reacts to important events in the story.”",
+   "“I can list the characters and the setting of a story.”": "“I can name the main characters and identify where the story takes place.”",
+   "“I can retell the beginning, middle, and end of a story in order.”": "“I can retell the major story events in the order in which they happen.”",
+   "“I can compare two characters from different stories.”": "“I can compare characters from two different stories.”"
+  },
+  "d669-wgu-s1-02": {
+   "Students underline every fact they can find in an informational article.": "Students mark facts in an article and sort them by the subtopics they support.",
+   "Students identify one of the author’s points and explain which reasons and evidence support it.": "Students explain how reasons and evidence support one of the author’s points.",
+   "Students write the main idea of the article in one sentence.": "Students identify the main idea and summarize its supporting details.",
+   "Students write their own opinion about the article’s topic, giving two reasons.": "Students state their opinion about the topic and support it with reasons."
+  },
+  "d669-wgu-s1-03": {
+   "Students listen to an alphabet song while coloring a picture of an animal.": "Students listen to an alphabet song and color pictures of familiar words.",
+   "Students sort picture cards by the beginning sound of each picture.": "Students sort picture cards by initial sound and explain their choices.",
+   "Students trace a letter in sand while saying its name, then find the same letter on a card.": "Students trace a letter, say its name and locate the matching printed letter.",
+   "Students watch an animated letter video and discuss their favorite part.": "Students watch an animated letter video and draw a favorite scene."
+  },
+  "d669-wgu-s1-04": {
+   "Students copy each idiom from the board into a notebook five times.": "Students copy idioms into notebooks and read their written examples aloud to partners.",
+   "Students listen to a story containing idioms and raise a hand whenever they hear one.": "Students listen to a story and signal each time they recognize a familiar idiom.",
+   "Students look up each word of an idiom separately in a dictionary.": "Students look up the individual words of an idiom and sketch their literal definitions.",
+   "Students act out an idiom such as “raining cats and dogs” literally, then illustrate and explain what it means in the sentence.": "Students act out an idiom literally, then draw and explain its meaning in context."
+  },
+  "d669-wgu-s1-05": {
+   "Diagnostic": "Diagnostic teaching",
+   "Explicit": "Explicit teaching",
+   "Systematic and cumulative": "Cumulative sequencing",
+   "Multisensory": "Multisensory teaching"
+  },
+  "d669-wgu-s1-06": {
+   "Refer the student immediately for a special education evaluation.": "Refer the student immediately for a special education evaluation after screening.",
+   "Provide targeted small-group intervention in addition to core instruction and monitor progress frequently.": "Add targeted small-group intervention to core instruction and monitor progress frequently.",
+   "Move the student to a lower-grade classroom during the reading block.": "Arrange instruction in a lower-grade classroom using that grade’s core curriculum.",
+   "Wait until winter screening to see whether the student catches up.": "Continue core instruction alone and review progress at the next universal screening."
+  },
+  "d669-wgu-s1-07": {
+   "Extra copies of the bestselling series that students already enjoy": "Extra copies of popular series selected through a class reading-interest survey",
+   "Leveled readers arranged strictly by reading level": "Leveled readers sorted by difficulty, with labels guiding students’ book selections",
+   "Books whose characters, families, and languages reflect the students in the class and also introduce new perspectives": "Books reflecting students’ families and languages while introducing other perspectives",
+   "A reading-log chart that tracks how many books each student finishes": "A reading-log display recording completed books and personal reading milestones"
+  },
+  "d669-wgu-s1-08": {
+   "Students will know the difference between fiction and nonfiction texts.": "Students will know the differences between fictional narratives and informational texts.",
+   "Students will understand how prefixes change the meaning of a word.": "Students will understand how common prefixes alter the meanings of unfamiliar words.",
+   "Students will learn the elements of a narrative, including character and setting.": "Students will learn narrative elements, including characters, setting and central conflict.",
+   "Students will read grade-level text aloud at 90 words correct per minute with appropriate expression.": "Students will read grade-level text at 90 correct words per minute with appropriate expression."
+  },
+  "d669-wgu-s2-01": {
+   "Phonics": "Phonics instruction",
+   "Vocabulary": "Vocabulary instruction",
+   "Fluency": "Fluency practice"
+  },
+  "d669-wgu-s2-03": {
+   "“Say plate. Now say it without /l/.”": "“Say plate. Repeat the word without the /l/ sound.”",
+   "“Say ate. Now add /p/ to the beginning.”": "“Say ate. Add /p/ at the beginning and say the new word.”",
+   "“Say plate. Change /t/ to /n/. What is the new word?”": "“Say plate. Replace /t/ with /n/. Say the new word.”",
+   "“Say plate. How many sounds do you hear?”": "“Say plate. Separate its sounds and tell me how many you hear.”"
+  },
+  "d669-wgu-s2-06": {
+   "Phonics instruction in decoding multisyllabic words": "Teach decoding of multisyllabic words through syllable division and explicit spelling-pattern practice",
+   "Language comprehension, including vocabulary, background knowledge, and sentence structure": "Develop language comprehension through vocabulary, background knowledge and sentence structure",
+   "Timed repeated readings to raise reading rate": "Use timed repeated readings to increase word-reading rate and automatic recognition",
+   "Phonemic awareness practice with spoken words": "Practice oral phonemic awareness through increasingly complex sound manipulation tasks"
+  },
+  "d669-wgu-s2-07": {
+   "Accuracy": "Word-reading accuracy",
+   "Rate": "Reading rate",
+   "Prosody": "Expressive prosody",
+   "Automaticity": "Word-reading automaticity"
+  },
+  "d669-wgu-s2-09": {
+   "It has high lexical quality: the student’s knowledge of its spelling, pronunciation, and meanings is precise and connected.": "It has high lexical quality: precise, connected spelling, pronunciation and meaning knowledge.",
+   "It is a sight word the student memorized as a whole shape.": "It is a sight word learned by memorizing its overall visual form in familiar sentences.",
+   "The student is guessing from context clues rather than knowing the word.": "The student relies on surrounding sentence clues rather than stored knowledge of the word.",
+   "The student has receptive but not yet expressive knowledge of the word.": "The student recognizes the word receptively but cannot yet use it independently in speech."
+  },
+  "d669-wgu-s2-10": {
+   "Summarizing": "Summarizing the important ideas",
+   "Visualizing": "Visualizing details in the passage",
+   "Recognizing story structure": "Recognizing the narrative text structure"
+  },
+  "d669-wgu-s2-11": {
+   "Awarding a prize each month to the student who reads the most pages": "Award a monthly prize for reading the most pages and announce the winner.",
+   "Requiring a set number of minutes on a nightly reading log": "Require nightly reading minutes and have students submit a weekly reading log.",
+   "Letting students choose texts connected to their interests and giving specific feedback on their reading goals": "Offer texts matching students’ interests and give specific feedback on reading goals.",
+   "Posting a chart that ranks students by reading level": "Display students’ reading levels on a chart and celebrate progress toward higher levels."
+  },
+  "d669-wgu-s2-13": {
+   "Transcription, building handwriting and spelling automaticity, with dictation or scribing to capture her composition": "Transcription: build handwriting and spelling automaticity; capture ideas through dictation or scribing.",
+   "Critical thinking, helping her generate more ideas before writing": "Critical thinking: use brainstorming questions and idea-generation organizers before drafting independently.",
+   "Text structure, teaching her how to organize paragraphs": "Text structure: model paragraph organization and have her outline the beginning, middle and end.",
+   "Writing craft, helping her choose more vivid words": "Writing craft: model descriptive language and provide practice selecting precise words for her draft."
+  },
+  "d669-wgu-s3-01": {
+   "A printed letter sent home in backpacks next week": "A printed letter distributed in backpacks during the following week",
+   "A message through the school’s digital messaging system, also posted on the school website": "A school digital message sent today and posted on the school website",
+   "Individual phone calls from each teacher to every family": "Individual phone calls from each teacher to every student’s family"
+  },
+  "d669-wgu-s3-02": {
+   "It creates a permanent record that can be revisited later.": "It preserves a permanent record for an audience to review independently.",
+   "It reaches larger audiences across greater distances.": "It distributes a message to large audiences across considerable distances.",
+   "It allows immediate feedback and adjustment through tone, pauses, and the listener’s reactions.": "It permits immediate adjustment through tone, pauses and listener reactions.",
+   "It relies on punctuation and text features to convey meaning.": "It uses punctuation and visual text features to clarify relationships and meaning."
+  },
+  "d669-wgu-s3-04": {
+   "To build academic discourse by having students listen, respond to peers, and justify their ideas": "Build academic discourse through listening, responding to peers and justifying ideas.",
+   "To reduce teacher talk so that the discussion moves faster": "Reduce teacher talk so more students can complete individual responses.",
+   "To evaluate students’ oral reading fluency": "Assess oral reading fluency through students’ accuracy and expression.",
+   "To make sure each student uses Tier Three vocabulary": "Encourage students to use specialized Tier Three vocabulary in their responses."
+  },
+  "d669-wgu-s3-06": {
+   "Representation matters mainly for social studies, not for reading.": "It introduces social studies topics for discussion outside literacy instruction.",
+   "Books with diverse characters are easier to decode than other books.": "It offers decoding practice in texts with familiar characters and settings.",
+   "Students who see themselves in texts are more engaged and can connect what they read to their own experiences.": "It strengthens engagement and connections between texts and students’ own experiences.",
+   "A diverse library replaces the need for explicit skills instruction.": "It offers culturally relevant reading experiences that can replace explicit skills instruction."
+  },
+  "d669-wgu-s3-07": {
+   "It replaces the need for students to decode text themselves.": "It gives students access to text through listening instead of independent decoding.",
+   "It teaches students to memorize text word for word.": "It helps students memorize the wording of a passage for later recitation.",
+   "It mainly increases students’ silent reading speed.": "It increases text exposure to improve students’ silent reading speed.",
+   "It models prosody, meaning appropriate phrasing, expression, and pace, which students can imitate in their own reading.": "It models appropriate phrasing, expression and pace for students to imitate."
+  },
+  "d669-wgu-s3-08": {
+   "Students learn discipline-specific strategies for interpreting the kinds of texts they will use in science.": "Students learn discipline-specific strategies for interpreting scientific texts.",
+   "It replaces science content instruction with general reading skills.": "Students practice general reading skills instead of studying the science content itself.",
+   "It ensures that students memorize the chapter’s vocabulary definitions.": "Students memorize technical vocabulary by copying definitions from the chapter.",
+   "It reduces the amount of the chapter that students need to read.": "Students identify which pages they can omit when completing the assigned science reading."
+  },
+  "d669-wgu-s4-02": {
+   "Compare and contrast, with signal words such as similarly and however": "Compare and contrast, using similarly and however to link different features",
+   "Problem and solution, with signal words such as one answer is": "Problem and solution, using one answer is to identify possible responses",
+   "Cause and effect, with signal words such as because, as a result, and therefore": "Cause and effect, using because, as a result and therefore to link events",
+   "Chronological sequence, with signal words such as first and next": "Chronological sequence, using first, next and finally to indicate event order"
+  },
+  "d669-wgu-s4-03": {
+   "Setting": "Setting and its influence on the sequence of events",
+   "Point of view": "Narrative point of view",
+   "Theme": "Theme or central message",
+   "Character development": "Character development across events"
+  },
+  "d669-wgu-s4-05": {
+   "A personal story about seeing a turtle at an aquarium": "A personal account of a student’s encounter with a sea turtle at an aquarium",
+   "A classmate’s opinion that plastic is bad for animals": "A classmate’s opinion about the impact of discarded plastic on marine animals",
+   "A fictional story about a turtle’s ocean adventure": "A fictional account of a sea turtle encountering plastic during an ocean adventure"
+  },
+  "d669-wgu-s4-06": {
+   "First person": "First-person narrator",
+   "Second person": "Second-person narrator",
+   "Third-person omniscient": "Third-person omniscient narrator",
+   "Third-person limited": "Third-person limited narrator"
+  },
+  "d669-wgu-s4-07": {
+   "Glossary": "A glossary of terms",
+   "Table of contents": "A table of contents",
+   "Caption": "An illustration caption",
+   "Index": "An alphabetical index"
+  },
+  "d669-wgu-s4-08": {
+   "Persuasive text; students should evaluate whether the claim is supported by sound reasons and evidence.": "Persuasive text; evaluate whether reasons and evidence support the claim.",
+   "Narrative text; students should identify the climax of the plot.": "Narrative text; analyze how characters’ actions contribute to the climax.",
+   "Procedural text; students should follow the steps in order.": "Procedural text; determine whether instructions include steps in the correct order.",
+   "Descriptive text; students should visualize the sensory details.": "Descriptive text; use sensory details to visualize the subject being described."
+  },
+  "d669-wgu-s5-01": {
+   "Precommunicative": "Precommunicative stage",
+   "Phonetic": "Phonetic spelling stage",
+   "Semiphonetic": "Semiphonetic stage",
+   "Transitional": "Transitional spelling stage"
+  },
+  "d669-wgu-s5-04": {
+   "Correcting capitalization, punctuation, and spelling errors": "Correcting capitalization, punctuation and spelling",
+   "Adding a stronger concluding paragraph": "Adding a paragraph to strengthen the conclusion",
+   "Reorganizing ideas into a clearer order": "Moving paragraphs to clarify the sequence of ideas",
+   "Adding details that support the main idea": "Adding examples to support the central idea"
+  },
+  "d669-wgu-s5-05": {
+   "A title page with an illustration": "An illustrated title page introducing the topic",
+   "A clear claim, or thesis, that states the writer’s opinion": "A clear thesis stating the writer’s opinion",
+   "More transition words between the facts": "Transitions connecting the facts already given",
+   "A list of sources at the end": "A list of sources used in researching uniforms"
+  },
+  "d669-wgu-s5-06": {
+   "Leave the source out because it weakens the argument.": "Omit the contradictory source and select credible sources supporting the position.",
+   "Change to a new topic to avoid the conflicting evidence.": "Select a related topic and gather evidence for a different argument.",
+   "Acknowledge the counterclaim and respond to it with reasons and evidence.": "Acknowledge the counterclaim and address it with reasons and evidence.",
+   "Replace the evidence with stronger emotional language.": "Replace the conflicting evidence with an emotional appeal to the audience."
+  },
+  "d669-wgu-s5-07": {
+   "A Venn diagram comparing two topics": "A Venn diagram comparing the characteristics of two subjects in an informational text",
+   "A T-chart sorting facts from opinions": "A T-chart sorting factual statements from opinions about the selected topic",
+   "A KWL chart about a science topic": "A KWL chart identifying prior knowledge and questions for a science investigation",
+   "A story map showing characters, setting, problem, key events in order, and resolution": "A story map of characters, setting, problem, ordered events and resolution"
+  },
+  "d669-wgu-s5-08": {
+   "Headings for subtopics such as formation, eruptions, and safety, with facts supporting each one": "Headings for formation, eruptions and safety, with supporting facts",
+   "A first-person story with a problem and a resolution": "A first-person story about a character confronting a volcanic eruption",
+   "Rhyming stanzas that describe an eruption": "Rhyming stanzas using imagery to describe a volcanic eruption",
+   "A single paragraph sharing the writer’s opinions about volcanoes": "A paragraph stating and supporting the writer’s opinions about volcanoes"
+  },
+  "d669-wgu-s1-09": {
+   "Write how a witness's description differs from a later reporter's description, citing both texts.": "Explain differences between the witness’s and reporter’s accounts, citing both texts.",
+   "Arrange the dates from both accounts on a single timeline.": "Arrange dates and major events from both accounts on a common timeline.",
+   "Identify the people and places mentioned in each account.": "Identify the people and places in each account and describe their roles.",
+   "Summarize each account independently in chronological order.": "Summarize each account separately, keeping its major events in chronological order."
+  },
+  "d669-wgu-s1-10": {
+   "Repeat the main-point lessons until every student achieves the same score.": "Continue main-point lessons and reassess that skill before introducing the next reading objective.",
+   "Introduce the next unit's vocabulary and review comparisons during the assessment.": "Introduce the next unit’s vocabulary and incorporate a brief comparison review during testing.",
+   "Assign longer single-text summaries to increase reading stamina before the assessment.": "Increase the length of single-text summaries to develop stamina before the unit assessment.",
+   "Allocate several lessons to modeling cross-text comparisons, then collect independent comparison responses.": "Model cross-text comparisons, then assess independent comparison responses before the unit ends."
+  },
+  "d669-wgu-s1-11": {
+   "Provide those six students explicit segmentation and spelling practice with blends, followed by a transfer check.": "Teach the six students blend segmentation and spelling explicitly; check transfer to new words.",
+   "Add a whole-class lesson introducing vowel teams to maintain the planned sequence.": "Introduce vowel teams to the whole class and continue the scheduled phonics sequence.",
+   "Have the six students reread familiar blend passages to increase oral reading speed.": "Have the six students reread familiar blend passages and record oral reading rate.",
+   "Assign the six students independent word sorts using several untaught spelling patterns.": "Assign the six students word sorts comparing several spelling patterns not yet taught."
+  },
+  "d669-wgu-s1-12": {
+   "Display alphabet posters and ask students to recite the letters before free play.": "Display alphabet posters and practice letter names before free play.",
+   "Place a basket of leveled stories beside a worksheet for copying weekly spelling words.": "Provide leveled stories about jobs and weekly spelling worksheets.",
+   "Set up a listening station where students hear unrelated stories during choice time.": "Offer recorded stories and picture responses during choice time.",
+   "Supply menus, maps and blank order forms for students to use during a pretend shop activity.": "Provide menus, maps and blank order forms for pretend shop activities."
+  },
+  "d669-wgu-s1-13": {
+   "Trace each unfamiliar word in sand and recite its letters in order.": "Trace unfamiliar words in sand while naming letters, then copy the words from a model.",
+   "Read a sentence aloud, underline its meaning clues, and act out the inferred word meaning.": "Read a sentence aloud, underline context clues and act out the inferred meaning.",
+   "Match printed vocabulary words to pictures before hearing the sentences.": "Match printed vocabulary to illustrations and name each picture before hearing the sentences.",
+   "Tap syllables in the unfamiliar words and copy them onto index cards.": "Tap the syllables of unfamiliar words, then write the words on illustrated index cards."
+  },
+  "d669-wgu-s1-14": {
+   "Score inference quality and the relevance of cited evidence, reporting handwriting separately if needed.": "Score the inference and relevance of cited evidence; report handwriting separately if needed.",
+   "Increase handwriting practice before administering the same response rubric.": "Increase handwriting practice and reassess students’ written responses using the same scoring rubric.",
+   "Give equal points for handwriting, spelling, length and the number of quotations.": "Assign equal points for handwriting, spelling, response length and number of quotations.",
+   "Replace written responses with a multiple-choice test of passage vocabulary.": "Replace the written inference response with a multiple-choice assessment of vocabulary from the passage."
+  },
+  "d669-wgu-s1-15": {
+   "Materials that provide explicit phonics practice following a different sequence from the core.": "Explicit phonics materials following a different sequence from the core curriculum",
+   "Materials that provide broad comprehension practice selected by student interest.": "Broad comprehension materials organized around students’ reading interests",
+   "Materials that emphasize independent reading in texts matched to general reading levels.": "Independent-reading materials matched to students’ general instructional reading levels",
+   "Materials that provide explicit practice in the identified skill gaps and align with the core sequence.": "Explicit materials addressing assessed skill gaps and aligned with the core sequence"
+  },
+  "d669-wgu-s1-16": {
+   "Keep the current plan and add character comparison as an optional enrichment task.": "Keep the pacing plan and offer comparison activities as optional enrichment after lessons.",
+   "Replace all character-description lessons with comparison worksheets for the remaining weeks.": "Replace remaining character-description lessons with worksheets on comparing characters.",
+   "Wait for the end-of-year assessment to identify which comparison skills were missed.": "Use end-of-year assessment results to identify comparison skills for next year.",
+   "Map both standards to instruction and assessment dates, adding explicit comparison tasks before spring review.": "Map both standards to instructional and assessment dates, adding explicit comparison tasks."
+  },
+  "d669-wgu-s2-14": {
+   "Model initial-phoneme isolation with spoken words, guide practice, then check new examples independently.": "Model initial-phoneme isolation orally, guide practice and independently check unfamiliar examples.",
+   "Begin written consonant digraph instruction using picture cards and word lists.": "Introduce written consonant digraphs using illustrated word cards and guided sound-spelling practice.",
+   "Increase syllable-clapping practice with longer multisyllabic words.": "Expand syllable-clapping activities to unfamiliar multisyllabic words and assess syllable counting.",
+   "Teach recognition of rhyming spellings through a printed word-family chart.": "Teach recognition of rhyming spelling patterns through a printed word-family chart and matching activity."
+  },
+  "d669-wgu-s2-15": {
+   "Explicitly segment every phoneme in consonant clusters, then map each sound to its letter and blend.": "Explicitly segment every cluster phoneme, map each sound to its letter and blend the word.",
+   "Teach common consonant digraphs as single sounds before revisiting the missed words.": "Teach common consonant digraphs as single sounds and practice words with those patterns.",
+   "Use repeated reading of the same cluster passage to increase automaticity.": "Reread a familiar cluster passage and measure oral reading rate.",
+   "Teach students to identify the initial and final letters before guessing the word from context.": "Identify initial and final letters, then predict the word from sentence context."
+  },
+  "d669-wgu-s2-16": {
+   "Ask the student to memorize the three words and reread the original list each day.": "Memorize the three original words and assess recognition from a shuffled list.",
+   "Teach common vowel-team patterns and have the student compare their spellings.": "Teach common vowel-team patterns and compare spellings in a new set of words.",
+   "Use a picture-supported passage containing familiar silent-e words for fluency practice.": "Practice a picture-supported passage containing familiar silent-e words and monitor fluency.",
+   "Contrast CVC and CVCe word pairs, explicitly model the vowel change, then practice novel pairs.": "Contrast CVC and CVCe pairs, model vowel changes and practice unfamiliar pairs."
+  },
+  "d669-wgu-s2-17": {
+   "Focus exclusively on comprehension strategies using independently read grade-level passages.": "Model comprehension strategies using grade-level passages that the student then reads independently.",
+   "Replace decoding instruction with contextual prediction and vocabulary discussion.": "Use contextual prediction and vocabulary discussion instead of explicit instruction in decoding unfamiliar words.",
+   "Provide systematic word-recognition instruction while continuing rich oral language and knowledge-building activities.": "Teach systematic word recognition while continuing rich oral language and knowledge-building activities.",
+   "Suspend oral-language enrichment until the student reaches grade-level word-reading speed.": "Delay oral-language enrichment while concentrating instructional time on achieving grade-level word-reading speed."
+  },
+  "d669-wgu-s2-18": {
+   "Reread only the familiar passage and record improvement on that same passage.": "Repeat the familiar passage across several sessions and measure improvement on that same passage.",
+   "Practice automatic recognition of taught patterns in varied texts and monitor rate on new comparable passages.": "Practice automatic recognition of taught patterns in varied texts; monitor rate on new comparable passages.",
+   "Teach punctuation-based phrasing and evaluate expression on the familiar passage.": "Model punctuation-based phrasing and assess expressive reading using the passage the student already knows.",
+   "Teach basic letter names and assess their accuracy before further passage reading.": "Review basic letter names and measure rapid letter naming before resuming connected-text practice."
+  },
+  "d669-wgu-s2-19": {
+   "Copy the dictionary definition again and complete a matching quiz.": "Copy the dictionary definition of reluctant and complete a matching exercise with the unit vocabulary.",
+   "Compare examples and nonexamples, use reluctant in varied oral contexts, and explain each use.": "Compare examples and nonexamples, then explain varied oral uses of reluctant.",
+   "Practice spelling reluctant from memory and divide it into syllables.": "Spell reluctant from memory, mark its syllable boundaries and check the written word.",
+   "Read a passage containing reluctant repeatedly and record oral reading speed.": "Reread a passage containing reluctant and record changes in oral reading rate."
+  },
+  "d669-wgu-s2-20": {
+   "Provide repeated oral reading of the passage to increase speed and expression.": "Use repeated oral readings of the ecosystem passage to improve speed and phrasing.",
+   "Review the letter-sound correspondences in the unfamiliar scientific terms.": "Review sound-spelling correspondences in the unfamiliar scientific terms.",
+   "Build ecosystem background knowledge and model connecting causal relationships across sentences.": "Build ecosystem background knowledge and model causal relationships across sentences.",
+   "Ask students to memorize each sentence in the order it appears.": "Memorize the passage sentence by sentence and recite it in order."
+  },
+  "d669-wgu-s2-22": {
+   "The connection between rhyme recognition and the number of syllables.": "The relationship between rhyme recognition and the identification of syllables in spoken words.",
+   "The connection between reading rate and accurate passage pronunciation.": "The relationship between oral reading rate and accurate pronunciation of words in a passage.",
+   "The connection between recognizing letter names and alphabetic order.": "The relationship between letter-name recognition and sequencing letters in alphabetical order."
+  },
+  "d669-wgu-s2-25": {
+   "Retell each event from the passage in the same order as the author.": "Retell the passage events in the author’s original order and identify the most important details.",
+   "Find the meaning of an unfamiliar word using its surrounding sentence.": "Determine an unfamiliar word’s meaning from surrounding sentences and explain the relevant context clues.",
+   "Read the passage with phrasing that reflects its punctuation.": "Read the passage aloud with phrasing and expression that reflect the author’s punctuation.",
+   "Identify a stated fact, then explain an unstated conclusion using that fact and relevant knowledge.": "Identify a stated fact and justify an unstated conclusion using that fact and prior knowledge."
+  },
+  "d669-wgu-s3-09": {
+   "Increase presentation length so students have more time to include facts.": "Extend presentation time and have students include more factual details from their research.",
+   "Have students read their written notes aloud at a faster, more fluent pace.": "Rehearse written notes aloud and provide feedback on speaking rate and fluency.",
+   "Model naming the referent and supplying necessary context, then rehearse explanations with peer feedback.": "Model clear referents and context, then rehearse explanations with peer feedback.",
+   "Teach students to create more visually attractive slides for their explanations.": "Redesign presentation slides with consistent headings, supporting images and readable text."
+  },
+  "d669-wgu-s3-10": {
+   "Teach writers to speak more clearly while explaining the written directions aloud.": "Teach writers to improve spoken explanations while demonstrating the activity to partners.",
+   "Have writers correct spelling and handwriting before sharing the same instructions.": "Have writers proofread spelling and handwriting before sharing the written directions.",
+   "Teach writers to include precise sequence and materials in the text, then test directions with a new reader.": "Specify materials and sequence in writing, then test the directions with a new reader.",
+   "Ask writers to add illustrations without checking whether missing steps are identified.": "Add illustrations of the activity without checking for missing procedural steps."
+  },
+  "d669-wgu-s3-11": {
+   "Assign each student a separate slide and combine the slides without peer review.": "Assign separate slides and combine each student’s work into a class presentation.",
+   "Require students to submit printed drafts before allowing digital formatting changes.": "Require printed drafts for review before students format their digital contributions.",
+   "Allow students to edit freely and assess only the final appearance of the document.": "Allow independent editing and assess visual consistency of the completed document.",
+   "Use attributed comments, agreed revision protocols and version history during collaborative drafting.": "Use attributed comments, revision protocols and version history during shared drafting."
+  },
+  "d669-wgu-s3-12": {
+   "Assign simpler science content until the student's English responses become longer.": "Provide simpler science activities with basic vocabulary until the student produces longer English responses.",
+   "Require independent written English definitions before allowing oral participation.": "Require students to write English definitions independently before participating in the oral discussion.",
+   "Use visual supports, modeled English sentence structures and partner rehearsal while allowing home-language planning.": "Use visuals, modeled English structures and partner rehearsal, allowing home-language planning.",
+   "Focus on correcting every grammatical error during whole-class explanations.": "Give corrective feedback on grammatical errors during each explanation of the demonstration to the class."
+  },
+  "d669-wgu-s3-13": {
+   "Assign equal speaking time and have each student report one isolated observation.": "Allocate equal speaking time for students to report individual observations.",
+   "Ask students to paraphrase a peer's claim, cite evidence and respond directly to the claim.": "Ask students to paraphrase a peer’s claim, cite evidence and respond directly to it.",
+   "Collect individual written summaries before ending the discussion.": "Collect written summaries of each student’s interpretation after the discussion.",
+   "Ask more teacher-led recall questions and evaluate each answer immediately.": "Ask teacher-led recall questions and evaluate each response immediately."
+  },
+  "d669-wgu-s3-14": {
+   "Provide a permanent written checklist and stop practicing oral directions.": "Supply a written checklist for each activity and discontinue practice with multistep spoken directions.",
+   "Repeat every direction louder without changing the listening routine.": "Repeat the full direction more loudly and ask the student to begin the activity immediately.",
+   "Assess students by asking them to write a summary after the activity ends.": "Assess the student’s recall by requesting a written summary after each activity has been completed."
+  },
+  "d669-wgu-s3-15": {
+   "Remove the student from all oral reading activities for the remainder of the unit.": "Excuse the student from oral reading activities throughout the remainder of the current instructional unit.",
+   "Require the student to read first each day to increase exposure to the task.": "Ask the student to read aloud first during each lesson to increase exposure to public reading.",
+   "Switch all fluency instruction to independent silent reading without feedback.": "Use independent silent reading for the fluency block without providing feedback on oral reading."
+  },
+  "d669-wgu-s3-16": {
+   "Choose one book about a different family structure for a single special celebration.": "Introduce a book featuring a different family structure during a designated celebration of diversity.",
+   "Select books solely by reading level and discuss family diversity separately.": "Select books by instructional reading level and address family diversity in a separate discussion.",
+   "Choose high-quality texts showing varied family structures in authentic everyday experiences.": "Choose quality texts portraying varied family structures in authentic everyday experiences.",
+   "Choose texts that describe family structures only through factual lists and definitions.": "Provide informational books that describe family structures primarily through factual lists and definitions."
+  },
+  "d669-wgu-s3-18": {
+   "Repeat the speaker's exact words without resolving the ambiguous reference.": "Repeat the speaker’s exact words without resolving the reference.",
+   "Offer a personal opinion about the experiment before seeking clarification.": "Share a personal observation before clarifying the intended experiment.",
+   "Write down both experiment titles and continue without responding.": "Record both experiment titles and continue without checking the reference."
+  },
+  "d669-wgu-s4-09": {
+   "Examine how the placard explains information while the brochure uses facts to encourage action.": "Compare how the placard informs while the brochure uses facts to encourage action.",
+   "Compare the number of historical dates and classify the text with more dates as informational.": "Count historical dates and classify the text with more dates as informational.",
+   "Identify the headings in both texts and classify both according to their layout.": "Examine headings in both texts and classify them according to their layout."
+  },
+  "d669-wgu-s4-10": {
+   "List all objects mentioned in the story and identify the most frequent object.": "List objects in the narrative and identify which object appears most often.",
+   "Retell the events in chronological order without discussing their significance.": "Retell the events chronologically, focusing on actions that move the story forward.",
+   "Identify the setting and explain how weather affects the kite's movement.": "Identify the setting and explain how the weather affects the kite’s movement.",
+   "Trace the girl's decisions and their consequences to infer a message about accepting help.": "Trace the girl’s choices and consequences to infer a message about accepting help."
+  },
+  "d669-wgu-s4-11": {
+   "Draw a character map showing relationships among the people mentioned.": "Draw a character map showing the relationships among the people involved in the accident.",
+   "Identify the setting of each scene and compare its descriptive details.": "Identify each scene’s setting and compare the details used to describe it.",
+   "Create separate timelines for the order of narration and the chronological order of events.": "Create separate timelines for narration order and chronological event order.",
+   "Summarize each paragraph in the order it appears without rearranging events.": "Summarize each paragraph in its published order and list the major events."
+  },
+  "d669-wgu-s4-12": {
+   "Which story includes more dialogue between the students and the teacher?": "How does the amount of dialogue between students and the teacher differ across the two stories?",
+   "Which setting details appear in both stories about the disagreement?": "Which details about the setting of the disagreement appear in both narratives?",
+   "Which story contains more events before the disagreement is resolved?": "Which story includes more events leading up to the resolution of the classroom disagreement?",
+   "How does each narrator's access to information shape what readers understand about the disagreement?": "How does each narrator’s access to information shape readers’ understanding of the disagreement?"
+  },
+  "d669-wgu-s4-13": {
+   "Analyze how the main sections establish a problem and propose responses, distinguishing the embedded sequence.": "Analyze the overall problem-and-response structure separately from the embedded planting sequence.",
+   "Identify time-order words in the planting paragraph and classify the entire article as sequence.": "Identify time-order words in the planting paragraph and classify the entire article as chronological sequence.",
+   "List the article's descriptive adjectives and classify the entire text as description.": "List descriptive adjectives used throughout the article and classify its overall structure as description.",
+   "Compare the temperatures mentioned and classify the entire text as compare and contrast.": "Compare the reported temperatures across locations and classify the entire article as compare and contrast."
+  },
+  "d669-wgu-s4-15": {
+   "Use the map legend and route together with the paragraph to explain a challenge during migration.": "Combine map legend, route and paragraph evidence to explain a migration challenge.",
+   "Copy the map's title and label the continents without connecting them to the paragraph.": "Copy the map title and identify continents crossed by the displayed migration routes.",
+   "Retell the paragraph's reasons for migration without referring to the map.": "Retell the paragraph’s migration reasons and identify its supporting sentences.",
+   "Define the word migration and practice using it in unrelated sentences.": "Define migration using a dictionary and use the word in other contexts."
+  },
+  "d669-wgu-s4-16": {
+   "How do words at the ends of lines create any patterns of rhyme in the poem?": "How do words at the ends of the lines establish patterns of rhyme in the two scenes?",
+   "How does the syllable count vary across the poem's shortest and longest lines?": "How do the syllable counts of the shortest and longest lines compare across the poem?",
+   "How do the images identify the market and home as two different places?": "How do the descriptive images establish the market and home as distinct physical settings?",
+   "How do the changes in line length and repeated verbs influence the pace and feeling of each scene?": "How do line length and repeated verbs shape each scene’s pace and feeling?"
+  },
+  "d669-wgu-s4-17": {
+   "Which two objects are compared using like or as, and what qualities do they share?": "Which two objects are compared using like or as, and what shared qualities do the comparisons emphasize?",
+   "Which words repeat the same consonant sound, and how do they establish rhythm?": "Which initial consonant sounds recur in the poem, and how might their repetition establish rhythm?",
+   "What human action is assigned to the wind, and how does the lantern represent an abstract idea?": "What human action does the wind perform, and what abstract idea does the lantern represent?",
+   "Which images describe the literal setting, and what time of day is specified?": "Which sensory images establish the literal setting, and what details indicate the time of day?"
+  },
+  "d669-wgu-s4-20": {
+   "A Venn diagram with shared and distinct adaptations.": "A Venn diagram separating each fox’s unique adaptations from shared ones.",
+   "A two-column chart listing each fox's adaptations without marking shared features.": "A two-column chart listing adaptations without marking shared features.",
+   "A concept web grouping adaptations by body structures and behaviors.": "A concept web grouping adaptations by body structure and behavior.",
+   "A flowchart tracing how one fox responds to seasonal changes.": "A flowchart tracing one fox’s responses to seasonal changes."
+  },
+  "d669-wgu-s4-22": {
+   "Identify the chronological steps required to stage the play.": "Identify the sequence of tasks needed to stage the play and organize them chronologically.",
+   "Identify the reviewer's evaluation criteria and evidence supporting the recommendation.": "Identify the reviewer’s criteria and evidence supporting the recommendation.",
+   "Trace the fictional characters' conflicts and their resolution.": "Trace the characters’ conflicts and explain how the play resolves them.",
+   "Locate the definitions of theater vocabulary in a glossary.": "Locate theater terms in a reference source and identify relevant definitions."
+  },
+  "d669-wgu-s5-09": {
+   "Require memorization of whole-word spellings from a weekly spelling list.": "Assign whole-word memorization using a weekly list and practice recalling the spellings.",
+   "Introduce silent-e and vowel-team conventions before practicing simple words.": "Introduce silent-e and vowel-team conventions before revisiting simple words.",
+   "Model stretching spoken words to hear additional phonemes and map each to a known letter.": "Model stretching words to hear additional phonemes and map each to a known letter.",
+   "Provide copying practice focused mainly on letter size and spacing.": "Provide copying practice with model words, focusing on letter formation and spacing."
+  },
+  "d669-wgu-s5-10": {
+   "Practice identifying the initial sounds of the base words before adding endings.": "Identify the initial sounds of base words and practice matching them to letters before adding endings.",
+   "Teach irregular plural spellings and sort nouns by plural endings.": "Teach irregular plural spellings and sort common nouns according to how their plural forms change.",
+   "Review alphabet formation and copy each correctly spelled word repeatedly.": "Review letter formation and copy correctly spelled base words and their inflected forms."
+  },
+  "d669-wgu-s5-11": {
+   "Finish the draft unchanged and correct punctuation during the final editing stage.": "Complete the original draft as planned, then correct punctuation and spelling during the final editing stage.",
+   "Publish the draft first and collect audience opinions about its appearance.": "Publish the current explanation and ask classmates to comment on its presentation and organization.",
+   "Add more descriptive vocabulary without revisiting the contradictory claim.": "Expand the descriptive vocabulary in the draft without revisiting the claim that contradicts the observations.",
+   "Return to the notes, revise the plan and draft so the explanation reflects the evidence.": "Return to the observation notes and revise the plan and draft to match the evidence."
+  },
+  "d669-wgu-s5-12": {
+   "How can you add more adjectives to make the cafeteria sound unpleasant?": "How can you use stronger descriptive adjectives to communicate the unpleasant qualities of the cafeteria?",
+   "How can you replace your position with a neutral list of cafeteria facts?": "How can you present a neutral list of facts about cafeteria conditions instead of taking a position?",
+   "How can you address the audience's safety concern with relevant evidence while maintaining your position?": "How can you support your position with evidence addressing the audience’s safety concerns?",
+   "How can you make the opening sentence longer by adding personal experiences?": "How can you develop the opening by including more details about your own cafeteria experiences?"
+  },
+  "d669-wgu-s5-13": {
+   "Add a detailed description of the setting before the first action.": "Develop the opening setting with details helping readers visualize the first action.",
+   "Explain how the character's final choice affects the problem and show what happens afterward.": "Show how the character’s final choice affects the problem and what happens afterward.",
+   "Insert additional dialogue into the opening scene to introduce characters.": "Add dialogue to the opening scene to establish relationships before the problem begins.",
+   "Correct verb tense and punctuation throughout the existing ending.": "Correct shifts in verb tense and revise punctuation in the existing final sentences."
+  },
+  "d669-wgu-s5-14": {
+   "Arrange every fact in the order the student discovered it during research.": "Arrange the garden facts chronologically according to when each fact was discovered during research.",
+   "Add descriptive adjectives and sensory details to each existing paragraph.": "Add descriptive adjectives and sensory examples to develop details in each existing paragraph.",
+   "Group related facts under subtopic headings and draft paragraphs with clear topic sentences.": "Group related facts under headings and write clear topic sentences for the paragraphs.",
+   "Proofread the report for spelling and punctuation before changing its structure.": "Proofread each paragraph for spelling and punctuation before considering changes to its structure."
+  },
+  "d669-wgu-s5-16": {
+   "Introduce a new reason for the position without explaining how it supports the argument.": "Introduce a new reason without explaining its connection to the position.",
+   "Repeat each reason from the body using the same wording in a longer list.": "Repeat the body’s supporting reasons using the same wording in a concluding list.",
+   "Restate the position in fresh language and connect it to the strongest supporting reason.": "Restate the position in fresh language and connect it to the strongest reason.",
+   "End with a general statement about reading without returning to the proposed program.": "Close with a general statement about reading without returning to the proposed program."
+  },
+  "d669-wgu-s5-17": {
+   "Group details by the appearance of water at different locations.": "Group details by the appearance of water at different locations along its journey.",
+   "Compare the reservoir with another local source of drinking water.": "Compare the reservoir’s characteristics with those of another local drinking-water source.",
+   "Arrange supporting facts by their importance to the community.": "Arrange the supporting facts by their importance to community members and officials."
+  },
+  "d669-wgu-s5-18": {
+   "Acknowledge the intended message and model writing a short label alongside the child's marks.": "Acknowledge the message and model a short written label beside the child’s marks.",
+   "Erase the marks and require the child to copy a full conventional sentence.": "Replace the marks with a conventional sentence and have the child copy it beneath the drawing.",
+   "Assess the marks only for correct letter formation and spelling.": "Assess letter formation and spelling accuracy using the same criteria applied to conventional written labels.",
+   "Replace drawing and writing time with oral vocabulary drills.": "Replace drawing and writing activities with oral vocabulary practice about transportation and travel."
+  }
+ }
+}

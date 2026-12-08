@@ -2092,12 +2092,12 @@
    "format": "wgu-scenario",
    "prompt": "A preschool child draws a picture of a bus, adds wavy marks beneath it and explains that the marks tell where the bus is going. Which teacher response best supports emerging writing?",
    "options": [
+    "Acknowledge the message and model a short written label beside the child’s marks.",
     "Replace the marks with a conventional sentence and have the child copy it beneath the drawing.",
     "Assess letter formation and spelling accuracy using the same criteria applied to conventional written labels.",
-    "Replace drawing and writing activities with oral vocabulary practice about transportation and travel.",
-    "Acknowledge the message and model a short written label beside the child’s marks."
+    "Replace drawing and writing activities with oral vocabulary practice about transportation and travel."
    ],
-   "answer": "Replace the marks with a conventional sentence and have the child copy it beneath the drawing.",
+   "answer": "Acknowledge the message and model a short written label beside the child’s marks.",
    "correctIndex": 0,
    "why": "The marks convey intentional written meaning, so modeling print extends emergent writing; requiring conventional copying would overlook the child's developmental representation."
   }
