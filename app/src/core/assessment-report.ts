@@ -1,8 +1,8 @@
 import {questions,sections,assessmentEligible,belongsToLesson,belongsToTopic} from './d669-content'
-import {studyFrom,examInProgress,type Study} from './d669-study'
+import type {Study} from './d669-study'
 import {readVault,ingredientById} from './alchemy'
 import {guardianView} from './sanctuary'
-import type {WorkspaceState} from './workspace'
+import type {WorkspaceState,JsonObject} from './workspace'
 const bank=new Map(questions.map(q=>[q.id,q]))
 type Session=NonNullable<Study['session']>
 export type ReportHistoryRow={kind:string;total:number;correct:number;sections:number[];at:string}
@@ -41,12 +41,6 @@ export function summarizeSession(s:Session){
  })
  return {total:items.length,correct:items.filter(x=>x.correct).length,excluded:s.ids.length-items.length,rows,misses,kind:sessionKind(s)}
 }
-export function assessmentReport(state:WorkspaceState){
- const study=studyFrom(state.progress)
- if(!study.session||examInProgress(study))return null
- return summarizeSession(study.session)
-}
-
 export function comparableHistory(study:Study,s:Session):ReportHistoryRow|null{
  const current=summarizeSession(s)
  if(!current)return null
@@ -61,7 +55,25 @@ export function completeReport(study:Study,now=Date.now()){
  if(!report||!report.total)return
  const previous=comparableHistory(study,s)
  // Historical sessions without captured rewards must not be assigned invented totals.
- if(s.report){s.report.previous=previous;s.report.finishedAt=new Date(now).toISOString()}
+ if(s.report){s.report.previous=previous;s.report.finishedAt=new Date(now).toISOString()}else{s.report={rewards:emptyRewards(),recordedAnswers:0,previous,finishedAt:new Date(now).toISOString()}}
  const row:ReportHistoryRow={kind:report.kind,total:report.total,correct:report.correct,sections:report.rows.filter(r=>r.total>0).map(r=>r.index),at:new Date(now).toISOString()}
  ;(study.reportHistory??=[]).push(row)
+}
+
+export function scheduleReportMisses(state:WorkspaceState,study:Study,now=Date.now()){
+ const session=study.session
+ if(!session||session.mode==='guided')return
+ const report=summarizeSession(session)
+ if(!report?.misses.length)return
+ const raw=state.progress.memoryVaultV1
+ const root=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{}
+ const old=root.cards
+ const cards:JsonObject=old&&typeof old==='object'&&!Array.isArray(old)?{...old}:{}
+ for(const miss of report.misses)cards[miss.question.id]={box:1,lastReviewed:now,due:now+86400000}
+ state.progress.memoryVaultV1={...root,cards}
+}
+export function captureAnswerRewards(session:Session,before:RewardTotals,after:RewardTotals,count=1){
+ const report=session.report??={rewards:emptyRewards(),recordedAnswers:0,previous:null}
+ report.rewards=addRewards(report.rewards,rewardDelta(before,after))
+ report.recordedAnswers+=count
 }
