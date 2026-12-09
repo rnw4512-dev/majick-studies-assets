@@ -1,7 +1,7 @@
 import type { StoryState } from './d669-story'
 import type { OracleState } from './d669-oracle'
 import { growFromStudy, growFromEffort } from './sanctuary'
-import {awardStudyFragment} from './egg-fragments'
+import {awardStudyFragment,dailyFragmentReceipt,qualifyingAnswerCount,rewardDay,CHEST_STEP} from './egg-fragments'
 import { assessmentEligible, questions, sections, type D669Question, currentOption } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
 import { applyGrowthPotions } from './alchemy'
@@ -69,27 +69,36 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
 }
 
 // Shared academic evidence and existing first-correct / effort ledger. Caller validates choices.
-export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669Question,choice:string,mode:StudyMode){
+export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669Question,choice:string,mode:StudyMode,now=Date.now()){
     const correct = question.answer === choice
     const previouslyAttempted = study.attempts.some(a => a.question === question.id && a.mode !== 'guided')
     const earlierMistake = study.attempts.some(a => a.question === question.id && a.mode !== 'guided' && !a.correct)
     state.sanctuary.lastStudyGrowth = []
     state.sanctuary.lastLoot = []
-    study.attempts.push({ question: question.id, chosen: choice, correct, mode: mode, at:new Date().toISOString() })
+    const eligible=assessmentEligible(question)
+    const day=rewardDay(now)
+    // On upgrade, avoid granting a second reward today for an existing timestamped correct answer.
+    const correctToday=study.attempts.some(a=>a.question===question.id&&a.mode!=='guided'&&a.chosen===question.answer&&typeof a.at==='string'&&Number.isFinite(Date.parse(a.at))&&rewardDay(Date.parse(a.at))===day)
+    study.attempts.push({ question: question.id, chosen: choice, correct, mode: mode, at:new Date(now).toISOString() })
 
     // Guided and ungraded responses cannot earn independent reward receipts.
     const receipt = 'd669:first-correct:' + question.id
-    // The legacy fragment bridge awarded one fragment per five distinct correct items.
-    // Count only new eligible independent receipts; preserve imported balance and partial progress.
-    const newlyCorrect=correct && mode !== 'guided' && assessmentEligible(question) && !state.rewards.receipts[receipt] && !study.attempts.slice(0,-1).some(a=>a.question===question.id&&a.mode!=='guided'&&a.correct)
+    // Lifetime first-correct XP and loot retain their original policy. Fragment/chest
+    // progress now uses a shared local-calendar-day receipt across all study entry points.
+    const newlyCorrect=correct && mode !== 'guided' && eligible && !state.rewards.receipts[receipt] && !study.attempts.slice(0,-1).some(a=>a.question===question.id&&a.mode!=='guided'&&a.correct)
+    const qualifies=correct&&mode!=='guided'&&eligible&&!correctToday&&!state.rewards.receipts[dailyFragmentReceipt(question.id,now)]
     const loot:string[]=[]
+    let fragment=0,chest=false
+    if(qualifies){
+      fragment=awardStudyFragment(state,question.id,now)
+      const count=qualifyingAnswerCount(state)
+      if(count%CHEST_STEP===0&&earnedStudyChest(state,'d669:ten:'+count)){chest=true;loot.push('Treasure chest')}
+    }
     if(newlyCorrect){
-      awardStudyFragment(state,question.id)
       const drop=studyLoot(state,question.id,(question.difficulty??3)>=4)
       if(drop)loot.push(drop)
-      const count=Object.keys(state.rewards.receipts).filter(k=>k.startsWith('d669:fragment-evidence:')).length
-      if(count%10===0&&earnedStudyChest(state,'d669:ten:'+count))loot.push('Treasure chest')
     }
+    state.progress.lastStudyRewardV1={questionId:question.id,day,qualified:qualifies,fragment,chest,reason:mode==='guided'?'guided':!eligible?'ineligible':!correct?'incorrect':qualifies?'qualified':'already-today'}
     if(correct&&mode!=='guided'&&assessmentEligible(question)&&earlierMistake&&!state.rewards.receipts['vault:repair:'+question.id]){
       const drop=studyLoot(state,'repair:'+question.id,true,true)
       if(drop)loot.push(drop)
