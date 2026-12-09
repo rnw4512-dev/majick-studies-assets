@@ -13,12 +13,24 @@ export function fragmentProgress(s:WorkspaceState){
  const row=object(s.progress.eggFragmentStudyV1),count=row.pending
  return typeof count==='number'&&Number.isInteger(count)&&count>=0&&count<FRAGMENT_STEP?count:importedRemainder(s)
 }
-export function awardStudyFragment(s:WorkspaceState,id:string){
- const receipt='d669:fragment-evidence:'+id
- if(!id||s.rewards.receipts[receipt])return 0
+// Keep historical lifetime receipts and count daily receipts in the same prefix.
+export const CHEST_STEP=10
+export function qualifyingAnswerCount(s:WorkspaceState){
+ return Object.keys(s.rewards.receipts).filter(k=>k.startsWith('d669:fragment-evidence:')).length
+}
+export function rewardDay(now=Date.now()){
+ const d=new Date(now)
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
+}
+export function dailyFragmentReceipt(id:string,now=Date.now()){
+ return 'd669:fragment-evidence:day:'+rewardDay(now)+':'+id
+}
+export function awardStudyFragment(s:WorkspaceState,id:string,now=Date.now()){
+ const receipt=dailyFragmentReceipt(id,now)
+ if(!id||!Number.isFinite(now)||s.rewards.receipts[receipt])return 0
  s.rewards.receipts[receipt]=true
  const count=fragmentProgress(s)+1
- s.progress.eggFragmentStudyV1={pending:count%FRAGMENT_STEP}
+ s.progress.eggFragmentStudyV1={...object(s.progress.eggFragmentStudyV1),pending:count%FRAGMENT_STEP}
  if(count===FRAGMENT_STEP){s.rewards.fragments++;return 1}
  return 0
 }
