@@ -1,0 +1,52 @@
+import {describe,it,expect} from 'vitest'
+import {newWorkspace} from '../src/core/workspace'
+import {performCare,buyCareItem,careNeeds,careInventory,careOwned,favoriteItem,personalBed,careMood} from '../src/core/guardian-care'
+import {countDailyAnswer} from '../src/core/treasury'
+const T=Date.parse('2026-12-09T15:00:00Z')
+function make(extra:(s:ReturnType<typeof newWorkspace>['state'])=>void=()=>{}){
+ const s=newWorkspace('t','2026-12-09T00:00:00Z').state
+ s.guardians={v:{type:'luna',name:'Velora',bond:10},c:{type:'ember',name:'Cascade',bond:2}} as never
+ extra(s);return s
+}
+const legacy=(s:ReturnType<typeof make>,account:Record<string,unknown>,v3311?:Record<string,unknown>)=>{s.extensions.legacyImportV1={fields:{majickAccount:account,...(v3311?{v3311}:{})}} as never}
+describe('Guardian care (restored from the original app)',()=>{
+ it('feeding needs a meal; the Boutique sells three for 6 crystals; amounts match the original',()=>{
+  const s=make();expect(()=>performCare(s,'v','feed',T)).toThrow(/Moonberry/)
+  s.rewards.crystals=10;buyCareItem(s,'moonberry-meal');expect(s.rewards.crystals).toBe(4);expect(careInventory(s)['moonberry-meal']).toBe(3)
+  const before=careNeeds(s,'v').hunger;performCare(s,'v','feed',T)
+  expect(careNeeds(s,'v').hunger).toBe(Math.min(100,before+34));expect((s.guardians.v as {bond:number}).bond).toBe(13);expect(careInventory(s)['moonberry-meal']).toBe(2)
+ })
+ it('reads imported care data: needs, meals, owned brush and bed carry over without being deleted',()=>{
+  const s=make();legacy(s,{guardianCare:{guardians:{v:{hunger:40,grooming:30}}},guardianInventory:{'moonberry-meal':2,'starlight-treat':1},guardianOwned:['moon-silver-brush']},{sanctuaryState:{bedAssignments:{'bed-east':'v'}}})
+  expect(careNeeds(s,'v')).toMatchObject({hunger:40,grooming:30});expect(careOwned(s)).toContain('moon-silver-brush')
+  expect(personalBed(s,'v')).toEqual({id:'bed-east',label:'Amethyst Bed'})
+  performCare(s,'v','groom',T);expect(careNeeds(s,'v').grooming).toBe(68)
+  performCare(s,'v','feed',T);expect(careInventory(s)).toMatchObject({'moonberry-meal':1,'starlight-treat':1})
+  expect((s.extensions.legacyImportV1 as {fields:{majickAccount:{guardianInventory:Record<string,number>}}}).fields.majickAccount.guardianInventory['moonberry-meal']).toBe(2)
+ })
+ it('a favorite toy gives the original bonus (fun +44, bond +7); others give fun +32, bond +4',()=>{
+  const s=make();s.rewards.crystals=100;expect(favoriteItem(s,'v').id).toBe('velvet-moon-cushion')
+  const r1=performCare(s,'v','play',T);expect(r1).toMatchObject({favoriteBonus:false,bond:4,toy:'starter-ribbon-toy'})
+  buyCareItem(s,'velvet-moon-cushion');const r2=performCare(s,'v','play',T);expect(r2).toMatchObject({favoriteBonus:true,bond:7})
+  expect(()=>buyCareItem(s,'velvet-moon-cushion')).toThrow(/already/)
+ })
+ it('rest uses the personal bed and gives a bigger bond in a familiar bed',()=>{
+  const s=make();expect(performCare(s,'c','sleep',T).bond).toBe(2);expect(performCare(s,'c','sleep',T+1).bond).toBe(5)
+  expect(personalBed(s,'c').label).toBe('Amethyst Bed')
+ })
+ it('affection has a 10-minute bond cooldown; needs never decay over time',()=>{
+  const s=make();expect(performCare(s,'v','affection',T).bond).toBe(4);expect(performCare(s,'v','affection',T+60000).bond).toBe(0)
+  expect(performCare(s,'v','affection',T+600001).bond).toBe(4)
+  const n=careNeeds(s,'v');expect(careNeeds(s,'v')).toEqual(n);expect(careMood(n).label).toBeTruthy()
+ })
+ it('refuses missing crystals, unknown items and unknown Guardians',()=>{
+  const s=make();s.rewards.crystals=3
+  expect(()=>buyCareItem(s,'moonberry-meal')).toThrow(/3 more Moon Crystals/);expect(()=>buyCareItem(s,'nope')).toThrow()
+  expect(()=>performCare(s,'zzz','water',T)).toThrow();expect(s.rewards.crystals).toBe(3)
+ })
+ it('the daily study goal also brings one Starlight Treat',()=>{
+  const s=make();for(let i=0;i<5;i++)countDailyAnswer(s,T)
+  expect(careInventory(s)['starlight-treat']).toBe(1);countDailyAnswer(s,T);expect(careInventory(s)['starlight-treat']).toBe(1)
+  performCare(s,'c','treat',T);expect(careInventory(s)['starlight-treat']).toBe(0)
+ })
+})
