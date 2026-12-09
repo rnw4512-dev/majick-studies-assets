@@ -251,7 +251,6 @@
           {#if rewardNotice}<p role="status">{rewardNotice}</p>{/if}
           {#if session.review?.kind==='final-moon'}
             {@const improved=improvedSections(study,session.review.baseline)}
-            <p>Practice evidence only — not an official WGU score or passing prediction.</p>
             <h4>Sections improved</h4>
             {#if improved.length}<ul>{#each improved as item}<li>{item.title}: {Math.round(100*item.before.correct/item.before.attempted)}% → {Math.round(100*item.after.correct/item.after.attempted)}%</li>{/each}</ul>{:else}<p>No measured accuracy increase in previously assessed sections this review. New coverage is not an accuracy comparison.</p>{/if}
             <a class="portal" href="#/trials">Return to Exam Day</a>

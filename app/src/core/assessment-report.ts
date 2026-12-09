@@ -57,7 +57,8 @@ export function completeReport(study:Study,now=Date.now()){
  // Historical sessions without captured rewards must not be assigned invented totals.
  if(s.report){s.report.previous=previous;s.report.finishedAt=new Date(now).toISOString()}else{s.report={rewards:emptyRewards(),recordedAnswers:0,previous,finishedAt:new Date(now).toISOString()}}
  const row:ReportHistoryRow={kind:report.kind,total:report.total,correct:report.correct,sections:report.rows.filter(r=>r.total>0).map(r=>r.index),at:new Date(now).toISOString()}
- ;(study.reportHistory??=[]).push(row)
+ // Bounded: comparisons only need recent sessions.
+ study.reportHistory=[...(study.reportHistory??[]),row].slice(-100)
 }
 
 export function scheduleReportMisses(state:WorkspaceState,study:Study,now=Date.now()){
