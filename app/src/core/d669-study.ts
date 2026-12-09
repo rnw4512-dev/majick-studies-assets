@@ -1,3 +1,4 @@
+import {rewardSnapshot,captureAnswerRewards,completeReport,scheduleReportMisses,type SessionReportData,type ReportHistoryRow} from './assessment-report'
 import type { StoryState } from './d669-story'
 import type { OracleState } from './d669-oracle'
 import { growFromStudy, growFromEffort, settleFocusedEgg } from './sanctuary'
@@ -10,9 +11,9 @@ import { countDailyAnswer, repairCrystal, studyLoot, earnedStudyChest } from './
 export type StudyMode = 'guided' | 'independent' | 'test'
 type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode; at?:string }
 export type ExamDraft = {cursor:number;answers:string[];flags:number[];startedAt:number;deadline:number|null}
-type StudySession = { exam?:ExamDraft; mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
+type StudySession = { report?:SessionReportData; exam?:ExamDraft; mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
 export type AssessmentResult = { ids: string[]; choices: string[]; score: number; sectionScores: { correct: number; total: number }[] }
-export type Study = { story?: StoryState; oracle?: OracleState; assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
+export type Study = { reportHistory?:ReportHistoryRow[]; story?: StoryState; oracle?: OracleState; assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
 const key = 'd669StudyV1'
 const byId = new Map(questions.map(question => [question.id, question]))
 
@@ -63,8 +64,10 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
     const session = study.session
     const question = session && studyQuestion(session)
     if (!session || session.exam || !question || session.choices.length !== session.index || !question.options.includes(choice)) return
+    const before=rewardSnapshot(state)
     session.choices.push(choice)
     recordStudyAnswer(state,study,question,choice,session.mode)
+    captureAnswerRewards(session,before,rewardSnapshot(state))
   })
 }
 
@@ -150,6 +153,14 @@ export function advanceStudy(study: Study) {
   }
 }
 
+export function advanceStudyWithReport(state:WorkspaceState){
+ updateStudy(state,study=>{
+  const before=study.session?.index
+  advanceStudy(study)
+  if(study.session&&before!==study.session.index&&study.session.index===study.session.ids.length){completeReport(study);scheduleReportMisses(state,study)}
+ })
+}
+
 export function studyScore(session: StudySession) {
   return session.choices.reduce((total, choice, index) =>
     total + Number(byId.get(session.ids[index])?.answer === choice), 0)
@@ -198,6 +209,7 @@ export const examInProgress=(study:Study)=>study.session?.mode==='test'&&study.s
   updateStudy(state,study=>{
    const {s,d}=activeExam(study)
    if(d.answers.length!==50||new Set(s.ids).size!==50||s.ids.some((id,i)=>!byId.get(id)||!assessmentEligible(byId.get(id)!)||!byId.get(id)!.options.includes(d.answers[i])))throw Error('Answer all 50 questions before submitting.')
+   const before=rewardSnapshot(state)
    const answers=[...d.answers]
    // Only the final choices enter the existing attempt/reward ledger, exactly once.
    s.choices=answers
@@ -206,5 +218,7 @@ export const examInProgress=(study:Study)=>study.session?.mode==='test'&&study.s
    if(studyScore(s)>=40&&earnedStudyChest(state,'d669:exam-first-80'))state.sanctuary.lastLoot=[...((state.sanctuary.lastLoot as string[]|undefined)??[]),'Exam treasure chest']
    const sectionScores=sections.map((_,i)=>({total:s.ids.filter(id=>byId.get(id)?.section==='Section '+(i+1)).length,correct:s.ids.filter((id,j)=>byId.get(id)?.section==='Section '+(i+1)&&byId.get(id)?.answer===answers[j]).length}))
    ;(study.assessments??=[]).push({ids:[...s.ids],choices:answers,score:studyScore(s),sectionScores})
+   captureAnswerRewards(s,before,rewardSnapshot(state),answers.length)
+   completeReport(study);scheduleReportMisses(state,study)
   })
  }

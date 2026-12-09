@@ -1,4 +1,6 @@
 <script lang="ts">
+  import AssessmentReport from './AssessmentReport.svelte'
+  import type {D669Question} from '../../core/d669-content'
   import RewardLedger from '../magic/RewardLedger.svelte'
   import { activeGuardian, guardianView, focusEgg, object } from '../../core/sanctuary'
   import ExamSimulator from './ExamSimulator.svelte'
@@ -10,7 +12,7 @@
     adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, quickPractice, sourceLink, topicPractice, wholeCourseTest
   } from '../../core/d669-content'
   import {
-    advanceStudy, masterySummary, mistakeBank, sectionProgress, selectLesson, startStudy, studyFrom, studyQuestion, studyScore, submitAnswer, updateStudy,
+    advanceStudyWithReport, masterySummary, mistakeBank, sectionProgress, selectLesson, startStudy, studyFrom, studyQuestion, studyScore, submitAnswer, updateStudy,
     type StudyMode
   } from '../../core/d669-study'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
@@ -89,6 +91,11 @@
     }
   }
 
+  async function repairSession(bank:D669Question[]) {
+    if(!canStart||!bank.length)return
+    if(await change(state=>updateStudy(state,draft=>startStudy(draft,'independent',bank)),'session')){await tick();anchor?.focus()}
+  }
+
   async function repairMistakes() {
     if (!canStart || !mistakes.length) return
     if (await change(state => updateStudy(state, draft => startStudy(draft, 'independent', mistakes)), 'session')) { await tick(); anchor?.focus() }
@@ -126,7 +133,7 @@
   async function next() {
     rewardNotice = ''
     growthNotice = []
-    if (await change(state => updateStudy(state, advanceStudy))) {
+    if (await change(advanceStudyWithReport)) {
       await tick()
       anchor?.focus()
       if(session?.review?.kind==='final-moon'&&session.index===session.ids.length)emitRoomReaction('trial','trials')
@@ -240,10 +247,10 @@
         {:else}
           <h3 tabindex="-1" bind:this={anchor}>{session.review?.kind==='final-moon'?'Final Moon Review score':session.mode === 'test' ? 'D669 test score' : 'Practice score'}</h3>
           <p class="d669-score">{studyScore(session)} / {session.ids.length} correct</p>
+          <AssessmentReport {session} {busy} onRepair={repairSession} onLesson={openLesson}/>
           {#if rewardNotice}<p role="status">{rewardNotice}</p>{/if}
           {#if session.review?.kind==='final-moon'}
             {@const improved=improvedSections(study,session.review.baseline)}
-            <p>Practice evidence only — not an official WGU score or passing prediction.</p>
             <h4>Sections improved</h4>
             {#if improved.length}<ul>{#each improved as item}<li>{item.title}: {Math.round(100*item.before.correct/item.before.attempted)}% → {Math.round(100*item.after.correct/item.after.attempted)}%</li>{/each}</ul>{:else}<p>No measured accuracy increase in previously assessed sections this review. New coverage is not an accuracy comparison.</p>{/if}
             <a class="portal" href="#/trials">Return to Exam Day</a>
