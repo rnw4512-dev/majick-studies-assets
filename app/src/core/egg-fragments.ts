@@ -28,10 +28,15 @@ export function studyRewardDay(s:WorkspaceState,now=Date.now()){
  const fragments=raw.day===day&&typeof raw.fragments==='number'&&Number.isInteger(raw.fragments)?Math.max(0,Math.min(DAILY_FRAGMENT_CAP,raw.fragments)):0
  return {day,ids,fragments}
 }
+// One lifetime receipt per question marks that it has qualified at least once (bounded by the bank size).
+export const everQualified=(s:WorkspaceState,id:string)=>s.rewards.receipts['d669:fragment-evidence:'+id]===true
 export function awardStudyFragment(s:WorkspaceState,id:string,now=Date.now()){
  const daily=studyRewardDay(s,now)
  if(!id||!Number.isFinite(now)||daily.ids.includes(id))return 0
- const qualifyingCount=qualifyingAnswerCount(s)+1
+ // Seed the counter from history before writing this question's lifetime receipt.
+ const seeded=qualifyingAnswerCount(s)
+ s.rewards.receipts['d669:fragment-evidence:'+id]=true
+ const qualifyingCount=seeded+1
  const pending=fragmentProgress(s)
  daily.ids.push(id)
  let fragment=0,next=pending

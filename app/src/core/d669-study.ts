@@ -1,7 +1,7 @@
 import type { StoryState } from './d669-story'
 import type { OracleState } from './d669-oracle'
-import { growFromStudy, growFromEffort } from './sanctuary'
-import {awardStudyFragment,dailyFragmentReceipt,qualifyingAnswerCount,rewardDay,CHEST_STEP} from './egg-fragments'
+import { growFromStudy, growFromEffort, settleFocusedEgg } from './sanctuary'
+import {awardStudyFragment,qualifyingAnswerCount,rewardDay,studyRewardDay,everQualified,CHEST_STEP,DAILY_FRAGMENT_CAP} from './egg-fragments'
 import { assessmentEligible, questions, sections, type D669Question, currentOption } from './d669-content'
 import type { JsonObject, WorkspaceState } from './workspace'
 import { applyGrowthPotions } from './alchemy'
@@ -68,6 +68,15 @@ export function submitAnswer(state: WorkspaceState, choice: string) {
   })
 }
 
+// A Memory Vault card is due today (read directly to avoid a module cycle with memory-vault.ts, which records
+// its reviews through recordStudyAnswer). Mirrors memory-vault.ts validation of box and timestamps.
+function vaultCardDue(state:WorkspaceState,id:string,now:number){
+  const raw=state.progress.memoryVaultV1,cards=raw&&typeof raw==='object'&&!Array.isArray(raw)?(raw as Record<string,unknown>).cards:undefined
+  const c=cards&&typeof cards==='object'&&!Array.isArray(cards)&&Object.hasOwn(cards,id)?(cards as Record<string,unknown>)[id]:undefined
+  if(!c||typeof c!=='object'||Array.isArray(c))return false
+  const {box,due}=c as Record<string,unknown>
+  return typeof box==='number'&&Number.isInteger(box)&&box>=1&&box<=5&&typeof due==='number'&&Number.isFinite(due)&&due<=now
+}
 // Shared academic evidence and existing first-correct / effort ledger. Caller validates choices.
 export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669Question,choice:string,mode:StudyMode,now=Date.now()){
     const correct = question.answer === choice
@@ -86,7 +95,16 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
     // Lifetime first-correct XP and loot retain their original policy. Fragment/chest
     // progress now uses a shared local-calendar-day receipt across all study entry points.
     const newlyCorrect=correct && mode !== 'guided' && eligible && !state.rewards.receipts[receipt] && !study.attempts.slice(0,-1).some(a=>a.question===question.id&&a.mode!=='guided'&&a.correct)
-    const qualifies=correct&&mode!=='guided'&&eligible&&!correctToday&&!state.rewards.receipts[dailyFragmentReceipt(question.id,now)]
+    // Fragment/chest progress (owner rule, 2026-12-08): a correct independent answer qualifies when the question
+    // has never qualified, repairs the learner's latest independent miss, or is a Memory Vault card due today;
+    // at most once per question per day. Re-answering already-known questions does not re-earn.
+    const lastBefore=[...study.attempts.slice(0,-1)].reverse().find(a=>a.question===question.id&&a.mode!=='guided')
+    const repair=!!lastBefore&&!lastBefore.correct
+    // 'new' keeps the original no-retroactive rule: answered correctly before fragments existed never re-earns as new.
+    const route=newlyCorrect&&!everQualified(state,question.id)?'new':repair?'repair':vaultCardDue(state,question.id,now)?'review':null
+    const already=correctToday||studyRewardDay(state,now).ids.includes(question.id)
+    const qualifies=correct&&mode!=='guided'&&eligible&&!already&&route!==null
+    const capped=qualifies&&studyRewardDay(state,now).fragments>=DAILY_FRAGMENT_CAP
     const loot:string[]=[]
     let fragment=0,chest=false
     if(qualifies){
@@ -98,7 +116,9 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
       const drop=studyLoot(state,question.id,(question.difficulty??3)>=4)
       if(drop)loot.push(drop)
     }
-    state.progress.lastStudyRewardV1={questionId:question.id,day,qualified:qualifies,fragment,chest,reason:mode==='guided'?'guided':!eligible?'ineligible':!correct?'incorrect':qualifies?'qualified':'already-today'}
+    // A full egg filled in one sitting settles on the next day's qualifying or first-correct answer.
+    if(qualifies||newlyCorrect)settleFocusedEgg(state,now)
+    state.progress.lastStudyRewardV1={questionId:question.id,day,qualified:qualifies,fragment,chest,route:qualifies?route:null,capped,reason:mode==='guided'?'guided':!eligible?'ineligible':!correct?'incorrect':qualifies?(capped?'capped':'qualified'):already?'already-today':'mastered'}
     if(correct&&mode!=='guided'&&assessmentEligible(question)&&earlierMistake&&!state.rewards.receipts['vault:repair:'+question.id]){
       const drop=studyLoot(state,'repair:'+question.id,true,true)
       if(drop)loot.push(drop)
@@ -111,7 +131,7 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
       state.rewards.receipts[receipt] = true
       state.rewards.xp += 10
       state.rewards.crystals += 1
-      growFromStudy(state, (question.difficulty ?? 3) >= 4)
+      growFromStudy(state, (question.difficulty ?? 3) >= 4, now)
       if (mode === 'independent' || mode === 'test') { const growth = Array.isArray(state.sanctuary.lastStudyGrowth) ? state.sanctuary.lastStudyGrowth as string[] : []; applyGrowthPotions(state, growth); state.sanctuary.lastStudyGrowth = growth }
     } else if (!correct && mode !== 'guided' && assessmentEligible(question) && !previouslyAttempted && !state.rewards.receipts[receipt] && !state.rewards.receipts['d669:first-effort:'+question.id]) {
       // Only the first independent encounter can grant consolation growth. Never replay imported history.
