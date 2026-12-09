@@ -1,5 +1,7 @@
 <script lang="ts">
- import {untrack} from 'svelte'
+ import {untrack,onMount,tick} from 'svelte'
+ import {memoryVault,reviewMemoryCard,MEMORY_INTERVALS} from '../../core/memory-vault'
+ import type {D669Question} from '../../core/d669-content'
  import {searchGlossary,searchComparisons} from '../../core/grimoire-study-tools'
  import type {Workspace} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
@@ -12,12 +14,29 @@
  let locked=$derived(examInProgress(studyFrom(workspace.state.progress)))
  let entries=$derived(grimoireEntries(studyFrom(workspace.state.progress),Date.now()))
  let cards=$derived(filter==='pinned'?adaptivePool.filter(q=>draft.pins.includes(q.id)):entries.filter(e=>filter==='all'||!e.evidence.correct).map(e=>e.question))
- let tab=$state<'mistakes'|'glossary'|'comparisons'|'print'>('mistakes'),search=$state(''),section=$state('all'),termIndex=$state(0),termOpen=$state(false)
+ let tab=$state<'mistakes'|'glossary'|'comparisons'|'print'|'memory'>('mistakes'),search=$state(''),section=$state('all'),termIndex=$state(0),termOpen=$state(false)
  let terms=$derived(searchGlossary(search)),pairings=$derived(searchComparisons(search,section))
  let term=$derived(terms[termIndex])
  let printScope=$state('unresolved'),includeNotes=$state(true)
  let printCards=$derived((printScope==='pinned'?adaptivePool.filter(q=>draft.pins.includes(q.id)):entries.filter(e=>printScope==='all'||!e.evidence.correct).map(e=>e.question)).filter(q=>section==='all'||q.section===section))
  let printPairs=$derived(searchComparisons('',section))
+ let now=$state(Date.now()),reviewFeedback=$state<{question:D669Question;choice:string;correct:boolean;box:number;due:number}|null>(null),reviewIssue=$state('')
+ let vault=$derived(memoryVault(workspace.state,now)),dueCard=$derived(vault.due[0])
+ let reviewHeading=$state<HTMLElement>()
+ onMount(()=>{const refresh=()=>{now=Date.now()};const timer=setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh)}})
+ async function answerMemory(choice:string){
+  if(busy||locked||!dueCard||reviewFeedback)return
+  const question=dueCard.question,previousBox=dueCard.box,at=Date.now()
+  busy=true;reviewIssue=''
+  try{
+   const next=await store.update(workspace.localRevision,s=>{reviewMemoryCard(s,question.id,choice,at)})
+   onWorkspace(next);now=at
+   const box=choice===question.answer?Math.min(5,previousBox+1):1
+   reviewFeedback={question,choice,correct:choice===question.answer,box,due:at+MEMORY_INTERVALS[box-1]*86400000}
+   await tick();reviewHeading?.focus()
+  }catch{reviewIssue='Review could not be saved. Your saved progress is protected. Please try again.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}
+ }
+ async function nextMemory(){reviewFeedback=null;now=Date.now();await tick();reviewHeading?.focus()}
  function switchTab(t:typeof tab){tab=t;search='';section='all';termIndex=0;termOpen=false}
  function moveTerm(delta:number){if(terms.length)termIndex=(termIndex+delta+terms.length)%terms.length;termOpen=false}
  function printSheet(){window.print()}
@@ -27,7 +46,7 @@
 <section class="grimoire" aria-label="Scholar's Grimoire">
  <header><small>MOONLIT COLLEGIUM · PERSONAL STUDY BOOK</small><h2>Scholar's Grimoire</h2><p>Turn your independent mistakes into retrieval-practice flashcards. Reading or revealing a card does not count as academic evidence.</p></header>
  {#if locked}<p class="exam-lock" role="status">Your 50-question rehearsal is in progress. The Grimoire opens again after you submit it, so the practice exam stays independent.</p><a class="portal" href="#/study">Resume your rehearsal</a>{:else}
- <nav class="tabs" aria-label="Grimoire sections">{#each ['mistakes','glossary','comparisons','print'] as t}<button class="portal" aria-pressed={tab===t} onclick={()=>switchTab(t as typeof tab)}>{t==='mistakes'?'Mistakes & notes':t==='glossary'?'Enchanted Lexicon':t==='comparisons'?'Compare concepts':'Study sheets'}</button>{/each}</nav>
+ <nav class="tabs" aria-label="Grimoire sections">{#each ['mistakes','glossary','comparisons','print','memory'] as t}<button class="portal" aria-pressed={tab===t} onclick={()=>switchTab(t as typeof tab)}>{t==='mistakes'?'Mistakes & notes':t==='glossary'?'Enchanted Lexicon':t==='comparisons'?'Compare concepts':t==='memory'?'Memory Vault':'Study sheets'}</button>{/each}</nav>
  {#if tab==='mistakes'}
  <label>Personal notes<textarea rows="5" maxlength="12000" bind:value={draft.notes} oninput={()=>notice=''} disabled={busy}></textarea></label>
  <button class="portal" disabled={busy} onclick={save}>{busy?'Saving…':'Save Grimoire'}</button>
@@ -41,6 +60,34 @@
  <button class="portal" aria-expanded={revealed.includes(q.id)} onclick={()=>revealed=revealed.includes(q.id)?revealed.filter(id=>id!==q.id):[...revealed,q.id]}>{revealed.includes(q.id)?'Hide answer':'Reveal answer'}</button>
  {#if revealed.includes(q.id)}<p><strong>{q.answer}</strong></p><p>{q.why}</p>{/if}</article>
  {:else}<p>No cards in this view yet. Independent practice will populate your mistake history.</p>{/each}
+ {:else if tab==='memory'}
+ <section class="memory-vault" aria-label="Memory Vault">
+ <h3>Memory Vault · Daily retrieval</h3>
+ <p role="status">{vault.due.length} due now · {vault.total} cards in your review pool</p>
+ <p>Recall without hints. Correct answers move up a box; missed answers return to Box 1. Reviews save to your existing study history.</p>
+ <div class="memory-boxes" aria-label="Review intervals">{#each MEMORY_INTERVALS as days,i}<span>Box {i+1}<br />{days} {days===1?'day':'days'}</span>{/each}</div>
+ {#if reviewIssue}<p role="alert">{reviewIssue}</p>{/if}
+ {#if reviewFeedback}
+ <article>
+ <h3 tabindex="-1" bind:this={reviewHeading}>{reviewFeedback.correct?'✓ Correct — memory strengthened':'✗ Not quite — time to mend this memory'}</h3>
+ <p>{reviewFeedback.question.prompt}</p>
+ <p>Your answer: {reviewFeedback.choice}</p><p><strong>Correct answer:</strong> {reviewFeedback.question.answer}</p><p>{reviewFeedback.question.why}</p>
+ <p>Saved · Box {reviewFeedback.box} · Next review {new Date(reviewFeedback.due).toLocaleString()}</p>
+ <button class="portal" onclick={nextMemory} disabled={busy}>Next memory</button>
+ </article>
+ {:else if dueCard}
+ <article>
+ <small>{dueCard.question.section} · Box {dueCard.box}</small>
+ <h3 tabindex="-1" bind:this={reviewHeading}>{dueCard.question.prompt}</h3>
+ <div class="memory-options">{#each dueCard.question.options as option}<button class="portal" disabled={busy} onclick={()=>answerMemory(option)}>{option}</button>{/each}</div>
+ </article>
+ {:else}
+ <article><h3 tabindex="-1" bind:this={reviewHeading}>{vault.total?'All caught up!':'Your Vault is ready'}</h3>
+ <p>{vault.total?'Your memories are resting until their next review.':'Complete independent practice or save a pinned question to begin.'}</p>
+ {#if vault.nextDue!==null}<p>Next review: {new Date(vault.nextDue).toLocaleString()}</p>{/if}
+ <a class="portal" href="#/study">Return to study</a></article>
+ {/if}
+ </section>
  {:else if tab==='glossary'}
  <label>Search glossary<input type="search" bind:value={search} oninput={()=>{termIndex=0;termOpen=false}} placeholder="Term or definition"/></label>
  <p role="status">{terms.length} matching terms</p>
@@ -68,5 +115,6 @@
 <style>
 .grimoire{display:grid;gap:.7rem;background:#21162fee;color:#fff0dc;border:1px solid #b99a64;border-radius:14px;padding:.8rem;min-width:0;overflow-wrap:anywhere}.grimoire h2,.grimoire h3,.grimoire p{margin:.25rem 0}.grimoire h2,.grimoire small{color:#ffe1a2}.grimoire article{background:#302040;border:1px solid #9173a6;border-radius:10px;padding:.7rem}.grimoire label{display:grid;gap:.3rem}.grimoire textarea{box-sizing:border-box;width:100%;min-width:0;background:#1e142e;color:#fff0dc;border:1px solid #af96c7;border-radius:8px;padding:.6rem;font:inherit}.grimoire .portal{min-height:44px;max-width:100%;white-space:normal;margin:.15rem}.tabs{display:flex;gap:.3rem;flex-wrap:wrap}.grimoire [aria-pressed=true]{outline:2px solid #ffdb93}.grimoire [role=alert]{color:#ffb3b3}
 .grimoire input[type=search],.grimoire select{box-sizing:border-box;width:100%;background:#1e142e;color:#fff0dc;border:1px solid #af96c7;border-radius:8px;padding:.6rem;font:inherit}.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.7rem}.comparison>div{border:1px solid #9173a6;border-radius:8px;padding:.5rem}.grimoire .inline{display:flex;align-items:center}.note-text{white-space:pre-wrap}
+.memory-vault{display:grid;gap:.65rem;min-width:0}.memory-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:.35rem}.memory-boxes span{background:#302040;border:1px solid #b99a64;border-radius:8px;padding:.4rem;text-align:center;font-size:.85rem}.memory-options{display:grid;gap:.4rem}.memory-options button{text-align:left;width:100%;overflow-wrap:anywhere}
 @media print{:global(body:has(.study-sheet) *){visibility:hidden}:global(body:has(.study-sheet) .study-sheet),:global(body:has(.study-sheet) .study-sheet *){visibility:visible}:global(body:has(.study-sheet) *){overflow:visible!important;max-height:none!important}:global(body:has(.study-sheet) .study-sheet){position:absolute;left:0;top:0;width:100%;background:white;color:#17121c;padding:0;box-sizing:border-box}.study-sheet article{background:white;color:#17121c;border:1px solid #aaa;break-inside:avoid;margin:.5rem 0}.study-sheet h2,.study-sheet h3{color:#392451}}
 </style>
