@@ -26,12 +26,12 @@
  onMount(()=>{const refresh=()=>{now=Date.now()};const timer=setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh)}})
  async function answerMemory(choice:string){
   if(busy||locked||!dueCard||reviewFeedback)return
-  const question=dueCard.question,at=Date.now()
+  const question=dueCard.question,previousBox=dueCard.box,at=Date.now()
   busy=true;reviewIssue=''
   try{
    const next=await store.update(workspace.localRevision,s=>{reviewMemoryCard(s,question.id,choice,at)})
    onWorkspace(next);now=at
-   const box=choice===question.answer?Math.min(5,dueCard.box+1):1
+   const box=choice===question.answer?Math.min(5,previousBox+1):1
    reviewFeedback={question,choice,correct:choice===question.answer,box,due:at+MEMORY_INTERVALS[box-1]*86400000}
    await tick();reviewHeading?.focus()
   }catch{reviewIssue='Review could not be saved. Your saved progress is protected. Please try again.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}
