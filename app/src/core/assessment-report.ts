@@ -5,6 +5,8 @@ import {guardianView} from './sanctuary'
 import type {WorkspaceState} from './workspace'
 const bank=new Map(questions.map(q=>[q.id,q]))
 type Session=NonNullable<Study['session']>
+export type ReportHistoryRow={kind:string;total:number;correct:number;sections:number[];at:string}
+export type SessionReportData={rewards:RewardTotals;recordedAnswers:number;previous:ReportHistoryRow|null;finishedAt?:string}
 export type RewardTotals={xp:number;crystals:number;fragments:number;chests:number;ingredients:Record<string,number>;guardians:Record<string,{name:string;xp:number;bond:number}>}
 export function rewardSnapshot(s:WorkspaceState):RewardTotals{
  const {xp,crystals,fragments,chests}=s.rewards
@@ -43,4 +45,23 @@ export function assessmentReport(state:WorkspaceState){
  const study=studyFrom(state.progress)
  if(!study.session||examInProgress(study))return null
  return summarizeSession(study.session)
+}
+
+export function comparableHistory(study:Study,s:Session):ReportHistoryRow|null{
+ const current=summarizeSession(s)
+ if(!current)return null
+ const coverage=current.rows.filter(r=>r.total>0).map(r=>r.index)
+ const history=study.reportHistory??[]
+ return [...history].reverse().find(r=>r.kind===current.kind&&r.total===current.total&&Array.isArray(r.sections)&&r.sections.join(',')===coverage.join(',')&&Number.isFinite(r.correct)&&r.correct>=0&&r.correct<=r.total)??null
+}
+export function completeReport(study:Study,now=Date.now()){
+ const s=study.session
+ if(!s||s.report?.finishedAt)return
+ const report=summarizeSession(s)
+ if(!report||!report.total)return
+ const previous=comparableHistory(study,s)
+ // Historical sessions without captured rewards must not be assigned invented totals.
+ if(s.report){s.report.previous=previous;s.report.finishedAt=new Date(now).toISOString()}
+ const row:ReportHistoryRow={kind:report.kind,total:report.total,correct:report.correct,sections:report.rows.filter(r=>r.total>0).map(r=>r.index),at:new Date(now).toISOString()}
+ ;(study.reportHistory??=[]).push(row)
 }
