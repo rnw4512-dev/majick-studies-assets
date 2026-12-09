@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { favoriteItem, CARE_CATALOG } from './core/guardian-care'
+  import type { WorkspaceState } from './core/workspace'
+  // The toy each Guardian bats in the Sanctuary painting: its favorite when owned, otherwise the starter ribbon.
+  const habitatToys = (st: WorkspaceState) => Object.fromEntries(Object.keys(st.guardians).map(id => { const f = favoriteItem(st, id); return [id, f.owned ? CARE_CATALOG.find(i => i.id === f.id)?.icon ?? '〰' : '〰'] }))
   import { LOCAL_DB } from './core/local-workspace'
   import RewardLedger from './ui/magic/RewardLedger.svelte'
   import { onMount, tick, untrack } from 'svelte'
@@ -143,7 +147,7 @@
       {:else}
         {#if storyView}<header class="room-heading utility-heading story-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>The Whispering Library</h1></header>
         {:else}<section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
-          <RoomScene room={current} portrait={true} guardians={current==='sanctuary'&&workspace?Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)):[]} reaction={roomReaction?.room===current?roomReaction:undefined}/>
+          <RoomScene room={current} portrait={true} guardians={current==='sanctuary'&&workspace?Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)):[]} toys={current==='sanctuary'&&workspace?habitatToys(workspace.state):{}} reaction={roomReaction?.room===current?roomReaction:undefined}/>
           <header class="scene-plaque">
             <h1 id="main-heading" tabindex="-1" bind:this={heading}>{room.name}</h1>
             {#if current === 'home'}<p>Welcome home, Scholar. Your lessons await.</p>{/if}
