@@ -1,32 +1,49 @@
 <script lang="ts">
   // Bramble's Reward Ledger: the Bramble Sprite reports real progress toward the next egg fragment, mystery egg,
   // treasure chest and hatch. Read-only: it never grants, spends or changes rewards.
-  import { fragmentProgress, FRAGMENT_STEP, EGG_COST } from '../../core/egg-fragments'
+  import { fragmentProgress, FRAGMENT_STEP, EGG_COST, qualifyingAnswerCount, CHEST_STEP } from '../../core/egg-fragments'
   import type { WorkspaceState } from '../../core/workspace'
+  import { moonlightSpansTwoDays } from '../../core/sanctuary'
 
   let { state, compact = false }: { state: WorkspaceState; compact?: boolean } = $props()
-  const CHEST_STEP = 10
   const rec = (v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : {})
   const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 0)
 
   let pending = $derived(fragmentProgress(state))
   let fragments = $derived(num(state.rewards.fragments))
   let chests = $derived(num(state.rewards.chests))
-  let evidence = $derived(Object.keys(state.rewards.receipts).filter(k => k.startsWith('d669:fragment-evidence:')).length)
+  let evidence = $derived(qualifyingAnswerCount(state))
   let toChest = $derived(evidence % CHEST_STEP)
   let egg = $derived.by(() => {
     const eggs = Object.entries(rec(state.eggs)).map(([id, e]) => ({ ...rec(e), id }) as Record<string, unknown> & { id: string })
     const focus = eggs.find(e => e.id === state.sanctuary.focusEggId) ?? eggs[0]
     if (!focus) return null
     const goal = Math.max(1, num(focus.goal) || 1), progress = Math.min(goal, num(focus.progress))
-    return { progress, goal, ready: progress >= goal }
+    return { progress, goal, ready: progress >= goal && moonlightSpansTwoDays(focus as never), settling: progress >= goal && !moonlightSpansTwoDays(focus as never) }
   })
+  let outcome = $derived(rec(state.progress.lastStudyRewardV1))
+  let answerLine = $derived(
+    outcome.reason === 'capped' ? 'Daily egg-fragment limit reached. Chests, crystals and ingredients still count!'
+    : outcome.reason === 'mastered' ? "You've already mastered this one. Repair a missed question or review your due cards to earn fragments."
+    : outcome.reason === 'already-today' ? "Excellent recall! You've already earned magical progress for this question today. Your practice still counts toward learning."
+    : outcome.reason === 'incorrect' ? 'Keep practicing! This answer did not earn fragment or chest progress.'
+    : outcome.reason === 'guided' ? 'Guided practice builds knowledge. Try independently to earn magical progress.'
+    : outcome.reason === 'ineligible' ? 'This activity is not eligible for independent magical progress.'
+    : outcome.reason === 'qualified' && outcome.route === 'review' && outcome.fragment !== 1 && outcome.chest !== true ? "Your memory grows stronger! Today's review earned magical progress."
+    : outcome.reason === 'qualified' ? outcome.fragment === 1 && outcome.chest === true ? 'Wonderful! Your studying earned an egg fragment and a treasure chest!'
+      : outcome.fragment === 1 ? 'Wonderful! Your studying earned an egg fragment!'
+      : outcome.chest === true ? 'Wonderful! Your studying earned a treasure chest!'
+      : 'Your memory grows stronger! This answer earned magical reward progress.'
+    : ''
+  )
   let line = $derived(
-    fragments >= EGG_COST ? 'You have enough fragments to conjure a mystery egg. Visit the Sanctuary!'
+    compact && answerLine ? answerLine
+    : fragments >= EGG_COST ? 'You have enough fragments to conjure a mystery egg. Visit the Sanctuary!'
     : egg?.ready ? 'Your egg is ready to hatch. Hurry to the Sanctuary!'
+    : egg?.settling ? 'Your egg is full of moonlight! Study again tomorrow to settle it, then it can hatch.'
     : chests > 0 ? `${chests === 1 ? 'A treasure chest is' : chests + ' treasure chests are'} waiting in the Magic Vault.`
-    : pending === FRAGMENT_STEP - 1 ? 'One more new question right and a fragment is yours!'
-    : 'Every new question you get right in independent practice, tests or games brings a fragment closer.'
+    : pending === FRAGMENT_STEP - 1 ? 'One more qualifying correct answer and a fragment is yours!'
+    : 'New questions, repaired mistakes and due Memory Vault reviews bring a fragment closer.'
   )
   const pct = (n: number, of: number) => Math.round(Math.min(1, n / of) * 100) + '%'
   const art = import.meta.env.BASE_URL + 'assets/scenes/cast/assistants/bramble-sprite-a.webp'

@@ -2,7 +2,7 @@
 // Academic evidence is never created here. Ingredients are earned through the normal independent
 // answer path (recordStudyAnswer) in the Workshop UI; this module only changes vault inventory,
 // Guardian bond/auras and egg moonlight within the caps below.
-import { activeGuardian, focusEgg, object } from './sanctuary'
+import { activeGuardian, focusEgg, object, noteMoonlightDay } from './sanctuary'
 import type { Json, JsonObject, WorkspaceState } from './workspace'
 
 export type Rarity = 'common' | 'enchanted' | 'rare' | 'arcane' | 'celestial'
@@ -213,7 +213,7 @@ export function usePotion(state: WorkspaceState, potionId: string, guardianId: s
       if (capped(v, 'moonmilk', now)) return { ok: false, message: 'Moonmilk was already used today.' }
       const e = object(state.eggs[id]), goal = count(e.goal), before = count(e.progress)
       if (goal <= before) return { ok: false, message: 'This egg is already full of moonlight.' }
-      v.effects.caps.moonmilk = localDay(now); e.progress = Math.min(goal, before + 3); message = '+' + (count(e.progress) - before) + ' moonlight.'; break
+      v.effects.caps.moonmilk = localDay(now); e.progress = Math.min(goal, before + 3); noteMoonlightDay(e, now); message = '+' + (count(e.progress) - before) + ' moonlight.'; break
     }
     case 'celestial-ambrosia': {
       if (capped(v, 'bond:' + gid, now)) return { ok: false, message: 'This Guardian already had a bond tonic today.' }
@@ -244,6 +244,6 @@ export function applyGrowthPotions(state: WorkspaceState, messages: string[]) {
     const id = focusEgg(state)
     if (!id) continue
     const e = object(state.eggs[id]), goal = count(e.goal), before = count(e.progress)
-    if (goal > before) { e.progress = before + 1; t[key] = count(t[key]) - 1; messages.push((key === 'nest' ? 'Nest Warmth' : 'Starlight') + ' +1 moonlight') }
+    if (goal > before) { e.progress = before + 1; noteMoonlightDay(e); t[key] = count(t[key]) - 1; messages.push((key === 'nest' ? 'Nest Warmth' : 'Starlight') + ' +1 moonlight') }
   }
 }

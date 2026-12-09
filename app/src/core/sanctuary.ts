@@ -30,8 +30,30 @@ export function selectEgg(state:WorkspaceState,id:string){if(!Object.hasOwn(stat
 
 const amount = (v: Json | undefined) => typeof v==='number' && Number.isFinite(v) ? Math.max(0,v) : 0
 export function eggReady(raw:Json){const e=object(raw);return amount(e.goal)>0&&amount(e.progress)>=amount(e.goal)}
+// Two-day hatching (owner rule, 2026-12-08): an egg's moonlight must come from at least two study days in a row,
+// so an egg cannot go from new to hatched in one sitting. Each egg keeps only its last two moonlight days.
+// Eggs that were already full before this rule (no moonDays recorded) hatch as before.
+const localDayKey=(now:number)=>{const d=new Date(now);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const dayIndex=(key:unknown)=>{if(typeof key!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(key))return NaN;const [y,m,d]=key.split('-').map(Number);return Date.UTC(y,m-1,d)/86400000}
+export function noteMoonlightDay(egg:JsonObject,now=Date.now()){
+ if(!Number.isFinite(now))return
+ const day=localDayKey(now),days=Array.isArray(egg.moonDays)?egg.moonDays.filter((d):d is string=>typeof d==='string'):[]
+ if(days.at(-1)!==day)days.push(day)
+ egg.moonDays=days.slice(-2)
+}
+export function moonlightSpansTwoDays(raw:Json){
+ const e=object(raw);if(!Array.isArray(e.moonDays))return true
+ const [a,b]=e.moonDays.slice(-2);return dayIndex(b)-dayIndex(a)===1
+}
+export const eggHatchable=(raw:Json)=>eggReady(raw)&&moonlightSpansTwoDays(raw)
+// Full but filled in one sitting: studying on the next day settles its moonlight so it can hatch.
+export const eggSettling=(raw:Json)=>eggReady(raw)&&!moonlightSpansTwoDays(raw)
+export function settleFocusedEgg(state:WorkspaceState,now=Date.now()){
+ const id=focusEgg(state);if(!id)return
+ const e=object(state.eggs[id]);if(eggSettling(e))noteMoonlightDay(e,now)
+}
 // Called only inside the existing first-correct receipt transaction.
-export function growFromStudy(state:WorkspaceState,hard:boolean){
+export function growFromStudy(state:WorkspaceState,hard:boolean,now=Date.now()){
  const active=activeGuardian(state)
  const messages:string[]=[]
  for(const [id,raw] of Object.entries(state.guardians)){
@@ -46,12 +68,13 @@ export function growFromStudy(state:WorkspaceState,hard:boolean){
  }
  const id=focusEgg(state)
  if(id){const e=object(state.eggs[id]),goal=amount(e.goal),before=amount(e.progress)
-  if(goal>before&&goal>0){e.progress=Math.min(goal,before+(hard?3:2));messages.push('+'+(amount(e.progress)-before)+' moonlight'+(eggReady(e)?' · Egg ready to reveal!':''))}
+  if(goal>before&&goal>0){e.progress=Math.min(goal,before+(hard?3:2));noteMoonlightDay(e,now);messages.push('+'+(amount(e.progress)-before)+' moonlight'+(eggHatchable(e)?' · Egg ready to reveal!':eggReady(e)?' · Egg full! Study again tomorrow to settle its moonlight.':''))}
  }
  state.sanctuary.lastStudyGrowth=messages
 }
 export function hatchGuardian(state:WorkspaceState,id:string){
  const raw=state.eggs[id];if(!raw||!eggReady(raw))throw Error('This egg is not ready.')
+ if(!moonlightSpansTwoDays(raw))throw Error('This egg needs moonlight from two study days in a row. Study again tomorrow.')
  const egg=object(raw),type=resolveGuardianType(egg),canon=identities[type??'']
  if(!type||!canon)throw Error('Approved Guardian identity is unavailable.')
  const completed=object(state.sanctuary.completedHatches)

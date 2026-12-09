@@ -13,14 +13,40 @@ export function fragmentProgress(s:WorkspaceState){
  const row=object(s.progress.eggFragmentStudyV1),count=row.pending
  return typeof count==='number'&&Number.isInteger(count)&&count>=0&&count<FRAGMENT_STEP?count:importedRemainder(s)
 }
-export function awardStudyFragment(s:WorkspaceState,id:string){
- const receipt='d669:fragment-evidence:'+id
- if(!id||s.rewards.receipts[receipt])return 0
- s.rewards.receipts[receipt]=true
- const count=fragmentProgress(s)+1
- s.progress.eggFragmentStudyV1={pending:count%FRAGMENT_STEP}
- if(count===FRAGMENT_STEP){s.rewards.fragments++;return 1}
- return 0
+export const CHEST_STEP=10,DAILY_FRAGMENT_CAP=5
+export function rewardDay(now=Date.now()){
+ const d=new Date(now)
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
+}
+export function qualifyingAnswerCount(s:WorkspaceState){
+ const n=object(s.progress.eggFragmentStudyV1).qualifyingCount
+ return typeof n==='number'&&Number.isSafeInteger(n)&&n>=0?n:Object.keys(s.rewards.receipts).filter(k=>k.startsWith('d669:fragment-evidence:')).length
+}
+export function studyRewardDay(s:WorkspaceState,now=Date.now()){
+ const day=rewardDay(now),raw=object(s.progress.studyRewardDayV1)
+ const ids=raw.day===day&&Array.isArray(raw.ids)?[...new Set(raw.ids.filter((x):x is string=>typeof x==='string'))]:[]
+ const fragments=raw.day===day&&typeof raw.fragments==='number'&&Number.isInteger(raw.fragments)?Math.max(0,Math.min(DAILY_FRAGMENT_CAP,raw.fragments)):0
+ return {day,ids,fragments}
+}
+// One lifetime receipt per question marks that it has qualified at least once (bounded by the bank size).
+export const everQualified=(s:WorkspaceState,id:string)=>s.rewards.receipts['d669:fragment-evidence:'+id]===true
+export function awardStudyFragment(s:WorkspaceState,id:string,now=Date.now()){
+ const daily=studyRewardDay(s,now)
+ if(!id||!Number.isFinite(now)||daily.ids.includes(id))return 0
+ // Seed the counter from history before writing this question's lifetime receipt.
+ const seeded=qualifyingAnswerCount(s)
+ s.rewards.receipts['d669:fragment-evidence:'+id]=true
+ const qualifyingCount=seeded+1
+ const pending=fragmentProgress(s)
+ daily.ids.push(id)
+ let fragment=0,next=pending
+ if(daily.fragments<DAILY_FRAGMENT_CAP){
+  next=(pending+1)%FRAGMENT_STEP
+  if(next===0){daily.fragments++;s.rewards.fragments++;fragment=1}
+ }
+ s.progress.studyRewardDayV1=daily
+ s.progress.eggFragmentStudyV1={...object(s.progress.eggFragmentStudyV1),pending:next,qualifyingCount}
+ return fragment
 }
 export function availableEggTypes(s:WorkspaceState){
  const owned=new Set(Object.values(s.guardians).map(p=>resolveGuardianType(object(p))))
