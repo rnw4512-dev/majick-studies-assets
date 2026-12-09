@@ -12,7 +12,7 @@ export function rewardSnapshot(s:WorkspaceState):RewardTotals{
 }
 export function rewardDelta(before:RewardTotals,after:RewardTotals):RewardTotals{
  const gain=(a:number,b:number)=>Math.max(0,b-a)
- return {xp:gain(before.xp,after.xp),crystals:gain(before.crystals,after.crystals),fragments:gain(before.fragments,after.fragments),chests:gain(before.chests,after.chests),ingredients:Object.fromEntries(Object.entries(after.ingredients).map(([id,n])=>[id,gain(before.ingredients[id]??0,n)]).filter(([,n])=>Number(n)>0)),guardians:Object.fromEntries(Object.entries(after.guardians).map(([id,g])=>[id,{name:g.name,xp:gain(before.guardians[id]?.xp??0,g.xp),bond:gain(before.guardians[id]?.bond??0,g.bond)}]).filter(([,g])=>typeof g==='object'&&(g.xp>0||g.bond>0)))}
+ return {xp:gain(before.xp,after.xp),crystals:gain(before.crystals,after.crystals),fragments:gain(before.fragments,after.fragments),chests:gain(before.chests,after.chests),ingredients:Object.fromEntries(Object.entries(after.ingredients).map(([id,n])=>[id,gain(before.ingredients[id]??0,n)]).filter(([,n])=>Number(n)>0)),guardians:Object.fromEntries(Object.entries(after.guardians).map(([id,g])=>[id,{name:g.name,xp:gain(before.guardians[id]?.xp??0,g.xp),bond:gain(before.guardians[id]?.bond??0,g.bond)}] as const).filter(([,g])=>g.xp>0||g.bond>0))}
 }
 export function addRewards(a:RewardTotals,b:RewardTotals):RewardTotals{
  const ingredients={...a.ingredients},guardians={...a.guardians}
