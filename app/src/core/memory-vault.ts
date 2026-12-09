@@ -24,7 +24,8 @@ export function memoryVault(state:WorkspaceState,now=Date.now()){
  const evidence=adaptiveEvidence(study,now)
  for(const e of grimoireEntries(study,now))ids.add(e.question.id)
  for(const id of readGrimoire(state).pins)ids.add(id)
- for(const id of evidence.keys())ids.add(id)
+ // New cards come only from mistakes (any question ever missed), pins and weak topics, never from every
+ // question answered: correctly known items would otherwise flood the first review with due cards.
  // Use the Oracle's existing weak-topic analysis, selecting one representative
  // unscheduled question per weak topic instead of copying the entire question bank.
  for(const t of examAnalysis(study,now).topics){
