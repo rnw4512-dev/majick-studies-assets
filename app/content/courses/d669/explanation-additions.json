@@ -1,0 +1,8 @@
+{
+ "note": "Authored, fuller explanations for course questions whose extracted explanation is too short to learn from (Claude, 2026-12-08). course.json stays an exact extraction; d669-content.ts applies these.",
+ "explanations": {
+  "d669-s2-l3-review-fluency": "Fluency combines accuracy, rate and prosody. This student already reads the words correctly, so decoding is not the problem; choppy phrasing is a prosody difficulty, and prosody is part of fluency. Vocabulary, print awareness and phonemic awareness would not explain words that are read correctly but phrased poorly.",
+  "d669-fluency-accuracy": "Accuracy, rate and prosody are the three parts of fluency. The pace is appropriate, so rate is not the issue, and substituted words are reading errors rather than a problem with expression (prosody). Target accurate word reading, for example by noting which words or spelling patterns are substituted and teaching them explicitly.",
+  "d669-s4-l1-2-setting": "Setting is the time and place where a story happens. Characters are who the story is about, the plot is the sequence of events, and the solution is how the problem is resolved; none of these tells where or when the story takes place."
+ }
+}

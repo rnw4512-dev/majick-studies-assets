@@ -2,6 +2,7 @@ import source from '../../content/courses/d669/course.json' with { type: 'json' 
 import wguFormat from '../../content/courses/d669/wgu-format-practice.json' with { type: 'json' }
 import optionAliasFile from '../../content/courses/d669/wgu-option-aliases.json' with { type: 'json' }
 import optionBalance from '../../content/courses/d669/option-balance.json' with { type: 'json' }
+import explanationAdditions from '../../content/courses/d669/explanation-additions.json' with { type: 'json' }
 
 type TextResource = { label?: string; title?: string; url: string }
 export type LessonTopic = {
@@ -45,7 +46,9 @@ export const wguFormatQuestions: D669Question[] = wguFormat.questions
 // course.json stays an exact extraction of the legacy course; option-balance.json rewords options (same positions)
 // so that option length gives no clue. The correct option keeps its position, so the answer follows it.
 const balanced = optionBalance.questions as Record<string, string[]>
-const courseQuestions: D669Question[] = source.questionBank.map(q => {
+const fullerWhy = explanationAdditions.explanations as Record<string, string>
+const courseQuestions: D669Question[] = source.questionBank.map(original => {
+  const q = Object.hasOwn(fullerWhy, original.id) ? { ...original, why: fullerWhy[original.id] } : original
   if (!Object.hasOwn(balanced, q.id)) return q
   const options = balanced[q.id], at = q.options.indexOf(q.answer)
   if (options.length !== q.options.length || at < 0) throw Error('Option balance does not fit ' + q.id)

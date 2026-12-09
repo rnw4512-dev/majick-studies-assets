@@ -31,4 +31,7 @@ describe('course question bank option lengths',()=>{
   mapD669Legacy(w.state)
   const s=studyFrom(w.state.progress);expect(s.attempts).toHaveLength(1);expect(s.attempts[0]).toMatchObject({question:id,chosen:q.answer,correct:true})
  })
+ it('gives every question an explanation long enough to learn from',()=>{
+  for(const q of questions)expect((q.why??'').length,q.id).toBeGreaterThanOrEqual(40)
+ })
 })

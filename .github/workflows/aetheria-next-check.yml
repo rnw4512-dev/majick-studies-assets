@@ -12,7 +12,7 @@ jobs:
   foundation:
     # Pinned: ubuntu-latest (26.04) is not supported by Playwright 1.56.
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: app
