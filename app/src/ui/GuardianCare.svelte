@@ -3,6 +3,7 @@
   // actions and the Moon Crystal Boutique. All changes go through guardian-care.ts inside the Sanctuary's save.
   import { NEEDS, NEED_LABEL, CARE_CATALOG, careNeeds, careMood, careInventory, careOwned, favoriteItem, personalBed, performCare, buyCareItem, type CareAction } from '../core/guardian-care'
   import type { WorkspaceState } from '../core/workspace'
+  import { emitGuardianCare } from './magic/guardian-routines'
 
   let { world, guardianId, name, busy, run, onReaction }: {
     world: WorkspaceState; guardianId: string; name: string; busy: boolean
@@ -26,7 +27,7 @@
     let text = ''
     try {
       const ok = await run(s => { text = performCare(s, guardianId, action, Date.now()).message })
-      if (ok) { message = text; onReaction?.(action) }
+      if (ok) { message = text; onReaction?.(action); emitGuardianCare(guardianId, action) }
     } catch (e) { error = e instanceof Error ? e.message : 'Care could not be saved.' }
   }
   async function buy(id: string) {
