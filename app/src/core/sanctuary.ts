@@ -1,5 +1,6 @@
 import { guardianPresentation, normalizeGuardianIdentities, resolveGuardianType } from './guardian-identity'
 import type { Json, JsonObject, WorkspaceState } from './workspace'
+import { performCare } from './guardian-care'
 export const object = (v: Json | undefined): JsonObject => v && typeof v === 'object' && !Array.isArray(v) ? v : {}
 const identities: Record<string,string> = {luna:'velora',ember:'cascade',nova:'solstice',mallow:'aurelia',velora:'velora',cascade:'cascade',solstice:'solstice',aurelia:'aurelia',vesper:'vesper',briar:'briar',prism:'prism',rook:'rook',zephyr:'zephyr',solara:'solara'}
 export const stages = ['New Bond','Apprentice','Guardian','Ascendant','Celestial'] as const
@@ -89,17 +90,8 @@ export function hatchGuardian(state:WorkspaceState,id:string){
  delete state.eggs[id];state.sanctuary.focusEggId=Object.keys(state.eggs)[0]??null
  selectGuardian(state,petId)
 }
-export function careAffection(state:WorkspaceState,id:string,now:number){
- if(!Object.hasOwn(state.guardians,id)||!Number.isFinite(now))throw Error('Unknown Guardian or invalid time.')
- const p=object(state.guardians[id]),all=object(state.sanctuary.care),care=object(all[id])
- const legacyAccount=object(object(object(state.extensions.legacyImportV1).fields).majickAccount)
- const old=object(object(object(legacyAccount.guardianCare).guardians)[id])
- const until=Math.max(amount(care.affectionCooldownUntil),amount(old.affectionCooldownUntil))
- const ready=now>=until
- care.affection=Math.min(100,amount(care.affection??old.affection??82)+(ready?28:5))
- if(ready){p.bond=amount(p.bond)+4;care.affectionCooldownUntil=now+600000}
- all[id]=care;state.sanctuary.care=all
-}
+// Kept for existing callers; the full care system lives in guardian-care.ts.
+export function careAffection(state:WorkspaceState,id:string,now:number){performCare(state,id,'affection',now)}
 
 // First independent miss only; caller owns the persistent receipt and transaction.
 export function growFromEffort(state:WorkspaceState){

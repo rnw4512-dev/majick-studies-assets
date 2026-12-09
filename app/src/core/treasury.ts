@@ -5,6 +5,7 @@ import catalog from './treasures.json' with { type: 'json' }
 import { INGREDIENTS, POTIONS, have, ingredientById, potionById, potionCount, vault, localDay, spendLuck, luckLeft, type Rarity } from './alchemy'
 import { guardianView, object } from './sanctuary'
 import type { JsonObject, WorkspaceState } from './workspace'
+import { grantCareItem } from './guardian-care'
 
 export type TreasureKind = 'accessory' | 'furniture' | 'decor' | 'toy'
 export type Treasure = { id: string; name: string; kind: TreasureKind; rarity: Rarity; collection: 'scholar' | 'aurelia' | 'solstice'; art: string }
@@ -165,6 +166,8 @@ export function countDailyAnswer(state: WorkspaceState, now = Date.now()) {
   state.rewards.receipts[receipt] = true
   const amount = EARN.daily * (spendLuck(state, 'fortune') ? 2 : 1)
   state.rewards.crystals += amount
+  // The daily study goal also brings a Starlight Treat for the Guardians (owner request, 2026-12-09).
+  grantCareItem(state, 'starlight-treat', 1)
   return amount
 }
 export function dailyProgress(state: WorkspaceState, now = Date.now()) {
