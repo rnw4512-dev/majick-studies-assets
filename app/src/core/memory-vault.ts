@@ -38,6 +38,13 @@ export function memoryVault(state:WorkspaceState,now=Date.now()){
  const future=rows.filter(c=>c.due>now).map(c=>c.due)
  return {locked:false,due,total:rows.length,nextDue:future.length?Math.min(...future):null}
 }
+// Only an established schedule is a due review; a newly suggested card is not
+// a loophole for repeatedly rewarding a previously mastered question.
+export function isDueToday(state:WorkspaceState,questionId:string,now=Date.now()):boolean{
+ if(!time(now)||examInProgress(studyFrom(state.progress)))return false
+ const card=readMemoryVault(state).cards[questionId]
+ return !!card&&card.due<=now
+}
 export function reviewMemoryCard(state:WorkspaceState,id:string,choice:string,now=Date.now()){
  if(!time(now)||now>8640000000000000-30*DAY)throw Error('Invalid review time.')
  if(examInProgress(studyFrom(state.progress)))throw Error('Finish your rehearsal before reviewing cards.')
