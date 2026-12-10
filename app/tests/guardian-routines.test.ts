@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest'
-import {ROUTINES,routineFor,routineAction,CARE_STATIONS} from '../src/ui/magic/guardian-routines'
+import {ROUTINES,routineFor,routineAction,CARE_STATIONS,HOME_PROPS,stationKey} from '../src/ui/magic/guardian-routines'
+import {existsSync} from 'node:fs'
 const share=(canon:string,act:string)=>{const r=routineFor(canon),t=r.steps.reduce((n,[,s])=>n+s,0);return r.steps.filter(([a])=>a===act).reduce((n,[,s])=>n+s,0)/t}
 describe('Guardian personality routines',()=>{
  it('covers all ten Guardians with distinct, in-character routines',()=>{
@@ -15,6 +16,14 @@ describe('Guardian personality routines',()=>{
   expect(routineAction('velora',5,.25)).toBe(routineAction('velora',5,.25));expect(routineAction(undefined,0,0)).toBe('walk')
  })
  it('sends care to a station in the painting',()=>{
-  for(const a of ['feed','treat','water','groom','play'])expect(CARE_STATIONS[a].x).toBeGreaterThan(0)
+  for(const a of ['feed','treat','water','groom','bathe','play'])expect(CARE_STATIONS[a].x).toBeGreaterThan(0)
+ })
+ it('uses the cut care props, all present on disk with provenance; the care corner pairs with its stations',()=>{
+  const dir='public/assets/guardians/care/',used=new Set([...Object.values(CARE_STATIONS).flatMap(s=>[s.prop,s.tool??s.prop]),...HOME_PROPS.map(h=>h.prop),'hearts'])
+  for(const prop of used)expect(existsSync(dir+prop+'.webp'),prop).toBe(true)
+  expect(existsSync(dir+'PROVENANCE.md')).toBe(true)
+  expect(CARE_STATIONS.bathe).toMatchObject({prop:'bath-basin',tool:'towel',react:'bathe'});expect(CARE_STATIONS.groom.tool).toBe('brush')
+  for(const h of HOME_PROPS)expect(stationKey(h.prop)).toBe(h.key)
+  expect(stationKey('bowl-food')).toBe('food')
  })
 })

@@ -17,6 +17,8 @@ test('Guardians follow their own routines and visit care stations',async({page})
  w.state.sanctuary.activeGuardianId='s';w.state.sanctuary.careOwned=['sunburst-ball'] as never
  await seed(page,w)
  const walker=(id:string)=>page.locator(`.habitat .walker[data-guardian-id="${id}"]`)
+ // The care corner (empty food bowl, water bowl, moon rug) rests in the painting between visits.
+ for(const prop of ['bowl-empty','bowl-water','rug'])await expect(page.locator(`.habitat img.home[data-care-prop="${prop}"]`)).toBeVisible()
  await expect(walker('v')).toHaveAttribute('data-routine','velora');await expect(walker('s')).toHaveAttribute('data-routine','solara');await expect(walker('c')).toHaveAttribute('data-routine','cascade')
  // Over one minute each Guardian shows its own pattern; Solara plays with her own Sunburst Ball, others with the ribbon.
  const seen:Record<string,Set<string>>={v:new Set(),s:new Set(),c:new Set()};let sunball=false,bed=false
@@ -31,4 +33,17 @@ test('Guardians follow their own routines and visit care stations',async({page})
  await expect(walker('s').locator('[data-toy]')).toHaveText('☀');await page.waitForTimeout(1500)
  await page.locator('.room-stage').screenshot({path:'/tmp/shots/routines-visit.png'})
  await page.clock.runFor(9000);await expect(walker('s')).not.toHaveAttribute('data-visit','play');await expect(walker('s')).not.toHaveClass(/visiting/)
+ // Bathe: Solara sits in the bubble basin, bubbles rise, then the towel; the rug leaves the corner while in use.
+ const care=page.getByRole('region',{name:'Care for Solara'})
+ await care.getByRole('button',{name:/^Bathe/}).click();await expect(care.getByRole('status')).toContainText('bubbly moon basin')
+ await expect(walker('s')).toHaveAttribute('data-react','bathe');await expect(page.locator('.habitat img.station[data-care-prop="bath-basin"]')).toBeVisible()
+ await expect(walker('s').locator('[data-bubbles] i')).toHaveCount(5);await expect(walker('s').locator('[data-tool="towel"]')).toHaveCount(1)
+ await page.waitForTimeout(1200);await page.locator('.room-stage').screenshot({path:'/tmp/shots/care-bathe.png'})
+ // Water: Solara drinks at the water bowl, which moves to her and leaves the corner.
+ await page.clock.runFor(9000);await care.getByRole('button',{name:/^Water/}).click()
+ await expect(walker('s')).toHaveAttribute('data-react','drink');await expect(page.locator('.habitat img.station[data-care-prop="bowl-water"]')).toBeVisible()
+ await expect(page.locator('.habitat img.home[data-care-prop="bowl-water"]')).toHaveCount(0)
+ await page.waitForTimeout(1200);await page.locator('.room-stage').screenshot({path:'/tmp/shots/care-water.png'})
+ // Affection shows the painted hearts.
+ await page.clock.runFor(9000);await care.getByRole('button',{name:/^Affection/}).click();await expect(walker('s').locator('[data-hearts]')).toBeVisible()
 })

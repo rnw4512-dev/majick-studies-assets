@@ -105,7 +105,7 @@ export function personalBed(state: WorkspaceState, id: string) {
 }
 
 // ---- actions ----
-export type CareAction = 'feed' | 'water' | 'treat' | 'groom' | 'play' | 'sleep' | 'affection'
+export type CareAction = 'feed' | 'water' | 'treat' | 'groom' | 'bathe' | 'play' | 'sleep' | 'affection'
 export type CareResult = { action: CareAction; message: string; favoriteBonus?: boolean; toy?: string; bond: number }
 function apply(state: WorkspaceState, id: string, changes: Partial<Record<Need | 'bond', number>>, action: CareAction, now: number) {
   const all = object(state.sanctuary.care), care = object(all[id]), needs = careNeeds(state, id)
@@ -132,6 +132,10 @@ export function performCare(state: WorkspaceState, id: string, action: CareActio
     case 'groom':
       if (!owns(state, 'moon-silver-brush')) throw Error('You need the Moon-Silver Grooming Brush from the Boutique first.')
       return { action, bond: apply(state, id, { grooming: 38, affection: 8, bond: 4 }, action, now), message: name + ' relaxes while you brush and groom them. Their coat and aura look immaculate.' }
+    // New (owner request, Dec 9): a bubble bath in the Sanctuary basin, dried with the moon towel. Free like water;
+    // a smaller grooming lift than the brush so the Boutique brush stays worthwhile.
+    case 'bathe':
+      return { action, bond: apply(state, id, { grooming: 26, fun: 6, affection: 4, bond: 2 }, action, now), message: name + ' splashes in the bubbly moon basin, then shakes off and snuggles into the warm towel.' }
     case 'play': {
       const toy = toyId && (toyId === STARTER_TOY || owns(state, toyId)) ? toyId : bestToy(state, id)
       const favoriteBonus = toy === favoriteItem(state, id).id && owns(state, toy)

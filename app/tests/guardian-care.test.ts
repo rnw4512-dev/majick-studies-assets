@@ -39,6 +39,12 @@ describe('Guardian care (restored from the original app)',()=>{
   expect(performCare(s,'v','affection',T+600001).bond).toBe(4)
   const n=careNeeds(s,'v');expect(careNeeds(s,'v')).toEqual(n);expect(careMood(n).label).toBeTruthy()
  })
+ it('a bath is free: grooming +26, fun +6, affection +4, bond +2 (smaller than the Boutique brush)',()=>{
+  const s=make();legacy(s,{guardianCare:{guardians:{v:{grooming:40,fun:50,affection:60}}}})
+  const r=performCare(s,'v','bathe',T);expect(r).toMatchObject({action:'bathe',bond:2});expect(r.message).toMatch(/bubbly moon basin/)
+  expect(careNeeds(s,'v')).toMatchObject({grooming:66,fun:56,affection:64});expect((s.guardians.v as {bond:number}).bond).toBe(12)
+  expect(careInventory(s)).toEqual({});expect(s.rewards.crystals).toBe(newWorkspace('t','2026-12-09T00:00:00Z').state.rewards.crystals)
+ })
  it('refuses missing crystals, unknown items and unknown Guardians',()=>{
   const s=make();s.rewards.crystals=3
   expect(()=>buyCareItem(s,'moonberry-meal')).toThrow(/3 more Moon Crystals/);expect(()=>buyCareItem(s,'nope')).toThrow()
