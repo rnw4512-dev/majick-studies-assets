@@ -51,6 +51,11 @@ README asks, leftover white mannequin pixels are removed from every non-ivory it
 and side panel on the burgundy gown) and each piece was checked on all five skin tones. Two items are named by their
 actual colours (ChatGPT's file robe-burgundy-gold is violet, robe-plum-embroidered is burgundy).
 
+**Hairstyles added Dec 10** (gold-cuffed locs, box braid ponytail, chocolate curly bob, afro updo with lily, elegant
+curly updo, glossy waves, high curly puff, braided crown) come from ChatGPT's `Aetheria_Hair_Assets.zip` (kept in
+`asset-sources/approved/chatgpt-dec10/hair/`). They are drawn on the master canvas at 0.866 scale (887 × 1774), so they
+are mapped by its anchors alone (hair_v3.py), with no per-style fitting. Each is one piece drawn over the body.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):

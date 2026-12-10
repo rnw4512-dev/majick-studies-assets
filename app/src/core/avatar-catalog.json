@@ -79,6 +79,54 @@
     "name": "Sleek bob",
     "sha256": "96cf698bf33e5b84ba3958966afd264f50a09ce01efc72694eed33be198a2934",
     "backSha256": "bcdf32640bf214d3f0bfa5bc336e0f01d5f0a328170aee858e5d51ba9a8b0f78"
+   },
+   {
+    "id": "gold-cuffed-locs",
+    "name": "Gold-cuffed locs",
+    "sha256": "6a0bca1a7e3733ad4b1c32d0525365438ad24d12eb4f3192061f709260f39433",
+    "back": false
+   },
+   {
+    "id": "box-braid-ponytail",
+    "name": "Box braid ponytail",
+    "sha256": "cf0a1f21bc875c2699e76273e142867a6d4221bdb89f9691350fb142e95dc98c",
+    "back": false
+   },
+   {
+    "id": "chocolate-curly-bob",
+    "name": "Chocolate curly bob",
+    "sha256": "71d0c97ccf90b2390fb20708ffb88de57f6bf216172903703007418620a56319",
+    "back": false
+   },
+   {
+    "id": "afro-updo-lily",
+    "name": "Afro updo with lily",
+    "sha256": "aa454b2287f5f9adfe66a889825e2890cb099ec29d9a3157df7fd3830d3df40f",
+    "back": false
+   },
+   {
+    "id": "elegant-curly-updo",
+    "name": "Elegant curly updo",
+    "sha256": "a2e0b94ef0d7563dc0eed598fe602ec1e84623afa36c1ff18925ad0ef01efbd6",
+    "back": false
+   },
+   {
+    "id": "glossy-waves",
+    "name": "Glossy waves",
+    "sha256": "0bc32ff6ed0217765dad8dcff9c6d35b4f57893d83f677879c17aff0d0307951",
+    "back": false
+   },
+   {
+    "id": "high-curly-puff",
+    "name": "High curly puff",
+    "sha256": "980063cc7d2fad2c52a1773b89998c903818dba8e628693929cba45a395484f5",
+    "back": false
+   },
+   {
+    "id": "braided-crown",
+    "name": "Braided crown with charms",
+    "sha256": "eb3ec2d43b12184da2ee08b91dbf1321d95f2fb521b682f6a72cb29c06efd545",
+    "back": false
    }
   ],
   "legwear": [
