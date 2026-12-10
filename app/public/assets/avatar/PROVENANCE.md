@@ -6,12 +6,27 @@ Untouched source sheets (SHA256) are kept in `asset-sources/approved/chatgpt-dec
 
 | Sheet | SHA256 | Used for |
 |---|---|---|
-| Hairless_bases_and_hairstyle_turnarounds.png | 6de89e40e64d411937e4cc8ee46526e533cbc910d03837741b04d2b32747a695 | skin/ (front-view bases) |
-| Eight_hairstyles.png | 541241a3c5d2706d22a180d300b832e07fef0afe6f9f1451e15057b5d96f4aaa | hair/ |
+| Hairless_bases_and_hairstyle_turnarounds.png | 6de89e40e64d411937e4cc8ee46526e533cbc910d03837741b04d2b32747a695 | version 1 bases (replaced) |
+| Eight_hairstyles.png | 541241a3c5d2706d22a180d300b832e07fef0afe6f9f1451e15057b5d96f4aaa | version 1 hair (replaced) |
 | footwear_legwear_sheet_01.png | 61107581d906a8138ff8b8c6d243977db526e8a720013ac2090051df6f78e3a7 | footwear/, legwear/ |
 | Necklaces_and_earrings.png | 022e9f62158c53d49a041c870538a75be375ad94bb523d6d972cb0eb332d0abf | necklace/, earrings/ |
 
-Cut and fitted by Claude on one shared 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):
+**Version 2 (current).** The body and hair come from the owner's newer sheet
+`Bases_and_two_piece_hair_855pm.png` (ChatGPT, 2026-12-09 8:55 PM; SHA256 2f23cb6559a4d12ebc0b1dd5e5c405071e7118f2c39d34cacf14280c1f410ff0), which is about twice as sharp and
+draws every hairstyle as a back piece and a front piece. Everything sits on one 420 × 920 canvas
+(scripts in `asset-sources/approved/chatgpt-dec09/scripts/v2/`):
+
+- **skin/**: the five bases separated at the empty columns between them, placed at their drawn size (head centre
+  x 210, head top y 110). No recolouring.
+- **hair/**: each style's back piece (drawn behind the body) and front piece (with the face opening), split along
+  the gap between them and kept **at the size they were drawn for this body** (no stretching); the front piece is
+  centred on the face and set at the hairline, the back piece shares its centre and top.
+- **footwear/**, **legwear/**, **necklace/**, **earrings/**: the same items as version 1 (sheets below), refitted to
+  the new body's feet, legs, neck and ears.
+
+Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
+
+Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):
 
 - **skin/**: the five front views cut from the turnaround sheet (seam cut between the touching front and back
   figures; the right forearm, which overlapped the back figure, mirrored from the left), scaled 2× with Lanczos and

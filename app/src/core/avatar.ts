@@ -18,8 +18,10 @@ export const HAIR_COLORS: { id: string; name: string; filter: string }[] = [
   { id: 'moonsilver', name: 'Moon silver', filter: 'grayscale(1) brightness(2.1) contrast(.9)' },
   { id: 'amethyst', name: 'Amethyst', filter: 'sepia(.6) saturate(2.2) hue-rotate(225deg) brightness(1.25)' },
 ]
-// Drawn bottom to top: legwear under footwear, the necklace under long hair, earrings over hair.
+// Saved slots, and the drawing order: the hair's back piece goes behind the body, legwear under footwear, the
+// necklace under the hair's front piece, earrings on top.
 export const LAYER_ORDER: AvatarCategory[] = ['skin', 'legwear', 'footwear', 'necklace', 'hair', 'earrings']
+const DRAW: [AvatarCategory, string][] = [['hair', '-back'], ['skin', ''], ['legwear', ''], ['footwear', ''], ['necklace', ''], ['hair', '-front'], ['earrings', '']]
 export const OPTIONAL: AvatarCategory[] = ['hair', 'legwear', 'footwear', 'necklace', 'earrings']
 
 export type AvatarLook = { skin: string; hair: string; hairColor: string; legwear: string; footwear: string; necklace: string; earrings: string }
@@ -55,7 +57,9 @@ export function saveAvatarLook(state: WorkspaceState, next: AvatarLook, now = Da
   state.extensions.avatarV1 = { ...next, savedAt: new Date(now).toISOString() }
 }
 
-export const avatarLayerSrc = (base: string, cat: AvatarCategory, id: string) => base + 'assets/avatar/' + cat + '/' + id + '.webp'
+export const avatarLayerSrc = (base: string, cat: AvatarCategory, file: string) => base + 'assets/avatar/' + cat + '/' + file + '.webp'
+// Hair comes in two pieces drawn for this body (behind and in front of it); both take the hair colour.
 export function avatarLayers(look: AvatarLook) {
-  return LAYER_ORDER.filter(cat => look[cat]).map(cat => ({ cat, id: look[cat], filter: cat === 'hair' ? HAIR_COLORS.find(c => c.id === look.hairColor)!.filter : 'none' }))
+  const tint = HAIR_COLORS.find(c => c.id === look.hairColor)!.filter
+  return DRAW.filter(([cat]) => look[cat]).map(([cat, part]) => ({ cat, part, id: look[cat], file: look[cat] + part, filter: cat === 'hair' ? tint : 'none' }))
 }
