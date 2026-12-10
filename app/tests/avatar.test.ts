@@ -10,7 +10,7 @@ describe('Scholar avatar',()=>{
  })
  it('offers 5 skin tones, 8 hairstyles, 6 hair colours, 32 shoes, 24 legwear, 4 necklaces and 4 earrings, all on disk',()=>{
   expect([AVATAR_ITEMS.skin.length,AVATAR_ITEMS.hair.length,HAIR_COLORS.length,AVATAR_ITEMS.footwear.length,AVATAR_ITEMS.legwear.length,AVATAR_ITEMS.necklace.length,AVATAR_ITEMS.earrings.length]).toEqual([5,8,6,32,24,4,4])
-  for(const cat of LAYER_ORDER)for(const i of AVATAR_ITEMS[cat])expect(existsSync(`public/assets/avatar/${cat}/${i.id}.webp`),i.id).toBe(true)
+  for(const cat of LAYER_ORDER)for(const i of AVATAR_ITEMS[cat])for(const f of cat==='hair'?[i.id+'-back',i.id+'-front']:[i.id])expect(existsSync(`public/assets/avatar/${cat}/${f}.webp`),f).toBe(true)
   expect(readFileSync('public/assets/avatar/PROVENANCE.md','utf8')).toMatch(/ChatGPT/)
  })
  it('saves a look in the workspace and reads it back; only touches extensions.avatarV1',()=>{
@@ -25,10 +25,10 @@ describe('Scholar avatar',()=>{
   s.extensions.avatarV1={skin:'tone1-fair',hair:'gone',hairColor:7,footwear:'',necklace:'necklace-ribbon-choker'} as never
   expect(avatarLook(s)).toEqual({...DEFAULT_LOOK,skin:'tone1-fair',footwear:'',necklace:'necklace-ribbon-choker'})
  })
- it('layers draw legwear under shoes, the necklace under hair and earrings on top; hair colour tints hair only',()=>{
+ it('layers draw the hair back piece behind the body, legwear under shoes, the necklace under the hair front piece and earrings on top; hair colour tints both hair pieces only',()=>{
   const l=avatarLayers({skin:'tone2-light',hair:'sleek-bob',hairColor:'amethyst',legwear:'tights-violet',footwear:'tall-boots-black',necklace:'necklace-star-drop',earrings:'earrings-crystal-drop'})
-  expect(l.map(x=>x.cat)).toEqual(['skin','legwear','footwear','necklace','hair','earrings'])
-  expect(l.find(x=>x.cat==='hair')!.filter).toMatch(/hue-rotate/);expect(l.filter(x=>x.filter!=='none').length).toBe(1)
+  expect(l.map(x=>x.file)).toEqual(['sleek-bob-back','tone2-light','tights-violet','tall-boots-black','necklace-star-drop','sleek-bob-front','earrings-crystal-drop'])
+  expect(l.filter(x=>x.cat==='hair').every(x=>/hue-rotate/.test(x.filter))).toBe(true);expect(l.filter(x=>x.filter!=='none').length).toBe(2)
   expect(avatarLayers({...DEFAULT_LOOK,hair:'',footwear:''}).map(x=>x.cat)).toEqual(['skin'])
  })
 })

@@ -9,12 +9,12 @@
 </script>
 <div class="avatar" role={alt?'img':undefined} aria-label={alt||undefined} aria-hidden={alt?undefined:'true'} style:aspect-ratio={view[2]+'/'+view[3]}>
  <div class="canvas" class:idle style:width={AVATAR_CANVAS.width/view[2]*100+'%'} style:left={-view[0]/view[2]*100+'%'} style:top={-view[1]/view[3]*100+'%'}>
-  {#each layers as l (l.cat)}<img alt="" data-layer={l.cat} data-item={l.id} src={avatarLayerSrc(base,l.cat,l.id)} style:filter={l.filter==='none'?undefined:l.filter}/>{/each}
+  {#each layers as l (l.cat+l.part)}<img alt="" data-layer={l.cat+l.part} data-item={l.id} src={avatarLayerSrc(base,l.cat,l.file)} style:filter={l.filter==='none'?undefined:l.filter}/>{/each}
  </div>
 </div>
 <style>
 .avatar{position:relative;overflow:hidden;width:100%}
-.canvas{position:absolute;aspect-ratio:300/750;transform-origin:50% 100%}
+.canvas{position:absolute;aspect-ratio:420/920;transform-origin:50% 100%}
 .canvas img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .canvas.idle{animation:breathe 4.5s ease-in-out infinite}
 @keyframes breathe{0%,100%{scale:1 1}50%{scale:1.004 1.012}}

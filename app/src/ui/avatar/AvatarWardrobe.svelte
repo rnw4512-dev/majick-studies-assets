@@ -15,8 +15,9 @@
  type Section=AvatarCategory|'hairColor'
  const sections:[Section,string][]=[['skin','Skin tone'],['hair','Hairstyle'],['hairColor','Hair colour'],['footwear','Shoes'],['legwear','Tights & socks'],['necklace','Necklace'],['earrings','Earrings']]
  let section=$state<Section>('skin')
- // Thumbnail views on the 300 × 750 canvas.
- const CROP:Record<AvatarCategory,[number,number,number,number]>={skin:[90,60,120,160],hair:[40,10,220,300],footwear:[95,590,110,150],legwear:[90,390,120,350],necklace:[105,145,90,110],earrings:[95,95,110,90]}
+ // The mirror frames the whole figure (tall hair included); thumbnails frame one part. Canvas is 420 × 920.
+ const MIRROR:[number,number,number,number]=[60,30,300,740]
+ const CROP:Record<AvatarCategory,[number,number,number,number]>={skin:[146,95,130,170],hair:[96,40,230,330],footwear:[150,615,122,150],legwear:[132,410,158,350],necklace:[160,180,102,110],earrings:[152,135,118,95]}
  const NONE:Record<string,string>={hair:'No hair',legwear:'Bare legs',footwear:'Barefoot',necklace:'No necklace',earrings:'No earrings'}
  const choose=(cat:AvatarCategory,id:string)=>{draft={...draft,[cat]:id};status=''}
  function surprise(){const pick=<T,>(a:T[])=>a[Math.floor(Math.random()*a.length)];draft={skin:draft.skin,hair:pick(AVATAR_ITEMS.hair).id,hairColor:pick(HAIR_COLORS).id,footwear:pick(AVATAR_ITEMS.footwear).id,legwear:Math.random()<.5?pick(AVATAR_ITEMS.legwear).id:'',necklace:Math.random()<.6?pick(AVATAR_ITEMS.necklace).id:'',earrings:Math.random()<.6?pick(AVATAR_ITEMS.earrings).id:''};status=''}
@@ -24,7 +25,7 @@
 </script>
 <section class="avatar-wardrobe" aria-label="Your avatar">
  <div class="mirror">
-  <Avatar look={draft} idle alt={'Your avatar: '+(AVATAR_ITEMS.skin.find(i=>i.id===draft.skin)?.name??'')+' skin, '+(draft.hair?AVATAR_ITEMS.hair.find(i=>i.id===draft.hair)?.name:'no hair')}/>
+  <Avatar look={draft} idle crop={MIRROR} alt={'Your avatar: '+(AVATAR_ITEMS.skin.find(i=>i.id===draft.skin)?.name??'')+' skin, '+(draft.hair?AVATAR_ITEMS.hair.find(i=>i.id===draft.hair)?.name:'no hair')}/>
   <div class="mirror-actions">
    <button class="portal" disabled={busy||!changed} onclick={save}>{changed?'Save my look':'Look saved ✓'}</button>
    <button class="portal" disabled={busy||JSON.stringify(draft)===JSON.stringify(saved)} onclick={()=>{draft={...saved};status=''}}>Undo changes</button>
@@ -58,7 +59,7 @@
 <style>
 .avatar-wardrobe{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:1rem;align-items:start;padding:.8rem;border:1px solid #9c8058;border-radius:14px;background:#21162fe6}
 .mirror{margin:0;position:sticky;top:.5rem;padding:.6rem;border-radius:14px;background:radial-gradient(ellipse at 50% 35%,#5b3f86 0,#2a1d3b 70%);box-shadow:inset 0 0 0 2px #c9a86a88,0 0 18px #ffd36b33}
-.mirror :global(.avatar){width:min(100%,28vh);min-width:150px;margin:auto}
+.mirror :global(.avatar){width:min(100%,26vh);min-width:150px;margin:auto}
 .mirror-actions{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.5rem}
 .mirror p{margin:.4rem 0 0;text-align:center;color:#d6f5d0}.mirror p[role=alert]{color:#ffc9c9}
 .sections{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
@@ -70,5 +71,5 @@
 .choice[aria-pressed=true]{border-color:#ffd36a;box-shadow:0 0 0 2px #ffd36a99,0 0 12px #ffd36b55;background:#3a2654}
 .choice span{text-align:center;line-height:1.15}
 .none .empty{display:grid;place-items:center;width:100%;aspect-ratio:1;font-size:2rem;opacity:.6}
-@media (max-width:640px){.avatar-wardrobe{grid-template-columns:1fr}.mirror{position:static}.mirror :global(.avatar){width:min(60vw,28vh)}}
+@media (max-width:640px){.avatar-wardrobe{grid-template-columns:1fr}.mirror{position:static}.mirror :global(.avatar){width:min(62vw,26vh)}}
 </style>
