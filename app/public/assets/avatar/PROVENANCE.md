@@ -24,6 +24,24 @@ draws every hairstyle as a back piece and a front piece. Everything sits on one 
 - **footwear/**, **legwear/**, **necklace/**, **earrings/**: the same items as version 1 (sheets below), refitted to
   the new body's feet, legs, neck and ears.
 
+**Clothing (top/, bottom/)** comes from these ChatGPT sheets (2026-12-09), kept untouched in the folder above:
+
+| Sheet | SHA256 |
+|---|---|
+| Pants_skirts_vests_855pm.png | e87dca60c91fd68b7f0b6f4e1c50192fca1adbe5c932d2bda218e2d730183539 |
+| Tops_trousers_vests_943pm.png | cb0194a681bae9a0e17a5bfb32b97685c8e36c79973817a262da5e1075f36336 |
+| Dresses_skirts_coats_943pm.png | 521cb76c2279b775f74b9e4a318f4a58b6ff2d95cbdfb24ac3c2d224db88508e |
+| Wardrobe_grid_855pm.png | 407de83b40303d5f9926a6231226dea2703a37f0072f0ec673234c4bf0b80291 |
+
+Rule (owner, 9:24 PM): clothes keep the proportions they were drawn with. Each sheet's garments get **one** scale (the
+median of their waistband-to-her-waist estimates), are centred on her and never stretched; a pair of pants must reach
+her ankles at that scale (the 8:55 PM grid sheet's trousers did not, so they are left out). Edge gaps of at most 4 px
+take the garment's own colour; stray slivers of neighbouring items are dropped (despeck.py). Vests are placed at the
+height that covers her torso without riding over her neck, and the vest's own inside-back panel, visible through the
+neckline, is removed (inner_back.py). Left out because they do not fit her yet: tops with sleeves (the sleeves were
+drawn spread wider than her arms hang), the navy, forest and cream vests (inside-back lines remain), and anything
+painted with a mannequin's skin.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):

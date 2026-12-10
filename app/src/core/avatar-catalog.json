@@ -408,6 +408,145 @@
     "name": "Crystal dome earrings",
     "sha256": "e38441e5adce488995760193ed8c3cf45a3dab18477296ef86a3c0b62ee77f81"
    }
+  ],
+  "bottom": [
+   {
+    "id": "pants-plum-buttoned",
+    "name": "Plum button trousers",
+    "sha256": "093a52e40f6bb3132e2a79beb6e99efc8f7318d96b542b1e1744b6443ec4d739"
+   },
+   {
+    "id": "pants-forest-drawstring",
+    "name": "Forest drawstring trousers",
+    "sha256": "b59a98d2b817c597703e109b3c1e13be8247eef81d301a029a05e9e5a95600a0"
+   },
+   {
+    "id": "pants-cream-wide",
+    "name": "Cream wide-leg trousers",
+    "sha256": "b99c37c3517a5f3b1632e1788221ed8d92e1724881d9e5ae6098b4660169ed70"
+   },
+   {
+    "id": "pants-wine-belted",
+    "name": "Wine belted trousers",
+    "sha256": "dafc286408003cb336d52acfec3b1a796f23cc5fadf11a08b6b32e64fe896e0e"
+   },
+   {
+    "id": "pants-charcoal-cargo",
+    "name": "Charcoal cargo trousers",
+    "sha256": "5e57bb990e69b2ea98d06fc322a7ed79b19bd9eddadb02ccc0e819b02de3a440"
+   },
+   {
+    "id": "pants-navy-sash",
+    "name": "Navy sash trousers",
+    "sha256": "d6cbb9b3981e634f1acab1f3ab5d6a52ac4ca93d486a941c1cc1f6b63696a62d"
+   },
+   {
+    "id": "pants-black-gold",
+    "name": "Black gold-trim trousers",
+    "sha256": "c357212317ba2142cb128e79fa1c6fd9527e1b89c113452eb966206a6a921258"
+   },
+   {
+    "id": "pants-plum-star",
+    "name": "Plum star trousers",
+    "sha256": "d75bbb746de490aeb953a831243c71c6ca56d4ffb9719693550ef51ee69e879f"
+   },
+   {
+    "id": "pants-brown-chain",
+    "name": "Brown pinstripe chain trousers",
+    "sha256": "229d452a86d522c67380f1cd5bf6a90d413e7781ba1b22056ef89e42937f9bca"
+   },
+   {
+    "id": "skirt-teal-long",
+    "name": "Teal long skirt",
+    "sha256": "c78421fbbc1161dc0714ecedbb1cb13f4aec6c1e724ea537cbdab6d1d084df11"
+   },
+   {
+    "id": "skirt-brown-pleated",
+    "name": "Brown pleated skirt",
+    "sha256": "91c0ee7d2b02fe09952f42ac5a673813dbaed0c179e4122596578d7682e193d5"
+   },
+   {
+    "id": "skirt-cream-drape",
+    "name": "Cream draped skirt",
+    "sha256": "aa80b7a8eca0592f817461dd4f8f90252b277ad602f09668f23f0fc6c7fb2525"
+   },
+   {
+    "id": "skirt-forest-wrap",
+    "name": "Forest wrap skirt",
+    "sha256": "ac55ad032dad3614b54251af07f28e02b7dd85fb88b95e548e3b8f65ecdbb750"
+   },
+   {
+    "id": "skirt-wine-long",
+    "name": "Wine long skirt",
+    "sha256": "4af349d3635b4eaf32fe16285eb93452e5cee03aeaaf0ccce0dd91c1875636ca"
+   },
+   {
+    "id": "skirt-navy-tiered",
+    "name": "Navy tiered skirt",
+    "sha256": "a2ca20d467e873a95edb16d48f01f0da186ffcfc46eec071d51795077230b93d"
+   },
+   {
+    "id": "skirt-black-pleated",
+    "name": "Black pleated skirt",
+    "sha256": "86d969798addae326c15b7c48d306deff2a61cc2838539a075784bd8498af747"
+   },
+   {
+    "id": "skirt-wine-ruffle",
+    "name": "Wine ruffle skirt",
+    "sha256": "34e672469ab8e30a8598ec07c1f42da2ea2b424c953bfd31a86cff5f11a786da"
+   },
+   {
+    "id": "skirt-forest-plaid",
+    "name": "Forest plaid skirt",
+    "sha256": "29bcd12bf4ac9bd51cdaa2626abd03b756e1f76cd4d0b57a6b844f3ddadc46f6"
+   },
+   {
+    "id": "skirt-black-moon",
+    "name": "Black moon skirt",
+    "sha256": "1fea5795576de8c8ade6481d054b6e1e21c388714abcc5f360f7fa4d6850ccdc"
+   },
+   {
+    "id": "skirt-forest-petal",
+    "name": "Forest petal mini",
+    "sha256": "7d67497abbafc0b6d2917ed5e7d8fcb176abfaa129e2ec1de4a05962e079ae32"
+   },
+   {
+    "id": "skirt-wine-mini",
+    "name": "Wine embroidered mini",
+    "sha256": "a8f0610578b9edab00ab9c5871ec361c41cf5873edb40c763dba5a1ef3118a2d"
+   },
+   {
+    "id": "skirt-cream-ruffle",
+    "name": "Cream ruffle mini",
+    "sha256": "e5f21d54d73240eb6e4c27085bf5f652850f3a37f9d10cefb939c19f357aaa07"
+   },
+   {
+    "id": "skirt-brown-mini",
+    "name": "Brown belted mini",
+    "sha256": "eb70d1f8ee0786815bacb4c46263393f319bcaa68fec2bfbf7281bd16a562256"
+   },
+   {
+    "id": "skirt-navy-mini",
+    "name": "Navy tiered mini",
+    "sha256": "d60404d3304ff92ee111cbe8b96e184f30cfa000ace9195a4efd426c5afc5b79"
+   }
+  ],
+  "top": [
+   {
+    "id": "vest-plum",
+    "name": "Plum embroidered vest",
+    "sha256": "eea5910eb6f9cbe2b2d3bda7dfd955faa1235160e8f823302fbd971bcaf766cf"
+   },
+   {
+    "id": "vest-black-brocade",
+    "name": "Black brocade vest",
+    "sha256": "3dd8db6fedd35cfaac88cfb5a3343cade361ed5ddf184466cd35e6dfb2a82786"
+   },
+   {
+    "id": "vest-wine-laced",
+    "name": "Wine laced vest",
+    "sha256": "b88a08a684c5e7f9f8afd3bc92d4a360143f51449b63595a4082917893d05bc0"
+   }
   ]
  }
 }
