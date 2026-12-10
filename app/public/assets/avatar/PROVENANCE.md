@@ -56,6 +56,15 @@ curly updo, glossy waves, high curly puff, braided crown) come from ChatGPT's `A
 `asset-sources/approved/chatgpt-dec10/hair/`). They are drawn on the master canvas at 0.866 scale (887 × 1774), so they
 are mapped by its anchors alone (hair_v3.py), with no per-style fitting. Each is one piece drawn over the body.
 
+**Complete wardrobe, Dec 10** (18 sleeved tops and hoodies, 2 vests, 15 dresses and ball gowns, 8 coats and cloaks,
+12 trousers and jeans) comes from ChatGPT's `Aetheria_Complete_Wardrobe_Dec10.zip`, drawn on the 1024 × 2048 master
+canvas from its manifest and kept untouched in `asset-sources/approved/chatgpt-dec10/complete-wardrobe/`. Mapped by
+those anchors alone, then fixed where inspection on all five skin tones found problems (clean_v4.py, lining.py):
+collars, hoods and straps drawn over her face are trimmed at her jaw; pants and gowns drawn a little slimmer than her
+hips have the thin gap at her outer thigh closed with the garment's own colour; the inside lining of the brown
+jacket, forest cropped jacket and wine hooded cloak is removed so the outfit shows beneath (the other five coats keep
+their lining as drawn); stray slivers are dropped. Left out: the cream draped vest (mannequin pixels by the neck).
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):

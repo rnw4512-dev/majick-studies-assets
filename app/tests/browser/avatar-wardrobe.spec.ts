@@ -28,9 +28,11 @@ for(const width of [390,1366])test('dresses and saves the avatar '+width,async({
  // A gown replaces the vest and skirt; a robe goes over the outfit.
  await tab('Dresses');await room.getByRole('button',{name:'Ivory ballroom gown'}).click()
  await expect(mirror.locator('img[data-layer="dress"]')).toHaveAttribute('data-item','dress-ivory-ballroom');await expect(mirror.locator('img[data-layer="top"]')).toHaveCount(0);await expect(mirror.locator('img[data-layer="bottom"]')).toHaveCount(0)
- await tab('Robes & cloaks');await room.getByRole('button',{name:'Forest embroidered robe'}).click();await expect(mirror.locator('img[data-layer="outerwear"]')).toHaveAttribute('data-item','robe-forest-embroidered')
+ await tab('Coats & cloaks');await room.getByRole('button',{name:'Forest embroidered robe'}).click();await expect(mirror.locator('img[data-layer="outerwear"]')).toHaveAttribute('data-item','robe-forest-embroidered')
  await page.waitForTimeout(300);await room.screenshot({path:`/tmp/shots/avatar-gown-robe-${width}.png`})
- await tab('Robes & cloaks');await room.getByRole('button',{name:'No robe'}).click()
+ await tab('Tops & vests');await room.getByRole('button',{name:'Cream bow blouse'}).click();await tab('Pants & skirts');await room.getByRole('button',{name:'Wine trousers'}).click()
+ await tab('Coats & cloaks');await room.getByRole('button',{name:'Brown collared jacket'}).click();await page.waitForTimeout(300);await room.screenshot({path:`/tmp/shots/avatar-jacket-${width}.png`})
+ await tab('Coats & cloaks');await room.getByRole('button',{name:'No coat'}).click()
  await tab('Tops & vests');await room.getByRole('button',{name:'Wine laced vest'}).click()
  await tab('Pants & skirts');await room.getByRole('button',{name:'Navy tiered skirt'}).click();await expect(mirror.locator('img[data-layer="dress"]')).toHaveCount(0)
  await tab('Tights & socks');await room.getByRole('button',{name:'Violet Moons tights'}).click()

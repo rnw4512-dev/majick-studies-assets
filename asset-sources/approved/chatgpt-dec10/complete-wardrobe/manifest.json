@@ -1,0 +1,583 @@
+{
+  "canvas": {
+    "width": 1024,
+    "height": 2048,
+    "transparent": true
+  },
+  "anchors": {
+    "centerX": 512,
+    "headTopY": 96,
+    "solesY": 1952
+  },
+  "items": [
+    {
+      "id": "top-cream-jabot-blouse",
+      "name": "Cream Jabot Blouse",
+      "category": "tops",
+      "file": "avatar/tops/top-cream-jabot-blouse.png",
+      "colors": [
+        "cream",
+        "gold",
+        "plum"
+      ]
+    },
+    {
+      "id": "top-plum-off-shoulder-blouse",
+      "name": "Plum Off-Shoulder Blouse",
+      "category": "tops",
+      "file": "avatar/tops/top-plum-off-shoulder-blouse.png",
+      "colors": [
+        "plum",
+        "gold"
+      ]
+    },
+    {
+      "id": "top-forest-collared-blouse",
+      "name": "Forest Collared Blouse",
+      "category": "tops",
+      "file": "avatar/tops/top-forest-collared-blouse.png",
+      "colors": [
+        "forest",
+        "gold"
+      ]
+    },
+    {
+      "id": "top-wine-keyhole-blouse",
+      "name": "Wine Keyhole Blouse",
+      "category": "tops",
+      "file": "avatar/tops/top-wine-keyhole-blouse.png",
+      "colors": [
+        "wine",
+        "gold"
+      ]
+    },
+    {
+      "id": "top-black-wrap-blouse",
+      "name": "Black Wrap Blouse",
+      "category": "tops",
+      "file": "avatar/tops/top-black-wrap-blouse.png",
+      "colors": [
+        "black",
+        "gold",
+        "plum"
+      ]
+    },
+    {
+      "id": "top-cream-bow-blouse",
+      "name": "Cream Bow Blouse",
+      "category": "tops",
+      "file": "avatar/tops/top-cream-bow-blouse.png",
+      "colors": [
+        "cream",
+        "plum",
+        "gold"
+      ]
+    },
+    {
+      "id": "top-cream-ruffle-collar-blouse",
+      "name": "Cream Ruffle-Collar Blouse",
+      "category": "tops",
+      "file": "avatar/tops/top-cream-ruffle-collar-blouse.png",
+      "colors": [
+        "cream",
+        "gold"
+      ]
+    },
+    {
+      "id": "top-forest-cable-sweater",
+      "name": "Forest Cable Sweater",
+      "category": "tops",
+      "file": "avatar/tops/top-forest-cable-sweater.png",
+      "colors": [
+        "forest"
+      ]
+    },
+    {
+      "id": "top-wine-collared-shirt",
+      "name": "Wine Collared Shirt",
+      "category": "tops",
+      "file": "avatar/tops/top-wine-collared-shirt.png",
+      "colors": [
+        "wine",
+        "gold"
+      ]
+    },
+    {
+      "id": "top-cream-embroidered-blouse",
+      "name": "Cream Embroidered Blouse",
+      "category": "tops",
+      "file": "avatar/tops/top-cream-embroidered-blouse.png",
+      "colors": [
+        "cream",
+        "gold"
+      ]
+    },
+    {
+      "id": "top-navy-vest-over-blouse",
+      "name": "Navy Vest-over-Blouse",
+      "category": "tops",
+      "file": "avatar/tops/top-navy-vest-over-blouse.png",
+      "colors": [
+        "navy",
+        "cream",
+        "gold"
+      ]
+    },
+    {
+      "id": "top-black-ribbed-turtleneck",
+      "name": "Black Ribbed Turtleneck",
+      "category": "tops",
+      "file": "avatar/tops/top-black-ribbed-turtleneck.png",
+      "colors": [
+        "black"
+      ]
+    },
+    {
+      "id": "vest-navy-double-breasted",
+      "name": "Navy Double-Breasted Vest",
+      "category": "vests",
+      "file": "avatar/vests/vest-navy-double-breasted.png",
+      "colors": [
+        "navy",
+        "gold"
+      ]
+    },
+    {
+      "id": "vest-forest-embroidered",
+      "name": "Forest Embroidered Vest",
+      "category": "vests",
+      "file": "avatar/vests/vest-forest-embroidered.png",
+      "colors": [
+        "forest",
+        "gold"
+      ]
+    },
+    {
+      "id": "vest-cream-draped",
+      "name": "Cream Draped Vest",
+      "category": "vests",
+      "file": "avatar/vests/vest-cream-draped.png",
+      "colors": [
+        "cream",
+        "gold",
+        "purple"
+      ]
+    },
+    {
+      "id": "dress-plum-halter-gown",
+      "name": "Plum Halter Gown",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-plum-halter-gown.png",
+      "colors": [
+        "plum",
+        "gold"
+      ]
+    },
+    {
+      "id": "dress-forest-pinafore-gown",
+      "name": "Forest Pinafore Gown",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-forest-pinafore-gown.png",
+      "colors": [
+        "forest",
+        "cream",
+        "gold"
+      ]
+    },
+    {
+      "id": "dress-wine-off-shoulder-gown",
+      "name": "Wine Off-Shoulder Gown",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-wine-off-shoulder-gown.png",
+      "colors": [
+        "wine",
+        "gold"
+      ]
+    },
+    {
+      "id": "dress-black-collared-gown",
+      "name": "Black Collared Gown",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-black-collared-gown.png",
+      "colors": [
+        "black",
+        "cream",
+        "gold"
+      ]
+    },
+    {
+      "id": "dress-ivory-belted-gown",
+      "name": "Ivory Belted Gown",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-ivory-belted-gown.png",
+      "colors": [
+        "ivory",
+        "gold",
+        "plum"
+      ]
+    },
+    {
+      "id": "dress-wine-ruffle-collar",
+      "name": "Wine Ruffle-Collar Dress",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-wine-ruffle-collar.png",
+      "colors": [
+        "wine",
+        "gold"
+      ]
+    },
+    {
+      "id": "dress-forest-pinafore",
+      "name": "Forest Pinafore Dress",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-forest-pinafore.png",
+      "colors": [
+        "forest",
+        "cream",
+        "gold"
+      ]
+    },
+    {
+      "id": "dress-navy-jabot",
+      "name": "Navy Jabot Dress",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-navy-jabot.png",
+      "colors": [
+        "navy",
+        "cream",
+        "gold"
+      ]
+    },
+    {
+      "id": "dress-cream-cable-sweater",
+      "name": "Cream Cable Sweater Dress",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-cream-cable-sweater.png",
+      "colors": [
+        "cream"
+      ]
+    },
+    {
+      "id": "dress-wine-caped",
+      "name": "Wine Caped Dress",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-wine-caped.png",
+      "colors": [
+        "wine",
+        "gold",
+        "plum"
+      ]
+    },
+    {
+      "id": "outerwear-plum-caped-long-coat",
+      "name": "Plum Caped Long Coat",
+      "category": "outerwear",
+      "file": "avatar/outerwear/outerwear-plum-caped-long-coat.png",
+      "colors": [
+        "plum",
+        "gold"
+      ]
+    },
+    {
+      "id": "outerwear-forest-hooded-cloak",
+      "name": "Forest Hooded Cloak",
+      "category": "outerwear",
+      "file": "avatar/outerwear/outerwear-forest-hooded-cloak.png",
+      "colors": [
+        "forest",
+        "gold",
+        "purple"
+      ]
+    },
+    {
+      "id": "outerwear-brown-collared-jacket",
+      "name": "Brown Collared Jacket",
+      "category": "outerwear",
+      "file": "avatar/outerwear/outerwear-brown-collared-jacket.png",
+      "colors": [
+        "brown",
+        "gold"
+      ]
+    },
+    {
+      "id": "outerwear-forest-cropped-jacket",
+      "name": "Forest Cropped Jacket",
+      "category": "outerwear",
+      "file": "avatar/outerwear/outerwear-forest-cropped-jacket.png",
+      "colors": [
+        "forest",
+        "gold"
+      ]
+    },
+    {
+      "id": "outerwear-wine-hooded-cloak",
+      "name": "Wine Hooded Cloak",
+      "category": "outerwear",
+      "file": "avatar/outerwear/outerwear-wine-hooded-cloak.png",
+      "colors": [
+        "wine",
+        "gold"
+      ]
+    },
+    {
+      "id": "outerwear-cream-cable-cardigan",
+      "name": "Cream Cable Cardigan",
+      "category": "outerwear",
+      "file": "avatar/outerwear/outerwear-cream-cable-cardigan.png",
+      "colors": [
+        "cream"
+      ]
+    },
+    {
+      "id": "outerwear-plum-double-breasted-coat",
+      "name": "Plum Double-Breasted Coat",
+      "category": "outerwear",
+      "file": "avatar/outerwear/outerwear-plum-double-breasted-coat.png",
+      "colors": [
+        "plum",
+        "gold"
+      ]
+    },
+    {
+      "id": "outerwear-forest-fur-collar-cape",
+      "name": "Forest Fur-Collar Cape",
+      "category": "outerwear",
+      "file": "avatar/outerwear/outerwear-forest-fur-collar-cape.png",
+      "colors": [
+        "forest",
+        "gold",
+        "brown"
+      ]
+    },
+    {
+      "id": "bottom-brown-trousers",
+      "name": "Brown Trousers",
+      "category": "bottoms",
+      "file": "avatar/bottoms/bottom-brown-trousers.png",
+      "colors": [
+        "brown",
+        "gold"
+      ]
+    },
+    {
+      "id": "bottom-forest-trousers",
+      "name": "Forest Trousers",
+      "category": "bottoms",
+      "file": "avatar/bottoms/bottom-forest-trousers.png",
+      "colors": [
+        "forest",
+        "gold"
+      ]
+    },
+    {
+      "id": "bottom-cream-trousers",
+      "name": "Cream Trousers",
+      "category": "bottoms",
+      "file": "avatar/bottoms/bottom-cream-trousers.png",
+      "colors": [
+        "cream",
+        "gold"
+      ]
+    },
+    {
+      "id": "bottom-wine-trousers",
+      "name": "Wine Trousers",
+      "category": "bottoms",
+      "file": "avatar/bottoms/bottom-wine-trousers.png",
+      "colors": [
+        "wine",
+        "gold"
+      ]
+    },
+    {
+      "id": "bottom-navy-pinstripe-trousers",
+      "name": "Navy Pinstripe Trousers",
+      "category": "bottoms",
+      "file": "avatar/bottoms/bottom-navy-pinstripe-trousers.png",
+      "colors": [
+        "navy",
+        "gold"
+      ]
+    },
+    {
+      "id": "bottom-charcoal-trousers",
+      "name": "Charcoal Trousers",
+      "category": "bottoms",
+      "file": "avatar/bottoms/bottom-charcoal-trousers.png",
+      "colors": [
+        "charcoal",
+        "gold"
+      ]
+    },
+    {
+      "id": "jeans-black-chain",
+      "name": "Black Chain Jeans",
+      "category": "bottoms",
+      "file": "avatar/bottoms/jeans-black-chain.png",
+      "colors": [
+        "black"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "jeans-wine-buckle",
+      "name": "Wine Buckle Jeans",
+      "category": "bottoms",
+      "file": "avatar/bottoms/jeans-wine-buckle.png",
+      "colors": [
+        "wine"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "jeans-forest-embroidered",
+      "name": "Forest Embroidered Jeans",
+      "category": "bottoms",
+      "file": "avatar/bottoms/jeans-forest-embroidered.png",
+      "colors": [
+        "forest"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "jeans-charcoal-cargo",
+      "name": "Charcoal Cargo Jeans",
+      "category": "bottoms",
+      "file": "avatar/bottoms/jeans-charcoal-cargo.png",
+      "colors": [
+        "charcoal"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "jeans-navy-flared",
+      "name": "Navy Flared Jeans",
+      "category": "bottoms",
+      "file": "avatar/bottoms/jeans-navy-flared.png",
+      "colors": [
+        "navy"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "jeans-plum-belted",
+      "name": "Plum Belted Jeans",
+      "category": "bottoms",
+      "file": "avatar/bottoms/jeans-plum-belted.png",
+      "colors": [
+        "plum"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "hoodie-black-zip",
+      "name": "Black Zip Hoodie",
+      "category": "tops",
+      "file": "avatar/tops/hoodie-black-zip.png",
+      "colors": [
+        "black"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "hoodie-plum-cropped",
+      "name": "Plum Cropped Hoodie",
+      "category": "tops",
+      "file": "avatar/tops/hoodie-plum-cropped.png",
+      "colors": [
+        "plum"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "hoodie-forest-laced",
+      "name": "Forest Laced Hoodie",
+      "category": "tops",
+      "file": "avatar/tops/hoodie-forest-laced.png",
+      "colors": [
+        "forest"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "hoodie-cream-knit",
+      "name": "Cream Knit Hoodie",
+      "category": "tops",
+      "file": "avatar/tops/hoodie-cream-knit.png",
+      "colors": [
+        "cream"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "hoodie-wine-belted",
+      "name": "Wine Belted Hoodie",
+      "category": "tops",
+      "file": "avatar/tops/hoodie-wine-belted.png",
+      "colors": [
+        "wine"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "hoodie-navy-celestial",
+      "name": "Navy Celestial Hoodie",
+      "category": "tops",
+      "file": "avatar/tops/hoodie-navy-celestial.png",
+      "colors": [
+        "navy"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "ballgown-plum-celestial",
+      "name": "Plum Celestial Ballgown",
+      "category": "dresses",
+      "file": "avatar/dresses/ballgown-plum-celestial.png",
+      "colors": [
+        "plum"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "ballgown-forest-embroidered",
+      "name": "Forest Embroidered Ballgown",
+      "category": "dresses",
+      "file": "avatar/dresses/ballgown-forest-embroidered.png",
+      "colors": [
+        "forest"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "ballgown-wine-ruffled",
+      "name": "Wine Ruffled Ballgown",
+      "category": "dresses",
+      "file": "avatar/dresses/ballgown-wine-ruffled.png",
+      "colors": [
+        "wine"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "ballgown-ivory-moon",
+      "name": "Ivory Moon Ballgown",
+      "category": "dresses",
+      "file": "avatar/dresses/ballgown-ivory-moon.png",
+      "colors": [
+        "ivory"
+      ],
+      "fitStatus": "draft-registration"
+    },
+    {
+      "id": "ballgown-black-gold",
+      "name": "Black Gold Ballgown",
+      "category": "dresses",
+      "file": "avatar/dresses/ballgown-black-gold.png",
+      "colors": [
+        "black"
+      ],
+      "fitStatus": "draft-registration"
+    }
+  ]
+}
