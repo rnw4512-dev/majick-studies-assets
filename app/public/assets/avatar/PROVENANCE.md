@@ -42,6 +42,15 @@ neckline, is removed (inner_back.py). Left out because they do not fit her yet: 
 drawn spread wider than her arms hang), the navy, forest and cream vests (inside-back lines remain), and anything
 painted with a mannequin's skin.
 
+**Dresses, robes & cloaks (dress/, outerwear/) and three ruffle skirts** come from ChatGPT's
+`Aetheria_Adult_Wardrobe_Expansion_Art_1.zip` (2026-12-09; kept untouched with its README, manifest and provenance in
+`asset-sources/approved/chatgpt-dec09/adult-wardrobe-1024/`). ChatGPT registered these on the 1024 × 2048 master
+canvas from its manifest (centre x 512, head top 96, soles 1952), so they are mapped onto ours by that information
+alone (scale 643/1856, head top to 110, soles to 753, centre to 211; map.py), with no per-item stretching. As its
+README asks, leftover white mannequin pixels are removed from every non-ivory item (6,244 px of a white mannequin leg
+and side panel on the burgundy gown) and each piece was checked on all five skin tones. Two items are named by their
+actual colours (ChatGPT's file robe-burgundy-gold is violet, robe-plum-embroidered is burgundy).
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):

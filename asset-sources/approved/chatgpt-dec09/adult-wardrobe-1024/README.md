@@ -1,0 +1,2 @@
+# Aetheria adult wardrobe expansion
+12 separate RGBA layers on the established 1024 × 2048 canvas. These are initial registered drafts, extracted from generated art and resized to approximate garment anchors. Exact sleeve, neckline, waist and hem fit has not been verified; some garment backs or mannequin pixels may remain. Do not mark production-ready or equip by default until tested against all five existing bases. Use existing base and hair layers, do not replace Guardians. Reference sheets are included separately. No application code.

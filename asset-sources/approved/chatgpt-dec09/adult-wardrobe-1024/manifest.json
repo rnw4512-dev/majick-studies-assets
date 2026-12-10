@@ -1,0 +1,132 @@
+{
+  "canvas": {
+    "width": 1024,
+    "height": 2048,
+    "centerX": 512,
+    "headTop": 96,
+    "soleY": 1952
+  },
+  "items": [
+    {
+      "id": "robe-burgundy-gold",
+      "name": "Robe Burgundy Gold",
+      "category": "outerwear",
+      "file": "avatar/outerwear/robe-burgundy-gold.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "robe-plum-embroidered",
+      "name": "Robe Plum Embroidered",
+      "category": "outerwear",
+      "file": "avatar/outerwear/robe-plum-embroidered.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "robe-black-fur",
+      "name": "Robe Black Fur",
+      "category": "outerwear",
+      "file": "avatar/outerwear/robe-black-fur.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "robe-ivory-fur",
+      "name": "Robe Ivory Fur",
+      "category": "outerwear",
+      "file": "avatar/outerwear/robe-ivory-fur.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "robe-forest-embroidered",
+      "name": "Robe Forest Embroidered",
+      "category": "outerwear",
+      "file": "avatar/outerwear/robe-forest-embroidered.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "robe-purple-embroidered",
+      "name": "Robe Purple Embroidered",
+      "category": "outerwear",
+      "file": "avatar/outerwear/robe-purple-embroidered.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "cloak-purple-fur",
+      "name": "Cloak Purple Fur",
+      "category": "outerwear",
+      "file": "avatar/outerwear/cloak-purple-fur.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "skirt-burgundy-ruffled",
+      "name": "Skirt Burgundy Ruffled",
+      "category": "skirts",
+      "file": "avatar/skirts/skirt-burgundy-ruffled.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "skirt-forest-ruffled",
+      "name": "Skirt Forest Ruffled",
+      "category": "skirts",
+      "file": "avatar/skirts/skirt-forest-ruffled.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "skirt-ivory-layered",
+      "name": "Skirt Ivory Layered",
+      "category": "skirts",
+      "file": "avatar/skirts/skirt-ivory-layered.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "dress-ivory-ballroom",
+      "name": "Dress Ivory Ballroom",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-ivory-ballroom.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    },
+    {
+      "id": "dress-burgundy-layered",
+      "name": "Dress Burgundy Layered",
+      "category": "dresses",
+      "file": "avatar/dresses/dress-burgundy-layered.png",
+      "colors": [
+        "original"
+      ],
+      "status": "draft-fit-unverified"
+    }
+  ],
+  "status": "draft alignment; verify garment coverage and remove any unwanted backing before use"
+}
