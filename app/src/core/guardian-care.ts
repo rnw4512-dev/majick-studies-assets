@@ -171,3 +171,27 @@ export function buyCareItem(state: WorkspaceState, itemId: string) {
   else state.sanctuary.careOwned = [...careOwned(state).filter(x => x !== STARTER_TOY), itemId]
   return item
 }
+
+// ---- care for every Guardian at once (owner request, Dec 9) ----
+// The same as caring for each Guardian in turn, in one save: identical amounts, each Guardian's own toy, bed and
+// affection cooldown. Meals and treats go to the hungriest Guardians first until they run out; the brush is shared.
+const NEED_OF: Partial<Record<CareAction, Need>> = { feed: 'hunger', treat: 'affection', water: 'hydration', groom: 'grooming', bathe: 'grooming', play: 'fun', sleep: 'energy', affection: 'affection' }
+export type CareAllResult = { action: CareAction; cared: string[]; skipped: string[]; bond: number; message: string }
+export function careForAll(state: WorkspaceState, action: CareAction, now = Date.now()): CareAllResult {
+  const ids = Object.keys(state.guardians)
+  if (!ids.length) throw Error('You have no bonded Guardians yet.')
+  const need = NEED_OF[action]
+  const order = need ? [...ids].sort((a, b) => careNeeds(state, a)[need] - careNeeds(state, b)[need]) : ids
+  const cared: string[] = [], skipped: string[] = []
+  let bond = 0, firstError = ''
+  for (const id of order) {
+    try { bond += performCare(state, id, action, now).bond; cared.push(id) }
+    catch (e) { skipped.push(id); firstError ||= e instanceof Error ? e.message : '' }
+  }
+  if (!cared.length) throw Error(firstError || 'That care could not be given.')
+  const names = (list: string[]) => list.map(id => guardianPresentation(id, object(state.guardians[id])).name)
+  const verb: Record<CareAction, string> = { feed: 'enjoyed a Moonberry meal', water: 'drank from the water bowls', treat: 'got a Starlight Treat', groom: 'were brushed until they shone', bathe: 'splashed in the bubble basins and dried off in warm towels', play: 'played with their toys', sleep: 'curled up in their beds', affection: 'soaked up your affection' }
+  const who = cared.length === ids.length ? (ids.length === 1 ? names(cared)[0] : 'All ' + ids.length + ' Guardians') : names(cared).join(', ')
+  const rest = skipped.length ? ' ' + names(skipped).join(', ') + ' will have to wait: ' + firstError : ''
+  return { action, cared, skipped, bond, message: who + ' ' + verb[action] + '.' + rest }
+}

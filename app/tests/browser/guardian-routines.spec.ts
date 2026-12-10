@@ -41,8 +41,10 @@ test('Guardians follow their own routines and visit care stations',async({page})
  await page.waitForTimeout(1200);await page.locator('.room-stage').screenshot({path:'/tmp/shots/care-bathe.png'})
  // Water: Solara drinks at the water bowl, which moves to her and leaves the corner.
  await page.clock.runFor(9000);await care.getByRole('button',{name:/^Water/}).click()
- await expect(walker('s')).toHaveAttribute('data-react','drink');await expect(page.locator('.habitat img.station[data-care-prop="bowl-water"]')).toBeVisible()
+ await expect(walker('s')).toHaveAttribute('data-react','drink');await expect(page.locator('.habitat .station[data-care-prop="bowl-water"]')).toBeVisible()
  await expect(page.locator('.habitat img.home[data-care-prop="bowl-water"]')).toHaveCount(0)
+ // One Guardian walks up to the corner bowl: it fills, is drunk down, and stays as the corner bowl afterwards.
+ await expect(page.locator('.habitat .station[data-care-prop="bowl-water"]')).toHaveClass(/corner/);await expect(page.locator('.habitat .station[data-care-prop="bowl-water"] [data-fill]')).toHaveCount(1)
  await page.waitForTimeout(1200);await page.locator('.room-stage').screenshot({path:'/tmp/shots/care-water.png'})
  // Affection shows the painted hearts.
  await page.clock.runFor(9000);await care.getByRole('button',{name:/^Affection/}).click();await expect(walker('s').locator('[data-hearts]')).toBeVisible()
