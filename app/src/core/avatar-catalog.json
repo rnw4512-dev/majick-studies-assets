@@ -411,6 +411,186 @@
     "id": "loafers-moonwhite",
     "name": "Moonwhite loafers",
     "sha256": "b98afed77461396b7275cd4b03109f8161dea64905c914c81c631960dd8c8651"
+   },
+   {
+    "id": "pumps-violet",
+    "name": "Violet star pumps",
+    "sha256": "198b081d1f696030745f597a3aed8128e67aa5ea18af0c4c78e16e3f095396fe"
+   },
+   {
+    "id": "pumps-black",
+    "name": "Black star pumps",
+    "sha256": "637cab7c21742a97c084052dfacff03c82a1293e30d838d8944c9d7f3112f449"
+   },
+   {
+    "id": "pumps-crimson",
+    "name": "Crimson star pumps",
+    "sha256": "a9c0b15b4ad8bcaf3979f62582cc12007ec624374ff060f355d46bb1d288680d"
+   },
+   {
+    "id": "pumps-forest",
+    "name": "Forest star pumps",
+    "sha256": "5a1d4df7f44cc4f965521fa84af69aa04d7fdb99f5aae6b0fe3fc1d5d894e28e"
+   },
+   {
+    "id": "pumps-cream",
+    "name": "Cream star pumps",
+    "sha256": "3c5fae7ee0955e262bc42d9757a3cc90620b4a4cf784363a0155be2142bb874d"
+   },
+   {
+    "id": "pumps-onyx",
+    "name": "Onyx gold pumps",
+    "sha256": "ee1545b8f08eef6378278f99282fa03301cf095f6df19c38e6fa51a39bce61b6"
+   },
+   {
+    "id": "strappy-heels-violet",
+    "name": "Violet strappy heels",
+    "sha256": "a6b36bd3a3ced6758a9106799feec45ae1ba837074210d9bbd8c3763113a4604"
+   },
+   {
+    "id": "strappy-heels-black",
+    "name": "Black strappy heels",
+    "sha256": "63e01673ded376f188a79965110d125bfb51deb50d0b832c512a7a6833ade487"
+   },
+   {
+    "id": "strappy-heels-crimson",
+    "name": "Crimson strappy heels",
+    "sha256": "348b9cfc9717e8086cd996f8ff3f91b1fe2f3d0d3f833782fd8caf59ca78c284"
+   },
+   {
+    "id": "strappy-heels-cream",
+    "name": "Cream strappy heels",
+    "sha256": "9153725e439f6f7fe901872859aa8bea0077ddcd173803e0cadd497ad0d52e14"
+   },
+   {
+    "id": "ankle-strap-heels-black",
+    "name": "Black ankle-strap heels",
+    "sha256": "e2d1119f7abf36e683dea345bc889bbcdb87fbb3a043ae2f5f8f03711243d084"
+   },
+   {
+    "id": "ankle-strap-heels-crimson",
+    "name": "Crimson ankle-strap heels",
+    "sha256": "bbf1ad36e64013dff8f65727fd71b5f4b026880894a91125366cc332ee24a4e9"
+   },
+   {
+    "id": "maryjane-heels-violet",
+    "name": "Violet Mary Jane heels",
+    "sha256": "8758e24659519c8ef0f85d03c9dd93ccbbc975c65f57c20ebdcefc4a01a77b65"
+   },
+   {
+    "id": "maryjane-heels-black",
+    "name": "Black Mary Jane heels",
+    "sha256": "266d38fa527ad8ee0dfe2623427260394cbbcfb5c624f8061c9a8024c848a1dc"
+   },
+   {
+    "id": "maryjane-heels-crimson",
+    "name": "Crimson Mary Jane heels",
+    "sha256": "4912c7760c6ad45a890dfdbdfeaef5f94ce15aede18edecb1251b3fed5ca0394"
+   },
+   {
+    "id": "maryjane-heels-forest",
+    "name": "Forest Mary Jane heels",
+    "sha256": "c475180f9b6c83aa2e06b3acd55dd31b088a8071a71928f7a1d4d2069c1362ce"
+   },
+   {
+    "id": "maryjane-heels-cream",
+    "name": "Cream Mary Jane heels",
+    "sha256": "29d9b1fc3bef212338564747212a4451e648d3963399aa0ac5963ecf93f4751d"
+   },
+   {
+    "id": "maryjane-heels-onyx",
+    "name": "Onyx star Mary Jane heels",
+    "sha256": "e47d9a98a9d6ea0b55dc5d85b69ed523121af7d2e417c303d6ccc522431364e9"
+   },
+   {
+    "id": "chain-booties-violet",
+    "name": "Violet chain booties",
+    "sha256": "d918c48a3ca68eefcbf61b519000ecd4ef3f1410cd4f186c0f19e3c9c1c9b7f8"
+   },
+   {
+    "id": "chain-booties-black",
+    "name": "Black chain booties",
+    "sha256": "f7327510dc5a4680eab6f9c92bb61d3869764273f8b1123cff7bc0b42f60459b"
+   },
+   {
+    "id": "chain-booties-crimson",
+    "name": "Crimson chain booties",
+    "sha256": "030d601b9461f38c290d1f15bbbcda2f5aec21fa92d27287a6b040043040f18d"
+   },
+   {
+    "id": "chain-booties-forest",
+    "name": "Forest chain booties",
+    "sha256": "777f2a4217f5bfa353f74bf3b8bffe316a83cb3daa6568fe51827880bf5ac45a"
+   },
+   {
+    "id": "buckle-booties-cream",
+    "name": "Cream buckle booties",
+    "sha256": "32b2da19bdea0d3816e9f4d161b9021e7bd55bed9b2df09e3746525e29a8d54a"
+   },
+   {
+    "id": "laced-booties-black",
+    "name": "Black laced booties",
+    "sha256": "cd84fc8cb1f243bf7bf9eb5265250458567dcd7cf5709e6bd2e3f770bca77126"
+   },
+   {
+    "id": "heeled-knee-boots-violet",
+    "name": "Violet heeled knee boots",
+    "sha256": "cfa1c3c407a08aa5fe3d1a9bb7ad317122d2d55b68cc1d3c73c7b601de24d951"
+   },
+   {
+    "id": "heeled-knee-boots-black",
+    "name": "Black heeled knee boots",
+    "sha256": "c9dcb498dd22ca2f3fdbc823f2c6c35805729ad9b19252c165c47b3dd3b4a159"
+   },
+   {
+    "id": "heeled-knee-boots-crimson",
+    "name": "Crimson heeled knee boots",
+    "sha256": "5fa0233a6e1f5c8bc621412c713a8e3009aeb48dff20b2327658783c86e5cc1b"
+   },
+   {
+    "id": "heeled-knee-boots-forest",
+    "name": "Forest heeled knee boots",
+    "sha256": "aa0a84b1156fb0975f854a3cc9a4569a09676836e072f21175119f37380f5738"
+   },
+   {
+    "id": "heeled-knee-boots-cream",
+    "name": "Cream heeled knee boots",
+    "sha256": "e7854b1224e62a933f27ae16fee57581a6b9471bd814d48f2991f89135269643"
+   },
+   {
+    "id": "laced-knee-boots-black",
+    "name": "Black laced knee boots",
+    "sha256": "91376f581bdb99a07d6a5aff3a1757684fd4c6dcd72d2bc2533f86ce1e70c7a7"
+   },
+   {
+    "id": "star-loafers-black",
+    "name": "Black star loafers",
+    "sha256": "747fa66d4716eb4075908b7f07327e39a745c0a1e706ecc5f22aa9eec38ddcca"
+   },
+   {
+    "id": "star-loafers-crimson",
+    "name": "Crimson star loafers",
+    "sha256": "b9feda03563e59e2590b964fff5b86560d520f936498d8171f4dfe3c25d81987"
+   },
+   {
+    "id": "star-loafers-brown",
+    "name": "Brown star loafers",
+    "sha256": "c3b58e9a56f79d1c239c26027083241db01bc99d56a3bdddcffbb8431778d015"
+   },
+   {
+    "id": "star-sneakers-cream",
+    "name": "Cream star sneakers",
+    "sha256": "919da4d3c6e548131ff7cf38f7b004c2a1d4553285a8d6852ad02d8538f219e0"
+   },
+   {
+    "id": "star-sneakers-black",
+    "name": "Black star sneakers",
+    "sha256": "76de4eac926db817c94978f36ec6d4a5b6844d8a7326e9dd51132fb6bdce0478"
+   },
+   {
+    "id": "star-sneakers-violet",
+    "name": "Violet star sneakers",
+    "sha256": "a9e356339b452b1fc75a1bf134f5261dce11a6d53e63e38d4630c7889efab05c"
    }
   ],
   "necklace": [
