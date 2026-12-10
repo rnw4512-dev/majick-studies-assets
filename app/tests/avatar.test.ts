@@ -8,14 +8,14 @@ describe('Scholar avatar',()=>{
   const s=fresh();expect(avatarLook(s)).toEqual(DEFAULT_LOOK);expect(hasSavedLook(s)).toBe(false)
   for(const cat of LAYER_ORDER)if(DEFAULT_LOOK[cat])expect(AVATAR_ITEMS[cat].map(i=>i.id)).toContain(DEFAULT_LOOK[cat])
  })
- it('offers 5 skin tones, 8 hairstyles, 6 hair colours, 32 shoes, 24 legwear, 4 necklaces and 4 earrings, all on disk',()=>{
-  expect([AVATAR_ITEMS.skin.length,AVATAR_ITEMS.hair.length,HAIR_COLORS.length,AVATAR_ITEMS.footwear.length,AVATAR_ITEMS.legwear.length,AVATAR_ITEMS.necklace.length,AVATAR_ITEMS.earrings.length]).toEqual([5,8,6,32,24,4,4])
+ it('offers 5 skin tones, 8 hairstyles, 6 hair colours, 32 shoes, 24 legwear, 24 pants and skirts, 3 vests, 4 necklaces and 4 earrings, all on disk',()=>{
+  expect([AVATAR_ITEMS.skin.length,AVATAR_ITEMS.hair.length,HAIR_COLORS.length,AVATAR_ITEMS.footwear.length,AVATAR_ITEMS.legwear.length,AVATAR_ITEMS.bottom.length,AVATAR_ITEMS.top.length,AVATAR_ITEMS.necklace.length,AVATAR_ITEMS.earrings.length]).toEqual([5,8,6,32,24,24,3,4,4])
   for(const cat of LAYER_ORDER)for(const i of AVATAR_ITEMS[cat])for(const f of cat==='hair'?[i.id+'-back',i.id+'-front']:[i.id])expect(existsSync(`public/assets/avatar/${cat}/${f}.webp`),f).toBe(true)
   expect(readFileSync('public/assets/avatar/PROVENANCE.md','utf8')).toMatch(/ChatGPT/)
  })
  it('saves a look in the workspace and reads it back; only touches extensions.avatarV1',()=>{
   const s=fresh(),before=JSON.stringify({...s,extensions:{}})
-  const look={skin:'tone5-deep',hair:'box-braids',hairColor:'auburn',legwear:'socks-navy-star',footwear:'sneakers-rose',necklace:'necklace-crescent',earrings:''}
+  const look={skin:'tone5-deep',hair:'box-braids',hairColor:'auburn',legwear:'socks-navy-star',bottom:'skirt-forest-plaid',footwear:'sneakers-rose',top:'vest-plum',necklace:'necklace-crescent',earrings:''}
   saveAvatarLook(s,look,Date.parse('2026-12-09T20:00:00Z'));expect(avatarLook(s)).toEqual(look);expect(hasSavedLook(s)).toBe(true)
   expect(JSON.stringify({...s,extensions:{}})).toBe(before);expect(s.rewards).toEqual(fresh().rewards)
  })
@@ -26,8 +26,8 @@ describe('Scholar avatar',()=>{
   expect(avatarLook(s)).toEqual({...DEFAULT_LOOK,skin:'tone1-fair',footwear:'',necklace:'necklace-ribbon-choker'})
  })
  it('layers draw the hair back piece behind the body, legwear under shoes, the necklace under the hair front piece and earrings on top; hair colour tints both hair pieces only',()=>{
-  const l=avatarLayers({skin:'tone2-light',hair:'sleek-bob',hairColor:'amethyst',legwear:'tights-violet',footwear:'tall-boots-black',necklace:'necklace-star-drop',earrings:'earrings-crystal-drop'})
-  expect(l.map(x=>x.file)).toEqual(['sleek-bob-back','tone2-light','tights-violet','tall-boots-black','necklace-star-drop','sleek-bob-front','earrings-crystal-drop'])
+  const l=avatarLayers({skin:'tone2-light',hair:'sleek-bob',hairColor:'amethyst',legwear:'tights-violet',bottom:'pants-plum-star',footwear:'tall-boots-black',top:'vest-wine-laced',necklace:'necklace-star-drop',earrings:'earrings-crystal-drop'})
+  expect(l.map(x=>x.file)).toEqual(['sleek-bob-back','tone2-light','tights-violet','pants-plum-star','tall-boots-black','vest-wine-laced','necklace-star-drop','sleek-bob-front','earrings-crystal-drop'])
   expect(l.filter(x=>x.cat==='hair').every(x=>/hue-rotate/.test(x.filter))).toBe(true);expect(l.filter(x=>x.filter!=='none').length).toBe(2)
   expect(avatarLayers({...DEFAULT_LOOK,hair:'',footwear:''}).map(x=>x.cat)).toEqual(['skin'])
  })
