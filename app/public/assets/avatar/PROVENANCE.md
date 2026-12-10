@@ -65,6 +65,14 @@ hips have the thin gap at her outer thigh closed with the garment's own colour; 
 jacket, forest cropped jacket and wine hooded cloak is removed so the outfit shows beneath (the other five coats keep
 their lining as drawn); stray slivers are dropped. Left out: the cream draped vest (mannequin pixels by the neck).
 
+**Fit pass v5, Dec 10 (owner: "the clothes look on top rather than on the body")** (pipeline_v5.py). ChatGPT's
+registered pieces were drawn on its own mannequin, which is larger than her. Each sleeved top, dress, coat and robe now
+gets one uniform scale (0.74–1.04, proportions unchanged) about her shoulder line plus a shift of at most 6 px,
+chosen so it covers her shoulders, torso and arms while sticking out past her as little as possible; sleeveless pieces
+keep their drawn size. The earlier fixes are re-applied (jaw trim, outer hip gaps, camisole strip at the sides of tops,
+white mannequin pixels, three coat linings), and every clothing layer, older ones included, carries a soft contact
+shadow onto her body (only where her body is) and gentle edge shading, so the fabric sits on her.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):
