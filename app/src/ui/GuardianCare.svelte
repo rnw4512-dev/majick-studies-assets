@@ -41,6 +41,7 @@
     { id: 'water', label: 'Water', hint: () => 'water basin' },
     { id: 'treat', label: 'Give a treat', hint: () => treats + ' treats', disabled: () => treats < 1 },
     { id: 'groom', label: 'Brush & groom', hint: () => (hasBrush ? 'Moon-Silver Brush' : 'needs a brush'), disabled: () => !hasBrush },
+    { id: 'bathe', label: 'Bathe', hint: () => 'bubble basin' },
     { id: 'play', label: 'Play', hint: () => (favorite.owned ? favorite.label + ' ★' : 'ribbon toy') },
     { id: 'sleep', label: 'Rest', hint: () => bed.label },
     { id: 'affection', label: 'Affection', hint: () => 'bond moment' },

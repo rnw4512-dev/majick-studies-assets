@@ -28,14 +28,23 @@ export function routineAction(canon: string | undefined, seconds: number, offset
   return 'idle'
 }
 
-// Care visits: where a cared-for Guardian goes in the painting, and how long it stays.
-export const CARE_STATIONS: Record<string, { x: number; glyph: string; label: string; act: HabitatAction }> = {
-  feed: { x: .38, glyph: '✦', label: 'food bowl', act: 'play' },
-  treat: { x: .38, glyph: '☆', label: 'food bowl', act: 'play' },
-  water: { x: .62, glyph: '◌', label: 'water basin', act: 'idle' },
-  groom: { x: .5, glyph: '✧', label: 'grooming brush', act: 'idle' },
-  play: { x: .5, glyph: '', label: 'play rug', act: 'play' },
+// Care visits: where a cared-for Guardian goes in the painting, the care prop it uses (cut from the owner's
+// Care_props sheet, assets/guardians/care) and how it reacts. Visual only.
+export type CareReaction = 'eat' | 'drink' | 'groom' | 'bathe' | 'play'
+export type CareStation = { x: number; prop: string; label: string; act: HabitatAction; react: CareReaction; tool?: string }
+export const CARE_STATIONS: Record<string, CareStation> = {
+  feed: { x: .38, prop: 'bowl-food', label: 'food bowl', act: 'idle', react: 'eat' },
+  treat: { x: .38, prop: 'bowl-food', label: 'food bowl', act: 'idle', react: 'eat', tool: 'sparkles' },
+  water: { x: .62, prop: 'bowl-water', label: 'water bowl', act: 'idle', react: 'drink' },
+  groom: { x: .5, prop: 'rug', label: 'grooming rug', act: 'idle', react: 'groom', tool: 'brush' },
+  bathe: { x: .5, prop: 'bath-basin', label: 'bath basin', act: 'idle', react: 'bathe', tool: 'towel' },
+  play: { x: .5, prop: 'rug', label: 'play rug', act: 'play', react: 'play' },
 }
+// The care corner that stays in the painting between visits: empty food bowl, water bowl and the moon rug.
+export const HOME_PROPS: { key: string; x: number; prop: string }[] = [
+  { key: 'rug', x: .5, prop: 'rug' }, { key: 'food', x: .38, prop: 'bowl-empty' }, { key: 'water', x: .62, prop: 'bowl-water' },
+]
+export const stationKey = (prop: string) => (prop === 'rug' ? 'rug' : prop === 'bowl-water' ? 'water' : prop.startsWith('bowl') ? 'food' : prop)
 export const VISIT_SECONDS = 8
 export const CARE_EVENT = 'aetheria-guardian-care'
 export const emitGuardianCare = (id: string, action: string) => window.dispatchEvent(new CustomEvent(CARE_EVENT, { detail: { id, action } }))
