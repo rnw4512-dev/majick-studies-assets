@@ -47,4 +47,6 @@ export const HOME_PROPS: { key: string; x: number; prop: string }[] = [
 export const stationKey = (prop: string) => (prop === 'rug' ? 'rug' : prop === 'bowl-water' ? 'water' : prop.startsWith('bowl') ? 'food' : prop)
 export const VISIT_SECONDS = 8
 export const CARE_EVENT = 'aetheria-guardian-care'
-export const emitGuardianCare = (id: string, action: string) => window.dispatchEvent(new CustomEvent(CARE_EVENT, { detail: { id, action } }))
+// group: cared for together with every Guardian (each gets its own bowl that fills, empties and fades away);
+// otherwise the Guardian walks up to the care corner's own bowl.
+export const emitGuardianCare = (id: string, action: string, group = false) => window.dispatchEvent(new CustomEvent(CARE_EVENT, { detail: { id, action, group } }))

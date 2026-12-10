@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest'
 import {newWorkspace} from '../src/core/workspace'
-import {performCare,buyCareItem,careNeeds,careInventory,careOwned,favoriteItem,personalBed,careMood} from '../src/core/guardian-care'
+import {performCare,careForAll,buyCareItem,careNeeds,careInventory,careOwned,favoriteItem,personalBed,careMood} from '../src/core/guardian-care'
 import {countDailyAnswer} from '../src/core/treasury'
 const T=Date.parse('2026-12-09T15:00:00Z')
 function make(extra:(s:ReturnType<typeof newWorkspace>['state'])=>void=()=>{}){
@@ -54,5 +54,25 @@ describe('Guardian care (restored from the original app)',()=>{
   const s=make();for(let i=0;i<5;i++)countDailyAnswer(s,T)
   expect(careInventory(s)['starlight-treat']).toBe(1);countDailyAnswer(s,T);expect(careInventory(s)['starlight-treat']).toBe(1)
   performCare(s,'c','treat',T);expect(careInventory(s)['starlight-treat']).toBe(0)
+ })
+})
+describe('Care for all Guardians at once',()=>{
+ it('gives each Guardian the same care as one at a time, in one save',()=>{
+  const s=make(),one=make()
+  const r=careForAll(s,'bathe',T);expect(r.cared.sort()).toEqual(['c','v']);expect(r.skipped).toEqual([]);expect(r.message).toMatch(/^All 2 Guardians splashed/)
+  performCare(one,'v','bathe',T);performCare(one,'c','bathe',T)
+  expect(careNeeds(s,'v')).toEqual(careNeeds(one,'v'));expect(careNeeds(s,'c')).toEqual(careNeeds(one,'c'))
+  expect(s.guardians).toEqual(one.guardians)
+ })
+ it('meals go to the hungriest first; the rest wait and keep their needs',()=>{
+  const s=make();legacy(s,{guardianCare:{guardians:{v:{hunger:70},c:{hunger:30}}},guardianInventory:{'moonberry-meal':1}})
+  const r=careForAll(s,'feed',T);expect(r.cared).toEqual(['c']);expect(r.skipped).toEqual(['v']);expect(r.message).toMatch(/Cascade enjoyed.*Velora will have to wait: You are out of Moonberry/)
+  expect(careNeeds(s,'c').hunger).toBe(64);expect(careNeeds(s,'v').hunger).toBe(70);expect(careInventory(s)['moonberry-meal']).toBe(0)
+  expect(()=>careForAll(s,'feed',T)).toThrow(/out of Moonberry/)
+ })
+ it('respects each Guardian’s affection cooldown and refuses when there are no Guardians',()=>{
+  const s=make();performCare(s,'v','affection',T)
+  const r=careForAll(s,'affection',T+1000);expect(r.cared.length).toBe(2);expect(r.bond).toBe(4)
+  const empty=make(x=>{x.guardians={} as never});expect(()=>careForAll(empty,'water',T)).toThrow(/no bonded/)
  })
 })
