@@ -1,0 +1,1 @@
+Original AI-generated fantasy wardrobe artwork created for Aetheria in this conversation; cropped and registered from generated sheets. No external game or brand artwork intentionally used. Existing Guardian art unchanged.

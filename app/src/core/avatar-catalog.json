@@ -529,6 +529,21 @@
     "id": "skirt-navy-mini",
     "name": "Navy tiered mini",
     "sha256": "d60404d3304ff92ee111cbe8b96e184f30cfa000ace9195a4efd426c5afc5b79"
+   },
+   {
+    "id": "skirt-burgundy-ruffled",
+    "name": "Burgundy ruffle skirt",
+    "sha256": "39cc42d822275c83645cbfaf2077db4e0dae01737923594d044ebb29203a2bf7"
+   },
+   {
+    "id": "skirt-forest-ruffled",
+    "name": "Forest ruffle skirt",
+    "sha256": "9cc7223ffa5126c7fbf80ce8550ae5ae72cad92ded5093c6f087c4970b7e91ef"
+   },
+   {
+    "id": "skirt-ivory-layered",
+    "name": "Ivory layered skirt",
+    "sha256": "4dcdaf662703a61925531bf46845e03806ab9bfad2c6f7a3751d79c4a84fcab7"
    }
   ],
   "top": [
@@ -546,6 +561,55 @@
     "id": "vest-wine-laced",
     "name": "Wine laced vest",
     "sha256": "b88a08a684c5e7f9f8afd3bc92d4a360143f51449b63595a4082917893d05bc0"
+   }
+  ],
+  "dress": [
+   {
+    "id": "dress-burgundy-layered",
+    "name": "Burgundy ruffled gown",
+    "sha256": "b0de6c6f4caaaa9c73c5c4f33ec1d8368d1f60adff35f8c3dc7293d79e8d07b2"
+   },
+   {
+    "id": "dress-ivory-ballroom",
+    "name": "Ivory ballroom gown",
+    "sha256": "5a4652b9489512a9a207aa7dde065b0f1550c4e98fb1f5f397ef57b7276972f6"
+   }
+  ],
+  "outerwear": [
+   {
+    "id": "robe-black-fur",
+    "name": "Black fur-collar robe",
+    "sha256": "6267eb0a6ac164e5be7b41b14df65a327cdb0f934b7189a4a2c27207c636f1a7"
+   },
+   {
+    "id": "robe-burgundy-gold",
+    "name": "Violet crescent robe",
+    "sha256": "8ba1dffd5035be277e2bb5d531882f06c52ab15978584a1bdd7d7f174301aa2b"
+   },
+   {
+    "id": "robe-forest-embroidered",
+    "name": "Forest embroidered robe",
+    "sha256": "c7cb25a1c394950ff8f8d4e8b8a1a168ef4f43d9b279df592ac0362c9e596497"
+   },
+   {
+    "id": "robe-ivory-fur",
+    "name": "Ivory draped robe",
+    "sha256": "b980684ddd2d3ea12f9ec9202742d6171a4dd0a8816e162d2beda0a0670b6024"
+   },
+   {
+    "id": "robe-plum-embroidered",
+    "name": "Burgundy gold robe",
+    "sha256": "fcc1bacd29b20bff06c8e3fcf6124779292c0977aff4339c911b8b95a5ce4249"
+   },
+   {
+    "id": "robe-purple-embroidered",
+    "name": "Purple embroidered robe",
+    "sha256": "24991b650b988ebc16a4f76fa16f4c64ef7ac78fb24ed96a710d881c188c31a4"
+   },
+   {
+    "id": "cloak-purple-fur",
+    "name": "Purple fur cloak",
+    "sha256": "5276dcddd02a2db42b9e0aa82f3066261039851a9754b06a6f0200f7edaf5213"
    }
   ]
  }
