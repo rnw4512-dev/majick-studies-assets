@@ -73,6 +73,15 @@ keep their drawn size. The earlier fixes are re-applied (jaw trim, outer hip gap
 white mannequin pixels, three coat linings), and every clothing layer, older ones included, carries a soft contact
 shadow onto her body (only where her body is) and gentle edge shading, so the fabric sits on her.
 
+**Heels and more shoes, Dec 10** (36: star pumps, strappy and ankle-strap heels, Mary Jane heels, chain, buckle and
+laced booties, heeled and laced knee boots, star loafers and sneakers) come from ChatGPT's Dec 9 9:43 PM footwear
+sheet (`Footwear_heels_943pm.png`, SHA256 573de529b62d2c0671d83efeb9da4ecb2fcb2f00b02d43ae202f7288cf190618). Each shoe is cut from its pair and given one uniform scale and a
+small drop chosen so it covers her whole foot, toes included, with the least overhang (heels.py).
+
+**Bare-skin underlayer (skin/*-bare.webp)**: drawn only under a dress, so her camisole and shorts never show through
+cutouts, off-shoulder necklines or slits. It is her own skin colour for each tone (the median of the skin around
+the clothes) shaded by the camisole's own light and shadow; no anatomy is drawn (bare.py).
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):

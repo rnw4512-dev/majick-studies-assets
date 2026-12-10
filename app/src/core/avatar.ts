@@ -70,5 +70,9 @@ export function avatarLayers(look: AvatarLook) {
   const tint = HAIR_COLORS.find(c => c.id === look.hairColor)!.filter
   // Some hairstyles are one piece drawn over the body (back: false in the catalog): they have no back piece.
   const oneLayer = AVATAR_ITEMS.hair.find(i => i.id === look.hair)?.back === false
-  return DRAW.filter(([cat, part]) => look[cat] && !(cat === 'hair' && part === '-back' && oneLayer)).map(([cat, part]) => ({ cat, part, id: look[cat], file: look[cat] + part, filter: cat === 'hair' ? tint : 'none' }))
+  const layers = DRAW.filter(([cat, part]) => look[cat] && !(cat === 'hair' && part === '-back' && oneLayer)).map(([cat, part]) => ({ cat, part, id: look[cat], file: look[cat] + part, filter: cat === 'hair' ? tint : 'none' }))
+  // Under a dress her camisole and shorts are replaced by her own skin tone, so they never show through cutouts,
+  // off-shoulder necklines or leg slits.
+  if (look.dress) layers.splice(layers.findIndex(l => l.cat === 'skin') + 1, 0, { cat: 'skin', part: '-bare', id: look.skin, file: look.skin + '-bare', filter: 'none' })
+  return layers
 }

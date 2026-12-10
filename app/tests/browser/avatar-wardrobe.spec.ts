@@ -24,10 +24,11 @@ for(const width of [390,1366])test('dresses and saves the avatar '+width,async({
  await tab('Hair colour');await room.getByRole('button',{name:'Amethyst'}).click()
  await tab('Tops & vests');await room.getByRole('button',{name:'Wine laced vest'}).click()
  await tab('Pants & skirts');await room.getByRole('button',{name:'Navy tiered skirt'}).click()
- await tab('Shoes');await room.getByRole('button',{name:'Navy tall boots'}).click()
+ await tab('Shoes');await room.getByRole('button',{name:'Crimson Mary Jane heels'}).click();await expect(mirror.locator('img[data-layer="footwear"]')).toHaveAttribute('data-item','maryjane-heels-crimson')
+ await room.getByRole('button',{name:'Navy tall boots'}).click()
  // A gown replaces the vest and skirt; a robe goes over the outfit.
  await tab('Dresses');await room.getByRole('button',{name:'Ivory ballroom gown'}).click()
- await expect(mirror.locator('img[data-layer="dress"]')).toHaveAttribute('data-item','dress-ivory-ballroom');await expect(mirror.locator('img[data-layer="top"]')).toHaveCount(0);await expect(mirror.locator('img[data-layer="bottom"]')).toHaveCount(0)
+ await expect(mirror.locator('img[data-layer="dress"]')).toHaveAttribute('data-item','dress-ivory-ballroom');await expect(mirror.locator('img[data-layer="skin-bare"]')).toHaveCount(1);await expect(mirror.locator('img[data-layer="top"]')).toHaveCount(0);await expect(mirror.locator('img[data-layer="bottom"]')).toHaveCount(0)
  await tab('Coats & cloaks');await room.getByRole('button',{name:'Forest embroidered robe'}).click();await expect(mirror.locator('img[data-layer="outerwear"]')).toHaveAttribute('data-item','robe-forest-embroidered')
  await page.waitForTimeout(300);await room.screenshot({path:`/tmp/shots/avatar-gown-robe-${width}.png`})
  await tab('Tops & vests');await room.getByRole('button',{name:'Cream bow blouse'}).click();await tab('Pants & skirts');await room.getByRole('button',{name:'Wine trousers'}).click()
