@@ -1,0 +1,61 @@
+// The scholar's avatar (owner request, Dec 9): skin tone, hairstyle, hair colour, legwear, footwear and jewelry,
+// saved inside the scholar workspace at extensions.avatarV1. Purely cosmetic: never touches XP, bond or rewards.
+// Layers come from the owner's Dec 9 ChatGPT sheets, cut and fitted on one shared canvas (see
+// public/assets/avatar/PROVENANCE.md); the catalog lists only fitted, checked layers.
+import catalog from './avatar-catalog.json'
+import type { Json, JsonObject, WorkspaceState } from './workspace'
+
+export type AvatarCategory = 'skin' | 'hair' | 'legwear' | 'footwear' | 'necklace' | 'earrings'
+export type AvatarItem = { id: string; name: string }
+export const AVATAR_CANVAS = catalog.canvas
+export const AVATAR_ITEMS = catalog.categories as Record<AvatarCategory, AvatarItem[]>
+// Hair colours are a tint on the painted brown hair (CSS filter), so every style comes in every colour.
+export const HAIR_COLORS: { id: string; name: string; filter: string }[] = [
+  { id: 'natural', name: 'Natural brown', filter: 'none' },
+  { id: 'midnight', name: 'Midnight black', filter: 'brightness(.55) contrast(1.15) saturate(.7)' },
+  { id: 'auburn', name: 'Auburn', filter: 'sepia(.45) saturate(2.4) hue-rotate(-14deg) brightness(1.12)' },
+  { id: 'honey', name: 'Honey blonde', filter: 'sepia(.5) saturate(1.5) brightness(1.85) contrast(.92)' },
+  { id: 'moonsilver', name: 'Moon silver', filter: 'grayscale(1) brightness(2.1) contrast(.9)' },
+  { id: 'amethyst', name: 'Amethyst', filter: 'sepia(.6) saturate(2.2) hue-rotate(225deg) brightness(1.25)' },
+]
+// Drawn bottom to top: legwear under footwear, the necklace under long hair, earrings over hair.
+export const LAYER_ORDER: AvatarCategory[] = ['skin', 'legwear', 'footwear', 'necklace', 'hair', 'earrings']
+export const OPTIONAL: AvatarCategory[] = ['hair', 'legwear', 'footwear', 'necklace', 'earrings']
+
+export type AvatarLook = { skin: string; hair: string; hairColor: string; legwear: string; footwear: string; necklace: string; earrings: string }
+export const DEFAULT_LOOK: AvatarLook = { skin: 'tone3-medium', hair: 'long-curls', hairColor: 'natural', legwear: '', footwear: 'ankle-boots-violet', necklace: '', earrings: '' }
+
+const has = (cat: AvatarCategory, id: string) => AVATAR_ITEMS[cat].some(i => i.id === id)
+const str = (v: Json | undefined) => (typeof v === 'string' ? v : undefined)
+const object = (v: Json | undefined): JsonObject => (v && typeof v === 'object' && !Array.isArray(v) ? v : {})
+
+// Reads the saved look; anything unknown (a removed item, a damaged value) falls back to the default for that slot.
+export function avatarLook(state: WorkspaceState): AvatarLook {
+  const saved = object(state.extensions.avatarV1)
+  const look = { ...DEFAULT_LOOK }
+  for (const cat of LAYER_ORDER) {
+    const v = str(saved[cat])
+    if (v === undefined) continue
+    if (v === '' && OPTIONAL.includes(cat)) look[cat] = ''
+    else if (has(cat, v)) look[cat] = v
+  }
+  const color = str(saved.hairColor)
+  if (color && HAIR_COLORS.some(c => c.id === color)) look.hairColor = color
+  return look
+}
+export const hasSavedLook = (state: WorkspaceState) => Object.keys(object(state.extensions.avatarV1)).length > 0
+
+// Validates and saves the whole look; unknown ids are refused rather than stored.
+export function saveAvatarLook(state: WorkspaceState, next: AvatarLook, now = Date.now()) {
+  for (const cat of LAYER_ORDER) {
+    const v = next[cat]
+    if (!(v === '' && OPTIONAL.includes(cat)) && !has(cat, v)) throw Error('That ' + cat + ' choice is not in the wardrobe.')
+  }
+  if (!HAIR_COLORS.some(c => c.id === next.hairColor)) throw Error('That hair colour is not in the wardrobe.')
+  state.extensions.avatarV1 = { ...next, savedAt: new Date(now).toISOString() }
+}
+
+export const avatarLayerSrc = (base: string, cat: AvatarCategory, id: string) => base + 'assets/avatar/' + cat + '/' + id + '.webp'
+export function avatarLayers(look: AvatarLook) {
+  return LAYER_ORDER.filter(cat => look[cat]).map(cat => ({ cat, id: look[cat], filter: cat === 'hair' ? HAIR_COLORS.find(c => c.id === look.hairColor)!.filter : 'none' }))
+}

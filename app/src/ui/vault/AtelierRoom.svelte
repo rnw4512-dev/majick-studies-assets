@@ -5,9 +5,10 @@
  import PotionWorkshop from './PotionWorkshop.svelte'
  import MagicVault from './MagicVault.svelte'
  import WardrobeDecor from './WardrobeDecor.svelte'
+ import AvatarWardrobe from '../avatar/AvatarWardrobe.svelte'
  let {workspace,store,onWorkspace,onCorrect}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect?:(e:HTMLElement)=>void}=$props()
- type Tab='workshop'|'vault'|'wardrobe'
- const tabs:[Tab,string][]=[['workshop','Potion Workshop'],['vault','Magic Vault'],['wardrobe','Wardrobe & Décor']]
+ type Tab='workshop'|'vault'|'wardrobe'|'avatar'
+ const tabs:[Tab,string][]=[['workshop','Potion Workshop'],['vault','Magic Vault'],['wardrobe','Wardrobe & Décor'],['avatar','Your Avatar']]
  let tab=$state<Tab>('workshop'),bar=$state<HTMLElement>()
  async function go(t:Tab){tab=t;await tick();bar?.scrollIntoView({block:'nearest'})}
 </script>
@@ -16,6 +17,7 @@
 </nav>
 {#if tab==='workshop'}<PotionWorkshop {workspace} {store} {onWorkspace} {onCorrect}/>
 {:else if tab==='vault'}<MagicVault {workspace} {store} {onWorkspace}/>
+{:else if tab==='avatar'}<AvatarWardrobe {workspace} {store} {onWorkspace}/>
 {:else}<WardrobeDecor {workspace} {store} {onWorkspace} onShop={()=>go('vault')}/>{/if}
 <style>
 .atelier-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .6rem}
