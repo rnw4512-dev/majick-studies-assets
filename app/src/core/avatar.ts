@@ -6,7 +6,7 @@ import catalog from './avatar-catalog.json'
 import type { Json, JsonObject, WorkspaceState } from './workspace'
 
 export type AvatarCategory = 'skin' | 'hair' | 'legwear' | 'bottom' | 'top' | 'dress' | 'footwear' | 'outerwear' | 'necklace' | 'earrings'
-export type AvatarItem = { id: string; name: string }
+export type AvatarItem = { id: string; name: string; back?: boolean }
 export const AVATAR_CANVAS = catalog.canvas
 export const AVATAR_ITEMS = catalog.categories as Record<AvatarCategory, AvatarItem[]>
 // Hair colours are a tint on the painted brown hair (CSS filter), so every style comes in every colour.
@@ -68,5 +68,7 @@ export const avatarLayerSrc = (base: string, cat: AvatarCategory, file: string) 
 // Hair comes in two pieces drawn for this body (behind and in front of it); both take the hair colour.
 export function avatarLayers(look: AvatarLook) {
   const tint = HAIR_COLORS.find(c => c.id === look.hairColor)!.filter
-  return DRAW.filter(([cat]) => look[cat]).map(([cat, part]) => ({ cat, part, id: look[cat], file: look[cat] + part, filter: cat === 'hair' ? tint : 'none' }))
+  // Some hairstyles are one piece drawn over the body (back: false in the catalog): they have no back piece.
+  const oneLayer = AVATAR_ITEMS.hair.find(i => i.id === look.hair)?.back === false
+  return DRAW.filter(([cat, part]) => look[cat] && !(cat === 'hair' && part === '-back' && oneLayer)).map(([cat, part]) => ({ cat, part, id: look[cat], file: look[cat] + part, filter: cat === 'hair' ? tint : 'none' }))
 }

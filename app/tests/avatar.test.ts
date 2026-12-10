@@ -8,9 +8,9 @@ describe('Scholar avatar',()=>{
   const s=fresh();expect(avatarLook(s)).toEqual(DEFAULT_LOOK);expect(hasSavedLook(s)).toBe(false)
   for(const cat of LAYER_ORDER)if(DEFAULT_LOOK[cat])expect(AVATAR_ITEMS[cat].map(i=>i.id)).toContain(DEFAULT_LOOK[cat])
  })
- it('offers 5 skin tones, 8 hairstyles, 6 hair colours, 32 shoes, 24 legwear, 27 pants and skirts, 3 vests, 2 dresses, 7 robes and cloaks, 4 necklaces and 4 earrings, all on disk',()=>{
-  expect([AVATAR_ITEMS.skin.length,AVATAR_ITEMS.hair.length,HAIR_COLORS.length,AVATAR_ITEMS.footwear.length,AVATAR_ITEMS.legwear.length,AVATAR_ITEMS.bottom.length,AVATAR_ITEMS.top.length,AVATAR_ITEMS.dress.length,AVATAR_ITEMS.outerwear.length,AVATAR_ITEMS.necklace.length,AVATAR_ITEMS.earrings.length]).toEqual([5,8,6,32,24,27,3,2,7,4,4])
-  for(const cat of LAYER_ORDER)for(const i of AVATAR_ITEMS[cat])for(const f of cat==='hair'?[i.id+'-back',i.id+'-front']:[i.id])expect(existsSync(`public/assets/avatar/${cat}/${f}.webp`),f).toBe(true)
+ it('offers 5 skin tones, 16 hairstyles, 6 hair colours, 32 shoes, 24 legwear, 27 pants and skirts, 3 vests, 2 dresses, 7 robes and cloaks, 4 necklaces and 4 earrings, all on disk',()=>{
+  expect([AVATAR_ITEMS.skin.length,AVATAR_ITEMS.hair.length,HAIR_COLORS.length,AVATAR_ITEMS.footwear.length,AVATAR_ITEMS.legwear.length,AVATAR_ITEMS.bottom.length,AVATAR_ITEMS.top.length,AVATAR_ITEMS.dress.length,AVATAR_ITEMS.outerwear.length,AVATAR_ITEMS.necklace.length,AVATAR_ITEMS.earrings.length]).toEqual([5,16,6,32,24,27,3,2,7,4,4])
+  for(const cat of LAYER_ORDER)for(const i of AVATAR_ITEMS[cat])for(const f of cat==='hair'?(i.back===false?[i.id+'-front']:[i.id+'-back',i.id+'-front']):[i.id])expect(existsSync(`public/assets/avatar/${cat}/${f}.webp`),f).toBe(true)
   expect(readFileSync('public/assets/avatar/PROVENANCE.md','utf8')).toMatch(/ChatGPT/)
  })
  it('saves a look in the workspace and reads it back; only touches extensions.avatarV1',()=>{
@@ -18,6 +18,9 @@ describe('Scholar avatar',()=>{
   const look={skin:'tone5-deep',hair:'box-braids',hairColor:'auburn',legwear:'socks-navy-star',bottom:'skirt-forest-plaid',top:'vest-plum',dress:'',footwear:'sneakers-rose',outerwear:'robe-forest-embroidered',necklace:'necklace-crescent',earrings:''}
   saveAvatarLook(s,look,Date.parse('2026-12-09T20:00:00Z'));expect(avatarLook(s)).toEqual(look);expect(hasSavedLook(s)).toBe(true)
   expect(JSON.stringify({...s,extensions:{}})).toBe(before);expect(s.rewards).toEqual(fresh().rewards)
+ })
+ it('one-piece hairstyles draw only their front piece',()=>{
+  const l=avatarLayers({...DEFAULT_LOOK,hair:'braided-crown'});expect(l.filter(x=>x.cat==='hair').map(x=>x.file)).toEqual(['braided-crown-front'])
  })
  it('a dress replaces the top and bottom, and a top or bottom replaces the dress',()=>{
   const a=wearing({...DEFAULT_LOOK,top:'vest-plum',bottom:'pants-plum-star'},'dress','dress-ivory-ballroom');expect(a).toMatchObject({dress:'dress-ivory-ballroom',top:'',bottom:''})
