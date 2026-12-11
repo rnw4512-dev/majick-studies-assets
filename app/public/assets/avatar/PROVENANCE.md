@@ -112,6 +112,15 @@ theirs). **Eye colours (eyes/)**: ChatGPT's 8 iris colours, sampled from its ove
 irises), applied exactly over her own painted irises so pupil, rim and catch-light stay (iris.py). Shoes are now
 drawn under skirts, trousers and gowns.
 
+**Round 2, Dec 11** — ChatGPT's `Aetheria_Round2_Registered.zip` (SHA256 a14f9eb36131177d6db33455cd20fa6b47e1ee5b4aae03cf34d440267ad91cbe, kept in
+`asset-sources/approved/chatgpt-dec10/round2/`), redrawn on the master canvas and reviewed on all five skin tones
+before use. 28 pieces replace the live ones: the six hoodies (hoods kept, neck open), the cream cable cardigan (whole
+sleeves), the purple embroidered robe, the five vests (on her shoulder line) and 15 dresses and gowns (fitted bodices,
+sleeves on her arms, no mannequin strips). Not used: its forest pinafore (a duplicate of the pinafore gown). Finishing
+pass as before (round2_finish.py): stray thin strokes removed, underarm and outer-hem gaps closed, shadows added.
+`Aetheria_Consolidated_Repair (1).zip` (SHA256 7924a1f3479047a0d96aa15f5e167e7ad311aa358aa58ef25ee208fb3767e19d) was reviewed and not used: its jackets and cardigan are cut in
+half, its hoodies restore the dark neck band, and its blouses and eyes match what is already live.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):
