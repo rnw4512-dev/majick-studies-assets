@@ -295,42 +295,42 @@
    {
     "id": "tall-boots-black",
     "name": "Black tall boots",
-    "sha256": "76ff9409b5a4c0e71ff97d90084dd6f0d92ddbfc98a7105deb89353a186dce31"
+    "sha256": "60bc035f8a0cde15e52b2c07af5a53080872158043f04cb52dfc89b8dd26fcf7"
    },
    {
     "id": "tall-boots-violet",
     "name": "Violet tall boots",
-    "sha256": "3c06d7d4ea9939fe41f400a4fc95b722b98146c7dc5f7ab3e619b92923f24d66"
+    "sha256": "c9592ad8332c3c45f632c3fa2d11d72f86608265f5c9b1b96837d7359f1c78d1"
    },
    {
     "id": "tall-boots-forest",
     "name": "Forest tall boots",
-    "sha256": "abf6ee3eeb59c71c06184d8267a55d2d560d041db32847504c69c72daa75074b"
+    "sha256": "a5a04272bbf4c0df104b70a20e0ac1f5a3bc857a35a977e64ba2b90677602854"
    },
    {
     "id": "tall-boots-crimson",
     "name": "Crimson tall boots",
-    "sha256": "883d6f6405b4a23f339f8dc844a4c838bd939e64019d3caf29931a1ebea64912"
+    "sha256": "45b5a993e17308f90115553dc229003487ce0f0358aaaa83cc14070bb83853d1"
    },
    {
     "id": "tall-boots-cream",
     "name": "Cream tall boots",
-    "sha256": "975c6277dec9ccdee60b37c0e808d664e7cde22d72c893c677be859511d69fe3"
+    "sha256": "870768f9348131bc0dc81ea12d3f4f3002ba1c8cc22c023b5bc93349f5bf79ca"
    },
    {
     "id": "tall-boots-navy",
     "name": "Navy tall boots",
-    "sha256": "7776395596ad68c6b45c16fcdf76f581a78749fd0347ca620f5e217fa75fa071"
+    "sha256": "7fd613d077458b6afc26b1228ee6912b966acedaa2d7345c8f0afdaa19789d75"
    },
    {
     "id": "tall-boots-chestnut",
     "name": "Chestnut tall boots",
-    "sha256": "c171e0a64fd4f71c465576533996bd2d124579991284fc85d0862c4f69e8c234"
+    "sha256": "5627382fd835f0dd4f34a7dd5bec9bc62f5eeb478e490fc595d239cef63683bc"
    },
    {
     "id": "tall-boots-moonwhite",
     "name": "Moonwhite tall boots",
-    "sha256": "7247d9d95d04ea83c993627bfeef5115f77709bb0a3ffc0324d75cc9a7c421e9"
+    "sha256": "fc3e45f45de7b44cb3f8d0c1fd061792b1438f912f515acdcaacdd58f8e6fc29"
    },
    {
     "id": "sneakers-black",
@@ -853,37 +853,37 @@
    {
     "id": "top-cream-jabot-blouse",
     "name": "Cream jabot blouse",
-    "sha256": "69a28f3194d0272b188af0b74a03164230210d8781a61fa5f330e51d7520ca52"
+    "sha256": "32cea3acce07bd3c5314cf87295a942796dc18d68d8957f2dcdd3f51685f6a47"
    },
    {
     "id": "top-plum-off-shoulder-blouse",
     "name": "Plum off-shoulder blouse",
-    "sha256": "dc103c208c34602de302032c4887f120b8eda67f6ac5fc1fc6fdb96d3bc61c06"
+    "sha256": "3e796261395e2dda14417d544663d0ac287edce138bc287fd03f66607e186592"
    },
    {
     "id": "top-forest-collared-blouse",
     "name": "Forest collared blouse",
-    "sha256": "4a9adbe8eabf96de34abeee8262ba9e6f84590b07cfc65c20ede8253e6e5d52b"
+    "sha256": "c6e0fe530ebe400f71d08d73f65f0519c27f9f328f609b5f09d34bb3cfa9bd49"
    },
    {
     "id": "top-wine-keyhole-blouse",
     "name": "Wine keyhole blouse",
-    "sha256": "0df3f7760d1b486b3a6813ee9e4498e7db6c1adde27cdc037011ae87a10d7c45"
+    "sha256": "0f7470c843c1d0809aa530b8f70d81fa4d3f35c9a5046e61ec33a1ba9d8a368a"
    },
    {
     "id": "top-black-wrap-blouse",
     "name": "Black wrap blouse",
-    "sha256": "ead1c125d7338ccae85f9922f54c459dd3f8b0384f2383230d1d316c3b6be2c8"
+    "sha256": "d510edb62392c37280fa87899759be91fa0e1ebd047ddf6c6b0ba66cc498a8c4"
    },
    {
     "id": "top-cream-bow-blouse",
     "name": "Cream bow blouse",
-    "sha256": "11bb56dd8c431391c16b7e18366140c6c4fbc72f2f5e6bdb1f6a952f9c7387c3"
+    "sha256": "c936ea355540f153f36dfb3996124c07223e2b0c7f7d6cfb6b7cac9920392baa"
    },
    {
     "id": "top-cream-ruffle-collar-blouse",
     "name": "Cream ruffle-collar blouse",
-    "sha256": "90136212756572a959deb3ad9f6043b604a80b74f1c6263a8991af490760af46"
+    "sha256": "0b5130236b389d7f44484d9dad2e9741210e56873a2f3e57d7e0cb9a7254a717"
    },
    {
     "id": "top-forest-cable-sweater",
@@ -893,17 +893,17 @@
    {
     "id": "top-wine-collared-shirt",
     "name": "Wine collared shirt",
-    "sha256": "135ed15c7d1c62932cf7e2724da608edf4dbc319cd338cb0a1f047d55c27a895"
+    "sha256": "38401c9d609d9c5b17c8d730d56d137edae2549e693af7980f681170caf7e440"
    },
    {
     "id": "top-cream-embroidered-blouse",
     "name": "Cream embroidered blouse",
-    "sha256": "66cbfca12acaf5741f6e2dc36cbc0a36bc65b9a12c4623f144a6a73f4a32a831"
+    "sha256": "8ab2fedc348d3e70ee594c3aa36e38557f5b40bae37fbe68884081b25131c1b8"
    },
    {
     "id": "top-navy-vest-over-blouse",
     "name": "Navy vest-over-blouse",
-    "sha256": "0d1454dd3560b9dd3c6574865d18e8ff86c353d2dff690c17d2f8c910b405054"
+    "sha256": "1b473d0de5dd9f4de89299b58deca6e0c6e68e85d2eb99a78a6fba80cde9a766"
    },
    {
     "id": "top-black-ribbed-turtleneck",
@@ -1087,12 +1087,12 @@
    {
     "id": "outerwear-brown-collared-jacket",
     "name": "Brown collared jacket",
-    "sha256": "5e5c669bea94d9c07de16a88c7495f4628915f3ffd6293528e6470e7a8ac417d"
+    "sha256": "4d6401082425e407c1c1203e697305b186ddbcb9517979b9d31f6b81ac4719e7"
    },
    {
     "id": "outerwear-forest-cropped-jacket",
     "name": "Forest cropped jacket",
-    "sha256": "4ed0f77e5f7a93313605edab9d41eb6478f81f098b15772dd90573b6e36e10e8"
+    "sha256": "1a308401d1fcd0d50f04981e14e1096c14ebb95a038d05238198423e1b0d8ce6"
    },
    {
     "id": "outerwear-wine-hooded-cloak",
@@ -1113,6 +1113,48 @@
     "id": "outerwear-forest-fur-collar-cape",
     "name": "Forest fur-collar cape",
     "sha256": "6e4bb21241ce8dee559064d96595995804171b1886509ca659c62cc2e77c9eb7"
+   }
+  ],
+  "eyes": [
+   {
+    "id": "eyes-amber",
+    "name": "Amber",
+    "sha256": "7eed2c8dd9acc9809ded6d492c5b98871ebebff3c8a90ff39c92afac632879c4"
+   },
+   {
+    "id": "eyes-hazel",
+    "name": "Hazel",
+    "sha256": "a977c13e9e515bb0bda602830025d7d190d09b2a6bf181a63d4addb1eb9d1d2a"
+   },
+   {
+    "id": "eyes-emerald",
+    "name": "Emerald",
+    "sha256": "3b03248c01d45af5da4b3522decc7cd8201c5ddd6baad45040b82d08da17f337"
+   },
+   {
+    "id": "eyes-teal",
+    "name": "Teal",
+    "sha256": "70f95a12eddd246e98afd90778bbaabc34cfcc4f0ddfab98ec6468c6ff49a8ec"
+   },
+   {
+    "id": "eyes-sapphire",
+    "name": "Sapphire",
+    "sha256": "bc13b0208f657bc4e7b9ec220740c3d2bcb056524df8f7dbd26447cbfb75cb53"
+   },
+   {
+    "id": "eyes-violet",
+    "name": "Violet",
+    "sha256": "4d42ca3c04fb2cfb27e1faaff06a392e0441b83b07cb4888718f869e73dbd51f"
+   },
+   {
+    "id": "eyes-ruby",
+    "name": "Ruby",
+    "sha256": "2509077bc34309fd801287b964636a21e390156b18ef15192040a1c5e014e855"
+   },
+   {
+    "id": "eyes-silver",
+    "name": "Silver",
+    "sha256": "1440e2f76162b3e73b4444edad07c7a818926de9888d1d4be3a94a0643ad66ce"
    }
   ]
  }
