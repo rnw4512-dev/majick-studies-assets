@@ -76,7 +76,9 @@ shadow onto her body (only where her body is) and gentle edge shading, so the fa
 **Heels and more shoes, Dec 10** (36: star pumps, strappy and ankle-strap heels, Mary Jane heels, chain, buckle and
 laced booties, heeled and laced knee boots, star loafers and sneakers) come from ChatGPT's Dec 9 9:43 PM footwear
 sheet (`Footwear_heels_943pm.png`, SHA256 573de529b62d2c0671d83efeb9da4ecb2fcb2f00b02d43ae202f7288cf190618). Each shoe is cut from its pair and given one uniform scale and a
-small drop chosen so it covers her whole foot, toes included, with the least overhang (heels.py).
+small drop chosen so it covers her whole foot, toes included, with the least overhang (heels.py). The sheet drew the pumps, strappy and ankle-strap heels and Mary
+Jane heels empty, looking down into them, so their tan insole is made see-through (inside the shoe only, with a soft
+inner shadow) and her own foot shows inside them, as worn (insole.py).
 
 **Bare-skin underlayer (skin/*-bare.webp)**: drawn only under a dress, so her camisole and shorts never show through
 cutouts, off-shoulder necklines or slits. It is her own skin colour for each tone (the median of the skin around
