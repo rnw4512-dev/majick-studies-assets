@@ -84,6 +84,12 @@ inner shadow) and her own foot shows inside them, as worn (insole.py).
 cutouts, off-shoulder necklines or slits. It is her own skin colour for each tone (the median of the skin around
 the clothes) shaded by the camisole's own light and shadow; no anatomy is drawn (bare.py).
 
+**Worn, not laid on (Dec 10, owner: "she should be wearing the outfit")** (wear.py). Empty insides ChatGPT drew
+into tops are made see-through so her own neck and skin show: the six hoodies' hood cavities (and the hood trim left
+over her chin), the black wrap blouse's inner neck and the wine keyhole blouse's white keyhole fill. Under any shirt,
+blouse or hoodie (not vests) her camisole is replaced by her own skin tone (skin/*-bare-top.webp). Every top, skirt
+and pair of trousers casts a soft shadow below its hem onto her legs or the piece beneath.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):

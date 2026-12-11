@@ -73,6 +73,8 @@ export function avatarLayers(look: AvatarLook) {
   const layers = DRAW.filter(([cat, part]) => look[cat] && !(cat === 'hair' && part === '-back' && oneLayer)).map(([cat, part]) => ({ cat, part, id: look[cat], file: look[cat] + part, filter: cat === 'hair' ? tint : 'none' }))
   // Under a dress her camisole and shorts are replaced by her own skin tone, so they never show through cutouts,
   // off-shoulder necklines or leg slits.
-  if (look.dress) layers.splice(layers.findIndex(l => l.cat === 'skin') + 1, 0, { cat: 'skin', part: '-bare', id: look.skin, file: look.skin + '-bare', filter: 'none' })
+  // Under a shirt, blouse or hoodie (not a vest, which is worn over the camisole) the camisole alone is replaced.
+  const bare = look.dress ? '-bare' : look.top && !look.top.startsWith('vest') ? '-bare-top' : ''
+  if (bare) layers.splice(layers.findIndex(l => l.cat === 'skin') + 1, 0, { cat: 'skin', part: bare, id: look.skin, file: look.skin + bare, filter: 'none' })
   return layers
 }
