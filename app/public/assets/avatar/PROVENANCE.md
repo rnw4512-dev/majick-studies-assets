@@ -103,6 +103,15 @@ shadow, recoloured in the colour of the original ChatGPT shoe of the same name a
 straps, buckles, laces, sole, gloss and gold details drawn on top and a soft ground shadow. Procedural original art
 made in code; ChatGPT's sheets remain the design reference for colours and details.
 
+**ChatGPT repair patches, Dec 10 8:25 PM** (zips kept in `asset-sources/approved/chatgpt-dec10/repairs/`), reviewed
+on her before use (repair.py): the 10 remapped blouses and shirts, the brown collared and forest cropped jackets
+(dark front lining removed) and the 8 tall boots replace the earlier layers; each gets stray thin strokes removed,
+the underarm gaps closed in the garment's colour, and the usual contact and hem shadows. Not used: the cream cable
+cardigan repair (sleeves cut off) and the six hoodie repairs (their hoods were removed; the current hoodies keep
+theirs). **Eye colours (eyes/)**: ChatGPT's 8 iris colours, sampled from its overlays (which sat a few pixels off her
+irises), applied exactly over her own painted irises so pupil, rim and catch-light stay (iris.py). Shoes are now
+drawn under skirts, trousers and gowns.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):
