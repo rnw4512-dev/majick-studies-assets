@@ -21,7 +21,10 @@ describe('Scholar avatar',()=>{
  })
  it('under a dress her camisole and shorts are covered by a skin-tone layer; not without a dress',()=>{
   const d=avatarLayers({...DEFAULT_LOOK,skin:'tone5-deep',dress:'ballgown-black-gold'}).map(x=>x.file);expect(d.indexOf('tone5-deep-bare')).toBe(d.indexOf('tone5-deep')+1)
-  expect(avatarLayers({...DEFAULT_LOOK,bottom:'skirt-teal-long'}).some(x=>x.part==='-bare')).toBe(false)
+  expect(avatarLayers({...DEFAULT_LOOK,bottom:'skirt-teal-long'}).some(x=>x.part.startsWith('-bare'))).toBe(false)
+  expect(avatarLayers({...DEFAULT_LOOK,top:'hoodie-black-zip'}).map(x=>x.file)).toContain('tone3-medium-bare-top')
+  expect(avatarLayers({...DEFAULT_LOOK,top:'vest-plum'}).some(x=>x.part.startsWith('-bare'))).toBe(false)
+  for(const t of AVATAR_ITEMS.skin)expect(existsSync(`public/assets/avatar/skin/${t.id}-bare-top.webp`)).toBe(true)
   for(const t of AVATAR_ITEMS.skin)expect(existsSync(`public/assets/avatar/skin/${t.id}-bare.webp`)).toBe(true)
  })
  it('one-piece hairstyles draw only their front piece',()=>{
