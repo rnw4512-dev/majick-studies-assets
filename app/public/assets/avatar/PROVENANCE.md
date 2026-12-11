@@ -96,6 +96,13 @@ sneakers are foreshortened to run from her ankle to just past her toes (heels.py
 The hood trim left on her neck is removed from all six hoodies, the forest and wine hooded cloaks' hood cavities are
 opened, and the crescent and star-drop necklaces are raised to the base of her neck.
 
+**Shoes built on her feet (Dec 10, 8 PM; owner: the shoes "still look bad", "not on their feet")** — replaces every
+footwear/ layer (shoes_on_feet.py). Her feet face the viewer, but the sheets drew shoes from above, so no scaling
+could seat them. Each shoe is now her own foot's outline (toes smoothed into a toe box) and its broad light and
+shadow, recoloured in the colour of the original ChatGPT shoe of the same name and style, with the style's opening,
+straps, buckles, laces, sole, gloss and gold details drawn on top and a soft ground shadow. Procedural original art
+made in code; ChatGPT's sheets remain the design reference for colours and details.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):
