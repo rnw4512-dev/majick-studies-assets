@@ -90,6 +90,12 @@ over her chin), the black wrap blouse's inner neck and the wine keyhole blouse's
 blouse or hoodie (not vests) her camisole is replaced by her own skin tone (skin/*-bare-top.webp). Every top, skirt
 and pair of trousers casts a soft shadow below its hem onto her legs or the piece beneath.
 
+**Feet and neck, Dec 10 evening (owner: "they are not on their feet")**. Her feet are drawn facing the viewer but
+the sheet drew low shoes from above, so pumps, strappy, ankle-strap and Mary Jane heels and the star loafers and
+sneakers are foreshortened to run from her ankle to just past her toes (heels.py, LOW); widths keep the fitted scale.
+The hood trim left on her neck is removed from all six hoodies, the forest and wine hooded cloaks' hood cavities are
+opened, and the crescent and star-drop necklaces are raised to the base of her neck.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):

@@ -43,14 +43,19 @@ def place(p,side,c):
                 sc=cov-0.35*over-0.15*abs(s/g-1)
                 if best is None or sc>best[0]: best=(sc,s,dx,dy,im,cov)
     _,s,dx,dy,im,cov=best
+    if LOW:   # front view: a low shoe runs from her ankle (y 702) to just past her toes (y 758), so its drawn
+              # top-down length is foreshortened to that height; width keeps the fitted scale
+        im=Image.fromarray(p).resize((round(w*s),58),Image.LANCZOS)
+        c.alpha_composite(im,(round(FOOT[side]-im.width/2)+dx,758-58)); return round(cov,3)
     c.alpha_composite(im,(round(FOOT[side]-im.width/2)+dx,SOLE-im.height+dy)); return round(cov,3)
-man=[]
+man=[]; LOW=False
 for (y0,y1),names in zip(ROWS,NAMES):
     band=A[y0:y1]; cw=A.shape[1]/6
     for k,(iid,name) in enumerate(names):
         cell=band[:,int(k*cw):int((k+1)*cw)]; col=(cell[...,3]>100).sum(0); w=cell.shape[1]
         cut=w//3+int(np.argmin(col[w//3:2*w//3]))
         L=clean(cell[:,:cut]); R=clean(cell[:,cut:])
+        LOW=iid.startswith(('pumps','strappy','ankle-strap','maryjane','star-loafers','star-sneakers'))
         c=Image.new('RGBA',(W,H)); sL=place(L,'L',c); sR=place(R,'R',c); c.save(f'out/{iid}.png')
         man.append({'id':iid,'name':name,'scale':round((sL+sR)/2,3)})
 json.dump(man,open('man.json','w'),indent=1); print(len(man),[m['scale'] for m in man][:12])
