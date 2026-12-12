@@ -12,7 +12,7 @@ import { countDailyAnswer, repairCrystal, studyLoot, earnedStudyChest } from './
 export type StudyMode = 'guided' | 'independent' | 'test'
 type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode; at?:string }
 export type ExamDraft = {cursor:number;answers:string[];flags:number[];startedAt:number;deadline:number|null}
-type StudySession = { report?:SessionReportData; exam?:ExamDraft; mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
+type StudySession = { report?:SessionReportData; firstCorrectXP?:number; exam?:ExamDraft; mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
 export type AssessmentResult = { ids: string[]; choices: string[]; score: number; sectionScores: { correct: number; total: number }[] }
 export type Study = { reportHistory?:ReportHistoryRow[]; story?: StoryState; oracle?: OracleState; assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
 const key = 'd669StudyV1'
@@ -135,6 +135,8 @@ export function recordStudyAnswer(state:WorkspaceState,study:Study,question:D669
       state.rewards.receipts[receipt] = true
       state.rewards.xp += 10
       state.rewards.crystals += 1
+      // First-time XP inside an assessment decides whether the daily completion bonus applies; repeat XP never does.
+      if (study.session?.mode === 'test') study.session.firstCorrectXP = (study.session.firstCorrectXP ?? 0) + 10
       growFromStudy(state, (question.difficulty ?? 3) >= 4, now)
       if (mode === 'independent' || mode === 'test') { const growth = Array.isArray(state.sanctuary.lastStudyGrowth) ? state.sanctuary.lastStudyGrowth as string[] : []; applyGrowthPotions(state, growth); state.sanctuary.lastStudyGrowth = growth }
     } else if (correct && mode !== 'guided' && eligible && !correctToday) {
@@ -161,7 +163,7 @@ export function advanceStudyWithReport(state:WorkspaceState){
   const before=study.session?.index
   const rewardsBefore=rewardSnapshot(state)
   advanceStudy(study)
-  if(study.session&&before!==study.session.index&&study.session.index===study.session.ids.length){if(study.session.mode==='test'){awardAssessmentBonus(state,study.session.ids.length,studyScore(study.session),study.session.report?.rewards.xp??0);captureAnswerRewards(study.session,rewardsBefore,rewardSnapshot(state),0)}completeReport(study);scheduleReportMisses(state,study)}
+  if(study.session&&before!==study.session.index&&study.session.index===study.session.ids.length){if(study.session.mode==='test'){awardAssessmentBonus(state,study.session.ids.length,studyScore(study.session),study.session.firstCorrectXP??0);captureAnswerRewards(study.session,rewardsBefore,rewardSnapshot(state),0)}completeReport(study);scheduleReportMisses(state,study)}
  })
 }
 
@@ -222,7 +224,7 @@ export const examInProgress=(study:Study)=>study.session?.mode==='test'&&study.s
    if(studyScore(s)*5>=s.ids.length*4&&earnedStudyChest(state,'d669:exam-first-80'))state.sanctuary.lastLoot=[...((state.sanctuary.lastLoot as string[]|undefined)??[]),'Exam treasure chest']
    const sectionScores=sections.map((_,i)=>({total:s.ids.filter(id=>byId.get(id)?.section==='Section '+(i+1)).length,correct:s.ids.filter((id,j)=>byId.get(id)?.section==='Section '+(i+1)&&byId.get(id)?.answer===answers[j]).length}))
    ;(study.assessments??=[]).push({ids:[...s.ids],choices:answers,score:studyScore(s),sectionScores})
-   awardAssessmentBonus(state,s.ids.length,studyScore(s),rewardSnapshot(state).xp-before.xp)
+   awardAssessmentBonus(state,s.ids.length,studyScore(s),s.firstCorrectXP??0)
    captureAnswerRewards(s,before,rewardSnapshot(state),answers.length)
    completeReport(study);scheduleReportMisses(state,study)
   })

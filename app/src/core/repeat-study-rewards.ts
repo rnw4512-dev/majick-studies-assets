@@ -13,11 +13,13 @@ export function awardRepeatStudy(s:WorkspaceState,id:string,now=Date.now()){
  if(ids.length%10===0)s.rewards.crystals++
  return REPEAT_XP
 }
-// A substantial completed assessment still earns something when every question
-// was already rewarded. One fallback bonus per day, shared by exam variants.
-// Uses the same fragment counter and cap, never a direct fragment mint.
-export function awardAssessmentBonus(s:WorkspaceState,total:number,correct:number,earnedXP:number,now=Date.now()){
- if(!Number.isInteger(total)||total<50||!Number.isInteger(correct)||correct<0||correct>total||correct*5<total*4||earnedXP>0)return false
+// A completed full assessment (50+ questions, 80%+) earns a once-daily completion bonus
+// whenever it earned no FIRST-TIME XP, i.e. a retake of material already mastered.
+// Repeat-review XP earned during the assessment does not block it: the learner gets both.
+// Shared by the practice test and the timed simulator. Uses the same fragment counter and
+// cap, never a direct fragment mint.
+export function awardAssessmentBonus(s:WorkspaceState,total:number,correct:number,firstTimeXP:number,now=Date.now()){
+ if(!Number.isInteger(total)||total<50||!Number.isInteger(correct)||correct<0||correct>total||correct*5<total*4||firstTimeXP>0)return false
  const day=rewardDay(now),raw=object(s.progress.assessmentBonusV1)
  if(raw.day===day)return false
  s.progress.assessmentBonusV1={day}
