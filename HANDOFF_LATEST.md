@@ -1,5 +1,7 @@
 # Current handoff — 2026-12-12 (PR #385, draft)
 
+- CI on aa70e33: 236/239 tests passed; three stale bank-size/scope assertions failed. Updated regression tests to retain legacy ID/alias verification using actual frozen IDs, accept expansion, and keep uniqueness/eligibility/length checks. Added expandable per-choice explanations to Study Hall and GameCard only after submission, keyed to original options (not shuffled indices). New CI pending. No reward/state mutations or production deployment.
+
 - CI for 0917d53 passed both foundation (48991674378) and Guardian art (48991674436). Added 20 original Section 2 scenario items to wgu-format-practice.json, using verified topic IDs and stable new d669-oa-exp-s2-* IDs. Covers Five Pillars, Reading Rope, phonics patterns, morphology, vocabulary, fluency and comprehension. Includes why, keyClue and per-choice distractorRationales (optional type added; existing UI does not yet display these rationales). Existing 100 challenge items unchanged; challenge count now 120, combined raw bank 374 IDs. Structural checks performed during authoring; exact commit CI and independent content review still pending. Check existing tests for fixed 100-item assumptions. No deployment.
 
 - Owner requests course-independent interactive learning, 500 original reviewed D669 questions in total (preserve existing bank), adaptive remediation, visual manipulation and AI-assisted activities, professional OA vernacular, and a maintained Claude handoff.
