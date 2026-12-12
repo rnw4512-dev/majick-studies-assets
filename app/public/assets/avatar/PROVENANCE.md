@@ -127,6 +127,12 @@ shading (a smooth blend, no new pattern), so her arms sit inside and only her ha
 `-under` mask (outerwear/*-under.webp): with a coat on, the top or dress beneath only shows inside the coat or away
 from her arms, so blouse sleeves no longer poke out beside the coat.
 
+**Makeup, Dec 12** (lips/, blush/, eyeshadow/, eyeliner/, lashes/, brows/, highlight/, contour/, freckles/,
+accents/; 90 overlays) — ChatGPT's `Aetheria_Makeup_Face_Registered_Repair.zip` (SHA256 9cba5ee4660d3ae38505ac22720355ddeb7faaa81997e7c1dbbeae5cdcc63cdf, kept in
+`asset-sources/approved/chatgpt-dec12/`), registered on the master canvas and mapped by its anchors alone; checked on
+all five skin tones (eyes land on her irises, lips on her mouth). Its 8 iris colours are not used: the live eye
+colours (iris.py) already match them.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):

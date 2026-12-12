@@ -3,7 +3,7 @@
  // avatar and save the look into the scholar workspace. Cosmetic only.
  import {untrack} from 'svelte'
  import Avatar from './Avatar.svelte'
- import {AVATAR_ITEMS,HAIR_COLORS,OPTIONAL,avatarLook,hasSavedLook,saveAvatarLook,wearing,type AvatarCategory,type AvatarLook} from '../../core/avatar'
+ import {AVATAR_ITEMS,HAIR_COLORS,OPTIONAL,MAKEUP,avatarLook,hasSavedLook,saveAvatarLook,wearing,type AvatarCategory,type AvatarLook} from '../../core/avatar'
  import type {Workspace} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
  let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
@@ -12,15 +12,17 @@
  let draft=$state<AvatarLook>(untrack(()=>avatarLook(workspace.state)))
  let changed=$derived(JSON.stringify(draft)!==JSON.stringify(saved)||!hasSavedLook(workspace.state))
  let busy=$state(false),status=$state(''),error=$state('')
- type Section=AvatarCategory|'hairColor'
- const sections:[Section,string][]=[['skin','Skin tone'],['eyes','Eye colour'],['hair','Hairstyle'],['hairColor','Hair colour'],['dress','Dresses'],['top','Tops & vests'],['bottom','Pants & skirts'],['outerwear','Coats & cloaks'],['footwear','Shoes'],['legwear','Tights & socks'],['necklace','Necklace'],['earrings','Earrings']]
+ type Section=AvatarCategory|'hairColor'|'makeup'
+ const MAKEUP_LABEL:Record<string,string>={lips:'Lips',blush:'Blush',eyeshadow:'Eyeshadow',eyeliner:'Eyeliner',lashes:'Lashes',brows:'Brows',highlight:'Highlight',contour:'Contour',freckles:'Freckles & marks',accents:'Magical accents'}
+ const FACE:[number,number,number,number]=[168,122,86,92]
+ const sections:[Section,string][]=[['skin','Skin tone'],['eyes','Eye colour'],['makeup','Makeup'],['hair','Hairstyle'],['hairColor','Hair colour'],['dress','Dresses'],['top','Tops & vests'],['bottom','Pants & skirts'],['outerwear','Coats & cloaks'],['footwear','Shoes'],['legwear','Tights & socks'],['necklace','Necklace'],['earrings','Earrings']]
  let section=$state<Section>('skin')
  // The mirror frames the whole figure (tall hair included); thumbnails frame one part. Canvas is 420 × 920.
  const MIRROR:[number,number,number,number]=[60,30,300,740]
- const CROP:Record<AvatarCategory,[number,number,number,number]>={eyes:[168,140,86,50],dress:[86,180,250,590],outerwear:[86,180,250,520],top:[118,195,186,330],bottom:[100,320,222,450],skin:[146,95,130,170],hair:[96,40,230,330],footwear:[150,615,122,150],legwear:[132,410,158,350],necklace:[160,180,102,110],earrings:[152,135,118,95]}
+ const CROP:Partial<Record<AvatarCategory,[number,number,number,number]>>={eyes:[168,140,86,50],dress:[86,180,250,590],outerwear:[86,180,250,520],top:[118,195,186,330],bottom:[100,320,222,450],skin:[146,95,130,170],hair:[96,40,230,330],footwear:[150,615,122,150],legwear:[132,410,158,350],necklace:[160,180,102,110],earrings:[152,135,118,95]}
  const NONE:Record<string,string>={eyes:'Natural brown',dress:'No dress',outerwear:'No coat',top:'Camisole',bottom:'Shorts',hair:'No hair',legwear:'Bare legs',footwear:'Barefoot',necklace:'No necklace',earrings:'No earrings'}
  const choose=(cat:AvatarCategory,id:string)=>{draft=wearing(draft,cat,id);status=''}
- function surprise(){const pick=<T,>(a:T[])=>a[Math.floor(Math.random()*a.length)];draft={skin:draft.skin,eyes:Math.random()<.5?pick(AVATAR_ITEMS.eyes).id:'',hair:pick(AVATAR_ITEMS.hair).id,hairColor:pick(HAIR_COLORS).id,footwear:pick(AVATAR_ITEMS.footwear).id,...(Math.random()<.3?{dress:pick(AVATAR_ITEMS.dress).id,bottom:'',top:''}:{dress:'',bottom:pick(AVATAR_ITEMS.bottom).id,top:Math.random()<.5?pick(AVATAR_ITEMS.top).id:''}),outerwear:Math.random()<.3?pick(AVATAR_ITEMS.outerwear).id:'',legwear:Math.random()<.5?pick(AVATAR_ITEMS.legwear).id:'',necklace:Math.random()<.6?pick(AVATAR_ITEMS.necklace).id:'',earrings:Math.random()<.6?pick(AVATAR_ITEMS.earrings).id:''};status=''}
+ function surprise(){const pick=<T,>(a:T[])=>a[Math.floor(Math.random()*a.length)];draft={...draft,skin:draft.skin,eyes:Math.random()<.5?pick(AVATAR_ITEMS.eyes).id:'',hair:pick(AVATAR_ITEMS.hair).id,hairColor:pick(HAIR_COLORS).id,footwear:pick(AVATAR_ITEMS.footwear).id,...(Math.random()<.3?{dress:pick(AVATAR_ITEMS.dress).id,bottom:'',top:''}:{dress:'',bottom:pick(AVATAR_ITEMS.bottom).id,top:Math.random()<.5?pick(AVATAR_ITEMS.top).id:''}),outerwear:Math.random()<.3?pick(AVATAR_ITEMS.outerwear).id:'',legwear:Math.random()<.5?pick(AVATAR_ITEMS.legwear).id:'',necklace:Math.random()<.6?pick(AVATAR_ITEMS.necklace).id:'',earrings:Math.random()<.6?pick(AVATAR_ITEMS.earrings).id:''};status=''}
  async function save(){if(busy)return;busy=true;status='';error='';try{onWorkspace(await store.update(workspace.localRevision,s=>saveAvatarLook(s,draft)));status='Your look is saved to your scholar workspace.'}catch(e){error=e instanceof Error?e.message:'Could not save your look.'}finally{busy=false}}
 </script>
 <section class="avatar-wardrobe" aria-label="Your avatar">
@@ -38,7 +40,15 @@
    {#each sections as [id,label]}<button role="tab" aria-selected={section===id} class:active={section===id} onclick={()=>section=id}>{label}</button>{/each}
   </div>
   <div class="choices" role="tabpanel" aria-label={sections.find(s=>s[0]===section)?.[1]}>
-   {#if section==='hairColor'}
+   {#if section==='makeup'}
+    {#each MAKEUP as m (m)}
+     <h4 class="mk">{MAKEUP_LABEL[m]}</h4>
+     <button class="choice none" aria-pressed={draft[m]===''} aria-label={'No '+MAKEUP_LABEL[m].toLowerCase()} onclick={()=>choose(m,'')}><span class="empty" aria-hidden="true">∅</span><span>None</span></button>
+     {#each AVATAR_ITEMS[m] as item (item.id)}
+      <button class="choice" aria-pressed={draft[m]===item.id} aria-label={MAKEUP_LABEL[m]+': '+item.name} onclick={()=>choose(m,item.id)}><Avatar look={wearing(draft,m,item.id)} crop={FACE}/><span>{item.name}</span></button>
+     {/each}
+    {/each}
+   {:else if section==='hairColor'}
     {#each HAIR_COLORS as c (c.id)}
      <button class="choice" aria-pressed={draft.hairColor===c.id} onclick={()=>{draft={...draft,hairColor:c.id};status=''}}>
       <Avatar look={{...draft,hairColor:c.id,hair:draft.hair||'long-curls'}} crop={CROP.hair}/><span>{c.name}</span>
@@ -49,7 +59,7 @@
     {#if OPTIONAL.includes(cat)}<button class="choice none" aria-pressed={draft[cat]===''} onclick={()=>choose(cat,'')}><span class="empty" aria-hidden="true">∅</span><span>{NONE[cat]}</span></button>{/if}
     {#each AVATAR_ITEMS[cat] as item (item.id)}
      <button class="choice" aria-pressed={draft[cat]===item.id} onclick={()=>choose(cat,item.id)}>
-      <Avatar look={wearing(draft,cat,item.id)} crop={CROP[cat]}/><span>{item.name}</span>
+      <Avatar look={wearing(draft,cat,item.id)} crop={CROP[cat]??[168,122,86,92]}/><span>{item.name}</span>
      </button>
     {/each}
    {/if}
@@ -70,6 +80,7 @@
 .choice :global(.avatar){border-radius:8px;background:#ffffff0d}
 .choice[aria-pressed=true]{border-color:#ffd36a;box-shadow:0 0 0 2px #ffd36a99,0 0 12px #ffd36b55;background:#3a2654}
 .choice span{text-align:center;line-height:1.15}
+.mk{grid-column:1/-1;margin:.5rem 0 0;color:#ffe1a2;font-size:.95rem}
 .none .empty{display:grid;place-items:center;width:100%;aspect-ratio:1;font-size:2rem;opacity:.6}
 @media (max-width:640px){.avatar-wardrobe{grid-template-columns:1fr}.mirror{position:static}.mirror :global(.avatar){width:min(62vw,26vh)}}
 </style>

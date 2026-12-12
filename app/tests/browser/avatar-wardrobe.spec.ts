@@ -18,7 +18,9 @@ for(const width of [390,1366])test('dresses and saves the avatar '+width,async({
  const mirror=room.locator('.mirror .avatar');await expect(mirror.locator('img[data-layer="skin"]')).toHaveAttribute('data-item','tone3-medium')
  const tab=(name:string)=>room.getByRole('tab',{name}).click()
  await tab('Skin tone');await room.getByRole('button',{name:'Deep'}).click()
- await tab('Eye colour');await room.getByRole('button',{name:'Emerald'}).click();await expect(mirror.locator('img[data-layer="eyes"]')).toHaveAttribute('data-item','eyes-emerald')
+ await tab('Eye colour');await room.getByRole('button',{name:'Emerald'}).click();
+ await tab('Makeup');await room.getByRole('button',{name:'Lips: Berry'}).click();await room.getByRole('button',{name:'Lashes: Dolly'}).click();await expect(mirror.locator('img[data-layer="lips"]')).toHaveAttribute('data-item','lips-berry');await expect(mirror.locator('img[data-layer="lashes"]')).toHaveAttribute('data-item','lashes-dolly')
+ await expect(mirror.locator('img[data-layer="eyes"]')).toHaveAttribute('data-item','eyes-emerald')
  await tab('Hairstyle');await room.getByRole('button',{name:'Braided crown with charms'}).click()
  await expect(mirror.locator('img[data-layer="hair-front"]')).toHaveAttribute('data-item','braided-crown');await expect(mirror.locator('img[data-layer="hair-back"]')).toHaveCount(0)
  await tab('Hairstyle');await room.getByRole('button',{name:'Curly space buns'}).click()
