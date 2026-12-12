@@ -1,5 +1,6 @@
 <script lang="ts">
  import {backdrop,icon} from './game-art'
+ import {arcadeReady} from '../magic/scene-config'
  let {game,label,complete=false,thumbnail=false}:{game:string;label:string;complete?:boolean;thumbnail?:boolean}=$props()
  let art=$derived(backdrop(game,complete))
  const relics:Record<string,string[]>={
@@ -14,6 +15,8 @@
   'complete':['puzzle-star-chest','puzzle-star-tokens'],
   'hatch':['puzzle-crystal-pieces','puzzle-star-tokens']
  }
+ const sceneProps:Record<string,string>={'guardian-gauntlet':'candle-star-candle','hex-breaker':'candle-orbit-candle','memory-constellation':'feather-moon-quill','section-sort':'candle-pendant-candle','scholar-investigation':'feather-ivory-quill','oracle':'feather-moon-quill','whispering-library':'feather-violet-feather','exam-day':'candle-star-candle','forge':'candle-orbit-candle','pattern':'feather-violet-feather','pillars':'candle-pendant-candle','rope':'feather-moon-quill','diagnosis':'feather-ivory-quill','council':'candle-star-candle'}
+ let prop=$derived(arcadeReady&&!complete?sceneProps[game.startsWith('whispering-library-')?'whispering-library':game]:undefined)
  let sprites=$derived(relics[complete?'complete':game.startsWith('whispering-library-')?'whispering-library':game]??[])
 
 </script>
@@ -23,6 +26,7 @@
   {#if !thumbnail}
    <div class="living-relics" aria-hidden="true">
     {#each sprites as sprite,i}<img class="living-relic" src={icon(sprite)} alt="" style:--phase={i===0?'0s':'-2.4s'}/>{/each}
+    {#if prop}<img class="ambient-prop" class:candle={prop.startsWith('candle-')} src={icon(prop)} alt=""/>{/if}
     {#each [0,1,2,3] as mote}<i class="banner-mote" style:--mote-x={(18+mote*23)+'%'} style:--phase={(-mote*.9)+'s'}></i>{/each}
    </div>
   {/if}
@@ -47,4 +51,9 @@
  :global(.school.still) .living-relic,:global(.school.still) .banner-mote{animation:none}
  :global(.school.magic-paused) .living-relic,:global(.school.magic-paused) .banner-mote{animation-play-state:paused}
  @media(prefers-reduced-motion:reduce){.living-relics{display:none}}
+ .living-relics .ambient-prop{position:absolute;left:46%;top:10%;width:clamp(24px,4vw,42px);height:clamp(24px,4vw,42px);object-fit:contain;filter:drop-shadow(0 0 5px #e9c9ff);animation:banner-float 5.6s ease-in-out infinite;animation-delay:-1.3s}
+ .living-relics .ambient-prop.candle{filter:drop-shadow(0 0 7px #f5c17c);animation:banner-float 5.6s ease-in-out infinite,banner-flicker 2s ease-in-out infinite}
+ @keyframes banner-flicker{0%,100%{filter:drop-shadow(0 0 6px #f5c17c)}45%{filter:drop-shadow(0 0 11px #ffd99a)}65%{filter:drop-shadow(0 0 5px #e7a658)}}
+ :global(.school.still) .ambient-prop{animation:none!important}
+ :global(.school.magic-paused) .ambient-prop{animation-play-state:paused}
 </style>
