@@ -1,5 +1,5 @@
 import {weightedQuotas} from '../assessment-blueprint'
-export type Decision={id:string;course:string;competency:string;prompt:string;options:string[];answer:string;why:string;evidence?:string[];keyClue?:string;distractorRationales?:string[]}
+export type Decision={id:string;course:string;competency:string;topic?:string;prompt:string;options:string[];answer:string;why:string;evidence?:string[];keyClue?:string;distractorRationales?:string[]}
 export function validDecision(q:Decision){return !!q.id&&!!q.course&&!!q.competency&&!!q.prompt&&!!q.why&&q.options.length>=2&&new Set(q.options).size===q.options.length&&q.options.includes(q.answer)}
 export function gradeDecision(q:Decision,choice:string){return validDecision(q)&&q.answer===choice}
 export function adaptiveDecisions(bank:readonly Decision[],history:readonly {id:string;correct:boolean}[],limit:number){const latest=new Map(history.map(h=>[h.id,h.correct]));return bank.filter(validDecision).slice().sort((a,b)=>rank(a.id)-rank(b.id)).slice(0,limit);function rank(id:string){return latest.get(id)===false?0:latest.has(id)?2:1}}
