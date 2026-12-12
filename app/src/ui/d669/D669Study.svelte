@@ -139,6 +139,12 @@
       if(session?.review?.kind==='final-moon'&&session.index===session.ids.length)emitRoomReaction('trial','trials')
     }
   }
+ export function back() {
+  if (busy) return true
+  if (view === 'home') return false
+  panel = 'home'
+  return true
+ }
 </script>
 
 <section class="d669-course" aria-label="D669 Early Literacy Methods">

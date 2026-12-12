@@ -10,7 +10,14 @@
  type Tab='workshop'|'vault'|'wardrobe'|'avatar'
  const tabs:[Tab,string][]=[['workshop','Potion Workshop'],['vault','Magic Vault'],['wardrobe','Wardrobe & Décor'],['avatar','Your Avatar']]
  let tab=$state<Tab>('workshop'),bar=$state<HTMLElement>()
- async function go(t:Tab){tab=t;await tick();bar?.scrollIntoView({block:'nearest'})}
+ const trail: Tab[] = []
+ async function go(t:Tab){if (tab !== t) trail.push(tab);tab=t;await tick();bar?.scrollIntoView({block:'nearest'})}
+ export function back() {
+  const previous = trail.pop()
+  if (!previous) return false
+  tab = previous
+  return true
+ }
 </script>
 <nav class="atelier-tabs" aria-label="Enchanted Atelier" bind:this={bar}>
  {#each tabs as [id,label]}<button aria-current={tab===id?'page':undefined} class:active={tab===id} onclick={()=>go(id)}>{label}</button>{/each}

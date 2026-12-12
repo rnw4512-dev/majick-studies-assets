@@ -51,6 +51,19 @@
   let studyStore = $state.raw<LocalWorkspaceStore>()
   let studyError = $state('')
   let studying = $derived(!archive && !checkingBackup && !checkingStorage && !checkingImport && (current === 'study' || current === 'learn'))
+  let showBack = $derived(current !== 'home' || archive || checkingStorage || checkingBackup || checkingImport)
+  let replacingEntry = false
+  let activePanel = $state<{back: () => boolean}>()
+  function goBack() {
+    menuOpen = false
+    if (activePanel?.back()) return
+    // Only traverse entries created by this app. A fresh deep link may follow an external site.
+    if (history.state?.aetheriaPrevious) history.back()
+    else {
+      replacingEntry = true
+      location.replace(roomLink(storyView ? 'study' : 'home'))
+    }
+  }
   let heading = $state<HTMLHeadingElement>()
   let rewardCue = $state(0)
   const reactionQueue=new ReactionQueue()
@@ -97,7 +110,14 @@
     const syncMotion=()=>deviceReduced=media.matches
     media.addEventListener('change',syncMotion)
     magic = installMagic(school)
+    function markEntry(hasPrevious: boolean) {
+      if (history.state?.aetheriaPrevious === undefined)
+        history.replaceState({...history.state, aetheriaPrevious: hasPrevious}, '')
+    }
+    markEntry(false)
     const update = async () => {
+      markEntry(!replacingEntry)
+      replacingEntry = false
       const next = roomFromHash(window.location.hash)
       const nextStory = window.location.hash === '#/study/story'
       const nextArchive = window.location.hash === '#/archive'
@@ -129,7 +149,12 @@
   <RoomScene room={archive || checkingStorage || checkingBackup || checkingImport ? 'utility' : current}/>
   <a class="skip" href="#main-heading" onclick={(event) => {event.preventDefault(); heading?.focus()}}>Skip to room content</a>
   <header class="masthead">
-    <a class="brand" href={roomLink('home')}><span class="seal" aria-hidden="true">☾</span><span>Aetheria<small>Moonlit Collegium</small></span></a>
+    {#if showBack}
+      <button class="seal room-back" aria-label="Back" title="Back" onclick={goBack}>
+        <span aria-hidden="true">←</span>Back
+      </button>
+    {/if}
+    <a class="brand" href={roomLink('home')}>{#if !showBack}<span class="seal" aria-hidden="true">☾</span>{/if}<span>Aetheria<small>Moonlit Collegium</small></span></a>
     {#if workspace}<span class="preview-label" aria-label="Study rewards">{workspace.state.rewards.xp} XP · {workspace.state.rewards.crystals} {workspace.state.rewards.crystals === 1 ? 'crystal' : 'crystals'}</span>
     {:else}<span class="preview-label">Foundation preview</span>{/if}
     <a class="portal" href="#/archive">Scholar’s Archive</a>
@@ -173,7 +198,7 @@
         {:else if current === 'sanctuary'}
           {#if workspace && studyStore}<Sanctuary {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Sanctuary…</p>{/if}
         {:else if current === 'games'}
-          {#if workspace && studyStore}<GameRealm {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Game Realm…</p>{/if}
+          {#if workspace && studyStore}<GameRealm bind:this={activePanel} {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Game Realm…</p>{/if}
         {:else if current === 'observatory'}
           {#if workspace && studyStore}<LearningObservatory {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Learning Observatory…</p>{/if}
         {:else if current === 'trials'}
@@ -181,10 +206,10 @@
         {:else if current === 'journal'}
           {#if workspace && studyStore}<ScholarsGrimoire {workspace} store={studyStore} onWorkspace={commitWorkspace}/><FocusTools {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Focus Tools…</p>{/if}
         {:else if current === 'atelier'}
-          {#if workspace && studyStore}<AtelierRoom {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Enchanted Atelier…</p>{/if}
+          {#if workspace && studyStore}<AtelierRoom bind:this={activePanel} {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Enchanted Atelier…</p>{/if}
         {:else if studying}
           {#if workspace && studyStore}
-            <D669Study workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={commitWorkspace} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>
+            <D669Study bind:this={activePanel} workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={commitWorkspace} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>
           {:else if studyError}
             <section class="room-intro"><p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button></section>
           {:else}
@@ -201,4 +226,17 @@
   </div>
 </div>
 
-<style>.story-heading{margin:0;padding:.25rem 0}.story-heading h1{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:0;color:#ffe1a2}:global(main:has(.realm-room .game-card) .room-stage){height:auto;min-height:0;aspect-ratio:auto}:global(main:has(.realm-room .game-card) .room-stage .scene-portrait),:global(main:has(.realm-room .game-card) .room-stage .ambient-scene){display:none}:global(main:has(.realm-room .game-card) .scene-plaque){position:static;padding:.25rem}:global(main:has(.realm-room .game-card) .scene-plaque h1){font-size:1.35rem;margin:0}</style>
+<style>
+  .room-back {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    align-content: center;
+    padding: 0;
+    color: var(--gold);
+    font: 600 12px/1.1 system-ui;
+    cursor: pointer;
+  }
+  .room-back span { font-size: 20px; line-height: .9 }
+  .room-back:hover { background: #654d75 }
+  .story-heading{margin:0;padding:.25rem 0}.story-heading h1{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:0;color:#ffe1a2}:global(main:has(.realm-room .game-card) .room-stage){height:auto;min-height:0;aspect-ratio:auto}:global(main:has(.realm-room .game-card) .room-stage .scene-portrait),:global(main:has(.realm-room .game-card) .room-stage .ambient-scene){display:none}:global(main:has(.realm-room .game-card) .scene-plaque){position:static;padding:.25rem}:global(main:has(.realm-room .game-card) .scene-plaque h1){font-size:1.35rem;margin:0}</style>
