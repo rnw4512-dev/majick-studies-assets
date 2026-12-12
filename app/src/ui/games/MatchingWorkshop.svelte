@@ -1,17 +1,21 @@
 <script lang="ts">
+ import {matchingCheckpoint,saveMatchingCheckpoint} from '../../core/games/workshop-checkpoints'
  import {recordWorkshop,type WorkshopReward} from '../../core/games/workshop-rewards'
  import WorkshopRewards from './WorkshopRewards.svelte'
  import WorkshopCompanion from './WorkshopCompanion.svelte'
  import {gradeMatch,type MatchPack} from '../../core/games/matching-engine'
  import type {Workspace} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
- let independent=$state(false),reward=$state<WorkshopReward|null>(null)
+ let reward=$state<WorkshopReward|null>(null)
  let {pack,workspace,store,onWorkspace,onCorrect}:{pack:MatchPack;workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
+ const initial=matchingCheckpoint(workspace.state,pack)
+ let independent=$state(initial.independent)
  let lastResult=$state<boolean|null>(null)
- let selected=$state(''),answers=$state<Record<string,string>>({}),busy=$state(false),issue=$state(''),panel=$state<HTMLElement>()
+ let selected=$state(''),answers=$state<Record<string,string>>(initial.answers),busy=$state(false),issue=$state(''),panel=$state<HTMLElement>()
  let done=$derived(pack.items.every(i=>Object.hasOwn(answers,i.id)))
  let score=$derived(pack.items.filter(i=>gradeMatch(pack,i.id,answers[i.id]??'')).length)
- async function assign(target:string){const id=selected;if(!id||busy||Object.hasOwn(answers,id))return;busy=true;issue='';const correct=gradeMatch(pack,id,target);try{let earned:WorkshopReward|undefined;onWorkspace(await store.update(workspace.localRevision,s=>{earned=recordWorkshop(s,pack.id+':'+id,correct,independent)}));reward=earned??null;answers={...answers,[id]:target};lastResult=correct;selected='';if(correct)onCorrect(panel)}catch{issue='Save failed. Previous checkpoint protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
+ async function assign(target:string){const id=selected;if(!id||busy||Object.hasOwn(answers,id))return;busy=true;issue='';const correct=gradeMatch(pack,id,target);try{let earned:WorkshopReward|undefined;onWorkspace(await store.update(workspace.localRevision,s=>{const saved=matchingCheckpoint(s,pack);if(Object.hasOwn(saved.answers,id))throw Error('Already saved');earned=recordWorkshop(s,pack.id+':'+id,correct,independent);saveMatchingCheckpoint(s,pack,{...saved.answers,[id]:target},independent)}));reward=earned??null;answers={...answers,[id]:target};lastResult=correct;selected='';if(correct)onCorrect(panel)}catch{issue='Save failed. Previous checkpoint protected.';const latest=await store.read().catch(()=>null);if(latest){onWorkspace(latest);const saved=matchingCheckpoint(latest.state,pack);answers=saved.answers;independent=saved.independent}}finally{busy=false}}
+ async function replay(){if(busy)return;busy=true;issue='';try{onWorkspace(await store.update(workspace.localRevision,s=>saveMatchingCheckpoint(s,pack,{},independent)));answers={};selected='';lastResult=null;reward=null}catch{issue='Could not reset round. Your checkpoint is protected.'}finally{busy=false}}
 </script>
 <article class="matching" bind:this={panel}><h3>{pack.title}</h3><p>{pack.course} · {Object.keys(answers).length}/{pack.items.length} matched · {score} correct</p>
 <label><input type="checkbox" bind:checked={independent} disabled={busy||Object.keys(answers).length>0}/> Independent challenge — earn XP and fragment progress</label><WorkshopRewards {workspace} {reward}/><WorkshopCompanion {workspace} result={lastResult}/>
@@ -20,6 +24,6 @@
 <div class="board"><div><h4>Scenario cards</h4>{#each pack.items as item}<button class="portal" aria-pressed={selected===item.id} draggable={!busy&&!Object.hasOwn(answers,item.id)} disabled={busy||Object.hasOwn(answers,item.id)} onclick={()=>selected=item.id} ondragstart={e=>{selected=item.id;e.dataTransfer?.setData('text/plain',item.id)}}>{item.label}{#if Object.hasOwn(answers,item.id)} {gradeMatch(pack,item.id,answers[item.id])?'✓':'✗'}{/if}</button>{/each}</div><div><h4>Concept gates</h4>{#each [...new Set(pack.targets.map(t=>t.group??''))] as group}{#if group}<h5>{group}</h5>{/if}{#each pack.targets.filter(t=>(t.group??'')===group) as target}<button class="portal" disabled={busy} onclick={()=>assign(target.id)} ondragover={e=>e.preventDefault()} ondrop={e=>{e.preventDefault();void assign(target.id)}}>{target.label}</button>{/each}{/each}</div></div>
 {#if issue}<p role="alert">{issue}</p>{/if}
 <div aria-live="polite">{#each pack.items.filter(i=>Object.hasOwn(answers,i.id)) as item}<p><strong>{gradeMatch(pack,item.id,answers[item.id])?'✓':'✗'} {item.label}</strong> — Correct concept: {pack.targets.find(t=>t.id===item.target)?.label}. {item.why}</p>{/each}</div>
-{#if done}<button class="portal" onclick={()=>{answers={};selected='';lastResult=null}}>Replay round</button>{/if}
-<small>Game progress is saved separately from OA mastery. Independent challenges qualify for shared rewards.</small></article>
+{#if done}<button class="portal" disabled={busy} onclick={replay}>Replay round</button>{/if}
+<small>Submitted matches are saved automatically. Return later to resume your round. Game progress is saved separately from OA mastery. Independent challenges qualify for shared rewards.</small></article>
 <style>.matching{background:#271939;color:#fff0dc;border:1px solid #b399cd;border-radius:12px;padding:1rem}.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}.board div{display:grid;gap:.4rem;align-content:start}.board button{min-height:44px;white-space:normal;text-align:left}.board button[aria-pressed=true]{outline:3px solid #e5c878}.matching p{margin:.5rem 0}.weave{background:#21152e;border:1px solid #a68ac8;border-radius:10px;padding:.5rem}.weave svg{display:block;width:100%;max-height:130px}.weave p{text-align:center;color:#ffe1a2}</style>
