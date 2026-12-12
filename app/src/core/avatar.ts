@@ -5,7 +5,7 @@
 import catalog from './avatar-catalog.json'
 import type { Json, JsonObject, WorkspaceState } from './workspace'
 
-export type AvatarCategory = 'skin' | 'eyes' | 'hair' | 'legwear' | 'bottom' | 'top' | 'dress' | 'footwear' | 'outerwear' | 'necklace' | 'earrings'
+export type AvatarCategory = 'skin' | 'eyes' | 'contour' | 'highlight' | 'blush' | 'freckles' | 'eyeshadow' | 'eyeliner' | 'lashes' | 'brows' | 'lips' | 'accents' | 'hair' | 'legwear' | 'bottom' | 'top' | 'dress' | 'footwear' | 'outerwear' | 'necklace' | 'earrings'
 export type AvatarItem = { id: string; name: string; back?: boolean }
 export const AVATAR_CANVAS = catalog.canvas
 export const AVATAR_ITEMS = catalog.categories as Record<AvatarCategory, AvatarItem[]>
@@ -27,12 +27,13 @@ export function wearing(look: AvatarLook, cat: AvatarCategory, id: string): Avat
   if (id && (cat === 'top' || cat === 'bottom')) next.dress = ''
   return next
 }
-export const LAYER_ORDER: AvatarCategory[] = ['skin', 'eyes', 'legwear', 'bottom', 'top', 'dress', 'footwear', 'outerwear', 'necklace', 'hair', 'earrings']
-const DRAW: [AvatarCategory, string][] = [['hair', '-back'], ['skin', ''], ['eyes', ''], ['legwear', ''], ['footwear', ''], ['bottom', ''], ['top', ''], ['dress', ''], ['outerwear', ''], ['necklace', ''], ['hair', '-front'], ['earrings', '']]
-export const OPTIONAL: AvatarCategory[] = ['eyes', 'hair', 'legwear', 'bottom', 'top', 'dress', 'footwear', 'outerwear', 'necklace', 'earrings']
+export const MAKEUP: AvatarCategory[] = ['lips', 'blush', 'eyeshadow', 'eyeliner', 'lashes', 'brows', 'highlight', 'contour', 'freckles', 'accents']
+export const LAYER_ORDER: AvatarCategory[] = ['skin', 'eyes', ...MAKEUP, 'legwear', 'bottom', 'top', 'dress', 'footwear', 'outerwear', 'necklace', 'hair', 'earrings']
+const DRAW: [AvatarCategory, string][] = [['hair', '-back'], ['skin', ''], ['eyes', ''], ['contour', ''], ['highlight', ''], ['blush', ''], ['freckles', ''], ['eyeshadow', ''], ['eyeliner', ''], ['lashes', ''], ['brows', ''], ['lips', ''], ['accents', ''], ['legwear', ''], ['footwear', ''], ['bottom', ''], ['top', ''], ['dress', ''], ['outerwear', ''], ['necklace', ''], ['hair', '-front'], ['earrings', '']]
+export const OPTIONAL: AvatarCategory[] = ['eyes', ...MAKEUP, 'hair', 'legwear', 'bottom', 'top', 'dress', 'footwear', 'outerwear', 'necklace', 'earrings']
 
-export type AvatarLook = { skin: string; eyes: string; hair: string; hairColor: string; legwear: string; bottom: string; top: string; dress: string; footwear: string; outerwear: string; necklace: string; earrings: string }
-export const DEFAULT_LOOK: AvatarLook = { skin: 'tone3-medium', eyes: '', hair: 'long-curls', hairColor: 'natural', legwear: '', bottom: '', top: '', dress: '', footwear: 'ankle-boots-violet', outerwear: '', necklace: '', earrings: '' }
+export type AvatarLook = { skin: string; eyes: string; lips: string; blush: string; eyeshadow: string; eyeliner: string; lashes: string; brows: string; highlight: string; contour: string; freckles: string; accents: string; hair: string; hairColor: string; legwear: string; bottom: string; top: string; dress: string; footwear: string; outerwear: string; necklace: string; earrings: string }
+export const DEFAULT_LOOK: AvatarLook = { skin: 'tone3-medium', eyes: '', lips: '', blush: '', eyeshadow: '', eyeliner: '', lashes: '', brows: '', highlight: '', contour: '', freckles: '', accents: '', hair: 'long-curls', hairColor: 'natural', legwear: '', bottom: '', top: '', dress: '', footwear: 'ankle-boots-violet', outerwear: '', necklace: '', earrings: '' }
 
 const has = (cat: AvatarCategory, id: string) => AVATAR_ITEMS[cat].some(i => i.id === id)
 const str = (v: Json | undefined) => (typeof v === 'string' ? v : undefined)
