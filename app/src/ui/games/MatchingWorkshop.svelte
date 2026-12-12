@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {untrack} from 'svelte'
  import {matchingCheckpoint,saveMatchingCheckpoint} from '../../core/games/workshop-checkpoints'
  import {recordWorkshop,type WorkshopReward} from '../../core/games/workshop-rewards'
  import WorkshopRewards from './WorkshopRewards.svelte'
@@ -8,7 +9,8 @@
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
  let reward=$state<WorkshopReward|null>(null)
  let {pack,workspace,store,onWorkspace,onCorrect}:{pack:MatchPack;workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
- const initial=matchingCheckpoint(workspace.state,pack)
+ // Restore once per mounted workshop; subsequent saves must not reset an active round.
+ const initial=untrack(()=> matchingCheckpoint(workspace.state,pack))
  let independent=$state(initial.independent)
  let lastResult=$state<boolean|null>(null)
  let selected=$state(''),answers=$state<Record<string,string>>(initial.answers),busy=$state(false),issue=$state(''),panel=$state<HTMLElement>()
