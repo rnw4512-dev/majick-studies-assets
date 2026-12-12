@@ -1,4 +1,4 @@
-import numpy as np
+import numpy as np, cv2
 from scipy import ndimage
 from cover import B, ARM, TLi, TRi, H, W
 YY,XX=np.mgrid[0:H,0:W]
@@ -30,6 +30,50 @@ def _seg(row,xc):
         if s[0]-2<=xc<=s[-1]+2: return s[0],s[-1]
     return None
 
+def _align(A,side,armc,y0=345,y1=433):
+    """Slide the lower sleeve sideways (gradually from the elbow) so it is centred on her forearm."""
+    zone=(XX<TLi[:,None]-1) if side==0 else (XX>TRi[:,None]+1)
+    op=(A[...,3]>128)&zone
+    d=np.zeros(H)
+    for y in range(y0,y1):
+        xs=np.where(op[y])[0]; ax=np.where(armc[y])[0]
+        if len(xs)<4 or len(ax)<4: continue
+        seg=max(np.split(xs,np.where(np.diff(xs)>1)[0]+1),key=len)
+        d[y]=ax.mean()-(seg[0]+seg[-1])/2
+    w=np.clip((np.arange(H)-y0)/50.0,0,1); w[:y0]=0
+    d=ndimage.uniform_filter1d(d,9)*w; d[y1:]=d[y1-1]
+    if np.abs(d).max()<1.5: return A
+    Q=A.astype(np.float32); Q[...,:3]*=Q[...,3:4]/255.0
+    Zq=Q*zone[...,None]; rest=Q*(~zone)[...,None]
+    mapx=(XX-d[:,None]).astype(np.float32); mapy=YY.astype(np.float32)
+    M=cv2.remap(Zq,mapx,mapy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
+    out=M+rest*(1-M[...,3:4]/255.0)
+    a=out[...,3:4]; out[...,:3]=np.where(a>0.5,out[...,:3]*255.0/np.maximum(a,1e-3),0)
+    return np.clip(out,0,255).astype(np.uint8)
+
+def _run_end(rc,y0=395,th=.6):
+    if not rc or rc[0]<th: return None
+    i=0
+    while i+1<len(rc) and rc[i+1]>=th: i+=1
+    return y0+i
+
+def _lengthen(A,side,yend,target,Ys=345,cb=12):
+    """Stretch the plain forearm part of a sleeve so its cuff band lands at the wrist."""
+    if side==0: x0,x1=0,int(TLi[Ys:433].min())-1
+    else: x0,x1=int(TRi[Ys:433].max())+2,W
+    Q=A.astype(np.float32); Q[...,:3]*=Q[...,3:4]/255.0
+    strip=Q[:,x0:x1].copy()
+    my=np.arange(H,dtype=np.float32)
+    a,b=Ys,yend-cb; b2=target-cb; sh=target-yend
+    src=my.copy()
+    m1=(my>=a)&(my<b2); src[m1]=a+(my[m1]-a)*(b-a)/(b2-a)
+    m2=(my>=b2)&(my<=target+4); src[m2]=my[m2]-sh
+    mapy=np.repeat(src[:,None],x1-x0,1).astype(np.float32); mapx=np.repeat(np.arange(x1-x0,dtype=np.float32)[None,:],H,0)
+    R=cv2.remap(strip,mapx,mapy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
+    a_=R[...,3:4]; R[...,:3]=np.where(a_>0.5,R[...,:3]*255.0/np.maximum(a_,1e-3),0)
+    out=A.copy(); out[Ys:target+5,x0:x1]=np.clip(R[Ys:target+5],0,255).astype(np.uint8)
+    return out
+
 def cuffs(A,Y0=380,YT=398,HEM=428,DEP=4,IN=4,OUT=6):
     A=A.copy(); n=0
     for side in (0,1):
@@ -40,16 +84,24 @@ def cuffs(A,Y0=380,YT=398,HEM=428,DEP=4,IN=4,OUT=6):
             if len(xs): aL[y],aR[y]=xs.min(),xs.max()
         if np.isnan(aL[Y0:433]).any(): continue
         op=A[...,3]>128
-        cov=(op[418:430]&armside[418:430]).sum()/max(1,armside[418:430].sum())
-        if cov<.6: continue
+        armc=armside&((XX<TLi[:,None]-1) if side==0 else (XX>TRi[:,None]+1))
         below=(op[438:448]&ndimage.binary_dilation(armside,iterations=6)[438:448]).sum()/max(1,armside[438:448].sum())
         if below>.35: continue
+        A=_align(A,side,armc); op=A[...,3]>128
+        rc=[(op[y]&armc[y]).sum()/max(1,armc[y].sum()) for y in range(395,433)]
+        yend=_run_end(rc)
+        if yend is None or yend<402: continue
+        if yend<428:
+            A=_lengthen(A,side,yend,430); op=A[...,3]>128
+            rc=[(op[y]&armc[y]).sum()/max(1,armc[y].sum()) for y in range(395,433)]
+            yend=_run_end(rc) or 430
+        YE=min(433,yend+1); hem=min(HEM,YE-4)
         cx=(aL+aR)/2
         L=np.full(H,np.nan); R=np.full(H,np.nan)
-        for y in range(Y0,433):
+        for y in range(Y0,YE):
             s_=_seg(op[y],int(cx[y]))
             if s_: L[y],R[y]=s_
-        ys=np.arange(Y0,433); ok=~np.isnan(L[ys])
+        ys=np.arange(Y0,YE); ok=~np.isnan(L[ys])
         if ok.sum()<len(ys)-6: continue
         L[ys]=np.interp(ys,ys[ok],L[ys][ok]); R[ys]=np.interp(ys,ys[ok],R[ys][ok])
         # tube limits: inner side hugs the forearm, outer side may flare a little
@@ -69,11 +121,11 @@ def cuffs(A,Y0=380,YT=398,HEM=428,DEP=4,IN=4,OUT=6):
         lum=LUM(A)
         def st(y): r=lum[y,int(L2[y-Y0]):int(R2[y-Y0])+1]; return r.std() if len(r)>3 else 99
         rs=np.median([st(y) for y in range(Y0,398)])
-        yg=433
-        for y in range(404,433):
-            if st(y)<rs*0.45 and st(min(432,y+2))<rs*0.6: yg=y; break
-        if yg<433:
-            for y in range(yg,433):
+        yg=YE
+        for y in range(404,YE):
+            if st(y)<rs*0.45 and st(min(YE-1,y+2))<rs*0.6: yg=y; break
+        if yg<YE:
+            for y in range(yg,YE):
                 src=yg-1-((y-yg)%10); a,b=int(L2[y-Y0])-1,int(R2[y-Y0])+2
                 A[y,a:b,:3]=A[src,a:b,:3]
         core=ndimage.binary_erosion(A[...,3]>170,iterations=2)
@@ -89,7 +141,7 @@ def cuffs(A,Y0=380,YT=398,HEM=428,DEP=4,IN=4,OUT=6):
             else: xa,xb=int(max(TRi[y]+2, l-9)),W
             for x in range(max(xa,int(l)-10),min(xb,int(r)+11)):
                 cl=np.clip(x+0.5-l,0,1); cr=np.clip(r+0.5-x,0,1); cx_=min(cl,cr)
-                u=(x+0.5-xc)/hw; yh=HEM+DEP*max(0.0,1-u*u); d=yh-y
+                u=(x+0.5-xc)/hw; yh=hem+DEP*max(0.0,1-u*u); d=yh-y
                 cv=min(cx_,np.clip(d,0,1)) if y>=YT or cx_<1 else cx_
                 if y<YT and cx_==0 and A[y,x,3]>0 and y<YT-6: continue  # above the tube zone keep art
                 if cv>0 and A[y,x,3]<170: A[y,x,:3]=A[iy[y,x],ix[y,x],:3]

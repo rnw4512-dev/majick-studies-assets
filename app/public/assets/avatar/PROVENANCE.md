@@ -146,6 +146,7 @@ The same approved ChatGPT art, refitted and repainted by script; no new outside 
 - **Slimmer fit:** 36 shirts, dresses and coats are taken in at the chest and sleeves (scale 0.90–0.96 about her centre line, shoulders and skirts unchanged).
 - **Sleeves:** cover her arms from shoulder to wrist with no skin showing at the sides. The outer edges are smoothed, and the old flat filler blocks at the cuffs are replaced with the cuff's own texture.
 - **Cuffs:** end in a curved opening with a turned edge and a soft shadow on her wrist.
+- **Lower sleeves:** shifted to centre on her forearm, gradually from the elbow, because many were drawn angled away from the arm. Sleeves drawn short have their plain forearm fabric stretched so the cuff band, at its real size, reaches her wrist.
 - **Collars:** hug her neck and shoulders instead of filling the air beside her neck. Turtlenecks and stand collars end in a soft curved, rolled edge below her chin.
 - **Form shading:** her body's light and shadow are carried into the fabric, so it reads as worn over her body.
 - **Forest pinafore:** moved down 46 px and scaled 1.04 so it sits on her shoulders and waist.

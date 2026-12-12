@@ -1,6 +1,6 @@
 set -e
 cd /home/claude/rnw4512-dev/majick-studies-assets/app
-git checkout -q -- public/assets/avatar src/core/avatar-catalog.json
+git checkout -q 12ddff2 -- public/assets/avatar src/core/avatar-catalog.json
 python3 -I /tmp/rs/prefit.py; rm -rf /tmp/rs/out; python3 -I /tmp/rs/apply.py; python3 -I /tmp/rs/final.py | tail -1
 python3 -I - <<'PY'
 import sys,json; sys.argv=['x']
