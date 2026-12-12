@@ -32,3 +32,5 @@ for r,i in enumerate(ids):
   o.alpha_composite(im.crop((232,270,312,350)).resize((300,300),Image.NEAREST),(600+k*300,r*300))
 o.save('/tmp/rs/dash.png')"
 python3 -I /tmp/rs/lips.py
+python3 -I /tmp/rs/shoes3.py
+python3 -I /tmp/rs/legfix.py

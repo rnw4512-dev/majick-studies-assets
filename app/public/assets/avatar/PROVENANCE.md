@@ -152,6 +152,10 @@ The same approved ChatGPT art, refitted and repainted by script; no new outside 
 - **Forest pinafore:** moved down 46 px and scaled 1.04 so it sits on her shoulders and waist.
 - **Lipsticks:** all 10 repainted onto her real lips (they sat about 5 px too high). The shape is drawn from her mouth line, upper and lower lips, with her own lip shading and a small gloss; the colours are kept from the original overlays.
 - **Coats:** the under-coat masks are rebuilt from the refitted coats.
+- **Sleeve gaps:** the arm-cover fill stops at the armpit, so no fabric wedges hang between arm and hip. The slit edges are smoothed and anti-aliased.
+- **Shoes v3** (`shoes3.py`): 42 procedural pairs repainted on her own legs and feet: ankle boots, booties, knee boots, sneakers and loafers. Each has round leather shading with a highlight, a rolled top edge, a toe cap, a sole with a welt stitch, and a subtle leather or canvas texture. Laces cross over a tongue with eyelets, and straps, buckles and chains curve around the ankle. The ChatGPT tall boots, pumps, heels and Mary Janes are unchanged.
+- **Tights:** the fabric now reaches her skin edge (`legfix.py`), so no thin line of skin shows along the legs.
+- **Necklaces:** the crescent and star-drop necklaces are lowered 22 and 14 px onto her collarbone, and the top of each chain is narrowed so it lies around her neck instead of hanging in the air.
 
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 

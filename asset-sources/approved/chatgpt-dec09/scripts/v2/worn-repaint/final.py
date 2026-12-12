@@ -1,7 +1,7 @@
 import sys,json,os,hashlib; sys.path.insert(0,'/tmp/rs')
 from form import form
 from cover import cover
-from cuffneck import neck, cuffs, outer_edge
+from cuffneck import neck, cuffs, outer_edge, gap_smooth
 from PIL import Image; import numpy as np; from scipy import ndimage
 APP='/home/claude/rnw4512-dev/majick-studies-assets/app/'; P=APP+'public/assets/avatar/'
 B=np.array(Image.open(P+'skin/tone3-medium.webp').convert('RGBA'))[...,3]>60
@@ -42,6 +42,7 @@ for c in ('top','dress','outerwear','bottom'):
         if c in ('top','dress'): A,n3=neck(A); n+=n3
         if c in ('top','dress') and not it['id'].startswith('vest'): A,n5=outer_edge(A); n+=n5
         if c!='bottom': A,n4=cuffs(A); n+=n4
+        if c!='bottom': A,n6=gap_smooth(A); n+=n6
         A=form(A, .8 if c=='bottom' else 1.0)
         Image.fromarray(A).save(f,'WEBP',quality=92,method=6); it['sha256']=hashlib.sha256(open(f,'rb').read()).hexdigest(); rep[it['id']]=n
 json.dump(cat,open(APP+'src/core/avatar-catalog.json','w'),indent=1)
