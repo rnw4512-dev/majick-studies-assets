@@ -1,22 +1,25 @@
 <script lang="ts">
+ import {recordWorkshop,type WorkshopReward} from '../../core/games/workshop-rewards'
+ import WorkshopRewards from './WorkshopRewards.svelte'
  import WorkshopCompanion from './WorkshopCompanion.svelte'
  import {gradeMatch,type MatchPack} from '../../core/games/matching-engine'
  import type {Workspace} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
+ let independent=$state(false),reward=$state<WorkshopReward|null>(null)
  let {pack,workspace,store,onWorkspace,onCorrect}:{pack:MatchPack;workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
  let lastResult=$state<boolean|null>(null)
  let selected=$state(''),answers=$state<Record<string,string>>({}),busy=$state(false),issue=$state(''),panel=$state<HTMLElement>()
  let done=$derived(pack.items.every(i=>Object.hasOwn(answers,i.id)))
  let score=$derived(pack.items.filter(i=>gradeMatch(pack,i.id,answers[i.id]??'')).length)
- async function assign(target:string){const id=selected;if(!id||busy||Object.hasOwn(answers,id))return;busy=true;issue='';const correct=gradeMatch(pack,id,target);try{onWorkspace(await store.update(workspace.localRevision,s=>{const old=s.progress.manipulativePracticeV1;s.progress.manipulativePracticeV1=[...(Array.isArray(old)?old:[]),{id:pack.id+':'+id,correct}].slice(-2000)}));answers={...answers,[id]:target};lastResult=correct;selected='';if(correct)onCorrect(panel)}catch{issue='Save failed. Previous checkpoint protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
+ async function assign(target:string){const id=selected;if(!id||busy||Object.hasOwn(answers,id))return;busy=true;issue='';const correct=gradeMatch(pack,id,target);try{let earned:WorkshopReward|undefined;onWorkspace(await store.update(workspace.localRevision,s=>{earned=recordWorkshop(s,pack.id+':'+id,correct,independent)}));reward=earned??null;answers={...answers,[id]:target};lastResult=correct;selected='';if(correct)onCorrect(panel)}catch{issue='Save failed. Previous checkpoint protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
 </script>
 <article class="matching" bind:this={panel}><h3>{pack.title}</h3><p>{pack.course} · {Object.keys(answers).length}/{pack.items.length} matched · {score} correct</p>
-<WorkshopCompanion {workspace} result={lastResult}/>
+<label><input type="checkbox" bind:checked={independent} disabled={busy||Object.keys(answers).length>0}/> Independent challenge — earn XP and fragment progress</label><WorkshopRewards {workspace} {reward}/><WorkshopCompanion {workspace} result={lastResult}/>
 <p>Choose a scenario, then its matching concept. You can also drag a scenario onto a concept.</p>
 {#if pack.targets.some(t=>t.group)}<div class="weave" aria-label="Concept weaving progress"><svg viewBox="0 0 320 130" role="img" aria-label="Two groups of strands join into skilled understanding">{#each pack.targets as target,i}<path d={'M 12 '+(12+i*15)+' C 130 '+(12+i*15)+', 160 65, 295 65'} fill="none" stroke={pack.items.some(item=>item.target===target.id&&gradeMatch(pack,item.id,answers[item.id]??''))?'#e9cb85':target.group===pack.targets[0].group?'#78b69e':'#ae91d9'} stroke-width="5" opacity={pack.items.some(item=>item.target===target.id&&gradeMatch(pack,item.id,answers[item.id]??''))?1:.35}/>{/each}<circle cx="300" cy="65" r="12" fill="#e9cb85"/><text x="300" y="70" text-anchor="middle" fill="#302337">✦</text></svg><p>{score} of {pack.items.length} strands restored.</p></div>{/if}
 <div class="board"><div><h4>Scenario cards</h4>{#each pack.items as item}<button class="portal" aria-pressed={selected===item.id} draggable={!busy&&!Object.hasOwn(answers,item.id)} disabled={busy||Object.hasOwn(answers,item.id)} onclick={()=>selected=item.id} ondragstart={e=>{selected=item.id;e.dataTransfer?.setData('text/plain',item.id)}}>{item.label}{#if Object.hasOwn(answers,item.id)} {gradeMatch(pack,item.id,answers[item.id])?'✓':'✗'}{/if}</button>{/each}</div><div><h4>Concept gates</h4>{#each [...new Set(pack.targets.map(t=>t.group??''))] as group}{#if group}<h5>{group}</h5>{/if}{#each pack.targets.filter(t=>(t.group??'')===group) as target}<button class="portal" disabled={busy} onclick={()=>assign(target.id)} ondragover={e=>e.preventDefault()} ondrop={e=>{e.preventDefault();void assign(target.id)}}>{target.label}</button>{/each}{/each}</div></div>
 {#if issue}<p role="alert">{issue}</p>{/if}
 <div aria-live="polite">{#each pack.items.filter(i=>Object.hasOwn(answers,i.id)) as item}<p><strong>{gradeMatch(pack,item.id,answers[item.id])?'✓':'✗'} {item.label}</strong> — Correct concept: {pack.targets.find(t=>t.id===item.target)?.label}. {item.why}</p>{/each}</div>
 {#if done}<button class="portal" onclick={()=>{answers={};selected='';lastResult=null}}>Replay round</button>{/if}
-<small>Guided practice outcomes are saved; academic rewards are not duplicated.</small></article>
+<small>Game progress is saved separately from OA mastery. Independent challenges qualify for shared rewards.</small></article>
 <style>.matching{background:#271939;color:#fff0dc;border:1px solid #b399cd;border-radius:12px;padding:1rem}.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}.board div{display:grid;gap:.4rem;align-content:start}.board button{min-height:44px;white-space:normal;text-align:left}.board button[aria-pressed=true]{outline:3px solid #e5c878}.matching p{margin:.5rem 0}.weave{background:#21152e;border:1px solid #a68ac8;border-radius:10px;padding:.5rem}.weave svg{display:block;width:100%;max-height:130px}.weave p{text-align:center;color:#ffe1a2}</style>
