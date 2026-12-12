@@ -12,5 +12,7 @@ export const patternActivities=[
  make('sunset','d669-s2-phonics-detail','Arrange the two syllables in sunset.',['set','sun','su','nset'],[1,0],'Sun and set are closed syllables and also meaningful compound-word parts.'),
  make('table','d669-s2-phonics-detail','Arrange the written syllables in table.',['ble','tab','ta','le'],[2,0],'Ta is open; ble is a final consonant-le syllable.'),
  make('raincoat','d669-s2-phonics-detail','Arrange the two syllables in raincoat.',['coat','rain','rai','ncoat'],[1,0],'Both syllables contain vowel teams: ai and oa.'),
+ make('pancake','d669-s2-phonics-detail','Arrange the written syllables in pancake.',['cake','pan','pa','ncake'],[1,0],'Pan is closed; cake is vowel-consonant-e.'),
+ make('carpet','d669-s2-phonics-detail','Arrange the written syllables in carpet.',['pet','car','ca','rpet'],[1,0],'Car contains an r-controlled vowel; pet is closed.'),
  make('napkin','d669-s2-phonics-detail','Arrange the two syllables in napkin.',['kin','na','nap','pkin'],[2,0],'Nap and kin are closed syllables.')
 ]
