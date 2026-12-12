@@ -9,13 +9,15 @@
  import {gamesFrom,startRealmGame} from '../../core/games/session'
  import GameCard from './GameCard.svelte'
  import ConstellationBoard from './ConstellationBoard.svelte'
+ import DecisionWorkshop from './DecisionWorkshop.svelte'
+ import {oracleDecisions,councilDecisions} from '../../core/games/d669-decisions'
  import MatchingWorkshop from './MatchingWorkshop.svelte'
  import {pillars,rope} from '../../core/games/d669-matching'
  import TileWorkshop from './TileWorkshop.svelte'
  import {forgeActivities,patternActivities} from '../../core/games/d669-manipulatives'
  import OracleLens from '../d669/OracleLens.svelte'
  let {workspace,store,onWorkspace,onCorrect}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
- let workshop=$state<'forge'|'pattern'|'pillars'|'rope'|null>(null)
+ let workshop=$state<'forge'|'pattern'|'pillars'|'rope'|'diagnosis'|'council'|null>(null)
  let selected=$state<RealmId>(),oracle=$state(false),busy=$state(false),issue=$state(''),serial=$state(0)
  let games=$derived(gamesFrom(workspace.state))
  let info=$derived(realmGames.find(g=>g.id===selected))
@@ -29,7 +31,10 @@
 </script>
 <section class="realm-room" aria-label="Game Realm activities">
  {#if issue}<p role="alert">{issue}</p>{/if}
- {#if workshop==='pillars'||workshop==='rope'}
+ {#if workshop==='diagnosis'||workshop==='council'}
+  {#key workshop}<DecisionWorkshop {workspace} {store} {onWorkspace} {onCorrect} bank={workshop==='diagnosis'?oracleDecisions:councilDecisions} title={workshop==='diagnosis'?"The Learning Oracle":"The Intervention Council"}/>{/key}
+  <button class="portal" onclick={()=>workshop=null}>Return to Game Realm</button>
+ {:else if workshop==='pillars'||workshop==='rope'}
   {#key workshop}<MatchingWorkshop {workspace} {store} {onWorkspace} {onCorrect} pack={workshop==='pillars'?pillars:rope}/>{/key}
   <button class="portal" onclick={()=>workshop=null}>Return to Game Realm</button>
  {:else if workshop}
@@ -43,6 +48,7 @@
   <div class="realm-grid">{#each realmGames as g}<article class="art-panel"><GameBanner game={g.id} label={g.title} thumbnail/><h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3><p>{g.description}</p><p><img class="reward-icon" src={icon(rewardIcons.seal)} alt=""/> {workspace.state.rewards.receipts['game:seal:'+g.id]?'✓ Realm Seal earned':'Realm Seal available'} · {games.bests[g.id]?.score??0}% best</p><button class="portal" disabled={busy} onclick={()=>open(g.id,!games.rounds[g.id]||!!games.rounds[g.id]?.complete)}>{games.rounds[g.id]&&!games.rounds[g.id].complete?'Resume':'Play'} {g.title}</button></article>{/each}</div>
   <div class="realm-grid"><article class="art-panel"><h3>✧ The Alchemist's Forge</h3><p>Build meaningful words with movable runes.</p><button class="portal" onclick={()=>workshop='forge'}>Play Forge</button></article><article class="art-panel"><h3>✦ The Pattern Sanctum</h3><p>Arrange syllables and examine decoding patterns.</p><button class="portal" onclick={()=>workshop='pattern'}>Play Pattern Sanctum</button></article></div>
   <div class="realm-grid"><article class="art-panel"><h3>✧ The Pillars Chamber</h3><p>Sort classroom activities into literacy pillars.</p><button class="portal" onclick={()=>workshop='pillars'}>Play Pillars Chamber</button></article><article class="art-panel"><h3>✦ The Knowledge Weaver</h3><p>Connect classroom skills to Reading Rope strands.</p><button class="portal" onclick={()=>workshop='rope'}>Play Knowledge Weaver</button></article></div>
+  <div class="realm-grid"><article class="art-panel"><h3>✧ The Learning Oracle</h3><p>Diagnose learning needs from professional scenarios.</p><button class="portal" onclick={()=>workshop='diagnosis'}>Play Learning Oracle</button></article><article class="art-panel"><h3>✦ The Intervention Council</h3><p>Reveal evidence and select targeted responses.</p><button class="portal" onclick={()=>workshop='council'}>Play Intervention Council</button></article><article class="art-panel"><h3>☾ The Scholar's Trial</h3><p>Use the existing weighted, timed assessment and saved exam session.</p><a class="portal" href="#/study/exam">Open Exam Day</a></article></div>
   <button class="portal" aria-expanded={oracle} onclick={()=>oracle=!oracle}>{oracle?'Hide':'Open'} Oracle Lens</button>
   {#if oracle}<OracleLens {workspace} {store} {onWorkspace} {onCorrect}/>{/if}
   <p><a class="portal" href="#/study/story">The Whispering Library</a></p>
