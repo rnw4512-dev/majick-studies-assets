@@ -76,5 +76,7 @@ export function avatarLayers(look: AvatarLook) {
   // Under a shirt, blouse or hoodie (not a vest, which is worn over the camisole) the camisole alone is replaced.
   const bare = look.dress ? '-bare' : look.top && !look.top.startsWith('vest') ? '-bare-top' : ''
   if (bare) layers.splice(layers.findIndex(l => l.cat === 'skin') + 1, 0, { cat: 'skin', part: bare, id: look.skin, file: look.skin + bare, filter: 'none' })
-  return layers
+  // Under a coat, robe or cloak, the top or dress (and its bare-skin layer) only shows inside the coat or away from
+  // her arms, so sleeves never poke out beside the coat's sleeves (outerwear/<id>-under mask).
+  return layers.map(l => ({ ...l, mask: look.outerwear && (l.cat === 'top' || l.cat === 'dress' || l.part.startsWith('-bare')) ? look.outerwear + '-under' : '' }))
 }
