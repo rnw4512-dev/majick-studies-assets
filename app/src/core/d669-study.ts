@@ -51,7 +51,7 @@ export function selectLesson(study: Study, section: number, lesson: number, topi
 }
 
 export function startStudy(study: Study, mode: StudyMode, bank: D669Question[]) {
-  if (!bank.length || (mode === 'test' && bank.length !== 50)) throw new Error('This question set is unavailable.')
+  if (!bank.length || (mode === 'test' && ![50,55].includes(bank.length))) throw new Error('This question set is unavailable.')
   study.session = { mode, ids: bank.map(question => question.id), index: 0, choices: [] }
 }
 
@@ -192,13 +192,13 @@ export const examInProgress=(study:Study)=>study.session?.mode==='test'&&study.s
  // New simulator drafts never generate academic evidence until atomic final submission.
  export function startExam(study:Study,bank:D669Question[],minutes:number,now=Date.now()){
   if(study.session&&study.session.index<study.session.ids.length)throw Error('Resume the existing session first.')
-  if(![0,30,60,90,100,120].includes(minutes)||!Number.isFinite(now)||bank.length!==50||new Set(bank.map(q=>q.id)).size!==50||bank.some(q=>!byId.has(q.id)||!assessmentEligible(byId.get(q.id)!)))throw Error('Invalid examination setup')
+  if(![0,30,60,90,100,120].includes(minutes)||!Number.isFinite(now)||![50,55].includes(bank.length)||new Set(bank.map(q=>q.id)).size!==bank.length||bank.some(q=>!byId.has(q.id)||!assessmentEligible(byId.get(q.id)!)))throw Error('Invalid examination setup')
   startStudy(study,'test',bank)
-  study.session!.exam={cursor:0,answers:Array<string>(50).fill(''),flags:[],startedAt:now,deadline:minutes?now+minutes*60000:null}
+  study.session!.exam={cursor:0,answers:Array<string>(bank.length).fill(''),flags:[],startedAt:now,deadline:minutes?now+minutes*60000:null}
  }
  function activeExam(study:Study){
   const s=study.session
-  if(!s?.exam||s.mode!=='test'||s.index!==0||s.choices.length!==0||s.ids.length!==50)throw Error('No active simulator')
+  if(!s?.exam||s.mode!=='test'||s.index!==0||s.choices.length!==0||![50,55].includes(s.ids.length))throw Error('No active simulator')
   return {s,d:s.exam}
  }
  export function examMove(study:Study,index:number){const {s,d}=activeExam(study);if(!Number.isInteger(index)||index<0||index>=s.ids.length)throw Error('Invalid question');d.cursor=index}
@@ -208,14 +208,14 @@ export const examInProgress=(study:Study)=>study.session?.mode==='test'&&study.s
  export function finishExam(state:WorkspaceState){
   updateStudy(state,study=>{
    const {s,d}=activeExam(study)
-   if(d.answers.length!==50||new Set(s.ids).size!==50||s.ids.some((id,i)=>!byId.get(id)||!assessmentEligible(byId.get(id)!)||!byId.get(id)!.options.includes(d.answers[i])))throw Error('Answer all 50 questions before submitting.')
+   if(d.answers.length!==s.ids.length||new Set(s.ids).size!==s.ids.length||s.ids.some((id,i)=>!byId.get(id)||!assessmentEligible(byId.get(id)!)||!byId.get(id)!.options.includes(d.answers[i])))throw Error('Answer all '+s.ids.length+' questions before submitting.')
    const before=rewardSnapshot(state)
    const answers=[...d.answers]
    // Only the final choices enter the existing attempt/reward ledger, exactly once.
    s.choices=answers
    for(let i=0;i<s.ids.length;i++)recordStudyAnswer(state,study,byId.get(s.ids[i])!,answers[i],'test')
    s.index=s.ids.length
-   if(studyScore(s)>=40&&earnedStudyChest(state,'d669:exam-first-80'))state.sanctuary.lastLoot=[...((state.sanctuary.lastLoot as string[]|undefined)??[]),'Exam treasure chest']
+   if(studyScore(s)*5>=s.ids.length*4&&earnedStudyChest(state,'d669:exam-first-80'))state.sanctuary.lastLoot=[...((state.sanctuary.lastLoot as string[]|undefined)??[]),'Exam treasure chest']
    const sectionScores=sections.map((_,i)=>({total:s.ids.filter(id=>byId.get(id)?.section==='Section '+(i+1)).length,correct:s.ids.filter((id,j)=>byId.get(id)?.section==='Section '+(i+1)&&byId.get(id)?.answer===answers[j]).length}))
    ;(study.assessments??=[]).push({ids:[...s.ids],choices:answers,score:studyScore(s),sectionScores})
    captureAnswerRewards(s,before,rewardSnapshot(state),answers.length)

@@ -23,13 +23,13 @@ test('reads a D669 lesson, answers in independent mode and resumes with a single
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
-test('resumes a 50-question test and shows its score', async ({ page }) => {
-  test.setTimeout(90000) // 50 answers; slow under parallel load
+test('resumes a 55-question test and shows its score', async ({ page }) => {
+  test.setTimeout(120000) // 55 answers; slow under parallel load
   await page.goto('/#/study')
-  await page.getByRole('button', { name: 'Start 50-question practice test' }).click()
+  await page.getByRole('button', { name: 'Start 55-question practice test' }).click()
   const bank = wholeCourseTest()
   for (const [index, question] of bank.entries()) {
-    await expect(page.getByText('Whole-course practice test · Question ' + (index + 1) + ' of 50')).toBeVisible()
+    await expect(page.getByText('Whole-course practice test · Question ' + (index + 1) + ' of 55')).toBeVisible()
     const choice = index === 0 ? question.options.find(option => option !== question.answer)! : question.answer
     await page.getByRole('button', { name: choice, exact: true }).click()
     if (index === 0) {
@@ -37,13 +37,13 @@ test('resumes a 50-question test and shows its score', async ({ page }) => {
       await page.reload()
       await expect(page.getByText(question.why, { exact: true })).toBeVisible()
     }
-    await page.getByRole('button', { name: index === 49 ? 'View score' : 'Next question' }).click()
+    await page.getByRole('button', { name: index === 54 ? 'View score' : 'Next question' }).click()
   }
   await expect(page.getByRole('heading', { name: 'D669 test score' })).toBeVisible()
-  await expect(page.getByText('49 / 50 correct')).toBeVisible()
+  await expect(page.getByText('54 / 55 correct')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Export my progress' })).toHaveAttribute('href', '#/archive')
   await page.reload()
-  await expect(page.getByText('49 / 50 correct')).toBeVisible()
+  await expect(page.getByText('54 / 55 correct')).toBeVisible()
 })
 
 test('real Scholar Archive exports, restores and retains a durable recovery copy', async ({ page }) => {

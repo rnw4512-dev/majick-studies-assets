@@ -4,7 +4,7 @@ import {assessmentHistory} from './d669-observatory'
 import {adaptiveEvidence,adaptivePool} from './adaptive-learning'
 const bank=new Map(questions.filter(assessmentEligible).map(q=>[q.id,q]))
 export function examAnalysis(study:Study,now=Date.now()){
- const history=assessmentHistory(study).filter(a=>a.ids.length===50&&new Set(a.ids).size===50&&a.choices.length===50&&a.ids.every((id,i)=>bank.get(id)?.options.includes(a.choices[i])))
+ const history=assessmentHistory(study).filter(a=>[50,55].includes(a.ids.length)&&new Set(a.ids).size===a.ids.length&&a.choices.length===a.ids.length&&a.ids.every((id,i)=>bank.get(id)?.options.includes(a.choices[i])))
  const exams=history.map(a=>{
   const items=a.ids.map((id,i)=>{const q=bank.get(id)!;return {question:q,chosen:a.choices[i],correct:a.choices[i]===q.answer}})
   return {items,score:items.filter(x=>x.correct).length,sections:sections.map((s,i)=>{const subset=items.filter(x=>x.question.section==='Section '+(i+1));return {index:i,title:s.title,total:subset.length,correct:subset.filter(x=>x.correct).length}})}
@@ -27,5 +27,5 @@ export function examAnalysis(study:Study,now=Date.now()){
   const ti=ts.findIndex(t=>belongsToTopic(q,t))
   return {...x,section:si,lesson:li,topic:ti,lessonTitle:lesson?.title,topicTitle:ts[ti]?.title}
  })
- return {exams,latest,previous,delta:latest&&previous?(latest.score-previous.score)*2:null,freshTotal:fresh.length,freshCorrect:fresh.filter(x=>x.correct).length,topics,errors}
+ return {exams,latest,previous,delta:latest&&previous?Math.round(100*(latest.score/latest.items.length-previous.score/previous.items.length)):null,freshTotal:fresh.length,freshCorrect:fresh.filter(x=>x.correct).length,topics,errors}
 }

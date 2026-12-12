@@ -80,7 +80,7 @@ export function wholeCourseTest(attempts: readonly { question: string; correct: 
       count: (history.get(attempt.question)?.count ?? 0) + 1, correct: attempt.correct, last: index
     })
   })
-  const quotas=weightedQuotas(d669Blueprint.weights,50)
+  const quotas=weightedQuotas(d669Blueprint.weights,d669Blueprint.questions)
   return sections.flatMap((_, index) => questions
     .filter(question => question.section === 'Section ' + (index + 1) && assessmentEligible(question))
     .sort((a, b) => {
