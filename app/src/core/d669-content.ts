@@ -1,3 +1,4 @@
+import {weightedQuotas,d669Blueprint} from './assessment-blueprint'
 import source from '../../content/courses/d669/course.json' with { type: 'json' }
 import wguFormat from '../../content/courses/d669/wgu-format-practice.json' with { type: 'json' }
 import optionAliasFile from '../../content/courses/d669/wgu-option-aliases.json' with { type: 'json' }
@@ -78,6 +79,7 @@ export function wholeCourseTest(attempts: readonly { question: string; correct: 
       count: (history.get(attempt.question)?.count ?? 0) + 1, correct: attempt.correct, last: index
     })
   })
+  const quotas=weightedQuotas(d669Blueprint.weights,50)
   return sections.flatMap((_, index) => questions
     .filter(question => question.section === 'Section ' + (index + 1) && assessmentEligible(question))
     .sort((a, b) => {
@@ -85,7 +87,7 @@ export function wholeCourseTest(attempts: readonly { question: string; correct: 
       return (x?.count ?? 0) - (y?.count ?? 0) ||
         Number(x?.correct ?? false) - Number(y?.correct ?? false) ||
         (x?.last ?? -1) - (y?.last ?? -1)
-    }).slice(0, 10))
+    }).slice(0, quotas[index]))
 }
 
 export function adjacentTopic(section: number, lesson: number, topic: number, direction: -1 | 1) {

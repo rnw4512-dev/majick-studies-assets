@@ -192,7 +192,7 @@ export const examInProgress=(study:Study)=>study.session?.mode==='test'&&study.s
  // New simulator drafts never generate academic evidence until atomic final submission.
  export function startExam(study:Study,bank:D669Question[],minutes:number,now=Date.now()){
   if(study.session&&study.session.index<study.session.ids.length)throw Error('Resume the existing session first.')
-  if(![0,30,60,90,120].includes(minutes)||!Number.isFinite(now)||bank.length!==50||new Set(bank.map(q=>q.id)).size!==50||bank.some(q=>!byId.has(q.id)||!assessmentEligible(byId.get(q.id)!)))throw Error('Invalid examination setup')
+  if(![0,30,60,90,100,120].includes(minutes)||!Number.isFinite(now)||bank.length!==50||new Set(bank.map(q=>q.id)).size!==50||bank.some(q=>!byId.has(q.id)||!assessmentEligible(byId.get(q.id)!)))throw Error('Invalid examination setup')
   startStudy(study,'test',bank)
   study.session!.exam={cursor:0,answers:Array<string>(50).fill(''),flags:[],startedAt:now,deadline:minutes?now+minutes*60000:null}
  }
