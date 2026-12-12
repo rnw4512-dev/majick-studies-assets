@@ -10,6 +10,8 @@
   import SchoolAudio from './ui/magic/SchoolAudio.svelte'
   import { committedReactions, emitRoomReaction, type RoomReaction, ReactionQueue } from './ui/magic/room-reactions'
   import {guardianView} from './core/sanctuary'
+  import {readFurniture,moveFurniture} from './core/sanctuary-furniture'
+  import {arrange} from './ui/magic/furniture-arrange.svelte'
   import RoomScene from './ui/magic/RoomScene.svelte'
   import { installMagic } from './ui/magic/interaction'
   import { rooms, roomFromHash, roomLink, type RoomId } from './core/router'
@@ -59,6 +61,9 @@
   function visibleRoom(){return archive||checkingStorage||checkingBackup||checkingImport||storyView?undefined:current}
   function receiveReaction(event:Event){const detail=(event as CustomEvent<Omit<RoomReaction,'id'>>).detail;if(!detail||reduced||document.hidden)return;const reaction=reactionQueue.offer(detail,visibleRoom());if(reaction)playReaction(reaction)}
   function commitWorkspace(next:Workspace){const prior=workspace;workspace=next;if(!prior||next.localRevision!==prior.localRevision+1)return;const changes=committedReactions(prior,next);if(changes.evolved)emitRoomReaction('evolve','sanctuary');if(changes.seal){emitRoomReaction('victory','games');emitRoomReaction('trial','trials')}if(changes.test)emitRoomReaction('trial','trials')}
+  // Dragging furniture in the Sanctuary picture saves the piece's new spot (decorative only; no rewards change).
+  let furnitureSaving=false
+  async function moveFurniturePiece(key:string,u:number,v:number){if(!workspace||!studyStore||furnitureSaving)return;furnitureSaving=true;try{commitWorkspace(await studyStore.update(workspace.localRevision,s=>moveFurniture(s,key,u,v)))}catch{/* the panel shows the current spot; a failed save leaves it where it was */}finally{furnitureSaving=false}}
   $effect(()=>{if(reduced){reactionQueue.clear();clearActiveReaction()}})
   const motionKey='aetheria-motion-preference'
   type Motion='device'|'on'|'reduced'
@@ -106,6 +111,7 @@
       checkingBackup = backup
       checkingImport = importing
       checkingStorage = check
+      if (next !== 'sanctuary') arrange.on = false
       current = next
       clearActiveReaction()
       const entered=visibleRoom();if(entered&&!reduced&&!document.hidden){const pending=reactionQueue.take(entered);if(pending)playReaction(pending)}
@@ -147,7 +153,7 @@
       {:else}
         {#if storyView}<header class="room-heading utility-heading story-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>The Whispering Library</h1></header>
         {:else}<section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
-          <RoomScene room={current} portrait={true} guardians={current==='sanctuary'&&workspace?Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)):[]} toys={current==='sanctuary'&&workspace?habitatToys(workspace.state):{}} reaction={roomReaction?.room===current?roomReaction:undefined}/>
+          <RoomScene room={current} portrait={true} guardians={current==='sanctuary'&&workspace?Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)):[]} toys={current==='sanctuary'&&workspace?habitatToys(workspace.state):{}} furniture={current==='sanctuary'&&workspace?readFurniture(workspace.state):[]} onFurnitureMove={moveFurniturePiece} reaction={roomReaction?.room===current?roomReaction:undefined}/>
           <header class="scene-plaque">
             <h1 id="main-heading" tabindex="-1" bind:this={heading}>{room.name}</h1>
             {#if current === 'home'}<p>Welcome home, Scholar. Your lessons await.</p>{/if}
