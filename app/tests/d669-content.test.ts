@@ -28,7 +28,7 @@ it('rotates test questions before repeating and ignores guided history', () => {
   expect(second).toHaveLength(55)
   expect(second.every(q => !first.some(p => p.id === q.id))).toBe(true)
   expect(rotateTest(attempts.map(a => ({...a, mode:'guided'}))).map(q => q.id)).toEqual(first.map(q => q.id))
-  for (let section = 1; section <= 5; section++) expect(second.filter(q => q.section === 'Section ' + section)).toHaveLength([10,17,7,7,9][section-1])
+  for (let section = 1; section <= 5; section++) expect(second.filter(q => q.section === 'Section ' + section)).toHaveLength([11,18,8,8,10][section-1])
 })
 it('topic navigation is reversible and stops at the first topic', () => {
   expect(adjacent(0,0,0,-1)).toBeUndefined()
