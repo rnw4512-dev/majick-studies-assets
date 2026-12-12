@@ -6,7 +6,7 @@ import catalog from './avatar-catalog.json'
 import type { Json, JsonObject, WorkspaceState } from './workspace'
 
 export type AvatarCategory = 'skin' | 'eyes' | 'contour' | 'highlight' | 'blush' | 'freckles' | 'eyeshadow' | 'eyeliner' | 'lashes' | 'brows' | 'lips' | 'accents' | 'hair' | 'legwear' | 'bottom' | 'top' | 'dress' | 'footwear' | 'outerwear' | 'necklace' | 'earrings'
-export type AvatarItem = { id: string; name: string; back?: boolean; cuff?: boolean }
+export type AvatarItem = { id: string; name: string; back?: boolean; cuff?: boolean; hide?: boolean }
 export const AVATAR_CANVAS = catalog.canvas
 export const AVATAR_ITEMS = catalog.categories as Record<AvatarCategory, AvatarItem[]>
 // Hair colours are a tint on the painted brown hair (CSS filter), so every style comes in every colour.
@@ -83,5 +83,11 @@ export function avatarLayers(look: AvatarLook) {
   if (bare) layers.splice(layers.findIndex(l => l.cat === 'skin') + 1, 0, { cat: 'skin', part: bare, id: look.skin, file: look.skin + bare, filter: 'none' })
   // Under a coat, robe or cloak, the top or dress (and its bare-skin layer) only shows inside the coat or away from
   // her arms, so sleeves never poke out beside the coat's sleeves (outerwear/<id>-under mask).
-  return layers.map(l => ({ ...l, mask: look.outerwear && (l.cat === 'top' || l.cat === 'dress' || l.part.startsWith('-bare')) ? look.outerwear + '-under' : '' }))
+  // Shoes drawn worn on her feet (catalog hide: true) come with a footwear/<id>-hide mask: her foot and leg (and tights)
+  // are hidden where the shoe holds them, so her foot is inside the shoe instead of showing around it.
+  const hide = AVATAR_ITEMS.footwear.find(i => i.id === look.footwear)?.hide === true ? look.footwear + '-hide' : ''
+  return layers.map(l => {
+    if (hide && ((l.cat === 'skin' && l.part === '') || l.cat === 'legwear')) return { ...l, mask: hide, maskCat: 'footwear' as AvatarCategory }
+    return { ...l, mask: look.outerwear && (l.cat === 'top' || l.cat === 'dress' || l.part.startsWith('-bare')) ? look.outerwear + '-under' : '', maskCat: 'outerwear' as AvatarCategory }
+  })
 }
