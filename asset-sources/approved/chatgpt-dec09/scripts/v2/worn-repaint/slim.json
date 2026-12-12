@@ -1,0 +1,218 @@
+{
+ "top-cream-jabot-blouse": [
+  "top",
+  0.92,
+  0.038,
+  0.006
+ ],
+ "top-plum-off-shoulder-blouse": [
+  "top",
+  0.92,
+  0.032,
+  0.004
+ ],
+ "top-forest-collared-blouse": [
+  "top",
+  0.92,
+  0.038,
+  0.006
+ ],
+ "top-wine-keyhole-blouse": [
+  "top",
+  0.92,
+  0.038,
+  0.006
+ ],
+ "top-black-wrap-blouse": [
+  "top",
+  0.92,
+  0.036,
+  0.005
+ ],
+ "top-cream-bow-blouse": [
+  "top",
+  0.92,
+  0.038,
+  0.006
+ ],
+ "top-cream-ruffle-collar-blouse": [
+  "top",
+  0.92,
+  0.038,
+  0.006
+ ],
+ "top-forest-cable-sweater": [
+  "top",
+  0.92,
+  0.102,
+  0.06
+ ],
+ "top-wine-collared-shirt": [
+  "top",
+  0.92,
+  0.038,
+  0.006
+ ],
+ "top-cream-embroidered-blouse": [
+  "top",
+  0.92,
+  0.038,
+  0.006
+ ],
+ "top-navy-vest-over-blouse": [
+  "top",
+  0.92,
+  0.038,
+  0.006
+ ],
+ "top-black-ribbed-turtleneck": [
+  "top",
+  0.94,
+  0.111,
+  0.087
+ ],
+ "hoodie-black-zip": [
+  "top",
+  0.94,
+  0.064,
+  0.029
+ ],
+ "hoodie-plum-cropped": [
+  "top",
+  0.94,
+  0.042,
+  0.025
+ ],
+ "hoodie-forest-laced": [
+  "top",
+  0.94,
+  0.063,
+  0.029
+ ],
+ "hoodie-navy-celestial": [
+  "top",
+  0.94,
+  0.054,
+  0.03
+ ],
+ "dress-burgundy-layered": [
+  "dress",
+  0.92,
+  0.048,
+  0.004
+ ],
+ "dress-forest-pinafore-gown": [
+  "dress",
+  0.94,
+  0.04,
+  0.006
+ ],
+ "dress-black-collared-gown": [
+  "dress",
+  0.94,
+  0.043,
+  0.007
+ ],
+ "dress-ivory-belted-gown": [
+  "dress",
+  0.96,
+  0.028,
+  0.007
+ ],
+ "dress-wine-ruffle-collar": [
+  "dress",
+  0.94,
+  0.043,
+  0.007
+ ],
+ "dress-forest-pinafore": [
+  "dress",
+  0.94,
+  0.118,
+  0.086
+ ],
+ "dress-navy-jabot": [
+  "dress",
+  0.94,
+  0.049,
+  0.008
+ ],
+ "dress-cream-cable-sweater": [
+  "dress",
+  0.92,
+  0.053,
+  0.003
+ ],
+ "dress-wine-caped": [
+  "dress",
+  0.92,
+  0.052,
+  0.002
+ ],
+ "ballgown-forest-embroidered": [
+  "dress",
+  0.94,
+  0.043,
+  0.008
+ ],
+ "ballgown-wine-ruffled": [
+  "dress",
+  0.92,
+  0.046,
+  0.008
+ ],
+ "ballgown-black-gold": [
+  "dress",
+  0.94,
+  0.058,
+  0.027
+ ],
+ "robe-black-fur": [
+  "outerwear",
+  0.96,
+  0.033,
+  0.014
+ ],
+ "robe-forest-embroidered": [
+  "outerwear",
+  0.96,
+  0.045,
+  0.024
+ ],
+ "robe-plum-embroidered": [
+  "outerwear",
+  0.94,
+  0.045,
+  0.018
+ ],
+ "outerwear-plum-caped-long-coat": [
+  "outerwear",
+  0.96,
+  0.058,
+  0.036
+ ],
+ "outerwear-brown-collared-jacket": [
+  "outerwear",
+  0.92,
+  0.042,
+  0.009
+ ],
+ "outerwear-forest-cropped-jacket": [
+  "outerwear",
+  0.92,
+  0.048,
+  0.016
+ ],
+ "outerwear-cream-cable-cardigan": [
+  "outerwear",
+  0.9,
+  0.079,
+  0.013
+ ],
+ "outerwear-plum-double-breasted-coat": [
+  "outerwear",
+  0.94,
+  0.07,
+  0.036
+ ]
+}
