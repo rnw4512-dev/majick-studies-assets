@@ -139,6 +139,19 @@ in every top, dress and coat by blending the rows either side; tops and dresses 
 over any bare arm above the wrist, like the robes; the under-coat masks keep only her neck above a coat collar. The
 braided crown is scaled 1.1× about her head and raised 16 px so its face opening frames her face.
 
+### Worn-on-body repaint (Dec 12)
+
+The same approved ChatGPT art, refitted and repainted by script; no new outside art. Scripts and settings are in `asset-sources/approved/chatgpt-dec09/scripts/v2/worn-repaint/` (`run.sh` repeats the whole pass from the previous release).
+
+- **Slimmer fit:** 36 shirts, dresses and coats are taken in at the chest and sleeves (scale 0.90–0.96 about her centre line, shoulders and skirts unchanged).
+- **Sleeves:** cover her arms from shoulder to wrist with no skin showing at the sides. The outer edges are smoothed, and the old flat filler blocks at the cuffs are replaced with the cuff's own texture.
+- **Cuffs:** end in a curved opening with a turned edge and a soft shadow on her wrist.
+- **Collars:** hug her neck and shoulders instead of filling the air beside her neck. Turtlenecks and stand collars end in a soft curved, rolled edge below her chin.
+- **Form shading:** her body's light and shadow are carried into the fabric, so it reads as worn over her body.
+- **Forest pinafore:** moved down 46 px and scaled 1.04 so it sits on her shoulders and waist.
+- **Lipsticks:** all 10 repainted onto her real lips (they sat about 5 px too high). The shape is drawn from her mouth line, upper and lower lips, with her own lip shading and a small gloss; the colours are kept from the original overlays.
+- **Coats:** the under-coat masks are rebuilt from the refitted coats.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):
