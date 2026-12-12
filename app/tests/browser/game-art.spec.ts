@@ -4,12 +4,12 @@ const art=[...games.map(x=>x[1]),'whispering-library-desk-v1','seal-celebration-
 const icons=['puzzle-star-tokens','puzzle-gear-box','puzzle-star-chest','puzzle-crystal-pieces','puzzle-ring-lock','chess-king','chess-queen','chess-bishop','chess-knight','chess-rook','chess-pawn']
 async function checkBanner(banner:Locator,name:string,width:number){
  await expect(banner).toBeVisible()
- const img=banner.locator('img')
+ const img=banner.locator('picture > img')
  await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true)
  expect(await img.evaluate((el:HTMLImageElement)=>el.currentSrc)).toContain(name+(width<=820?'-820':'')+'.webp')
  expect((await banner.boundingBox())!.height).toBeGreaterThanOrEqual(90)
  const metrics=await banner.evaluate(el=>{
-  const img=el.querySelector('img')!,r=img.getBoundingClientRect()
+  const img=el.querySelector('picture > img')!,r=img.getBoundingClientRect()
   const rgb=(v:string)=>v.match(/[\d.]+/g)!.map(Number)
   const lum=(v:number[])=>v.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0)
   const label=el.querySelector('.banner-label')!,s=getComputedStyle(label)
