@@ -46,5 +46,5 @@
  @keyframes banner-twinkle{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:.95;transform:translateY(-12px)}}
  :global(.school.still) .living-relic,:global(.school.still) .banner-mote{animation:none}
  :global(.school.magic-paused) .living-relic,:global(.school.magic-paused) .banner-mote{animation-play-state:paused}
- @media(prefers-reduced-motion:reduce){.living-relics .living-relic,.banner-mote{animation:none}}
+ @media(prefers-reduced-motion:reduce){.living-relics{display:none}}
 </style>
