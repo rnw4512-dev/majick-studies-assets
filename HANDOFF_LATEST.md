@@ -1,3 +1,13 @@
+# Current handoff — 2026-12-12 (PR #385, draft)
+
+- Owner requests course-independent interactive learning, 500 original reviewed D669 questions in total (preserve existing bank), adaptive remediation, visual manipulation and AI-assisted activities, professional OA vernacular, and a maintained Claude handoff.
+- Branch review/weighted-oa-course-engine, base main 12ddff26aa2a91900116eb1f62ebcf210afe190f. Do not deploy without green CI and Claude review. Do not touch MTSS, wardrobe, Guardians, saved progress or reward receipts.
+- Initial commit 999761e implements normalized largest-remainder weights 19/33/14/14/19 => 10/17/7/7/9 for 50, reusable assessment-blueprint.ts and default 100-minute D669 timer. Existing saved session IDs and grading unchanged.
+- CI run 48991095285: svelte-check 0 errors/0 warnings; 237/239 unit tests passed. Two failures were obsolete equal-quota assertions in d669-observatory and d669-study tests. This revision updates both expected distributions; new CI not yet verified. Guardian art visual review 48991095311 passed. No live changes.
+- Next: inspect remaining browser assertions for equal quotas/timer; verify exact revision CI. Add original content incrementally with verified topic IDs, balanced distractors, explanations and source alignment, without editing frozen course.json or existing IDs. Shared games currently depend on d669-content and d669-study: introduce course registry/adapters and reuse shared session, rotation, reward and mending owners. Seven requested reusable mechanics: Pillars classification, Knowledge Weaver matching, Forge construction, Pattern Sanctum segmentation, Learning Oracle diagnosis, Intervention Council evidence, Scholar Trial weighted decisions. Provide drag/touch/keyboard alternatives, reduced motion, actual visuals, persistence and per-course mastery. AI-generated activities must be source-grounded and validated before graded use; no client secrets or paid service activation. None of these seven new engines or 500-question target is complete yet.
+
+---
+
 # Aetheria rebuild — current handoff for Claude and ChatGPT
 
 ## CURRENT STATE — 2026-12-03
