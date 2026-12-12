@@ -7,4 +7,4 @@ export function weightedQuotas(weights:readonly number[],total:number):number[]{
  for(let i=0;i<remainder;i++)counts[order[i].i]++
  return counts
 }
-export const d669Blueprint={course:'D669',minutes:100,weights:[19,33,14,14,19] as const}
+export const d669Blueprint={course:'D669',minutes:100,questions:55,weights:[19,33,14,14,19] as const}

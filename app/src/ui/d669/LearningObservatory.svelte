@@ -40,7 +40,7 @@
   </div>
   {#if unfinished}<p class="next-step">You have an unfinished saved session. Resume it before launching a new activity.</p><a class="portal" href="#/study">Resume saved session <PortalArrow/></a>
   {:else}<div class="next-step"><h3>Recommended next quest</h3><p>{report.priority.title} — {report.priority.missed?'repair '+report.priority.missed+' missed items':'build independent coverage'}.</p><button class="portal" disabled={busy} onclick={()=>practice(report.priority.index)}>Start targeted practice <PortalArrow/></button></div>
-  <div class="d669-controls"><button class="portal" disabled={busy||!report.missed} onclick={repair}>Repair all mistakes ({report.missed})</button><button class="portal" disabled={busy} onclick={test}>Start 50-question practice test <PortalArrow/></button></div>{/if}
+  <div class="d669-controls"><button class="portal" disabled={busy||!report.missed} onclick={repair}>Repair all mistakes ({report.missed})</button><button class="portal" disabled={busy} onclick={test}>Start 55-question practice test <PortalArrow/></button></div>{/if}
   {#if message}<p role="alert">{message}</p>{/if}
  </div>
  <div class="d669-glass">
@@ -62,9 +62,9 @@
  <div class="d669-glass"><h3>Story adventure</h3><p>Restore nine pages per chapter in guided course practice.</p><a class="portal" href="#/study/story">Enter the Whispering Library <PortalArrow/></a></div>
  <div class="d669-glass"><h3>Oracle Lens investigations</h3><p>Rehearse classroom decisions in a guided investigation without overwriting your saved test.</p><a class="portal" href="#/games">Enter Oracle Lens <PortalArrow/></a></div>
  <div class="d669-glass"><h3>Whole-course assessment history</h3>
- {#if !history.length}<p>No completed 50-question assessment recorded yet.</p>{:else}
+ {#if !history.length}<p>No completed whole-course assessment recorded yet.</p>{:else}
  <p>Recorded practice scores, oldest to newest. Earlier sessions without a saved result are not reconstructed.</p>
- <div class="score-chart" aria-label="Recent assessment scores">{#each history.slice(-10) as result,i}<div><span>{result.score}/50</span><div class="score-track"><div style:width={(result.score/50*100)+'%'}></div></div><small>Test {Math.max(0,history.length-10)+i+1}</small></div>{/each}</div>
+ <div class="score-chart" aria-label="Recent assessment scores">{#each history.slice(-10) as result,i}<div><span>{result.score}/{result.ids.length}</span><div class="score-track"><div style:width={(result.score/result.ids.length*100)+'%'}></div></div><small>Test {Math.max(0,history.length-10)+i+1}</small></div>{/each}</div>
  <details open><summary>Latest assessment by section</summary>{#each history[history.length-1].sectionScores as score,i}<p>Section {i+1}: {score.correct}/{score.total} correct</p>{/each}</details>
  {/if}</div>
 </section>

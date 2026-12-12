@@ -23,7 +23,7 @@ export function assessmentHistory(study:Study):AssessmentResult[]{
  const results=study.assessments??[]
  const session=study.session
  // Existing completed pre-Observatory sessions have no historical record. Show the known session, never reconstruct imaginary tests from attempts.
- if(!results.length&&session?.mode==='test'&&session.ids.length===50&&session.index===50&&session.choices.length===50){
+ if(!results.length&&session?.mode==='test'&&[50,55].includes(session.ids.length)&&session.index===session.ids.length&&session.choices.length===session.ids.length){
   return [{ids:session.ids,choices:session.choices,score:studyScore(session),sectionScores:sections.map((_,i)=>({total:session.ids.filter(id=>byId.get(id)?.section==='Section '+(i+1)).length,correct:session.ids.filter((id,j)=>byId.get(id)?.section==='Section '+(i+1)&&byId.get(id)?.answer===session.choices[j]).length}))}]
  }
  return results

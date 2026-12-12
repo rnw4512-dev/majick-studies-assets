@@ -13,7 +13,7 @@ describe('independent simulator',()=>{
  })
  it('grades only final selections once through existing evidence',()=>{
   const state=setup();updateStudy(state,d=>{bank.forEach((q,i)=>{examMove(d,i);examChoose(d,q.answer)})})
-  finishExam(state);const d=studyFrom(state.progress);expect(d.attempts).toHaveLength(50);expect(d.assessments?.[0].score).toBe(50);expect(examInProgress(d)).toBe(false);const before=JSON.stringify(state);expect(()=>finishExam(state)).toThrow();expect(JSON.stringify(state)).toBe(before)
+  finishExam(state);const d=studyFrom(state.progress);expect(d.attempts).toHaveLength(55);expect(d.assessments?.[0].score).toBe(55);expect(examInProgress(d)).toBe(false);const before=JSON.stringify(state);expect(()=>finishExam(state)).toThrow();expect(JSON.stringify(state)).toBe(before)
  })
  it('blocks legacy answer and advance calls on simulator drafts',()=>{const state=setup();submitAnswer(state,bank[0].answer);updateStudy(state,advanceStudy);expect(studyFrom(state.progress).attempts).toEqual([]);expect(studyFrom(state.progress).session?.index).toBe(0)})
  it('keeps legacy test sessions resumable',()=>{const state=setup();updateStudy(state,d=>startStudy(d,'test',bank));submitAnswer(state,bank[0].answer);updateStudy(state,advanceStudy);expect(studyFrom(state.progress).session?.index).toBe(1)})

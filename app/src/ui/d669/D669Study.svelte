@@ -163,7 +163,7 @@
       <button class="portal" disabled={busy || !canStart || !mistakes.length} onclick={repairMistakes}>Repair mistakes ({mistakes.length})</button>
       {#if !canStart && mistakes.length}<p>Finish your saved session before starting mistake repair.</p>{/if}
       {#if canStart}
-        <button class="portal" disabled={busy} onclick={() => start('test')}>Start 50-question practice test <PortalArrow/></button>
+        <button class="portal" disabled={busy} onclick={() => start('test')}>Start 55-question practice test <PortalArrow/></button>
       {/if}
     </div>
     <div class="d669-grid">
