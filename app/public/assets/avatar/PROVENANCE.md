@@ -139,6 +139,15 @@ in every top, dress and coat by blending the rows either side; tops and dresses 
 over any bare arm above the wrist, like the robes; the under-coat masks keep only her neck above a coat collar. The
 braided crown is scaled 1.1× about her head and raised 16 px so its face opening frames her face.
 
+### Worn shoes (Dec 12, ChatGPT, front view on her feet)
+
+Original art made by ChatGPT image generation on 2026-12-12 at the owner's request, painted as shoes worn on the avatar's feet in front view. The prompt (written by Claude) included the avatar's own feet as a reference image. No photos of real people, no brands. The untouched files are kept in `asset-sources/approved/chatgpt-dec12/worn-shoes/`:
+- `pumps-black.png`, SHA256 9e32cd2cde4e4d8be6d7e080349896ec673f712a95dc83693102e3615b257448
+- `sneakers-navy.png`, SHA256 be23aba3fb8f3433c90f69e612ac8916e8a02404c379a108a17845f534d12000
+- `star-sneakers-navy.png` (kept for later; not used yet), SHA256 1f75a295ba3148782b3ed1735eeb9f6e1f7801a69d1b93b4a36d09e2aeb311a7
+
+Fitted by Claude with `fitshoe.py`: each shoe is scaled uniformly to her foot width and centred on her own foot, with its sole on her ground line. `hide2.py` makes `footwear/<id>-hide.webp`, which hides her skin and tights outside the shoe below its top edge, so her foot is inside the shoe and only the ankle, and the instep inside a pump's opening, show. No repainting.
+
 ### Worn-on-body repaint (Dec 12)
 
 The same approved ChatGPT art, refitted and repainted by script; no new outside art. Scripts and settings are in `asset-sources/approved/chatgpt-dec09/scripts/v2/worn-repaint/` (`run.sh` repeats the whole pass from the previous release).

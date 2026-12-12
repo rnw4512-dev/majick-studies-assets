@@ -360,7 +360,8 @@
    {
     "id": "sneakers-navy",
     "name": "Navy sneakers",
-    "sha256": "083ab60aee161bf9a9b585d35164b1bc0bbd0c6b58a04d35aa2fbc854fd1d8e9"
+    "sha256": "ca90b71a7b9fd3c650327b496d3cb75ee4ffc36ba45894b55c87c0d54d998ca0",
+    "hide": true
    },
    {
     "id": "sneakers-rose",
@@ -420,7 +421,8 @@
    {
     "id": "pumps-black",
     "name": "Black star pumps",
-    "sha256": "5993da75060abf7ed9d75b5598bdca70ab04ac061bf7e49d7fabcdd925369983"
+    "sha256": "899e6e763048d272e5878190b34897d2fc7b4970362b173254e264eca49adb97",
+    "hide": true
    },
    {
     "id": "pumps-crimson",

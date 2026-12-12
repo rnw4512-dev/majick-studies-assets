@@ -9,7 +9,7 @@
 </script>
 <div class="avatar" role={alt?'img':undefined} aria-label={alt||undefined} aria-hidden={alt?undefined:'true'} style:aspect-ratio={view[2]+'/'+view[3]}>
  <div class="canvas" class:idle style:width={AVATAR_CANVAS.width/view[2]*100+'%'} style:left={-view[0]/view[2]*100+'%'} style:top={-view[1]/view[3]*100+'%'}>
-  {#each layers as l (l.cat+l.part)}<img alt="" data-layer={l.cat+l.part} data-item={l.id} src={avatarLayerSrc(base,l.cat,l.file)} data-mask={l.mask||undefined} style:mask-image={l.mask?'url('+avatarLayerSrc(base,'outerwear',l.mask)+')':undefined} style:-webkit-mask-image={l.mask?'url('+avatarLayerSrc(base,'outerwear',l.mask)+')':undefined} style:filter={l.filter==='none'?undefined:l.filter}/>{/each}
+  {#each layers as l (l.cat+l.part)}<img alt="" data-layer={l.cat+l.part} data-item={l.id} src={avatarLayerSrc(base,l.cat,l.file)} data-mask={l.mask||undefined} style:mask-image={l.mask?'url('+avatarLayerSrc(base,l.maskCat,l.mask)+')':undefined} style:-webkit-mask-image={l.mask?'url('+avatarLayerSrc(base,l.maskCat,l.mask)+')':undefined} style:filter={l.filter==='none'?undefined:l.filter}/>{/each}
  </div>
 </div>
 <style>

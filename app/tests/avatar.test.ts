@@ -78,4 +78,12 @@ describe('Scholar avatar',()=>{
   expect(l.indexOf('top-cuff')).toBe(l.indexOf('skin-hands')+1)
   expect(avatarLayers({...DEFAULT_LOOK,top:'vest-plum'}).map(x=>x.part)).not.toContain('-cuff')
  })
+ it('a shoe drawn on her feet hides her foot and tights where the shoe holds them',()=>{
+  const worn=AVATAR_ITEMS.footwear.filter(i=>(i as {hide?:boolean}).hide);expect(worn.length).toBeGreaterThan(0)
+  for(const i of worn)expect(existsSync(`public/assets/avatar/footwear/${i.id}-hide.webp`)).toBe(true)
+  const l=avatarLayers({...DEFAULT_LOOK,footwear:worn[0].id,legwear:'tights-navy'})
+  expect(l.find(x=>x.cat==='skin'&&x.part==='')).toMatchObject({mask:worn[0].id+'-hide',maskCat:'footwear'})
+  expect(l.find(x=>x.cat==='legwear')).toMatchObject({mask:worn[0].id+'-hide',maskCat:'footwear'})
+  expect(avatarLayers({...DEFAULT_LOOK,footwear:'tall-boots-black'}).find(x=>x.cat==='skin')!.mask).toBe('')
+ })
 })
