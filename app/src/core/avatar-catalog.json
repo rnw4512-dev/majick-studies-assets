@@ -838,117 +838,117 @@
    {
     "id": "vest-plum",
     "name": "Plum embroidered vest",
-    "sha256": "3aababd2adac9d21b7707f39fa89c15919ae44861150af54b4fc7d0d9813899a"
+    "sha256": "d7df11d896b9c99ab3249dec3ec3ca9ca44ea6176aa7a6d26eb546f5bad77209"
    },
    {
     "id": "vest-black-brocade",
     "name": "Black brocade vest",
-    "sha256": "ae64bfae52e32e5bc774fd7b8c9683a29973135ee3c677a2342887fd6b02ab46"
+    "sha256": "bf4277775d7839f0c366bc6e511e794267021fbf527db700d889fd98b73c1d75"
    },
    {
     "id": "vest-wine-laced",
     "name": "Wine laced vest",
-    "sha256": "9c0596b9ae785773f33ad2a54310446f27a823f988e14e3977f4121b0fbc2b90"
+    "sha256": "d54c85e58e31c689de4438ee777d27c9e646805d82f3e7f6f4207cd4850fde12"
    },
    {
     "id": "top-cream-jabot-blouse",
     "name": "Cream jabot blouse",
-    "sha256": "9273a4105fb1eafe366986bec17954594b7e7c1f4aa466ae461a3784151db293"
+    "sha256": "8c16904c106ecbff081690d474b9838a8aca0de56641aad87f9d20e809b1a5fc"
    },
    {
     "id": "top-plum-off-shoulder-blouse",
     "name": "Plum off-shoulder blouse",
-    "sha256": "077436038f9873560096dcd61e6201ddd80843b69b2bfba525fb63556f01460b"
+    "sha256": "0ba97357f70a6c8a55ce48a5e1443efd99245f25d2a1b73b5ff9795c0b071a88"
    },
    {
     "id": "top-forest-collared-blouse",
     "name": "Forest collared blouse",
-    "sha256": "36ffe093aa65399bb4befbd6861ab439ae9202601f53238f0a4cced05946a575"
+    "sha256": "a9af263547b4f1d65afe7f2d5d9034d88c1025f674a486723e367fedcfe37a58"
    },
    {
     "id": "top-wine-keyhole-blouse",
     "name": "Wine keyhole blouse",
-    "sha256": "15ddc2e54794e75597bada5fe179dcb02d63eadab8de15bbe503bd8a0f76c979"
+    "sha256": "8b9cabe9641c8baeeb24619f8f7549cd2515ff98bd8f9a22563792d2a3e7f9ba"
    },
    {
     "id": "top-black-wrap-blouse",
     "name": "Black wrap blouse",
-    "sha256": "df6bf1123c31517a28facfc081d715927d3fd13de88fbc944f849a1262e71225"
+    "sha256": "9a46dc5fc4887d8b4a9eee45cc9a2b8669d15167550a5afc2c3071361eee2847"
    },
    {
     "id": "top-cream-bow-blouse",
     "name": "Cream bow blouse",
-    "sha256": "8e9b5a4bb07d146bdb279aee8062eed3bc9b32b043c1ec3f85254f86d7c52b0a"
+    "sha256": "63951603e7b98a3f75f5e030673a0b4298b52e0afa0580c1e6989be1337e6ad5"
    },
    {
     "id": "top-cream-ruffle-collar-blouse",
     "name": "Cream ruffle-collar blouse",
-    "sha256": "9f6f8f4929c1e625852ecbe7fdbf45b3a9adb21c7372768261273ec495cd671b"
+    "sha256": "1930f1823660aad239e221066dc849e45f9d0d1b88d6633ed101996bad7053ee"
    },
    {
     "id": "top-forest-cable-sweater",
     "name": "Forest cable sweater",
-    "sha256": "c5c808ee54a267b1f652eb0e8357bbc8ffa54a87f1d41747c25f0d59e0547129"
+    "sha256": "3c28c3cc19a7fb1bdeb9b5e14f5c52971f985851d948e5ea650fcb6929ff9a33"
    },
    {
     "id": "top-wine-collared-shirt",
     "name": "Wine collared shirt",
-    "sha256": "b56090a5b6e2f49a1666d489b06884846d88f2103a4bc51e1b9d10eebfe789e3"
+    "sha256": "02d2af4544d9838835a097f3c26b37c28f4d2a16ba11be2745951c079f4efdcc"
    },
    {
     "id": "top-cream-embroidered-blouse",
     "name": "Cream embroidered blouse",
-    "sha256": "e7a49e909191288d222d01d6ffc44c446753e3e12880fa3a5bb64b98df1ada52"
+    "sha256": "97c1214c3741fd810b250bc6af557df62d694580eb902e4e69707a0f107b366d"
    },
    {
     "id": "top-navy-vest-over-blouse",
     "name": "Navy vest-over-blouse",
-    "sha256": "89fc339e1dedf4a20cdc3947fcaf42816bc86f0c35a4b4098d963afdd7754a13"
+    "sha256": "1db0051ae5abb88f0e3705e7ab0d0f7017e0240fdcdd46d5c17034fe2720ab9d"
    },
    {
     "id": "top-black-ribbed-turtleneck",
     "name": "Black ribbed turtleneck",
-    "sha256": "5af4123d1a8f89a5cc3aa53e23a9541dc255d9055e92f0e3b686ed1aa00528d4"
+    "sha256": "f6b7aebb218a5a5a6427a59c0ab760b76c55b27e140de00abe1d3d971ca1723f"
    },
    {
     "id": "vest-navy-double-breasted",
     "name": "Navy double-breasted vest",
-    "sha256": "5aca0c8d11316e9f00ab09401c228859f718ac390566634877ab9751e85c7d3f"
+    "sha256": "48e9255b59608f6e0651206535561f350b8c5014de0785185e06a932ee83fc1b"
    },
    {
     "id": "vest-forest-embroidered",
     "name": "Forest embroidered vest",
-    "sha256": "6c7f46d5e7ade8b8f837e1265d4c5e855a6abd5e972fe85e94aa34c35fb02a8f"
+    "sha256": "a1108e9be56d1b6941c1450b7fd1ff9534ce53eff4a49a63e5d6b6de3b47139c"
    },
    {
     "id": "hoodie-black-zip",
     "name": "Black zip hoodie",
-    "sha256": "d90ceba20ebb1b0563df69c018aa3e504e4957d29b2f316a52ce0735c15986e9"
+    "sha256": "f1d4ad46a4c88392b634ad76d43b22e0e795c8e4aabafbd9518b26e427271181"
    },
    {
     "id": "hoodie-plum-cropped",
     "name": "Plum cropped hoodie",
-    "sha256": "7e35925812dd25d6e97c2d86044142366baca2cd40ea655b1fef1362e92d658f"
+    "sha256": "f707946fb7dc5a959f3af548c382b1178f00c259a3eed401653d568c33371d9f"
    },
    {
     "id": "hoodie-forest-laced",
     "name": "Forest laced hoodie",
-    "sha256": "7871d8de5ecb6d3464f74dd00bb9c02be68e5f26eeaaea7ce1032a60e9d4be1a"
+    "sha256": "371eeb5219816efefd0b9be3d939580026412bc92474906eca7bdef27a7099e3"
    },
    {
     "id": "hoodie-cream-knit",
     "name": "Cream knit hoodie",
-    "sha256": "668ecc4fdbce40a7909a904b90dadcb4793402b4d8770cec9909df038724217d"
+    "sha256": "5a42243a637daf62127e83c4506aa778de4560ecdd794ae593de39bdfcf877d3"
    },
    {
     "id": "hoodie-wine-belted",
     "name": "Wine belted hoodie",
-    "sha256": "bac12ecab24f61c06ae9caf5dd54427b50305fad23aa9ce9b5b7c18cffb3971d"
+    "sha256": "951a14316720e9a1347b1fbe73f551dbbbeabf9409d17fb4eb0edc5c2b830829"
    },
    {
     "id": "hoodie-navy-celestial",
     "name": "Navy celestial hoodie",
-    "sha256": "cfd0e57df71ea99ede10bcf88158c1468546797d61e735cdfca156b95999683e"
+    "sha256": "6a121631f09efc419aa2960abee1613986d93c38bc7cb18b10074e76a4007a46"
    }
   ],
   "dress": [
@@ -1087,12 +1087,12 @@
    {
     "id": "outerwear-brown-collared-jacket",
     "name": "Brown collared jacket",
-    "sha256": "c46b0c045fc37f50ef5956926268ed4748a61d80a6500dcf64f3b646fe51e069"
+    "sha256": "cb14dbd9e26aabc74bc15b0d6004503ef4895321536b1d0bfb7910ff7852421a"
    },
    {
     "id": "outerwear-forest-cropped-jacket",
     "name": "Forest cropped jacket",
-    "sha256": "0fbb2ad6202b83b7872f243edd5854ecb829b28e23bae79037afede01d4fa199"
+    "sha256": "9c9b4fd7c61596b3047d637d6f734494c638d05778f5a08fe1d045217063f7b0"
    },
    {
     "id": "outerwear-wine-hooded-cloak",
