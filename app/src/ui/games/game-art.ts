@@ -1,5 +1,11 @@
 import {sceneUrl} from '../magic/scene-config'
 export const backdrops = {
+ 'forge':'hex-breaker-workshop-v1',
+ 'pattern':'five-gate-hall-v1',
+ 'pillars':'gauntlet-arena-v1',
+ 'rope':'starbound-observatory-v1',
+ 'diagnosis':'oracle-council-table-v1',
+ 'council':'exam-day-council-v1',
  'guardian-gauntlet':'gauntlet-arena-v1',
  'hex-breaker':'hex-breaker-workshop-v1',
  'memory-constellation':'starbound-observatory-v1',
