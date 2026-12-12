@@ -255,42 +255,42 @@
    {
     "id": "ankle-boots-black",
     "name": "Black ankle boots",
-    "sha256": "41524c24fd178d3e02b5d54200c7b5add97484e6cb6d069568662e2933e212a4"
+    "sha256": "0eaf20aa88e8373c3431e5e30f5926e592c3a5452e3e2be9614f6d30d3cc7f31"
    },
    {
     "id": "ankle-boots-violet",
     "name": "Violet ankle boots",
-    "sha256": "46f0a653d2ad188b5ec9a15bab52ec04863235cf753194c1ba4a2b5ec7f38f73"
+    "sha256": "451ab4389e1a91048ccde88c990ebf817e9e8435d17c67e482d26edcfde98aeb"
    },
    {
     "id": "ankle-boots-forest",
     "name": "Forest ankle boots",
-    "sha256": "44cecaeaeff30ea71024f3d39aaf0e5e5d78f7af5e5341f3eaae0143946d8883"
+    "sha256": "4e62d5db880f5dc39ce59ddc91e7f7b13b217c46de5092702e53ca4e3c28c217"
    },
    {
     "id": "ankle-boots-crimson",
     "name": "Crimson ankle boots",
-    "sha256": "6675c0701efccbecd789f8b0ef793938329ad9c19364fa0f33db29718ff962bc"
+    "sha256": "b37cdb059c9abde715bf07b0d62183b7b4ad953fe515fc3fddc9807fb0181cca"
    },
    {
     "id": "ankle-boots-cream",
     "name": "Cream ankle boots",
-    "sha256": "a6587b5c43f73a12b2b4333f410cce4fd8a771e2b1a68404d074e7752effa67f"
+    "sha256": "c341467d7594d195b18a551b2b72b6ce86b231ebc278c7a2e3176e5ca8e20a1a"
    },
    {
     "id": "ankle-boots-navy",
     "name": "Navy ankle boots",
-    "sha256": "05c3aff8657e644e6dab46ff49a67903157edfd3906a95fb25a36e0225973ff3"
+    "sha256": "3741fe76619cbdf0a6b3aa80e65bb619b1bd259cc8563a79d12ee41c0316456c"
    },
    {
     "id": "ankle-boots-chestnut",
     "name": "Chestnut ankle boots",
-    "sha256": "6076068e76ad5a0e4c566312786c44bb684c450b946b61a2c578ea1dddcf7794"
+    "sha256": "2a90e8a1252920c31d9032fc9054872fc07aa716015be7b5371a034b5f103b4e"
    },
    {
     "id": "ankle-boots-moonwhite",
     "name": "Moonwhite ankle boots",
-    "sha256": "68a91d590cb49e7d550031742fc570565a506b0ec0e80597e111450b36c5ecf5"
+    "sha256": "df6b9cad9ccdb362777bd17ab61d88f9d183218fcbf296bf84c1d1d27af216d8"
    },
    {
     "id": "tall-boots-black",
@@ -335,274 +335,274 @@
    {
     "id": "sneakers-black",
     "name": "Black sneakers",
-    "sha256": "68901fa57ef0f6d2f740d92b8442fd73ef641411b88f81aa944fee3686ef33a4"
+    "sha256": "35611dc5cd9380d9a642edc02c9e68893de9acfdbb594eb054e6387e2b7bf7a7"
    },
    {
     "id": "sneakers-violet",
     "name": "Violet sneakers",
-    "sha256": "ce99a6a470cfaedca59a9e1261352b3aa2a9d91508c8c1834e6a7f8e659327b0"
+    "sha256": "77c50a98847eb828faa9a5712441c8ad42ff0f5efe6c8198cda9cdf1020ae418"
    },
    {
     "id": "sneakers-forest",
     "name": "Forest sneakers",
-    "sha256": "7ff1dd92cad384952cc36ca005161bff695cd27e2272f52447c553939b0ed0ea"
+    "sha256": "d9b0436b7fe061c2c8e95c9ff0fbdc2c1cfe093653ba989071d25766dd71e28f"
    },
    {
     "id": "sneakers-crimson",
     "name": "Crimson sneakers",
-    "sha256": "e7f8ca8ebad4522b812c22c569b9c38c8eff37b499137fb6c21d35011e0e54ee"
+    "sha256": "e8c2b680d777b2fe4694413c1d6768dcdb903a4a5d1f5664086263dfa3fdc2c9"
    },
    {
     "id": "sneakers-cream",
     "name": "Cream sneakers",
-    "sha256": "326ebaaec60002c4604e2a4999e9c3a36049543143c13114c176003f7913efd8"
+    "sha256": "3721972957bfea43732bb617c9120d0c88df3896e53de77308086a67ae0ab78e"
    },
    {
     "id": "sneakers-navy",
     "name": "Navy sneakers",
-    "sha256": "2feaac3ad560666a992e283af51849e65539068214c2ece29f77750a5fa060d1"
+    "sha256": "083ab60aee161bf9a9b585d35164b1bc0bbd0c6b58a04d35aa2fbc854fd1d8e9"
    },
    {
     "id": "sneakers-rose",
     "name": "Rose sneakers",
-    "sha256": "f2b0decc2c057ea7fa654b45741916deb502a558046fa0e1163679b49fa1fbc5"
+    "sha256": "7176cb6d96f345ee1230239fa336ed1660c6b5ee0faf3b4acec1e56d18a5d456"
    },
    {
     "id": "sneakers-sky",
     "name": "Sky sneakers",
-    "sha256": "66dada69f137dda1fa4030531f574087973f138ada3546732cdc35a585da2816"
+    "sha256": "60f210bd8cf0316b9deffeb7e98560b306a4a4049e60567ecc0488ca715eb3a4"
    },
    {
     "id": "loafers-black",
     "name": "Black loafers",
-    "sha256": "28d273486888b99ddaa4496622548d10414715b974774779f13e762d7457b82c"
+    "sha256": "8282488fe44b7e3f3b0747c24539d368a363d7bacb9c34e7545ed26efc74fb0a"
    },
    {
     "id": "loafers-violet",
     "name": "Violet loafers",
-    "sha256": "5fa25f77bbae7f733dbcd7fd43d78f6d6f15513c745ec10eced14605e97c63ae"
+    "sha256": "b81724d8af979f888bd2bc3452c8f4dde0980c614fa84bbb3fdeaa1a1ca9dae1"
    },
    {
     "id": "loafers-forest",
     "name": "Forest loafers",
-    "sha256": "98ab0a8c596ea0f538903448a66e886c0e8274f16c1d706443e91a05c6746054"
+    "sha256": "f6fe32e65fbfc082c727f95a1d9b8c268d50540116e989eae083260d46597522"
    },
    {
     "id": "loafers-crimson",
     "name": "Crimson loafers",
-    "sha256": "76bea4d2635050e4c64fae0eb16575a9fe1f9e2eae82c4e2f6da61a24e298ade"
+    "sha256": "99167cd7466bdf3d5ccbe84447be92693a71066916562bd78c0e92c5f355dabb"
    },
    {
     "id": "loafers-cream",
     "name": "Cream loafers",
-    "sha256": "0951311c3d66c1dc4b088f5561e398f6603a1f885b49bc89153ba0ae1889585a"
+    "sha256": "7bb14f664b5e00ee09395c3cd43c937eb2631bd4c314da412d69cbbd8508f2c5"
    },
    {
     "id": "loafers-navy",
     "name": "Navy loafers",
-    "sha256": "51a766874b57d005ddbecaf53d441b8e0d453bcaaffca39ee117b9f05e6617fd"
+    "sha256": "75819bc086d41c3d25bf2d9da5614903abde4853568d6cf8efbf18db089af55f"
    },
    {
     "id": "loafers-chestnut",
     "name": "Chestnut loafers",
-    "sha256": "70cc0d9f1cb39407009e561620b27fbbb2d6d1e41d108e3472770e0e7d4f861e"
+    "sha256": "67e55a351a812b5860d31f7eb7d84cd85be44c040e0aa034287db4f283263df6"
    },
    {
     "id": "loafers-moonwhite",
     "name": "Moonwhite loafers",
-    "sha256": "53a9bb88e37d3465488eac799c5e9dbf766beffbb6f14371ce83f097e75d58eb"
+    "sha256": "18a16366256039b4af6ce42450bf4807d9b2d8ba7109c993701e8a2add664459"
    },
    {
     "id": "pumps-violet",
     "name": "Violet star pumps",
-    "sha256": "cf65f1bc689f94ffd5908eedfb3984b4f88120249f14143960d8b6a5657f58d0"
+    "sha256": "317e18e1ff4976af9d1cc85db8e5692716b8aab82e6f39cdb2436eb0882cbbe6"
    },
    {
     "id": "pumps-black",
     "name": "Black star pumps",
-    "sha256": "93d091011da26425738eb54c22ec2a7684a9c4d4435dfeed39cc9d5a2d09d0a2"
+    "sha256": "5993da75060abf7ed9d75b5598bdca70ab04ac061bf7e49d7fabcdd925369983"
    },
    {
     "id": "pumps-crimson",
     "name": "Crimson star pumps",
-    "sha256": "f8955d09e593ece90a97f2b7b7245b103ece1d327329accb029d26f38d9a332c"
+    "sha256": "ab187f6cd6e6b034ae2ba18097decd5ae239cd8eeacdcb56bc64f9a379ae1f1b"
    },
    {
     "id": "pumps-forest",
     "name": "Forest star pumps",
-    "sha256": "e57c93ea464e18336a028ecdac06f834fd6a62f7c295a3ab4c3db17219d85fee"
+    "sha256": "44cb2f20267c18649d0a1c043d3938d508d72de902c959fcf88d9d5b17e0a5c9"
    },
    {
     "id": "pumps-cream",
     "name": "Cream star pumps",
-    "sha256": "ba582b5b5598f246d520ca4f60fd4790a857b25809355ac0944fd3823fe1c8c5"
+    "sha256": "2d0458221d72b5dfbeb640a19c9bddf3271964f6940d9870ebbc0dcbf9420967"
    },
    {
     "id": "pumps-onyx",
     "name": "Onyx gold pumps",
-    "sha256": "aad1141611658050bef56dc197e61aa21240564d496bb7907b687c47ae3afbfd"
+    "sha256": "5993da75060abf7ed9d75b5598bdca70ab04ac061bf7e49d7fabcdd925369983"
    },
    {
     "id": "strappy-heels-violet",
     "name": "Violet strappy heels",
-    "sha256": "9844076df6ca270e2d3178a00ca370fdfc67dacc67bb902be39c31d8d253dd70"
+    "sha256": "f012b0ffa887c54162fedba0fe4ee11f0f392704a4d13fef52f466f3c5e7364c"
    },
    {
     "id": "strappy-heels-black",
     "name": "Black strappy heels",
-    "sha256": "1b6ee4ea5168a8b7e5d26ae8bf41237ceeb8adbf35686c0db5370d3399d95fab"
+    "sha256": "1b9f29b02f275c04c33baa2a2281385b84a477d5d4823c3c43be24615c1e1ecc"
    },
    {
     "id": "strappy-heels-crimson",
     "name": "Crimson strappy heels",
-    "sha256": "89b6d5e6b8f98a1359cc26c77c4185c8bbbaa6b4bdb24532b015a3756a36a6cb"
+    "sha256": "add0f17f7ca228d21c3952b12cadea557d9623fca91dce1e591f45d35b54cb0b"
    },
    {
     "id": "strappy-heels-cream",
     "name": "Cream strappy heels",
-    "sha256": "36d6980ca0d702eaf164268a588b9cbf991fdd1c2e1863db60a855b99813b11a"
+    "sha256": "43a4e776af36d62ea0615a4977b1dfcfe2eef2512385255fde810b25c3a67aed"
    },
    {
     "id": "ankle-strap-heels-black",
     "name": "Black ankle-strap heels",
-    "sha256": "0f3139a1a1988b27ed43d7d39dbe1931136b6dcfa60ce9bf7700b33d46311c5e"
+    "sha256": "be1e9a8126583e492245eaf5a8fc3392658db01fc9064b7553aad7c847e717cf"
    },
    {
     "id": "ankle-strap-heels-crimson",
     "name": "Crimson ankle-strap heels",
-    "sha256": "34d21b9a382e5779b3a37ea1bf2f98dc5eb5a7cdd99b936b944301d5a13a33b3"
+    "sha256": "f587756af34554b4f6df2b446d3d6fcd1571c804ac5408c6280a725496076965"
    },
    {
     "id": "maryjane-heels-violet",
     "name": "Violet Mary Jane heels",
-    "sha256": "3a55376c1ded72ee6681debfd569fa45d44ed5967c7da5bd2fb387c10c9e1f9f"
+    "sha256": "19494ae5b7a04c72fa37d314d13baec650adf3d5013500fafbab4b75a192e338"
    },
    {
     "id": "maryjane-heels-black",
     "name": "Black Mary Jane heels",
-    "sha256": "3a695de5f65c14200e4832035ed0c2cb6172477ef42808b226855cdcca404317"
+    "sha256": "894f383a1273307e70cc6717b57161eb66efa10967e7c3790b7c3e273a3e5c52"
    },
    {
     "id": "maryjane-heels-crimson",
     "name": "Crimson Mary Jane heels",
-    "sha256": "6ea0c020a24da85e383edb53d5753db0fc126af30ba8247bf9b345f92a2e9638"
+    "sha256": "eaa8f9c5759b7b5aca06490737634543bbe1f8bd33a838fefa5f1e0560a8baf5"
    },
    {
     "id": "maryjane-heels-forest",
     "name": "Forest Mary Jane heels",
-    "sha256": "b95e6ff0fe035472ecad5760c392673ae0956c8ef8899c7a3eb26213e29f20c6"
+    "sha256": "f4caa65a8860e7a680e868838a24352c60040638dd141946921c45a317de684e"
    },
    {
     "id": "maryjane-heels-cream",
     "name": "Cream Mary Jane heels",
-    "sha256": "64e6a852cfae3fc887cb42cd9eef6c77d25d8d7f5572931825a87567c7bb936e"
+    "sha256": "56bd14768f70e2f1fa2d6e61956b102ef9f91669412542e295df2dcd0000c3d4"
    },
    {
     "id": "maryjane-heels-onyx",
     "name": "Onyx star Mary Jane heels",
-    "sha256": "6fc3d81f0c93d8da461f05c88fdbb26e47daa01172f9df6e0e92f3a4f152433a"
+    "sha256": "e0ba1cadb587e91f7508e9d33c652b56b397767fcaaa6e1cacf6cb0f09245fe7"
    },
    {
     "id": "chain-booties-violet",
     "name": "Violet chain booties",
-    "sha256": "f67742294a0d0709f26508be3739e205c503bc946d09bc95e32acc2bf9ddb6a2"
+    "sha256": "23fbffe2a7a6cb889f74e70624a4c99741fd91c7f6329db368014b5e9da69b96"
    },
    {
     "id": "chain-booties-black",
     "name": "Black chain booties",
-    "sha256": "be48f95eadb8e0b3cb49c6d448f3845002faf622ce502c0390cf61435c1a1166"
+    "sha256": "3a7365a93bf394e035c4a91302e6b6075cab9f280de52bbb0986c1d39ff9c001"
    },
    {
     "id": "chain-booties-crimson",
     "name": "Crimson chain booties",
-    "sha256": "7708c9c062e03bd866aa2eb277279eb696f9216ea8d2960fea286b2f1a29d4af"
+    "sha256": "f332e11a8588cdc8439c2490f94e09d9959abeb1c6531706e7ee7995ad8643ba"
    },
    {
     "id": "chain-booties-forest",
     "name": "Forest chain booties",
-    "sha256": "50740be749b1c9cc8b8cca162734301688e178e03046291e1aa0ddacb81a3880"
+    "sha256": "b295da9e2d3c26ec70fe8fae0f6178aabc2a3f859ba68ad94b1f41973ce02bb9"
    },
    {
     "id": "buckle-booties-cream",
     "name": "Cream buckle booties",
-    "sha256": "85c0bdbd44143a7959d5743b51a552d07682b3c7aca6c22490742c501b4beb60"
+    "sha256": "f732c6d8360b2f67ef09514d2d2651480046aed327e021c46b35287dea9d7dc5"
    },
    {
     "id": "laced-booties-black",
     "name": "Black laced booties",
-    "sha256": "6dd093fe61f4583d98ea400e305056186e84731d3f39b54af0db48c397526c62"
+    "sha256": "bbf69ad0bea3fa878ffc3fb80affa7fe5567f956f65f051e06be78f69f9b5551"
    },
    {
     "id": "heeled-knee-boots-violet",
     "name": "Violet heeled knee boots",
-    "sha256": "621fddef015d7e3df292d7e6cb40b3f4fbed51513ec94ca4c0977dd2d457ef94"
+    "sha256": "6a9a6e5f98ba637c630bcbaee2192e7e7d0e251c492a675f031cf02678f359c0"
    },
    {
     "id": "heeled-knee-boots-black",
     "name": "Black heeled knee boots",
-    "sha256": "c2597c4e55c850a4cc72cfef16c256d45047fbf7343bf5f9a3518fe00b839d39"
+    "sha256": "339be8473abf35d326ed5d52cda34a5b13951084a77f8ecf9b1dad09ca5d220d"
    },
    {
     "id": "heeled-knee-boots-crimson",
     "name": "Crimson heeled knee boots",
-    "sha256": "d19db8b4bfe0d77243c52aa6fb56190ecbccc5bd6e0c774c78af25706bfa4a63"
+    "sha256": "4284a3160e05db86c3f658de3542c51aa1d7fd1a3dd7182f42c1454e292718b6"
    },
    {
     "id": "heeled-knee-boots-forest",
     "name": "Forest heeled knee boots",
-    "sha256": "c98f69b6c4e37477bb4d5ffaf7044873bac28c46c554863cd12952d524adde0a"
+    "sha256": "66473c0b954ff49cf63e820aafd0ed233f3bcf3be14cf65440cc92fe8d304ad7"
    },
    {
     "id": "heeled-knee-boots-cream",
     "name": "Cream heeled knee boots",
-    "sha256": "7d08da98a9f3a508a320d07783b8706c8ffe4149911a20b30b5613302672c05c"
+    "sha256": "0520cf45636edf9210bfbd19c83386ddff309ab2a13ed3c0c7540339308b9a9a"
    },
    {
     "id": "laced-knee-boots-black",
     "name": "Black laced knee boots",
-    "sha256": "b177597d7e10fe5b0f097391046800edd554da421ff311a36e98ad1291f3f0ed"
+    "sha256": "e16eff3d4bdf7af8bfe40722e0447506d955efe40b7a245da4db0c9823a1ae77"
    },
    {
     "id": "star-loafers-black",
     "name": "Black star loafers",
-    "sha256": "40ea42047109215aa6c24c71148b7bb39faba80e8a1032cacfb0b9ad32dd8778"
+    "sha256": "3d647276566bdb5029ea325e484e99542c8f62572f8078d5276549d560c77b61"
    },
    {
     "id": "star-loafers-crimson",
     "name": "Crimson star loafers",
-    "sha256": "12f15a56e7e89fcbdafcb8b2084bb6080b873949f9de02b4ed87fae798f53aa1"
+    "sha256": "20f9a27b5ddbb7189db932f0d461370f9cf5479801a066509664e81dae2ab398"
    },
    {
     "id": "star-loafers-brown",
     "name": "Brown star loafers",
-    "sha256": "ebf1b689c59f7004c228afd92d5df0f4a00ed9fe56672c6f7f4d18f9d66bf3ec"
+    "sha256": "99d60ca14f3290c2c73d8d7d9fdf9c6d8eb4d654a5ceaf8d6263b9e2f38946ed"
    },
    {
     "id": "star-sneakers-cream",
     "name": "Cream star sneakers",
-    "sha256": "56bfbef6e7f0bbdd279e117c5ea632154494c8916acdb06696500fe23a2d20c2"
+    "sha256": "39679cf85bc4892c4b056aac2cb974e9985eddac8a4616db31bdd25c2871a8a3"
    },
    {
     "id": "star-sneakers-black",
     "name": "Black star sneakers",
-    "sha256": "272db95ed9b1d840dfc23c11cbae84d69bd1393bd7175daa79591bc02cbc4f2b"
+    "sha256": "2731d0a96f21c6f9c5b0598379ad3cf9fd0cb1fe626414e877a7e8b11f54f33c"
    },
    {
     "id": "star-sneakers-violet",
     "name": "Violet star sneakers",
-    "sha256": "13333bc8322461d4b5efe1b58d30e7b2598dfc810fe67cb593d1dfdae38a0f12"
+    "sha256": "e513b1131b49b01cfdd55818ea787be00804d667511d606e991e7184dccc2158"
    }
   ],
   "necklace": [
    {
     "id": "necklace-crescent",
     "name": "Crescent star necklace",
-    "sha256": "24ab53859d48819bf6adde84bc734b3758b2a4ccc495d781d3ec157f90112809"
+    "sha256": "023e54589088e33a51a9975164854268066b562f6ef00dc74175bbeb01a50a96"
    },
    {
     "id": "necklace-star-drop",
     "name": "Star drop chain",
-    "sha256": "959ad3ec7d83f338076d0e4a72a6632afbe934ac417581586a2be753d17de203"
+    "sha256": "8e75b16d72ac38d416e02bb91ff8bb52dece2916fe56f60bf4bc2e402ebc9f62"
    },
    {
     "id": "necklace-crystal-choker",
@@ -853,62 +853,74 @@
    {
     "id": "top-cream-jabot-blouse",
     "name": "Cream jabot blouse",
-    "sha256": "ac3b8f906e1e332eea18eb3198f051daaafe33c9217616aaff052a5c0fadfc8c"
+    "sha256": "ac3b8f906e1e332eea18eb3198f051daaafe33c9217616aaff052a5c0fadfc8c",
+    "cuff": true
    },
    {
     "id": "top-plum-off-shoulder-blouse",
     "name": "Plum off-shoulder blouse",
-    "sha256": "24b086205658bbdc9f08c7c8a1c6b440b7b6f3e04cb0c3a88caf2956bf83ea75"
+    "sha256": "24b086205658bbdc9f08c7c8a1c6b440b7b6f3e04cb0c3a88caf2956bf83ea75",
+    "cuff": true
    },
    {
     "id": "top-forest-collared-blouse",
     "name": "Forest collared blouse",
-    "sha256": "b90c7f48b78ac334f1111c26d53cee33611fca5e6445d8f315e54b2aae412fb9"
+    "sha256": "b90c7f48b78ac334f1111c26d53cee33611fca5e6445d8f315e54b2aae412fb9",
+    "cuff": true
    },
    {
     "id": "top-wine-keyhole-blouse",
     "name": "Wine keyhole blouse",
-    "sha256": "e9674338bfc49780e17cc6df5ae80eb87cec85f5f637e22bc3752e583eb7dcf9"
+    "sha256": "e9674338bfc49780e17cc6df5ae80eb87cec85f5f637e22bc3752e583eb7dcf9",
+    "cuff": true
    },
    {
     "id": "top-black-wrap-blouse",
     "name": "Black wrap blouse",
-    "sha256": "7ec6cd4aed179bdaf0f9b4c56e677d3c2b7e91f2a19aeb2744759998154bcc40"
+    "sha256": "7ec6cd4aed179bdaf0f9b4c56e677d3c2b7e91f2a19aeb2744759998154bcc40",
+    "cuff": true
    },
    {
     "id": "top-cream-bow-blouse",
     "name": "Cream bow blouse",
-    "sha256": "e489cdf2d1c6a6e5cc6bd6967b1bdcec7e6cfca235eea4db7aed9ac772a1d6d7"
+    "sha256": "e489cdf2d1c6a6e5cc6bd6967b1bdcec7e6cfca235eea4db7aed9ac772a1d6d7",
+    "cuff": true
    },
    {
     "id": "top-cream-ruffle-collar-blouse",
     "name": "Cream ruffle-collar blouse",
-    "sha256": "445c66cb57d1f83eba8c72127a24cea9300dd07c11656e9d8c344d5243f09130"
+    "sha256": "445c66cb57d1f83eba8c72127a24cea9300dd07c11656e9d8c344d5243f09130",
+    "cuff": true
    },
    {
     "id": "top-forest-cable-sweater",
     "name": "Forest cable sweater",
-    "sha256": "aff666e6683e8e4bda6035fe0ccf2ea471290eef57481dafbcdb65e56f1d8003"
+    "sha256": "aff666e6683e8e4bda6035fe0ccf2ea471290eef57481dafbcdb65e56f1d8003",
+    "cuff": true
    },
    {
     "id": "top-wine-collared-shirt",
     "name": "Wine collared shirt",
-    "sha256": "ace99560c77a91c65215fe48f2a30c916bc7b7d855ba8f05953751454f2b9f9b"
+    "sha256": "ace99560c77a91c65215fe48f2a30c916bc7b7d855ba8f05953751454f2b9f9b",
+    "cuff": true
    },
    {
     "id": "top-cream-embroidered-blouse",
     "name": "Cream embroidered blouse",
-    "sha256": "5a8eb9e22a265258934134b1b68704c375c6dff3e83a8a25c8a736ce31de56fa"
+    "sha256": "5a8eb9e22a265258934134b1b68704c375c6dff3e83a8a25c8a736ce31de56fa",
+    "cuff": true
    },
    {
     "id": "top-navy-vest-over-blouse",
     "name": "Navy vest-over-blouse",
-    "sha256": "3fb852ad2510faa3d9cce24d2631fc48960d4f6ebf111aaab54530f996ece7b2"
+    "sha256": "3fb852ad2510faa3d9cce24d2631fc48960d4f6ebf111aaab54530f996ece7b2",
+    "cuff": true
    },
    {
     "id": "top-black-ribbed-turtleneck",
     "name": "Black ribbed turtleneck",
-    "sha256": "452f8d424a082d22fb39872203e4d4e2e276fdef61b79fdd897ac41db5b00d8a"
+    "sha256": "452f8d424a082d22fb39872203e4d4e2e276fdef61b79fdd897ac41db5b00d8a",
+    "cuff": true
    },
    {
     "id": "vest-navy-double-breasted",
@@ -923,22 +935,26 @@
    {
     "id": "hoodie-black-zip",
     "name": "Black zip hoodie",
-    "sha256": "c1f37facaffa50f10341b309081a8b6cd1cd0b39f709d013aab23f50edf796fe"
+    "sha256": "c1f37facaffa50f10341b309081a8b6cd1cd0b39f709d013aab23f50edf796fe",
+    "cuff": true
    },
    {
     "id": "hoodie-plum-cropped",
     "name": "Plum cropped hoodie",
-    "sha256": "b381e8a89b15f2420100c9c6c0f497f482bba1d4b78214f0bb702d5cc2c4f60e"
+    "sha256": "b381e8a89b15f2420100c9c6c0f497f482bba1d4b78214f0bb702d5cc2c4f60e",
+    "cuff": true
    },
    {
     "id": "hoodie-forest-laced",
     "name": "Forest laced hoodie",
-    "sha256": "25c2b2dee10ab393e2d688ec8de2fae88e61d8c48bb945c19e657c3f0a4b24aa"
+    "sha256": "25c2b2dee10ab393e2d688ec8de2fae88e61d8c48bb945c19e657c3f0a4b24aa",
+    "cuff": true
    },
    {
     "id": "hoodie-cream-knit",
     "name": "Cream knit hoodie",
-    "sha256": "aa3c1337e63918bd778bc9e5624dd953cca4819fe01bddf6a88be380b5c8a08f"
+    "sha256": "aa3c1337e63918bd778bc9e5624dd953cca4819fe01bddf6a88be380b5c8a08f",
+    "cuff": true
    },
    {
     "id": "hoodie-wine-belted",
@@ -948,14 +964,16 @@
    {
     "id": "hoodie-navy-celestial",
     "name": "Navy celestial hoodie",
-    "sha256": "6363d7c17239b5f9e1c2e546d39ddd5c13ceeba83878e8db5e50afe5edcd3fd4"
+    "sha256": "6363d7c17239b5f9e1c2e546d39ddd5c13ceeba83878e8db5e50afe5edcd3fd4",
+    "cuff": true
    }
   ],
   "dress": [
    {
     "id": "dress-burgundy-layered",
     "name": "Burgundy ruffled gown",
-    "sha256": "844aad153013615967a20d7f8ec5afffb04ede206f37ed2a9e539a3e475a9414"
+    "sha256": "844aad153013615967a20d7f8ec5afffb04ede206f37ed2a9e539a3e475a9414",
+    "cuff": true
    },
    {
     "id": "dress-ivory-ballroom",
@@ -970,7 +988,8 @@
    {
     "id": "dress-forest-pinafore-gown",
     "name": "Forest pinafore gown",
-    "sha256": "ec150ef03a62708dcd5c5f0d089bf17f34b8c595b4c1d7b197a2353abb557a1a"
+    "sha256": "ec150ef03a62708dcd5c5f0d089bf17f34b8c595b4c1d7b197a2353abb557a1a",
+    "cuff": true
    },
    {
     "id": "dress-wine-off-shoulder-gown",
@@ -980,62 +999,74 @@
    {
     "id": "dress-black-collared-gown",
     "name": "Black collared gown",
-    "sha256": "871652886e18b5884343469602786c290dea6c3ff5af11d2325887a8b26bce07"
+    "sha256": "871652886e18b5884343469602786c290dea6c3ff5af11d2325887a8b26bce07",
+    "cuff": true
    },
    {
     "id": "dress-ivory-belted-gown",
     "name": "Ivory belted gown",
-    "sha256": "5bc2a00d56a54b7bb8ff059db1c1e07640aa9c8f47f013d7937be64e01504293"
+    "sha256": "5bc2a00d56a54b7bb8ff059db1c1e07640aa9c8f47f013d7937be64e01504293",
+    "cuff": true
    },
    {
     "id": "dress-wine-ruffle-collar",
     "name": "Wine ruffle-collar dress",
-    "sha256": "5fff1a39ad6b53fcbed285fff998eb09f2c0cba9e03e49c360f1344164ccff18"
+    "sha256": "5fff1a39ad6b53fcbed285fff998eb09f2c0cba9e03e49c360f1344164ccff18",
+    "cuff": true
    },
    {
     "id": "dress-forest-pinafore",
     "name": "Forest pinafore dress",
-    "sha256": "d922ea1bd958a862ed267749dbafc9030b64f743427626563b279c1fcf1e3da5"
+    "sha256": "d922ea1bd958a862ed267749dbafc9030b64f743427626563b279c1fcf1e3da5",
+    "cuff": true
    },
    {
     "id": "dress-navy-jabot",
     "name": "Navy jabot dress",
-    "sha256": "ebac0b4a5382628ddfe61258eb50a8d6247145a40c10751ece987935fe588dd0"
+    "sha256": "ebac0b4a5382628ddfe61258eb50a8d6247145a40c10751ece987935fe588dd0",
+    "cuff": true
    },
    {
     "id": "dress-cream-cable-sweater",
     "name": "Cream cable sweater dress",
-    "sha256": "f15e625e00c540a7454b2da8c6065149efa2cd94f6931e3a6aa666f0f0fbc4a5"
+    "sha256": "f15e625e00c540a7454b2da8c6065149efa2cd94f6931e3a6aa666f0f0fbc4a5",
+    "cuff": true
    },
    {
     "id": "dress-wine-caped",
     "name": "Wine caped dress",
-    "sha256": "270226e667108dc1c47919e3eef6a38c3b43ebbd6a223ce03a6c416525894487"
+    "sha256": "270226e667108dc1c47919e3eef6a38c3b43ebbd6a223ce03a6c416525894487",
+    "cuff": true
    },
    {
     "id": "ballgown-plum-celestial",
     "name": "Plum celestial ballgown",
-    "sha256": "e0e635ecb6ab8b99812ed3d7ef8f24a544a3fa3d7ffdf9c31193a3a97dc536fd"
+    "sha256": "e0e635ecb6ab8b99812ed3d7ef8f24a544a3fa3d7ffdf9c31193a3a97dc536fd",
+    "cuff": true
    },
    {
     "id": "ballgown-forest-embroidered",
     "name": "Forest embroidered ballgown",
-    "sha256": "d178d79a2019b9f7e1767cdc47a6e4a6db656621a6e941112886564f14c2c8f2"
+    "sha256": "d178d79a2019b9f7e1767cdc47a6e4a6db656621a6e941112886564f14c2c8f2",
+    "cuff": true
    },
    {
     "id": "ballgown-wine-ruffled",
     "name": "Wine ruffled ballgown",
-    "sha256": "856b5cc0840467327e3a6e6b21ca5dce081cd0fa2ab4996713690c01e1b07318"
+    "sha256": "856b5cc0840467327e3a6e6b21ca5dce081cd0fa2ab4996713690c01e1b07318",
+    "cuff": true
    },
    {
     "id": "ballgown-ivory-moon",
     "name": "Ivory moon ballgown",
-    "sha256": "a169632d553cde1369d82b240bfb3d0660fd39fbd5530138e8515d0782eac68f"
+    "sha256": "a169632d553cde1369d82b240bfb3d0660fd39fbd5530138e8515d0782eac68f",
+    "cuff": true
    },
    {
     "id": "ballgown-black-gold",
     "name": "Black gold ballgown",
-    "sha256": "1f1b5807890c0eccecce9df2b45098b9f07b8bb4d061273fe3991a75ae02b22a"
+    "sha256": "1f1b5807890c0eccecce9df2b45098b9f07b8bb4d061273fe3991a75ae02b22a",
+    "cuff": true
    }
   ],
   "outerwear": [

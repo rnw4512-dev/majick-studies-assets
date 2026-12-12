@@ -36,3 +36,5 @@ python3 -I /tmp/rs/shoes3.py
 python3 -I /tmp/rs/legfix.py
 python3 -I /tmp/rs/makeup.py
 python3 -I /tmp/rs/hands.py
+python3 -I /tmp/rs/cufflayer.py
+python3 -I /tmp/rs/shoes4.py

@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 APP='/home/claude/rnw4512-dev/majick-studies-assets/app/'; P=APP+'public/assets/avatar/'
 YY,XX=np.mgrid[0:920,0:420]
-zone=((XX<141)|(XX>281)).astype(float)*np.clip((YY-430.5)/3.0,0,1)*(YY<520)
+zone=((XX<141)|(XX>281)).astype(float)*np.clip((YY-415.5)/3.0,0,1)*(YY<520)
 for t in ['tone1-fair','tone2-light','tone3-medium','tone4-tan','tone5-deep']:
     A=np.array(Image.open(P+'skin/'+t+'.webp').convert('RGBA')).astype(float)
     A[...,3]*=zone
