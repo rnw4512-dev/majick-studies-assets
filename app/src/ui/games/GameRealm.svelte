@@ -10,6 +10,7 @@
  import GameCard from './GameCard.svelte'
  import ConstellationBoard from './ConstellationBoard.svelte'
  import DecisionWorkshop from './DecisionWorkshop.svelte'
+ import {nextWorkshop} from '../../core/games/workshop-mastery'
  import {builtInCourses} from '../../core/games/builtin-courses'
  import MatchingWorkshop from './MatchingWorkshop.svelte'
  import TileWorkshop from './TileWorkshop.svelte'
@@ -17,6 +18,7 @@
  let {workspace,store,onWorkspace,onCorrect}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
  let courseId=$state('D669')
  let course=$derived(builtInCourses.get(courseId)!)
+ let recommendation=$derived(nextWorkshop(course,workspace.state.progress))
  let workshop=$state<'forge'|'pattern'|'pillars'|'rope'|'diagnosis'|'council'|null>(null)
  let selected=$state<RealmId>(),oracle=$state(false),busy=$state(false),issue=$state(''),serial=$state(0)
  let games=$derived(gamesFrom(workspace.state))
@@ -45,6 +47,7 @@
   <button class="portal" onclick={()=>selected=undefined}>Save and return to Game Realm</button>
  {:else}
   <header class="realm-intro"><h2>Choose your trial</h2><label>Interactive activity course <select bind:value={courseId}>{#each [...builtInCourses.values()] as pack}<option value={pack.id}>{pack.id} · {pack.title}</option>{/each}</select></label><p>Guardian-powered practice · {Object.keys(games.mending).length} items awaiting mending</p></header>
+  {#if recommendation}<article class="art-panel"><h3>Recommended guided quest</h3><p>{recommendation.title} · {recommendation.missed?recommendation.missed+' activities to repair':recommendation.unseen+' unseen activities'}</p><button class="portal" onclick={()=>workshop=recommendation!.id}>Start recommended game</button></article>{/if}
   <div class="realm-grid">{#each realmGames as g}<article class="art-panel"><GameBanner game={g.id} label={g.title} thumbnail/><h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3><p>{g.description}</p><p><img class="reward-icon" src={icon(rewardIcons.seal)} alt=""/> {workspace.state.rewards.receipts['game:seal:'+g.id]?'✓ Realm Seal earned':'Realm Seal available'} · {games.bests[g.id]?.score??0}% best</p><button class="portal" disabled={busy} onclick={()=>open(g.id,!games.rounds[g.id]||!!games.rounds[g.id]?.complete)}>{games.rounds[g.id]&&!games.rounds[g.id].complete?'Resume':'Play'} {g.title}</button></article>{/each}</div>
   <div class="realm-grid"><article class="art-panel"><h3>✧ The Alchemist's Forge</h3><p>Build meaningful words with movable runes.</p><button class="portal" onclick={()=>workshop='forge'}>Play Forge</button></article><article class="art-panel"><h3>✦ The Pattern Sanctum</h3><p>Arrange syllables and examine decoding patterns.</p><button class="portal" onclick={()=>workshop='pattern'}>Play Pattern Sanctum</button></article></div>
   <div class="realm-grid"><article class="art-panel"><h3>✧ The Pillars Chamber</h3><p>Sort classroom activities into literacy pillars.</p><button class="portal" onclick={()=>workshop='pillars'}>Play Pillars Chamber</button></article><article class="art-panel"><h3>✦ The Knowledge Weaver</h3><p>Connect classroom skills to Reading Rope strands.</p><button class="portal" onclick={()=>workshop='rope'}>Play Knowledge Weaver</button></article></div>

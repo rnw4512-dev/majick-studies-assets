@@ -4,9 +4,13 @@
  import {readiness,targetedBank,assessmentHistory,missedTopics} from '../../core/d669-observatory'
  import {studyFrom,updateStudy,startStudy,selectLesson,mistakeBank} from '../../core/d669-study'
  import {wholeCourseTest} from '../../core/d669-content'
+ import {builtInCourses} from '../../core/games/builtin-courses'
+ import {workshopMastery,nextWorkshop} from '../../core/games/workshop-mastery'
  import PortalArrow from '../PortalArrow.svelte'
  import './d669.css'
  let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
+ let gameReport=$derived(workshopMastery(builtInCourses.get('D669')!,workspace.state.progress))
+ let gameNext=$derived(nextWorkshop(builtInCourses.get('D669')!,workspace.state.progress))
  let study=$derived(studyFrom(workspace.state.progress))
  let report=$derived(readiness(study))
  let history=$derived(assessmentHistory(study))
@@ -54,6 +58,7 @@
    </article>
   {/each}</div>
  </div>
+ <div class="d669-glass"><h3>Interactive game practice</h3><p>Guided game results are separate from independent OA mastery. Recommendations prioritize missed activities, then unseen content.</p>{#if gameNext}<p><strong>Recommended game:</strong> {gameNext.title} — {gameNext.missed?gameNext.missed+" activities to repair":gameNext.unseen+" unseen activities"}.</p>{:else}<p>All current workshop activities have a correct latest result.</p>{/if}<div class="d669-grid">{#each gameReport as g}<article class="section-card"><h4>{g.title}</h4><p>{g.correct}/{g.attempted} latest guided correct · {g.missed} to repair · {g.unseen} unseen</p><progress aria-label={g.title+" practice coverage"} max={Math.max(1,g.total)} value={g.attempted}></progress><p>{g.accuracy===null?"Not yet practiced":g.accuracy+"% guided accuracy"}</p></article>{/each}</div><a class="portal" href="#/games">Open Game Realm <PortalArrow/></a></div>
  <div class="d669-glass"><h3>Story adventure</h3><p>Restore nine pages per chapter in guided course practice.</p><a class="portal" href="#/study/story">Enter the Whispering Library <PortalArrow/></a></div>
  <div class="d669-glass"><h3>Oracle Lens investigations</h3><p>Rehearse classroom decisions in a guided investigation without overwriting your saved test.</p><a class="portal" href="#/games">Enter Oracle Lens <PortalArrow/></a></div>
  <div class="d669-glass"><h3>Whole-course assessment history</h3>
