@@ -1,4 +1,5 @@
 <script lang="ts">
+ import WorkshopCompanion from './WorkshopCompanion.svelte'
  import {gradeDecision,adaptiveDecisions,type Decision} from '../../core/games/decision-engine'
  import type {Workspace} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
@@ -12,7 +13,7 @@
  async function submit(){if(!q||!ready||busy||checked||!q.options.includes(choice))return;busy=true;issue='';const entry={id:q.id,correct};try{onWorkspace(await store.update(workspace.localRevision,s=>{const old=s.progress.manipulativePracticeV1;s.progress.manipulativePracticeV1=[...(Array.isArray(old)?old:[]),entry].slice(-2000)}));checked=true;if(correct){score++;onCorrect(panel)}}catch{issue='Save failed; previous checkpoint protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
  function next(){cursor++;choice='';opened=[];checked=false;issue=''}
 </script>
-<article class="decision" bind:this={panel}><h3>{title}</h3>
+<article class="decision" bind:this={panel}><h3>{title}</h3><WorkshopCompanion {workspace} result={checked?correct:null}/>
 {#if q}<p>{q.course} · Case {cursor+1}/{ordered.length} · Guided practice</p><h4>{q.prompt}</h4>
 {#if q.evidence?.length}<p>Open each evidence scroll before deciding.</p><div class="scrolls">{#each q.evidence as e,i}<button class="portal" aria-expanded={opened.includes(i)} disabled={opened.includes(i)||busy} onclick={()=>opened=[...opened,i]}>{opened.includes(i)?e:'✧ Reveal evidence '+(i+1)}</button>{/each}</div>{/if}
 <div class="options">{#each q.options as option}<button class="portal" aria-pressed={choice===option} disabled={!ready||checked||busy} onclick={()=>choice=option}>{option}{#if checked&&option===q.answer} ✓{/if}</button>{/each}</div>
