@@ -1,7 +1,7 @@
 set -e
 cd /home/claude/rnw4512-dev/majick-studies-assets/app
 git checkout -q 12ddff2 -- public/assets/avatar src/core/avatar-catalog.json
-python3 -I /tmp/rs/prefit.py; rm -rf /tmp/rs/out; python3 -I /tmp/rs/apply.py; python3 -I /tmp/rs/final.py | tail -1
+python3 -I /tmp/rs/prefit.py; rm -rf /tmp/rs/out; python3 -I /tmp/rs/apply.py; python3 -I /tmp/rs/final.py | tail -1; python3 -I /tmp/rs/coat_open.py | tail -1
 python3 -I - <<'PY'
 import sys,json; sys.argv=['x']
 src=open('/tmp/fix4/fix.py').read(); exec(src.split("cat=json.load")[0])
@@ -34,3 +34,4 @@ o.save('/tmp/rs/dash.png')"
 python3 -I /tmp/rs/lips.py
 python3 -I /tmp/rs/shoes3.py
 python3 -I /tmp/rs/legfix.py
+python3 -I /tmp/rs/makeup.py
