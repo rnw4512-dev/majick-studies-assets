@@ -38,6 +38,7 @@ export type D669Question = {
   answer: string
   correctIndex?: number
   keyClue?: string
+  distractorRationales?: string[]
   why: string
 }
 

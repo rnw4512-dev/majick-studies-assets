@@ -1,5 +1,7 @@
 # Current handoff — 2026-12-12 (PR #385, draft)
 
+- CI for 0917d53 passed both foundation (48991674378) and Guardian art (48991674436). Added 20 original Section 2 scenario items to wgu-format-practice.json, using verified topic IDs and stable new d669-oa-exp-s2-* IDs. Covers Five Pillars, Reading Rope, phonics patterns, morphology, vocabulary, fluency and comprehension. Includes why, keyClue and per-choice distractorRationales (optional type added; existing UI does not yet display these rationales). Existing 100 challenge items unchanged; challenge count now 120, combined raw bank 374 IDs. Structural checks performed during authoring; exact commit CI and independent content review still pending. Check existing tests for fixed 100-item assumptions. No deployment.
+
 - Owner requests course-independent interactive learning, 500 original reviewed D669 questions in total (preserve existing bank), adaptive remediation, visual manipulation and AI-assisted activities, professional OA vernacular, and a maintained Claude handoff.
 - Branch review/weighted-oa-course-engine, base main 12ddff26aa2a91900116eb1f62ebcf210afe190f. Do not deploy without green CI and Claude review. Do not touch MTSS, wardrobe, Guardians, saved progress or reward receipts.
 - Initial commit 999761e implements normalized largest-remainder weights 19/33/14/14/19 => 10/17/7/7/9 for 50, reusable assessment-blueprint.ts and default 100-minute D669 timer. Existing saved session IDs and grading unchanged.
