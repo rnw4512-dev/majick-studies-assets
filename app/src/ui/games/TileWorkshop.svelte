@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {untrack} from 'svelte'
  import {tileCheckpoint,saveRound} from '../../core/games/workshop-checkpoints'
  import {recordWorkshop,type WorkshopReward} from '../../core/games/workshop-rewards'
  import WorkshopRewards from './WorkshopRewards.svelte'
@@ -10,8 +11,9 @@
  let {workspace,store,onWorkspace,onCorrect,activities,title}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void;activities:Activity[];title:string}=$props()
  type History={id:string;correct:boolean}
  function history(w:Workspace):History[]{const v=w.state.progress.manipulativePracticeV1;return Array.isArray(v)?v.filter((x):x is {id:string;correct:boolean}=>!!x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.id==='string'&&typeof x.correct==='boolean'):[]}
- const key='tile:'+activities[0]?.id
- const initial=tileCheckpoint(workspace.state,key,activities,prioritizeActivities(activities,history(workspace)))
+ const key=untrack(()=> 'tile:'+activities[0]?.id)
+ // Restore once per mounted workshop; subsequent saves must not reset an active round.
+ const initial=untrack(()=> tileCheckpoint(workspace.state,key,activities,prioritizeActivities(activities,history(workspace))))
  let independent=$state(initial.independent),ordered=$state<Activity[]>(initial.ordered)
  let cursor=$state(initial.cursor),placed=$state<string[]>(initial.placed),checked=$state(initial.checked),busy=$state(false),issue=$state(''),dragged=$state(''),panel=$state<HTMLElement>()
  let a=$derived(ordered[cursor])
