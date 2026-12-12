@@ -3076,7 +3076,7 @@
       ],
       "answer": "Setting",
       "correctIndex": 2,
-      "why": "Setting identifies time and place.",
+      "why": "Setting identifies the time and place of the story; the remote village and severe winter establish both.",
       "keyClue": "where and when"
     },
     {
@@ -3098,7 +3098,7 @@
       ],
       "answer": "Index",
       "correctIndex": 3,
-      "why": "An index lists topics and relevant page numbers.",
+      "why": "An index lists topics alphabetically and identifies the pages where each topic is discussed.",
       "keyClue": "every page discussing a topic"
     },
     {
@@ -3120,7 +3120,7 @@
       ],
       "answer": "Diagram",
       "correctIndex": 0,
-      "why": "A diagram represents parts or processes visually.",
+      "why": "A diagram visually represents parts or processes; arrows help the reader follow the sequence of movement.",
       "keyClue": "arrows showing a process"
     },
     {
@@ -3142,7 +3142,7 @@
       ],
       "answer": "Simile",
       "correctIndex": 1,
-      "why": "A simile explicitly compares using like or as.",
+      "why": "A simile compares two things explicitly using like or as; here the classroom is compared to a beehive.",
       "keyClue": "comparison using like"
     },
     {
@@ -3164,7 +3164,7 @@
       ],
       "answer": "Alliteration",
       "correctIndex": 2,
-      "why": "Alliteration repeats initial consonant sounds in nearby words.",
+      "why": "Alliteration repeats initial consonant sounds in nearby words, as in bright, birds, balanced and branches.",
       "keyClue": "initial consonant sounds"
     },
     {
@@ -3186,7 +3186,7 @@
       ],
       "answer": "Meter",
       "correctIndex": 3,
-      "why": "Meter is a regular pattern of stressed and unstressed syllables.",
+      "why": "Meter is the recurring pattern of stressed and unstressed syllables, not simply the overall rhythm.",
       "keyClue": "recurring stress pattern"
     },
     {

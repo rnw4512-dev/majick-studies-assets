@@ -1,5 +1,7 @@
 # Current handoff — 2026-12-12 (PR #385, draft)
 
+- CI for 084eac6 passed both checks. 812eacd foundation failed solely on minimum explanation length (246/247 tests passed); expanded six genre explanations without changing IDs, answer text or correctness. Validated all challenge explanations >=40 chars. New CI pending. No deployment.
+
 - Added 32 original D669 practice questions across Sections 1, 3, 4 and 5 (8 each), mapped to inspected course topic IDs. Raw combined bank now 406 (254 extracted + 152 original). Includes key clues and correct-answer explanations, but not per-distractor rationales for this batch. Global option-length checks passed during authoring; exact revision CI/content review pending. No production deployment.
 
 - Added course-activities.ts typed course registry, builtin-courses.ts D669 adapter, Game Realm course selector and registry-based dispatch for six workshop entries. Generic components no longer receive direct D669 imports in Game Realm; legacy games and Exam Day still D669-specific. Fixed Scholar Trial link from invalid #/study/exam to verified #/trials. Synthetic math pack verifies course-neutral registry, duplicate/mismatched course rejection. Only D669 content is currently registered; AI/import/persistent active-course selection remain pending. CI 49003043096 still running at inspection; art check green. No deployment.
