@@ -56,3 +56,14 @@ it('practice-test report shows the bonus in the session totals',()=>{
  let xp=-1; updateStudy(s,d=>{xp=d.session?.report?.rewards.xp??-1})
  expect(xp).toBe(100+20)
 })
+import {claimMakeGood,canClaimMakeGood} from '../src/core/repeat-study-rewards'
+it('the apology gift adds 3 chests and 5 egg fragments exactly once',()=>{
+ const s=newWorkspace('scholar',new Date(NOON).toISOString()).state
+ s.rewards.chests=2;s.rewards.fragments=4
+ expect(canClaimMakeGood(s)).toBe(true)
+ expect(claimMakeGood(s)).toBe(true)
+ expect(s.rewards.chests).toBe(5);expect(s.rewards.fragments).toBe(9)
+ expect(claimMakeGood(s)).toBe(false)
+ expect(s.rewards.chests).toBe(5);expect(s.rewards.fragments).toBe(9)
+ expect(canClaimMakeGood(s)).toBe(false)
+})

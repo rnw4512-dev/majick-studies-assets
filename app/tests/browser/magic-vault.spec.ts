@@ -56,3 +56,17 @@ for(const width of [390,1366])test.describe('Magic Vault '+width,()=>{
   const after=await read(page);expect(after.localRevision).toBe(before.localRevision);expect(after.state).toEqual(before.state)
  })
 })
+for(const width of [390,1366])test('apology gift adds 3 chests and 5 fragments once '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});await page.goto('/#/trials');await expect(page.getByRole('region',{name:'D669 Exam Day'})).toBeVisible()
+ const w=fixture(10,1);w.state.rewards.fragments=2
+ await seed(page,w);await atelierTab(page,'Magic Vault')
+ const gift=page.getByRole('region',{name:'Apology gift'})
+ await gift.getByRole('button',{name:'Collect gift ✦'}).click()
+ await expect(page.getByRole('status')).toContainText('3 treasure chests and 5 egg fragments added')
+ await expect(gift).toHaveCount(0)
+ let saved=await read(page);expect(saved.state.rewards.chests).toBe(4);expect(saved.state.rewards.fragments).toBe(7)
+ await atelierTab(page,'Magic Vault')
+ await expect(page.getByRole('region',{name:'Apology gift'})).toHaveCount(0)
+ saved=await read(page);expect(saved.state.rewards.chests).toBe(4)
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+})

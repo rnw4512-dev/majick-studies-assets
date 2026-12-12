@@ -5,6 +5,7 @@
  import {INGREDIENTS,ingredientById,readVault,have,potionCount} from '../../core/alchemy'
  import {icon,rewardIcons} from '../games/game-art'
  import BottleSvg from './BottleSvg.svelte'
+ import {canClaimMakeGood,claimMakeGood,MAKE_GOOD} from '../../core/repeat-study-rewards'
  let {workspace,store,onWorkspace}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void}=$props()
  const base=import.meta.env.BASE_URL,art=(p:string)=>base+p
  const uid=()=>(crypto.randomUUID?.()??String(Date.now())+Math.random().toString(16).slice(2))
@@ -65,6 +66,7 @@
  </header>
  {#if issue}<p role="alert" class="v-alert">{issue}</p>{/if}
  {#if notice}<p role="status" class="v-notice">{notice}</p>{/if}
+ {#if canClaimMakeGood(workspace.state)}<div class="v-gift" role="region" aria-label="Apology gift"><p><b>A gift from the Collegium.</b> Some assessment bonuses were not paid before a fix. Here are {MAKE_GOOD.chests} treasure chests and {MAKE_GOOD.fragments} egg fragments.</p><button class="portal" disabled={busy} onclick={async()=>{if(await change(s=>{if(!claimMakeGood(s))throw Error('This gift was already collected.')}))notice=MAKE_GOOD.chests+' treasure chests and '+MAKE_GOOD.fragments+' egg fragments added.'}}>Collect gift ✦</button></div>{/if}
  <div class="v-tabs" role="tablist" aria-label="Vault shelves">{#each tabs as [id,label]}<button role="tab" aria-selected={tab===id} class:active={tab===id} onclick={()=>{tab=id;confirming=null}}>{label}{#if id==='chests'&&chests} <b class="pip">{chests}</b>{/if}</button>{/each}</div>
 
  {#if tab==='accessory'||tab==='furniture'||tab==='decor'}
@@ -136,7 +138,7 @@
 .earn{margin:0;font-size:.8rem;color:#d9c3f5;display:flex;flex-wrap:wrap;gap:.25rem .6rem}.earn span{white-space:nowrap}
 .daily{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.82rem}.daily b{color:#ffe1a2}.dots{display:inline-flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:1px solid #d4b576;background:#21162f}.dots i.lit{background:radial-gradient(circle,#fff3c4,#ffd36b);box-shadow:0 0 6px #ffd36b}
 .luck{margin:0;font-size:.8rem;color:#c9f7cf;display:flex;flex-wrap:wrap;gap:.2rem .7rem}.lucky{color:#9fe3b0}
-.v-alert{color:#ffb3b3}.v-notice{color:#c9f7cf}
+.v-gift{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0;padding:12px 14px;border:1px solid #d8b47d;border-radius:12px;background:#2a1b35}.v-gift p{margin:0;color:#f6e7c8}.v-alert{color:#ffb3b3}.v-notice{color:#c9f7cf}
 .v-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0 .5rem}
 .v-tabs button{min-height:40px;padding:.3rem .8rem;border-radius:999px;border:1px solid #6e5590;background:#2a1d3d;color:#f5e7d2;cursor:pointer;font:inherit;font-size:.85rem}
 .v-tabs button.active{border-color:#f2cf7e;color:#ffe1a2;background:#3a2654}.pip{background:#f2cf7e;color:#2a1a3a;border-radius:8px;padding:0 .3rem;font-size:.75rem}

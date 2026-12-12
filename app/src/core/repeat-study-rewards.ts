@@ -28,3 +28,15 @@ export function awardAssessmentBonus(s:WorkspaceState,total:number,correct:numbe
  if(studyRewardDay(s,now).fragments<DAILY_FRAGMENT_CAP)awardStudyFragment(s,'assessment:daily-bonus',now)
  return true
 }
+// One-time owner gift (2026-12-12) for assessment bonuses that were skipped before the
+// fix above. Receipt-guarded, so it can be claimed exactly once per workspace.
+export const MAKE_GOOD_RECEIPT='gift:assessment-bonus-make-good:v1'
+export const MAKE_GOOD={chests:3,fragments:5} as const
+export const canClaimMakeGood=(s:WorkspaceState)=>!s.rewards.receipts[MAKE_GOOD_RECEIPT]
+export function claimMakeGood(s:WorkspaceState){
+ if(!canClaimMakeGood(s))return false
+ s.rewards.receipts[MAKE_GOOD_RECEIPT]=true
+ s.rewards.chests+=MAKE_GOOD.chests
+ s.rewards.fragments+=MAKE_GOOD.fragments
+ return true
+}
