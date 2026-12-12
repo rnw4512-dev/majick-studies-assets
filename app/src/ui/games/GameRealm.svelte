@@ -32,6 +32,14 @@
   catch(e){const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest);issue=e instanceof Error?e.message:'Save failed.'}
   finally{busy=false}
  }
+ export function back() {
+  if (busy) return true
+  if (workshop) workshop = null
+  else if (selected) selected = undefined
+  else if (oracle) oracle = false
+  else return false
+  return true
+ }
 </script>
 <section class="realm-room" aria-label="Game Realm activities">
  {#if issue}<p role="alert">{issue}</p>{/if}
