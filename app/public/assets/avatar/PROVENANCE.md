@@ -121,6 +121,12 @@ pass as before (round2_finish.py): stray thin strokes removed, underarm and oute
 `Aetheria_Consolidated_Repair (1).zip` (SHA256 7924a1f3479047a0d96aa15f5e167e7ad311aa358aa58ef25ee208fb3767e19d) was reviewed and not used: its jackets and cardigan are cut in
 half, its hoodies restore the dark neck band, and its blouses and eyes match what is already live.
 
+**Robes worn, Dec 12 (owner: "her arms and legs should be inside of them")** (robes_worn.py). Where a robe, coat or
+cloak left her arm bare above the wrist, the fabric is continued over it in the garment's own local colour and
+shading (a smooth blend, no new pattern), so her arms sit inside and only her hands show. Each coat also has an
+`-under` mask (outerwear/*-under.webp): with a coat on, the top or dress beneath only shows inside the coat or away
+from her arms, so blouse sleeves no longer poke out beside the coat.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):

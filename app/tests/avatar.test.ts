@@ -33,6 +33,12 @@ describe('Scholar avatar',()=>{
   for(const i of AVATAR_ITEMS.eyes)expect(existsSync(`public/assets/avatar/eyes/${i.id}.webp`)).toBe(true)
   const s=fresh();saveAvatarLook(s,{...DEFAULT_LOOK,eyes:'eyes-violet'});expect(avatarLook(s).eyes).toBe('eyes-violet')
  })
+ it('under a coat the top, dress and bare-skin layers are masked to the coat; nothing else is',()=>{
+  const l=avatarLayers({...DEFAULT_LOOK,top:'top-cream-bow-blouse',outerwear:'robe-forest-embroidered'})
+  expect(l.filter(x=>x.mask).map(x=>x.cat).sort()).toEqual(['skin','top']);expect(l.find(x=>x.cat==='top')!.mask).toBe('robe-forest-embroidered-under')
+  expect(avatarLayers({...DEFAULT_LOOK,top:'top-cream-bow-blouse'}).some(x=>x.mask)).toBe(false)
+  for(const i of AVATAR_ITEMS.outerwear)expect(existsSync(`public/assets/avatar/outerwear/${i.id}-under.webp`)).toBe(true)
+ })
  it('one-piece hairstyles draw only their front piece',()=>{
   const l=avatarLayers({...DEFAULT_LOOK,hair:'braided-crown'});expect(l.filter(x=>x.cat==='hair').map(x=>x.file)).toEqual(['braided-crown-front'])
  })
