@@ -133,6 +133,12 @@ accents/; 90 overlays) — ChatGPT's `Aetheria_Makeup_Face_Registered_Repair.zip
 all five skin tones (eyes land on her irises, lips on her mouth). Its 8 iris colours are not used: the live eye
 colours (iris.py) already match them.
 
+**Close-look pass, Dec 12 (owner: "look close at all the clothes"; "the last hair is not correct")** (close_look.py).
+Thin horizontal cuts left in the fabric by earlier registration (1–4 px gaps with fabric above and below) are closed
+in every top, dress and coat by blending the rows either side; tops and dresses with sleeves have the fabric continued
+over any bare arm above the wrist, like the robes; the under-coat masks keep only her neck above a coat collar. The
+braided crown is scaled 1.1× about her head and raised 16 px so its face opening frames her face.
+
 Version 1 (replaced) used the earlier sheets; its cutting notes follow for the items still in use.
 
 Cut and fitted by Claude on the version 1 300 × 750 canvas (scripts in `asset-sources/approved/chatgpt-dec09/scripts/`):
