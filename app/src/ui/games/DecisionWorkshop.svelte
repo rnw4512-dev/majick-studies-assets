@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {untrack} from 'svelte'
  import {decisionCheckpoint,saveRound} from '../../core/games/workshop-checkpoints'
  import {recordWorkshop,type WorkshopReward} from '../../core/games/workshop-rewards'
  import WorkshopRewards from './WorkshopRewards.svelte'
@@ -9,8 +10,9 @@
  let reward=$state<WorkshopReward|null>(null)
  let {bank,title,workspace,store,onWorkspace,onCorrect}:{bank:Decision[];title:string;workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
  function history(w:Workspace){const v=w.state.progress.manipulativePracticeV1;return Array.isArray(v)?v.filter((x):x is {id:string;correct:boolean}=>!!x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.id==='string'&&typeof x.correct==='boolean'):[]}
- const key='decision:'+bank[0]?.id
- const initial=decisionCheckpoint(workspace.state,key,bank,adaptiveDecisions(bank,history(workspace),10))
+ const key=untrack(()=> 'decision:'+bank[0]?.id)
+ // Restore once per mounted workshop; subsequent saves must not reset an active round.
+ const initial=untrack(()=> decisionCheckpoint(workspace.state,key,bank,adaptiveDecisions(bank,history(workspace),10)))
  let independent=$state(initial.independent),ordered=$state<Decision[]>(initial.ordered)
  let cursor=$state(initial.cursor),opened=$state<number[]>(initial.opened),choice=$state(initial.choice),checked=$state(initial.checked),busy=$state(false),score=$state(initial.score),issue=$state(''),panel=$state<HTMLElement>()
  let q=$derived(ordered[cursor])
