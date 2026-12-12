@@ -15,8 +15,8 @@
   'complete':['puzzle-star-chest','puzzle-star-tokens'],
   'hatch':['puzzle-crystal-pieces','puzzle-star-tokens']
  }
- const props:Record<string,string>={'guardian-gauntlet':'candle-star-candle','hex-breaker':'candle-orbit-candle','memory-constellation':'feather-moon-quill','section-sort':'candle-pendant-candle','scholar-investigation':'feather-ivory-quill','oracle':'feather-moon-quill','whispering-library':'feather-violet-feather','exam-day':'candle-star-candle','forge':'candle-orbit-candle','pattern':'feather-violet-feather','pillars':'candle-pendant-candle','rope':'feather-moon-quill','diagnosis':'feather-ivory-quill','council':'candle-star-candle'}
- let prop=$derived(arcadeReady&&!complete?props[game.startsWith('whispering-library-')?'whispering-library':game]:undefined)
+ const sceneProps:Record<string,string>={'guardian-gauntlet':'candle-star-candle','hex-breaker':'candle-orbit-candle','memory-constellation':'feather-moon-quill','section-sort':'candle-pendant-candle','scholar-investigation':'feather-ivory-quill','oracle':'feather-moon-quill','whispering-library':'feather-violet-feather','exam-day':'candle-star-candle','forge':'candle-orbit-candle','pattern':'feather-violet-feather','pillars':'candle-pendant-candle','rope':'feather-moon-quill','diagnosis':'feather-ivory-quill','council':'candle-star-candle'}
+ let prop=$derived(arcadeReady&&!complete?sceneProps[game.startsWith('whispering-library-')?'whispering-library':game]:undefined)
  let sprites=$derived(relics[complete?'complete':game.startsWith('whispering-library-')?'whispering-library':game]??[])
 
 </script>
