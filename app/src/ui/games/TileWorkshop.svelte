@@ -1,4 +1,5 @@
 <script lang="ts">
+ import WorkshopCompanion from './WorkshopCompanion.svelte'
  import {checkActivity,place,type Activity,prioritizeActivities} from '../../core/games/activity-engine'
  import type {Workspace} from '../../core/workspace'
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
@@ -18,7 +19,7 @@
 {#if a}<article class="workshop" bind:this={panel}>
  <header><h3>{title}</h3><p>{a.course} · Activity {cursor+1} of {ordered.length} · Guided practice</p></header>
  <svg viewBox="0 0 320 72" role="img" aria-label="Enchanted rune circle"><ellipse cx="160" cy="36" rx="100" ry="29" fill="none" stroke="#d6b574"/><ellipse cx="160" cy="36" rx="85" ry="22" fill="none" stroke="#af8acf" stroke-dasharray="3 5"/><text x="160" y="42" text-anchor="middle" fill="#f6dfae" font-size="20">✦ ✧ ✦</text></svg>
- <h4>{a.prompt}</h4><p>Drag tiles into the circle or select them. Use the arrow buttons to rearrange; remove a tile to try another.</p>
+ <WorkshopCompanion {workspace} result={checked?correct:null}/><h4>{a.prompt}</h4><p>Drag tiles into the circle or select them. Use the arrow buttons to rearrange; remove a tile to try another.</p>
  <div class="runes" role="group" aria-label="Answer order" ondragover={e=>e.preventDefault()} ondrop={e=>{e.preventDefault();if(dragged)add(dragged);dragged=''}}>
  {#each placed as id,i (id)}<div class="rune"><button class="portal" disabled={checked||busy} onclick={()=>remove(id)} aria-label={'Remove '+a.tiles.find(t=>t.id===id)?.label}>{a.tiles.find(t=>t.id===id)?.label} ×</button><div><button disabled={checked||busy||i===0} onclick={()=>move(id,-1)} aria-label="Move tile left">←</button><button disabled={checked||busy||i===placed.length-1} onclick={()=>move(id,1)} aria-label="Move tile right">→</button></div></div>{/each}
  {#if !placed.length}<span>Place your runes here</span>{/if}</div>

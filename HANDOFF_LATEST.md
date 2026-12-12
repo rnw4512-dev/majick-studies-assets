@@ -1,4 +1,6 @@
-# Current handoff — 2026-12-12 (PR #385, draft)
+# Current handoff — 2026-12-12 (PR #385 merged; next game polish candidate)
+
+- Workshop polish: shared active Guardian companion uses existing identity/personality and correct line; gentle repair guidance, reduced-motion-safe cheer. Knowledge Weaver diagram lights the matched strands and reports restored count. No reward or save changes. Candidate based on latest main a41c3844fa2db401345121ed43aeb71502d1725a; CI pending.
 
 - Added workshop-mastery.ts: derives latest guided results per stable activity ID, coverage, misses and next recommended workshop. Game Realm launches the recommended workshop; Learning Observatory displays six separate guided practice summaries without inflating independent OA readiness or rewards. Unit test covers unseen, latest miss, unrelated IDs and untouched rewards. No data migration or ledger changes. CI 711dd1d running at inspection; art green. New CI pending; no deployment. Remaining: AI, bank +94, richer visuals, round checkpoints, cross-course assessment.
 
