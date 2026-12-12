@@ -29,7 +29,9 @@ export function wearing(look: AvatarLook, cat: AvatarCategory, id: string): Avat
 }
 export const MAKEUP: AvatarCategory[] = ['lips', 'blush', 'eyeshadow', 'eyeliner', 'lashes', 'brows', 'highlight', 'contour', 'freckles', 'accents']
 export const LAYER_ORDER: AvatarCategory[] = ['skin', 'eyes', ...MAKEUP, 'legwear', 'bottom', 'top', 'dress', 'footwear', 'outerwear', 'necklace', 'hair', 'earrings']
-const DRAW: [AvatarCategory, string][] = [['hair', '-back'], ['skin', ''], ['eyes', ''], ['contour', ''], ['highlight', ''], ['blush', ''], ['freckles', ''], ['eyeshadow', ''], ['eyeliner', ''], ['lashes', ''], ['brows', ''], ['lips', ''], ['accents', ''], ['legwear', ''], ['footwear', ''], ['bottom', ''], ['top', ''], ['dress', ''], ['outerwear', ''], ['necklace', ''], ['hair', '-front'], ['earrings', '']]
+// Her hands are their own layer over skirts, trousers, dresses and shirts (they hang in front of a flared skirt),
+// and under coats so bell sleeves still fall over them.
+const DRAW: [AvatarCategory, string][] = [['hair', '-back'], ['skin', ''], ['eyes', ''], ['contour', ''], ['highlight', ''], ['blush', ''], ['freckles', ''], ['eyeshadow', ''], ['eyeliner', ''], ['lashes', ''], ['brows', ''], ['lips', ''], ['accents', ''], ['legwear', ''], ['footwear', ''], ['bottom', ''], ['top', ''], ['dress', ''], ['skin', '-hands'], ['outerwear', ''], ['necklace', ''], ['hair', '-front'], ['earrings', '']]
 export const OPTIONAL: AvatarCategory[] = ['eyes', ...MAKEUP, 'hair', 'legwear', 'bottom', 'top', 'dress', 'footwear', 'outerwear', 'necklace', 'earrings']
 
 export type AvatarLook = { skin: string; eyes: string; lips: string; blush: string; eyeshadow: string; eyeliner: string; lashes: string; brows: string; highlight: string; contour: string; freckles: string; accents: string; hair: string; hairColor: string; legwear: string; bottom: string; top: string; dress: string; footwear: string; outerwear: string; necklace: string; earrings: string }

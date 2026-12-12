@@ -61,8 +61,14 @@ describe('Scholar avatar',()=>{
  })
  it('layers draw the hair back piece behind the body, legwear under shoes, the necklace under the hair front piece and earrings on top; hair colour tints both hair pieces only',()=>{
   const l=avatarLayers({...DEFAULT_LOOK,skin:'tone2-light',eyes:'',hair:'sleek-bob',hairColor:'amethyst',legwear:'tights-violet',bottom:'pants-plum-star',top:'vest-wine-laced',dress:'',footwear:'tall-boots-black',outerwear:'cloak-purple-fur',necklace:'necklace-star-drop',earrings:'earrings-crystal-drop'})
-  expect(l.map(x=>x.file)).toEqual(['sleek-bob-back','tone2-light','tights-violet','tall-boots-black','pants-plum-star','vest-wine-laced','cloak-purple-fur','necklace-star-drop','sleek-bob-front','earrings-crystal-drop'])
+  expect(l.map(x=>x.file)).toEqual(['sleek-bob-back','tone2-light','tights-violet','tall-boots-black','pants-plum-star','vest-wine-laced','tone2-light-hands','cloak-purple-fur','necklace-star-drop','sleek-bob-front','earrings-crystal-drop'])
   expect(l.filter(x=>x.cat==='hair').every(x=>/hue-rotate/.test(x.filter))).toBe(true);expect(l.filter(x=>x.filter!=='none').length).toBe(2)
-  expect(avatarLayers({...DEFAULT_LOOK,hair:'',footwear:''}).map(x=>x.cat)).toEqual(['skin'])
+  expect(avatarLayers({...DEFAULT_LOOK,hair:'',footwear:''}).map(x=>x.cat)).toEqual(['skin','skin'])
+ })
+ it('draws her hands over skirts, trousers, dresses and shirts but under coats',()=>{
+  for(const t of AVATAR_ITEMS.skin)expect(existsSync(`public/assets/avatar/skin/${t.id}-hands.webp`)).toBe(true)
+  const files=avatarLayers({...DEFAULT_LOOK,top:'top-cream-jabot-blouse',bottom:'skirt-black-pleated',outerwear:'robe-forest-embroidered'}).map(x=>x.cat+x.part)
+  const h=files.indexOf('skin-hands');expect(h).toBeGreaterThan(files.indexOf('bottom'));expect(h).toBeGreaterThan(files.indexOf('top'));expect(h).toBeLessThan(files.indexOf('outerwear'))
+  const d=avatarLayers({...DEFAULT_LOOK,dress:'dress-forest-pinafore'}).map(x=>x.cat+x.part);expect(d.indexOf('skin-hands')).toBeGreaterThan(d.indexOf('dress'))
  })
 })
