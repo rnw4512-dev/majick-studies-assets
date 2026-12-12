@@ -25,7 +25,7 @@ it('rotates test questions before repeating and ignores guided history', () => {
   const first = rotateTest()
   const attempts = first.map(q => ({ question:q.id, correct:false, mode:'test' }))
   const second = rotateTest(attempts)
-  expect(second).toHaveLength(50)
+  expect(second).toHaveLength(55)
   expect(second.every(q => !first.some(p => p.id === q.id))).toBe(true)
   expect(rotateTest(attempts.map(a => ({...a, mode:'guided'}))).map(q => q.id)).toEqual(first.map(q => q.id))
   for (let section = 1; section <= 5; section++) expect(second.filter(q => q.section === 'Section ' + section)).toHaveLength([10,17,7,7,9][section-1])
