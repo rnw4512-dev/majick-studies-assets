@@ -10,3 +10,29 @@ export function matchingCheckpoint(s:WorkspaceState,p:MatchPack){
 export function saveMatchingCheckpoint(s:WorkspaceState,p:MatchPack,answers:Record<string,string>,independent:boolean){
  s.progress.workshopCheckpointsV1={...object(s.progress.workshopCheckpointsV1),['match:'+p.id]:{answers:{...answers},independent}}
 }
+
+import type {Activity} from './activity-engine'
+import type {Decision} from './decision-engine'
+export function readRound(s:WorkspaceState,key:string){return object(object(s.progress.workshopCheckpointsV1)[key])}
+export function saveRound(s:WorkspaceState,key:string,round:import('../workspace').JsonObject){
+ s.progress.workshopCheckpointsV1={...object(s.progress.workshopCheckpointsV1),[key]:round}
+}
+function restoreOrder<T extends {id:string}>(raw:unknown,bank:T[],fallback:T[]){
+ if(!Array.isArray(raw)||!raw.length||new Set(raw).size!==raw.length)return fallback
+ const ordered=raw.map(id=>bank.find(a=>a.id===id))
+ return ordered.every((a):a is T=>!!a)?ordered:fallback
+}
+export function tileCheckpoint(s:WorkspaceState,key:string,bank:Activity[],fallback:Activity[]){
+ const raw=readRound(s,key),ordered=restoreOrder(raw.order,bank,fallback)
+ const cursor=typeof raw.cursor==='number'&&Number.isInteger(raw.cursor)&&raw.cursor>=0&&raw.cursor<ordered.length?raw.cursor:0
+ const a=ordered[cursor],placed=Array.isArray(raw.placed)?[...new Set(raw.placed.filter((id):id is string=>typeof id==='string'&&!!a?.tiles.some(t=>t.id===id)))]:[]
+ return {ordered,cursor,placed,checked:raw.checked===true&&placed.length===a?.solution.length,independent:raw.independent===true}
+}
+export function decisionCheckpoint(s:WorkspaceState,key:string,bank:Decision[],fallback:Decision[]){
+ const raw=readRound(s,key),ordered=restoreOrder(raw.order,bank,fallback)
+ const cursor=typeof raw.cursor==='number'&&Number.isInteger(raw.cursor)&&raw.cursor>=0&&raw.cursor<=ordered.length?raw.cursor:0
+ const q=ordered[cursor],opened=Array.isArray(raw.opened)?[...new Set(raw.opened.filter((i):i is number=>typeof i==='number'&&Number.isInteger(i)&&i>=0&&i<(q?.evidence?.length??0)))]:[]
+ const choice=typeof raw.choice==='string'&&q?.options.includes(raw.choice)?raw.choice:''
+ const score=typeof raw.score==='number'&&Number.isInteger(raw.score)&&raw.score>=0&&raw.score<=ordered.length?raw.score:0
+ return {ordered,cursor,opened,choice,checked:raw.checked===true&&!!choice&&opened.length===(q?.evidence?.length??0),score,independent:raw.independent===true}
+}
