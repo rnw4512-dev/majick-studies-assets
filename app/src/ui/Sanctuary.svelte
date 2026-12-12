@@ -1,5 +1,6 @@
 <script lang="ts">
  import GuardianCare from './GuardianCare.svelte'
+ import SanctuaryFurniture from './SanctuaryFurniture.svelte'
  import {emitRoomReaction} from './magic/room-reactions'
  import {tick} from "svelte"
  import {icon,rewardIcons} from './games/game-art'
@@ -57,6 +58,7 @@
   <GuardianCare world={workspace.state} guardianId={selected.id} name={selected.name} roster={roster.map(p=>({id:p.id,name:p.name}))} {busy} run={change} onReaction={a=>{if(a==='affection')emitRoomReaction('affection','sanctuary');if(selected?.motion)action=a==='sleep'?'sleep':a==='play'||a==='treat'?'play':a==='affection'?'portrait':'walk'}}/><small class="affection-note">Affection strengthens bond once per ten minutes; no study XP is awarded.</small>
   <details><summary>Guardian memories ({selected.memories.length})</summary><ul>{#each selected.memories as memory}<li>{String(memory.text??'')}</li>{/each}</ul></details></div>
  </div>
+ <SanctuaryFurniture world={workspace.state} {busy} run={change}/>
  {#if decor.length}<section class="decor-shelf" aria-label="Sanctuary décor"><h3>Sanctuary décor</h3><div>{#each decor as id (id)}{@const d=treasureById.get(id)}{#if d}<figure class={d.rarity}><TreasureArt item={d} color={colors[id]??ORIGINAL} alt={d.name}/></figure>{/if}{/each}</div></section>{/if}
  {#if selected.canon}<section class="evolution-path" aria-label="Evolution path"><h3>Evolution path</h3><img loading="lazy" src={base+'evolution_banners/'+selected.canon+'-evolution.webp'} alt={(selected.species??'Guardian')+' evolution stages'} width="1800" height="600"/><p>Current stage: {selected.stage??'Unverified'}</p></section>{/if}
  <div class="guardian-roster">

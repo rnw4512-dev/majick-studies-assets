@@ -3,11 +3,13 @@
   import type {gameGuardian} from '../../core/games/guardian'
   import type {guardianView} from '../../core/sanctuary'
   import GuardianHabitat from './GuardianHabitat.svelte'
+  import FurnitureLayer from './FurnitureLayer.svelte'
+  import type {PlacedFurniture} from '../../core/sanctuary-furniture'
   import type {RoomReaction} from './room-reactions'
   import type {Exclusion} from './anchor-layout'
   import AmbientScene from './AmbientScene.svelte'
   import { sceneFor, sceneUrl, type SceneId } from './scene-config'
-  let { room, portrait = false, reaction, guardian, guardians = [], toys = {} }: { room: SceneId; portrait?: boolean; reaction?:RoomReaction; guardian?:ReturnType<typeof gameGuardian>; guardians?:ReturnType<typeof guardianView>[]; toys?:Record<string,string> } = $props()
+  let { room, portrait = false, reaction, guardian, guardians = [], toys = {}, furniture = [], onFurnitureMove }: { room: SceneId; portrait?: boolean; reaction?:RoomReaction; guardian?:ReturnType<typeof gameGuardian>; guardians?:ReturnType<typeof guardianView>[]; toys?:Record<string,string>; furniture?:PlacedFurniture[]; onFurnitureMove?:(key:string,u:number,v:number)=>void } = $props()
   let scene = $derived(sceneFor(room))
   let image = $state<HTMLImageElement>()
   let cover = $state<CoverRect|null>(null)
@@ -38,6 +40,7 @@
   </picture>{/key}
   <div class="college-scene-light"></div>
   {#if portrait}<AmbientScene {room} {cover} {viewport} {exclusion} {small} {reaction} guardian={room==='sanctuary'&&guardians.length?undefined:guardian}/>{/if}
+  {#if portrait&&room==='sanctuary'}<FurnitureLayer pieces={furniture} {cover} onMove={onFurnitureMove}/>{/if}
   {#if portrait&&room==='sanctuary'&&guardians.length}<GuardianHabitat {guardians} {toys} {viewport} {exclusion}/>{/if}
 </div>
 <style>
