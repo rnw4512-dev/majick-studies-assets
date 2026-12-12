@@ -18,7 +18,8 @@ TLi=np.interp(ys,ys[ok],TL[ok]); TRi=np.interp(ys,ys[ok],TR[ok])
 first=ys[ok][0]
 for y in range(236,first): t=(y-236)/max(1,first-236); TLi[y]=160+(TLi[first]-160)*t; TRi[y]=262+(TRi[first]-262)*t
 XX=np.arange(W)[None,:]
-ARM=B&((XX<TLi[:,None]+8)|(XX>TRi[:,None]-8)); ARM[:236]=False; ARM[433:]=False
+MG=np.interp(np.arange(H),[0,328,344,H],[8,8,0,0])[:,None]
+ARM=B&((XX<TLi[:,None]+MG)|(XX>TRi[:,None]-MG)); ARM[:236]=False; ARM[433:]=False
 def cover(A,top=236,bot=400,maxd=18):
     A=A.copy(); op=A[...,3]>170; arm=ARM.copy(); arm[:top]=False; arm[bot:]=False
     if (op&arm).sum()/max(1,arm.sum())<.5: return A,0

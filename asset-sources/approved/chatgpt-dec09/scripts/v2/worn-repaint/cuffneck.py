@@ -178,3 +178,27 @@ def outer_edge(A,y0=236,y1=433):
                 if c>0 and A[y,x,3]<170: A[y,x,:3]=A[iy[y,x],ix[y,x],:3]
                 if A[y,x,3]>0 or c>0: A[y,x,3]=int(round(c*255)) if (c<1 or A[y,x,3]<170) else A[y,x,3]; n+=1
     return A,n
+
+def gap_smooth(A,y0=280,y1=436,sig=1.6):
+    """Clean, anti-aliased edges in the slit between each sleeve and her side (removes stair steps)."""
+    A=A.copy()
+    zone=np.zeros((H,W),bool)
+    for y in range(y0,y1):
+        l=int(TLi[y]); r=int(TRi[y])
+        zone[y,max(0,l-26):l+10]=True; zone[y,r-9:min(W,r+27)]=True
+    zf=ndimage.gaussian_filter(zone.astype(float),2.0)
+    a=A[...,3].astype(float)/255
+    m=(a>0.5).astype(float)
+    sm=ndimage.gaussian_filter(m,sig)
+    newm=sm>0.5
+    soft=np.clip((sm-0.5)*2.2+0.5,0,1)   # anti-aliased coverage around the smoothed edge
+    target=np.where(newm,np.maximum(soft,a*(sm>0.85)),soft*(sm>0.35))
+    target=np.where(sm>0.85,a,target)
+    out_a=a*(1-zf)+target*zf
+    grow=(out_a>a+0.05)
+    if grow.any():
+        core=ndimage.binary_erosion(a>0.66,iterations=2)
+        _,(iy,ix)=ndimage.distance_transform_edt(~core,return_indices=True)
+        A[grow,:3]=A[iy[grow],ix[grow],:3]
+    A[...,3]=np.clip(out_a*255,0,255).astype(np.uint8)
+    return A,int((np.abs(out_a-a)>0.1).sum())

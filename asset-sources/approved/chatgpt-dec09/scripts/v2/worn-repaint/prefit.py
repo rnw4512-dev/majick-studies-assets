@@ -10,3 +10,16 @@ for k,(s,y0,dy) in FITS.items():
     a=R[...,3:4]; R[...,:3]=np.where(a>0.5,R[...,:3]*255/np.maximum(a,1e-3),0)
     Image.fromarray(np.clip(R,0,255).astype(np.uint8)).save(P+k+'.webp','WEBP',quality=95,method=6)
 print('prefit',len(FITS))
+# Necklaces drawn too high (chain under the chin, ends in the air): lower onto the collarbone, narrow the top of the chain.
+NECKL={'necklace/necklace-crescent':(22,202,0.84),'necklace/necklace-star-drop':(14,212,0.88)}
+for k,(dy,top,s0) in NECKL.items():
+    A=np.array(Image.open(P+k+'.webp').convert('RGBA')).astype(np.float32); A[...,:3]*=A[...,3:4]/255
+    H,W=A.shape[:2]; yy=np.arange(H,dtype=np.float32)
+    yo=top+dy                                  # new top row
+    s=np.interp(yy,[0,yo,yo+22,H],[s0,s0,1,1]).astype(np.float32)
+    mapx=(211+(np.arange(W,dtype=np.float32)[None,:]-211)/s[:,None]).astype(np.float32)
+    mapy=np.repeat((yy-dy)[:,None],W,1).astype(np.float32)
+    R=cv2.remap(A,mapx,mapy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
+    a=R[...,3:4]; R[...,:3]=np.where(a>0.5,R[...,:3]*255/np.maximum(a,1e-3),0)
+    Image.fromarray(np.clip(R,0,255).astype(np.uint8)).save(P+k+'.webp','WEBP',quality=95,method=6)
+print('necklaces',len(NECKL))
