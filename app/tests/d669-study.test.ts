@@ -3,12 +3,12 @@ import { assessmentEligible, sectionPractice, wholeCourseTest } from '../src/cor
 import { advanceStudy, startStudy, studyFrom, studyScore, submitAnswer, updateStudy } from '../src/core/d669-study'
 import { newWorkspace } from '../src/core/workspace'
 
-it('uses 50 unique eligible items, ten from each D669 section', () => {
+it('uses 50 unique eligible items, weighted across D669 competencies', () => {
   const bank = wholeCourseTest()
   expect(new Set(bank.map(question => question.id)).size).toBe(50)
   expect(bank.every(assessmentEligible)).toBe(true)
   for (let index = 1; index <= 5; index++) {
-    expect(bank.filter(question => question.section === 'Section ' + index)).toHaveLength(10)
+    expect(bank.filter(question => question.section === 'Section ' + index)).toHaveLength([10,17,7,7,9][index-1])
   }
 })
 

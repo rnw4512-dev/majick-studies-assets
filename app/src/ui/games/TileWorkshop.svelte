@@ -1,0 +1,30 @@
+<script lang="ts">
+ import {checkActivity,place,type Activity,prioritizeActivities} from '../../core/games/activity-engine'
+ import type {Workspace} from '../../core/workspace'
+ import type {LocalWorkspaceStore} from '../../core/local-workspace'
+ let {workspace,store,onWorkspace,onCorrect,activities,title}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void;activities:Activity[];title:string}=$props()
+ type History={id:string;correct:boolean}
+ function history(w:Workspace):History[]{const v=w.state.progress.manipulativePracticeV1;return Array.isArray(v)?v.filter((x):x is {id:string;correct:boolean}=>!!x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.id==='string'&&typeof x.correct==='boolean'):[]}
+ let ordered=$state<Activity[]>(prioritizeActivities(activities,history(workspace)))
+ let cursor=$state(0),placed=$state<string[]>([]),checked=$state(false),busy=$state(false),issue=$state(''),dragged=$state(''),panel=$state<HTMLElement>()
+ let a=$derived(ordered[cursor])
+ let correct=$derived(!!a&&checkActivity(a,placed))
+ function add(id:string,index=placed.length){if(!checked&&!busy&&a)placed=place(a,placed,id,index)}
+ function remove(id:string){if(!checked&&!busy)placed=placed.filter(x=>x!==id)}
+ function move(id:string,d:number){const i=placed.indexOf(id);if(i+d>=0&&i+d<placed.length)add(id,i+d)}
+ async function submit(){if(!a||busy||checked||placed.length!==a.solution.length)return;busy=true;issue='';const entry={id:a.id,correct};try{onWorkspace(await store.update(workspace.localRevision,s=>{const old=s.progress.manipulativePracticeV1;s.progress.manipulativePracticeV1=[...(Array.isArray(old)?old:[]),entry].slice(-2000)}));checked=true;if(correct)onCorrect(panel)}catch{issue='Save failed. Your previous checkpoint is protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
+ function next(){cursor=(cursor+1)%ordered.length;placed=[];checked=false;issue=''}
+</script>
+{#if a}<article class="workshop" bind:this={panel}>
+ <header><h3>{title}</h3><p>{a.course} · Activity {cursor+1} of {ordered.length} · Guided practice</p></header>
+ <svg viewBox="0 0 320 72" role="img" aria-label="Enchanted rune circle"><ellipse cx="160" cy="36" rx="100" ry="29" fill="none" stroke="#d6b574"/><ellipse cx="160" cy="36" rx="85" ry="22" fill="none" stroke="#af8acf" stroke-dasharray="3 5"/><text x="160" y="42" text-anchor="middle" fill="#f6dfae" font-size="20">✦ ✧ ✦</text></svg>
+ <h4>{a.prompt}</h4><p>Drag tiles into the circle or select them. Use the arrow buttons to rearrange; remove a tile to try another.</p>
+ <div class="runes" role="group" aria-label="Answer order" ondragover={e=>e.preventDefault()} ondrop={e=>{e.preventDefault();if(dragged)add(dragged);dragged=''}}>
+ {#each placed as id,i (id)}<div class="rune"><button class="portal" disabled={checked||busy} onclick={()=>remove(id)} aria-label={'Remove '+a.tiles.find(t=>t.id===id)?.label}>{a.tiles.find(t=>t.id===id)?.label} ×</button><div><button disabled={checked||busy||i===0} onclick={()=>move(id,-1)} aria-label="Move tile left">←</button><button disabled={checked||busy||i===placed.length-1} onclick={()=>move(id,1)} aria-label="Move tile right">→</button></div></div>{/each}
+ {#if !placed.length}<span>Place your runes here</span>{/if}</div>
+ <div class="tiles">{#each a.tiles.filter(t=>!placed.includes(t.id)) as tile}<button class="portal" draggable={!checked&&!busy} ondragstart={e=>{dragged=tile.id;e.dataTransfer?.setData('text/plain',tile.id)}} ondragend={()=>dragged=''} disabled={checked||busy} onclick={()=>add(tile.id)}>{tile.label}</button>{/each}</div>
+ {#if issue}<p role="alert">{issue}</p>{/if}
+ {#if checked}<div class="feedback" role="status"><strong>{correct?'✓ Correct':'✗ Needs practice'}</strong><p>{a.why}</p><p>Solution: {a.solution.map(id=>a.tiles.find(t=>t.id===id)?.label).join(' + ')}</p></div><button class="portal" onclick={next}>Next activity</button>{:else}<button class="portal" disabled={busy||placed.length!==a.solution.length} onclick={submit}>{busy?'Saving…':'Check arrangement'}</button>{/if}
+ <small>Practice results are saved separately. No academic XP or duplicate rewards are granted.</small>
+</article>{/if}
+<style>.workshop{background:linear-gradient(145deg,#35214e,#22172f);border:1px solid #b399cd;border-radius:12px;padding:1rem;color:#fff0dc;display:grid;gap:.6rem}.workshop h3,.workshop h4,.workshop p{margin:.15rem 0}.workshop svg{width:100%;max-height:80px}.runes,.tiles{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.7rem;border:1px dashed #b399cd;border-radius:12px;min-height:64px}.rune{display:grid;gap:.2rem}.rune div{display:flex;justify-content:center;gap:.2rem}.workshop button{min-height:44px}.rune div button{min-width:44px;color:#fff0dc;background:#49305e;border:1px solid #b399cd;border-radius:4px}.feedback{background:#f8eedc;color:#302337;padding:.7rem;border-radius:8px}</style>

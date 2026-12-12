@@ -6,8 +6,8 @@ import { grantSeal } from '../src/core/games/rewards'
 import { newWorkspace } from '../src/core/workspace'
 
 describe('WGU-format challenge items', () => {
-  it('are 100 well-formed, original, single-best-answer items across all five sections', () => {
-    expect(wguFormatQuestions).toHaveLength(100)
+  it('are at least 120 well-formed, original, single-best-answer items across all five sections', () => {
+    expect(wguFormatQuestions.length).toBeGreaterThanOrEqual(120)
     for (const q of wguFormatQuestions) {
       expect(assessmentEligible(q), q.id).toBe(true)
       expect(q.options).toHaveLength(4)

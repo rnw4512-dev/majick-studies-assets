@@ -235,6 +235,8 @@
                   <strong>{chosen === question.answer ? 'Correct' : 'That answer misses the mark'}</strong>
                   {#if chosen !== question.answer}<p>Your answer: {chosen}</p><p>The correct answer is <strong>{question.answer}</strong></p>{/if}
                   {#if session.mode === 'guided'}<p class="scholar-explains" data-testid="scholar-explains"><span class="scholar-face" aria-hidden="true" style:background-image={'url('+import.meta.env.BASE_URL+'assets/scenes/cast/characters/star-scholar.webp)'}></span><span><strong>The Star Scholar explains:</strong> <span>{question.why}</span></span></p>{:else}<p><strong>Why:</strong> <span>{question.why}</span></p>{/if}
+                  {#if question.keyClue}<p><strong>Key evidence:</strong> {question.keyClue}</p>{/if}
+                  {#if question.distractorRationales?.length===question.options.length}<details><summary>Review every answer choice</summary><ul>{#each question.options as option,i}<li><strong>{option===question.answer?'Correct: ':option===chosen?'Your choice: ':''}{option}</strong> — {question.distractorRationales?.[i]}</li>{/each}</ul></details>{/if}
                   {#if rewardNotice}<p class="earned-reward" role="status"><img alt="" src={import.meta.env.BASE_URL+'assets/immersion/licensed/gems/emerald.webp'}/>{rewardNotice}</p>{/if}
                   {#if session.mode !== 'guided'}<RewardLedger state={workspace.state} compact/>{/if}
                   {#if growthNotice.length}<div class="guardian-growth" role="status">{#each growthNotice as message}<p>{message}</p>{/each}<a href="#/sanctuary">Visit Sanctuary</a></div>{/if}

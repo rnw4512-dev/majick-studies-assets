@@ -7,7 +7,7 @@ import {mapD669Legacy} from '../src/core/legacy-d669'
 import {studyFrom} from '../src/core/d669-study'
 type Q={id:string;options:string[];answer:string;assessment?:unknown;sourceVerification?:unknown}
 const raw=(source as unknown as {questionBank:Q[]}).questionBank
-const bank=questions.filter(q=>!q.id.startsWith('d669-wgu-')) as unknown as Q[]
+const bank=questions.filter(q=>raw.some(r=>r.id===q.id)) as unknown as Q[]
 const scope=bank.filter(q=>q.options.length>=3&&!q.assessment&&!q.sourceVerification)
 const aliases=aliasFile.aliases as Record<string,Record<string,string>>
 describe('course question bank option lengths',()=>{
