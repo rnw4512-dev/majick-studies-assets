@@ -6,7 +6,7 @@ import catalog from './avatar-catalog.json'
 import type { Json, JsonObject, WorkspaceState } from './workspace'
 
 export type AvatarCategory = 'skin' | 'eyes' | 'contour' | 'highlight' | 'blush' | 'freckles' | 'eyeshadow' | 'eyeliner' | 'lashes' | 'brows' | 'lips' | 'accents' | 'hair' | 'legwear' | 'bottom' | 'top' | 'dress' | 'footwear' | 'outerwear' | 'necklace' | 'earrings'
-export type AvatarItem = { id: string; name: string; back?: boolean }
+export type AvatarItem = { id: string; name: string; back?: boolean; cuff?: boolean }
 export const AVATAR_CANVAS = catalog.canvas
 export const AVATAR_ITEMS = catalog.categories as Record<AvatarCategory, AvatarItem[]>
 // Hair colours are a tint on the painted brown hair (CSS filter), so every style comes in every colour.
@@ -30,8 +30,9 @@ export function wearing(look: AvatarLook, cat: AvatarCategory, id: string): Avat
 export const MAKEUP: AvatarCategory[] = ['lips', 'blush', 'eyeshadow', 'eyeliner', 'lashes', 'brows', 'highlight', 'contour', 'freckles', 'accents']
 export const LAYER_ORDER: AvatarCategory[] = ['skin', 'eyes', ...MAKEUP, 'legwear', 'bottom', 'top', 'dress', 'footwear', 'outerwear', 'necklace', 'hair', 'earrings']
 // Her hands are their own layer over skirts, trousers, dresses and shirts (they hang in front of a flared skirt),
-// and under coats so bell sleeves still fall over them.
-const DRAW: [AvatarCategory, string][] = [['hair', '-back'], ['skin', ''], ['eyes', ''], ['contour', ''], ['highlight', ''], ['blush', ''], ['freckles', ''], ['eyeshadow', ''], ['eyeliner', ''], ['lashes', ''], ['brows', ''], ['lips', ''], ['accents', ''], ['legwear', ''], ['footwear', ''], ['bottom', ''], ['top', ''], ['dress', ''], ['skin', '-hands'], ['outerwear', ''], ['necklace', ''], ['hair', '-front'], ['earrings', '']]
+// and under coats so bell sleeves still fall over them. A sleeve that reaches her wrist has a '-cuff' piece (its cuff
+// and the cuff's shadow on her wrist) drawn over her hands, so her arm goes into the sleeve.
+const DRAW: [AvatarCategory, string][] = [['hair', '-back'], ['skin', ''], ['eyes', ''], ['contour', ''], ['highlight', ''], ['blush', ''], ['freckles', ''], ['eyeshadow', ''], ['eyeliner', ''], ['lashes', ''], ['brows', ''], ['lips', ''], ['accents', ''], ['legwear', ''], ['footwear', ''], ['bottom', ''], ['top', ''], ['dress', ''], ['skin', '-hands'], ['top', '-cuff'], ['dress', '-cuff'], ['outerwear', ''], ['necklace', ''], ['hair', '-front'], ['earrings', '']]
 export const OPTIONAL: AvatarCategory[] = ['eyes', ...MAKEUP, 'hair', 'legwear', 'bottom', 'top', 'dress', 'footwear', 'outerwear', 'necklace', 'earrings']
 
 export type AvatarLook = { skin: string; eyes: string; lips: string; blush: string; eyeshadow: string; eyeliner: string; lashes: string; brows: string; highlight: string; contour: string; freckles: string; accents: string; hair: string; hairColor: string; legwear: string; bottom: string; top: string; dress: string; footwear: string; outerwear: string; necklace: string; earrings: string }
@@ -73,7 +74,8 @@ export function avatarLayers(look: AvatarLook) {
   const tint = HAIR_COLORS.find(c => c.id === look.hairColor)!.filter
   // Some hairstyles are one piece drawn over the body (back: false in the catalog): they have no back piece.
   const oneLayer = AVATAR_ITEMS.hair.find(i => i.id === look.hair)?.back === false
-  const layers = DRAW.filter(([cat, part]) => look[cat] && !(cat === 'hair' && part === '-back' && oneLayer)).map(([cat, part]) => ({ cat, part, id: look[cat], file: look[cat] + part, filter: cat === 'hair' ? tint : 'none' }))
+  const cuffed = (cat: AvatarCategory) => AVATAR_ITEMS[cat].find(i => i.id === look[cat])?.cuff === true
+  const layers = DRAW.filter(([cat, part]) => look[cat] && !(cat === 'hair' && part === '-back' && oneLayer) && !(part === '-cuff' && !cuffed(cat))).map(([cat, part]) => ({ cat, part, id: look[cat], file: look[cat] + part, filter: cat === 'hair' ? tint : 'none' }))
   // Under a dress her camisole and shorts are replaced by her own skin tone, so they never show through cutouts,
   // off-shoulder necklines or leg slits.
   // Under a shirt, blouse or hoodie (not a vest, which is worn over the camisole) the camisole alone is replaced.

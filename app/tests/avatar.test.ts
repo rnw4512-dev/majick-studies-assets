@@ -35,7 +35,7 @@ describe('Scholar avatar',()=>{
  })
  it('under a coat the top, dress and bare-skin layers are masked to the coat; nothing else is',()=>{
   const l=avatarLayers({...DEFAULT_LOOK,top:'top-cream-bow-blouse',outerwear:'robe-forest-embroidered'})
-  expect(l.filter(x=>x.mask).map(x=>x.cat).sort()).toEqual(['skin','top']);expect(l.find(x=>x.cat==='top')!.mask).toBe('robe-forest-embroidered-under')
+  expect(l.filter(x=>x.mask).map(x=>x.cat+x.part).sort()).toEqual(['skin-bare-top','top','top-cuff']);expect(l.find(x=>x.cat==='top')!.mask).toBe('robe-forest-embroidered-under')
   expect(avatarLayers({...DEFAULT_LOOK,top:'top-cream-bow-blouse'}).some(x=>x.mask)).toBe(false)
   for(const i of AVATAR_ITEMS.outerwear)expect(existsSync(`public/assets/avatar/outerwear/${i.id}-under.webp`)).toBe(true)
  })
@@ -70,5 +70,12 @@ describe('Scholar avatar',()=>{
   const files=avatarLayers({...DEFAULT_LOOK,top:'top-cream-jabot-blouse',bottom:'skirt-black-pleated',outerwear:'robe-forest-embroidered'}).map(x=>x.cat+x.part)
   const h=files.indexOf('skin-hands');expect(h).toBeGreaterThan(files.indexOf('bottom'));expect(h).toBeGreaterThan(files.indexOf('top'));expect(h).toBeLessThan(files.indexOf('outerwear'))
   const d=avatarLayers({...DEFAULT_LOOK,dress:'dress-forest-pinafore'}).map(x=>x.cat+x.part);expect(d.indexOf('skin-hands')).toBeGreaterThan(d.indexOf('dress'))
+ })
+ it('puts the cuff of a sleeve that reaches her wrist in front of her hands, so her arm goes into the sleeve',()=>{
+  const cuffed=AVATAR_ITEMS.top.filter(t=>(t as {cuff?:boolean}).cuff);expect(cuffed.length).toBeGreaterThan(10)
+  for(const t of cuffed)expect(existsSync(`public/assets/avatar/top/${t.id}-cuff.webp`)).toBe(true)
+  const l=avatarLayers({...DEFAULT_LOOK,top:cuffed[0].id,bottom:'skirt-black-pleated'}).map(x=>x.cat+x.part)
+  expect(l.indexOf('top-cuff')).toBe(l.indexOf('skin-hands')+1)
+  expect(avatarLayers({...DEFAULT_LOOK,top:'vest-plum'}).map(x=>x.part)).not.toContain('-cuff')
  })
 })
