@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {questions,sections,belongsToTopic,belongsToLesson,assessmentEligible,topicPractice,quickPractice,mixedPractice,conceptEvidence,transferCoverage,sectionPractice,orderPractice,type PracticeMode} from '../src/core/d669-content'
+import {questions,sections,belongsToTopic,belongsToLesson,assessmentEligible,topicPractice,quickPractice,lessonPractice,mixedPractice,conceptEvidence,transferCoverage,sectionPractice,orderPractice,type PracticeMode} from '../src/core/d669-content'
 const map={
   "d669-s1-l1-1": "d669-s1-l1-dyslexia-myth",
   "d669-s1-l1-2": "d669-depth-20261126-1 d669-s1-l1-discovery d669-s1-l2-sequence d669-s1-l2-diagnostic d669-s1-l2-materials d669-s1-l2-mtss",
@@ -75,4 +75,15 @@ it('tracks concept transfer across distinct independent scenarios, not repeated 
  expect(transferCoverage([...attempts,{question:b.id,correct:true,mode:'test'}]).demonstrated).toBe(1);
  expect(transferCoverage([...attempts,{question:b.id,correct:false,mode:'independent'}]).demonstrated).toBe(0);
  const next=mixedPractice('independent',[{question:a.id,correct:false,mode:'independent'}]);expect(next.some(q=>q.conceptId===a.conceptId&&q.id!==a.id)).toBe(true);expect(next.some(q=>q.id===a.id)).toBe(false)
+})
+
+it('all substantive lessons in sections 4 and 5 have guided and independent questions',()=>{
+ for(const si of [3,4])for(const mode of modes){
+  expect(sectionPractice(si,mode).length).toBeGreaterThan(0)
+  sections[si].lessons.forEach((lesson,li)=>{
+   const bank=lessonPractice(si,mode,li)
+   expect(bank.length,lesson.title).toBeGreaterThan(0)
+   expect(bank.every(q=>q.section==='Section '+(si+1)&&belongsToLesson(q,lesson))).toBe(true)
+  })
+ }
 })
