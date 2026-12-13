@@ -579,9 +579,12 @@
    "Color every unfamiliar word without explaining its meaning.": "Color every unfamiliar word in the passage without explaining or discussing what each one means."
   },
   "d669-oa-orth-02": {
-   "Discuss what rabbits eat.": "Discuss what rabbits eat and how they move in their habitat.",
-   "Identify the subject of the sentence.": "Identify the subject and verb of the student's sentence about the rabbit.",
-   "Ask the student to define movement.": "Ask the student to define movement and give another example."
+   "Discuss what rabbits eat.": "Review the short-vowel sound in hop so the student hears the difference.",
+   "Identify the subject of the sentence.": "Explain that -ing is an inflectional suffix that marks ongoing action.",
+   "Ask the student to define movement.": "Have the student reread the sentence to check whether hoping makes sense.",
+   "Discuss what rabbits eat and how they move in their habitat.": "Review the short-vowel sound in hop so the student hears the difference.",
+   "Identify the subject and verb of the student's sentence about the rabbit.": "Explain that -ing is an inflectional suffix that marks ongoing action.",
+   "Ask the student to define movement and give another example.": "Have the student reread the sentence to check whether hoping makes sense."
   },
   "d669-oa-orth-03": {
    "Sort words by their long-vowel spellings.": "Sort a list of words by their long-vowel spelling patterns.",
@@ -655,23 +658,33 @@
   },
   "d669-depth-20261126-2": {
    "Phoneme isolation without print": "Phoneme isolation and segmentation practice without print",
-   "Listening comprehension through read-alouds": "Listening comprehension through daily interactive read-alouds",
-   "Prosody through repeated passage reading": "Prosody through repeated reading of a familiar passage"
+   "Listening comprehension through read-alouds": "Sight-word flashcards so the CVC words are memorized as wholes",
+   "Prosody through repeated passage reading": "Repeated reading of decodable passages to build reading rate",
+   "Listening comprehension through daily interactive read-alouds": "Sight-word flashcards so the CVC words are memorized as wholes",
+   "Prosody through repeated reading of a familiar passage": "Repeated reading of decodable passages to build reading rate"
   },
   "d669-depth-20261126-3": {
-   "A timed isolated letter naming task": "A timed letter-naming task using isolated uppercase and lowercase letters",
-   "A phoneme deletion task": "A phoneme deletion task with spoken words and nonsense words",
-   "A handwriting speed task": "A handwriting speed task copying grade-level sentences"
+   "A timed isolated letter naming task": "A phonics survey of vowel teams and multisyllabic word patterns",
+   "A phoneme deletion task": "A timed oral reading fluency probe to confirm automaticity",
+   "A handwriting speed task": "A phonological awareness screener using phoneme deletion items",
+   "A timed letter-naming task using isolated uppercase and lowercase letters": "A phonics survey of vowel teams and multisyllabic word patterns",
+   "A phoneme deletion task with spoken words and nonsense words": "A timed oral reading fluency probe to confirm automaticity",
+   "A handwriting speed task copying grade-level sentences": "A phonological awareness screener using phoneme deletion items"
   },
   "d669-depth-20261126-4": {
    "Assign the same fluency intervention because the scores match.": "Assign the same fluency intervention to both, because the two scores are identical.",
-   "Focus exclusively on prosody for both students.": "Focus exclusively on prosody and expression for both students this term.",
-   "Move both students to more difficult passages.": "Move both students to more difficult passages to build their reading rate."
+   "Focus exclusively on prosody for both students.": "Start both on repeated reading, since 65 words per minute is below benchmark.",
+   "Move both students to more difficult passages.": "Give the accurate reader phonics review, since slow reading signals weak decoding.",
+   "Focus exclusively on prosody and expression for both students this term.": "Start both on repeated reading, since 65 words per minute is below benchmark.",
+   "Move both students to more difficult passages to build their reading rate.": "Give the accurate reader phonics review, since slow reading signals weak decoding."
   },
   "d669-depth-20261126-5": {
-   "Have the student memorize the two spellings without discussing meaning.": "Have the student memorize both spellings separately without discussing what either word means.",
-   "Practice identifying the first phoneme in each word.": "Practice identifying the first phoneme in helpful, helpless and similar words.",
-   "Increase oral reading speed using a timed passage.": "Increase oral reading speed using a timed passage that contains both words."
+   "Have the student memorize the two spellings without discussing meaning.": "Teach helpless as a separate sight word with its own picture and definition card.",
+   "Practice identifying the first phoneme in each word.": "Have the student use sentence context to work out the meaning of helpless each time.",
+   "Increase oral reading speed using a timed passage.": "Practice segmenting and blending the syllables help-less until it is read smoothly.",
+   "Have the student memorize both spellings separately without discussing what either word means.": "Teach helpless as a separate sight word with its own picture and definition card.",
+   "Practice identifying the first phoneme in helpful, helpless and similar words.": "Have the student use sentence context to work out the meaning of helpless each time.",
+   "Increase oral reading speed using a timed passage that contains both words.": "Practice segmenting and blending the syllables help-less until it is read smoothly."
   },
   "d669-depth-20261126-6": {
    "What is the first letter in the character's name?": "What is the first letter in the character's name, and what sound does it make?",
@@ -732,26 +745,41 @@
    "Copying letters": "Copying letters from the board"
   },
   "d669-s2-summary-monitor": {
-   "Rank students permanently": "Rank students permanently by reading level",
-   "Replace instruction with assessment": "Replace instruction with weekly assessment",
-   "Measure handwriting speed": "Measure handwriting speed across the class"
+   "Rank students permanently": "Screen for reading risk",
+   "Replace instruction with assessment": "Diagnose the root cause of difficulty",
+   "Measure handwriting speed": "Report summative achievement",
+   "Rank students permanently by reading level": "Screen for reading risk",
+   "Replace instruction with weekly assessment": "Diagnose the root cause of difficulty",
+   "Measure handwriting speed across the class": "Report summative achievement"
   },
   "d669-s2-summary-retention": {
-   "Introduce once and move on": "Introduce a skill once and move on quickly",
-   "Test without instruction": "Test students without first providing instruction",
-   "Assign unfamiliar texts without support": "Assign unfamiliar texts without any support"
+   "Introduce once and move on": "Model, practice once, then assess mastery",
+   "Test without instruction": "Explain, assign practice, then move on",
+   "Assign unfamiliar texts without support": "Practice independently, then model",
+   "Introduce a skill once and move on quickly": "Model, practice once, then assess mastery",
+   "Test students without first providing instruction": "Explain, assign practice, then move on",
+   "Assign unfamiliar texts without any support": "Practice independently, then model"
   },
   "d669-s2-summary-vocab": {
-   "Copy punctuation": "Copy punctuation marks from a model text",
-   "Count reading minutes": "Count and log independent reading minutes",
-   "Practice letter formation": "Practice letter formation on lined paper"
+   "Copy punctuation": "Preteach definitions of key words",
+   "Count reading minutes": "Read widely to meet new words",
+   "Practice letter formation": "Act out the meanings of new words",
+   "Copy punctuation marks from a model text": "Preteach definitions of key words",
+   "Count and log independent reading minutes": "Read widely to meet new words",
+   "Practice letter formation on lined paper": "Act out the meanings of new words"
   },
   "d669-s2-l3-review-print": {
-   "Prosody": "Prosody and phrasing",
-   "Composition": "Written composition"
+   "Prosody": "Phonemic awareness",
+   "Composition": "Alphabetic principle",
+   "Prosody and phrasing": "Phonemic awareness",
+   "Written composition": "Alphabetic principle",
+   "Morphology": "Fluency modeling"
   },
   "d669-s2-l3-review-mapping": {
-   "Prosody": "Prosody and expression"
+   "Prosody": "Letter-sound recall",
+   "Text structure": "Phoneme segmentation",
+   "Prosody and expression": "Letter-sound recall",
+   "Listening comprehension": "Syllable division"
   },
   "d669-s2-l3-10-memory": {
    "To remove the need for revision": "To remove the need for later revision of drafts",
@@ -1058,6 +1086,40 @@
    "A chronological biography with no invitation": "A chronological biography of the school's founder with no invitation",
    "A glossary of unrelated terms": "A glossary of reading terms unrelated to the reading night event",
    "A fictional plot with no connection to the event": "A fictional plot about a reading night with no connection to the real event"
+  },
+  "d669-s2-summary-processors": {
+   "Meaning and context only": "Phonological and context",
+   "Context and meaning only": "Orthographic and meaning",
+   "Meaning and orthographic only": "Meaning and context"
+  },
+  "d669-s2-summary-context": {
+   "Letter formation": "Meaning"
+  },
+  "d669-s2-summary-instruction": {
+   "Incidental instruction": "Incidental instruction during reading",
+   "Independent silent reading only": "Analytic, whole-word instruction",
+   "Unsequenced discovery": "Discovery-based inquiry learning"
+  },
+  "d669-s2-l3-review-sound": {
+   "Vocabulary": "Onset-rime awareness",
+   "Print awareness": "Syllable awareness"
+  },
+  "d669-s2-l3-review-encoding": {
+   "Comprehension": "Phoneme blending",
+   "Prosody": "Word recognition"
+  },
+  "d669-s2-l3-review-fluency": {
+   "Print awareness": "Decoding accuracy",
+   "Phonemic awareness": "Word recognition"
+  },
+  "d669-s2-l3-review-comprehension": {
+   "Letter formation": "Decoding",
+   "Phoneme deletion": "Reading fluency",
+   "Print direction": "Phonemic awareness"
+  },
+  "d669-s2-l3-10-composition": {
+   "Keyboarding": "Spelling",
+   "Letter formation": "Handwriting fluency"
   }
  }
 }

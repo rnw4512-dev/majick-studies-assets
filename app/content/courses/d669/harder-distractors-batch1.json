@@ -1,0 +1,110 @@
+{
+ "d669-oa-orth-02": [
+  "Review the short-vowel sound in hop so the student hears the difference.",
+  "Model the consonant-doubling spelling pattern before adding -ing.",
+  "Explain that -ing is an inflectional suffix that marks ongoing action.",
+  "Have the student reread the sentence to check whether hoping makes sense."
+ ],
+ "d669-depth-20261126-2": [
+  "Phoneme isolation and segmentation practice without print",
+  "Explicit sound-symbol correspondence and blending with print",
+  "Sight-word flashcards so the CVC words are memorized as wholes",
+  "Repeated reading of decodable passages to build reading rate"
+ ],
+ "d669-depth-20261126-3": [
+  "A phonics survey of vowel teams and multisyllabic word patterns",
+  "A timed oral reading fluency probe to confirm automaticity",
+  "An oral comprehension task examining vocabulary and verbal reasoning",
+  "A phonological awareness screener using phoneme deletion items"
+ ],
+ "d669-depth-20261126-4": [
+  "Assign the same fluency intervention to both, because the two scores are identical.",
+  "Compare accuracy, error patterns and automaticity before choosing supports.",
+  "Start both on repeated reading, since 65 words per minute is below benchmark.",
+  "Give the accurate reader phonics review, since slow reading signals weak decoding."
+ ],
+ "d669-depth-20261126-5": [
+  "Teach helpless as a separate sight word with its own picture and definition card.",
+  "Teach the shared base help and contrast the meanings of -ful and -less in sentences.",
+  "Have the student use sentence context to work out the meaning of helpless each time.",
+  "Practice segmenting and blending the syllables help-less until it is read smoothly."
+ ],
+ "d669-s2-summary-processors": [
+  "Orthographic and phonological",
+  "Phonological and context",
+  "Orthographic and meaning",
+  "Meaning and context"
+ ],
+ "d669-s2-summary-context": [
+  "Phonological",
+  "Context",
+  "Orthographic",
+  "Meaning"
+ ],
+ "d669-s2-summary-instruction": [
+  "Incidental instruction during reading",
+  "Explicit and systematic instruction",
+  "Analytic, whole-word instruction",
+  "Discovery-based inquiry learning"
+ ],
+ "d669-s2-summary-monitor": [
+  "Screen for reading risk",
+  "Diagnose the root cause of difficulty",
+  "Monitor progress and adjust instruction",
+  "Report summative achievement"
+ ],
+ "d669-s2-summary-retention": [
+  "Model, scaffold, practice and revisit",
+  "Model, practice once, then assess mastery",
+  "Explain, assign practice, then move on",
+  "Practice independently, then model"
+ ],
+ "d669-s2-summary-vocab": [
+  "Preteach definitions of key words",
+  "Analyze roots and affixes in context",
+  "Read widely to meet new words",
+  "Act out the meanings of new words"
+ ],
+ "d669-s2-l3-review-print": [
+  "Print awareness",
+  "Phonemic awareness",
+  "Alphabetic principle",
+  "Fluency modeling"
+ ],
+ "d669-s2-l3-review-sound": [
+  "Phonics",
+  "Phonemic awareness",
+  "Onset-rime awareness",
+  "Syllable awareness"
+ ],
+ "d669-s2-l3-review-mapping": [
+  "Phoneme segmentation",
+  "Letter-sound recall",
+  "Phoneme-grapheme mapping",
+  "Syllable division"
+ ],
+ "d669-s2-l3-review-encoding": [
+  "Decoding",
+  "Encoding",
+  "Phoneme blending",
+  "Word recognition"
+ ],
+ "d669-s2-l3-review-fluency": [
+  "Vocabulary",
+  "Decoding accuracy",
+  "Fluency",
+  "Word recognition"
+ ],
+ "d669-s2-l3-review-comprehension": [
+  "Comprehension",
+  "Decoding",
+  "Reading fluency",
+  "Phonemic awareness"
+ ],
+ "d669-s2-l3-10-composition": [
+  "Transcription",
+  "Composition",
+  "Spelling",
+  "Handwriting fluency"
+ ]
+}

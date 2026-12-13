@@ -2,6 +2,7 @@ import {describe,it,expect} from 'vitest'
 import source from '../content/courses/d669/course.json' with {type:'json'}
 import {questions} from '../src/core/d669-content'
 import aliasFile from '../content/courses/d669/wgu-option-aliases.json' with {type:'json'}
+import rationaleFile from '../content/courses/d669/distractor-rationales.json' with {type:'json'}
 import {newWorkspace} from '../src/core/workspace'
 import {mapD669Legacy} from '../src/core/legacy-d669'
 import {studyFrom} from '../src/core/d669-study'
@@ -33,5 +34,11 @@ describe('course question bank option lengths',()=>{
  })
  it('gives every question an explanation long enough to learn from',()=>{
   for(const q of questions)expect((q.why??'').length,q.id).toBeGreaterThanOrEqual(40)
+ })
+ it('explains every answer choice of the harder questions, one reason per option, and marks the best answer',()=>{
+  const reasons=(rationaleFile as unknown as {rationales:Record<string,string[]>}).rationales
+  expect(Object.keys(reasons).length).toBeGreaterThanOrEqual(18)
+  for(const [id,r] of Object.entries(reasons)){const q=questions.find(x=>x.id===id)!;expect(q,id).toBeTruthy();expect(r).toHaveLength(q.options.length);expect(q.distractorRationales).toEqual(r)
+   r.forEach((why,k)=>expect(why.startsWith('Best answer'),id+' option '+k).toBe(q.options[k]===q.answer))}
  })
 })

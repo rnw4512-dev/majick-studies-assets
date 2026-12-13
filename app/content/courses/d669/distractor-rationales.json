@@ -1,0 +1,113 @@
+{
+ "note": "Why each answer choice is right or wrong, in the order of the current options (Claude, 2026-12-12, owner request for harder questions with plausible wrong answers). Original authored teaching text; course.json is unchanged.",
+ "rationales": {
+  "d669-oa-orth-02": [
+   "Hearing the short vowel is phonology. The student needs the written rule that keeps the vowel short, not the sound.",
+   "Best answer: doubling the final consonant before -ing is an orthographic (spelling-pattern) rule, which is exactly what went wrong.",
+   "Close, but the meaning of -ing is morphology. The student already used the right suffix; the error is how the base is spelled before it.",
+   "Rereading for sense is a meaning (semantic) check. It may catch the error but does not teach the spelling pattern."
+  ],
+  "d669-depth-20261126-2": [
+   "Tempting, but the learner already blends and segments orally. More oral-only work skips the actual gap: connecting sounds to letters.",
+   "Best answer: the gap is applying phonemic awareness to print, so explicit sound-symbol correspondence and blending with letters is the direct target.",
+   "Memorizing decodable CVC words as wholes bypasses decoding and does not build the mapping the learner is missing.",
+   "Building rate before accuracy is premature; fluency work follows accurate decoding."
+  ],
+  "d669-depth-20261126-3": [
+   "Word reading is already accurate and automatic, so a decoding survey is unlikely to find the problem.",
+   "Fluency is already described as automatic; a rate probe would confirm a strength, not explain the comprehension gap.",
+   "Best answer: in the Simple View, strong decoding with weak understanding points to language comprehension, so assess vocabulary and verbal reasoning.",
+   "Phonological skills underlie decoding, which is already strong here; this would not explain the reasoning difficulty."
+  ],
+  "d669-depth-20261126-4": [
+   "Same score, different causes: identical WCPM does not mean identical needs.",
+   "Best answer: rate alone hides whether the problem is accuracy or automaticity, so analyze accuracy and error patterns first.",
+   "Repeated reading may help the accurate-but-slow reader, but it does not fix frequent decoding errors; diagnose before assigning.",
+   "Slow but accurate reading usually signals limited automaticity, not weak decoding; this skips the analysis."
+  ],
+  "d669-depth-20261126-5": [
+   "Treating helpless as an unrelated sight word misses the shared base and the meaning of -less.",
+   "Best answer: teaching the base help and contrasting -ful and -less builds morphology and connects spelling, sound and meaning (lexical quality).",
+   "Context clues are a useful strategy, but they do not teach the word parts that unlock helpless and many similar words.",
+   "The student can already read the word; syllable blending targets decoding, not the meaning of the affix."
+  ],
+  "d669-s2-summary-processors": [
+   "Best answer: recognizing letters is orthographic; linking them to their sounds is phonological, so these two must interact.",
+   "Context helps choose meanings; it does not connect letters to sounds.",
+   "Close: the orthographic processor is involved, but the task is identifying sounds, not meanings.",
+   "Neither processor connects printed letters to their sounds."
+  ],
+  "d669-s2-summary-context": [
+   "The word was read accurately, so the sound system has already done its job.",
+   "Best answer: the context processor uses the sentence (baseball) to select the intended meaning of bat.",
+   "Letter recognition worked; the word was read correctly.",
+   "Tricky: the meaning processor stores both meanings of bat, but context is what selects the one that fits this sentence."
+  ],
+  "d669-s2-summary-instruction": [
+   "Incidental teaching happens when a pattern comes up by chance; here the teacher planned the model and the sequence.",
+   "Best answer: direct modeling followed by increasingly complex, sequenced examples is explicit and systematic instruction.",
+   "Analytic phonics starts from whole words and infers patterns; this teacher models the pattern first.",
+   "In discovery learning students find the pattern themselves; here the teacher states and models it."
+  ],
+  "d669-s2-summary-monitor": [
+   "Screening identifies risk a few times a year; weekly data used to plan the next lesson is progress monitoring.",
+   "Diagnostic assessment digs into the cause of a difficulty; these are routine weekly checks to adjust teaching.",
+   "Best answer: frequent results used to choose the next lesson is progress monitoring to adjust instruction.",
+   "Summative assessment reports achievement at the end of a unit or year; this data is used during instruction."
+  ],
+  "d669-s2-summary-retention": [
+   "Best answer: modeling, scaffolding, practice and later revisiting (spaced retrieval) is what makes learning stick.",
+   "Missing scaffolding and revisiting: one round of practice before testing does not build lasting retention.",
+   "Without scaffolding or returning to the skill later, it is likely to fade.",
+   "Practicing before a model risks practicing errors; modeling should come first."
+  ],
+  "d669-s2-summary-vocab": [
+   "Preteaching builds knowledge of specific words, but it is not a strategy students can use on new words.",
+   "Best answer: analyzing roots and affixes in context is a word-learning strategy students can apply to unfamiliar words on their own.",
+   "Wide reading grows vocabulary incidentally, but it does not teach a strategy for working out meanings.",
+   "Acting out meanings supports learning particular words, not a transferable strategy."
+  ],
+  "d669-s2-l3-review-print": [
+   "Best answer: pointing to each word as it is read builds print awareness, including the match between spoken and written words.",
+   "Phonemic awareness is about spoken sounds and needs no print.",
+   "The alphabetic principle links letters to sounds; this activity matches whole spoken words to printed words.",
+   "Fluency modeling focuses on expression and phrasing, not on tracking individual printed words."
+  ],
+  "d669-s2-l3-review-sound": [
+   "Phonics uses letters; this task is entirely oral.",
+   "Best answer: deleting one sound from a spoken word is phoneme manipulation, a phonemic awareness skill.",
+   "Tricky: onset-rime would treat st- as one unit, but removing only /s/ splits the onset, which is phoneme-level work.",
+   "Stop has one syllable, so no syllable is being manipulated."
+  ],
+  "d669-s2-l3-review-mapping": [
+   "Moving counters alone would be segmentation, but writing sh, i, p links each sound to its letters.",
+   "Recalling letter sounds is part of it, but the task connects each phoneme in a word to its grapheme.",
+   "Best answer: connecting each of the three phonemes to its written grapheme in order is phoneme-grapheme mapping.",
+   "Ship has one syllable; nothing is being divided into syllables."
+  ],
+  "d669-s2-l3-review-encoding": [
+   "Decoding turns print into speech; here speech is turned into print.",
+   "Best answer: writing a dictated word turns sounds into letters, which is encoding (spelling).",
+   "Blending combines sounds to say a word; the student is writing the word.",
+   "Word recognition is reading a printed word, the opposite direction."
+  ],
+  "d669-s2-l3-review-fluency": [
+   "Vocabulary affects meaning, not whether reading sounds smooth.",
+   "The words are read correctly, so decoding accuracy is not the issue.",
+   "Best answer: smooth phrasing (prosody) is part of fluency, along with accuracy and rate.",
+   "Word recognition is already accurate; the problem is phrasing across words."
+  ],
+  "d669-s2-l3-review-comprehension": [
+   "Best answer: accurate reading without understanding points to comprehension.",
+   "The student reads accurately, so decoding is not the first concern.",
+   "Fluency can affect understanding, but accurate reading with no grasp of the main idea points first to comprehension.",
+   "Phonemic awareness supports decoding, which is already accurate."
+  ],
+  "d669-s2-l3-10-composition": [
+   "Transcription (spelling and handwriting) is already fluent here.",
+   "Best answer: organizing ideas into paragraphs is composition.",
+   "Spelling is part of transcription, which is already strong.",
+   "Handwriting is part of transcription, which is already strong."
+  ]
+ }
+}
