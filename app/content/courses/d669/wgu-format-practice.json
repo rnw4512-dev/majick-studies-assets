@@ -3377,12 +3377,12 @@
       "format": "wgu-scenario",
       "prompt": "A grade 2 standard asks students to describe how characters respond to challenges. A teacher plans a quiz asking students to sequence five events. Which revision would best align the assessment?",
       "options": [
-        "Ask students to explain a character's response using a detail from the story.",
+        "Explain a character's response to a challenge using a story detail.",
         "Ask students to sequence five events and identify the setting of each.",
         "Ask students to compare the main characters' physical traits.",
         "Ask students to summarize the ending using three complete sentences."
       ],
-      "answer": "Ask students to explain a character's response using a detail from the story.",
+      "answer": "Explain a character's response to a challenge using a story detail.",
       "correctIndex": 0,
       "keyClue": "The standard targets responses to challenges, not simply events.",
       "why": "This task measures the intended skill and asks for textual support.",
@@ -3435,10 +3435,10 @@
       "options": [
         "Assess both skills in December and reteach only after the assessment.",
         "Teach supporting details separately from texts until the year-end assessment.",
-        "Model main topic and supporting details in increasingly complex texts, checking both along the way.",
+        "Model both skills in harder texts, with ongoing formative checks.",
         "Keep independent texts at the current level and assess main-topic identification each month."
       ],
-      "answer": "Model main topic and supporting details in increasingly complex texts, checking both along the way.",
+      "answer": "Model both skills in harder texts, with ongoing formative checks.",
       "correctIndex": 2,
       "keyClue": "Plan a scaffolded progression toward the complete standard.",
       "why": "Modeling, increasing complexity and formative checks build toward the complete target.",
@@ -3489,12 +3489,12 @@
       "format": "wgu-scenario",
       "prompt": "A student spells ship as SIP, shop as SOP, and shed as SED but accurately reads and spells CVC words with single consonants. Which next lesson best addresses this pattern?",
       "options": [
-        "Teach sh as two letters representing one phoneme, using decoding and spelling practice.",
+        "Teach sh explicitly through word reading and spelling.",
         "Review short vowels through oral sorting and CVC spelling activities.",
         "Practice blending three separate sounds using only familiar single letters.",
         "Teach inflectional endings through word building and sentence reading."
       ],
-      "answer": "Teach sh as two letters representing one phoneme, using decoding and spelling practice.",
+      "answer": "Teach sh explicitly through word reading and spelling.",
       "correctIndex": 0,
       "keyClue": "The repeated substitution is at the initial digraph, not the vowel.",
       "why": "Explicit digraph instruction targets the recurring sound-spelling error.",
@@ -3576,9 +3576,9 @@
         "What object did the character break in the story?",
         "Can you retell the beginning, middle and ending in order?",
         "Which sentence tells you where the character hid the vase?",
-        "What clues show how the character felt, and how might that explain the hiding?"
+        "Which clues reveal the character's motive for hiding the vase?"
       ],
-      "answer": "What clues show how the character felt, and how might that explain the hiding?",
+      "answer": "Which clues reveal the character's motive for hiding the vase?",
       "correctIndex": 3,
       "keyClue": "The student needs to connect textual clues to an unstated motive.",
       "why": "The prompt supports evidence-based reasoning about motive.",
@@ -3601,12 +3601,12 @@
       "format": "wgu-scenario",
       "prompt": "During partner discussions, students give relevant answers but rarely connect them to a classmate's preceding idea. Which routine would best strengthen discourse?",
       "options": [
-        "Have students paraphrase a partner's point and extend or challenge it with a reason.",
+        "Paraphrase a partner's point, then extend or challenge it.",
         "Have students rehearse their own responses silently before each speaking turn.",
         "Have students take turns reading their independently written summaries aloud.",
         "Have students count how many times each partner contributes to the discussion."
       ],
-      "answer": "Have students paraphrase a partner's point and extend or challenge it with a reason.",
+      "answer": "Paraphrase a partner's point, then extend or challenge it.",
       "correctIndex": 0,
       "keyClue": "The gap concerns building on others' contributions, not generating individual answers.",
       "why": "Paraphrasing and responding create connected, collaborative discourse.",
@@ -3630,11 +3630,11 @@
       "prompt": "A student creates a digital report with attractive slides but copies text from an unreliable website and cannot explain the author's purpose. What should the teacher prioritize?",
       "options": [
         "Teach consistent formatting and visual hierarchy across the slides.",
-        "Model evaluating source credibility, purpose and evidence before paraphrasing.",
+        "Model checking source credibility and purpose before paraphrasing.",
         "Teach keyboard shortcuts to support more efficient slide production.",
         "Require more illustrations and shorter sentences in the next report."
       ],
-      "answer": "Model evaluating source credibility, purpose and evidence before paraphrasing.",
+      "answer": "Model checking source credibility and purpose before paraphrasing.",
       "correctIndex": 1,
       "keyClue": "Digital literacy includes evaluating and responsibly communicating information.",
       "why": "Source evaluation and paraphrasing address credibility and understanding.",
@@ -3659,10 +3659,10 @@
       "options": [
         "Replace oral directions with written directions for every task.",
         "Simplify the academic objective until the learner can follow long directions.",
-        "Chunk oral directions, use relevant visual cues and ask the learner to restate them.",
+        "Chunk directions, add visual cues and ask for a restatement.",
         "Ask the learner to listen to a longer recording independently each day."
       ],
-      "answer": "Chunk oral directions, use relevant visual cues and ask the learner to restate them.",
+      "answer": "Chunk directions, add visual cues and ask for a restatement.",
       "correctIndex": 2,
       "keyClue": "Performance improves with visual support and repetition; maintain the learning goal.",
       "why": "Chunking, visual support and restatement scaffold and assess listening.",
@@ -3688,9 +3688,9 @@
         "Remove books about the hardship and replace them with unrelated fantasy texts.",
         "Select one celebratory book and use it only during a cultural heritage month.",
         "Keep the existing collection but invite students to draw new covers.",
-        "Add authentic texts showing diverse contemporary experiences and perspectives within the community."
+        "Add authentic texts depicting varied contemporary community experiences."
       ],
-      "answer": "Add authentic texts showing diverse contemporary experiences and perspectives within the community.",
+      "answer": "Add authentic texts depicting varied contemporary community experiences.",
       "correctIndex": 3,
       "keyClue": "Representation should reflect complexity and avoid reducing communities to one story.",
       "why": "Authentic varied perspectives provide fuller representation.",
@@ -3713,12 +3713,12 @@
       "format": "wgu-scenario",
       "prompt": "An informational text describes a wetland's plants, then explains how a drought reduced their growth and changed animal habitats. Which organizer best supports understanding the second part?",
       "options": [
-        "A cause-and-effect organizer connecting drought, plant growth and habitat change.",
+        "A causal chain linking drought, plant growth and habitat.",
         "A sequence organizer listing each plant in the order it appears.",
         "A comparison chart listing characteristics of the plants and animals.",
         "A main-topic web collecting all wetland vocabulary from the text."
       ],
-      "answer": "A cause-and-effect organizer connecting drought, plant growth and habitat change.",
+      "answer": "A causal chain linking drought, plant growth and habitat.",
       "correctIndex": 0,
       "keyClue": "The second part explains causal relationships.",
       "why": "A causal chain captures the relationships the passage explains.",
@@ -3800,9 +3800,9 @@
         "Determine which text has the more interesting setting and read only that one.",
         "Compare the number of pages and identify the more difficult text.",
         "Treat both accounts as equally factual because their settings are historically accurate.",
-        "Compare factual claims and imagined narrative details, checking which assertions have evidence."
+        "Separate documented claims from invented details using evidence."
       ],
-      "answer": "Compare factual claims and imagined narrative details, checking which assertions have evidence.",
+      "answer": "Separate documented claims from invented details using evidence.",
       "correctIndex": 3,
       "keyClue": "Historical fiction may use real settings while inventing characters or events.",
       "why": "Separating evidence from invention supports genre and source understanding.",
@@ -3825,12 +3825,12 @@
       "format": "wgu-scenario",
       "prompt": "A student writes 'BT' for boat and 'FK' for fork, then reads both words back consistently. Which next instructional step is best supported?",
       "options": [
-        "Use oral segmentation and sound-spelling mapping to represent missing phonemes.",
+        "Map missing phonemes to letters through oral segmentation.",
         "Focus on paragraph organization and add a topic sentence to every response.",
         "Require memorization of complete word spellings without sound analysis.",
         "Teach punctuation through editing complete sentences independently."
       ],
-      "answer": "Use oral segmentation and sound-spelling mapping to represent missing phonemes.",
+      "answer": "Map missing phonemes to letters through oral segmentation.",
       "correctIndex": 0,
       "keyClue": "The student represents selected sounds but omits others.",
       "why": "Segmenting and mapping helps the learner represent more phonemes.",
@@ -3854,11 +3854,11 @@
       "prompt": "A student has a complete opinion draft with accurate spelling and punctuation, but the strongest reason appears in the conclusion and two paragraphs repeat the same point. What should the teacher recommend first?",
       "options": [
         "Edit the punctuation to improve sentence-level correctness.",
-        "Revise the organization by moving the strongest reason and combining repeated ideas.",
+        "Reorganize the reasons and combine repeated ideas.",
         "Publish the draft and evaluate its formatting with a checklist.",
         "Return to prewriting and abandon all existing draft material."
       ],
-      "answer": "Revise the organization by moving the strongest reason and combining repeated ideas.",
+      "answer": "Reorganize the reasons and combine repeated ideas.",
       "correctIndex": 1,
       "keyClue": "The problem concerns organization and redundancy, not mechanics.",
       "why": "Revising changes content and organization to improve coherence.",
@@ -3883,10 +3883,10 @@
       "options": [
         "Can you add three adjectives to describe the garden more vividly?",
         "Can you move the title to the center and correct capitalization?",
-        "Can you explain how each reason supports your claim and add a specific example?",
+        "How does each reason support your claim? Give an example.",
         "Can you add a fictional character and describe the character's feelings?"
       ],
-      "answer": "Can you explain how each reason supports your claim and add a specific example?",
+      "answer": "How does each reason support your claim? Give an example.",
       "correctIndex": 2,
       "keyClue": "The reasons need elaboration and a clear connection to the claim.",
       "why": "Reasoning and examples improve the support for the claim.",
@@ -3912,9 +3912,9 @@
         "Add dialogue to make each stage more engaging for readers.",
         "State a personal opinion about the most interesting stage.",
         "Alphabetize the scientific terms and keep the sentences in their current order.",
-        "Arrange the stages in logical sequence and add transitions such as next and finally."
+        "Sequence the stages logically and add time-order transitions."
       ],
-      "answer": "Arrange the stages in logical sequence and add transitions such as next and finally.",
+      "answer": "Sequence the stages logically and add time-order transitions.",
       "correctIndex": 3,
       "keyClue": "The task requires coherence in a process explanation.",
       "why": "Logical sequence and transitions make the process easy to follow.",
