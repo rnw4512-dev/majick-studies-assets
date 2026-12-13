@@ -148,6 +148,26 @@ Original art made by ChatGPT image generation on 2026-12-12 at the owner's reque
 
 Fitted by Claude with `fitshoe.py`: each shoe is scaled uniformly to her foot width and centred on her own foot, with its sole on her ground line. `hide2.py` makes `footwear/<id>-hide.webp`, which hides her skin and tights outside the shoe below its top edge, so her foot is inside the shoe and only the ankle, and the instep inside a pump's opening, show. No repainting.
 
+### Worn shoes v6 (Dec 12, ChatGPT 02_Footwear package, painted on her feet)
+
+Original art made by ChatGPT image generation on 2026-12-12 at the owner's request: 14 shoes painted in front view as worn on the avatar's own feet, on her 887 × 1774 standing master (heels on her heel-stance feet). No photos of real people, no brands. Untouched files in `asset-sources/approved/chatgpt-dec12/worn-shoes/v6/`:
+- `v6/ankle-boots-chestnut.png`, SHA256 6b582189bd017bcdaf23da8c26181b5a7ced5a601b268003b9646bcd5db93d47
+- `v6/ankle-strap-heels-black.png`, SHA256 35fc4ba5adc6ba206cec0e2e12e0db1d41e696912269932b7539b127a24f92b6
+- `v6/buckle-booties-cream.png`, SHA256 306c5ed27c315cf6ba8f77800245492045d58e119b0339d45e75c7494c770120
+- `v6/chain-booties-violet.png`, SHA256 917b826f58c43d8da0772e19614db88ccd53039ae062508f158eba88460541b0
+- `v6/heeled-knee-boots-violet.png`, SHA256 0277afb8fba7323e68921402778c8a5736378bac00f4526b25fa9de232a22b35
+- `v6/laced-booties-black.png`, SHA256 389e825d6da103f9793b52da5dd5487cc23071ee733a58f7f3183e1f65db15d7
+- `v6/laced-knee-boots-black.png`, SHA256 101fab34dca44aa9a42d41bded6d64a5fe55a33db5272b80c5d494b676e58ed8
+- `v6/loafers-chestnut.png`, SHA256 04a31eb0e545aecdb0d09ee5e36d3ac13ba8c709434d3efd6c47fbd089a75cd4
+- `v6/maryjane-heels-crimson.png`, SHA256 99f9dac9569b152e4247ceeb769f41cf972702b1fc20d430fa16cde47758ab6a
+- `v6/pumps-black.png`, SHA256 9c10c5e7e331f47f7c0af976ea4c79e3fa26e1d1c570afc8c306e520fdb2617e
+- `v6/pumps-crimson.png`, SHA256 17f2b72e57b443d8238f151f186d9c89799d20bf3fbb859ae686f91f5e146aad
+- `v6/sneakers-navy.png`, SHA256 cdb4bda8df1a035a1deb33ddfd2ebebe511676d5fbc5a8bcc28d10d88dda872e
+- `v6/star-loafers-crimson.png`, SHA256 f288eff7a30cc85a41590fb0aa07f475e6910a55cab41df5d8b7c0c662ddc676
+- `v6/strappy-heels-violet.png`, SHA256 105e3afedeef20da1ab4a5a5d3e5d71102246952ac3bf32b9afd56bc0f5fa5ee
+
+Fitted by Claude with `shoes6.py` (uses `fit887.py` and `hide2.py`): each painting is mapped from the 887 canvas onto the 420 × 920 avatar with the same scale and offset as her body, stray marks and painted leg-contour lines are removed, and `footwear/<id>-hide.webp` hides her skin and tights outside the shoe so her foot is inside it. These replace every footwear item except the tall boots (60 ids). Colours ChatGPT did not paint are recoloured by Claude from the painted colour of the same style (leather and canvas only; gold, soles and laces keep their colours). `star-sneakers-*` use ChatGPT's star-style navy sneaker; the plain `sneakers-*` keep that shape too. Replaces the Dec 12 pumps-black and sneakers-navy fits above.
+
 ### Worn-on-body repaint (Dec 12)
 
 The same approved ChatGPT art, refitted and repainted by script; no new outside art. Scripts and settings are in `asset-sources/approved/chatgpt-dec09/scripts/v2/worn-repaint/` (`run.sh` repeats the whole pass from the previous release).
