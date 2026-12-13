@@ -3391,7 +3391,9 @@
         "Sequencing measures chronology rather than responses.",
         "Trait comparison targets a different aspect of character analysis.",
         "Summarizing the ending may omit the response to a challenge."
-      ]
+      ],
+      "conceptId": "standard-alignment",
+      "conceptRule": "Match an assessment to the standard's required thinking and content, not just its topic."
     },
     {
       "id": "d669-quality-dec12-02",
@@ -3419,7 +3421,9 @@
         "A cumulative sequence and mastery checks directly support structured literacy.",
         "Flexible choices are useful but do not guarantee systematic progression.",
         "Themes support language learning, not necessarily systematic code instruction."
-      ]
+      ],
+      "conceptId": "systematic-structured-literacy",
+      "conceptRule": "Structured literacy teaches skills explicitly, systematically and cumulatively, using assessment to guide pacing."
     },
     {
       "id": "d669-quality-dec12-03",
@@ -3503,7 +3507,9 @@
         "The examples do not show a short-vowel deficit.",
         "Single-letter blending is already supported by CVC performance.",
         "Inflectional endings are unrelated to the observed initial pattern."
-      ]
+      ],
+      "conceptId": "printed-digraph-mapping",
+      "conceptRule": "When errors cluster around a printed sound-spelling pattern, explicitly teach that correspondence in decoding and encoding."
     },
     {
       "id": "d669-quality-dec12-06",
@@ -3559,7 +3565,9 @@
         "Speed alone is not appropriate for Ana, and harder text may compound Ben's errors.",
         "Ana needs automaticity; Ben needs accurate word recognition before rate pressure.",
         "Discussion and unsupported rereading do not directly target both profiles."
-      ]
+      ],
+      "conceptId": "fluency-accuracy-automaticity",
+      "conceptRule": "Use accuracy and effort together: teach missing decoding patterns when accuracy is weak; support automaticity and phrasing when accuracy is strong."
     },
     {
       "id": "d669-quality-dec12-08",
@@ -3615,7 +3623,9 @@
         "Rehearsal may improve clarity but does not require responsive listening.",
         "Reading summaries provides turns but not necessarily exchange.",
         "Counting participation monitors quantity rather than interaction quality."
-      ]
+      ],
+      "conceptId": "responsive-discourse",
+      "conceptRule": "Collaborative discourse requires listening, responding to others' ideas, and building shared understanding."
     },
     {
       "id": "d669-quality-dec12-10",
@@ -3643,7 +3653,9 @@
         "Source evaluation and paraphrasing address credibility and understanding.",
         "Technical efficiency does not address source reliability.",
         "Visual presentation does not establish credibility or comprehension."
-      ]
+      ],
+      "conceptId": "digital-source-evaluation",
+      "conceptRule": "Digital communication requires evaluating authorship, purpose and evidence, not just operating tools or formatting information."
     },
     {
       "id": "d669-quality-dec12-11",
@@ -3727,7 +3739,9 @@
         "Order of mention is not the same as causation.",
         "Comparison does not directly represent environmental effects.",
         "A vocabulary web may omit the causal structure."
-      ]
+      ],
+      "conceptId": "informational-cause-effect",
+      "conceptRule": "Choose a text organizer that represents the relationship the text explains, not just the words or sequence it contains."
     },
     {
       "id": "d669-quality-dec12-14",
@@ -3755,7 +3769,9 @@
         "Flashback interrupts present chronology to portray earlier events.",
         "Climax refers to the turning point or peak of conflict.",
         "Resolution addresses how the conflict concludes."
-      ]
+      ],
+      "conceptId": "narrative-time-shift",
+      "conceptRule": "A flashback depicts earlier events; foreshadowing suggests events that may occur later."
     },
     {
       "id": "d669-quality-dec12-15",
@@ -3839,7 +3855,9 @@
         "Paragraph organization does not address partial sound representation.",
         "Memorization alone misses the emerging alphabetic skill.",
         "Punctuation is not the demonstrated spelling need."
-      ]
+      ],
+      "conceptId": "emerging-phoneme-spelling",
+      "conceptRule": "Partial sound representations call for phoneme segmentation and mapping missing sounds to print."
     },
     {
       "id": "d669-quality-dec12-18",
@@ -3867,7 +3885,9 @@
         "Revising changes content and organization to improve coherence.",
         "Publishing before addressing organization leaves the problem unresolved.",
         "A writer can revisit planning without discarding a usable draft."
-      ]
+      ],
+      "conceptId": "revision-versus-editing",
+      "conceptRule": "Revision changes meaning, organization or clarity; editing corrects conventions such as punctuation and spelling."
     },
     {
       "id": "d669-quality-dec12-19",
@@ -3923,6 +3943,306 @@
         "Opinion does not fix the sequence of information.",
         "Alphabetizing vocabulary does not organize a chronological process.",
         "Logical sequence and transitions make the process easy to follow."
+      ]
+    },
+    {
+      "id": "d669-transfer-dec12-01",
+      "course": "D669",
+      "section": "Section 1",
+      "lessonId": "d669-s1-l1-3",
+      "topicId": "d669-s1-l1-3",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria transfer practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "standard-alignment",
+      "conceptRule": "Match an assessment to the standard's required thinking and content, not just its topic.",
+      "prompt": "A fourth-grade standard requires students to explain how an author supports a point using evidence. The assessment currently asks students to identify the main idea. Which replacement task best measures the standard?",
+      "options": [
+        "Identify the main idea and list three interesting facts in the text.",
+        "Explain how two details support one of the author's claims.",
+        "Summarize the article and explain the meaning of its key vocabulary.",
+        "Write an opinion about the topic and support it with personal experiences."
+      ],
+      "correctIndex": 1,
+      "answer": "Explain how two details support one of the author's claims.",
+      "keyClue": "The standard asks how evidence supports a claim, rather than merely locating information.",
+      "why": "The task requires the exact reasoning named in the standard.",
+      "distractorRationales": [
+        "Main idea identification and fact listing do not show the support relationship.",
+        "The task requires the exact reasoning named in the standard.",
+        "Summarizing and vocabulary are distinct skills.",
+        "Supporting one's own opinion is not analyzing the author's evidence."
+      ]
+    },
+    {
+      "id": "d669-transfer-dec12-02",
+      "course": "D669",
+      "section": "Section 1",
+      "lessonId": "d669-s1-l1-2",
+      "topicId": "d669-s1-l1-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria transfer practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "systematic-structured-literacy",
+      "conceptRule": "Structured literacy teaches skills explicitly, systematically and cumulatively, using assessment to guide pacing.",
+      "prompt": "A teacher introduces a new vowel pattern each Monday. On Friday, students read that week's words accurately, but a cumulative probe shows they confuse earlier patterns. Which revision best supports structured literacy?",
+      "options": [
+        "Keep introducing one new pattern weekly, and assign independent reading on Fridays.",
+        "Replace the scope and sequence with lessons based on each student's favorite book.",
+        "Add cumulative practice and use mastery checks to guide pacing.",
+        "Teach the new pattern first and reserve all review until the end of the unit."
+      ],
+      "correctIndex": 2,
+      "answer": "Add cumulative practice and use mastery checks to guide pacing.",
+      "keyClue": "The cumulative probe reveals poor retention of previously taught patterns.",
+      "why": "Cumulative retrieval and responsive pacing target the evidence.",
+      "distractorRationales": [
+        "Weekly introduction without cumulative review leaves the gap.",
+        "Book choice does not ensure explicit sequential instruction.",
+        "Cumulative retrieval and responsive pacing target the evidence.",
+        "Delayed review does not address the immediate retention problem."
+      ]
+    },
+    {
+      "id": "d669-transfer-dec12-03",
+      "course": "D669",
+      "section": "Section 2",
+      "lessonId": "d669-s2-phonics-detail",
+      "topicId": "d669-s2-phonics-detail",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria transfer practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "printed-digraph-mapping",
+      "conceptRule": "When errors cluster around a printed sound-spelling pattern, explicitly teach that correspondence in decoding and encoding.",
+      "prompt": "A learner reads and spells simple CVC words accurately. In reading, the learner says tin for thin and tick for thick. In spelling, the learner writes TIN for thin. Which instructional focus best matches these errors?",
+      "options": [
+        "Contrast the short vowel sounds in CVC words using printed word sorts.",
+        "Review final consonants in spoken and printed words across several patterns.",
+        "Practice oral syllable counting with words containing several syllables.",
+        "Map th to its sound and practice reading and spelling th words."
+      ],
+      "correctIndex": 3,
+      "answer": "Map th to its sound and practice reading and spelling th words.",
+      "keyClue": "The learner consistently substitutes t for the printed th pattern.",
+      "why": "Explicit th mapping targets the demonstrated decoding and encoding need.",
+      "distractorRationales": [
+        "The vowel is not the recurring error.",
+        "The errors occur at the initial consonant correspondence.",
+        "The words are monosyllabic; syllable counting misses the pattern.",
+        "Explicit th mapping targets the demonstrated decoding and encoding need."
+      ]
+    },
+    {
+      "id": "d669-transfer-dec12-04",
+      "course": "D669",
+      "section": "Section 2",
+      "lessonId": "d669-s2-l3-7",
+      "topicId": "d669-s2-l3-7",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria transfer practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "fluency-accuracy-automaticity",
+      "conceptRule": "Use accuracy and effort together: teach missing decoding patterns when accuracy is weak; support automaticity and phrasing when accuracy is strong.",
+      "prompt": "On an accessible passage, Liam reads accurately but slowly and word by word. Zoe reads quickly, repeatedly guessing unfamiliar words from their first letters. Which plan is best?",
+      "options": [
+        "Liam: supported repeated reading; Zoe: explicit decoding instruction.",
+        "Liam: harder unfamiliar passages; Zoe: rapid reading of familiar passages.",
+        "Liam: vocabulary discussion; Zoe: expressive reading with a partner.",
+        "Liam: isolated phoneme identification; Zoe: independent timed reading."
+      ],
+      "correctIndex": 0,
+      "answer": "Liam: supported repeated reading; Zoe: explicit decoding instruction.",
+      "keyClue": "Liam's recognition is accurate but effortful; Zoe's guessing compromises accuracy.",
+      "why": "The pairing targets each learner's actual bottleneck.",
+      "distractorRationales": [
+        "The pairing targets each learner's actual bottleneck.",
+        "Harder texts and rate practice do not address the demonstrated needs.",
+        "Neither intervention directly targets both profiles.",
+        "The pairing does not address Zoe's inaccurate word recognition."
+      ]
+    },
+    {
+      "id": "d669-transfer-dec12-05",
+      "course": "D669",
+      "section": "Section 3",
+      "lessonId": "d669-s3-l2-2",
+      "topicId": "d669-s3-l2-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria transfer practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "responsive-discourse",
+      "conceptRule": "Collaborative discourse requires listening, responding to others' ideas, and building shared understanding.",
+      "prompt": "In a book club, students each make a text-supported claim, but their comments do not connect. What would best develop collaborative discourse?",
+      "options": [
+        "Give each student a longer individual presentation with no interruptions.",
+        "Have students keep written records of the number of times they speak.",
+        "Ask students to use a partner's idea as a starting point for a response.",
+        "Provide a model answer for each student to read aloud in turn."
+      ],
+      "correctIndex": 2,
+      "answer": "Ask students to use a partner's idea as a starting point for a response.",
+      "keyClue": "Individual contributions are strong, but interaction between contributions is absent.",
+      "why": "Building from a partner's idea teaches connected discussion.",
+      "distractorRationales": [
+        "Longer presentations do not teach responsive exchange.",
+        "Counting turns measures participation, not discourse quality.",
+        "Building from a partner's idea teaches connected discussion.",
+        "Reading model responses does not require engaging with peers."
+      ]
+    },
+    {
+      "id": "d669-transfer-dec12-06",
+      "course": "D669",
+      "section": "Section 3",
+      "lessonId": "d669-s3-l1-3",
+      "topicId": "d669-s3-l1-3",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria transfer practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "digital-source-evaluation",
+      "conceptRule": "Digital communication requires evaluating authorship, purpose and evidence, not just operating tools or formatting information.",
+      "prompt": "A class creates a website about local wildlife. One student uses an advertisement as the only source for a factual claim about animal habitats. What should the teacher model first?",
+      "options": [
+        "Compare the claim with credible sources and identify the advertiser's purpose.",
+        "Use a consistent website layout and add captions to each photograph.",
+        "Convert each source into a shorter paragraph with a clear topic sentence.",
+        "Choose the most recent image and use a hyperlink to the advertisement."
+      ],
+      "correctIndex": 0,
+      "answer": "Compare the claim with credible sources and identify the advertiser's purpose.",
+      "keyClue": "A commercial source is being treated as sufficient factual evidence.",
+      "why": "Checking purpose and corroboration directly addresses credibility.",
+      "distractorRationales": [
+        "Checking purpose and corroboration directly addresses credibility.",
+        "Layout does not establish source reliability.",
+        "Summarization alone cannot establish accuracy.",
+        "Linking to the advertisement does not evaluate the claim."
+      ]
+    },
+    {
+      "id": "d669-transfer-dec12-07",
+      "course": "D669",
+      "section": "Section 4",
+      "lessonId": "d669-s4-l1-3",
+      "topicId": "d669-s4-l1-3",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria transfer practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "informational-cause-effect",
+      "conceptRule": "Choose a text organizer that represents the relationship the text explains, not just the words or sequence it contains.",
+      "prompt": "An article explains that building a dam reduced downstream water flow, which affected fish spawning. A student lists the three events but cannot explain how they connect. Which organizer best addresses the difficulty?",
+      "options": [
+        "A timeline listing the dates on which the events appeared in the article.",
+        "A cause-and-effect chain connecting the dam, flow and spawning.",
+        "A comparison table describing the physical characteristics of two fish species.",
+        "A concept map listing definitions of unfamiliar environmental vocabulary."
+      ],
+      "correctIndex": 1,
+      "answer": "A cause-and-effect chain connecting the dam, flow and spawning.",
+      "keyClue": "The student's difficulty concerns why the events are connected.",
+      "why": "The chain models the causal relationship described in the article.",
+      "distractorRationales": [
+        "Chronology alone does not establish causation.",
+        "The chain models the causal relationship described in the article.",
+        "The comparison does not represent the causal chain.",
+        "Vocabulary definitions do not directly explain relationships."
+      ]
+    },
+    {
+      "id": "d669-transfer-dec12-08",
+      "course": "D669",
+      "section": "Section 4",
+      "lessonId": "d669-s4-l1-2",
+      "topicId": "d669-s4-l1-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria transfer practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "narrative-time-shift",
+      "conceptRule": "A flashback depicts earlier events; foreshadowing suggests events that may occur later.",
+      "prompt": "A novel begins with a student receiving an award. In the next chapter, the narrator describes the student's first unsuccessful audition two years earlier before returning to the award ceremony. What narrative device is illustrated by the second chapter?",
+      "options": [
+        "Foreshadowing, because the award hints at future opportunities.",
+        "Climax, because the award represents the peak of the story's conflict.",
+        "Resolution, because the student eventually achieves a goal.",
+        "Flashback, because the story returns to an earlier event."
+      ],
+      "correctIndex": 3,
+      "answer": "Flashback, because the story returns to an earlier event.",
+      "keyClue": "The chapter depicts an event earlier than the narrative's present.",
+      "why": "Returning to an earlier audition is a flashback.",
+      "distractorRationales": [
+        "Foreshadowing hints at future events instead of depicting the past.",
+        "The shift in time does not itself identify the conflict's climax.",
+        "Achieving the goal is not the time-shift device.",
+        "Returning to an earlier audition is a flashback."
+      ]
+    },
+    {
+      "id": "d669-transfer-dec12-09",
+      "course": "D669",
+      "section": "Section 5",
+      "lessonId": "d669-s5-l1-1",
+      "topicId": "d669-s5-l1-1",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria transfer practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "emerging-phoneme-spelling",
+      "conceptRule": "Partial sound representations call for phoneme segmentation and mapping missing sounds to print.",
+      "prompt": "A learner writes 'MP' for map and 'DG' for dog, and can name the letters used. What instructional response best builds on this spelling evidence?",
+      "options": [
+        "Teach capitalization and spacing using a model sentence for each word.",
+        "Ask the learner to memorize the complete words using repeated copying.",
+        "Segment each spoken word and map all sounds to letters.",
+        "Teach paragraph planning with a picture-based story organizer."
+      ],
+      "correctIndex": 2,
+      "answer": "Segment each spoken word and map all sounds to letters.",
+      "keyClue": "The learner records initial and final consonants but omits medial vowels.",
+      "why": "Segmentation and mapping target the missing medial sounds.",
+      "distractorRationales": [
+        "Sentence conventions do not address omitted phonemes.",
+        "Copying does not explicitly develop sound-to-letter mapping.",
+        "Segmentation and mapping target the missing medial sounds.",
+        "Paragraph organization is unrelated to the spelling pattern."
+      ]
+    },
+    {
+      "id": "d669-transfer-dec12-10",
+      "course": "D669",
+      "section": "Section 5",
+      "lessonId": "d669-s5-l2-1",
+      "topicId": "d669-s5-l2-1",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria transfer practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "revision-versus-editing",
+      "conceptRule": "Revision changes meaning, organization or clarity; editing corrects conventions such as punctuation and spelling.",
+      "prompt": "A student's informational draft has conventional spelling and punctuation, but it introduces a technical term after using it several times and leaves out a key explanation. Which action should the student take first?",
+      "options": [
+        "Check commas in compound sentences and capitalization in each heading.",
+        "Format the title and publish the draft for the class to read.",
+        "Copy the draft neatly and check spelling against a word list.",
+        "Move the definition earlier and add the missing explanation."
+      ],
+      "correctIndex": 3,
+      "answer": "Move the definition earlier and add the missing explanation.",
+      "keyClue": "The draft's issues affect reader understanding rather than conventions.",
+      "why": "Reorganizing and adding meaning are revision strategies.",
+      "distractorRationales": [
+        "Editing mechanics leaves the explanation gap unresolved.",
+        "Publishing before clarifying content preserves the problem.",
+        "Copying and spelling checks do not improve content.",
+        "Reorganizing and adding meaning are revision strategies."
       ]
     }
   ]
