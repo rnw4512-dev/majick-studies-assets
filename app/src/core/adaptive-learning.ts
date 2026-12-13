@@ -1,4 +1,4 @@
-import {questions,assessmentEligible,type D669Question} from './d669-content'
+import {questions,assessmentEligible,transferMission,type D669Question} from './d669-content'
 import type {Study} from './d669-study'
 export const adaptivePool=[...new Map(questions.filter(assessmentEligible).map(q=>[q.id,q])).values()]
 const byId=new Map(adaptivePool.map(q=>[q.id,q]))
@@ -24,12 +24,19 @@ export function adaptiveMission(study:Study,now:number,limit=10){
   if(level.has(q.section))continue
   const seen=adaptivePool.filter(x=>x.section===q.section&&history.has(x.id))
   const ratio=seen.length?seen.filter(x=>history.get(x.id)!.correct).length/seen.length:0
-  level.set(q.section,seen.length>=10&&ratio>=.85?4:seen.length>=5&&ratio>=.7?3:2)
+  level.set(q.section,seen.length>=15&&ratio>=.85?5:seen.length>=10&&ratio>=.85?4:seen.length>=5&&ratio>=.7?3:2)
+ }
+ const alternatives=transferMission(study.attempts,now,limit)
+ const replacementConcepts=new Set(alternatives.map(q=>q.conceptId))
+ // When a new scenario can test a weak/due concept, prefer it over repeating
+ // the same question. Non-tagged items retain the existing schedule.
+ for(const q of alternatives.filter(q=>adaptivePool.some(p=>p.conceptId===q.conceptId&&history.has(p.id)&&(!history.get(p.id)!.correct||(history.get(p.id)!.due??Infinity)<=now)))){
+  selected.push(q);counts.set(q.section,(counts.get(q.section)??0)+1)
  }
  const tier=(q:D669Question)=>{const h=history.get(q.id);return !h?3:!h.correct?(h.misses>=2?0:1):h.due!==null&&h.due<=now?2:h.due===null?4:5}
  // Never fill a mission with items whose known review date is still in the future.
  for(const rank of [0,1,2,3,4]){
-  const pool=adaptivePool.filter(q=>tier(q)===rank)
+  const pool=adaptivePool.filter(q=>tier(q)===rank&&!selected.some(x=>x.id===q.id)&&!(q.conceptId&&replacementConcepts.has(q.conceptId)&&selected.some(x=>x.conceptId===q.conceptId)))
   while(pool.length&&selected.length<limit){
    pool.sort((a,b)=>(counts.get(a.section)??0)-(counts.get(b.section)??0)||(history.get(b.id)?.misses??0)-(history.get(a.id)?.misses??0)||(rank===3?Math.abs((a.difficulty??3)-(level.get(a.section)??2))-Math.abs((b.difficulty??3)-(level.get(b.section)??2)):0)||(history.get(a.id)?.due??history.get(a.id)?.last??0)-(history.get(b.id)?.due??history.get(b.id)?.last??0)||a.id.localeCompare(b.id))
    const q=pool.shift()!;selected.push(q);counts.set(q.section,(counts.get(q.section)??0)+1)
