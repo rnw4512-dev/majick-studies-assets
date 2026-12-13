@@ -43,8 +43,18 @@
  }
  async function reactToAnswer(){await tick();if(!r.answers[r.index])return;reaction++;if(r.answers[r.index].correct&&r.answers[r.index].judgmentCorrect!==false)onCorrect(card);await tick();nextButton?.focus()}
  async function submit(choice:string){if(!q||answer||!canAnswerGame(r)||choice===r.removed)return;if(await change(s=>answerGame(s,game,choice)))await reactToAnswer()}
+ async function revealEvidence(index:number){
+  if(await change(s=>inspectEvidence(s,game,index))){
+   await tick()
+   if(canAnswerGame(r)&&innerWidth<820){
+    const first=card?.querySelector<HTMLButtonElement>('.game-options button:not(:disabled)')
+    first?.focus({preventScroll:true})
+    first?.scrollIntoView({block:'nearest',behavior:'instant'})
+   }
+  }
+ }
  async function judge(value:'valid'|'hexed'){if(await change(s=>judgeHex(s,game,value))){await tick();if(value==='valid')await reactToAnswer();else anchor?.focus({preventScroll:true})}}
- async function next(){if(await change(s=>advanceGame(s,game))){await tick();if(r.complete){const g=r.grants;earned=[...(g?.seal?['Realm Seal +25 XP']:[]),...(g?.fragment?['+1 egg fragment']:[]),...(g?.lore?[g.lore===9?'Lore pages 1–9 unlocked':g.lore+' lore pages unlocked']:[]),...(g?.sparks?['Mending Sparks: '+g.sparks]:[])];if(earned.length)onCorrect(card)}anchor?.focus({preventScroll:true})}}
+ async function next(){if(await change(s=>advanceGame(s,game))){await tick();if(r.complete){const g=r.grants;earned=[...(g?.seal?['Realm Seal +25 XP']:[]),...(g?.fragment?['+1 egg fragment']:[]),...(g?.lore?[g.lore===9?'Lore pages 1–9 unlocked':g.lore+' lore pages unlocked']:[]),...(g?.sparks?['Mending Sparks: '+g.sparks]:[])];if(earned.length)onCorrect(card)}anchor?.focus({preventScroll:true});anchor?.scrollIntoView({block:'nearest',behavior:'instant'})}}
  async function review(id?:string){const item=id?gameQuestionById.get(id):q,p=item&&(lessonPosition(item)??{section:Math.max(0,Number(item.section.replace('Section ',''))-1),lesson:0,topic:0});if(p&&await change(s=>updateStudy(s,d=>selectLesson(d,p.section,p.lesson,p.topic))))window.location.hash='#/learn'}
  function key(e:KeyboardEvent){if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLSelectElement)return
  if(busy){const k=e.key.toLowerCase(),i=k.length===1&&'12345'.includes(k)?Number(k)-1:'abcde'.indexOf(k);if(k.length===1&&i>=0&&q&&!answer){e.preventDefault();queued={index:r.index,id:q.id,option:i}}return}
@@ -66,7 +76,7 @@
  {#if classification}<small>Matching and sorting are practice only. No study attempts or academic XP are recorded.</small>{/if}
  {#if q&&!academicBankIds.has(q.id)}<small>Practice — not an official WGU question</small>{/if}
  {#if game==='hex-breaker'}<div class="claim"><strong>⬡ Claim: {slot?.claim}</strong><div class="mechanic-controls"><button class="portal" aria-pressed={slot?.judgment==='valid'} disabled={busy||!!answer||!!slot?.judgment} onclick={()=>judge('valid')}>Valid</button><button class="portal" aria-pressed={slot?.judgment==='hexed'} disabled={busy||!!answer||!!slot?.judgment} onclick={()=>judge('hexed')}>Hexed</button></div><small>Valid submits the claim. Hexed rejects it and opens the correction choices.</small></div>{/if}
- {#if investigation}<p class="case-decision">{investigation.decision}</p><div class="evidence-grid">{#each investigation.evidence as evidence,i}<button class="portal scroll-card" class:opened={slot?.inspected?.includes(i)??false} data-testid={'evidence-'+i} aria-expanded={slot?.inspected?.includes(i)??false} disabled={busy||!!answer||slot?.inspected?.includes(i)} onclick={()=>change(s=>inspectEvidence(s,game,i))}>{slot?.inspected?.includes(i)?evidence:'✧ Open evidence '+(i+1)}</button>{/each}</div><small>Open all three evidence cards before choosing.</small>{/if}
+ {#if investigation}<p class="case-decision">{investigation.decision}</p><div class="evidence-grid">{#each investigation.evidence as evidence,i}<button class="portal scroll-card" class:opened={slot?.inspected?.includes(i)??false} data-testid={'evidence-'+i} aria-expanded={slot?.inspected?.includes(i)??false} disabled={busy||!!answer||slot?.inspected?.includes(i)} onclick={()=>revealEvidence(i)}>{slot?.inspected?.includes(i)?evidence:'✧ Open evidence '+(i+1)}</button>{/each}</div><small>Open all three evidence cards before choosing.</small>{/if}
  {#if game!=='hex-breaker'||slot?.judgment==='hexed'||answer}<div class="game-options" class:locked-options={!!investigation&&!canAnswerGame(r)&&!answer} class:star-options={game==='memory-constellation'}>{#if investigation&&!canAnswerGame(r)&&!answer}<small class="locked-hint">Open all three evidence cards to unlock these answers.</small>{/if}{#each options as option,i}
  <button class="portal" class:right={!!answer&&option===expected} class:wrong={!!answer&&answer.choice===option&&!answer.correct} disabled={busy||!!answer||!canAnswerGame(r)||option===r.removed} onclick={()=>submit(option)}><span aria-hidden="true">{String.fromCharCode(65+i)}.</span> {#if game==='memory-constellation'}<span class="answer-star" aria-hidden="true">✧</span>{/if}  {optionLabel(option)}{#if answer&&answer.choice===option&&game==='section-sort'} <img class="reward-icon" src={icon(rewardIcons.pick)} alt="Your pick"/>{/if}{#if option===r.removed} · Removed by Assist{/if}{#if answer&&option===expected} ✓{/if}</button>
  {/each}</div>{/if}
