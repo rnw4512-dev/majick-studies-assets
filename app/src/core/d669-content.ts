@@ -109,7 +109,7 @@ export function adjacentTopic(section: number, lesson: number, topic: number, di
 }
 
 export type PracticeMode = 'guided' | 'independent'
-export type PracticeAttempt = {question:string; correct:boolean; mode:string}
+export type PracticeAttempt = {question:string; correct:boolean; mode:string; chosen?:string; at?:string}
 export type PracticeScope = 'topic' | 'lesson' | 'section-review'
 export type PracticeSelection = {questions:D669Question[]; scope:PracticeScope}
 export const belongsToTopic=(q:D669Question,t:LessonTopic)=>q.lessonId===t.id||q.topicId===t.id||!!t.quizIds?.includes(q.id)
@@ -193,6 +193,58 @@ export function transferCoverage(attempts:readonly PracticeAttempt[]){
  const total=new Set(questions.flatMap(q=>q.conceptId?[q.conceptId]:[])).size
  return {total,demonstrated:[...evidence.values()].filter(g=>g.correct>=2&&g.missed===0).length}
 }
+
+// Conservative concept evidence: a delayed transfer requires a first-ever exposure
+// to a distinct scenario, independently correct at least 72h after an earlier
+// independently correct scenario. Missing timestamps never imply retention.
+const TRANSFER_DELAY=3*86400000
+export function conceptLearningProfile(attempts:readonly PracticeAttempt[],now=Date.now()){
+ const groups=new Map<string,D669Question[]>()
+ for(const q of questions)if(q.conceptId&&assessmentEligible(q)){
+  const g=groups.get(q.conceptId)??[];g.push(q);groups.set(q.conceptId,g)
+ }
+ const byId=new Map(questions.map(q=>[q.id,q])),seen=new Set<string>()
+ const firstCorrect=new Map<string,Map<string,number>>(),retained=new Map<string,number>(),latest=new Map<string,PracticeAttempt>(),freshCorrect=new Map<string,number>()
+ for(const a of attempts){
+  const q=byId.get(a.question),fresh=!seen.has(a.question);seen.add(a.question)
+  if(!q||!assessmentEligible(q)||(a.mode!=='independent'&&a.mode!=='test')||typeof a.chosen!=='string'||!q.options.includes(a.chosen))continue
+  const correct=a.chosen===q.answer
+  if(fresh&&correct)freshCorrect.set(q.id,1)
+  latest.set(q.id,{...a,correct})
+  if(!q.conceptId||!correct)continue
+  const time=typeof a.at==='string'?Date.parse(a.at):NaN
+  if(!Number.isFinite(time)||time>now)continue
+  const times=firstCorrect.get(q.conceptId)??new Map<string,number>()
+  if(fresh&&[...times].some(([id,t])=>id!==q.id&&time-t>=TRANSFER_DELAY))retained.set(q.conceptId,time)
+  if(!times.has(q.id))times.set(q.id,time)
+  firstCorrect.set(q.conceptId,times)
+ }
+ const rows=[...groups].map(([id,bank])=>{
+  const correct=bank.filter(q=>latest.get(q.id)?.correct===true).length
+  const misses=bank.filter(q=>latest.get(q.id)?.correct===false)
+  const unseen=bank.filter(q=>!seen.has(q.id))
+  const times=firstCorrect.get(id),first=times?.size?Math.min(...times.values()):null
+  const due=first===null?null:first+TRANSFER_DELAY
+  const retainedAt=retained.get(id)??null
+  const retainedNow=retainedAt!==null&&misses.length===0
+  return {id,rule:bank[0].conceptRule??'',total:bank.length,correct,missed:misses.length,unseen:unseen.length,unseenQuestions:unseen,due,retainedAt,retained:retainedNow,
+   dueFresh:!retainedNow&&due!==null&&due<=now&&unseen.length>0,
+   misconceptions:misses.map(q=>{const a=latest.get(q.id)!;const i=q.options.indexOf(a.chosen!);return {id:q.id,chosen:a.chosen!,explanation:q.distractorRationales?.[i]??q.why,rule:q.conceptRule??q.why}})
+  }
+ })
+ return {rows,retained:rows.filter(r=>r.retained).length,demonstrated:rows.filter(r=>r.correct>=2&&r.missed===0).length,due:rows.filter(r=>r.dueFresh).length,
+  firstExposureCorrect:freshCorrect.size,firstExposureAttempted:[...latest.keys()].filter(id=>{const first=attempts.find(a=>a.question===id);return first?.mode==='independent'||first?.mode==='test'}).length}
+}
+// A dedicated fresh transfer quest never substitutes a repeat for an unseen case.
+export function transferMission(attempts:readonly PracticeAttempt[],now=Date.now(),limit=10){
+ const rows=conceptLearningProfile(attempts,now).rows
+ const rank=(r:typeof rows[number])=>r.dueFresh?0:r.missed?1:r.correct===1?2:r.correct===0?3:4
+ return rows.filter(r=>r.unseen>0).sort((a,b)=>rank(a)-rank(b)||(a.due??Infinity)-(b.due??Infinity)||a.id.localeCompare(b.id)).slice(0,limit).map(r=>{
+  const target=r.correct>=1?5:4
+  return [...r.unseenQuestions].sort((a,b)=>Math.abs((a.difficulty??3)-target)-Math.abs((b.difficulty??3)-target)||a.id.localeCompare(b.id))[0]
+ })
+}
+
 // Mixed course practice is independent of the currently open lesson.
  // Prefer globally unseen items, then least-exposed items; alternate sections
  // among equally exposed questions. Never change assessment eligibility.
