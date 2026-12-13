@@ -69,10 +69,10 @@ it('mixed practice covers all five sections and exhausts unseen prompts before r
 })
 
 it('tracks concept transfer across distinct independent scenarios, not repeated or guided answers',()=>{
- const pair=questions.filter(q=>q.conceptId==='standard-alignment');expect(pair).toHaveLength(2);
+ const pair=questions.filter(q=>q.conceptId==='standard-alignment');expect(pair).toHaveLength(3);
  const [a,b]=pair;const attempts=[{question:a.id,correct:true,mode:'independent'},{question:a.id,correct:true,mode:'independent'},{question:b.id,correct:true,mode:'guided'}];
  expect(conceptEvidence(attempts).get(a.conceptId!)).toEqual({attempted:1,correct:1,missed:0});expect(transferCoverage(attempts).demonstrated).toBe(0);
  expect(transferCoverage([...attempts,{question:b.id,correct:true,mode:'test'}]).demonstrated).toBe(1);
  expect(transferCoverage([...attempts,{question:b.id,correct:false,mode:'independent'}]).demonstrated).toBe(0);
- const next=mixedPractice('independent',[{question:a.id,correct:false,mode:'independent'}]);expect(next.some(q=>q.id===b.id)).toBe(true);expect(next.some(q=>q.id===a.id)).toBe(false)
+ const next=mixedPractice('independent',[{question:a.id,correct:false,mode:'independent'}]);expect(next.some(q=>q.conceptId===a.conceptId&&q.id!==a.id)).toBe(true);expect(next.some(q=>q.id===a.id)).toBe(false)
 })
