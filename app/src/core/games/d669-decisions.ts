@@ -26,14 +26,14 @@ const vocabularyGroups=[
 ]
 const glossaryMap=new Map(glossary)
 const vocabSeen=new Set<string>()
-export const vocabularyDecisions:Decision[]=vocabularyGroups.flatMap(group=>group.flatMap((term,i)=>{
+export const vocabularyDecisions:Decision[]=vocabularyGroups.flatMap((group,gi)=>group.flatMap((term,i)=>{
  if(vocabSeen.has(term)||!glossaryMap.has(term))return []
  vocabSeen.add(term)
  const options=[term,...group.filter(t=>t!==term&&glossaryMap.has(t)).slice(0,3)]
  const offset=i%options.length;options.push(...options.splice(0,offset))
  const definition=glossaryMap.get(term)!
- return [{id:'d669-vocab-'+term.toLowerCase().replace(/[^a-z0-9]+/g,'-'),course:'D669',competency:'Vocabulary',prompt:'Which course term matches this meaning? '+definition,options,answer:term,why:term+': '+definition,distractorRationales:options.map(t=>t+': '+glossaryMap.get(t)!)}]
+ return [{id:'d669-vocab-'+term.toLowerCase().replace(/[^a-z0-9]+/g,'-'),course:'D669',competency:'Vocabulary',topic:['d669-s5-l1-1','d669-s5-l3-1','d669-s4-l1-1','d669-s4-l1-4','d669-s4-l1-4','d669-s4-l1-3','d669-s4-l1-2','d669-s3-l3-2','d669-s2-l2-2','d669-s1-l1-2','d669-s2-l3-8','d669-s2-phonics-detail','d669-s1-l1-3','d669-s1-l2-2','d669-s2-l2-1','d669-s2-l3-8'][gi],prompt:'Which course term matches this meaning? '+definition,options,answer:term,why:term+': '+definition,distractorRationales:options.map(t=>t+': '+glossaryMap.get(t)!)}]
 }))
-export const oracleDecisions=[...originalOracleDecisions,...questions.filter(q=>assessmentEligible(q)&&q.section==='Section 2'&&!originalOracleIds.has(q.id)).map(adapt),...vocabularyDecisions]
-export const councilDecisions:Decision[]=[...interventionDecisions,...questions.filter(q=>assessmentEligible(q)&&q.section!=='Section 2'&&q.format==='wgu-scenario').map(adapt)]
+export const oracleDecisions=[...originalOracleDecisions,...questions.filter(q=>assessmentEligible(q)&&!originalOracleIds.has(q.id)).map(adapt),...vocabularyDecisions]
+export const councilDecisions:Decision[]=interventionDecisions
 export const trialDecisions=(attempts:Parameters<typeof wholeCourseTest>[0]=[])=>wholeCourseTest(attempts).map(adapt)
