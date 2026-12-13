@@ -10,7 +10,7 @@
   import { emitRoomReaction } from '../magic/room-reactions'
   import { tick } from 'svelte'
   import {
-    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, quickPractice, mixedPractice, transferCoverage, sourceLink, topicPractice, wholeCourseTest
+    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, lessonPractice, quickPractice, mixedPractice, transferCoverage, sourceLink, topicPractice, wholeCourseTest
   } from '../../core/d669-content'
   import {
     advanceStudyWithReport, masterySummary, mistakeBank, sectionProgress, selectLesson, startStudy, studyFrom, studyQuestion, studyScore, submitAnswer, updateStudy, saveReasoning,
@@ -52,7 +52,7 @@
   let nextTopic = $derived(adjacentTopic(study.section, study.lesson, study.topic, 1))
   let practiceMode = $state<'guided' | 'independent'>('guided')
   let linkedQuestions = $derived(topicPractice(study.section, practiceMode, topic, study.lesson, study.attempts))
-  let lastScope = $state<'quick' | 'section' | 'topic' | 'mixed'>('section')
+  let lastScope = $state<'quick' | 'section' | 'topic' | 'mixed' | 'lesson'>('section')
   let mistakes = $derived(mistakeBank(study))
   let transfer = $derived(transferCoverage(study.attempts))
   let canStart = $derived(!session || session.index === session.ids.length)
@@ -93,9 +93,9 @@
     }
   }
 
-  async function start(mode: StudyMode, scope: 'quick' | 'section' | 'topic' | 'mixed' = 'section') {
+  async function start(mode: StudyMode, scope: 'quick' | 'section' | 'topic' | 'mixed' | 'lesson' = 'section') {
     if (!canStart) return
-    const bank = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic, study.lesson, study.attempts).questions : scope === 'quick' ? quickPractice(study.section, mode, study.lesson, study.attempts) : scope === 'mixed' ? mixedPractice(mode, study.attempts) : sectionPractice(study.section, mode, study.attempts)
+    const bank = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic, study.lesson, study.attempts).questions : scope === 'quick' ? quickPractice(study.section, mode, study.lesson, study.attempts) : scope === 'mixed' ? mixedPractice(mode, study.attempts) : scope === 'lesson' ? lessonPractice(study.section, mode, study.lesson, study.attempts) : sectionPractice(study.section, mode, study.attempts)
     if (!bank.length) return
     lastScope = scope
     if (await change(state => updateStudy(state, draft => startStudy(draft, mode, bank, scope)), 'session')) {
@@ -104,6 +104,13 @@
     }
   }
 
+  async function practiceSection(index:number) {
+    if(!canStart||busy)return
+    const bank=sectionPractice(index,practiceMode,study.attempts)
+    if(!bank.length)return
+    lastScope='section'
+    if(await change(state=>updateStudy(state,d=>{selectLesson(d,index,0,0);startStudy(d,practiceMode,bank,'section')}),'session')){await tick();anchor?.focus()}
+  }
   async function repairSession(bank:D669Question[]) {
     if(!canStart||!bank.length)return
     if(await change(state=>updateStudy(state,draft=>startStudy(draft,'independent',bank)),'session')){await tick();anchor?.focus()}
@@ -178,7 +185,9 @@
   {#if issue}<p class="d669-glass" role="alert">{issue}</p>{/if}
   {#if view === 'home'}
     <div class="d669-glass">
-      <h3>Study sections</h3>
+      <h3>Study sections · 1–5</h3>
+      <div class="d669-controls"><label>Practice mode<select aria-label="Course practice mode" bind:value={practiceMode} disabled={busy}><option value="guided">Guided practice</option><option value="independent">Independent practice</option></select></label></div>
+      <p>All five sections are open. Choose a section to study its lessons or begin its questions directly.</p>
       <button class="portal" disabled={busy || !canStart || !mistakes.length} onclick={repairMistakes}>Repair mistakes ({mistakes.length})</button>
       {#if !canStart && mistakes.length}<p>Finish your saved session before starting mistake repair.</p>{/if}
       {#if canStart}
@@ -192,7 +201,9 @@
           <h3>{item.title}</h3>
           <p>Independent and test coverage: {mastery.attempted} / {mastery.total} attempted · {mastery.correct} currently correct · {mastery.missed} to repair</p>
           <p>{sectionProgress(study, index, 'guided')} guided correct · {sectionProgress(study, index, 'independent')} independent correct</p>
-          <button class="portal" onclick={() => openLesson(index, 0)} disabled={busy}>Open section {index + 1} <PortalArrow/></button>
+          <p>{sectionPractice(index,practiceMode).length} questions available in this mode</p>
+          <div class="d669-controls"><button class="portal" onclick={() => openLesson(index, 0)} disabled={busy}>Open section {index + 1} <PortalArrow/></button>
+          <button class="portal" onclick={() => practiceSection(index)} disabled={busy||!canStart||!sectionPractice(index,practiceMode).length}>Practice section {index + 1} questions</button></div>
         </article>
       {/each}
     </div>
@@ -203,6 +214,9 @@
     <div class="d669-glass">
       <h3 tabindex="-1" bind:this={anchor}>{section.title}</h3>
       <div class="d669-controls">
+        <label>Section<select aria-label="Study section" value={study.section} disabled={busy} onchange={event=>openLesson(Number(event.currentTarget.value),0,0)}>
+          {#each sections as item,index}<option value={index}>{item.title}</option>{/each}
+        </select></label>
         <label>Lesson<select aria-label="Lesson" value={study.lesson} disabled={busy} onchange={event => openLesson(study.section, Number(event.currentTarget.value))}>
           {#each section.lessons as item, index}<option value={index}>{item.title}</option>{/each}
         </select></label>
@@ -223,6 +237,8 @@
       <button class="portal" disabled={busy || !previousTopic} onclick={() => previousTopic && openLesson(previousTopic.section, previousTopic.lesson, previousTopic.topic)}>← Previous topic</button>
       <button class="portal" disabled={busy || !nextTopic} onclick={() => nextTopic && openLesson(nextTopic.section, nextTopic.lesson, nextTopic.topic)}>Next topic →</button>
       <button class="portal" disabled={busy || !canStart || !linkedQuestions.questions.length} onclick={() => start(practiceMode, 'topic')}>Practice this topic</button>
+      <button class="portal" disabled={busy||!canStart||!lessonPractice(study.section,practiceMode,study.lesson).length} onclick={()=>start(practiceMode,'lesson')}>Practice all lesson questions</button>
+      <small>{linkedQuestions.questions.length} topic/review questions · {lessonPractice(study.section,practiceMode,study.lesson).length} lesson questions · {sectionPractice(study.section,practiceMode).length} section questions</small>
       {#if !linkedQuestions.questions.length}<small>No practice questions are linked to this topic yet.</small>
       {:else if linkedQuestions.scope === 'lesson'}<small>This part has no questions of its own — practicing {lesson.title.split(':')[0]} questions.</small>
       {:else if linkedQuestions.scope === 'section-review'}<small>Practicing a review of the whole section.</small>{/if}
@@ -247,7 +263,7 @@
       <article class="d669-paper" aria-label={modeName}>
         {#if question}
           <h3 tabindex="-1" bind:this={anchor}>{question.prompt}</h3>
-          <div class="session-line"><p>{modeName} · Question {session.index + 1} of {session.ids.length}</p><button class="end-session" disabled={busy} onclick={endSession}>End session</button></div>
+          <div class="session-line"><p>{modeName} · {question.section} · Question {session.index + 1} of {session.ids.length}</p><button class="end-session" disabled={busy} onclick={endSession}>End session</button></div>
           {#if !assessmentEligible(question)}<p>Ungraded source practice</p>{/if}
           <div class="d669-answers">
             {#each question.options as option}
@@ -286,6 +302,7 @@
           <a class="portal" href="#/archive">Export my progress</a>
           <div class="d669-controls">
             <button class="portal" onclick={() => panel = 'lesson'}>Return to lesson</button>
+            {#if session.mode!=='test'&&study.section<sections.length-1}<button class="portal" disabled={busy} onclick={()=>openLesson(study.section+1,0,0)}>Open next section ({study.section+2}) <PortalArrow/></button>{/if}
             {#if session.exam}<a class="portal" href="#/trials">Review results in the Oracle and Exam Day</a>{:else if !session.review}<button class="portal" disabled={busy} onclick={() => start(session!.mode, session!.practiceScope ?? lastScope)}>Try again</button>{/if}
           </div>
         {/if}
