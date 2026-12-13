@@ -217,4 +217,329 @@ export const interventionDecisions:Decision[]=[
       "Targets transcription while preserving meaningful writing."
     ]
   }
+,
+{
+  "id": "d669-council-digraph",
+  "course": "D669",
+  "competency": "Section 2",
+  "topic": "d669-s2-phonics-detail",
+  "prompt": "Which intervention should the team try first?",
+  "evidence": [
+    "CVC word reading: 18/20",
+    "Reads ship as sip and chat as cat",
+    "Oral segmentation: accurately identifies sounds in spoken words"
+  ],
+  "options": [
+    "Map and practice common consonant digraphs in reading and spelling.",
+    "Review oral syllable segmentation using multisyllabic words.",
+    "Teach short-vowel contrasts through CVC word sorts.",
+    "Practice expression using familiar connected text."
+  ],
+  "answer": "Map and practice common consonant digraphs in reading and spelling.",
+  "why": "Explicit mapping directly targets the missing spelling patterns.",
+  "keyClue": "The errors cluster around printed consonant digraphs.",
+  "distractorRationales": [
+    "Explicit mapping directly targets the missing spelling patterns.",
+    "Oral segmentation is already relatively strong.",
+    "The vowel is not the recurring error.",
+    "Prosody practice does not teach digraph correspondences."
+  ]
+},
+{
+  "id": "d669-council-encoding",
+  "course": "D669",
+  "competency": "Section 2",
+  "topic": "d669-s2-phonics-detail",
+  "prompt": "What is the most targeted next instructional step?",
+  "evidence": [
+    "Reads CVC words accurately",
+    "Spells stop as SOP and flag as FAG",
+    "Orally blends spoken words correctly"
+  ],
+  "options": [
+    "Review letter names using alphabet cards.",
+    "Use phoneme segmentation and sound-spelling mapping for consonant clusters.",
+    "Teach vowel teams in multisyllabic words.",
+    "Use repeated passage reading to increase rate."
+  ],
+  "answer": "Use phoneme segmentation and sound-spelling mapping for consonant clusters.",
+  "why": "Segmenting and mapping every phoneme targets cluster spelling.",
+  "keyClue": "The student omits consonants in clusters when encoding.",
+  "distractorRationales": [
+    "Letter naming does not address the observed omission.",
+    "Segmenting and mapping every phoneme targets cluster spelling.",
+    "Vowel teams are not implicated in these errors.",
+    "Rate practice does not directly support encoding."
+  ]
+},
+{
+  "id": "d669-council-language",
+  "course": "D669",
+  "competency": "Section 2",
+  "topic": "d669-s2-l3-8",
+  "prompt": "Which instruction is the best next step?",
+  "evidence": [
+    "Accurate decoding and appropriate pace",
+    "Cannot explain unfamiliar academic words",
+    "Understands passages better after vocabulary is explained"
+  ],
+  "options": [
+    "Increase practice with irregular word recognition.",
+    "Teach consonant blends through explicit word reading.",
+    "Teach word meanings with examples, contexts and meaningful word parts.",
+    "Assign timed rereading of the same passage."
+  ],
+  "answer": "Teach word meanings with examples, contexts and meaningful word parts.",
+  "why": "Direct vocabulary instruction targets the identified need.",
+  "keyClue": "Comprehension improves when word meaning is supported.",
+  "distractorRationales": [
+    "Word recognition is not the demonstrated bottleneck.",
+    "The evidence does not identify a consonant-blend gap.",
+    "Direct vocabulary instruction targets the identified need.",
+    "Timing does not teach word meanings."
+  ]
+},
+{
+  "id": "d669-council-inference",
+  "course": "D669",
+  "competency": "Section 2",
+  "topic": "d669-s2-l3-9",
+  "prompt": "Which scaffold should the teacher use first?",
+  "evidence": [
+    "Reads the passage accurately",
+    "Identifies explicitly stated facts",
+    "Cannot infer why a character changes plans"
+  ],
+  "options": [
+    "Have the student reread aloud for expression.",
+    "Teach additional letter-sound correspondences.",
+    "Have the student copy the paragraph containing the event.",
+    "Model combining textual clues with relevant knowledge to infer a motive."
+  ],
+  "answer": "Model combining textual clues with relevant knowledge to infer a motive.",
+  "why": "The model directly teaches reasoning from clues.",
+  "keyClue": "Literal recall is strong but inference is weak.",
+  "distractorRationales": [
+    "Expression is not the demonstrated need.",
+    "Accurate decoding does not indicate a code deficit.",
+    "Copying does not teach inference.",
+    "The model directly teaches reasoning from clues."
+  ]
+},
+{
+  "id": "d669-council-alignment",
+  "course": "D669",
+  "competency": "Section 1",
+  "topic": "d669-s1-l1-3",
+  "prompt": "Which revised assessment best matches the learning target?",
+  "evidence": [
+    "Target: compare two characters' responses to a challenge",
+    "Students identify characters accurately",
+    "Existing quiz asks students to list story events"
+  ],
+  "options": [
+    "Ask students to compare both responses using details from the story.",
+    "Ask students to sequence the events chronologically.",
+    "Ask students to define unfamiliar words from the text.",
+    "Ask students to identify the setting and main characters."
+  ],
+  "answer": "Ask students to compare both responses using details from the story.",
+  "why": "This assesses the precise performance named in the target.",
+  "keyClue": "The target requires comparison of responses.",
+  "distractorRationales": [
+    "This assesses the precise performance named in the target.",
+    "Chronology alone does not measure comparison.",
+    "Vocabulary is a different construct.",
+    "Identification does not establish comparison."
+  ]
+},
+{
+  "id": "d669-council-cumulative",
+  "course": "D669",
+  "competency": "Section 1",
+  "topic": "d669-s1-l1-2",
+  "prompt": "Which resource adjustment best supports structured literacy?",
+  "evidence": [
+    "Lessons introduce new spelling patterns each week",
+    "No planned cumulative review",
+    "Students forget previously taught patterns"
+  ],
+  "options": [
+    "Select a different independent book for every student.",
+    "Add explicit cumulative review and checks before advancing to new patterns.",
+    "Increase the number of new patterns introduced each week.",
+    "Replace decoding instruction with topic-based discussion."
+  ],
+  "answer": "Add explicit cumulative review and checks before advancing to new patterns.",
+  "why": "Cumulative practice and checks address the retention gap.",
+  "keyClue": "Previously taught skills are not being retained.",
+  "distractorRationales": [
+    "Book choice alone does not address cumulative instruction.",
+    "Cumulative practice and checks address the retention gap.",
+    "Faster introduction may exacerbate the problem.",
+    "Discussion supports language but does not replace code instruction."
+  ]
+},
+{
+  "id": "d669-council-digital",
+  "course": "D669",
+  "competency": "Section 3",
+  "topic": "d669-s3-l1-3",
+  "prompt": "Which mini-lesson best addresses the evidence?",
+  "evidence": [
+    "Digital report has attractive slides",
+    "Student copies facts from an anonymous page",
+    "Cannot identify who wrote the page or why"
+  ],
+  "options": [
+    "Teach more consistent slide transitions.",
+    "Teach keyboard shortcuts for faster editing.",
+    "Model evaluating authorship, purpose and evidence before paraphrasing.",
+    "Require additional images in the presentation."
+  ],
+  "answer": "Model evaluating authorship, purpose and evidence before paraphrasing.",
+  "why": "Source evaluation and paraphrasing target the gap.",
+  "keyClue": "The problem is evaluating and using digital information.",
+  "distractorRationales": [
+    "Transitions are a presentation feature, not source evaluation.",
+    "Efficiency is not the demonstrated concern.",
+    "Source evaluation and paraphrasing target the gap.",
+    "More images do not establish credibility."
+  ]
+},
+{
+  "id": "d669-council-listening",
+  "course": "D669",
+  "competency": "Section 3",
+  "topic": "d669-s3-l2-3",
+  "prompt": "Which support should be introduced first?",
+  "evidence": [
+    "Student answers brief oral questions accurately",
+    "Misses steps in lengthy spoken directions",
+    "Succeeds when directions are chunked and modeled"
+  ],
+  "options": [
+    "Require longer directions without repetition.",
+    "Remove opportunities for spoken directions.",
+    "Replace the academic task with an easier unrelated task.",
+    "Chunk directions, provide visual cues and ask the student to restate the steps."
+  ],
+  "answer": "Chunk directions, provide visual cues and ask the student to restate the steps.",
+  "why": "This scaffolds listening and checks understanding.",
+  "keyClue": "Shorter, supported oral directions improve performance.",
+  "distractorRationales": [
+    "Longer unsupported directions repeat the barrier.",
+    "Removing oral practice prevents skill development.",
+    "Lowering the task target is not justified.",
+    "This scaffolds listening and checks understanding."
+  ]
+},
+{
+  "id": "d669-council-textstructure",
+  "course": "D669",
+  "competency": "Section 4",
+  "topic": "d669-s4-l1-3",
+  "prompt": "Which organizer is best for this informational text?",
+  "evidence": [
+    "Article explains a river flood",
+    "Describes heavy rain, rising water and road closures",
+    "Student lists facts but cannot connect them"
+  ],
+  "options": [
+    "A cause-and-effect chain connecting the events.",
+    "A character-trait chart with supporting quotations.",
+    "A word web grouping words by spelling pattern.",
+    "A compare-and-contrast chart about unrelated rivers."
+  ],
+  "answer": "A cause-and-effect chain connecting the events.",
+  "why": "A causal chain makes those relationships explicit.",
+  "keyClue": "The article explains causal relationships.",
+  "distractorRationales": [
+    "A causal chain makes those relationships explicit.",
+    "Character analysis is not the target.",
+    "Spelling groups do not represent causality.",
+    "An unrelated comparison does not explain the passage."
+  ]
+},
+{
+  "id": "d669-council-poetry",
+  "course": "D669",
+  "competency": "Section 4",
+  "topic": "d669-s4-l1-4",
+  "prompt": "Which instruction best develops understanding of the poem?",
+  "evidence": [
+    "Student accurately reads the poem aloud",
+    "Interprets 'the sun smiled' literally",
+    "Can describe real weather conditions"
+  ],
+  "options": [
+    "Review reading rate using the same poem.",
+    "Model personification and discuss how the human action affects meaning.",
+    "Teach students to identify rhyme words only.",
+    "Practice locating the title and author."
+  ],
+  "answer": "Model personification and discuss how the human action affects meaning.",
+  "why": "Personification instruction targets figurative interpretation.",
+  "keyClue": "Literal interpretation of a human quality applied to the sun is the barrier.",
+  "distractorRationales": [
+    "Rate is not the demonstrated difficulty.",
+    "Personification instruction targets figurative interpretation.",
+    "Rhyme does not explain the figurative phrase.",
+    "Text identification does not teach figurative meaning."
+  ]
+},
+{
+  "id": "d669-council-revision",
+  "course": "D669",
+  "competency": "Section 5",
+  "topic": "d669-s5-l2-1",
+  "prompt": "Which writing conference focus is best supported?",
+  "evidence": [
+    "Draft has accurate punctuation and spelling",
+    "Two paragraphs repeat one idea",
+    "Reader cannot follow the order of the reasons"
+  ],
+  "options": [
+    "Edit capital letters and punctuation.",
+    "Publish the draft and assess presentation.",
+    "Revise the organization and combine redundant ideas.",
+    "Practice handwriting and letter formation."
+  ],
+  "answer": "Revise the organization and combine redundant ideas.",
+  "why": "Revision directly improves organization and content.",
+  "keyClue": "The difficulty is organization rather than mechanics.",
+  "distractorRationales": [
+    "Mechanics are already accurate.",
+    "Publishing would leave the coherence issue unresolved.",
+    "Revision directly improves organization and content.",
+    "Handwriting is not the identified barrier."
+  ]
+},
+{
+  "id": "d669-council-opinion",
+  "course": "D669",
+  "competency": "Section 5",
+  "topic": "d669-s5-l3-1",
+  "prompt": "What feedback should the teacher offer?",
+  "evidence": [
+    "Opinion draft states a clear claim",
+    "Includes two relevant reasons",
+    "Does not explain how either reason supports the claim"
+  ],
+  "options": [
+    "Add descriptive adjectives to every sentence.",
+    "Correct spacing and title placement first.",
+    "Replace the claim with an imagined story.",
+    "Explain each reason's connection to the claim and add a concrete example."
+  ],
+  "answer": "Explain each reason's connection to the claim and add a concrete example.",
+  "why": "Explanation and examples strengthen the argument.",
+  "keyClue": "The reasons need elaboration and reasoning.",
+  "distractorRationales": [
+    "Description alone does not establish support.",
+    "Formatting is secondary to reasoning.",
+    "A story changes the purpose of the writing.",
+    "Explanation and examples strengthen the argument."
+  ]
+}
 ]
