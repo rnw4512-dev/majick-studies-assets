@@ -11,6 +11,8 @@
  import ConstellationBoard from './ConstellationBoard.svelte'
  import DecisionWorkshop from './DecisionWorkshop.svelte'
  import {nextWorkshop,workshopMastery} from '../../core/games/workshop-mastery'
+ import {endWorkshopRound} from '../../core/games/workshop-checkpoints'
+ import {endRealmGame} from '../../core/games/session'
  import {builtInCourses} from '../../core/games/builtin-courses'
  import MatchingWorkshop from './MatchingWorkshop.svelte'
  import TileWorkshop from './TileWorkshop.svelte'
@@ -28,7 +30,7 @@
  async function open(id:RealmId,replay=false){
   if(busy)return
   busy=true;issue=''
-  try{const old=games.rounds[id];if(!old||replay)onWorkspace(await store.update(workspace.localRevision,s=>startRealmGame(s,id)));emitRoomReaction('portal','games',Math.max(0,realmGames.findIndex(g=>g.id===id))%4);selected=id;serial++;await tick()}
+  try{const old=games.rounds[id];if(!old||replay)onWorkspace(await store.update(workspace.localRevision,s=>startRealmGame(s,id)));emitRoomReaction('portal','games',Math.max(0,realmGames.findIndex(g=>g.id===id))%4);selected=id;serial++;await tick();document.querySelector('.realm-room .constellation,.realm-room .game-card')?.scrollIntoView({block:'start'})}
   catch(e){const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest);issue=e instanceof Error?e.message:'Save failed.'}
   finally{busy=false}
  }
@@ -40,22 +42,38 @@
   else return false
   return true
  }
+ // End buttons (owner request): end the workshop round or game round now; answers already given stay recorded.
+ function workshopKey(w:NonNullable<typeof workshop>){
+  if(w==='pillars'||w==='rope')return 'match:'+(w==='pillars'?course.pillars:course.rope).id
+  if(w==='diagnosis'||w==='council')return 'decision:'+(w==='diagnosis'?course.diagnosis:course.council)[0]?.id
+  return 'tile:'+(w==='forge'?course.forge:course.pattern)[0]?.id
+ }
+ async function endWorkshop(){
+  const w=workshop;if(!w||busy||!confirm('End this session now? Answers you already gave are saved; next time starts a fresh round.'))return
+  busy=true;issue=''
+  try{onWorkspace(await store.update(workspace.localRevision,s=>endWorkshopRound(s,workshopKey(w))));workshop=null}catch{issue='Could not end the session. Your progress is safe.'}finally{busy=false}
+ }
+ async function endGame(){
+  const g=selected;if(!g||busy||!confirm('End this game now? Answers you already gave are saved; next time starts a fresh round.'))return
+  busy=true;issue=''
+  try{onWorkspace(await store.update(workspace.localRevision,s=>endRealmGame(s,g)));selected=undefined}catch{issue='Could not end the game. Your progress is safe.'}finally{busy=false}
+ }
 </script>
 <section class="realm-room" aria-label="Game Realm activities">
  {#if issue}<p role="alert">{issue}</p>{/if}
  {#if workshop}<div class="workshop-atmosphere" aria-hidden="true" style:--workshop-art={'url("'+backdrop(workshop)?.full+'")'}><img src={icon(workshopSprites[workshop])} alt=""/><img src={icon("puzzle-star-tokens")} alt=""/></div>{/if}
  {#if workshop==='diagnosis'||workshop==='council'}
   {#key courseId+":"+workshop}<DecisionWorkshop {workspace} {store} {onWorkspace} {onCorrect} bank={workshop==='diagnosis'?course.diagnosis:course.council} title={workshop==='diagnosis'?"The Learning Oracle":"The Intervention Council"}/>{/key}
-  <button class="portal" onclick={()=>workshop=null}>Return to Game Realm</button>
+  <div class="session-actions"><button class="portal" onclick={()=>workshop=null}>Return to Game Realm</button><button class="end-session" disabled={busy} onclick={endWorkshop}>End session</button></div>
  {:else if workshop==='pillars'||workshop==='rope'}
   {#key courseId+":"+workshop}<MatchingWorkshop {workspace} {store} {onWorkspace} {onCorrect} pack={workshop==='pillars'?course.pillars:course.rope}/>{/key}
-  <button class="portal" onclick={()=>workshop=null}>Return to Game Realm</button>
+  <div class="session-actions"><button class="portal" onclick={()=>workshop=null}>Return to Game Realm</button><button class="end-session" disabled={busy} onclick={endWorkshop}>End session</button></div>
  {:else if workshop}
   {#key courseId+":"+workshop}<TileWorkshop {workspace} {store} {onWorkspace} {onCorrect} activities={workshop==='forge'?course.forge:course.pattern} title={workshop==='forge'?"The Alchemist's Forge":"The Pattern Sanctum"}/>{/key}
-  <button class="portal" onclick={()=>workshop=null}>Return to Game Realm</button>
+  <div class="session-actions"><button class="portal" onclick={()=>workshop=null}>Return to Game Realm</button><button class="end-session" disabled={busy} onclick={endWorkshop}>End session</button></div>
  {:else if selected&&info}
   {#key serial}{#if selected==='memory-constellation'&&games.rounds[selected]?.board}<ConstellationBoard {workspace} {store} {onWorkspace} {onCorrect} onReplay={()=>open(info.id,true)} onFinish={()=>selected=undefined}/>{:else}<GameCard {workspace} {store} game={selected} title={info.title} scenes={info.scenes} {onWorkspace} {onCorrect} onFinish={()=>selected=undefined} onReplay={()=>open(info.id,true)}/>{/if}{/key}
-  <button class="portal" onclick={()=>selected=undefined}>Save and return to Game Realm</button>
+  <div class="session-actions"><button class="portal" onclick={()=>selected=undefined}>Save and return to Game Realm</button>{#if games.rounds[selected]&&!games.rounds[selected].complete}<button class="end-session" disabled={busy} onclick={endGame}>End game</button>{/if}</div>
  {:else}
   <header class="realm-intro"><h2>Choose your trial</h2><label>Interactive activity course <select bind:value={courseId}>{#each [...builtInCourses.values()] as pack}<option value={pack.id}>{pack.id} · {pack.title}</option>{/each}</select></label><p>Guardian-powered practice · {Object.keys(games.mending).length} items awaiting mending</p></header>
   {#if recommendation}<article class="art-panel"><h3>Recommended guided quest</h3><p>{recommendation.title} · {recommendation.missed?recommendation.missed+' activities to repair':recommendation.unseen+' unseen activities'}</p><button class="portal" onclick={()=>workshop=recommendation!.id}>Start recommended game</button></article>{/if}
@@ -78,4 +96,4 @@
   <p><a class="portal" href="#/study/story">The Whispering Library</a></p>
  {/if}
 </section>
-<style>.realm-room{color:#fff0dc;display:grid;gap:.5rem}.realm-room h2,.realm-room h3,.realm-room p{margin:.25rem 0}.realm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.65rem}.realm-grid article{background:linear-gradient(145deg,#35214e,#22172f);border:1px solid #b399cd;border-radius:12px;padding:.8rem}.realm-grid h3{color:#ffe1a2}.realm-grid h3 span{font-size:1.5rem;text-shadow:0 0 12px #d8b2ff}.realm-grid p{font-size:.88rem}.featured-workshops{display:grid;gap:.6rem}.featured-workshops>h2{color:#ffe1a2}.quest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem}.quest-card{display:flex;flex-direction:column;gap:.35rem;min-width:0;padding:.8rem;border:1px solid var(--quest-accent);border-radius:14px;background:linear-gradient(155deg,#392551,#20142d)}.quest-card h3,.quest-card small{color:var(--quest-accent)}.quest-card p{flex:1}.quest-card .portal{min-height:44px;text-align:center;margin-top:auto;white-space:normal}.quest-emblem{position:relative;display:grid;place-items:center;height:96px;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse,#6c4c8566,transparent 65%),#1b112b}.quest-card progress{width:100%;accent-color:var(--quest-accent)}.realm-room{position:relative;isolation:isolate}.workshop-atmosphere{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:14px;background:linear-gradient(#21152e40,#21152ecc),var(--workshop-art) center top/cover no-repeat;pointer-events:none}.workshop-atmosphere img{position:absolute;right:2%;top:12%;width:58px;filter:drop-shadow(0 0 10px #d7adff);animation:relic-float 5s ease-in-out infinite}.workshop-atmosphere img+img{right:auto;left:2%;top:70%;animation-delay:-2s}.quest-emblem :global(.game-banner){position:absolute;inset:0;height:100%;margin:0;width:100%}.quest-emblem :global(.banner-label){display:none}.quest-sprite{position:absolute;right:8px;bottom:8px;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 9px var(--quest-accent));animation:relic-float 4s ease-in-out infinite}.realm-room:has(.workshop-atmosphere) :global(article.workshop),.realm-room:has(.workshop-atmosphere) :global(article.decision),.realm-room:has(.workshop-atmosphere) :global(article.matching){background:linear-gradient(145deg,#271939f5,#21152eee)}@keyframes relic-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@media(prefers-reduced-motion:reduce){.quest-sprite,.workshop-atmosphere img{animation:none}}</style>
+<style>.realm-room{color:#fff0dc;display:grid;gap:.5rem}.realm-room h2,.realm-room h3,.realm-room p{margin:.25rem 0}.realm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.65rem}.realm-grid article{background:linear-gradient(145deg,#35214e,#22172f);border:1px solid #b399cd;border-radius:12px;padding:.8rem}.realm-grid h3{color:#ffe1a2}.realm-grid h3 span{font-size:1.5rem;text-shadow:0 0 12px #d8b2ff}.realm-grid p{font-size:.88rem}.featured-workshops{display:grid;gap:.6rem}.featured-workshops>h2{color:#ffe1a2}.quest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem}.quest-card{display:flex;flex-direction:column;gap:.35rem;min-width:0;padding:.8rem;border:1px solid var(--quest-accent);border-radius:14px;background:linear-gradient(155deg,#392551,#20142d)}.quest-card h3,.quest-card small{color:var(--quest-accent)}.quest-card p{flex:1}.quest-card .portal{min-height:44px;text-align:center;margin-top:auto;white-space:normal}.quest-emblem{position:relative;display:grid;place-items:center;height:96px;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse,#6c4c8566,transparent 65%),#1b112b}.quest-card progress{width:100%;accent-color:var(--quest-accent)}.realm-room{position:relative;isolation:isolate}.workshop-atmosphere{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:14px;background:linear-gradient(#21152e40,#21152ecc),var(--workshop-art) center top/cover no-repeat;pointer-events:none}.workshop-atmosphere img{position:absolute;right:2%;top:12%;width:58px;filter:drop-shadow(0 0 10px #d7adff);animation:relic-float 5s ease-in-out infinite}.workshop-atmosphere img+img{right:auto;left:2%;top:70%;animation-delay:-2s}.quest-emblem :global(.game-banner){position:absolute;inset:0;height:100%;margin:0;width:100%}.quest-emblem :global(.banner-label){display:none}.quest-sprite{position:absolute;right:8px;bottom:8px;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 9px var(--quest-accent));animation:relic-float 4s ease-in-out infinite}.realm-room:has(.workshop-atmosphere) :global(article.workshop),.realm-room:has(.workshop-atmosphere) :global(article.decision),.realm-room:has(.workshop-atmosphere) :global(article.matching){background:linear-gradient(145deg,#271939f5,#21152eee)}@keyframes relic-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@media(prefers-reduced-motion:reduce){.quest-sprite,.workshop-atmosphere img{animation:none}}.session-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.end-session{min-height:44px;padding:.3rem .9rem;border:1px solid #c89ea6;border-radius:8px;background:#4a2836;color:#ffe9ec;font:inherit;cursor:pointer}.end-session:hover{background:#5c3141}.end-session:disabled{opacity:.5}</style>

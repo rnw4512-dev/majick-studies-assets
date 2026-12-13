@@ -84,6 +84,8 @@ function bossPool(s:WorkspaceState,id:RealmId){
  const hardest=pool.filter(q=>(gameQuestionById.get(q)?.difficulty??0)>=5)
  return hardest.length>=realmCount(id)*1.5?hardest:pool
 }
+// End an unfinished round now; answers already given stay recorded and the next visit starts a fresh round.
+export function endRealmGame(s:WorkspaceState,game:string){edit(s,g=>{delete g.rounds[game]})}
 export function startRealmGame(s:WorkspaceState,id:RealmId){
  if(id==='section-sort'){
   const rotation=gamesFrom(s).rotation??emptyRotation(),pool=realmPool(id)

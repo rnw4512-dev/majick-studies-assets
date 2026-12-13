@@ -36,3 +36,7 @@ export function decisionCheckpoint(s:WorkspaceState,key:string,bank:Decision[],f
  const score=typeof raw.score==='number'&&Number.isInteger(raw.score)&&raw.score>=0&&raw.score<=ordered.length?raw.score:0
  return {ordered,cursor,opened,choice,checked:raw.checked===true&&!!choice&&opened.length===(q?.evidence?.length??0),score,independent:raw.independent===true}
 }
+// End a workshop round: its saved place is cleared (answers already submitted stay recorded).
+export function endWorkshopRound(s:WorkspaceState,key:string){
+ const all={...object(s.progress.workshopCheckpointsV1)};delete all[key];s.progress.workshopCheckpointsV1=all
+}
