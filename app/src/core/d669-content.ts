@@ -38,6 +38,8 @@ export type D669Question = {
   options: string[]
   answer: string
   correctIndex?: number
+  conceptId?: string
+  conceptRule?: string
   keyClue?: string
   distractorRationales?: string[]
   why: string
@@ -184,13 +186,15 @@ export function quickPractice(section:number,mode:PracticeMode,lessonIndex:numbe
    if(seenPrompts.has(key))return false
    seenPrompts.add(key);return true
   })
-  const selected:D669Question[]=[],sectionCounts=new Map<string,number>()
+  const concepts=conceptEvidence(attempts)
+  const needsTransfer=(q:D669Question)=>{const e=q.conceptId?concepts.get(q.conceptId):undefined;return !!e&&(e.missed>0||e.correct===1)}
+  const selected:D669Question[]=[],sectionCounts=new Map<string,number>(),selectedConcepts=new Set<string>()
   while(selected.length<count&&pool.length){
    pool.sort((a,b)=>{
     const x=exposure.get(a.id),y=exposure.get(b.id)
-    return (x?.count??0)-(y?.count??0)||(sectionCounts.get(a.section)??0)-(sectionCounts.get(b.section)??0)||(x?.last??-1)-(y?.last??-1)||a.id.localeCompare(b.id)
+    return (x?.count??0)-(y?.count??0)||(sectionCounts.get(a.section)??0)-(sectionCounts.get(b.section)??0)||Number(!!a.conceptId&&selectedConcepts.has(a.conceptId))-Number(!!b.conceptId&&selectedConcepts.has(b.conceptId))||Number(needsTransfer(b))-Number(needsTransfer(a))||(x?.last??-1)-(y?.last??-1)||a.id.localeCompare(b.id)
    })
-   const q=pool.shift()!;selected.push(q);sectionCounts.set(q.section,(sectionCounts.get(q.section)??0)+1)
+   const q=pool.shift()!;selected.push(q);if(q.conceptId)selectedConcepts.add(q.conceptId);sectionCounts.set(q.section,(sectionCounts.get(q.section)??0)+1)
   }
   return selected
  }
