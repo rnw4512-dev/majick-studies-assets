@@ -146,6 +146,10 @@ export function orderPractice(section:number,mode:PracticeMode,pool:readonly D66
 export function sectionPractice(section:number,mode:PracticeMode,attempts:readonly PracticeAttempt[]=[]){
  return orderPractice(section,mode,questions.filter(q=>q.section==='Section '+(section+1)&&(mode==='guided'||assessmentEligible(q))),attempts)
 }
+export function lessonPractice(section:number,mode:PracticeMode,lessonIndex:number,attempts:readonly PracticeAttempt[]=[]){
+ const lesson=sections[section]?.lessons[lessonIndex]
+ return lesson?sectionPractice(section,mode,attempts).filter(q=>belongsToLesson(q,lesson)):[]
+}
 export function topicPractice(section:number,mode:PracticeMode,topic?:LessonTopic,lessonIndex?:number,attempts:readonly PracticeAttempt[]=[]):PracticeSelection{
  const pool=sectionPractice(section,mode,attempts)
  const exact=topic?pool.filter(q=>belongsToTopic(q,topic)):[]
