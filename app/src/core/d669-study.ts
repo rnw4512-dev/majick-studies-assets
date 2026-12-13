@@ -12,7 +12,7 @@ import { countDailyAnswer, repairCrystal, studyLoot, earnedStudyChest } from './
 export type StudyMode = 'guided' | 'independent' | 'test'
 type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode; at?:string }
 export type ExamDraft = {cursor:number;answers:string[];flags:number[];startedAt:number;deadline:number|null}
-type StudySession = { report?:SessionReportData; firstCorrectXP?:number; exam?:ExamDraft; mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
+type StudySession = { practiceScope?:'quick'|'section'|'topic'|'mixed'; report?:SessionReportData; firstCorrectXP?:number; exam?:ExamDraft; mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
 export type AssessmentResult = { ids: string[]; choices: string[]; score: number; sectionScores: { correct: number; total: number }[] }
 export type Study = { reportHistory?:ReportHistoryRow[]; story?: StoryState; oracle?: OracleState; assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
 const key = 'd669StudyV1'
@@ -51,9 +51,9 @@ export function selectLesson(study: Study, section: number, lesson: number, topi
   Object.assign(study, { section, lesson, topic, opened: true })
 }
 
-export function startStudy(study: Study, mode: StudyMode, bank: D669Question[]) {
+export function startStudy(study: Study, mode: StudyMode, bank: D669Question[], practiceScope?:StudySession['practiceScope']) {
   if (!bank.length || (mode === 'test' && ![50,55].includes(bank.length))) throw new Error('This question set is unavailable.')
-  study.session = { mode, ids: bank.map(question => question.id), index: 0, choices: [] }
+  study.session = { mode, ids: bank.map(question => question.id), index: 0, choices: [], ...(practiceScope?{practiceScope}:{}) }
 }
 
 export function studyQuestion(session: StudySession) {
