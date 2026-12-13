@@ -158,7 +158,18 @@ export function topicPractice(section:number,mode:PracticeMode,topic?:LessonTopi
 export function quickPractice(section:number,mode:PracticeMode,lessonIndex:number,attempts:readonly PracticeAttempt[]=[]){
  const pool=sectionPractice(section,mode,attempts),lesson=sections[section]?.lessons[lessonIndex]
  if(!lesson)return pool.slice(0,10)
- return [...pool.filter(q=>belongsToLesson(q,lesson)),...pool.filter(q=>!belongsToLesson(q,lesson))].slice(0,10)
+ // Quick 10 is a mixed practice session: keep the open lesson first among unseen
+ // items, but never fill a round with repeats while unseen section items remain.
+ // Exposure is shared across guided, independent and test attempts; evidence and
+ // reward eligibility remain separate and unchanged.
+ const seen=new Map<string,{count:number;last:number}>()
+ attempts.forEach((a,last)=>{const old=seen.get(a.question);seen.set(a.question,{count:(old?.count??0)+1,last})})
+ return pool.slice().sort((a,b)=>{
+  const x=seen.get(a.id),y=seen.get(b.id)
+  return Number(!!x)-Number(!!y)||
+   (!x&&!y?Number(!belongsToLesson(a,lesson))-Number(!belongsToLesson(b,lesson)):0)||
+   (x?.count??0)-(y?.count??0)||(x?.last??-1)-(y?.last??-1)
+ }).slice(0,10)
 }
 
 export function sourceLink(url: string): boolean {
