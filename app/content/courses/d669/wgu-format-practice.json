@@ -3364,6 +3364,566 @@
       "correctIndex": 3,
       "why": "Transitions improve coherence in informational writing.",
       "keyClue": "lacks connections"
+    },
+    {
+      "id": "d669-quality-dec12-01",
+      "course": "D669",
+      "section": "Section 1",
+      "lessonId": "d669-s1-l1-3",
+      "topicId": "d669-s1-l1-3",
+      "official": false,
+      "difficulty": 4,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A grade 2 standard asks students to describe how characters respond to challenges. A teacher plans a quiz asking students to sequence five events. Which revision would best align the assessment?",
+      "options": [
+        "Ask students to explain a character's response using a detail from the story.",
+        "Ask students to sequence five events and identify the setting of each.",
+        "Ask students to compare the main characters' physical traits.",
+        "Ask students to summarize the ending using three complete sentences."
+      ],
+      "answer": "Ask students to explain a character's response using a detail from the story.",
+      "correctIndex": 0,
+      "keyClue": "The standard targets responses to challenges, not simply events.",
+      "why": "This task measures the intended skill and asks for textual support.",
+      "distractorRationales": [
+        "This task measures the intended skill and asks for textual support.",
+        "Sequencing measures chronology rather than responses.",
+        "Trait comparison targets a different aspect of character analysis.",
+        "Summarizing the ending may omit the response to a challenge."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-02",
+      "course": "D669",
+      "section": "Section 1",
+      "lessonId": "d669-s1-l1-2",
+      "topicId": "d669-s1-l1-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A school is choosing between two literacy resources. Both have decodable texts, but only one specifies a cumulative sound-spelling sequence and checks mastery before adding new patterns. Which feature most strongly supports structured literacy?",
+      "options": [
+        "A collection of leveled texts organized mainly by overall reading difficulty.",
+        "A planned progression of explicit correspondences with cumulative review.",
+        "A broad menu of activities teachers can select without a teaching sequence.",
+        "A weekly reading theme supported by vocabulary and discussion tasks."
+      ],
+      "answer": "A planned progression of explicit correspondences with cumulative review.",
+      "correctIndex": 1,
+      "keyClue": "Explicit, systematic and cumulative instruction is the distinguishing evidence.",
+      "why": "A cumulative sequence and mastery checks directly support structured literacy.",
+      "distractorRationales": [
+        "Text difficulty alone does not establish a systematic phonics sequence.",
+        "A cumulative sequence and mastery checks directly support structured literacy.",
+        "Flexible choices are useful but do not guarantee systematic progression.",
+        "Themes support language learning, not necessarily systematic code instruction."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-03",
+      "course": "D669",
+      "section": "Section 1",
+      "lessonId": "d669-s1-l1-4",
+      "topicId": "d669-s1-l1-4",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "In September most students can identify a text's main topic but cannot explain supporting details. The year-end standard requires both. Which instructional plan best supports progress toward the standard?",
+      "options": [
+        "Assess both skills in December and reteach only after the assessment.",
+        "Teach supporting details separately from texts until the year-end assessment.",
+        "Model main topic and supporting details in increasingly complex texts, checking both along the way.",
+        "Keep independent texts at the current level and assess main-topic identification each month."
+      ],
+      "answer": "Model main topic and supporting details in increasingly complex texts, checking both along the way.",
+      "correctIndex": 2,
+      "keyClue": "Plan a scaffolded progression toward the complete standard.",
+      "why": "Modeling, increasing complexity and formative checks build toward the complete target.",
+      "distractorRationales": [
+        "Waiting until December delays actionable evidence.",
+        "Isolated details do not teach their relationship to a main topic.",
+        "Modeling, increasing complexity and formative checks build toward the complete target.",
+        "Monitoring only the mastered skill misses the identified need."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-04",
+      "course": "D669",
+      "section": "Section 1",
+      "lessonId": "d669-s1-l2-2",
+      "topicId": "d669-s1-l2-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A kindergarten teacher wants students to associate the printed letter m with /m/. Which activity most directly uses coordinated multisensory instruction for that goal?",
+      "options": [
+        "Hear /m/ and sort pictures by whether their names begin with the sound.",
+        "Name printed letters and match uppercase cards to lowercase cards.",
+        "Trace a picture of a moon while discussing the word's meaning.",
+        "Say /m/ while tracing m, then identify m and produce its sound."
+      ],
+      "answer": "Say /m/ while tracing m, then identify m and produce its sound.",
+      "correctIndex": 3,
+      "keyClue": "The target is a printed symbol linked to a spoken sound.",
+      "why": "Coordinating visual, tactile and auditory input explicitly links m to /m/.",
+      "distractorRationales": [
+        "Picture sorting develops sound awareness without a printed correspondence.",
+        "Letter matching develops recognition without necessarily teaching /m/.",
+        "Picture tracing and discussion focus on an object and vocabulary.",
+        "Coordinating visual, tactile and auditory input explicitly links m to /m/."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-05",
+      "course": "D669",
+      "section": "Section 2",
+      "lessonId": "d669-s2-phonics-detail",
+      "topicId": "d669-s2-phonics-detail",
+      "official": false,
+      "difficulty": 4,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A student spells ship as SIP, shop as SOP, and shed as SED but accurately reads and spells CVC words with single consonants. Which next lesson best addresses this pattern?",
+      "options": [
+        "Teach sh as two letters representing one phoneme, using decoding and spelling practice.",
+        "Review short vowels through oral sorting and CVC spelling activities.",
+        "Practice blending three separate sounds using only familiar single letters.",
+        "Teach inflectional endings through word building and sentence reading."
+      ],
+      "answer": "Teach sh as two letters representing one phoneme, using decoding and spelling practice.",
+      "correctIndex": 0,
+      "keyClue": "The repeated substitution is at the initial digraph, not the vowel.",
+      "why": "Explicit digraph instruction targets the recurring sound-spelling error.",
+      "distractorRationales": [
+        "Explicit digraph instruction targets the recurring sound-spelling error.",
+        "The examples do not show a short-vowel deficit.",
+        "Single-letter blending is already supported by CVC performance.",
+        "Inflectional endings are unrelated to the observed initial pattern."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-06",
+      "course": "D669",
+      "section": "Section 2",
+      "lessonId": "d669-s2-l2-2",
+      "topicId": "d669-s2-l2-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "Maya reads unfamiliar words accurately and at an appropriate pace, but struggles to explain a passage read independently or heard aloud. Which area of Scarborough's Reading Rope deserves the most immediate assessment?",
+      "options": [
+        "Decoding, with particular attention to unfamiliar multisyllabic words.",
+        "Language comprehension, including vocabulary and background knowledge.",
+        "Sight recognition, with emphasis on automatic retrieval of common words.",
+        "Phonological awareness, including blending and segmenting spoken sounds."
+      ],
+      "answer": "Language comprehension, including vocabulary and background knowledge.",
+      "correctIndex": 1,
+      "keyClue": "The difficulty persists when the decoding demand is removed.",
+      "why": "Difficulty understanding both modalities points toward language comprehension.",
+      "distractorRationales": [
+        "Accurate word reading makes decoding a less likely primary bottleneck.",
+        "Difficulty understanding both modalities points toward language comprehension.",
+        "Appropriate rate and accuracy do not suggest sight recognition as the first target.",
+        "The data do not isolate a spoken-sound awareness difficulty."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-07",
+      "course": "D669",
+      "section": "Section 2",
+      "lessonId": "d669-s2-l3-7",
+      "topicId": "d669-s2-l3-7",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "Two students read the same 100-word passage. Ana reads 96 words correctly with frequent pauses; Ben reads 84 correctly at a brisk pace. Which instructional pairing best matches their profiles?",
+      "options": [
+        "Ana: unfamiliar word analysis; Ben: modeled expressive reading.",
+        "Ana: timed speed drills; Ben: higher-level passage reading.",
+        "Ana: supported repeated reading; Ben: explicit decoding practice with accessible text.",
+        "Ana: listening comprehension discussion; Ben: independent rereading at the same difficulty."
+      ],
+      "answer": "Ana: supported repeated reading; Ben: explicit decoding practice with accessible text.",
+      "correctIndex": 2,
+      "keyClue": "Accuracy and automaticity must be considered separately.",
+      "why": "Ana needs automaticity; Ben needs accurate word recognition before rate pressure.",
+      "distractorRationales": [
+        "This reverses the priorities suggested by the evidence.",
+        "Speed alone is not appropriate for Ana, and harder text may compound Ben's errors.",
+        "Ana needs automaticity; Ben needs accurate word recognition before rate pressure.",
+        "Discussion and unsupported rereading do not directly target both profiles."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-08",
+      "course": "D669",
+      "section": "Section 2",
+      "lessonId": "d669-s2-l3-9",
+      "topicId": "d669-s2-l3-9",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "After reading a story accurately, a student recalls that the character hid a broken vase but cannot explain why. Which prompt best scaffolds an inference without supplying it?",
+      "options": [
+        "What object did the character break in the story?",
+        "Can you retell the beginning, middle and ending in order?",
+        "Which sentence tells you where the character hid the vase?",
+        "What clues show how the character felt, and how might that explain the hiding?"
+      ],
+      "answer": "What clues show how the character felt, and how might that explain the hiding?",
+      "correctIndex": 3,
+      "keyClue": "The student needs to connect textual clues to an unstated motive.",
+      "why": "The prompt supports evidence-based reasoning about motive.",
+      "distractorRationales": [
+        "This checks a stated detail rather than inference.",
+        "Retelling may establish sequence without explaining motivation.",
+        "Locating a detail does not necessarily explain an unstated reason.",
+        "The prompt supports evidence-based reasoning about motive."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-09",
+      "course": "D669",
+      "section": "Section 3",
+      "lessonId": "d669-s3-l2-2",
+      "topicId": "d669-s3-l2-2",
+      "official": false,
+      "difficulty": 4,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "During partner discussions, students give relevant answers but rarely connect them to a classmate's preceding idea. Which routine would best strengthen discourse?",
+      "options": [
+        "Have students paraphrase a partner's point and extend or challenge it with a reason.",
+        "Have students rehearse their own responses silently before each speaking turn.",
+        "Have students take turns reading their independently written summaries aloud.",
+        "Have students count how many times each partner contributes to the discussion."
+      ],
+      "answer": "Have students paraphrase a partner's point and extend or challenge it with a reason.",
+      "correctIndex": 0,
+      "keyClue": "The gap concerns building on others' contributions, not generating individual answers.",
+      "why": "Paraphrasing and responding create connected, collaborative discourse.",
+      "distractorRationales": [
+        "Paraphrasing and responding create connected, collaborative discourse.",
+        "Rehearsal may improve clarity but does not require responsive listening.",
+        "Reading summaries provides turns but not necessarily exchange.",
+        "Counting participation monitors quantity rather than interaction quality."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-10",
+      "course": "D669",
+      "section": "Section 3",
+      "lessonId": "d669-s3-l1-3",
+      "topicId": "d669-s3-l1-3",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A student creates a digital report with attractive slides but copies text from an unreliable website and cannot explain the author's purpose. What should the teacher prioritize?",
+      "options": [
+        "Teach consistent formatting and visual hierarchy across the slides.",
+        "Model evaluating source credibility, purpose and evidence before paraphrasing.",
+        "Teach keyboard shortcuts to support more efficient slide production.",
+        "Require more illustrations and shorter sentences in the next report."
+      ],
+      "answer": "Model evaluating source credibility, purpose and evidence before paraphrasing.",
+      "correctIndex": 1,
+      "keyClue": "Digital literacy includes evaluating and responsibly communicating information.",
+      "why": "Source evaluation and paraphrasing address credibility and understanding.",
+      "distractorRationales": [
+        "Formatting is not the observed information-literacy problem.",
+        "Source evaluation and paraphrasing address credibility and understanding.",
+        "Technical efficiency does not address source reliability.",
+        "Visual presentation does not establish credibility or comprehension."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-11",
+      "course": "D669",
+      "section": "Section 3",
+      "lessonId": "d669-s3-l2-3",
+      "topicId": "d669-s3-l2-3",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A multilingual learner accurately answers questions after seeing pictures and hearing a short passage twice, but misses key details during longer oral directions. Which support should the teacher try first?",
+      "options": [
+        "Replace oral directions with written directions for every task.",
+        "Simplify the academic objective until the learner can follow long directions.",
+        "Chunk oral directions, use relevant visual cues and ask the learner to restate them.",
+        "Ask the learner to listen to a longer recording independently each day."
+      ],
+      "answer": "Chunk oral directions, use relevant visual cues and ask the learner to restate them.",
+      "correctIndex": 2,
+      "keyClue": "Performance improves with visual support and repetition; maintain the learning goal.",
+      "why": "Chunking, visual support and restatement scaffold and assess listening.",
+      "distractorRationales": [
+        "Replacing oral input removes opportunities to develop listening skills.",
+        "The evidence does not justify reducing the academic objective.",
+        "Chunking, visual support and restatement scaffold and assess listening.",
+        "Longer unsupported input may reproduce the same difficulty."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-12",
+      "course": "D669",
+      "section": "Section 3",
+      "lessonId": "d669-s3-l3-2",
+      "topicId": "d669-s3-l3-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A teacher notices that classroom books depict one community mainly through a single historical hardship. Which adjustment best supports meaningful representation?",
+      "options": [
+        "Remove books about the hardship and replace them with unrelated fantasy texts.",
+        "Select one celebratory book and use it only during a cultural heritage month.",
+        "Keep the existing collection but invite students to draw new covers.",
+        "Add authentic texts showing diverse contemporary experiences and perspectives within the community."
+      ],
+      "answer": "Add authentic texts showing diverse contemporary experiences and perspectives within the community.",
+      "correctIndex": 3,
+      "keyClue": "Representation should reflect complexity and avoid reducing communities to one story.",
+      "why": "Authentic varied perspectives provide fuller representation.",
+      "distractorRationales": [
+        "Removing historical context is not necessary to broaden representation.",
+        "One occasional text does not address the narrow collection.",
+        "Changing covers does not diversify the perspectives in the texts.",
+        "Authentic varied perspectives provide fuller representation."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-13",
+      "course": "D669",
+      "section": "Section 4",
+      "lessonId": "d669-s4-l1-3",
+      "topicId": "d669-s4-l1-3",
+      "official": false,
+      "difficulty": 4,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "An informational text describes a wetland's plants, then explains how a drought reduced their growth and changed animal habitats. Which organizer best supports understanding the second part?",
+      "options": [
+        "A cause-and-effect organizer connecting drought, plant growth and habitat change.",
+        "A sequence organizer listing each plant in the order it appears.",
+        "A comparison chart listing characteristics of the plants and animals.",
+        "A main-topic web collecting all wetland vocabulary from the text."
+      ],
+      "answer": "A cause-and-effect organizer connecting drought, plant growth and habitat change.",
+      "correctIndex": 0,
+      "keyClue": "The second part explains causal relationships.",
+      "why": "A causal chain captures the relationships the passage explains.",
+      "distractorRationales": [
+        "A causal chain captures the relationships the passage explains.",
+        "Order of mention is not the same as causation.",
+        "Comparison does not directly represent environmental effects.",
+        "A vocabulary web may omit the causal structure."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-14",
+      "course": "D669",
+      "section": "Section 4",
+      "lessonId": "d669-s4-l1-2",
+      "topicId": "d669-s4-l1-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A story opens with a child hiding a letter. Later the narrator describes events from the previous week, and the final scene explains the child's choice. Which feature most directly explains the shift to earlier events?",
+      "options": [
+        "Foreshadowing, because the opening suggests a later discovery.",
+        "Flashback, because the narrative returns to an earlier time.",
+        "Climax, because the letter creates tension in the plot.",
+        "Resolution, because the ending explains the child's choice."
+      ],
+      "answer": "Flashback, because the narrative returns to an earlier time.",
+      "correctIndex": 1,
+      "keyClue": "The question asks about a shift to an earlier time, not the entire plot.",
+      "why": "Flashback interrupts present chronology to portray earlier events.",
+      "distractorRationales": [
+        "Foreshadowing anticipates later events; it is not the return to the past.",
+        "Flashback interrupts present chronology to portray earlier events.",
+        "Climax refers to the turning point or peak of conflict.",
+        "Resolution addresses how the conflict concludes."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-15",
+      "course": "D669",
+      "section": "Section 4",
+      "lessonId": "d669-s4-l1-4",
+      "topicId": "d669-s4-l1-4",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "Students read: 'The wind whispered through the sleepy trees.' The class has identified alliteration in another line. Which explanation best identifies the main figurative technique in this line?",
+      "options": [
+        "It is a simile because the wind is compared to a person using an explicit comparison word.",
+        "It is an onomatopoeia because the words imitate a specific sound directly.",
+        "It is personification because the wind and trees receive human-like qualities.",
+        "It is hyperbole because the statement makes an extreme claim for emphasis."
+      ],
+      "answer": "It is personification because the wind and trees receive human-like qualities.",
+      "correctIndex": 2,
+      "keyClue": "Whispering and being sleepy attribute animate, human-like traits to nature.",
+      "why": "Exaggeration is not the main technique here.",
+      "distractorRationales": [
+        "No sound-imitating word is used to mimic a noise directly.",
+        "The human-like actions and states are the central figurative device.",
+        "Exaggeration is not the main technique here.",
+        "Exaggeration is not the main technique here."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-16",
+      "course": "D669",
+      "section": "Section 4",
+      "lessonId": "d669-s4-l1-1",
+      "topicId": "d669-s4-l1-1",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "Two texts describe the same historical event. One presents documented dates and sources; the other follows an invented child through historically plausible events. Which instructional comparison is most useful?",
+      "options": [
+        "Determine which text has the more interesting setting and read only that one.",
+        "Compare the number of pages and identify the more difficult text.",
+        "Treat both accounts as equally factual because their settings are historically accurate.",
+        "Compare factual claims and imagined narrative details, checking which assertions have evidence."
+      ],
+      "answer": "Compare factual claims and imagined narrative details, checking which assertions have evidence.",
+      "correctIndex": 3,
+      "keyClue": "Historical fiction may use real settings while inventing characters or events.",
+      "why": "Separating evidence from invention supports genre and source understanding.",
+      "distractorRationales": [
+        "Interest does not establish genre or factual status.",
+        "Length and difficulty do not distinguish fact from invention.",
+        "Historical plausibility does not make invented events documented facts.",
+        "Separating evidence from invention supports genre and source understanding."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-17",
+      "course": "D669",
+      "section": "Section 5",
+      "lessonId": "d669-s5-l1-1",
+      "topicId": "d669-s5-l1-1",
+      "official": false,
+      "difficulty": 4,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A student writes 'BT' for boat and 'FK' for fork, then reads both words back consistently. Which next instructional step is best supported?",
+      "options": [
+        "Use oral segmentation and sound-spelling mapping to represent missing phonemes.",
+        "Focus on paragraph organization and add a topic sentence to every response.",
+        "Require memorization of complete word spellings without sound analysis.",
+        "Teach punctuation through editing complete sentences independently."
+      ],
+      "answer": "Use oral segmentation and sound-spelling mapping to represent missing phonemes.",
+      "correctIndex": 0,
+      "keyClue": "The student represents selected sounds but omits others.",
+      "why": "Segmenting and mapping helps the learner represent more phonemes.",
+      "distractorRationales": [
+        "Segmenting and mapping helps the learner represent more phonemes.",
+        "Paragraph organization does not address partial sound representation.",
+        "Memorization alone misses the emerging alphabetic skill.",
+        "Punctuation is not the demonstrated spelling need."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-18",
+      "course": "D669",
+      "section": "Section 5",
+      "lessonId": "d669-s5-l2-1",
+      "topicId": "d669-s5-l2-1",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A student has a complete opinion draft with accurate spelling and punctuation, but the strongest reason appears in the conclusion and two paragraphs repeat the same point. What should the teacher recommend first?",
+      "options": [
+        "Edit the punctuation to improve sentence-level correctness.",
+        "Revise the organization by moving the strongest reason and combining repeated ideas.",
+        "Publish the draft and evaluate its formatting with a checklist.",
+        "Return to prewriting and abandon all existing draft material."
+      ],
+      "answer": "Revise the organization by moving the strongest reason and combining repeated ideas.",
+      "correctIndex": 1,
+      "keyClue": "The problem concerns organization and redundancy, not mechanics.",
+      "why": "Revising changes content and organization to improve coherence.",
+      "distractorRationales": [
+        "Mechanics are already adequate.",
+        "Revising changes content and organization to improve coherence.",
+        "Publishing before addressing organization leaves the problem unresolved.",
+        "A writer can revisit planning without discarding a usable draft."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-19",
+      "course": "D669",
+      "section": "Section 5",
+      "lessonId": "d669-s5-l3-1",
+      "topicId": "d669-s5-l3-1",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A student claims school gardens should be expanded. The draft gives two reasons but does not explain how either supports the claim. Which conference prompt best develops the argument?",
+      "options": [
+        "Can you add three adjectives to describe the garden more vividly?",
+        "Can you move the title to the center and correct capitalization?",
+        "Can you explain how each reason supports your claim and add a specific example?",
+        "Can you add a fictional character and describe the character's feelings?"
+      ],
+      "answer": "Can you explain how each reason supports your claim and add a specific example?",
+      "correctIndex": 2,
+      "keyClue": "The reasons need elaboration and a clear connection to the claim.",
+      "why": "Reasoning and examples improve the support for the claim.",
+      "distractorRationales": [
+        "Description alone does not strengthen reasoning.",
+        "Formatting and capitalization are secondary to argument development.",
+        "Reasoning and examples improve the support for the claim.",
+        "Adding a fictional character changes the task rather than strengthening the argument."
+      ]
+    },
+    {
+      "id": "d669-quality-dec12-20",
+      "course": "D669",
+      "section": "Section 5",
+      "lessonId": "d669-s5-l3-4",
+      "topicId": "d669-s5-l3-4",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original Aetheria practice aligned to D669; not an official WGU question",
+      "format": "wgu-scenario",
+      "prompt": "A student writes an informational paragraph explaining how seeds grow. The facts are accurate but presented out of order, and readers cannot follow the stages. Which revision strategy is most appropriate?",
+      "options": [
+        "Add dialogue to make each stage more engaging for readers.",
+        "State a personal opinion about the most interesting stage.",
+        "Alphabetize the scientific terms and keep the sentences in their current order.",
+        "Arrange the stages in logical sequence and add transitions such as next and finally."
+      ],
+      "answer": "Arrange the stages in logical sequence and add transitions such as next and finally.",
+      "correctIndex": 3,
+      "keyClue": "The task requires coherence in a process explanation.",
+      "why": "Logical sequence and transitions make the process easy to follow.",
+      "distractorRationales": [
+        "Dialogue is not necessary for explaining a factual process.",
+        "Opinion does not fix the sequence of information.",
+        "Alphabetizing vocabulary does not organize a chronological process.",
+        "Logical sequence and transitions make the process easy to follow."
+      ]
     }
   ]
 }
