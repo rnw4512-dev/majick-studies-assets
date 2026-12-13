@@ -9,7 +9,7 @@
   import { emitRoomReaction } from '../magic/room-reactions'
   import { tick } from 'svelte'
   import {
-    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, quickPractice, sourceLink, topicPractice, wholeCourseTest
+    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, quickPractice, mixedPractice, sourceLink, topicPractice, wholeCourseTest
   } from '../../core/d669-content'
   import {
     advanceStudyWithReport, masterySummary, mistakeBank, sectionProgress, selectLesson, startStudy, studyFrom, studyQuestion, studyScore, submitAnswer, updateStudy,
@@ -51,7 +51,7 @@
   let nextTopic = $derived(adjacentTopic(study.section, study.lesson, study.topic, 1))
   let practiceMode = $state<'guided' | 'independent'>('guided')
   let linkedQuestions = $derived(topicPractice(study.section, practiceMode, topic, study.lesson, study.attempts))
-  let lastScope = $state<'quick' | 'section' | 'topic'>('section')
+  let lastScope = $state<'quick' | 'section' | 'topic' | 'mixed'>('section')
   let mistakes = $derived(mistakeBank(study))
   let canStart = $derived(!session || session.index === session.ids.length)
   let modeName = $derived(session?.review?.kind==='final-moon'?'Final Moon Review':session?.mode === 'test' ? 'Whole-course practice test' :
@@ -91,12 +91,12 @@
     }
   }
 
-  async function start(mode: StudyMode, scope: 'quick' | 'section' | 'topic' = 'section') {
+  async function start(mode: StudyMode, scope: 'quick' | 'section' | 'topic' | 'mixed' = 'section') {
     if (!canStart) return
-    const bank = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic, study.lesson, study.attempts).questions : scope === 'quick' ? quickPractice(study.section, mode, study.lesson, study.attempts) : sectionPractice(study.section, mode, study.attempts)
+    const bank = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic, study.lesson, study.attempts).questions : scope === 'quick' ? quickPractice(study.section, mode, study.lesson, study.attempts) : scope === 'mixed' ? mixedPractice(mode, study.attempts) : sectionPractice(study.section, mode, study.attempts)
     if (!bank.length) return
     lastScope = scope
-    if (await change(state => updateStudy(state, draft => startStudy(draft, mode, bank)), 'session')) {
+    if (await change(state => updateStudy(state, draft => startStudy(draft, mode, bank, scope)), 'session')) {
       await tick()
       anchor?.focus()
     }
@@ -233,6 +233,8 @@
         <label>Practice mode<select bind:value={practiceMode} disabled={busy}><option value="guided">Guided practice</option><option value="independent">Independent practice</option></select></label>
         <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'quick')}>Quick 10 <PortalArrow/></button>
         <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'section')}>Whole section <PortalArrow/></button>
+        <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'mixed')}>Mixed course 10 <PortalArrow/></button>
+        <small>Mixed course 10 draws fresh eligible questions across all five sections; Quick 10 prioritizes your current section.</small>
     
       {/if}
     </div>
@@ -279,7 +281,7 @@
           <a class="portal" href="#/archive">Export my progress</a>
           <div class="d669-controls">
             <button class="portal" onclick={() => panel = 'lesson'}>Return to lesson</button>
-            {#if session.exam}<a class="portal" href="#/trials">Review results in the Oracle and Exam Day</a>{:else if !session.review}<button class="portal" disabled={busy} onclick={() => start(session!.mode, lastScope)}>Try again</button>{/if}
+            {#if session.exam}<a class="portal" href="#/trials">Review results in the Oracle and Exam Day</a>{:else if !session.review}<button class="portal" disabled={busy} onclick={() => start(session!.mode, session!.practiceScope ?? lastScope)}>Try again</button>{/if}
           </div>
         {/if}
       </article>
