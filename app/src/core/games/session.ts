@@ -1,5 +1,5 @@
 import {assessmentEligible,questions,currentOption} from '../d669-content'
-import {academicBankIds,investigationById,realmPool,realmCount,isClassification,sectionChoices,matchKey,type RealmId} from './realm-content'
+import {academicBankIds,investigationById,realmPool,realmCount,isClassification,conceptSortIds,matchKey,type RealmId} from './realm-content'
 import {updateStudy,recordStudyAnswer} from '../d669-study'
 import type {WorkspaceState,JsonObject} from '../workspace'
 import {gameQuestionById,summarizeAnswers,type GameAnswer} from './analytics'
@@ -17,14 +17,14 @@ const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&
 const nat=(v:unknown):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0
 const known=(v:unknown):v is string=>typeof v==='string'&&gameQuestionById.has(v)
 const mendKnown=(v:string)=>known(v)||/^oracle:(diagnosis|classroom):[a-z0-9-]+$/.test(v)
-export function gameExpected(game:string,q:NonNullable<ReturnType<typeof currentGameQuestion>>){return game==='section-sort'?q.section:q.answer}
-function expectedOptions(game:string,id:string,slots:Slot[]){const q=gameQuestionById.get(id)!;return game==='section-sort'?sectionChoices:game==='memory-constellation'?slots.map(s=>gameQuestionById.get(s.id)!.answer):q.options}
+export function gameExpected(game:string,q:NonNullable<ReturnType<typeof currentGameQuestion>>){return q.answer}
+function expectedOptions(game:string,id:string,slots:Slot[]){const q=gameQuestionById.get(id)!;return game==='memory-constellation'?slots.map(s=>gameQuestionById.get(s.id)!.answer):q.options}
 function validRound(v:unknown,id:string):v is GameRound{
  if(!record(v)||v.game!==id||!Array.isArray(v.slots)||!v.slots.length||!Array.isArray(v.answers)||!nat(v.index)||v.index>v.slots.length||v.answers.length<v.index||v.answers.length>v.index+1)return false
  if(!['usedAssist','lightning','complete','guided'].every(k=>typeof v[k]==='boolean')||!['streak','bestStreak','moves'].every(k=>nat(v[k]))||!record(v.due))return false
  if(v.complete!==(v.index===v.slots.length)||v.answers.length>v.slots.length||!(v.assistId===null||known(v.assistId))||!(v.removed===null||typeof v.removed==='string'))return false
  const slots=v.slots
- if(!slots.every(s=>record(s)&&known(s.id)&&(id==='scholar-investigation'?investigationById.has(s.id):academicBankIds.has(s.id))&&(id==='hex-breaker'?typeof s.claim==='string'&&gameQuestionById.get(s.id)!.options.includes(s.claim)&&(s.judgment===undefined||s.judgment==='valid'||s.judgment==='hexed'):s.claim===undefined&&s.judgment===undefined)&&(id==='scholar-investigation'?Array.isArray(s.inspected)&&s.inspected.length<=3&&new Set(s.inspected).size===s.inspected.length&&s.inspected.every(i=>nat(i)&&i<=2):s.inspected===undefined)))return false
+ if(!slots.every(s=>record(s)&&known(s.id)&&(id==='scholar-investigation'?investigationById.has(s.id):id==='section-sort'?conceptSortIds.has(s.id):academicBankIds.has(s.id))&&(id==='hex-breaker'?typeof s.claim==='string'&&gameQuestionById.get(s.id)!.options.includes(s.claim)&&(s.judgment===undefined||s.judgment==='valid'||s.judgment==='hexed'):s.claim===undefined&&s.judgment===undefined)&&(id==='scholar-investigation'?Array.isArray(s.inspected)&&s.inspected.length<=3&&new Set(s.inspected).size===s.inspected.length&&s.inspected.every(i=>nat(i)&&i<=2):s.inspected===undefined)))return false
  if(!slots.every(s=>record(s)&&known(s.id)&&typeof s.repair==='boolean'&&(!isClassification(id)||!s.repair)&&(s.options===undefined&&!isClassification(id)||Array.isArray(s.options)&&s.options.length===expectedOptions(id,s.id,slots as Slot[]).length&&new Set(s.options).size===s.options.length&&s.options.every(o=>expectedOptions(id,s.id as string,slots as Slot[]).includes(o)))))return false
  if(id==='memory-constellation'&&v.board!==undefined)return validMatchBoard(v,slots as Slot[])
  if(!v.answers.every((a,i)=>record(a)&&known(a.id)&&a.id===slots[i]?.id&&typeof a.choice==='string'&&expectedOptions(id,a.id,slots as Slot[]).includes(a.choice)&&a.correct===(gameExpected(id,gameQuestionById.get(a.id)!)===a.choice)&&typeof a.assisted==='boolean'&&typeof a.independent==='boolean'&&typeof a.repair==='boolean'&&a.repair===slots[i]?.repair&&(id==='hex-breaker'?typeof a.judgmentCorrect==='boolean'&&['valid','hexed'].includes(String(slots[i].judgment))&&a.judgmentCorrect===(slots[i].judgment===(slots[i].claim===gameQuestionById.get(a.id)!.answer?'valid':'hexed')):a.judgmentCorrect===undefined)&&(id!=='scholar-investigation'||slots[i].inspected?.length===3)))return false
@@ -84,12 +84,7 @@ function bossPool(_s:WorkspaceState,id:RealmId){return realmPool(id)}
 // End an unfinished round now; answers already given stay recorded and the next visit starts a fresh round.
 export function endRealmGame(s:WorkspaceState,game:string){edit(s,g=>{delete g.rounds[game]})}
 export function startRealmGame(s:WorkspaceState,id:RealmId){
- if(id==='section-sort'){
-  const rotation=gamesFrom(s).rotation??emptyRotation(),pool=realmPool(id)
-  const groups=sectionChoices.map(section=>rotatedBank(s,rotation,id,pool.filter(q=>gameQuestionById.get(q)?.section===section),2))
-  const ids=[...groups.map(g=>g[0]),...groups.map(g=>g[1])]
-  startGame(s,id,ids)
- }else if(challengeGame(id)){
+ if(challengeGame(id)){
   // Boss battles rotate through the WGU-format challenge set, ordered harder → hardest.
   // After the Realm Seal, keep rotating through every eligible challenge item.
   const rotation=gamesFrom(s).rotation??emptyRotation(),pool=bossPool(s,id)
@@ -124,7 +119,7 @@ export function startRotatingGame(state:WorkspaceState,game:string,pool:string[]
  startGame(state,game,ids,lightning,guided,pool)
 }
 export function startGame(state:WorkspaceState,game:string,ids:string[],lightning=false,guided=false,repairPool=ids){
- if(!validGame(game)||ids.length<(game==='scholar-investigation'?2:5)||ids.length>50||new Set(ids).size!==ids.length||ids.some(id=>{const q=gameQuestionById.get(id);return !q||!assessmentEligible(q)||(game==='scholar-investigation'?!investigationById.has(id):!academicBankIds.has(id))}))throw Error('Invalid game question set.')
+ if(!validGame(game)||ids.length<(game==='scholar-investigation'?2:5)||ids.length>50||new Set(ids).size!==ids.length||ids.some(id=>{const q=gameQuestionById.get(id);return !q||!assessmentEligible(q)||(game==='scholar-investigation'?!investigationById.has(id):game==='section-sort'?!conceptSortIds.has(id):!academicBankIds.has(id))}))throw Error('Invalid game question set.')
  edit(state,g=>{
   if(g.rounds[game]&&!g.rounds[game].complete)throw Error('Resume the unfinished round.')
   if(new Set(ids.map(id=>promptKey(gameQuestionById.get(id)!))).size!==ids.length)throw Error('Duplicate question prompts.')
@@ -132,7 +127,7 @@ export function startGame(state:WorkspaceState,game:string,ids:string[],lightnin
   const rotation=g.rotation??(g.rotation=emptyRotation())
   reserveBank(rotation,game,ids)
   const slots:Slot[]=ids.map((id,i)=>makeSlot(game,id,false,rotation.clock+i))
-  if(isClassification(game)){for(const slot of slots){const q=gameQuestionById.get(slot.id)!;const choices=expectedOptions(game,slot.id,slots);slot.options=game==='section-sort'?[...choices]:shuffledOptions({...q,id:game,options:choices},rotation.clock)}}
+  if(isClassification(game)){for(const slot of slots){const q=gameQuestionById.get(slot.id)!;const choices=expectedOptions(game,slot.id,slots);slot.options=shuffledOptions({...q,id:game,options:choices},rotation.clock)}}
   // Carry pending items into the next relevant round without changing its scored bank.
   const keys=new Set(ids.map(id=>promptKey(gameQuestionById.get(id)!)))
   const allowed=new Set(repairPool)

@@ -1,14 +1,17 @@
 import type {WorkspaceState} from '../workspace'
-import type {MatchPack} from './matching-engine'
+import {matchingRound,type MatchPack} from './matching-engine'
 import {object} from '../sanctuary'
 export function matchingCheckpoint(s:WorkspaceState,p:MatchPack){
  const saved=object(object(s.progress.workshopCheckpointsV1)['match:'+p.id]),raw=object(saved.answers)
+ const history=Array.isArray(s.progress.manipulativePracticeV1)?s.progress.manipulativePracticeV1.filter((h):h is {id:string;correct:boolean}=>!!h&&typeof h==='object'&&!Array.isArray(h)&&typeof h.id==='string'&&typeof h.correct==='boolean'):[]
+ const order=Array.isArray(saved.order)&&saved.order.length&&new Set(saved.order).size===saved.order.length&&saved.order.every(id=>p.items.some(i=>i.id===id))?saved.order as string[]:null
+ const items=order?p.items.filter(i=>order.includes(i.id)):Object.keys(raw).length?p.items.filter(i=>Object.hasOwn(raw,i.id)||p.items.indexOf(i)<p.targets.length):matchingRound(p,history)
  const answers:Record<string,string>={}
- for(const item of p.items){const target=raw[item.id];if(typeof target==='string'&&p.targets.some(t=>t.id===target))answers[item.id]=target}
- return {answers,independent:saved.independent===true}
+ for(const item of items){const target=raw[item.id];if(typeof target==='string'&&p.targets.some(t=>t.id===target))answers[item.id]=target}
+ return {answers,independent:saved.independent===true,items}
 }
-export function saveMatchingCheckpoint(s:WorkspaceState,p:MatchPack,answers:Record<string,string>,independent:boolean){
- s.progress.workshopCheckpointsV1={...object(s.progress.workshopCheckpointsV1),['match:'+p.id]:{answers:{...answers},independent}}
+export function saveMatchingCheckpoint(s:WorkspaceState,p:MatchPack,answers:Record<string,string>,independent:boolean,order?:string[]){
+ s.progress.workshopCheckpointsV1={...object(s.progress.workshopCheckpointsV1),['match:'+p.id]:{answers:{...answers},independent,...(order?{order}:{})}}
 }
 
 import type {Activity} from './activity-engine'

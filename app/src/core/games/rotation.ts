@@ -15,15 +15,21 @@ export function rotatedBank(state:WorkspaceState,rotation:Rotation,game:string,p
  if(!Number.isInteger(count)||count<(game==='scholar-investigation'||game==='section-sort'?2:5)||count>50||unique.size<count)throw Error('Not enough distinct eligible questions for this game.')
  const historical=new Map<string,Exposure>()
  for(const [i,a] of studyFrom(state.progress).attempts.entries()){const q=byId.get(a.question);if(!q)continue;const key=promptKey(q),old=historical.get(key);historical.set(key,{count:(old?.count??0)+1,last:i})}
+ const workshop=state.progress.manipulativePracticeV1
+ if(Array.isArray(workshop))for(const [i,a] of workshop.entries()){
+  if(!a||typeof a!=='object'||Array.isArray(a)||typeof a.id!=='string')continue
+  const q=byId.get(a.id);if(!q)continue
+  const key=promptKey(q),old=historical.get(key);historical.set(key,{count:(old?.count??0)+1,last:historical.size+i})
+ }
  const prev=new Set((rotation.lastBank[game]??[]).map(id=>{const q=byId.get(id);return q?promptKey(q):id}))
  const rank=(q:D669Question)=>{const k=promptKey(q),a=rotation.seen[k],b=historical.get(k);return {count:Math.max(a?.count??0,b?.count??0),last:a? a.last+historical.size:b?.last??-1,previous:Number(prev.has(k)),tie:hash(game+':'+rotation.clock+':'+q.id)}}
  const concepts=conceptEvidence(studyFrom(state.progress).attempts)
  const transfer=(q:D669Question)=>{const e=q.conceptId?concepts.get(q.conceptId):undefined;return !!e&&(e.missed>0||e.correct===1)}
- const candidates=[...unique.values()],selected:D669Question[]=[]
+ const candidates=[...unique.values()],selected:D669Question[]=[],sections=new Map<string,number>()
  while(selected.length<count){
   const prior=selected[selected.length-1]
-  candidates.sort((a,b)=>{const x=rank(a),y=rank(b);return x.count-y.count||x.previous-y.previous||Number(!!prior&&topic(a)===topic(prior))-Number(!!prior&&topic(b)===topic(prior))||Number(transfer(b))-Number(transfer(a))||x.last-y.last||x.tie-y.tie||a.id.localeCompare(b.id)})
-  const next=candidates.shift();if(!next)throw Error('Not enough unique match pairs.');selected.push(next)
+  candidates.sort((a,b)=>{const x=rank(a),y=rank(b);return x.count-y.count||x.previous-y.previous||(sections.get(a.section)??0)-(sections.get(b.section)??0)||Number(!!prior&&topic(a)===topic(prior))-Number(!!prior&&topic(b)===topic(prior))||Number(transfer(b))-Number(transfer(a))||x.last-y.last||x.tie-y.tie||a.id.localeCompare(b.id)})
+  const next=candidates.shift();if(!next)throw Error('Not enough unique match pairs.');selected.push(next);sections.set(next.section,(sections.get(next.section)??0)+1)
   if(game==='memory-constellation')for(let i=candidates.length-1;i>=0;i--)if(matchKey(candidates[i])===matchKey(next))candidates.splice(i,1)
  }
  // A tiny exhausted pool must still not replay the identical sequence.

@@ -1,11 +1,11 @@
 <script lang="ts">
  // Shared boss battle (visual only): Professor Grivven in the Guardian Gauntlet, Magister Veyl in Hex Breaker. Scoring, XP, crystals, Seals and evidence are owned by the game session;
  // this component only animates what already happened: a correct answer is a strike, a miss is the boss's turn.
- import {onMount} from 'svelte'
+ import {onMount,untrack} from 'svelte'
  import {backdrop} from './game-art'
  type Guardian={canon?:string;hue:number;name:string}|undefined
  type BossId='grivven'|'veyl'|'orwyn'|'astrologer'|'sorting-master'
- let {ward,hearts,damage,answered,lastCorrect,guardian,boss='grivven',rematch=false}:{ward:number;hearts:number;damage:number;answered:number;lastCorrect:boolean|undefined;guardian:Guardian;boss?:BossId;rematch?:boolean}=$props()
+ let {ward,hearts,damage,answered,lastCorrect,guardian,boss='grivven',rematch=false,conceptOptions=[]}:{ward:number;hearts:number;damage:number;answered:number;lastCorrect:boolean|undefined;guardian:Guardian;boss?:BossId;rematch?:boolean;conceptOptions?:string[]}=$props()
  // Each boss: art folder, name plate, the game whose painting is the arena, and how that painting is framed.
  const BOSSES={
   grivven:{name:'Professor Grivven',title:'The Arcane Provost',game:'guardian-gauntlet',posY:.68},
@@ -13,7 +13,7 @@
   orwyn:{name:'Archkeeper Orwyn',title:'The Keeper of Sealed Knowledge',game:'scholar-investigation',posY:.66},
   // Single painted characters (no animation frames): reactions are CSS transforms on one image. flip = face the hero.
   astrologer:{name:'The Star Astrologer',title:'Keeper of the Constellations',game:'memory-constellation',posY:.62,still:'star-astrologer',flip:true},
-  'sorting-master':{name:'The Sorting Master',title:'Warden of the Five Gates',game:'section-sort',posY:.5,still:'sorting-master',flip:false},
+  'sorting-master':{name:'The Sorting Master',title:'Warden of the Concept Gates',game:'section-sort',posY:.5,still:'sorting-master',flip:false},
  } as const
  let info=$derived(BOSSES[boss] as {name:string;title:string;game:string;posY:number;still?:string;flip?:boolean})
  let base=$derived(import.meta.env.BASE_URL+'assets/scenes/battles/'+boss+'/')
@@ -48,18 +48,23 @@
   veyl:{ring:[75,86,56,22],glows:[[6,72,11],[21,62,4],[12,36,7]],orbs:[[87.5,43,7]],lamps:[[22.5,19,2.6],[39.5,22,2.6],[1.6,27,2.2],[45,43,1.2],[54,49,1.4],[54,76,1.4],[34,51,1]],stars:[[52,14],[57,31],[63,20],[69,37],[78,24],[84,11],[66,44],[88,30],[48,26]],brew:[22.5,49,7]},
   // Oracle Council (oracle-council-table-v1): wall sconces, cyan table crystals, the star orb, moonlit windows, rune floor circle.
   astrologer:{ring:[49,93,56,10],glows:[[47.5,20,4],[53,35,4],[43,42,3.6],[66,24,3.4],[73,30,3],[77,38,3],[84,24,3],[53,50,3]],orbs:[[73,62,9]],lamps:[[9,84,3],[26,31,1.6],[1.2,16,1.8]],stars:[[38,8],[45,12],[61,6],[88,12],[93,40],[35,30],[58,44],[80,46]],cool:true},
-  'sorting-master':{ring:[52,80,70,22],glows:[[25,42,9],[38.5,42,9],[52,42,9],[66.5,42,9],[80.5,42,9]],orbs:[[6,54,3.4],[90,10,8]],lamps:[[2.5,50,1.6],[14,30,1.6],[15,46,1.4],[93,42,1.6],[89,74,1.6]],stars:[],gates:[[25,'1','Standards & Resources'],[38.5,'2','Phonics, Fluency & Comprehension'],[52,'3','Oral, Print & Digital Literacy'],[66.5,'4','Genres'],[80.5,'5','Writing']]},
+  'sorting-master':{ring:[52,80,70,22],glows:[[25,42,9],[38.5,42,9],[52,42,9],[66.5,42,9],[80.5,42,9]],orbs:[[6,54,3.4],[90,10,8]],lamps:[[2.5,50,1.6],[14,30,1.6],[15,46,1.4],[93,42,1.6],[89,74,1.6]],stars:[],gates:[]},
   orwyn:{ring:[54,78,84,27],glows:[[34.7,52,3.2],[43,55,3.2],[47.3,49,2.6],[67.5,55,3.2],[70.5,50,2.6],[14,44,4],[88,90,7],[62.5,18,6]],orbs:[[54,44,8]],lamps:[[10,17,2.4],[35.4,28,1.8],[48.5,28,1.8],[73.5,27,1.8],[94.5,22,2.4]],stars:[[40,15],[45,25],[56,8],[66,30],[78,15],[83,22],[52,35],[71,10]],cool:true},
  }
  let scene=$derived(SCENES[boss])
  let seen=-1,counter=0
  const later=(ms:number,fn:()=>void)=>{timers.push(setTimeout(fn,ms))}
  function still(){const s=root?.closest('.school');return !s||s.classList.contains('still')||s.classList.contains('magic-paused')||document.hidden}
- function clear(){timers.forEach(clearTimeout);timers=[]}
+ function clear(){timers.forEach(clearTimeout);timers=[];shot=null;float=null}
  function play(steps:[Frame,number][],kind:NonNullable<typeof action>,done?:()=>void){
-  clear();action=kind;let t=0
-  for(const [f,ms] of steps){later(t,()=>frame=f);t+=ms}
-  later(t,()=>{action=null;done?.()})
+  clear();action=kind
+  // Chain frames so a busy browser cannot skip an entire reaction when timers run late.
+  function show(index:number){
+   if(index>=steps.length){action=null;done?.();return}
+   const [f,ms]=steps[index];frame=f
+   later(ms,()=>show(index+1))
+  }
+  show(0)
  }
  function strike(){
   play([['idle',430],['hit',520],[ward<=33?'stagger':'idle',380]],'hit')
@@ -68,7 +73,7 @@
   later(1500,()=>float=null)
  }
  function counterAttack(){
-  play([['cast',420],['cast',380],['taunt',620]],'cast')
+  play([['cast',900],['taunt',1100]],'cast')
   later(380,()=>shot={id:++counter,kind:'bolt'});later(930,()=>shot=null)
  }
  $effect(()=>{
@@ -76,8 +81,7 @@
   if(seen<0){seen=n;return}
   if(n<=seen){seen=n;return}
   seen=n
-  if(still()||ok===undefined)return
-  if(ok)strike();else counterAttack()
+  untrack(()=>{if(still()||ok===undefined)return;if(ok)strike();else counterAttack()})
  })
  onMount(()=>{
   const ro=new ResizeObserver(()=>{if(root)box={w:root.clientWidth,h:root.clientHeight}});if(root)ro.observe(root)
@@ -117,7 +121,7 @@
   {#if float}{#key float.id}<span class="damage">{float.text}</span>{/key}{/if}
   {#if phase==='defeated'}<span class="defeat-burst">✦ ✧ ✦</span>{/if}
  </div>
- {#if cover&&scene?.gates}<div class="gate-row" aria-label="Section gates">{#each scene.gates as [x,n,label]}<span class="gate-label" title={'Section '+n+': '+label} style:left={at(x,59)!.left+'px'} style:top={at(x,59)!.top+'px'}><b>{n}</b><small>{label}</small></span>{/each}</div>{/if}
+ {#if cover&&boss==='sorting-master'}<div class="gate-row" aria-label="Concept gates">{#each conceptOptions as label,i}<span class="gate-label" title={label} style:left={at(25+i*55/Math.max(1,conceptOptions.length-1),59)!.left+'px'} style:top={at(52,59)!.top+'px'}><b>{String.fromCharCode(65+i)}</b><small>{label}</small></span>{/each}</div>{/if}
  {#if shot}{#key shot.id}<span class="shot {shot.kind}"></span>{/key}{/if}
  {#if phase==='defeated'}<p class="victory">✦ {info.name} is defeated!</p>{/if}
 </div>

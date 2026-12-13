@@ -16,3 +16,29 @@ export const patternActivities=[
  make('carpet','d669-s2-phonics-detail','Arrange the written syllables in carpet.',['pet','car','ca','rpet'],[1,0],'Car contains an r-controlled vowel; pet is closed.'),
  make('napkin','d669-s2-phonics-detail','Arrange the two syllables in napkin.',['kin','na','nap','pkin'],[2,0],'Nap and kin are closed syllables.')
 ]
+
+forgeActivities.push(
+ make("unfair",'d669-s2-l3-8',"Build an adjective meaning not fair.",["fair","un","re","ness"],[1,0],"Un- negates the base adjective fair."),
+ make("preview",'d669-s2-l3-8',"Build a word meaning view beforehand.",["view","re","pre","ed"],[2,0],"Pre- means before; view is the base."),
+ make("misread",'d669-s2-l3-8',"Build a verb meaning read incorrectly.",["read","mis","un","er"],[1,0],"Mis- signals an incorrect action."),
+ make("rewrite",'d669-s2-l3-8',"Build a verb meaning write again.",["write","un","re","ful"],[2,0],"Re- means again."),
+ make("hopeful",'d669-s2-l3-8',"Build an adjective meaning full of hope.",["less","hope","ful","re"],[1,2],"The suffix -ful means full of or characterized by."),
+ make("kindness",'d669-s2-l3-8',"Build a noun meaning the quality of being kind.",["ness","kind","ly","un"],[1,0],"The suffix -ness forms a noun denoting a quality."),
+ make("fearless",'d669-s2-l3-8',"Build an adjective meaning without fear.",["fear","ful","less","pre"],[0,2],"The suffix -less means without."),
+ make("dislike",'d669-s2-l3-8',"Build a verb meaning not like.",["like","re","dis","ment"],[2,0],"Dis- expresses negation or opposition."),
+ make("washable",'d669-s2-l3-8',"Build an adjective meaning able to be washed.",["able","wash","er","un"],[1,0],"The suffix -able means capable of being."),
+ make("jumping",'d669-s2-l3-8',"Build a word meaning performing the action of jumping.",["ed","jump","ing","s"],[1,2],"The inflection -ing marks an ongoing action in this context."),
+ make("unlocked",'d669-s2-l3-8',"Build a past-tense verb meaning released from a locked state.",["lock","ed","un","ing"],[2,0,1],"Un- reverses the action; -ed marks past tense.")
+)
+patternActivities.push(
+ make("rabbit",'d669-s2-phonics-detail',"Arrange the two written syllables in rabbit.",["bit","rab","ra","bbit"],[1,0],"Rab and bit are closed syllables."),
+ make("music",'d669-s2-phonics-detail',"Arrange the two written syllables in music.",["sic","mu","mus","ic"],[1,0],"Mu is open; sic is closed."),
+ make("basket",'d669-s2-phonics-detail',"Arrange the two written syllables in basket.",["ket","bas","ba","sket"],[1,0],"Bas and ket are closed syllables."),
+ make("tiger",'d669-s2-phonics-detail',"Arrange the two written syllables in tiger.",["ger","ti","tig","er"],[1,0],"Ti is open; ger contains an r-controlled vowel."),
+ make("cupcake",'d669-s2-phonics-detail',"Arrange the two compound-word parts in cupcake.",["cake","cup","cu","pcake"],[1,0],"Cup is closed; cake has a vowel-consonant-e pattern."),
+ make("bedroom",'d669-s2-phonics-detail',"Arrange the two compound-word parts in bedroom.",["room","bed","be","droom"],[1,0],"Bed is closed; room contains the oo vowel team."),
+ make("farmyard",'d669-s2-phonics-detail',"Arrange the two compound-word parts in farmyard.",["yard","farm","far","myard"],[1,0],"Both parts contain r-controlled vowel patterns."),
+ make("daylight",'d669-s2-phonics-detail',"Arrange the two compound-word parts in daylight.",["light","day","da","ylight"],[1,0],"Day contains ay; light contains igh."),
+ make("snowman",'d669-s2-phonics-detail',"Arrange the two compound-word parts in snowman.",["man","snow","sno","wman"],[1,0],"Snow contains ow; man is closed."),
+ make("little",'d669-s2-phonics-detail',"Arrange the two written syllables in little.",["tle","lit","li","ttle"],[1,0],"Lit is closed; tle is a final consonant-le syllable.")
+)

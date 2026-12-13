@@ -18,12 +18,12 @@
  let cursor=$state(initial.cursor),placed=$state<string[]>(initial.placed),checked=$state(initial.checked),busy=$state(false),issue=$state(''),dragged=$state(''),panel=$state<HTMLElement>()
  let a=$derived(ordered[cursor])
  let correct=$derived(!!a&&checkActivity(a,placed))
- async function persist(nextPlaced:string[],nextCursor=cursor,nextChecked=checked,mode=independent){if(busy)return;busy=true;issue='';try{onWorkspace(await store.update(workspace.localRevision,s=>saveRound(s,key,{order:ordered.map(x=>x.id),cursor:nextCursor,placed:nextPlaced,checked:nextChecked,independent:mode})));placed=nextPlaced;cursor=nextCursor;checked=nextChecked;independent=mode}catch{issue='Save failed. Previous checkpoint protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
+ async function persist(nextPlaced:string[],nextCursor=cursor,nextChecked=checked,mode=independent,nextOrder=ordered){if(busy)return;busy=true;issue='';try{onWorkspace(await store.update(workspace.localRevision,s=>saveRound(s,key,{order:nextOrder.map(x=>x.id),cursor:nextCursor,placed:nextPlaced,checked:nextChecked,independent:mode})));placed=nextPlaced;cursor=nextCursor;checked=nextChecked;independent=mode;ordered=nextOrder}catch{issue='Save failed. Previous checkpoint protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
  function add(id:string,index=placed.length){if(!checked&&!busy&&a)void persist(place(a,placed,id,index))}
  function remove(id:string){if(!checked&&!busy)void persist(placed.filter(x=>x!==id))}
  function move(id:string,d:number){const i=placed.indexOf(id);if(i+d>=0&&i+d<placed.length)add(id,i+d)}
  async function submit(){if(!a||busy||checked||placed.length!==a.solution.length)return;busy=true;issue='';const entry={id:a.id,correct};try{let earned:WorkshopReward|undefined;onWorkspace(await store.update(workspace.localRevision,s=>{earned=recordWorkshop(s,entry.id,correct,independent);saveRound(s,key,{order:ordered.map(x=>x.id),cursor,placed:[...placed],checked:true,independent})}));reward=earned??null;checked=true;if(correct)onCorrect(panel)}catch{issue='Save failed. Your previous checkpoint is protected.';const latest=await store.read().catch(()=>null);if(latest)onWorkspace(latest)}finally{busy=false}}
- function next(){void persist([],(cursor+1)%ordered.length,false)}
+ function next(){if(cursor+1<ordered.length){void persist([],cursor+1,false);return}void persist([],0,false,independent,prioritizeActivities(activities,history(workspace)))}
 </script>
 {#if a}<article class="workshop" bind:this={panel}>
  <header><h3>{title}</h3><p>{a.course} · Activity {cursor+1} of {ordered.length} · {independent?'Independent challenge':'Guided practice'}</p></header>

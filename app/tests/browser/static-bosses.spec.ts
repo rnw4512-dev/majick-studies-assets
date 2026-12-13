@@ -24,12 +24,13 @@ for(const width of [390,1366])test.describe('Static bosses '+width,()=>{
   await expect(boss).toHaveAttribute('data-frame','hit',{timeout:2000});await expect(arena.locator('.damage')).toHaveText('−20%')
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  })
- test('the Sorting Master guards Section Sort with real section labels '+width,async({page})=>{
-  await page.goto('/#/games');await page.reload();await setMotion(page,'reduced');await page.getByRole('button',{name:'Play Section Sort',exact:true}).click()
+ test('the Sorting Master guards Concept Sort with actual concept labels '+width,async({page})=>{
+  await page.goto('/#/games');await page.reload();await setMotion(page,'reduced');await page.getByRole('button',{name:'Play Concept Sort',exact:true}).click()
   const arena=page.locator('.boss-arena'),boss=arena.locator('img.boss')
   await expect(arena).toHaveAttribute('data-boss','sorting-master');await expect(boss).toHaveAttribute('src',/sorting-master\.webp$/)
-  await expect(arena.locator('.gate-label')).toHaveCount(5)
-  for(const [n,t] of [['1','Standards'],['2','Phonics'],['3','Digital'],['4','Genres'],['5','Writing']])await expect(arena.locator('.gate-label').nth(Number(n)-1)).toHaveAttribute('title',new RegExp('Section '+n+': .*'+t))
+  const choices=page.locator('.game-options button')
+  await expect(arena.locator('.gate-label')).toHaveCount(await choices.count())
+  for(let i=0;i<await choices.count();i++){const label=await arena.locator('.gate-label').nth(i).getAttribute('title');expect(label).toBeTruthy();expect(label).not.toMatch(/^Section [1-5]/);await expect(choices.nth(i)).toContainText(label!)}
   await expect(boss).toHaveAttribute('data-frame','idle')
   expect(await arena.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0)
  })

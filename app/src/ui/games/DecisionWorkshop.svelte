@@ -1,5 +1,6 @@
 <script lang="ts">
  import {untrack} from 'svelte'
+ import {studyFrom} from '../../core/d669-study'
  import {decisionCheckpoint,saveRound} from '../../core/games/workshop-checkpoints'
  import {recordWorkshop,type WorkshopReward} from '../../core/games/workshop-rewards'
  import WorkshopRewards from './WorkshopRewards.svelte'
@@ -9,7 +10,7 @@
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
  let reward=$state<WorkshopReward|null>(null)
  let {bank,title,workspace,store,onWorkspace,onCorrect}:{bank:Decision[];title:string;workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
- function history(w:Workspace){const v=w.state.progress.manipulativePracticeV1;return Array.isArray(v)?v.filter((x):x is {id:string;correct:boolean}=>!!x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.id==='string'&&typeof x.correct==='boolean'):[]}
+ function history(w:Workspace){const v=w.state.progress.manipulativePracticeV1;const workshop=Array.isArray(v)?v.filter((x):x is {id:string;correct:boolean}=>!!x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.id==='string'&&typeof x.correct==='boolean'):[];return [...studyFrom(w.state.progress).attempts.map(a=>({id:a.question,correct:a.correct})),...workshop]}
  const key=untrack(()=> 'decision:'+bank[0]?.id)
  // Restore once per mounted workshop; subsequent saves must not reset an active round.
  const initial=untrack(()=> decisionCheckpoint(workspace.state,key,bank,adaptiveDecisions(bank,history(workspace),10)))
@@ -23,7 +24,7 @@
  function next(){void persist([],'',cursor+1,false)}
 </script>
 <article class="decision" bind:this={panel}><h3>{title}</h3><label><input type="checkbox" checked={independent} onchange={e=>void persist([...opened],choice,cursor,checked,score,e.currentTarget.checked)} disabled={busy||checked}/> Independent challenge — earn XP and fragment progress</label><WorkshopRewards {workspace} {reward}/><WorkshopCompanion {workspace} result={checked?correct:null}/>
-{#if q}<p>{q.course} · Case {cursor+1}/{ordered.length} · {independent?'Independent challenge':'Guided practice'}</p><h4>{q.prompt}</h4>
+{#if q}<p>{q.course} · Case {cursor+1}/{ordered.length} · {bank.length} available · {independent?'Independent challenge':'Guided practice'}</p><h4>{q.prompt}</h4>
 {#if q.evidence?.length}<p>Open each evidence scroll before deciding.</p><div class="scrolls">{#each q.evidence as e,i}<button class="portal" aria-expanded={opened.includes(i)} disabled={opened.includes(i)||busy} onclick={()=>void persist([...opened,i],choice)}>{opened.includes(i)?e:'✧ Reveal evidence '+(i+1)}</button>{/each}</div>{/if}
 <div class="options">{#each q.options as option}<button class="portal" aria-pressed={choice===option} disabled={!ready||checked||busy} onclick={()=>void persist([...opened],option)}>{option}{#if checked&&option===q.answer} ✓{/if}</button>{/each}</div>
 {#if checked}<div class="feedback" role="status"><strong>{correct?'✓ Correct':'✗ Review this decision'}</strong><p><strong>Recommended response:</strong> {q.answer}</p><p>{q.why}</p>{#if q.keyClue}<p>Key evidence: {q.keyClue}</p>{/if}{#if q.distractorRationales?.length===q.options.length}<details><summary>Review every answer choice</summary>{#each q.options as option,i}<p><b>{option}</b> — {q.distractorRationales?.[i]}</p>{/each}</details>{/if}</div><button class="portal" disabled={busy} onclick={next}>Next case</button>{:else}<button class="portal" disabled={!ready||!choice||busy} onclick={submit}>{busy?'Saving…':'Submit decision'}</button>{/if}
