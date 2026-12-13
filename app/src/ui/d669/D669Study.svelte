@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ReasoningReflection from './ReasoningReflection.svelte'
   import AssessmentReport from './AssessmentReport.svelte'
   import type {D669Question} from '../../core/d669-content'
   import RewardLedger from '../magic/RewardLedger.svelte'
@@ -9,10 +10,10 @@
   import { emitRoomReaction } from '../magic/room-reactions'
   import { tick } from 'svelte'
   import {
-    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, quickPractice, sourceLink, topicPractice, wholeCourseTest
+    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, lessonPractice, quickPractice, mixedPractice, transferCoverage, sourceLink, topicPractice, wholeCourseTest
   } from '../../core/d669-content'
   import {
-    advanceStudyWithReport, masterySummary, mistakeBank, sectionProgress, selectLesson, startStudy, studyFrom, studyQuestion, studyScore, submitAnswer, updateStudy,
+    advanceStudyWithReport, masterySummary, mistakeBank, sectionProgress, selectLesson, startStudy, studyFrom, studyQuestion, studyScore, submitAnswer, updateStudy, saveReasoning,
     type StudyMode
   } from '../../core/d669-study'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
@@ -51,8 +52,9 @@
   let nextTopic = $derived(adjacentTopic(study.section, study.lesson, study.topic, 1))
   let practiceMode = $state<'guided' | 'independent'>('guided')
   let linkedQuestions = $derived(topicPractice(study.section, practiceMode, topic, study.lesson, study.attempts))
-  let lastScope = $state<'quick' | 'section' | 'topic'>('section')
+  let lastScope = $state<'quick' | 'section' | 'topic' | 'mixed' | 'lesson'>('section')
   let mistakes = $derived(mistakeBank(study))
+  let transfer = $derived(transferCoverage(study.attempts))
   let canStart = $derived(!session || session.index === session.ids.length)
   let modeName = $derived(session?.review?.kind==='final-moon'?'Final Moon Review':session?.mode === 'test' ? 'Whole-course practice test' :
     session?.mode === 'independent' ? 'Independent practice' : 'Guided practice')
@@ -91,17 +93,26 @@
     }
   }
 
-  async function start(mode: StudyMode, scope: 'quick' | 'section' | 'topic' = 'section') {
-    if (!canStart) return
-    const bank = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic, study.lesson, study.attempts).questions : scope === 'quick' ? quickPractice(study.section, mode, study.lesson, study.attempts) : sectionPractice(study.section, mode, study.attempts)
+  async function start(mode: StudyMode, scope: 'quick' | 'section' | 'topic' | 'mixed' | 'lesson' = 'section') {
+    if (!canStart || busy) return
+    const bank = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic, study.lesson, study.attempts).questions : scope === 'quick' ? quickPractice(study.section, mode, study.lesson, study.attempts) : scope === 'mixed' ? mixedPractice(mode, study.attempts) : scope === 'lesson' ? lessonPractice(study.section, mode, study.lesson, study.attempts) : sectionPractice(study.section, mode, study.attempts)
     if (!bank.length) return
+    if(mode!=='test')practiceMode=mode
     lastScope = scope
-    if (await change(state => updateStudy(state, draft => startStudy(draft, mode, bank)), 'session')) {
+    if (await change(state => updateStudy(state, draft => startStudy(draft, mode, bank, scope)), 'session')) {
       await tick()
       anchor?.focus()
     }
   }
 
+  async function practiceSection(index:number,mode:'guided'|'independent'=practiceMode) {
+    if(!canStart||busy)return
+    const bank=sectionPractice(index,mode,study.attempts)
+    if(!bank.length)return
+    practiceMode=mode
+    lastScope='section'
+    if(await change(state=>updateStudy(state,d=>{selectLesson(d,index,0,0);startStudy(d,mode,bank,'section')}),'session')){await tick();anchor?.focus()}
+  }
   async function repairSession(bank:D669Question[]) {
     if(!canStart||!bank.length)return
     if(await change(state=>updateStudy(state,draft=>startStudy(draft,'independent',bank)),'session')){await tick();anchor?.focus()}
@@ -176,7 +187,9 @@
   {#if issue}<p class="d669-glass" role="alert">{issue}</p>{/if}
   {#if view === 'home'}
     <div class="d669-glass">
-      <h3>Study sections</h3>
+      <h3>Study sections · 1–5</h3>
+      <div class="d669-controls"><label>Practice mode<select aria-label="Course practice mode" bind:value={practiceMode} disabled={busy}><option value="guided">Guided practice</option><option value="independent">Independent practice</option></select></label></div>
+      <p>All five sections are open. Choose a section to study its lessons or begin its questions directly.</p>
       <button class="portal" disabled={busy || !canStart || !mistakes.length} onclick={repairMistakes}>Repair mistakes ({mistakes.length})</button>
       {#if !canStart && mistakes.length}<p>Finish your saved session before starting mistake repair.</p>{/if}
       {#if canStart}
@@ -190,7 +203,10 @@
           <h3>{item.title}</h3>
           <p>Independent and test coverage: {mastery.attempted} / {mastery.total} attempted · {mastery.correct} currently correct · {mastery.missed} to repair</p>
           <p>{sectionProgress(study, index, 'guided')} guided correct · {sectionProgress(study, index, 'independent')} independent correct</p>
-          <button class="portal" onclick={() => openLesson(index, 0)} disabled={busy}>Open section {index + 1} <PortalArrow/></button>
+          <p>{sectionPractice(index,'guided').length} guided · {sectionPractice(index,'independent').length} independent questions</p>
+          <div class="d669-controls"><button class="portal" onclick={() => openLesson(index, 0)} disabled={busy}>Open section {index + 1} <PortalArrow/></button>
+          <button class="portal" onclick={() => practiceSection(index,'guided')} disabled={busy||!canStart||!sectionPractice(index,'guided').length}>Guided section {index+1}</button>
+          <button class="portal" onclick={() => practiceSection(index,'independent')} disabled={busy||!canStart||!sectionPractice(index,'independent').length}>Independent section {index+1}</button></div>
         </article>
       {/each}
     </div>
@@ -201,6 +217,9 @@
     <div class="d669-glass">
       <h3 tabindex="-1" bind:this={anchor}>{section.title}</h3>
       <div class="d669-controls">
+        <label>Section<select aria-label="Study section" value={study.section} disabled={busy} onchange={event=>openLesson(Number(event.currentTarget.value),0,0)}>
+          {#each sections as item,index}<option value={index}>{item.title}</option>{/each}
+        </select></label>
         <label>Lesson<select aria-label="Lesson" value={study.lesson} disabled={busy} onchange={event => openLesson(study.section, Number(event.currentTarget.value))}>
           {#each section.lessons as item, index}<option value={index}>{item.title}</option>{/each}
         </select></label>
@@ -221,6 +240,21 @@
       <button class="portal" disabled={busy || !previousTopic} onclick={() => previousTopic && openLesson(previousTopic.section, previousTopic.lesson, previousTopic.topic)}>← Previous topic</button>
       <button class="portal" disabled={busy || !nextTopic} onclick={() => nextTopic && openLesson(nextTopic.section, nextTopic.lesson, nextTopic.topic)}>Next topic →</button>
       <button class="portal" disabled={busy || !canStart || !linkedQuestions.questions.length} onclick={() => start(practiceMode, 'topic')}>Practice this topic</button>
+      <button class="portal" disabled={busy||!canStart||!lessonPractice(study.section,practiceMode,study.lesson).length} onclick={()=>start(practiceMode,'lesson')}>Practice all lesson questions</button>
+      <small>{linkedQuestions.questions.length} topic/review questions · {lessonPractice(study.section,practiceMode,study.lesson).length} lesson questions · {sectionPractice(study.section,practiceMode).length} section questions</small>
+      <div class="d669-mode-grid" aria-label="Guided and independent question sets">
+        {#each ['guided','independent'] as mode}
+          {@const m=mode==='guided'?'guided':'independent'}
+          {@const selection=topicPractice(study.section,m,topic,study.lesson,study.attempts)}
+          <div class="d669-mode-panel"><h4>{m==='guided'?'Guided learning':'Independent challenge'}</h4><p>{m==='guided'?'Learn with explanations and source practice.':'Apply your knowledge independently and earn qualifying rewards.'}</p>
+          <button class="portal" disabled={busy||!canStart||!selection.questions.length} onclick={()=>start(m,'topic')}>{m==='guided'?'Guided':'Independent'} topic questions ({selection.questions.length})</button>
+          <button class="portal" disabled={busy||!canStart||!lessonPractice(study.section,m,study.lesson).length} onclick={()=>start(m,'lesson')}>{m==='guided'?'Guided':'Independent'} lesson questions ({lessonPractice(study.section,m,study.lesson).length})</button>
+          <button class="portal" disabled={busy||!canStart||!sectionPractice(study.section,m).length} onclick={()=>start(m,'section')}>{m==='guided'?'Guided':'Independent'} section bank ({sectionPractice(study.section,m).length})</button>
+          <button class="portal" disabled={busy||!canStart||!sectionPractice(study.section,m).length} onclick={()=>start(m,'quick')}>{m==='guided'?'Guided':'Independent'} ten-question set</button>
+          <button class="portal" disabled={busy||!canStart} onclick={()=>start(m,'mixed')}>{m==='guided'?'Guided':'Independent'} cross-course ten</button>
+          </div>
+        {/each}
+      </div>
       {#if !linkedQuestions.questions.length}<small>No practice questions are linked to this topic yet.</small>
       {:else if linkedQuestions.scope === 'lesson'}<small>This part has no questions of its own — practicing {lesson.title.split(':')[0]} questions.</small>
       {:else if linkedQuestions.scope === 'section-review'}<small>Practicing a review of the whole section.</small>{/if}
@@ -233,6 +267,9 @@
         <label>Practice mode<select bind:value={practiceMode} disabled={busy}><option value="guided">Guided practice</option><option value="independent">Independent practice</option></select></label>
         <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'quick')}>Quick 10 <PortalArrow/></button>
         <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'section')}>Whole section <PortalArrow/></button>
+        <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'mixed')}>Mixed course 10 <PortalArrow/></button>
+        <small>Concept transfer: {transfer.demonstrated}/{transfer.total} tracked concepts correct in two distinct independent or test scenarios (not an OA readiness score).</small>
+        <small>Mixed course 10 draws fresh questions across all five sections and prioritizes new situations for concepts you have practiced. Quick 10 prioritizes your current section.</small>
     
       {/if}
     </div>
@@ -244,6 +281,7 @@
           <h3 tabindex="-1" bind:this={anchor}>{question.prompt}</h3>
           <div class="session-line"><p>{modeName} · Question {session.index + 1} of {session.ids.length}</p><button class="end-session" disabled={busy} onclick={endSession}>End session</button></div>
           {#if !assessmentEligible(question)}<p>Ungraded source practice</p>{/if}
+          <p class="question-section">{question.section}</p>
           <div class="d669-answers">
             {#each question.options as option}
               <button class="portal" class:answer-correct={chosen !== undefined && option === question.answer} class:answer-wrong={chosen === option && option !== question.answer} class:answer-muted={chosen !== undefined && option !== question.answer && chosen !== option} aria-pressed={chosen === option} disabled={busy || chosen !== undefined} onclick={() => answer(option)}><span>{option}</span>{#if chosen !== undefined && option === question.answer}<strong>✓ Correct answer</strong>{:else if chosen === option}<strong>✗ Your answer — incorrect</strong>{/if}</button>
@@ -253,7 +291,9 @@
                   {#if chosen !== question.answer}<p>Your answer: {chosen}</p><p>The correct answer is <strong>{question.answer}</strong></p>{/if}
                   {#if session.mode === 'guided'}<p class="scholar-explains" data-testid="scholar-explains"><span class="scholar-face" aria-hidden="true" style:background-image={'url('+import.meta.env.BASE_URL+'assets/scenes/cast/characters/star-scholar.webp)'}></span><span><strong>The Star Scholar explains:</strong> <span>{question.why}</span></span></p>{:else}<p><strong>Why:</strong> <span>{question.why}</span></p>{/if}
                   {#if question.keyClue}<p><strong>Key evidence:</strong> {question.keyClue}</p>{/if}
-                  {#if question.distractorRationales?.length===question.options.length}<details><summary>Review every answer choice</summary><ul>{#each question.options as option,i}<li><strong>{option===question.answer?'Correct: ':option===chosen?'Your choice: ':''}{option}</strong> — {question.distractorRationales?.[i]}</li>{/each}</ul></details>{/if}
+                   {#if question.conceptRule}<p><strong>Apply this rule to a new situation:</strong> {question.conceptRule}</p>{/if}
+                  {#if session.mode!=='test'&&question.conceptId&&chosen}{#key question.id}<ReasoningReflection {question} {chosen} saved={study.reflections?.[question.id]??''} {busy} onSave={note=>change(state=>updateStudy(state,d=>saveReasoning(d,question!.id,note)))}/>{/key}{/if}
+                   {#if question.distractorRationales?.length===question.options.length}<details><summary>Review every answer choice</summary><ul>{#each question.options as option,i}<li><strong>{option===question.answer?'Correct: ':option===chosen?'Your choice: ':''}{option}</strong> — {question.distractorRationales?.[i]}</li>{/each}</ul></details>{/if}
                   {#if rewardNotice}<p class="earned-reward" role="status"><img alt="" src={import.meta.env.BASE_URL+'assets/immersion/licensed/gems/emerald.webp'}/>{rewardNotice}</p>{/if}
                   {#if session.mode !== 'guided'}<RewardLedger state={workspace.state} compact/>{/if}
                   {#if growthNotice.length}<div class="guardian-growth" role="status">{#each growthNotice as message}<p>{message}</p>{/each}<a href="#/sanctuary">Visit Sanctuary</a></div>{/if}
@@ -279,7 +319,8 @@
           <a class="portal" href="#/archive">Export my progress</a>
           <div class="d669-controls">
             <button class="portal" onclick={() => panel = 'lesson'}>Return to lesson</button>
-            {#if session.exam}<a class="portal" href="#/trials">Review results in the Oracle and Exam Day</a>{:else if !session.review}<button class="portal" disabled={busy} onclick={() => start(session!.mode, lastScope)}>Try again</button>{/if}
+            {#if session.mode!=='test'&&study.section<sections.length-1}<button class="portal" disabled={busy} onclick={()=>openLesson(study.section+1,0,0)}>Open next section ({study.section+2}) <PortalArrow/></button>{/if}
+            {#if session.exam}<a class="portal" href="#/trials">Review results in the Oracle and Exam Day</a>{:else if !session.review}<button class="portal" disabled={busy} onclick={() => start(session!.mode, session!.practiceScope ?? lastScope)}>Try again</button>{/if}
           </div>
         {/if}
       </article>
@@ -287,4 +328,4 @@
   {/if}
   {/if}
 </section>
-<style>.session-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.session-line p{margin:0}.end-session{margin-left:auto;min-height:36px;padding:.25rem .7rem;border:1px solid #c89ea6;border-radius:8px;background:#4a2836;color:#ffe9ec;font:inherit;font-size:.85rem;cursor:pointer}.end-session:hover{background:#5c3141}.end-session:disabled{opacity:.5}</style>
+<style>.d669-mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.7rem;width:100%}.d669-mode-panel{display:flex;flex-direction:column;gap:.5rem;border:1px solid #a58bcb;border-radius:12px;padding:.8rem;background:#302044}.d669-mode-panel h4,.d669-mode-panel p{margin:0}.d669-mode-panel button{white-space:normal}.session-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.session-line p{margin:0}.end-session{margin-left:auto;min-height:36px;padding:.25rem .7rem;border:1px solid #c89ea6;border-radius:8px;background:#4a2836;color:#ffe9ec;font:inherit;font-size:.85rem;cursor:pointer}.end-session:hover{background:#5c3141}.end-session:disabled{opacity:.5}</style>

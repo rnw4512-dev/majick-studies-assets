@@ -107,7 +107,7 @@
   </span>{/each}
   {#each motes as [x,y],i}<span class="mote" style:left={at(x,y)!.left+'px'} style:top={at(x,y)!.top+'px'} style:--d={(-i*1.3)+'s'} style:--dx={(i%2?-1:1)*(10+i*2)+'px'}></span>{/each}
  </div>{/if}
- <div class="boss-plate"><strong>{info.name}</strong><small>{info.title}{#if rematch} · <b class="rematch">Rematch · hardest questions</b>{/if}</small><span class="hp"><span style:width={ward+'%'}></span></span></div>
+ <div class="boss-plate"><strong>{info.name}</strong><small>{info.title}{#if rematch} · <b class="rematch">Rematch · rotating challenge questions</b>{/if}</small><span class="hp"><span style:width={ward+'%'}></span></span></div>
  <div class="hero" class:lunge={action==='hit'} class:shielded={action==='cast'}>
   {#if guardian?.canon}<img class="hero-art" alt="" src={import.meta.env.BASE_URL+'assets/guardians/canon/'+guardian.canon+'-guardian.webp'} style:filter={'hue-rotate('+guardian.hue+'deg)'}/>{:else}<span class="battle-star">✧</span>{/if}
   <span class="hearts">{#each Array.from({length:5}) as _,i}<span class:lost={i>=hearts}>♥</span>{/each}</span>

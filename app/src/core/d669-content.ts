@@ -38,6 +38,8 @@ export type D669Question = {
   options: string[]
   answer: string
   correctIndex?: number
+  conceptId?: string
+  conceptRule?: string
   keyClue?: string
   distractorRationales?: string[]
   why: string
@@ -107,7 +109,7 @@ export function adjacentTopic(section: number, lesson: number, topic: number, di
 }
 
 export type PracticeMode = 'guided' | 'independent'
-export type PracticeAttempt = {question:string; correct:boolean; mode:string}
+export type PracticeAttempt = {question:string; correct:boolean; mode:string; chosen?:string; at?:string}
 export type PracticeScope = 'topic' | 'lesson' | 'section-review'
 export type PracticeSelection = {questions:D669Question[]; scope:PracticeScope}
 export const belongsToTopic=(q:D669Question,t:LessonTopic)=>q.lessonId===t.id||q.topicId===t.id||!!t.quizIds?.includes(q.id)
@@ -144,6 +146,10 @@ export function orderPractice(section:number,mode:PracticeMode,pool:readonly D66
 export function sectionPractice(section:number,mode:PracticeMode,attempts:readonly PracticeAttempt[]=[]){
  return orderPractice(section,mode,questions.filter(q=>q.section==='Section '+(section+1)&&(mode==='guided'||assessmentEligible(q))),attempts)
 }
+export function lessonPractice(section:number,mode:PracticeMode,lessonIndex:number,attempts:readonly PracticeAttempt[]=[]){
+ const lesson=sections[section]?.lessons[lessonIndex]
+ return lesson?sectionPractice(section,mode,attempts).filter(q=>belongsToLesson(q,lesson)):[]
+}
 export function topicPractice(section:number,mode:PracticeMode,topic?:LessonTopic,lessonIndex?:number,attempts:readonly PracticeAttempt[]=[]):PracticeSelection{
  const pool=sectionPractice(section,mode,attempts)
  const exact=topic?pool.filter(q=>belongsToTopic(q,topic)):[]
@@ -158,9 +164,115 @@ export function topicPractice(section:number,mode:PracticeMode,topic?:LessonTopi
 export function quickPractice(section:number,mode:PracticeMode,lessonIndex:number,attempts:readonly PracticeAttempt[]=[]){
  const pool=sectionPractice(section,mode,attempts),lesson=sections[section]?.lessons[lessonIndex]
  if(!lesson)return pool.slice(0,10)
- return [...pool.filter(q=>belongsToLesson(q,lesson)),...pool.filter(q=>!belongsToLesson(q,lesson))].slice(0,10)
+ // Quick 10 is a mixed practice session: keep the open lesson first among unseen
+ // items, but never fill a round with repeats while unseen section items remain.
+ // Exposure is shared across guided, independent and test attempts; evidence and
+ // reward eligibility remain separate and unchanged.
+ const seen=new Map<string,{count:number;last:number}>()
+ attempts.forEach((a,last)=>{const old=seen.get(a.question);seen.set(a.question,{count:(old?.count??0)+1,last})})
+ return pool.slice().sort((a,b)=>{
+  const x=seen.get(a.id),y=seen.get(b.id)
+  return Number(!!x)-Number(!!y)||
+   (!x&&!y?Number(!belongsToLesson(a,lesson))-Number(!belongsToLesson(b,lesson)):0)||
+   (x?.count??0)-(y?.count??0)||(x?.last??-1)-(y?.last??-1)
+ }).slice(0,10)
 }
 
-export function sourceLink(url: string): boolean {
+// Independent evidence is counted by distinct question ID, never by repeated attempts.
+export function conceptEvidence(attempts:readonly PracticeAttempt[]){
+ const byId=new Map(questions.map(q=>[q.id,q]))
+ const latest=new Map<string,boolean>()
+ for(const a of attempts)if(a.mode==='independent'||a.mode==='test')latest.set(a.question,a.correct)
+ const groups=new Map<string,{attempted:number;correct:number;missed:number}>()
+ for(const [id,correct] of latest){
+  const key=byId.get(id)?.conceptId;if(!key)continue
+  const g=groups.get(key)??{attempted:0,correct:0,missed:0}
+  g.attempted++;if(correct)g.correct++;else g.missed++
+  groups.set(key,g)
+ }
+ return groups
+}
+export function transferCoverage(attempts:readonly PracticeAttempt[]){
+ const evidence=conceptEvidence(attempts)
+ const total=new Set(questions.flatMap(q=>q.conceptId?[q.conceptId]:[])).size
+ return {total,demonstrated:[...evidence.values()].filter(g=>g.correct>=2&&g.missed===0).length}
+}
+
+// Conservative concept evidence: a delayed transfer requires a first-ever exposure
+// to a distinct scenario, independently correct at least 72h after an earlier
+// independently correct scenario. Missing timestamps never imply retention.
+const TRANSFER_DELAY=3*86400000
+export function conceptLearningProfile(attempts:readonly PracticeAttempt[],now=Date.now()){
+ const groups=new Map<string,D669Question[]>()
+ for(const q of questions)if(q.conceptId&&assessmentEligible(q)){
+  const g=groups.get(q.conceptId)??[];g.push(q);groups.set(q.conceptId,g)
+ }
+ const byId=new Map(questions.map(q=>[q.id,q])),seen=new Set<string>()
+ const firstCorrect=new Map<string,Map<string,number>>(),retained=new Map<string,number>(),latest=new Map<string,PracticeAttempt>(),freshCorrect=new Set<string>(),freshAttempted=new Set<string>()
+ for(const a of attempts){
+  const q=byId.get(a.question),fresh=!seen.has(a.question);seen.add(a.question)
+  if(!q||!assessmentEligible(q)||(a.mode!=='independent'&&a.mode!=='test')||typeof a.chosen!=='string'||!q.options.includes(a.chosen))continue
+  const correct=a.chosen===q.answer
+  if(fresh){freshAttempted.add(q.id);if(correct)freshCorrect.add(q.id)}
+  latest.set(q.id,{...a,correct})
+  if(!q.conceptId||!correct)continue
+  const time=typeof a.at==='string'?Date.parse(a.at):NaN
+  if(!Number.isFinite(time)||time>now)continue
+  const times=firstCorrect.get(q.conceptId)??new Map<string,number>()
+  if(fresh&&[...times].some(([id,t])=>id!==q.id&&time-t>=TRANSFER_DELAY))retained.set(q.conceptId,time)
+  if(!times.has(q.id))times.set(q.id,time)
+  firstCorrect.set(q.conceptId,times)
+ }
+ const rows=[...groups].map(([id,bank])=>{
+  const correct=bank.filter(q=>latest.get(q.id)?.correct===true).length
+  const misses=bank.filter(q=>latest.get(q.id)?.correct===false)
+  const unseen=bank.filter(q=>!seen.has(q.id))
+  const times=firstCorrect.get(id),first=times?.size?Math.min(...times.values()):null
+  const due=first===null?null:first+TRANSFER_DELAY
+  const retainedAt=retained.get(id)??null
+  const retainedNow=retainedAt!==null&&misses.length===0
+  return {id,rule:bank[0].conceptRule??'',total:bank.length,correct,missed:misses.length,unseen:unseen.length,unseenQuestions:unseen,due,retainedAt,retained:retainedNow,
+   dueFresh:!retainedNow&&due!==null&&due<=now&&unseen.length>0,
+   misconceptions:misses.map(q=>{const a=latest.get(q.id)!;const i=q.options.indexOf(a.chosen!);return {id:q.id,chosen:a.chosen!,explanation:q.distractorRationales?.[i]??q.why,rule:q.conceptRule??q.why}})
+  }
+ })
+ return {rows,retained:rows.filter(r=>r.retained).length,demonstrated:rows.filter(r=>r.correct>=2&&r.missed===0).length,due:rows.filter(r=>r.dueFresh).length,
+  firstExposureCorrect:freshCorrect.size,firstExposureAttempted:freshAttempted.size}
+}
+// A dedicated fresh transfer quest never substitutes a repeat for an unseen case.
+export function transferMission(attempts:readonly PracticeAttempt[],now=Date.now(),limit=10){
+ const rows=conceptLearningProfile(attempts,now).rows
+ const rank=(r:typeof rows[number])=>r.dueFresh?0:r.missed?1:r.correct===1?2:r.correct===0?3:4
+ return rows.filter(r=>r.unseen>0&&!(r.correct>=2&&!r.missed&&!r.retained&&r.due!==null&&r.due>now)).sort((a,b)=>rank(a)-rank(b)||(a.due??Infinity)-(b.due??Infinity)||a.id.localeCompare(b.id)).slice(0,limit).map(r=>{
+  const target=r.correct>=1?5:4
+  return [...r.unseenQuestions].sort((a,b)=>Math.abs((a.difficulty??3)-target)-Math.abs((b.difficulty??3)-target)||a.id.localeCompare(b.id))[0]
+ })
+}
+
+// Mixed course practice is independent of the currently open lesson.
+ // Prefer globally unseen items, then least-exposed items; alternate sections
+ // among equally exposed questions. Never change assessment eligibility.
+ export function mixedPractice(_mode:PracticeMode,attempts:readonly PracticeAttempt[]=[],count=10){
+  const exposure=new Map<string,{count:number;last:number}>()
+  attempts.forEach((a,last)=>{const old=exposure.get(a.question);exposure.set(a.question,{count:(old?.count??0)+1,last})})
+  const seenPrompts=new Set<string>(),pool=questions.filter(q=>{
+   if(!assessmentEligible(q))return false
+   const key=q.prompt.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')
+   if(seenPrompts.has(key))return false
+   seenPrompts.add(key);return true
+  })
+  const concepts=conceptEvidence(attempts)
+  const needsTransfer=(q:D669Question)=>{const e=q.conceptId?concepts.get(q.conceptId):undefined;return !!e&&(e.missed>0||e.correct===1)}
+  const selected:D669Question[]=[],sectionCounts=new Map<string,number>(),selectedConcepts=new Set<string>()
+  while(selected.length<count&&pool.length){
+   pool.sort((a,b)=>{
+    const x=exposure.get(a.id),y=exposure.get(b.id)
+    return (x?.count??0)-(y?.count??0)||(sectionCounts.get(a.section)??0)-(sectionCounts.get(b.section)??0)||Number(!!a.conceptId&&selectedConcepts.has(a.conceptId))-Number(!!b.conceptId&&selectedConcepts.has(b.conceptId))||Number(needsTransfer(b))-Number(needsTransfer(a))||(x?.last??-1)-(y?.last??-1)||a.id.localeCompare(b.id)
+   })
+   const q=pool.shift()!;selected.push(q);if(q.conceptId)selectedConcepts.add(q.conceptId);sectionCounts.set(q.section,(sectionCounts.get(q.section)??0)+1)
+  }
+  return selected
+ }
+ export function sourceLink(url: string): boolean {
   return /^https?:\/\//i.test(url)
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { assessmentEligible, questions, sections, belongsToLesson, wguFormatQuestions } from '../src/core/d669-content'
 import { realmPool } from '../src/core/games/realm-content'
-import { startRealmGame, gamesFrom, gauntletWard, bossRematch, answerGame, advanceGame, currentGameQuestion } from '../src/core/games/session'
+import { startRealmGame, gamesFrom, gauntletWard, bossRematch, answerGame, advanceGame, currentGameQuestion, judgeHex } from '../src/core/games/session'
 import { grantSeal } from '../src/core/games/rewards'
 import { newWorkspace } from '../src/core/workspace'
 
@@ -54,16 +54,26 @@ describe('WGU-format challenge items', () => {
     startRealmGame(s, 'hex-breaker')
     expect(gamesFrom(s).rounds['hex-breaker'].slots.filter(x => !x.repair)).toHaveLength(8)
   })
-  it('after the Realm Seal, rematches use only the hardest items', () => {
+  it('after the Realm Seal, rematches rotate the full challenge bank', () => {
     const s = newWorkspace('t', '2026-12-06T00:00:00Z').state
     expect(bossRematch(s, 'hex-breaker')).toBe(false)
     grantSeal(s, 'hex-breaker', 8, 8)
     expect(bossRematch(s, 'hex-breaker')).toBe(true)
+    const seen = new Set<string>()
     for (let run = 0; run < 3; run++) {
       startRealmGame(s, 'hex-breaker')
       const r = gamesFrom(s).rounds['hex-breaker']
-      expect(r.slots.filter(x => !x.repair).every(x => questions.find(q => q.id === x.id)!.difficulty === 5)).toBe(true)
-      r.complete = true
+      for (const slot of r.slots.filter(x => !x.repair)) {
+        expect(realmPool('hex-breaker')).toContain(slot.id)
+        expect(seen.has(slot.id)).toBe(false)
+        seen.add(slot.id)
+      }
+      while (!gamesFrom(s).rounds['hex-breaker'].complete) {
+        const round = gamesFrom(s).rounds['hex-breaker'], q = currentGameQuestion(round)!
+        judgeHex(s, 'hex-breaker', round.slots[round.index].claim === q.answer ? 'valid' : 'hexed')
+        if (round.slots[round.index].claim !== q.answer) answerGame(s, 'hex-breaker', q.answer)
+        advanceGame(s, 'hex-breaker')
+      }
     }
   })
 })
