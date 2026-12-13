@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {questions,sections,belongsToTopic,belongsToLesson,assessmentEligible,topicPractice,quickPractice,sectionPractice,orderPractice,type PracticeMode} from '../src/core/d669-content'
+import {questions,sections,belongsToTopic,belongsToLesson,assessmentEligible,topicPractice,quickPractice,mixedPractice,sectionPractice,orderPractice,type PracticeMode} from '../src/core/d669-content'
 const map={
   "d669-s1-l1-1": "d669-s1-l1-dyslexia-myth",
   "d669-s1-l1-2": "d669-depth-20261126-1 d669-s1-l1-discovery d669-s1-l2-sequence d669-s1-l2-diagnostic d669-s1-l2-materials d669-s1-l2-mtss",
@@ -61,4 +61,9 @@ describe('D669 practice scope and history',()=>{
 it('Quick 10 uses unseen section questions before repeating the open lesson',()=>{
  const first=quickPractice(1,'independent',2);const attempts=first.map(q=>({question:q.id,correct:true,mode:'guided'}));
  const next=quickPractice(1,'independent',2,attempts);expect(next).toHaveLength(10);expect(next.every(q=>!first.some(p=>p.id===q.id))).toBe(true)
+})
+
+it('mixed practice covers all five sections and exhausts unseen prompts before repeats',()=>{
+ const first=mixedPractice('guided');expect(first).toHaveLength(10);expect(new Set(first.map(q=>q.section)).size).toBe(5);
+ const next=mixedPractice('independent',first.map(q=>({question:q.id,correct:true,mode:'guided'})));expect(next).toHaveLength(10);expect(next.every(q=>!first.some(p=>p.id===q.id))).toBe(true)
 })
