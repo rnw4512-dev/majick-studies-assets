@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test'
-import {questions,sections,topicPractice,belongsToTopic,belongsToLesson,quickPractice,assessmentEligible} from '../../src/core/d669-content'
+import {questions,sections,topicPractice,belongsToTopic,belongsToLesson,quickPractice,assessmentEligible,lessonPractice,sectionPractice} from '../../src/core/d669-content'
 import {newWorkspace} from '../../src/core/workspace'
 import {LOCAL_DB,LOCAL_STORE} from '../../src/core/local-workspace'
 import {updateStudy} from '../../src/core/d669-study'
@@ -78,4 +78,23 @@ test('Exam Day weakest topic still launches independent practice '+width,async({
  const bank=topicPractice(0,'independent',t,1,[{question:q.id,correct:false,mode:'independent'}]).questions
  await expect(page.getByRole('heading',{name:bank[0].prompt,exact:true})).toBeVisible()
 })
+})
+
+for(const width of [390,1366])test('Study Hall questions reach sections 4 and 5 and every writing lesson '+width,async({page})=>{
+ test.setTimeout(90000);await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto('/#/study')
+ await expect(page.getByRole('button',{name:'Practice section 4 questions',exact:true})).toBeEnabled()
+ await expect(page.getByRole('button',{name:'Practice section 5 questions',exact:true})).toBeEnabled()
+ await page.getByRole('button',{name:'Practice section 4 questions',exact:true}).click()
+ await expect(page.getByRole('heading',{name:sectionPractice(3,'guided')[0].prompt,exact:true})).toBeVisible()
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'End session',exact:true}).click()
+ await page.getByRole('button',{name:'Course home',exact:true}).click()
+ await page.getByRole('button',{name:'Open section 5',exact:false}).click()
+ await expect(page.getByRole('combobox',{name:'Study section',exact:true})).toHaveValue('4')
+ for(let li=0;li<sections[4].lessons.length;li++){
+  await page.getByRole('combobox',{name:'Lesson',exact:true}).selectOption(String(li))
+  await expect(page.getByRole('button',{name:'Practice all lesson questions',exact:true})).toBeEnabled()
+ }
+ await page.getByRole('button',{name:'Practice all lesson questions',exact:true}).click()
+ await expect(page.getByRole('heading',{name:lessonPractice(4,'guided',2)[0].prompt,exact:true})).toBeVisible()
 })
