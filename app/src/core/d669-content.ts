@@ -204,12 +204,12 @@ export function conceptLearningProfile(attempts:readonly PracticeAttempt[],now=D
   const g=groups.get(q.conceptId)??[];g.push(q);groups.set(q.conceptId,g)
  }
  const byId=new Map(questions.map(q=>[q.id,q])),seen=new Set<string>()
- const firstCorrect=new Map<string,Map<string,number>>(),retained=new Map<string,number>(),latest=new Map<string,PracticeAttempt>(),freshCorrect=new Map<string,number>()
+ const firstCorrect=new Map<string,Map<string,number>>(),retained=new Map<string,number>(),latest=new Map<string,PracticeAttempt>(),freshCorrect=new Set<string>(),freshAttempted=new Set<string>()
  for(const a of attempts){
   const q=byId.get(a.question),fresh=!seen.has(a.question);seen.add(a.question)
   if(!q||!assessmentEligible(q)||(a.mode!=='independent'&&a.mode!=='test')||typeof a.chosen!=='string'||!q.options.includes(a.chosen))continue
   const correct=a.chosen===q.answer
-  if(fresh&&correct)freshCorrect.set(q.id,1)
+  if(fresh){freshAttempted.add(q.id);if(correct)freshCorrect.add(q.id)}
   latest.set(q.id,{...a,correct})
   if(!q.conceptId||!correct)continue
   const time=typeof a.at==='string'?Date.parse(a.at):NaN
@@ -233,13 +233,13 @@ export function conceptLearningProfile(attempts:readonly PracticeAttempt[],now=D
   }
  })
  return {rows,retained:rows.filter(r=>r.retained).length,demonstrated:rows.filter(r=>r.correct>=2&&r.missed===0).length,due:rows.filter(r=>r.dueFresh).length,
-  firstExposureCorrect:freshCorrect.size,firstExposureAttempted:[...latest.keys()].filter(id=>{const first=attempts.find(a=>a.question===id);return first?.mode==='independent'||first?.mode==='test'}).length}
+  firstExposureCorrect:freshCorrect.size,firstExposureAttempted:freshAttempted.size}
 }
 // A dedicated fresh transfer quest never substitutes a repeat for an unseen case.
 export function transferMission(attempts:readonly PracticeAttempt[],now=Date.now(),limit=10){
  const rows=conceptLearningProfile(attempts,now).rows
  const rank=(r:typeof rows[number])=>r.dueFresh?0:r.missed?1:r.correct===1?2:r.correct===0?3:4
- return rows.filter(r=>r.unseen>0).sort((a,b)=>rank(a)-rank(b)||(a.due??Infinity)-(b.due??Infinity)||a.id.localeCompare(b.id)).slice(0,limit).map(r=>{
+ return rows.filter(r=>r.unseen>0&&!(r.correct>=2&&!r.missed&&!r.retained&&r.due!==null&&r.due>now)).sort((a,b)=>rank(a)-rank(b)||(a.due??Infinity)-(b.due??Infinity)||a.id.localeCompare(b.id)).slice(0,limit).map(r=>{
   const target=r.correct>=1?5:4
   return [...r.unseenQuestions].sort((a,b)=>Math.abs((a.difficulty??3)-target)-Math.abs((b.difficulty??3)-target)||a.id.localeCompare(b.id))[0]
  })
