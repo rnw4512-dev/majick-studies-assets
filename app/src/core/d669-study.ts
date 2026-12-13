@@ -14,7 +14,7 @@ type Attempt = { question: string; chosen: string; correct: boolean; mode: Study
 export type ExamDraft = {cursor:number;answers:string[];flags:number[];startedAt:number;deadline:number|null}
 type StudySession = { practiceScope?:'quick'|'section'|'topic'|'mixed'; report?:SessionReportData; firstCorrectXP?:number; exam?:ExamDraft; mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
 export type AssessmentResult = { ids: string[]; choices: string[]; score: number; sectionScores: { correct: number; total: number }[] }
-export type Study = { reportHistory?:ReportHistoryRow[]; story?: StoryState; oracle?: OracleState; assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
+export type Study = { reflections?:Record<string,string>; reportHistory?:ReportHistoryRow[]; story?: StoryState; oracle?: OracleState; assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
 const key = 'd669StudyV1'
 const byId = new Map(questions.map(question => [question.id, question]))
 
@@ -45,6 +45,12 @@ export function updateStudy(state: WorkspaceState, edit: (study: Study) => void)
   state.progress[key] = study as unknown as JsonObject
 }
 
+// Optional self-assessment notes never award XP or count as graded evidence.
+export function saveReasoning(study:Study,id:string,note:string){
+ if(!byId.has(id)||!study.attempts.some(a=>a.question===id))throw Error('Answer this question first.')
+ const clean=note.trim().slice(0,1200)
+ if(clean)study.reflections={...study.reflections,[id]:clean}
+}
 export function selectLesson(study: Study, section: number, lesson: number, topic: number) {
   const selected = sections[section]?.lessons[lesson]
   if (!selected || topic < 0 || topic >= Math.max(1, selected.sublessons?.length ?? 0)) throw new Error('Unknown D669 lesson')
