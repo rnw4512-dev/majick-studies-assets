@@ -1,7 +1,7 @@
 <script lang="ts">
  // Shared boss battle (visual only): Professor Grivven in the Guardian Gauntlet, Magister Veyl in Hex Breaker. Scoring, XP, crystals, Seals and evidence are owned by the game session;
  // this component only animates what already happened: a correct answer is a strike, a miss is the boss's turn.
- import {onMount} from 'svelte'
+ import {onMount,untrack} from 'svelte'
  import {backdrop} from './game-art'
  type Guardian={canon?:string;hue:number;name:string}|undefined
  type BossId='grivven'|'veyl'|'orwyn'|'astrologer'|'sorting-master'
@@ -55,10 +55,10 @@
  let seen=-1,counter=0
  const later=(ms:number,fn:()=>void)=>{timers.push(setTimeout(fn,ms))}
  function still(){const s=root?.closest('.school');return !s||s.classList.contains('still')||s.classList.contains('magic-paused')||document.hidden}
- function clear(){timers.forEach(clearTimeout);timers=[]}
+ function clear(){timers.forEach(clearTimeout);timers=[];shot=null;float=null}
  function play(steps:[Frame,number][],kind:NonNullable<typeof action>,done?:()=>void){
   clear();action=kind;let t=0
-  for(const [f,ms] of steps){later(t,()=>frame=f);t+=ms}
+  for(const [f,ms] of steps){if(t===0)frame=f;else later(t,()=>frame=f);t+=ms}
   later(t,()=>{action=null;done?.()})
  }
  function strike(){
@@ -68,7 +68,7 @@
   later(1500,()=>float=null)
  }
  function counterAttack(){
-  play([['cast',420],['cast',380],['taunt',620]],'cast')
+  play([['cast',520],['cast',480],['taunt',750]],'cast')
   later(380,()=>shot={id:++counter,kind:'bolt'});later(930,()=>shot=null)
  }
  $effect(()=>{
@@ -76,8 +76,7 @@
   if(seen<0){seen=n;return}
   if(n<=seen){seen=n;return}
   seen=n
-  if(still()||ok===undefined)return
-  if(ok)strike();else counterAttack()
+  untrack(()=>{if(still()||ok===undefined)return;if(ok)strike();else counterAttack()})
  })
  onMount(()=>{
   const ro=new ResizeObserver(()=>{if(root)box={w:root.clientWidth,h:root.clientHeight}});if(root)ro.observe(root)
