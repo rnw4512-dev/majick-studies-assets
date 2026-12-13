@@ -144,6 +144,7 @@ braided crown is scaled 1.1× about her head and raised 16 px so its face openin
 Owner: the tops did not fit at the neck. Claude edited the existing layers (no new art):
 - **Coats, robes, cloaks** (`coats_fix.py`): the back of each collar had been painted as a dark block over her neck; her neck now sits in front of it, so the collar shows beside the neck and the blouse collar shows on it (the `-under` masks now include the neck). Front openings are redrawn as one smooth opening following the coat's edges, without the leftover bars, and with a soft fabric-edge shadow. Gold clasps and emblems are kept.
 - **Vests and the black zip hoodie** (`tops_fix.py`): the blocky square notch of dark lining at the neck is removed and the neckline redrawn as a smooth curve, with a soft edge shadow. The black brocade vest uses the plum vest's neckline (same cut).
+- **Coat scraps** (`coat_scraps.py`): the see-through film of lining, its outline rims across her legs and loose scraps of fabric over her body (left by earlier cuts) are removed. Gold clasps and chains are kept.
 - **Forest collared blouse, wine collared shirt**: the back of the open collar no longer covers her neck; the front of the neckline curves down instead of a flat line.
 
 ### Worn shoes (Dec 12, ChatGPT, front view on her feet)
