@@ -57,9 +57,14 @@
  function still(){const s=root?.closest('.school');return !s||s.classList.contains('still')||s.classList.contains('magic-paused')||document.hidden}
  function clear(){timers.forEach(clearTimeout);timers=[];shot=null;float=null}
  function play(steps:[Frame,number][],kind:NonNullable<typeof action>,done?:()=>void){
-  clear();action=kind;let t=0
-  for(const [f,ms] of steps){if(t===0)frame=f;else later(t,()=>frame=f);t+=ms}
-  later(t,()=>{action=null;done?.()})
+  clear();action=kind
+  // Chain frames so a busy browser cannot skip an entire reaction when timers run late.
+  function show(index:number){
+   if(index>=steps.length){action=null;done?.();return}
+   const [f,ms]=steps[index];frame=f
+   later(ms,()=>show(index+1))
+  }
+  show(0)
  }
  function strike(){
   play([['idle',430],['hit',520],[ward<=33?'stagger':'idle',380]],'hit')
@@ -68,7 +73,7 @@
   later(1500,()=>float=null)
  }
  function counterAttack(){
-  play([['cast',520],['cast',480],['taunt',750]],'cast')
+  play([['cast',900],['taunt',1100]],'cast')
   later(380,()=>shot={id:++counter,kind:'bolt'});later(930,()=>shot=null)
  }
  $effect(()=>{
