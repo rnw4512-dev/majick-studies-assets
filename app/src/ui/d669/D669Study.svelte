@@ -94,9 +94,10 @@
   }
 
   async function start(mode: StudyMode, scope: 'quick' | 'section' | 'topic' | 'mixed' | 'lesson' = 'section') {
-    if (!canStart) return
+    if (!canStart || busy) return
     const bank = mode === 'test' ? wholeCourseTest(study.attempts) : scope === 'topic' ? topicPractice(study.section, mode, topic, study.lesson, study.attempts).questions : scope === 'quick' ? quickPractice(study.section, mode, study.lesson, study.attempts) : scope === 'mixed' ? mixedPractice(mode, study.attempts) : scope === 'lesson' ? lessonPractice(study.section, mode, study.lesson, study.attempts) : sectionPractice(study.section, mode, study.attempts)
     if (!bank.length) return
+    if(mode!=='test')practiceMode=mode
     lastScope = scope
     if (await change(state => updateStudy(state, draft => startStudy(draft, mode, bank, scope)), 'session')) {
       await tick()
@@ -104,12 +105,13 @@
     }
   }
 
-  async function practiceSection(index:number) {
+  async function practiceSection(index:number,mode:'guided'|'independent'=practiceMode) {
     if(!canStart||busy)return
-    const bank=sectionPractice(index,practiceMode,study.attempts)
+    const bank=sectionPractice(index,mode,study.attempts)
     if(!bank.length)return
+    practiceMode=mode
     lastScope='section'
-    if(await change(state=>updateStudy(state,d=>{selectLesson(d,index,0,0);startStudy(d,practiceMode,bank,'section')}),'session')){await tick();anchor?.focus()}
+    if(await change(state=>updateStudy(state,d=>{selectLesson(d,index,0,0);startStudy(d,mode,bank,'section')}),'session')){await tick();anchor?.focus()}
   }
   async function repairSession(bank:D669Question[]) {
     if(!canStart||!bank.length)return
@@ -201,9 +203,10 @@
           <h3>{item.title}</h3>
           <p>Independent and test coverage: {mastery.attempted} / {mastery.total} attempted · {mastery.correct} currently correct · {mastery.missed} to repair</p>
           <p>{sectionProgress(study, index, 'guided')} guided correct · {sectionProgress(study, index, 'independent')} independent correct</p>
-          <p>{sectionPractice(index,practiceMode).length} questions available in this mode</p>
+          <p>{sectionPractice(index,'guided').length} guided · {sectionPractice(index,'independent').length} independent questions</p>
           <div class="d669-controls"><button class="portal" onclick={() => openLesson(index, 0)} disabled={busy}>Open section {index + 1} <PortalArrow/></button>
-          <button class="portal" onclick={() => practiceSection(index)} disabled={busy||!canStart||!sectionPractice(index,practiceMode).length}>Practice section {index + 1} questions</button></div>
+          <button class="portal" onclick={() => practiceSection(index,'guided')} disabled={busy||!canStart||!sectionPractice(index,'guided').length}>Guided section {index+1}</button>
+          <button class="portal" onclick={() => practiceSection(index,'independent')} disabled={busy||!canStart||!sectionPractice(index,'independent').length}>Independent section {index+1}</button></div>
         </article>
       {/each}
     </div>
@@ -239,6 +242,19 @@
       <button class="portal" disabled={busy || !canStart || !linkedQuestions.questions.length} onclick={() => start(practiceMode, 'topic')}>Practice this topic</button>
       <button class="portal" disabled={busy||!canStart||!lessonPractice(study.section,practiceMode,study.lesson).length} onclick={()=>start(practiceMode,'lesson')}>Practice all lesson questions</button>
       <small>{linkedQuestions.questions.length} topic/review questions · {lessonPractice(study.section,practiceMode,study.lesson).length} lesson questions · {sectionPractice(study.section,practiceMode).length} section questions</small>
+      <div class="d669-mode-grid" aria-label="Guided and independent question sets">
+        {#each ['guided','independent'] as mode}
+          {@const m=mode==='guided'?'guided':'independent'}
+          {@const selection=topicPractice(study.section,m,topic,study.lesson,study.attempts)}
+          <div class="d669-mode-panel"><h4>{m==='guided'?'Guided learning':'Independent challenge'}</h4><p>{m==='guided'?'Learn with explanations and source practice.':'Apply your knowledge independently and earn qualifying rewards.'}</p>
+          <button class="portal" disabled={busy||!canStart||!selection.questions.length} onclick={()=>start(m,'topic')}>{m==='guided'?'Guided':'Independent'} topic questions ({selection.questions.length})</button>
+          <button class="portal" disabled={busy||!canStart||!lessonPractice(study.section,m,study.lesson).length} onclick={()=>start(m,'lesson')}>{m==='guided'?'Guided':'Independent'} lesson questions ({lessonPractice(study.section,m,study.lesson).length})</button>
+          <button class="portal" disabled={busy||!canStart||!sectionPractice(study.section,m).length} onclick={()=>start(m,'section')}>{m==='guided'?'Guided':'Independent'} whole section ({sectionPractice(study.section,m).length})</button>
+          <button class="portal" disabled={busy||!canStart||!sectionPractice(study.section,m).length} onclick={()=>start(m,'quick')}>{m==='guided'?'Guided':'Independent'} quick 10</button>
+          <button class="portal" disabled={busy||!canStart} onclick={()=>start(m,'mixed')}>{m==='guided'?'Guided':'Independent'} mixed course 10</button>
+          </div>
+        {/each}
+      </div>
       {#if !linkedQuestions.questions.length}<small>No practice questions are linked to this topic yet.</small>
       {:else if linkedQuestions.scope === 'lesson'}<small>This part has no questions of its own — practicing {lesson.title.split(':')[0]} questions.</small>
       {:else if linkedQuestions.scope === 'section-review'}<small>Practicing a review of the whole section.</small>{/if}
@@ -311,4 +327,4 @@
   {/if}
   {/if}
 </section>
-<style>.session-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.session-line p{margin:0}.end-session{margin-left:auto;min-height:36px;padding:.25rem .7rem;border:1px solid #c89ea6;border-radius:8px;background:#4a2836;color:#ffe9ec;font:inherit;font-size:.85rem;cursor:pointer}.end-session:hover{background:#5c3141}.end-session:disabled{opacity:.5}</style>
+<style>.d669-mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.7rem;width:100%}.d669-mode-panel{display:flex;flex-direction:column;gap:.5rem;border:1px solid #a58bcb;border-radius:12px;padding:.8rem;background:#302044}.d669-mode-panel h4,.d669-mode-panel p{margin:0}.d669-mode-panel button{white-space:normal}.session-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.session-line p{margin:0}.end-session{margin-left:auto;min-height:36px;padding:.25rem .7rem;border:1px solid #c89ea6;border-radius:8px;background:#4a2836;color:#ffe9ec;font:inherit;font-size:.85rem;cursor:pointer}.end-session:hover{background:#5c3141}.end-session:disabled{opacity:.5}</style>
