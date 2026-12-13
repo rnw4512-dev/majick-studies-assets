@@ -1,4 +1,6 @@
 import {questions,assessmentEligible,type D669Question} from '../d669-content'
+import {vocabularyDecisions} from './d669-decisions'
+import {pillars} from './d669-matching'
 import {interventionDecisions} from './d669-interventions'
 export const realmA=[
  {id:'guardian-gauntlet',title:'Guardian Gauntlet',symbol:'♛',description:'Battle a warded boss using classroom decisions.',scenes:['The Guardian Trial Arena awakens.','The boss ward begins to fracture.','The final sigil awaits.']},
@@ -8,7 +10,7 @@ export const realmA=[
 export type RealmAId=typeof realmA[number]['id']
 export const realmB=[
  {id:'memory-constellation',title:'Memory Constellation',symbol:'✧',description:'Link five clue stars to their matching answer stars. Earn a Seal, not academic XP.',scenes:['The Constellation Garden opens.','Connect the next star.','Complete the constellation.']},
- {id:'section-sort',title:'Section Sort',symbol:'ᚱ',description:'Sort ten prompts into the five D669 course sections. Earn a Seal, not academic XP.',scenes:['The sorting runes awaken.','Choose the correct course gate.','Restore the final runes.']}
+ {id:'section-sort',title:'Concept Sort',symbol:'ᚱ',description:'Identify the literacy principle or term that matches ten clues and classroom examples. Earn a Seal, not academic XP.',scenes:['The sorting runes awaken.','Choose the concept that explains the evidence.','Restore the final runes.']}
 ] as const
 export const realmGames=[...realmA,...realmB] as const
 export type RealmId=typeof realmGames[number]['id']
@@ -24,9 +26,16 @@ const originalInvestigationItems=[...original,...added].map((c,i)=>({id:'realm-i
 export const investigationItems=[...originalInvestigationItems,...interventionDecisions.filter(q=>q.evidence?.length===3).map(q=>({id:'realm-investigation-'+q.id,section:q.competency,topicId:q.topic,prompt:'Intervention file: '+q.id.replace('d669-council-','').replaceAll('-',' '),options:[...q.options],answer:q.answer,why:q.why,keyClue:q.keyClue,distractorRationales:q.distractorRationales,source:'Original fictional evidence — not an official WGU question',evidence:[...q.evidence!],decision:q.prompt}))]
 export const investigationById=new Map(investigationItems.map(q=>[q.id,q]))
 export const academicBankIds=new Set(questions.map(q=>q.id))
-export const realmQuestions:D669Question[]=[...questions,...investigationItems]
+// Keep the original game ID for earned Seals, but use a separate academic-concept bank.
+export const conceptSortItems:D669Question[]=[
+ ...vocabularyDecisions.map(q=>({id:'realm-concept-'+q.id,section:'Section '+(q.topic?.match(/d669-s(\d)/)?.[1]??'2'),topicId:q.topic,prompt:q.prompt,options:q.options,answer:q.answer,why:q.why,distractorRationales:q.distractorRationales,source:'D669 glossary concept practice'})),
+ ...pillars.items.map(i=>({id:'realm-concept-pillar-'+i.id,section:'Section 2',topicId:'d669-s2-l2-1',prompt:'Which literacy skill is the main focus? '+i.label,options:pillars.targets.map(t=>t.label),answer:pillars.targets.find(t=>t.id===i.target)!.label,why:i.why,source:'Original classroom concept practice'}))
+]
+export const conceptSortIds=new Set(conceptSortItems.map(q=>q.id))
+export const realmQuestions:D669Question[]=[...questions,...investigationItems,...conceptSortItems]
 export function realmPool(id:RealmId){
  if(id==='scholar-investigation')return investigationItems.map(q=>q.id)
+ if(id==='section-sort')return conceptSortItems.map(q=>q.id)
  const eligible=questions.filter(q=>assessmentEligible(q)&&q.options.length<=4)
  if(id==='guardian-gauntlet'||id==='hex-breaker'){
   // Boss battles: the WGU-format challenge set (scenario stem, four plausible options), never easier items.
