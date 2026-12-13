@@ -15,6 +15,12 @@ export function rotatedBank(state:WorkspaceState,rotation:Rotation,game:string,p
  if(!Number.isInteger(count)||count<(game==='scholar-investigation'||game==='section-sort'?2:5)||count>50||unique.size<count)throw Error('Not enough distinct eligible questions for this game.')
  const historical=new Map<string,Exposure>()
  for(const [i,a] of studyFrom(state.progress).attempts.entries()){const q=byId.get(a.question);if(!q)continue;const key=promptKey(q),old=historical.get(key);historical.set(key,{count:(old?.count??0)+1,last:i})}
+ const workshop=state.progress.manipulativePracticeV1
+ if(Array.isArray(workshop))for(const [i,a] of workshop.entries()){
+  if(!a||typeof a!=='object'||Array.isArray(a)||typeof a.id!=='string')continue
+  const q=byId.get(a.id);if(!q)continue
+  const key=promptKey(q),old=historical.get(key);historical.set(key,{count:(old?.count??0)+1,last:historical.size+i})
+ }
  const prev=new Set((rotation.lastBank[game]??[]).map(id=>{const q=byId.get(id);return q?promptKey(q):id}))
  const rank=(q:D669Question)=>{const k=promptKey(q),a=rotation.seen[k],b=historical.get(k);return {count:Math.max(a?.count??0,b?.count??0),last:a? a.last+historical.size:b?.last??-1,previous:Number(prev.has(k)),tie:hash(game+':'+rotation.clock+':'+q.id)}}
  const concepts=conceptEvidence(studyFrom(state.progress).attempts)
