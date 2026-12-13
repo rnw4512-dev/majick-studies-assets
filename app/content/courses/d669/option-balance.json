@@ -134,10 +134,10 @@
    "Color every unfamiliar word in the passage without explaining or discussing what each one means."
   ],
   "d669-oa-orth-02": [
-   "Discuss what rabbits eat and how they move in their habitat.",
+   "Review the short-vowel sound in hop so the student hears the difference.",
    "Model the consonant-doubling spelling pattern before adding -ing.",
-   "Identify the subject and verb of the student's sentence about the rabbit.",
-   "Ask the student to define movement and give another example."
+   "Explain that -ing is an inflectional suffix that marks ongoing action.",
+   "Have the student reread the sentence to check whether hoping makes sense."
   ],
   "d669-oa-orth-03": [
    "Sort a list of words by their long-vowel spelling patterns.",
@@ -226,26 +226,26 @@
   "d669-depth-20261126-2": [
    "Phoneme isolation and segmentation practice without print",
    "Explicit sound-symbol correspondence and blending with print",
-   "Listening comprehension through daily interactive read-alouds",
-   "Prosody through repeated reading of a familiar passage"
+   "Sight-word flashcards so the CVC words are memorized as wholes",
+   "Repeated reading of decodable passages to build reading rate"
   ],
   "d669-depth-20261126-3": [
-   "A timed letter-naming task using isolated uppercase and lowercase letters",
-   "A phoneme deletion task with spoken words and nonsense words",
+   "A phonics survey of vowel teams and multisyllabic word patterns",
+   "A timed oral reading fluency probe to confirm automaticity",
    "An oral comprehension task examining vocabulary and verbal reasoning",
-   "A handwriting speed task copying grade-level sentences"
+   "A phonological awareness screener using phoneme deletion items"
   ],
   "d669-depth-20261126-4": [
    "Assign the same fluency intervention to both, because the two scores are identical.",
    "Compare accuracy, error patterns and automaticity before choosing supports.",
-   "Focus exclusively on prosody and expression for both students this term.",
-   "Move both students to more difficult passages to build their reading rate."
+   "Start both on repeated reading, since 65 words per minute is below benchmark.",
+   "Give the accurate reader phonics review, since slow reading signals weak decoding."
   ],
   "d669-depth-20261126-5": [
-   "Have the student memorize both spellings separately without discussing what either word means.",
+   "Teach helpless as a separate sight word with its own picture and definition card.",
    "Teach the shared base help and contrast the meanings of -ful and -less in sentences.",
-   "Practice identifying the first phoneme in helpful, helpless and similar words.",
-   "Increase oral reading speed using a timed passage that contains both words."
+   "Have the student use sentence context to work out the meaning of helpless each time.",
+   "Practice segmenting and blending the syllables help-less until it is read smoothly."
   ],
   "d669-depth-20261126-6": [
    "What is the first letter in the character's name, and what sound does it make?",
@@ -266,22 +266,22 @@
    "Remove oral language objectives from the learner's plan until English proficiency improves substantially."
   ],
   "d669-s2-summary-monitor": [
-   "Rank students permanently by reading level",
-   "Replace instruction with weekly assessment",
+   "Screen for reading risk",
+   "Diagnose the root cause of difficulty",
    "Monitor progress and adjust instruction",
-   "Measure handwriting speed across the class"
+   "Report summative achievement"
   ],
   "d669-s2-summary-retention": [
    "Model, scaffold, practice and revisit",
-   "Introduce a skill once and move on quickly",
-   "Test students without first providing instruction",
-   "Assign unfamiliar texts without any support"
+   "Model, practice once, then assess mastery",
+   "Explain, assign practice, then move on",
+   "Practice independently, then model"
   ],
   "d669-s2-summary-vocab": [
-   "Copy punctuation marks from a model text",
+   "Preteach definitions of key words",
    "Analyze roots and affixes in context",
-   "Count and log independent reading minutes",
-   "Practice letter formation on lined paper"
+   "Read widely to meet new words",
+   "Act out the meanings of new words"
   ],
   "d669-s2-l3-10-memory": [
    "To remove the need for later revision of drafts",
@@ -713,9 +713,9 @@
   ],
   "d669-s2-l3-review-print": [
    "Print awareness",
-   "Prosody and phrasing",
-   "Written composition",
-   "Morphology"
+   "Phonemic awareness",
+   "Alphabetic principle",
+   "Fluency modeling"
   ],
   "d669-s3-l2-2-transfer-1": [
    "Decoding practice",
@@ -730,10 +730,58 @@
    "Subtitle"
   ],
   "d669-s2-l3-review-mapping": [
-   "Text structure",
-   "Prosody and expression",
+   "Phoneme segmentation",
+   "Letter-sound recall",
    "Phoneme-grapheme mapping",
-   "Listening comprehension"
+   "Syllable division"
+  ],
+  "d669-s2-summary-processors": [
+   "Orthographic and phonological",
+   "Phonological and context",
+   "Orthographic and meaning",
+   "Meaning and context"
+  ],
+  "d669-s2-summary-context": [
+   "Phonological",
+   "Context",
+   "Orthographic",
+   "Meaning"
+  ],
+  "d669-s2-summary-instruction": [
+   "Incidental instruction during reading",
+   "Explicit and systematic instruction",
+   "Analytic, whole-word instruction",
+   "Discovery-based inquiry learning"
+  ],
+  "d669-s2-l3-review-sound": [
+   "Phonics",
+   "Phonemic awareness",
+   "Onset-rime awareness",
+   "Syllable awareness"
+  ],
+  "d669-s2-l3-review-encoding": [
+   "Decoding",
+   "Encoding",
+   "Phoneme blending",
+   "Word recognition"
+  ],
+  "d669-s2-l3-review-fluency": [
+   "Vocabulary",
+   "Decoding accuracy",
+   "Fluency",
+   "Word recognition"
+  ],
+  "d669-s2-l3-review-comprehension": [
+   "Comprehension",
+   "Decoding",
+   "Reading fluency",
+   "Phonemic awareness"
+  ],
+  "d669-s2-l3-10-composition": [
+   "Transcription",
+   "Composition",
+   "Spelling",
+   "Handwriting fluency"
   ]
  }
 }

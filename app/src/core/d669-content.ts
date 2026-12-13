@@ -4,6 +4,7 @@ import wguFormat from '../../content/courses/d669/wgu-format-practice.json' with
 import optionAliasFile from '../../content/courses/d669/wgu-option-aliases.json' with { type: 'json' }
 import optionBalance from '../../content/courses/d669/option-balance.json' with { type: 'json' }
 import explanationAdditions from '../../content/courses/d669/explanation-additions.json' with { type: 'json' }
+import distractorFile from '../../content/courses/d669/distractor-rationales.json' with { type: 'json' }
 
 type TextResource = { label?: string; title?: string; url: string }
 export type LessonTopic = {
@@ -49,12 +50,19 @@ export const wguFormatQuestions: D669Question[] = wguFormat.questions
 // so that option length gives no clue. The correct option keeps its position, so the answer follows it.
 const balanced = optionBalance.questions as Record<string, string[]>
 const fullerWhy = explanationAdditions.explanations as Record<string, string>
+// Why each answer choice is right or wrong (shown after answering as "Review every answer choice").
+const rationales = distractorFile.rationales as Record<string, string[]>
+function withRationales<T extends { id: string; options: string[] }>(q: T): T {
+  if (!Object.hasOwn(rationales, q.id)) return q
+  if (rationales[q.id].length !== q.options.length) throw Error('Answer-choice reasons do not fit ' + q.id)
+  return { ...q, distractorRationales: rationales[q.id] }
+}
 const courseQuestions: D669Question[] = source.questionBank.map(original => {
   const q = Object.hasOwn(fullerWhy, original.id) ? { ...original, why: fullerWhy[original.id] } : original
-  if (!Object.hasOwn(balanced, q.id)) return q
+  if (!Object.hasOwn(balanced, q.id)) return withRationales(q)
   const options = balanced[q.id], at = q.options.indexOf(q.answer)
   if (options.length !== q.options.length || at < 0) throw Error('Option balance does not fit ' + q.id)
-  return { ...q, options, answer: options[at] }
+  return withRationales({ ...q, options, answer: options[at] })
 })
 export const questions: D669Question[] = [...courseQuestions, ...wguFormatQuestions]
 // Saved answers hold option text. When an option is reworded, its former wording maps to the current one for that
