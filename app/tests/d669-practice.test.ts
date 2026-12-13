@@ -57,3 +57,8 @@ describe('D669 practice scope and history',()=>{
   expect(topicPractice(0,'guided',review,1).scope).toBe('lesson')
  })
 })
+
+it('Quick 10 uses unseen section questions before repeating the open lesson',()=>{
+ const first=quickPractice(1,'independent',2);const attempts=first.map(q=>({question:q.id,correct:true,mode:'guided'}));
+ const next=quickPractice(1,'independent',2,attempts);expect(next).toHaveLength(10);expect(next.every(q=>!first.some(p=>p.id===q.id))).toBe(true)
+})
