@@ -7,7 +7,7 @@ import {matchingRound} from '../src/core/games/matching-engine'
 import {matchingCheckpoint,saveMatchingCheckpoint} from '../src/core/games/workshop-checkpoints'
 import {newWorkspace} from '../src/core/workspace'
 import {forgeActivities,patternActivities} from '../src/core/games/d669-manipulatives'
-import {investigationItems,realmPool} from '../src/core/games/realm-content'
+import {investigationItems,realmPool,conceptSortItems} from '../src/core/games/realm-content'
 it('covers every glossary term with validated distinct choices',()=>{
  expect(new Set(vocabularyDecisions.map(q=>q.answer))).toEqual(new Set(glossary.map(([term])=>term)))
  expect(new Set(vocabularyDecisions.map(q=>q.id)).size).toBe(vocabularyDecisions.length)
@@ -21,7 +21,7 @@ it('distributes eligible shared questions across workshops and all five game sec
   const first=adaptiveDecisions(bank,[],10),next=adaptiveDecisions(bank,first.map(q=>({id:q.id,correct:false})),10)
   expect(next.every(q=>!first.some(x=>x.id===q.id))).toBe(true)
  }
- expect(new Set(questions.filter(q=>realmPool('section-sort').includes(q.id)).map(q=>q.section)).size).toBe(5)
+ expect(new Set(conceptSortItems.map(q=>q.section)).size).toBe(5);expect(conceptSortItems.length).toBe(83);expect(conceptSortItems.every(q=>q.options.every(o=>!/^Section [1-5]/.test(o))&&q.options.includes(q.answer))).toBe(true)
  expect(investigationItems.length).toBeGreaterThan(13)
  expect(investigationItems.every(q=>q.evidence.length===3)).toBe(true)
  expect(forgeActivities.length).toBeGreaterThan(5);expect(patternActivities.length).toBeGreaterThan(7)
