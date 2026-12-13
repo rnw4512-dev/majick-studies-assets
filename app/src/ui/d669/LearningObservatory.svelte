@@ -3,7 +3,7 @@
  import type {LocalWorkspaceStore} from '../../core/local-workspace'
  import {readiness,targetedBank,assessmentHistory,missedTopics} from '../../core/d669-observatory'
  import {studyFrom,updateStudy,startStudy,selectLesson,mistakeBank} from '../../core/d669-study'
- import {wholeCourseTest} from '../../core/d669-content'
+ import {wholeCourseTest,conceptLearningProfile,transferMission} from '../../core/d669-content'
  import {builtInCourses} from '../../core/games/builtin-courses'
  import {workshopMastery,nextWorkshop} from '../../core/games/workshop-mastery'
  import PortalArrow from '../PortalArrow.svelte'
@@ -14,6 +14,8 @@
  let study=$derived(studyFrom(workspace.state.progress))
  let report=$derived(readiness(study))
  let history=$derived(assessmentHistory(study))
+ let concepts=$derived(conceptLearningProfile(study.attempts))
+ let transferBank=$derived(transferMission(study.attempts))
  let unfinished=$derived(!!study.session&&study.session.index<study.session.ids.length)
  let busy=$state(false),message=$state('')
  async function navigate(edit:(s:WorkspaceState)=>void,destination:string){
@@ -24,6 +26,7 @@
   finally{busy=false}
  }
  function practice(index:number){void navigate(s=>updateStudy(s,d=>{const bank=targetedBank(d,index);selectLesson(d,index,0,0);startStudy(d,'independent',bank)}),'#/study')}
+ function transferQuest(){if(transferBank.length)void navigate(s=>updateStudy(s,d=>{const bank=transferMission(d.attempts);if(bank.length)startStudy(d,'independent',bank)}),'#/study')}
  function repair(){void navigate(s=>updateStudy(s,d=>startStudy(d,'independent',mistakeBank(d))),'#/study')}
  function test(){void navigate(s=>updateStudy(s,d=>startStudy(d,'test',wholeCourseTest(d.attempts))),'#/study')}
  function lesson(index:number,li:number,ti:number){void navigate(s=>updateStudy(s,d=>{selectLesson(d,index,li,ti);d.session=null}),'#/learn')}
@@ -42,6 +45,22 @@
   {:else}<div class="next-step"><h3>Recommended next quest</h3><p>{report.priority.title} — {report.priority.missed?'repair '+report.priority.missed+' missed items':'build independent coverage'}.</p><button class="portal" disabled={busy} onclick={()=>practice(report.priority.index)}>Start targeted practice <PortalArrow/></button></div>
   <div class="d669-controls"><button class="portal" disabled={busy||!report.missed} onclick={repair}>Repair all mistakes ({report.missed})</button><button class="portal" disabled={busy} onclick={test}>Start 55-question practice test <PortalArrow/></button></div>{/if}
   {#if message}<p role="alert">{message}</p>{/if}
+ </div>
+ <div class="d669-glass">
+  <h3>Concept mastery &amp; delayed transfer</h3>
+  <p>Independent first-exposure accuracy: {concepts.firstExposureAttempted?Math.round(100*concepts.firstExposureCorrect/concepts.firstExposureAttempted)+'%':'Not assessed'} ({concepts.firstExposureCorrect}/{concepts.firstExposureAttempted}). This excludes questions previously seen in guided practice.</p>
+  <p>{concepts.demonstrated}/{concepts.rows.length} concepts demonstrated across distinct scenarios · {concepts.retained}/{concepts.rows.length} with delayed transfer evidence · {concepts.due} fresh reviews due.</p>
+  <p>Delayed transfer requires a new independently correct scenario at least 72 hours after earlier independent success. These are practice indicators, not a passing prediction.</p>
+  <button class="portal" disabled={busy||unfinished||!transferBank.length} onclick={transferQuest}>Start fresh concept quest ({transferBank.length})</button>
+  {#if !transferBank.length}<p>No fresh scenarios available now. Return when a delayed review is due or use the Memory Vault for recall practice.</p>{/if}
+  <details><summary>Concept evidence and possible misconceptions</summary>
+   {#each concepts.rows as c}
+    <article class="section-card"><h4>{c.id.replaceAll('-',' ')}</h4><p>{c.correct}/{c.total} scenarios currently correct · {c.unseen} unseen · {c.retained?'Delayed transfer demonstrated':c.dueFresh?'Fresh transfer due':c.due&&c.unseen?'Review scheduled':'More evidence needed'}</p>
+    <p>{c.rule}</p>
+    {#each c.misconceptions as m}<p><strong>Selected response:</strong> {m.chosen}</p><p><strong>Possible misconception:</strong> {m.explanation}</p>{/each}
+    </article>
+   {/each}
+  </details>
  </div>
  <div class="d669-glass">
   <h3>Five competency constellations</h3>
