@@ -167,6 +167,21 @@ export function advanceStudyWithReport(state:WorkspaceState){
  })
 }
 
+// End a study session early (owner request 2026-12-12: "each game or session should have an end button").
+// Practice: ends at the questions already answered and shows their score (answers were recorded as they were given).
+// A practice test or exam that is not finished never counts as a finished test: an exam draft is discarded (it records
+// nothing until final submission); a practice test keeps only the answers already recorded as study history.
+export function endStudySession(state:WorkspaceState){
+ updateStudy(state,study=>{
+  const s=study.session
+  if(!s)return
+  const answered=s.choices.length
+  if(s.exam||s.mode==='test'||answered===0||s.index===s.ids.length){study.session=null;return}
+  s.ids=s.ids.slice(0,answered);s.index=answered
+  completeReport(study);scheduleReportMisses(state,study)
+ })
+}
+
 export function studyScore(session: StudySession) {
   return session.choices.reduce((total, choice, index) =>
     total + Number(byId.get(session.ids[index])?.answer === choice), 0)

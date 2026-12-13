@@ -4,7 +4,7 @@
   import RewardLedger from '../magic/RewardLedger.svelte'
   import { activeGuardian, guardianView, focusEgg, object } from '../../core/sanctuary'
   import ExamSimulator from './ExamSimulator.svelte'
-  import { examMove,examChoose,examFlag,finishExam,examInProgress } from '../../core/d669-study'
+  import { examMove,examChoose,examFlag,finishExam,examInProgress,endStudySession } from '../../core/d669-study'
   import { improvedSections } from '../../core/d669-exam'
   import { emitRoomReaction } from '../magic/room-reactions'
   import { tick } from 'svelte'
@@ -57,6 +57,17 @@
   let modeName = $derived(session?.review?.kind==='final-moon'?'Final Moon Review':session?.mode === 'test' ? 'Whole-course practice test' :
     session?.mode === 'independent' ? 'Independent practice' : 'Guided practice')
 
+  // End button (owner request): practice ends with a score for what was answered; an unfinished test or exam never
+  // counts as a finished test.
+  async function endSession() {
+    const s = session
+    if (!s || busy) return
+    const msg = s.exam ? 'End this exam now? It will not be scored or counted.'
+      : s.mode === 'test' ? 'End this practice test now? It will not count as a finished test. Answers you already gave stay in your study history.'
+      : 'End this practice now? You will see your score for the questions you answered.'
+    if (!confirm(msg)) return
+    if (await change(state => endStudySession(state))) { panel = undefined; await tick(); anchor?.focus() }
+  }
   async function change(edit: (state: WorkspaceState) => void, next?: typeof panel) {
     if (busy) return false
     busy = true
@@ -150,7 +161,7 @@
 <section class="d669-course" aria-label="D669 Early Literacy Methods">
   {#if session?.exam && examInProgress(study)}
     {#if issue}<p role="alert">{issue}</p>{/if}
-    <ExamSimulator {study} {busy} onChoose={choice=>{void change(s=>updateStudy(s,d=>examChoose(d,choice)))}} onMove={i=>{void change(s=>updateStudy(s,d=>examMove(d,i)))}} onFlag={()=>{void change(s=>updateStudy(s,examFlag))}} onFinish={()=>{void submitExam()}}/>
+    <ExamSimulator {study} {busy} onChoose={choice=>{void change(s=>updateStudy(s,d=>examChoose(d,choice)))}} onMove={i=>{void change(s=>updateStudy(s,d=>examMove(d,i)))}} onFlag={()=>{void change(s=>updateStudy(s,examFlag))}} onFinish={()=>{void submitExam()}} onEnd={()=>{void endSession()}}/>
   {:else}
   <div class="d669-glass d669-toolbar">
     <div class="d669-title"><RoomIcon room={lab ? 'learn' : 'study'}/><h2>D669 · Early Literacy Methods</h2></div>
@@ -231,7 +242,7 @@
       <article class="d669-paper" aria-label={modeName}>
         {#if question}
           <h3 tabindex="-1" bind:this={anchor}>{question.prompt}</h3>
-          <p>{modeName} · Question {session.index + 1} of {session.ids.length}</p>
+          <div class="session-line"><p>{modeName} · Question {session.index + 1} of {session.ids.length}</p><button class="end-session" disabled={busy} onclick={endSession}>End session</button></div>
           {#if !assessmentEligible(question)}<p>Ungraded source practice</p>{/if}
           <div class="d669-answers">
             {#each question.options as option}
@@ -276,3 +287,4 @@
   {/if}
   {/if}
 </section>
+<style>.session-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.session-line p{margin:0}.end-session{margin-left:auto;min-height:36px;padding:.25rem .7rem;border:1px solid #c89ea6;border-radius:8px;background:#4a2836;color:#ffe9ec;font:inherit;font-size:.85rem;cursor:pointer}.end-session:hover{background:#5c3141}.end-session:disabled{opacity:.5}</style>

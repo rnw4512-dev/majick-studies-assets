@@ -2,7 +2,7 @@
  import {onMount,tick} from 'svelte'
  import {examQuestion,type Study} from '../../core/d669-study'
  import ExamChamber from './ExamChamber.svelte'
- let {study,busy,onChoose,onMove,onFlag,onFinish}:{study:Study;busy:boolean;onChoose:(choice:string)=>void;onMove:(index:number)=>void;onFlag:()=>void;onFinish:()=>void}=$props()
+ let {study,busy,onChoose,onMove,onFlag,onFinish,onEnd}:{study:Study;busy:boolean;onChoose:(choice:string)=>void;onMove:(index:number)=>void;onFlag:()=>void;onFinish:()=>void;onEnd?:()=>void}=$props()
  let draft=$derived(study.session!.exam!)
  let question=$derived(examQuestion(study))
  let answered=$derived(draft.answers.filter(Boolean).length)
@@ -13,7 +13,7 @@
 </script>
 <section class="simulator d669-glass" aria-label="Independent exam simulator">
  <ExamChamber {study}/>
- <h3 tabindex="-1" bind:this={heading}>Question {draft.cursor+1} of {draft.answers.length}</h3>
+ <div class="exam-head"><h3 tabindex="-1" bind:this={heading}>Question {draft.cursor+1} of {draft.answers.length}</h3>{#if onEnd}<button class="end-session" disabled={busy} onclick={onEnd}>End exam</button>{/if}</div>
  <div class="status"><span>{answered}/{draft.answers.length} answered · {draft.flags.length} flagged</span>{#if remaining!==null}<span aria-label="Time remaining">{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,'0')}</span>{:else}<span>Untimed rehearsal</span>{/if}</div>
  {#if remaining===0}<p role="status">Practice time elapsed. You may finish in overtime; no answers or progress are discarded.</p>{/if}
  {#if !review && question}
@@ -26,4 +26,4 @@
 </section>
 <style>
 .simulator{display:grid;gap:.7rem;min-width:0;color:#fff0dc}.simulator h3{margin:.15rem 0}.status,.controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}.simulator .portal{min-height:44px;white-space:normal;max-width:100%}.simulator [aria-pressed=true]{outline:3px solid #dfb86b;outline-offset:2px}.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:.35rem}.review{display:grid;gap:.5rem}.simulator .d669-paper{min-width:0}.simulator .d669-answers button[aria-pressed=true]{background:#e5d4f7;color:#271838}
-</style>
+.exam-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.exam-head h3{margin-right:auto}.end-session{min-height:36px;padding:.25rem .7rem;border:1px solid #c89ea6;border-radius:8px;background:#4a2836;color:#ffe9ec;font:inherit;font-size:.85rem;cursor:pointer}.end-session:disabled{opacity:.5}</style>
