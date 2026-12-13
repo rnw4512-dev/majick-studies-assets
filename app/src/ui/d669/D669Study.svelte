@@ -249,9 +249,9 @@
           <div class="d669-mode-panel"><h4>{m==='guided'?'Guided learning':'Independent challenge'}</h4><p>{m==='guided'?'Learn with explanations and source practice.':'Apply your knowledge independently and earn qualifying rewards.'}</p>
           <button class="portal" disabled={busy||!canStart||!selection.questions.length} onclick={()=>start(m,'topic')}>{m==='guided'?'Guided':'Independent'} topic questions ({selection.questions.length})</button>
           <button class="portal" disabled={busy||!canStart||!lessonPractice(study.section,m,study.lesson).length} onclick={()=>start(m,'lesson')}>{m==='guided'?'Guided':'Independent'} lesson questions ({lessonPractice(study.section,m,study.lesson).length})</button>
-          <button class="portal" disabled={busy||!canStart||!sectionPractice(study.section,m).length} onclick={()=>start(m,'section')}>{m==='guided'?'Guided':'Independent'} whole section ({sectionPractice(study.section,m).length})</button>
-          <button class="portal" disabled={busy||!canStart||!sectionPractice(study.section,m).length} onclick={()=>start(m,'quick')}>{m==='guided'?'Guided':'Independent'} quick 10</button>
-          <button class="portal" disabled={busy||!canStart} onclick={()=>start(m,'mixed')}>{m==='guided'?'Guided':'Independent'} mixed course 10</button>
+          <button class="portal" disabled={busy||!canStart||!sectionPractice(study.section,m).length} onclick={()=>start(m,'section')}>{m==='guided'?'Guided':'Independent'} section bank ({sectionPractice(study.section,m).length})</button>
+          <button class="portal" disabled={busy||!canStart||!sectionPractice(study.section,m).length} onclick={()=>start(m,'quick')}>{m==='guided'?'Guided':'Independent'} ten-question set</button>
+          <button class="portal" disabled={busy||!canStart} onclick={()=>start(m,'mixed')}>{m==='guided'?'Guided':'Independent'} cross-course ten</button>
           </div>
         {/each}
       </div>
@@ -279,8 +279,9 @@
       <article class="d669-paper" aria-label={modeName}>
         {#if question}
           <h3 tabindex="-1" bind:this={anchor}>{question.prompt}</h3>
-          <div class="session-line"><p>{modeName} · {question.section} · Question {session.index + 1} of {session.ids.length}</p><button class="end-session" disabled={busy} onclick={endSession}>End session</button></div>
+          <div class="session-line"><p>{modeName} · Question {session.index + 1} of {session.ids.length}</p><button class="end-session" disabled={busy} onclick={endSession}>End session</button></div>
           {#if !assessmentEligible(question)}<p>Ungraded source practice</p>{/if}
+          <p class="question-section">{question.section}</p>
           <div class="d669-answers">
             {#each question.options as option}
               <button class="portal" class:answer-correct={chosen !== undefined && option === question.answer} class:answer-wrong={chosen === option && option !== question.answer} class:answer-muted={chosen !== undefined && option !== question.answer && chosen !== option} aria-pressed={chosen === option} disabled={busy || chosen !== undefined} onclick={() => answer(option)}><span>{option}</span>{#if chosen !== undefined && option === question.answer}<strong>✓ Correct answer</strong>{:else if chosen === option}<strong>✗ Your answer — incorrect</strong>{/if}</button>
