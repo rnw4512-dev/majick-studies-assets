@@ -139,6 +139,13 @@ in every top, dress and coat by blending the rows either side; tops and dresses 
 over any bare arm above the wrist, like the robes; the under-coat masks keep only her neck above a coat collar. The
 braided crown is scaled 1.1× about her head and raised 16 px so its face opening frames her face.
 
+### Neck repair (Dec 12)
+
+Owner: the tops did not fit at the neck. Claude edited the existing layers (no new art):
+- **Coats, robes, cloaks** (`coats_fix.py`): the back of each collar had been painted as a dark block over her neck; her neck now sits in front of it, so the collar shows beside the neck and the blouse collar shows on it (the `-under` masks now include the neck). Front openings are redrawn as one smooth opening following the coat's edges, without the leftover bars, and with a soft fabric-edge shadow. Gold clasps and emblems are kept.
+- **Vests and the black zip hoodie** (`tops_fix.py`): the blocky square notch of dark lining at the neck is removed and the neckline redrawn as a smooth curve, with a soft edge shadow. The black brocade vest uses the plum vest's neckline (same cut).
+- **Forest collared blouse, wine collared shirt**: the back of the open collar no longer covers her neck; the front of the neckline curves down instead of a flat line.
+
 ### Worn shoes (Dec 12, ChatGPT, front view on her feet)
 
 Original art made by ChatGPT image generation on 2026-12-12 at the owner's request, painted as shoes worn on the avatar's feet in front view. The prompt (written by Claude) included the avatar's own feet as a reference image. No photos of real people, no brands. The untouched files are kept in `asset-sources/approved/chatgpt-dec12/worn-shoes/`:
