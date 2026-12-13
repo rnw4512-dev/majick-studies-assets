@@ -174,6 +174,25 @@ export function quickPractice(section:number,mode:PracticeMode,lessonIndex:numbe
  }).slice(0,10)
 }
 
+// Independent evidence is counted by distinct question ID, never by repeated attempts.
+export function conceptEvidence(attempts:readonly PracticeAttempt[]){
+ const byId=new Map(questions.map(q=>[q.id,q]))
+ const latest=new Map<string,boolean>()
+ for(const a of attempts)if(a.mode==='independent'||a.mode==='test')latest.set(a.question,a.correct)
+ const groups=new Map<string,{attempted:number;correct:number;missed:number}>()
+ for(const [id,correct] of latest){
+  const key=byId.get(id)?.conceptId;if(!key)continue
+  const g=groups.get(key)??{attempted:0,correct:0,missed:0}
+  g.attempted++;if(correct)g.correct++;else g.missed++
+  groups.set(key,g)
+ }
+ return groups
+}
+export function transferCoverage(attempts:readonly PracticeAttempt[]){
+ const evidence=conceptEvidence(attempts)
+ const total=new Set(questions.flatMap(q=>q.conceptId?[q.conceptId]:[])).size
+ return {total,demonstrated:[...evidence.values()].filter(g=>g.correct>=2&&g.missed===0).length}
+}
 // Mixed course practice is independent of the currently open lesson.
  // Prefer globally unseen items, then least-exposed items; alternate sections
  // among equally exposed questions. Never change assessment eligibility.
