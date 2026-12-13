@@ -4244,6 +4244,306 @@
         "Copying and spelling checks do not improve content.",
         "Reorganizing and adding meaning are revision strategies."
       ]
+    },
+    {
+      "id": "d669-retention-dec12-01",
+      "course": "D669",
+      "section": "Section 1",
+      "lessonId": "d669-s1-l1-3",
+      "topicId": "d669-s1-l1-3",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original fictional classroom evidence for D669 transfer; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "standard-alignment",
+      "conceptRule": "Match an assessment to the standard's required thinking and content, not just its topic.",
+      "prompt": "A grade 3 standard requires students to compare two texts on the same topic. Exit tickets ask students to list three facts from one article; 18 of 22 students succeed. What should the teacher do next?",
+      "options": [
+        "Add a task comparing how both texts present the topic.",
+        "Increase the number of facts students identify in the first article.",
+        "Use the same exit ticket with a more challenging article.",
+        "Ask students to summarize each article separately before scoring recall."
+      ],
+      "correctIndex": 0,
+      "answer": "Add a task comparing how both texts present the topic.",
+      "keyClue": "The exit ticket does not measure comparison across texts.",
+      "why": "This measures the comparison required by the standard.",
+      "distractorRationales": [
+        "This measures the comparison required by the standard.",
+        "More facts still measure retrieval from one source.",
+        "Increasing text difficulty does not change the assessed skill.",
+        "Separate summaries do not establish comparison."
+      ]
+    },
+    {
+      "id": "d669-retention-dec12-02",
+      "course": "D669",
+      "section": "Section 1",
+      "lessonId": "d669-s1-l1-2",
+      "topicId": "d669-s1-l1-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original fictional classroom evidence for D669 transfer; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "systematic-structured-literacy",
+      "conceptRule": "Structured literacy teaches skills explicitly, systematically and cumulatively, using assessment to guide pacing.",
+      "prompt": "A phonics group has these weekly results: new pattern 9/10, previously taught patterns 5/10, mixed-pattern passage 68% accuracy. Which change best addresses the evidence?",
+      "options": [
+        "Continue the weekly sequence and extend independent passage practice.",
+        "Revisit earlier patterns within cumulative lessons before advancing.",
+        "Begin a different phonics program based on students' reading interests.",
+        "Teach more new patterns together to increase exposure to print."
+      ],
+      "correctIndex": 1,
+      "answer": "Revisit earlier patterns within cumulative lessons before advancing.",
+      "keyClue": "Performance drops when previously taught patterns must be retrieved.",
+      "why": "Cumulative instruction and mastery checks target weak retention.",
+      "distractorRationales": [
+        "Independent practice alone does not explicitly repair the missing skills.",
+        "Cumulative instruction and mastery checks target weak retention.",
+        "Interest-based selection does not ensure a systematic sequence.",
+        "Increasing new patterns adds demands before mastery."
+      ]
+    },
+    {
+      "id": "d669-retention-dec12-03",
+      "course": "D669",
+      "section": "Section 2",
+      "lessonId": "d669-s2-phonics-detail",
+      "topicId": "d669-s2-phonics-detail",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original fictional classroom evidence for D669 transfer; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "printed-digraph-mapping",
+      "conceptRule": "When errors cluster around a printed sound-spelling pattern, explicitly teach that correspondence in decoding and encoding.",
+      "prompt": "A student reads chin as kin and chop as kop but reads cat and kit accurately. The spelling sample shows KIP for chip. What instructional target is best supported?",
+      "options": [
+        "Practice short-vowel discrimination using printed minimal pairs.",
+        "Teach initial consonants using isolated single-letter flashcards.",
+        "Explicitly map ch to /ch/ in reading and spelling.",
+        "Teach final consonant blends through segmenting spoken words."
+      ],
+      "correctIndex": 2,
+      "answer": "Explicitly map ch to /ch/ in reading and spelling.",
+      "keyClue": "The errors recur at the initial ch correspondence.",
+      "why": "The missing grapheme-phoneme correspondence is ch.",
+      "distractorRationales": [
+        "The vowels are not the consistent source of error.",
+        "Single-letter correspondences appear stronger than the digraph.",
+        "The missing grapheme-phoneme correspondence is ch.",
+        "Final blends are not implicated."
+      ]
+    },
+    {
+      "id": "d669-retention-dec12-04",
+      "course": "D669",
+      "section": "Section 2",
+      "lessonId": "d669-s2-l3-7",
+      "topicId": "d669-s2-l3-7",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original fictional classroom evidence for D669 transfer; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "fluency-accuracy-automaticity",
+      "conceptRule": "Use accuracy and effort together: teach missing decoding patterns when accuracy is weak; support automaticity and phrasing when accuracy is strong.",
+      "prompt": "A teacher observes two readers on appropriate passages. Reader A: 98% accuracy, 46 correct words per minute, frequent pauses. Reader B: 83% accuracy, guesses at unfamiliar words. Which plan best differentiates instruction?",
+      "options": [
+        "A: advance to harder passages; B: use timed rereading.",
+        "A: practice phoneme isolation; B: increase independent reading time.",
+        "A: teach new decoding patterns; B: model expressive phrasing.",
+        "A: model and repeat reading; B: explicitly teach decoding."
+      ],
+      "correctIndex": 3,
+      "answer": "A: model and repeat reading; B: explicitly teach decoding.",
+      "keyClue": "High accuracy with effort suggests automaticity; low accuracy calls for word-reading support.",
+      "why": "Supported rereading and targeted decoding match the two profiles.",
+      "distractorRationales": [
+        "Harder text and timing do not address the respective needs.",
+        "Neither activity directly targets the evidence for both readers.",
+        "This reverses the primary instructional priorities.",
+        "Supported rereading and targeted decoding match the two profiles."
+      ]
+    },
+    {
+      "id": "d669-retention-dec12-05",
+      "course": "D669",
+      "section": "Section 3",
+      "lessonId": "d669-s3-l2-2",
+      "topicId": "d669-s3-l2-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original fictional classroom evidence for D669 transfer; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "responsive-discourse",
+      "conceptRule": "Collaborative discourse requires listening, responding to others' ideas, and building shared understanding.",
+      "prompt": "In a science discussion, students cite accurate observations but respond only to the teacher. The goal is to build shared explanations. Which routine is best?",
+      "options": [
+        "Students restate a peer's claim and connect another observation.",
+        "Students take turns reading their individual notes to the teacher.",
+        "Students rehearse one complete answer before the teacher calls on them.",
+        "Students record the number of accurate facts each person contributes."
+      ],
+      "correctIndex": 0,
+      "answer": "Students restate a peer's claim and connect another observation.",
+      "keyClue": "The goal is interaction between students' ideas.",
+      "why": "Restatement and evidence connect contributions into shared reasoning.",
+      "distractorRationales": [
+        "Restatement and evidence connect contributions into shared reasoning.",
+        "Individual turns directed at the teacher may not build dialogue.",
+        "Rehearsal supports individual responses, not responsive exchange.",
+        "Counting facts measures output, not collaboration."
+      ]
+    },
+    {
+      "id": "d669-retention-dec12-06",
+      "course": "D669",
+      "section": "Section 3",
+      "lessonId": "d669-s3-l1-3",
+      "topicId": "d669-s3-l1-3",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original fictional classroom evidence for D669 transfer; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "digital-source-evaluation",
+      "conceptRule": "Digital communication requires evaluating authorship, purpose and evidence, not just operating tools or formatting information.",
+      "prompt": "A student finds two online claims about school nutrition: a sponsored product page and an article from a university extension service with references. What task best develops critical digital literacy?",
+      "options": [
+        "Compare which webpage uses more engaging illustrations and headings.",
+        "Compare the claims, authorship, purpose and supporting evidence.",
+        "Summarize the shorter page and add hyperlinks to the presentation.",
+        "Use whichever page appears first in the search results."
+      ],
+      "correctIndex": 1,
+      "answer": "Compare the claims, authorship, purpose and supporting evidence.",
+      "keyClue": "The instructional target is evaluating sources, not formatting or convenience.",
+      "why": "Examining purpose and evidence supports informed source evaluation.",
+      "distractorRationales": [
+        "Visual appeal does not establish credibility.",
+        "Examining purpose and evidence supports informed source evaluation.",
+        "Summarizing a page does not verify its claims.",
+        "Search position is not evidence of reliability."
+      ]
+    },
+    {
+      "id": "d669-retention-dec12-07",
+      "course": "D669",
+      "section": "Section 4",
+      "lessonId": "d669-s4-l1-3",
+      "topicId": "d669-s4-l1-3",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original fictional classroom evidence for D669 transfer; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "informational-cause-effect",
+      "conceptRule": "Choose a text organizer that represents the relationship the text explains, not just the words or sequence it contains.",
+      "prompt": "A passage describes how a new bus route reduced car traffic, leading to less congestion near a school. A student remembers all three details but cannot explain the connection. Which organizer would best support comprehension?",
+      "options": [
+        "A timeline of the dates mentioned in the passage.",
+        "A map showing the location of each school bus stop.",
+        "A chain linking the route, traffic reduction and congestion.",
+        "A comparison chart of buses and cars by size and capacity."
+      ],
+      "correctIndex": 2,
+      "answer": "A chain linking the route, traffic reduction and congestion.",
+      "keyClue": "The student needs to represent a cause-and-effect relationship.",
+      "why": "A causal chain models the relationships in the text.",
+      "distractorRationales": [
+        "Chronology alone does not show why events are connected.",
+        "Locations do not explain the causal relationship.",
+        "A causal chain models the relationships in the text.",
+        "Vehicle comparisons do not explain the effect."
+      ]
+    },
+    {
+      "id": "d669-retention-dec12-08",
+      "course": "D669",
+      "section": "Section 4",
+      "lessonId": "d669-s4-l1-2",
+      "topicId": "d669-s4-l1-2",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original fictional classroom evidence for D669 transfer; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "narrative-time-shift",
+      "conceptRule": "A flashback depicts earlier events; foreshadowing suggests events that may occur later.",
+      "prompt": "A story begins at a family reunion. Midway through, the narrator describes an argument that happened five years earlier, then returns to the reunion. Which device explains the earlier scene?",
+      "options": [
+        "Foreshadowing, because the scene suggests a possible future conflict.",
+        "Resolution, because the scene explains the outcome of the reunion.",
+        "Climax, because the scene contains a conflict between characters.",
+        "Flashback, because the scene depicts an earlier event."
+      ],
+      "correctIndex": 3,
+      "answer": "Flashback, because the scene depicts an earlier event.",
+      "keyClue": "The narrative temporarily returns to the past.",
+      "why": "The earlier scene is a flashback.",
+      "distractorRationales": [
+        "Foreshadowing points toward future events.",
+        "Resolution concerns the outcome of conflict, not chronology.",
+        "A conflict does not automatically make a scene the climax.",
+        "The earlier scene is a flashback."
+      ]
+    },
+    {
+      "id": "d669-retention-dec12-09",
+      "course": "D669",
+      "section": "Section 5",
+      "lessonId": "d669-s5-l1-1",
+      "topicId": "d669-s5-l1-1",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original fictional classroom evidence for D669 transfer; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "emerging-phoneme-spelling",
+      "conceptRule": "Partial sound representations call for phoneme segmentation and mapping missing sounds to print.",
+      "prompt": "A student writes PN for pen, HT for hat and BG for bug. The student correctly names the letters and can read back the words. Which next lesson is most targeted?",
+      "options": [
+        "Segment each spoken word and map the medial vowel to print.",
+        "Practice writing complete sentences with spaces and punctuation.",
+        "Review initial consonant names using uppercase and lowercase cards.",
+        "Teach common suffixes through word building and sentence reading."
+      ],
+      "correctIndex": 0,
+      "answer": "Segment each spoken word and map the medial vowel to print.",
+      "keyClue": "The recurring omission is the medial vowel sound.",
+      "why": "Sound segmentation and mapping directly target the missing vowel.",
+      "distractorRationales": [
+        "Sound segmentation and mapping directly target the missing vowel.",
+        "Sentence conventions do not address the repeated omission.",
+        "The initial consonants are represented correctly.",
+        "Suffixes are not the observed spelling difficulty."
+      ]
+    },
+    {
+      "id": "d669-retention-dec12-10",
+      "course": "D669",
+      "section": "Section 5",
+      "lessonId": "d669-s5-l2-1",
+      "topicId": "d669-s5-l2-1",
+      "official": false,
+      "difficulty": 5,
+      "source": "Original fictional classroom evidence for D669 transfer; not an official WGU question",
+      "format": "wgu-scenario",
+      "conceptId": "revision-versus-editing",
+      "conceptRule": "Revision changes meaning, organization or clarity; editing corrects conventions such as punctuation and spelling.",
+      "prompt": "A student's narrative has correctly punctuated sentences, but the reader cannot tell why the character leaves home or how the final event follows the preceding scene. Which conference focus should come first?",
+      "options": [
+        "Review capitalization and punctuation in the existing dialogue.",
+        "Add motivation and clarify the relationship between events.",
+        "Copy the existing draft neatly and prepare it for publication.",
+        "Use a spelling checklist to review each paragraph independently."
+      ],
+      "correctIndex": 1,
+      "answer": "Add motivation and clarify the relationship between events.",
+      "keyClue": "The draft lacks meaningful connections and character motivation.",
+      "why": "Adding and clarifying meaning is revision.",
+      "distractorRationales": [
+        "Mechanics are already adequate.",
+        "Adding and clarifying meaning is revision.",
+        "Publishing leaves the meaning gap unresolved.",
+        "Spelling review does not clarify the narrative."
+      ]
     }
   ]
 }
