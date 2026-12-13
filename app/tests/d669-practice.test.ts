@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {questions,sections,belongsToTopic,belongsToLesson,assessmentEligible,topicPractice,quickPractice,mixedPractice,sectionPractice,orderPractice,type PracticeMode} from '../src/core/d669-content'
+import {questions,sections,belongsToTopic,belongsToLesson,assessmentEligible,topicPractice,quickPractice,mixedPractice,conceptEvidence,transferCoverage,sectionPractice,orderPractice,type PracticeMode} from '../src/core/d669-content'
 const map={
   "d669-s1-l1-1": "d669-s1-l1-dyslexia-myth",
   "d669-s1-l1-2": "d669-depth-20261126-1 d669-s1-l1-discovery d669-s1-l2-sequence d669-s1-l2-diagnostic d669-s1-l2-materials d669-s1-l2-mtss",
@@ -66,4 +66,13 @@ it('Quick 10 uses unseen section questions before repeating the open lesson',()=
 it('mixed practice covers all five sections and exhausts unseen prompts before repeats',()=>{
  const first=mixedPractice('guided');expect(first).toHaveLength(10);expect(new Set(first.map(q=>q.section)).size).toBe(5);
  const next=mixedPractice('independent',first.map(q=>({question:q.id,correct:true,mode:'guided'})));expect(next).toHaveLength(10);expect(next.every(q=>!first.some(p=>p.id===q.id))).toBe(true)
+})
+
+it('tracks concept transfer across distinct independent scenarios, not repeated or guided answers',()=>{
+ const pair=questions.filter(q=>q.conceptId==='standard-alignment');expect(pair).toHaveLength(2);
+ const [a,b]=pair;const attempts=[{question:a.id,correct:true,mode:'independent'},{question:a.id,correct:true,mode:'independent'},{question:b.id,correct:true,mode:'guided'}];
+ expect(conceptEvidence(attempts).get(a.conceptId!)).toEqual({attempted:1,correct:1,missed:0});expect(transferCoverage(attempts).demonstrated).toBe(0);
+ expect(transferCoverage([...attempts,{question:b.id,correct:true,mode:'test'}]).demonstrated).toBe(1);
+ expect(transferCoverage([...attempts,{question:b.id,correct:false,mode:'independent'}]).demonstrated).toBe(0);
+ const next=mixedPractice('independent',[{question:a.id,correct:false,mode:'independent'}]);expect(next.some(q=>q.id===b.id)).toBe(true);expect(next.some(q=>q.id===a.id)).toBe(false)
 })
