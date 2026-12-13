@@ -35,8 +35,8 @@ describe('Scholar avatar',()=>{
  })
  it('under a coat the top, dress and bare-skin layers are masked to the coat; nothing else is',()=>{
   const l=avatarLayers({...DEFAULT_LOOK,top:'top-cream-bow-blouse',outerwear:'robe-forest-embroidered'})
-  expect(l.filter(x=>x.mask).map(x=>x.cat+x.part).sort()).toEqual(['skin-bare-top','top','top-cuff']);expect(l.find(x=>x.cat==='top')!.mask).toBe('robe-forest-embroidered-under')
-  expect(avatarLayers({...DEFAULT_LOOK,top:'top-cream-bow-blouse'}).some(x=>x.mask)).toBe(false)
+  expect(l.filter(x=>x.mask&&x.maskCat==='outerwear').map(x=>x.cat+x.part).sort()).toEqual(['skin-bare-top','top','top-cuff']);expect(l.find(x=>x.cat==='top')!.mask).toBe('robe-forest-embroidered-under')
+  expect(avatarLayers({...DEFAULT_LOOK,top:'top-cream-bow-blouse'}).some(x=>x.mask&&x.maskCat==='outerwear')).toBe(false)
   for(const i of AVATAR_ITEMS.outerwear)expect(existsSync(`public/assets/avatar/outerwear/${i.id}-under.webp`)).toBe(true)
  })
  it('makeup: ten optional kinds, drawn over the skin and under the hair, saved with the look',()=>{
