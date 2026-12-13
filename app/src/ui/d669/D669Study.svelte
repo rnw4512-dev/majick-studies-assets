@@ -9,7 +9,7 @@
   import { emitRoomReaction } from '../magic/room-reactions'
   import { tick } from 'svelte'
   import {
-    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, quickPractice, mixedPractice, sourceLink, topicPractice, wholeCourseTest
+    adjacentTopic, assessmentEligible, glossary, sections, sectionPractice, quickPractice, mixedPractice, transferCoverage, sourceLink, topicPractice, wholeCourseTest
   } from '../../core/d669-content'
   import {
     advanceStudyWithReport, masterySummary, mistakeBank, sectionProgress, selectLesson, startStudy, studyFrom, studyQuestion, studyScore, submitAnswer, updateStudy,
@@ -53,6 +53,7 @@
   let linkedQuestions = $derived(topicPractice(study.section, practiceMode, topic, study.lesson, study.attempts))
   let lastScope = $state<'quick' | 'section' | 'topic' | 'mixed'>('section')
   let mistakes = $derived(mistakeBank(study))
+  let transfer = $derived(transferCoverage(study.attempts))
   let canStart = $derived(!session || session.index === session.ids.length)
   let modeName = $derived(session?.review?.kind==='final-moon'?'Final Moon Review':session?.mode === 'test' ? 'Whole-course practice test' :
     session?.mode === 'independent' ? 'Independent practice' : 'Guided practice')
@@ -234,7 +235,8 @@
         <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'quick')}>Quick 10 <PortalArrow/></button>
         <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'section')}>Whole section <PortalArrow/></button>
         <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'mixed')}>Mixed course 10 <PortalArrow/></button>
-        <small>Mixed course 10 draws fresh eligible questions across all five sections; Quick 10 prioritizes your current section.</small>
+        <small>Concept transfer: {transfer.demonstrated}/{transfer.total} tracked concepts correct in two distinct independent or test scenarios (not an OA readiness score).</small>
+        <small>Mixed course 10 draws fresh questions across all five sections and prioritizes new situations for concepts you have practiced. Quick 10 prioritizes your current section.</small>
     
       {/if}
     </div>
@@ -255,6 +257,7 @@
                   {#if chosen !== question.answer}<p>Your answer: {chosen}</p><p>The correct answer is <strong>{question.answer}</strong></p>{/if}
                   {#if session.mode === 'guided'}<p class="scholar-explains" data-testid="scholar-explains"><span class="scholar-face" aria-hidden="true" style:background-image={'url('+import.meta.env.BASE_URL+'assets/scenes/cast/characters/star-scholar.webp)'}></span><span><strong>The Star Scholar explains:</strong> <span>{question.why}</span></span></p>{:else}<p><strong>Why:</strong> <span>{question.why}</span></p>{/if}
                   {#if question.keyClue}<p><strong>Key evidence:</strong> {question.keyClue}</p>{/if}
+                   {#if question.conceptRule}<p><strong>Apply this rule to a new situation:</strong> {question.conceptRule}</p>{/if}
                   {#if question.distractorRationales?.length===question.options.length}<details><summary>Review every answer choice</summary><ul>{#each question.options as option,i}<li><strong>{option===question.answer?'Correct: ':option===chosen?'Your choice: ':''}{option}</strong> — {question.distractorRationales?.[i]}</li>{/each}</ul></details>{/if}
                   {#if rewardNotice}<p class="earned-reward" role="status"><img alt="" src={import.meta.env.BASE_URL+'assets/immersion/licensed/gems/emerald.webp'}/>{rewardNotice}</p>{/if}
                   {#if session.mode !== 'guided'}<RewardLedger state={workspace.state} compact/>{/if}
