@@ -75,15 +75,12 @@ function makeSlot(game:string,id:string,repair:boolean,seed:number):Slot{
 }
 export const BOSS_FOR={'guardian-gauntlet':'grivven','hex-breaker':'veyl','scholar-investigation':'orwyn','memory-constellation':'astrologer','section-sort':'sorting-master'} as const
 export const isBossGame=(id:string):id is keyof typeof BOSS_FOR=>Object.hasOwn(BOSS_FOR,id)
-// Games whose question pool is the challenge set (rotated, ordered harder → hardest, hardest-only rematches).
+// Games whose question pool is the challenge set (rotated, ordered harder → hardest).
 const challengeGame=(id:string)=>id==='guardian-gauntlet'||id==='hex-breaker'||id==='scholar-investigation'
 export const bossRematch=(s:WorkspaceState,id:string)=>challengeGame(id)&&!!s.rewards.receipts['game:seal:'+id]
-function bossPool(s:WorkspaceState,id:RealmId){
- const pool=realmPool(id)
- if(!bossRematch(s,id))return pool
- const hardest=pool.filter(q=>(gameQuestionById.get(q)?.difficulty??0)>=5)
- return hardest.length>=realmCount(id)*1.5?hardest:pool
-}
+// Rematches retain the entire eligible challenge pool. Narrowing to difficulty 5
+// would hide unseen difficulty-4 items indefinitely after the first seal.
+function bossPool(_s:WorkspaceState,id:RealmId){return realmPool(id)}
 // End an unfinished round now; answers already given stay recorded and the next visit starts a fresh round.
 export function endRealmGame(s:WorkspaceState,game:string){edit(s,g=>{delete g.rounds[game]})}
 export function startRealmGame(s:WorkspaceState,id:RealmId){
@@ -94,7 +91,7 @@ export function startRealmGame(s:WorkspaceState,id:RealmId){
   startGame(s,id,ids)
  }else if(challengeGame(id)){
   // Boss battles rotate through the WGU-format challenge set, ordered harder → hardest.
-  // After the Realm Seal is earned the boss returns for rematches using only the hardest items.
+  // After the Realm Seal, keep rotating through every eligible challenge item.
   const rotation=gamesFrom(s).rotation??emptyRotation(),pool=bossPool(s,id)
   const ids=rotatedBank(s,rotation,id,pool,realmCount(id))
   const rank=(q:string)=>gameQuestionById.get(q)?.difficulty??3
