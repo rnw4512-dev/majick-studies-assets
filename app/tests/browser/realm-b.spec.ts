@@ -1,5 +1,5 @@
 import {expect,test} from '@playwright/test'
-import {questions,sections} from '../../src/core/d669-content'
+import {conceptSortItems} from '../../src/core/games/realm-content'
 for(const width of [390,820,1366])test('Realm B matching board and section sort '+width,async({page})=>{
  await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/games');
  await page.getByRole('button',{name:'Play Memory Constellation'}).click()
@@ -22,10 +22,12 @@ for(const width of [390,820,1366])test('Realm B matching board and section sort 
  await expect(board.getByText('Realm Seal +25 XP',{exact:true})).toHaveCount(1);await expect(board.getByText('Realm Seal +25 XP',{exact:true})).toBeVisible();expect(await board.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await board.getByRole('button',{name:'Return to Game Realm'}).click()
- await page.getByRole('button',{name:'Play Section Sort'}).click();const card=page.locator('.game-card');await expect(card.getByRole('heading',{level:2})).toBeInViewport()
- for(const [i,s] of sections.entries())await expect(card.locator('.game-options button').nth(i)).toContainText(s.title.replace(/^Section \d+:\s*/,''))
- const prompt=await card.getByRole('heading',{level:2}).innerText(),q=questions.find(q=>q.prompt===prompt)!
- await page.keyboard.press(q.section==='Section 5'?'1':'5');await expect(card.getByText('✗ Not quite')).toBeVisible();await expect(card.getByRole('button',{name:'Next question'})).toBeFocused();await expect(card.getByRole('button',{name:'Review this lesson'})).toBeVisible()
+ await page.getByRole('button',{name:'Play Concept Sort'}).click();const card=page.locator('.game-card');await expect(card.getByRole('heading',{level:2})).toBeInViewport()
+ const prompt=await card.getByRole('heading',{level:2}).innerText(),q=conceptSortItems.find(q=>q.prompt===prompt)!
+ const choices=await card.locator('.game-options button').allTextContents()
+ expect(choices.length).toBe(q.options.length)
+ expect(choices.every(t=>!(/Section [1-5]/.test(t)))).toBe(true)
+ await page.keyboard.press(String(choices.findIndex(t=>!t.trim().endsWith(q.answer))+1));await expect(card.getByText('✗ Not quite')).toBeVisible();await expect(card.getByRole('button',{name:'Next question'})).toBeFocused();await expect(card.getByRole('button',{name:'Review this lesson'})).toBeVisible()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await card.evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0);await expect(page.getByLabel('Study rewards')).toHaveText('25 XP · 5 crystals')
 })
 
