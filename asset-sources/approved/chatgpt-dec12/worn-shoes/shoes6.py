@@ -2,6 +2,7 @@
 # 887x1774 standing master, cleaned of stray marks and leg-contour lines, with a footwear/<id>-hide mask so her foot is
 # inside the shoe. One colour per style was painted; the other colours are recoloured from it (leather/canvas only;
 # gold, white soles and laces keep their colours). The tall boots keep their earlier art.
+# Each foot is then shifted sideways (align.py) so the shoe is centred on her own leg where the two meet.
 import sys, json, hashlib
 sys.path.insert(0,'/tmp/rs')
 import numpy as np
@@ -9,6 +10,7 @@ from PIL import Image
 from scipy import ndimage
 from fit887 import mapped, clean, dehalo, dethread
 from hide2 import hide_mask
+from align import align, LEG, SIDES
 APP='/home/claude/rnw4512-dev/majick-studies-assets/app/'; P=APP+'public/assets/avatar/'
 SRC=sys.argv[1] if len(sys.argv)>1 else '/tmp/rs/pkg/Aetheria_02_Footwear-e18738aa7f/new-fitting-drafts/'
 FILES={'ankle-boots-chestnut':'standing','loafers-chestnut':'standing','sneakers-navy':'standing','star-loafers-crimson':'standing',
@@ -51,9 +53,18 @@ def recolour(A,src_col,dst_col):
     soft=ndimage.gaussian_filter(mask.astype(float),0.6)
     A[...,:3]=A[...,:3]*(1-soft[...,None])+new*soft[...,None]
     return np.clip(A,0,255).astype(np.uint8)
+def tidy(iid,A):
+    # Pumps and Mary Janes: drop the bits of painted foot showing between the two toes. Done on ChatGPT's painted colour, before any recolouring.
+    if not iid.startswith(('pumps','maryjane')): return A
+    A=A.copy(); a=A[...,3]>40
+    r,g,b=[A[...,i].astype(int) for i in range(3)]
+    skin=(A[...,3]>0)&~gold(A)&(r>110)&(r-b>35)&(g>70)&(r>g)&((r-g)<70)&(np.abs((r-g)-(g-b))<40)
+    skin[:725]=False; skin[:,:200]=False; skin[:,223:]=False
+    A[ndimage.binary_dilation(skin,iterations=1),3]=0
+    return A
 def base(iid):
     f=SRC+FILES[iid]+'/shoes/'+iid+'.png'
-    return np.array(clean(dethread(dehalo(mapped(f)))))
+    return tidy(iid,np.array(clean(dethread(dehalo(mapped(f))))))
 def build_all():
     out={}
     for iid in FILES: out[iid]=base(iid)
@@ -70,6 +81,7 @@ if __name__=='__main__':
     built=build_all(); n=0
     for iid,A in built.items():
         if iid not in ids: continue
+        A,_=align(A)                                                       # centre each shoe on her own leg
         f=P+'footwear/'+iid+'.webp'
         Image.fromarray(A).save(f,'WEBP',quality=94,method=6)
         Image.fromarray(hide_mask(A)).save(P+'footwear/'+iid+'-hide.webp','WEBP',quality=90,method=6)
