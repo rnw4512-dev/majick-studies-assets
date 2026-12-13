@@ -172,6 +172,28 @@ export function quickPractice(section:number,mode:PracticeMode,lessonIndex:numbe
  }).slice(0,10)
 }
 
-export function sourceLink(url: string): boolean {
+// Mixed course practice is independent of the currently open lesson.
+ // Prefer globally unseen items, then least-exposed items; alternate sections
+ // among equally exposed questions. Never change assessment eligibility.
+ export function mixedPractice(_mode:PracticeMode,attempts:readonly PracticeAttempt[]=[],count=10){
+  const exposure=new Map<string,{count:number;last:number}>()
+  attempts.forEach((a,last)=>{const old=exposure.get(a.question);exposure.set(a.question,{count:(old?.count??0)+1,last})})
+  const seenPrompts=new Set<string>(),pool=questions.filter(q=>{
+   if(!assessmentEligible(q))return false
+   const key=q.prompt.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')
+   if(seenPrompts.has(key))return false
+   seenPrompts.add(key);return true
+  })
+  const selected:D669Question[]=[],sectionCounts=new Map<string,number>()
+  while(selected.length<count&&pool.length){
+   pool.sort((a,b)=>{
+    const x=exposure.get(a.id),y=exposure.get(b.id)
+    return (x?.count??0)-(y?.count??0)||(sectionCounts.get(a.section)??0)-(sectionCounts.get(b.section)??0)||(x?.last??-1)-(y?.last??-1)||a.id.localeCompare(b.id)
+   })
+   const q=pool.shift()!;selected.push(q);sectionCounts.set(q.section,(sectionCounts.get(q.section)??0)+1)
+  }
+  return selected
+ }
+ export function sourceLink(url: string): boolean {
   return /^https?:\/\//i.test(url)
 }
