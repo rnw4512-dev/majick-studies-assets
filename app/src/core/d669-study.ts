@@ -12,7 +12,7 @@ import { countDailyAnswer, repairCrystal, studyLoot, earnedStudyChest } from './
 export type StudyMode = 'guided' | 'independent' | 'test'
 type Attempt = { question: string; chosen: string; correct: boolean; mode: StudyMode; at?:string }
 export type ExamDraft = {cursor:number;answers:string[];flags:number[];startedAt:number;deadline:number|null}
-type StudySession = { practiceScope?:'quick'|'section'|'topic'|'mixed'; report?:SessionReportData; firstCorrectXP?:number; exam?:ExamDraft; mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
+type StudySession = { practiceScope?:'quick'|'section'|'topic'|'mixed'|'lesson'; report?:SessionReportData; firstCorrectXP?:number; exam?:ExamDraft; mode: StudyMode; ids: string[]; index: number; choices: string[]; review?:{kind:'final-moon';baseline:{attempted:number;correct:number}[]} }
 export type AssessmentResult = { ids: string[]; choices: string[]; score: number; sectionScores: { correct: number; total: number }[] }
 export type Study = { reflections?:Record<string,string>; reportHistory?:ReportHistoryRow[]; story?: StoryState; oracle?: OracleState; assessments?: AssessmentResult[]; opened?: boolean; section: number; lesson: number; topic: number; attempts: Attempt[]; session: StudySession | null }
 const key = 'd669StudyV1'
