@@ -139,6 +139,18 @@ in every top, dress and coat by blending the rows either side; tops and dresses 
 over any bare arm above the wrist, like the robes; the under-coat masks keep only her neck above a coat collar. The
 braided crown is scaled 1.1× about her head and raised 16 px so its face opening frames her face.
 
+### Outerwear repaint batch 03 (Dec 13, ChatGPT, painted on her body)
+
+Original art made by ChatGPT image generation at the owner's request: six existing coats and robes repainted as worn on the avatar's own 887 × 1774 standing body, replacing the earlier art for the same IDs (robe-plum-embroidered, robe-ivory-fur, outerwear-plum-caped-long-coat, outerwear-plum-double-breasted-coat, outerwear-cream-cable-cardigan, outerwear-forest-cropped-jacket). No photos of real people, no brands. ChatGPT's own notes: the plum long coat no longer has a shoulder cape, and the cream cardigan is plain knit, not cable; their names now say so (IDs unchanged). Untouched files in `asset-sources/approved/chatgpt-dec13/outerwear-batch03/`:
+- `source/aetheria_plum_academy_coat.png`, SHA256 09f4a2db67be2a566435772627d4e76e5f3529a40b075f07ccbb3efb81d182d6
+- `source/cream_knit_open_front_cardigan.png`, SHA256 3e0617422ffbf97cc2ace4d0678236206a7152795895ea18e503b2d2b29d90af
+- `source/forest_green_gold_trimmed_academy_jacket.png`, SHA256 680f215cf4d924c4b14240ba0aee687be4262a6d05a43962f63540bc92db7ab2
+- `source/ivory_fur_trimmed_academy_robe.png`, SHA256 2727654a2387c8f9b64e428b0929ede426e3fb5f07149650e1429315cd8f4326
+- `source/plum_academy_coat_with_gold_trim.png`, SHA256 d04b1d85b0db0a8571cb58f016ffe615c3c40a134ea99e2dfadc142820364222
+- `source/plum_robe_with_golden_vine_embroidery.png`, SHA256 4b18b6c1d2bcbb483803460310cc0391fc071a2b91d4f1e5a647f37a96d8cd3d
+
+ChatGPT mapped them with `fit887.py`; Claude checked the result against its own mapping (alpha differs by under 0.2 on average). Claude then removed a light fringe along the outer edges and rebuilt each `-under` mask (`batch03.py`), so the shirt or dress underneath shows only inside the coat's opening, at her neck and below the coat, never above the coat's shoulders. The earlier versions stay in git history.
+
 ### New clothing (Dec 13, ChatGPT Aetheria_01_Clothing package, painted on her body)
 
 Original art made by ChatGPT image generation at the owner's request: 10 new garments painted as worn on the avatar's own 887 × 1774 standing body. No photos of real people, no brands. Untouched files in `asset-sources/approved/chatgpt-dec12/new-clothing/`:
