@@ -1132,26 +1132,22 @@
    {
     "id": "dress-wine-caped",
     "name": "Wine caped dress",
-    "sha256": "270226e667108dc1c47919e3eef6a38c3b43ebbd6a223ce03a6c416525894487",
-    "cuff": true
+    "sha256": "270226e667108dc1c47919e3eef6a38c3b43ebbd6a223ce03a6c416525894487"
    },
    {
     "id": "ballgown-plum-celestial",
     "name": "Plum celestial ballgown",
-    "sha256": "e0e635ecb6ab8b99812ed3d7ef8f24a544a3fa3d7ffdf9c31193a3a97dc536fd",
-    "cuff": true
+    "sha256": "e0e635ecb6ab8b99812ed3d7ef8f24a544a3fa3d7ffdf9c31193a3a97dc536fd"
    },
    {
     "id": "ballgown-forest-embroidered",
     "name": "Forest embroidered ballgown",
-    "sha256": "d178d79a2019b9f7e1767cdc47a6e4a6db656621a6e941112886564f14c2c8f2",
-    "cuff": true
+    "sha256": "d178d79a2019b9f7e1767cdc47a6e4a6db656621a6e941112886564f14c2c8f2"
    },
    {
     "id": "ballgown-wine-ruffled",
     "name": "Wine ruffled ballgown",
-    "sha256": "856b5cc0840467327e3a6e6b21ca5dce081cd0fa2ab4996713690c01e1b07318",
-    "cuff": true
+    "sha256": "856b5cc0840467327e3a6e6b21ca5dce081cd0fa2ab4996713690c01e1b07318"
    },
    {
     "id": "ballgown-ivory-moon",
@@ -1162,8 +1158,7 @@
    {
     "id": "ballgown-black-gold",
     "name": "Black gold ballgown",
-    "sha256": "1f1b5807890c0eccecce9df2b45098b9f07b8bb4d061273fe3991a75ae02b22a",
-    "cuff": true
+    "sha256": "1f1b5807890c0eccecce9df2b45098b9f07b8bb4d061273fe3991a75ae02b22a"
    },
    {
     "id": "dress-plum-scholar-day",
@@ -1174,8 +1169,7 @@
    {
     "id": "dress-wine-celestial-ballgown",
     "name": "Wine celestial ballgown",
-    "sha256": "584575fb23956d9957a9c50c61c48deded2510e980e1bbc50556570876cee19f",
-    "cuff": true
+    "sha256": "584575fb23956d9957a9c50c61c48deded2510e980e1bbc50556570876cee19f"
    }
   ],
   "outerwear": [

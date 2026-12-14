@@ -21,8 +21,11 @@ def cuff_for(A):
         yb={}
         for x in cols:
             y=405
-            while y<446 and op[y+1,x]: y+=1
+            while y<500 and op[y+1,x]: y+=1
             yb[x]=y
+        # Dec 13: a column whose fabric runs on past y 490 is a skirt or drape beside her hand, not a sleeve end;
+        # it is left out, so no rectangle of skirt is drawn over her hand
+        cols=[x for x in cols if yb[x]<490]
         wrist=[x for x in cols if yb[x]>=420]
         if len(wrist)<8: continue
         any_side=True
