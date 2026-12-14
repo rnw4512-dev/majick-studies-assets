@@ -892,6 +892,21 @@
     "id": "jeans-plum-belted",
     "name": "Plum belted jeans",
     "sha256": "47217f5ff26b60f6570eea2ce91d7e6bc09e0c469b0123b5c931d62046c47269"
+   },
+   {
+    "id": "bottom-black-arcane-jeans",
+    "name": "Black arcane jeans",
+    "sha256": "7f5faa18ed7b520723638789bd2f4f409bf25f33e188b10c0aa898c62f5d0a81"
+   },
+   {
+    "id": "bottom-black-training-cargo",
+    "name": "Black training cargo pants",
+    "sha256": "e87a65198e86c45ed773eccae5eba801247eedf6c99d15fa632d8dc4cf88ed17"
+   },
+   {
+    "id": "bottom-indigo-celestial-jeans",
+    "name": "Indigo celestial jeans",
+    "sha256": "c8d4721621f7cefead033b4ee6600677bf5cc55e673c7b22f4b95339c0acf172"
    }
   ],
   "top": [
@@ -1026,6 +1041,28 @@
     "name": "Navy celestial hoodie",
     "sha256": "6363d7c17239b5f9e1c2e546d39ddd5c13ceeba83878e8db5e50afe5edcd3fd4",
     "cuff": true
+   },
+   {
+    "id": "top-forest-starbound-zip-hoodie",
+    "name": "Forest starbound zip hoodie",
+    "sha256": "5edb000d432566a074258b405eaf6ecf65921e02f6372dd10943899d19d0f347",
+    "cuff": true
+   },
+   {
+    "id": "top-navy-training-jacket",
+    "name": "Navy training jacket",
+    "sha256": "696b12b74f44809e0bc10ff2fccc25024d27edff2dfee696d0e2f3dbae1a7c82",
+    "cuff": true
+   },
+   {
+    "id": "top-plum-celestial-hoodie",
+    "name": "Plum celestial hoodie",
+    "sha256": "552b86ebd732d4e55a91115424441e073fd3befd21952a9d5fdda653bfba897d"
+   },
+   {
+    "id": "vest-forest-brocade",
+    "name": "Forest brocade vest",
+    "sha256": "8331a62ab1f405bbce6ec001d948ab863251eebfc7addc77832a681d91062acf"
    }
   ],
   "dress": [
@@ -1127,6 +1164,18 @@
     "name": "Black gold ballgown",
     "sha256": "1f1b5807890c0eccecce9df2b45098b9f07b8bb4d061273fe3991a75ae02b22a",
     "cuff": true
+   },
+   {
+    "id": "dress-plum-scholar-day",
+    "name": "Plum scholar day dress",
+    "sha256": "0f9f91d52e39491ec403acda4e1f43f597934d8abf9dd16bad139d83ad6cd4cc",
+    "cuff": true
+   },
+   {
+    "id": "dress-wine-celestial-ballgown",
+    "name": "Wine celestial ballgown",
+    "sha256": "584575fb23956d9957a9c50c61c48deded2510e980e1bbc50556570876cee19f",
+    "cuff": true
    }
   ],
   "outerwear": [
@@ -1204,6 +1253,11 @@
     "id": "outerwear-forest-fur-collar-cape",
     "name": "Forest fur-collar cape",
     "sha256": "5a2a6321a483ce042aaf1c200cae235b4e08d90626fb00647c45295b62f8235a"
+   },
+   {
+    "id": "outerwear-plum-celestial-cloak",
+    "name": "Plum celestial cloak",
+    "sha256": "06566906f5510f48d577d7acb500086b6857ebf6acdfab61ba118f321abf0bcf"
    }
   ],
   "eyes": [
