@@ -1,0 +1,151 @@
+{
+  "canvas": {
+    "width": 420,
+    "height": 920
+  },
+  "source_canvas": [
+    887,
+    1774
+  ],
+  "master_canvas": [
+    1024,
+    2048
+  ],
+  "mapping": {
+    "scale": 0.4000507684956598,
+    "offset": [
+      34,
+      77
+    ],
+    "reference": "asset-sources/approved/chatgpt-dec12/new-clothing/fit887.py"
+  },
+  "validation_scope": "RGBA, alpha cleanup, dimensions, local compositing with mapped standing master; not tested in running app against all wardrobe combinations",
+  "items": [
+    {
+      "id": "robe-plum-embroidered",
+      "name": "Plum embroidered robe",
+      "source": "plum_robe_with_golden_vine_embroidery.png",
+      "runtime": "app/public/assets/avatar/outerwear/robe-plum-embroidered.webp",
+      "under_mask": "app/public/assets/avatar/outerwear/robe-plum-embroidered-under.webp",
+      "sha256": "54afd56f7d44b1577f45f9797c8124f307056604f689ec76166e2c2c6c56262c",
+      "under_sha256": "d5e3fe405f7abc5999316a06c5b0fc8a5c3db285625541c10ecf76f488f1fa69",
+      "alpha_bbox": [
+        58,
+        208,
+        364,
+        760
+      ],
+      "checks": {
+        "runtime_size": true,
+        "transparent_background": true,
+        "head_clear": true,
+        "mask_size": true
+      }
+    },
+    {
+      "id": "robe-ivory-fur",
+      "name": "Ivory fur robe",
+      "source": "ivory_fur_trimmed_academy_robe.png",
+      "runtime": "app/public/assets/avatar/outerwear/robe-ivory-fur.webp",
+      "under_mask": "app/public/assets/avatar/outerwear/robe-ivory-fur-under.webp",
+      "sha256": "b596b85ae5247ac99050baee9202ca912c40bdfb4c77da2ed07a48a02340e965",
+      "under_sha256": "b54721a88ef1a0d271196d2c1c6770de5ab3ccd500a3918ce055414db7751204",
+      "alpha_bbox": [
+        64,
+        208,
+        356,
+        752
+      ],
+      "checks": {
+        "runtime_size": true,
+        "transparent_background": true,
+        "head_clear": true,
+        "mask_size": true
+      }
+    },
+    {
+      "id": "outerwear-plum-caped-long-coat",
+      "name": "Plum long coat (redesigned without shoulder cape)",
+      "source": "aetheria_plum_academy_coat.png",
+      "runtime": "app/public/assets/avatar/outerwear/outerwear-plum-caped-long-coat.webp",
+      "under_mask": "app/public/assets/avatar/outerwear/outerwear-plum-caped-long-coat-under.webp",
+      "sha256": "b5c3caec7efcd106ffe626d873a13521c97d1b0c91d78560249a5ec2dc0baaad",
+      "under_sha256": "c7348748be0cd0b579047b5f016592ab5784a2f948beed2d1d1e253faf50e93e",
+      "alpha_bbox": [
+        82,
+        208,
+        341,
+        699
+      ],
+      "checks": {
+        "runtime_size": true,
+        "transparent_background": true,
+        "head_clear": true,
+        "mask_size": true
+      }
+    },
+    {
+      "id": "outerwear-plum-double-breasted-coat",
+      "name": "Plum double-breasted coat",
+      "source": "plum_academy_coat_with_gold_trim.png",
+      "runtime": "app/public/assets/avatar/outerwear/outerwear-plum-double-breasted-coat.webp",
+      "under_mask": "app/public/assets/avatar/outerwear/outerwear-plum-double-breasted-coat-under.webp",
+      "sha256": "dfa0eb57b5e13c20395f08b788df2fa066f0f75e0b0a530e4f51da74912ae979",
+      "under_sha256": "23c60aaf500eae1ad6574b422eb8793627f6946ac3305eac7a1c28626f0c8049",
+      "alpha_bbox": [
+        106,
+        213,
+        316,
+        484
+      ],
+      "checks": {
+        "runtime_size": true,
+        "transparent_background": true,
+        "head_clear": true,
+        "mask_size": true
+      }
+    },
+    {
+      "id": "outerwear-cream-cable-cardigan",
+      "name": "Cream knit cardigan",
+      "source": "cream_knit_open_front_cardigan.png",
+      "runtime": "app/public/assets/avatar/outerwear/outerwear-cream-cable-cardigan.webp",
+      "under_mask": "app/public/assets/avatar/outerwear/outerwear-cream-cable-cardigan-under.webp",
+      "sha256": "9ebf977447b04b28fcf546c0dc8df8640c4db4525f5e19e001066e8d619ce9ad",
+      "under_sha256": "ce22776c5b9c7f63b1310bab751563fc24a87244e36644dcb3cb12ab55800045",
+      "alpha_bbox": [
+        107,
+        223,
+        316,
+        522
+      ],
+      "checks": {
+        "runtime_size": true,
+        "transparent_background": true,
+        "head_clear": true,
+        "mask_size": true
+      }
+    },
+    {
+      "id": "outerwear-forest-cropped-jacket",
+      "name": "Forest cropped jacket",
+      "source": "forest_green_gold_trimmed_academy_jacket.png",
+      "runtime": "app/public/assets/avatar/outerwear/outerwear-forest-cropped-jacket.webp",
+      "under_mask": "app/public/assets/avatar/outerwear/outerwear-forest-cropped-jacket-under.webp",
+      "sha256": "518c214b4a14f46f1623c0befa2a5ee2125548ed1ebbf631a7a47a0689839e92",
+      "under_sha256": "87e7708746309898ba95e8399681dbe378640fb27720a6d05b5406e87593baa5",
+      "alpha_bbox": [
+        110,
+        219,
+        312,
+        439
+      ],
+      "checks": {
+        "runtime_size": true,
+        "transparent_background": true,
+        "head_clear": true,
+        "mask_size": true
+      }
+    }
+  ]
+}
