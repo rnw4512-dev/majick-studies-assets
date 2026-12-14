@@ -1,0 +1,2 @@
+Fitting drafts only. Do not bulk replace live assets. Keep legacy versions separate. Match the pose and canvas dimensions. extract_layer.py was unavailable; alternate poses and fit are not certified.
+Original full package manifest and body references are in ZIP 04.

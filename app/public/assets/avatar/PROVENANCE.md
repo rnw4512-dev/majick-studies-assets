@@ -139,6 +139,22 @@ in every top, dress and coat by blending the rows either side; tops and dresses 
 over any bare arm above the wrist, like the robes; the under-coat masks keep only her neck above a coat collar. The
 braided crown is scaled 1.1× about her head and raised 16 px so its face opening frames her face.
 
+### New clothing (Dec 13, ChatGPT Aetheria_01_Clothing package, painted on her body)
+
+Original art made by ChatGPT image generation at the owner's request: 10 new garments painted as worn on the avatar's own 887 × 1774 standing body. No photos of real people, no brands. Untouched files in `asset-sources/approved/chatgpt-dec12/new-clothing/`:
+- `standing/bottoms/bottom-black-arcane-jeans-standing.png`, SHA256 f1f5fb19227a757f03e36fb45555657008a5018dbeb1fffccf09410fb8787ff2
+- `standing/bottoms/bottom-black-training-cargo-standing.png`, SHA256 292641ef3fe9912dead4a162bd2f1b838c7477f5e207c28f80af5fcf81240cf9
+- `standing/bottoms/bottom-indigo-celestial-jeans-standing.png`, SHA256 698bb288b52027b2f57a0574290db000c81cd82676ab792af6655cbbc1d454e6
+- `standing/dresses/dress-plum-scholar-day-standing.png`, SHA256 0ce30137e15f04f790ef6d374378e9f4a3e58d4b1c12532c321b14ef4c0b0862
+- `standing/dresses/dress-wine-celestial-ballgown-standing.png`, SHA256 f6bfc48514524bd44fb0623787432f3400865720ecbcfb0857648c3fb3b4b110
+- `standing/outerwear/outerwear-plum-celestial-cloak-standing.png`, SHA256 c4ea793d2de80e6e65a7e8ed5e9b68618db45d305eccd65f11ef3fd2546a2dfb
+- `standing/tops/top-forest-starbound-zip-hoodie-standing.png`, SHA256 da2bdc82e4dc587e9b4bcb018e41a80e328463752bf2518ac6f9a60c061286e1
+- `standing/tops/top-navy-training-jacket-standing.png`, SHA256 fc7be1e58172e1f3da37589c4e984a2ea4b70d057c8fe7bdabd039b54df923fb
+- `standing/tops/top-plum-celestial-hoodie-standing.png`, SHA256 333ef89623afc7bcadca42985adea0baca53716f1ef77eed3c1847c50c9cc8dc
+- `standing/vests/vest-forest-brocade-standing.png`, SHA256 450d2cdeb1c6f79c8f038fbcf4fc9d013920452daf1eaec05a07438069007ced
+
+Added by Claude with `new10.py` (uses `fit887.py` and the existing `cufflayer.py`): mapped onto the 420 × 920 avatar with her body's own scale and cleaned. The plum celestial hoodie's collar no longer covers her chin; the forest zip hoodie's open zip shows her chest instead of a black hole. Long sleeves get a `-cuff` layer so her hands come out of the sleeves; the cloak gets an `-under` mask.
+
 ### Neck repair (Dec 12)
 
 Owner: the tops did not fit at the neck. Claude edited the existing layers (no new art):
