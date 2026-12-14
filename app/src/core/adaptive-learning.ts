@@ -1,22 +1,9 @@
 import {questions,assessmentEligible,transferMission,type D669Question} from './d669-content'
 import type {Study} from './d669-study'
 export const adaptivePool=[...new Map(questions.filter(assessmentEligible).map(q=>[q.id,q])).values()]
-const byId=new Map(adaptivePool.map(q=>[q.id,q]))
-const day=86400000
-export type Evidence={correct:boolean;misses:number;totalMisses:number;streak:number;last:number;chosen:string;at:number|null;due:number|null}
-export function adaptiveEvidence(study:Study,now:number){
- const map=new Map<string,Evidence>()
- study.attempts.forEach((a,last)=>{
-  const q=byId.get(a.question)
-  if(!q||(a.mode!=='independent'&&a.mode!=='test')||!q.options.includes(a.chosen))return
-  const correct=a.chosen===q.answer,p=map.get(q.id),streak=correct?(p?.streak??0)+1:0
-  const t=typeof a.at==='string'?Date.parse(a.at):NaN
-  const at=Number.isFinite(t)&&t<=now?t:null
-  const days=[1,3,7,14,30][Math.min(4,Math.max(0,streak-1))]
-  map.set(q.id,{correct,misses:correct?0:(p?.misses??0)+1,totalMisses:(p?.totalMisses??0)+Number(!correct),streak,last,chosen:a.chosen,at,due:correct&&at!==null?at+days*day:null})
- })
- return map
-}
+import {courseEvidence} from './course-evidence'
+export type {Evidence} from './course-evidence'
+export function adaptiveEvidence(study:Study,now:number){return courseEvidence(adaptivePool,study.attempts,now)}
 export function adaptiveMission(study:Study,now:number,limit=10){
  const history=adaptiveEvidence(study,now),counts=new Map<string,number>(),selected:D669Question[]=[]
  const level=new Map<string,number>()
