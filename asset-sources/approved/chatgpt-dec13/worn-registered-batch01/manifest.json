@@ -1,0 +1,42 @@
+{
+  "package": "Aetheria_Worn_Registered_Batch01",
+  "canvas": "887x1774",
+  "items": [
+    {
+      "id": "robe-ivory-fur",
+      "garment": "robe-ivory-fur.png",
+      "preview": "robe-ivory-fur-preview.png",
+      "source_generated": "/mnt/data/ghostwriter_images/generated/a_detailed_clean_png_style_garment_asset_on_a_tra_1_batch_1.png"
+    },
+    {
+      "id": "outerwear-brown-collared-jacket",
+      "garment": "outerwear-brown-collared-jacket.png",
+      "preview": "outerwear-brown-collared-jacket-preview.png",
+      "source_generated": "/mnt/data/ghostwriter_images/generated/a_clean_transparent_png_cutout_of_the_brown_embroi_2_batch_2.png"
+    },
+    {
+      "id": "outerwear-forest-hooded-cloak",
+      "garment": "outerwear-forest-hooded-cloak.png",
+      "preview": "outerwear-forest-hooded-cloak-preview.png",
+      "source_generated": "/mnt/data/ghostwriter_images/generated/a_detailed_png_style_garment_layer_on_transparent_3_batch_3.png"
+    },
+    {
+      "id": "vest-forest-embroidered",
+      "garment": "vest-forest-embroidered.png",
+      "preview": "vest-forest-embroidered-preview.png",
+      "source_generated": "/mnt/data/ghostwriter_images/generated/a_clean_png_illustration_product_image_on_a_transp_4_batch_4.png"
+    },
+    {
+      "id": "vest-navy-double-breasted",
+      "garment": "vest-navy-double-breasted.png",
+      "preview": "vest-navy-double-breasted-preview.png",
+      "source_generated": "/mnt/data/ghostwriter_images/generated/a_clean_transparent_png_of_a_single_garment_a_nav_5_batch_5.png"
+    },
+    {
+      "id": "top-wine-collared-shirt",
+      "garment": "top-wine-collared-shirt.png",
+      "preview": "top-wine-collared-shirt-preview.png",
+      "source_generated": "/mnt/data/ghostwriter_images/generated/a_clean_png_asset_on_a_transparent_background_no_6_batch_6.png"
+    }
+  ]
+}

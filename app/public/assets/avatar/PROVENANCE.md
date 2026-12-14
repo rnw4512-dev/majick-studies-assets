@@ -139,6 +139,18 @@ in every top, dress and coat by blending the rows either side; tops and dresses 
 over any bare arm above the wrist, like the robes; the under-coat masks keep only her neck above a coat collar. The
 braided crown is scaled 1.1× about her head and raised 16 px so its face opening frames her face.
 
+### Worn Registered Batch01 (Dec 13, ChatGPT, painted on her body)
+
+Original art made by ChatGPT image generation at the owner's request: six existing items repainted as worn on the avatar's own 887 × 1774 standing body, replacing the earlier art for the same IDs (robe-ivory-fur, also replacing the batch 03 version from the same day; outerwear-brown-collared-jacket; outerwear-forest-hooded-cloak; vest-forest-embroidered; vest-navy-double-breasted; top-wine-collared-shirt). No photos of real people, no brands. Untouched garment files and ChatGPT's previews in `asset-sources/approved/chatgpt-dec13/worn-registered-batch01/`:
+- `outerwear-brown-collared-jacket.png`, SHA256 4078523e41b043df3c5c76fd29b98c58f9048e82c132d6be5b0191f5ad39e934
+- `outerwear-forest-hooded-cloak.png`, SHA256 018eef1697e2734372c0a69e868999325e389e311ea17506709a837716c92650
+- `robe-ivory-fur.png`, SHA256 fba8ae737cb858e4a28d39746e6556b21aa1bd2c6fea64382c1f2979fb15a725
+- `top-wine-collared-shirt.png`, SHA256 77f62ebc1b4bfbe7a3d68d7dd9916404ba90fbfa72c8321acab41d9e9659d1e8
+- `vest-forest-embroidered.png`, SHA256 6d3edd5dd67b63ba3ab4871c2dae422e09d6c598675ef20ec14d23120bd51b84
+- `vest-navy-double-breasted.png`, SHA256 75e2eea52a515df5c916ef5a46c3720265a75d91d5ce25e841a29b72354bae93
+
+Fitted by Claude with `batch01r.py`: mapped with `fit887.py` and cleaned. On the coats, her neck is in front of the back of the hood or collar, the light edge fringe is removed, and the `-under` mask is rebuilt; the tan lining inside the ivory robe's fur collar is removed so the blouse shows. The wine shirt's collar band no longer wraps across her throat, and its sleeves get a `-cuff` layer so her hands come out of them.
+
 ### Outerwear repaint batch 03 (Dec 13, ChatGPT, painted on her body)
 
 Original art made by ChatGPT image generation at the owner's request: six existing coats and robes repainted as worn on the avatar's own 887 × 1774 standing body, replacing the earlier art for the same IDs (robe-plum-embroidered, robe-ivory-fur, outerwear-plum-caped-long-coat, outerwear-plum-double-breasted-coat, outerwear-cream-cable-cardigan, outerwear-forest-cropped-jacket). No photos of real people, no brands. ChatGPT's own notes: the plum long coat no longer has a shoulder cape, and the cream cardigan is plain knit, not cable; their names now say so (IDs unchanged). Untouched files in `asset-sources/approved/chatgpt-dec13/outerwear-batch03/`:
