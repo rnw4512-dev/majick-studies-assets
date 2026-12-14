@@ -16,3 +16,27 @@ export function courseEvidence(bank:readonly LearningQuestion[],attempts:readonl
  })
  return map
 }
+
+/** Retention is demonstrated on distinct UTC study days, not by same-session repetition.
+ * Undated or future attempts remain usable by legacy evidence but cannot prove retention.
+ * Call with a single course's bank and history.
+ */
+export function courseRetention(bank:readonly LearningQuestion[],attempts:readonly LearningAttempt[],now:number){
+ const byId=new Map(bank.map(q=>[q.id,q]))
+ const days=new Map<string,Map<number,{at:number;correct:boolean}>>()
+ for(const a of attempts){
+  const q=byId.get(a.question),at=typeof a.at==='string'?Date.parse(a.at):NaN
+  if(!q||!['independent','test'].includes(a.mode)||!q.options.includes(a.chosen)||!Number.isFinite(at)||at>now)continue
+  const key=Math.floor(at/day),history=days.get(q.id)??new Map<number,{at:number;correct:boolean}>()
+  if(!history.has(key)||history.get(key)!.at<=at)history.set(key,{at,correct:a.chosen===q.answer})
+  days.set(q.id,history)
+ }
+ return new Map([...days].map(([id,history])=>{
+  const ordered=[...history].sort((a,b)=>a[0]-b[0])
+  const latest=ordered.at(-1)!
+  let streak=0
+  for(let i=ordered.length-1;i>=0&&ordered[i][1].correct;i--)streak++
+  const spanDays=streak?latest[0]-ordered[ordered.length-streak][0]:0
+  return [id,{studyDays:ordered.length,correctDays:ordered.filter(x=>x[1].correct).length,streak,spanDays,retained:streak>=2&&spanDays>=1}] as const
+ }))
+}
