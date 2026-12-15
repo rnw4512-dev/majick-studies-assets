@@ -1,0 +1,306 @@
+{
+  "package": "Aetheria_Worn_Registered_Batch04",
+  "canvas": [
+    887,
+    1774
+  ],
+  "master": {
+    "file": "body-standing-887x1774.png",
+    "sha256": "640588c01e5c291c6d580b53e44498f82c8fe489c5ae701abed21caad042d4df",
+    "source": "ZIP 04 exact original bytes"
+  },
+  "validation": {
+    "dimensions_and_alpha": "passed",
+    "preview_composite": "passed",
+    "body_pixels_outside_garment": "unchanged",
+    "production_fit": "not tested",
+    "design": "repaint candidates, not pixel-identical to prior originals"
+  },
+  "items": [
+    {
+      "id": "robe-black-fur",
+      "kind": "replacement-candidate",
+      "source": "Original generated repaint based on wardrobe reference",
+      "notes": "Body-registered candidate; reconstructed embroidery and seam details may differ from original.",
+      "garment": "robe-black-fur.png",
+      "preview": "robe-black-fur-preview.png",
+      "sha256": "e73900ecccceb8950ed0e25b75b400d5b092fef637d7310087ac9f94c4a0885c",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        52,
+        341,
+        837,
+        1641
+      ]
+    },
+    {
+      "id": "robe-burgundy-gold",
+      "kind": "replacement-candidate",
+      "source": "Original generated repaint based on wardrobe reference",
+      "notes": "Body-registered candidate; reconstructed embroidery and seam details may differ from original.",
+      "garment": "robe-burgundy-gold.png",
+      "preview": "robe-burgundy-gold-preview.png",
+      "sha256": "ba0b77b88f1f087141860e73a48957724582d550b189606b5ec8e36431d541ab",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        50,
+        355,
+        840,
+        1626
+      ]
+    },
+    {
+      "id": "robe-forest-embroidered",
+      "kind": "replacement-candidate",
+      "source": "Original generated repaint based on wardrobe reference",
+      "notes": "Body-registered candidate; reconstructed embroidery and seam details may differ from original.",
+      "garment": "robe-forest-embroidered.png",
+      "preview": "robe-forest-embroidered-preview.png",
+      "sha256": "b09f9f3ac4fcc3bdd33a8930363b4d2a512f5b7f2cf7297da438402714156073",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        55,
+        345,
+        835,
+        1581
+      ]
+    },
+    {
+      "id": "robe-purple-embroidered",
+      "kind": "replacement-candidate",
+      "source": "Original generated repaint based on wardrobe reference",
+      "notes": "Body-registered candidate; reconstructed embroidery and seam details may differ from original.",
+      "garment": "robe-purple-embroidered.png",
+      "preview": "robe-purple-embroidered-preview.png",
+      "sha256": "19418ee68a7dc30c3c9af42e32cabb8148d274c0cd4e85e171523e966748a646",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        43,
+        345,
+        846,
+        1630
+      ]
+    },
+    {
+      "id": "cloak-purple-fur",
+      "kind": "replacement-candidate",
+      "source": "Original generated repaint based on wardrobe reference",
+      "notes": "Body-registered candidate; reconstructed embroidery and seam details may differ from original.",
+      "garment": "cloak-purple-fur.png",
+      "preview": "cloak-purple-fur-preview.png",
+      "sha256": "f01a1aa38d70ba6a98b75321c0cb9ea574e81d5d00fc0ce326873bcdc3faf6f1",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        71,
+        350,
+        819,
+        1480
+      ]
+    },
+    {
+      "id": "outerwear-wine-hooded-cloak",
+      "kind": "replacement-candidate",
+      "source": "Original generated repaint based on wardrobe reference",
+      "notes": "Body-registered candidate; reconstructed embroidery and seam details may differ from original.",
+      "garment": "outerwear-wine-hooded-cloak.png",
+      "preview": "outerwear-wine-hooded-cloak-preview.png",
+      "sha256": "6b7935d67ef790b26b07ebecaea42a26e5d555666530f54a1e4a21d2f5e2367d",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        83,
+        350,
+        804,
+        1492
+      ]
+    },
+    {
+      "id": "outerwear-forest-fur-collar-cape",
+      "kind": "replacement-candidate",
+      "source": "Original generated repaint based on wardrobe reference",
+      "notes": "Body-registered candidate; reconstructed embroidery and seam details may differ from original.",
+      "garment": "outerwear-forest-fur-collar-cape.png",
+      "preview": "outerwear-forest-fur-collar-cape-preview.png",
+      "sha256": "530ca09001ebff5c260fbda81f4feb1493e16c970f322e69c6834ce27a85cee1",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        103,
+        351,
+        785,
+        1441
+      ]
+    },
+    {
+      "id": "robe-midnight-blue-fur",
+      "kind": "new-colorway",
+      "source": "robe-black-fur",
+      "notes": "Separate optional wardrobe addition; not an existing catalog ID.",
+      "garment": "robe-midnight-blue-fur.png",
+      "preview": "robe-midnight-blue-fur-preview.png",
+      "sha256": "651297679b69e03f60fc9d2d429b7cfb6698225657fd8e4fe7d3017c7634317c",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        52,
+        341,
+        837,
+        1641
+      ]
+    },
+    {
+      "id": "robe-deep-wine-fur",
+      "kind": "new-colorway",
+      "source": "robe-black-fur",
+      "notes": "Separate optional wardrobe addition; not an existing catalog ID.",
+      "garment": "robe-deep-wine-fur.png",
+      "preview": "robe-deep-wine-fur-preview.png",
+      "sha256": "7d468407c84cfcad57f1be9ca94709f71f928595f9a847e1c07e1906795c596a",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        52,
+        341,
+        837,
+        1641
+      ]
+    },
+    {
+      "id": "robe-sapphire-celestial",
+      "kind": "new-colorway",
+      "source": "robe-burgundy-gold",
+      "notes": "Separate optional wardrobe addition; not an existing catalog ID.",
+      "garment": "robe-sapphire-celestial.png",
+      "preview": "robe-sapphire-celestial-preview.png",
+      "sha256": "0be3f667c770c6520b5ce23e603ac10ebc76d183eca19fd08e2a8555592ab339",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        50,
+        355,
+        840,
+        1626
+      ]
+    },
+    {
+      "id": "robe-emerald-celestial",
+      "kind": "new-colorway",
+      "source": "robe-burgundy-gold",
+      "notes": "Separate optional wardrobe addition; not an existing catalog ID.",
+      "garment": "robe-emerald-celestial.png",
+      "preview": "robe-emerald-celestial-preview.png",
+      "sha256": "9005f36ca7a4a5e2052e9386d00c99da1cbc0f798fd64e3a9201b7feb014e608",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        50,
+        355,
+        840,
+        1626
+      ]
+    },
+    {
+      "id": "robe-navy-botanical",
+      "kind": "new-colorway",
+      "source": "robe-forest-embroidered",
+      "notes": "Separate optional wardrobe addition; not an existing catalog ID.",
+      "garment": "robe-navy-botanical.png",
+      "preview": "robe-navy-botanical-preview.png",
+      "sha256": "14f872e00383aff22e94d752eb4dec7e7d2814e9f315d8fbf68333c0a98a7673",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        55,
+        345,
+        835,
+        1581
+      ]
+    },
+    {
+      "id": "robe-wine-gold-lapel",
+      "kind": "new-colorway",
+      "source": "robe-purple-embroidered",
+      "notes": "Separate optional wardrobe addition; not an existing catalog ID.",
+      "garment": "robe-wine-gold-lapel.png",
+      "preview": "robe-wine-gold-lapel-preview.png",
+      "sha256": "a2353bca7842ca71bb0705b106d3a4fec5edd42302e9a1ac3b35b2abacd5382b",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        43,
+        345,
+        846,
+        1630
+      ]
+    },
+    {
+      "id": "cloak-midnight-fur",
+      "kind": "new-colorway",
+      "source": "cloak-purple-fur",
+      "notes": "Separate optional wardrobe addition; not an existing catalog ID.",
+      "garment": "cloak-midnight-fur.png",
+      "preview": "cloak-midnight-fur-preview.png",
+      "sha256": "ca8c53d1cb1d21b71bd3176c8764387b065752d4741b3b7fdeeef397464c70b4",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        71,
+        350,
+        819,
+        1480
+      ]
+    },
+    {
+      "id": "outerwear-plum-fur-collar-cape",
+      "kind": "new-colorway",
+      "source": "outerwear-forest-fur-collar-cape",
+      "notes": "Separate optional wardrobe addition; not an existing catalog ID.",
+      "garment": "outerwear-plum-fur-collar-cape.png",
+      "preview": "outerwear-plum-fur-collar-cape-preview.png",
+      "sha256": "13673b3fc0c504cc16a80219294bc83583ebf070dfbcda168fe5d54848bcbd1c",
+      "canvas": [
+        887,
+        1774
+      ],
+      "alpha_bounds": [
+        103,
+        351,
+        785,
+        1441
+      ]
+    }
+  ]
+}
