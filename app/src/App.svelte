@@ -30,6 +30,8 @@
   import ExamDay from './ui/d669/ExamDay.svelte'
   import AtelierRoom from './ui/vault/AtelierRoom.svelte'
   import FocusTools from './ui/focus/FocusTools.svelte'
+  import D670Study from './ui/D670Study.svelte'
+  let studyCourse=$state<'D669'|'D670'>('D669')
   import D669Study from './ui/d669/D669Study.svelte'
   import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
   import type { Workspace } from './core/workspace'
@@ -209,7 +211,8 @@
           {#if workspace && studyStore}<AtelierRoom bind:this={activePanel} {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Enchanted Atelier…</p>{/if}
         {:else if studying}
           {#if workspace && studyStore}
-            <D669Study bind:this={activePanel} workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={commitWorkspace} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>
+            <label>Study course <select bind:value={studyCourse}><option value="D670">D670 — Elementary Literacy Methods</option><option value="D669">D669 — Early Literacy Methods (completed)</option></select></label>
+            {#if studyCourse==='D670'}<D670Study {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else}<D669Study bind:this={activePanel} workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={commitWorkspace} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>{/if}
           {:else if studyError}
             <section class="room-intro"><p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button></section>
           {:else}
