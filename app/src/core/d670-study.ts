@@ -1,6 +1,7 @@
 import {d670Topics} from './d670-content'
 import {d670} from './course-catalog'
-const bank=d670Topics.flatMap(t=>[...t.questions])
+type Question=(typeof d670Topics)[number]['questions'][number]
+const bank=d670Topics.flatMap<Question>(t=>[...t.questions])
 export type D670Attempt={question:string;chosen:string;correct:boolean;mode:'guided'|'independent';at:string}
 export type D670Study={attempts:D670Attempt[];rubric:Record<string,string>}
 export function newD670Study():D670Study{return {attempts:[],rubric:{}}}
@@ -13,7 +14,7 @@ export function d670Progress(study:D670Study){
  const latest=new Map(study.attempts.filter(a=>a.mode==='independent').map(a=>[a.question,a.chosen]))
  return d670Topics.map(t=>({id:t.id,total:t.questions.length,attempted:t.questions.filter(q=>latest.has(q.id)).length,correct:t.questions.filter(q=>latest.get(q.id)===q.answer).length}))
 }
-const criteria=new Set<string>([...d670.assessment.parts.flatMap(p=>[...p.criteria]),...d670.assessment.sharedCriteria])
+const criteria=new Set<string>([...d670.assessment.parts.flatMap<string>(p=>[...p.criteria]),...d670.assessment.sharedCriteria])
 export function saveD670RubricNote(study:D670Study,id:string,note:string):D670Study{
  if(!criteria.has(id))throw Error('Unknown rubric criterion')
  return {...study,rubric:{...study.rubric,[id]:note}}
