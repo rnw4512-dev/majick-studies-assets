@@ -20,3 +20,13 @@ export function saveD670RubricNote(study:D670Study,id:string,note:string):D670St
 }
 // Rubric notes are preparation evidence, not an official PA score.
 // Persistence and rewards must be wired through the existing workspace transaction layer.
+
+import type {JsonObject,WorkspaceState} from './workspace'
+const key='d670StudyV1'
+export function d670From(progress:JsonObject):D670Study{
+ const saved=progress[key] as unknown as D670Study|undefined
+ return saved??newD670Study()
+}
+export function updateD670(state:WorkspaceState,edit:(study:D670Study)=>D670Study){
+ state.progress[key]=edit(d670From(state.progress)) as unknown as JsonObject
+}
