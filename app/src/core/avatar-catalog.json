@@ -1176,17 +1176,17 @@
    {
     "id": "robe-black-fur",
     "name": "Black fur-collar robe",
-    "sha256": "f62079e7c94e5049e53e285c2644adb10fd596470cbc6e39e5cdb9322547d04f"
+    "sha256": "6c06d22ccd82910648456976a3cf25a80f427a29ba3bd5d3a7a8c4b5a8b5fd85"
    },
    {
     "id": "robe-burgundy-gold",
-    "name": "Violet crescent robe",
-    "sha256": "682940e39455f03a8ff49070c0c68e55af51a7b57b3f170d776c9c00105b5f18"
+    "name": "Burgundy gold robe",
+    "sha256": "0f6bae1f7375b0c3f542ad6b36818506cabb7f660367931240204261fabbe7f4"
    },
    {
     "id": "robe-forest-embroidered",
     "name": "Forest embroidered robe",
-    "sha256": "fa5d637580faf7007db0dce07fc80222aadf799e7c1d3acfbb7f3b0f521cd423"
+    "sha256": "6522805e207e8426b7e59809b44ca003635b572a097cf7c54a2a109a2b7ca725"
    },
    {
     "id": "robe-ivory-fur",
@@ -1201,12 +1201,12 @@
    {
     "id": "robe-purple-embroidered",
     "name": "Purple embroidered robe",
-    "sha256": "7aa002843c27912a21897b6170dfa21abd6922c78725c8da705aeb69961a7926"
+    "sha256": "3d5b2dff4d2257e14f3242dc925cbd78bdf75897eaf018d511711e89fedc615b"
    },
    {
     "id": "cloak-purple-fur",
     "name": "Purple fur cloak",
-    "sha256": "dde32f7b02872f945ba74c187dd665d837f33598c22bc87673b8a7d8cca19a56"
+    "sha256": "073202d74d1b6de88cf9310b5950ff05b63d520cd32b29c35fec7149bf915860"
    },
    {
     "id": "outerwear-plum-caped-long-coat",
@@ -1231,7 +1231,7 @@
    {
     "id": "outerwear-wine-hooded-cloak",
     "name": "Wine hooded cloak",
-    "sha256": "9c38951f82384b41907c90d35300bf567892baa8a295d0cd921b13ec805c4981"
+    "sha256": "f1c1f2351c7df7fc69ba16a35cd0e9c80bb4e624ba3b82e4a6883750115af819"
    },
    {
     "id": "outerwear-cream-cable-cardigan",
@@ -1246,12 +1246,52 @@
    {
     "id": "outerwear-forest-fur-collar-cape",
     "name": "Forest fur-collar cape",
-    "sha256": "72ef456c2c7bd78d9a8a68d7ca7020354d77a699839ec25c6839396853d1e7bf"
+    "sha256": "0de1879ca9f66c9f3f485b141f6a3ef3b0361fd3dd3cbf82e73fbad91140e812"
    },
    {
     "id": "outerwear-plum-celestial-cloak",
     "name": "Plum celestial cloak",
     "sha256": "06566906f5510f48d577d7acb500086b6857ebf6acdfab61ba118f321abf0bcf"
+   },
+   {
+    "id": "robe-midnight-blue-fur",
+    "name": "Midnight blue fur robe",
+    "sha256": "8d084be1c43294bded3286d1471c553b7e5fdeb6ffaf39a0652485f20e5e67d1"
+   },
+   {
+    "id": "robe-deep-wine-fur",
+    "name": "Deep wine fur robe",
+    "sha256": "b4719db89e0bda87f20d3720952a800b9e8cb5a70d01f3d6609da6b838eb0536"
+   },
+   {
+    "id": "robe-sapphire-celestial",
+    "name": "Sapphire celestial robe",
+    "sha256": "c9d8b456474080d11627cf1159d0c60185e8e922f759b9c806d7eac51acf6a20"
+   },
+   {
+    "id": "robe-emerald-celestial",
+    "name": "Emerald celestial robe",
+    "sha256": "676ef40c61d92d65562933a86b880ebbdc0357f61b241c8d4cd10fa45dc774b3"
+   },
+   {
+    "id": "robe-navy-botanical",
+    "name": "Navy botanical robe",
+    "sha256": "6277909ed0ddba745c13d1031110cea21e631f2e21c3f7cd8338994e1487ae9c"
+   },
+   {
+    "id": "robe-wine-gold-lapel",
+    "name": "Wine gold-lapel robe",
+    "sha256": "222e222fbb2fb51625c59a07d3e7a610b12fe202f2a36eb4133e4ceb57518a04"
+   },
+   {
+    "id": "cloak-midnight-fur",
+    "name": "Midnight fur cloak",
+    "sha256": "8f50ed3542b4b73cb1bc427c7812aebde397f322cbfaf043215254a4e047a7a4"
+   },
+   {
+    "id": "outerwear-plum-fur-collar-cape",
+    "name": "Plum fur-collar cape",
+    "sha256": "6f343aae8dbbd93a330c1eac53088380d80aa113ef445c8a2f6e8a3331ea42df"
    }
   ],
   "eyes": [

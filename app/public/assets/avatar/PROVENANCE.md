@@ -139,6 +139,27 @@ in every top, dress and coat by blending the rows either side; tops and dresses 
 over any bare arm above the wrist, like the robes; the under-coat masks keep only her neck above a coat collar. The
 braided crown is scaled 1.1× about her head and raised 16 px so its face opening frames her face.
 
+### Worn Registered Batch04 (Dec 15, ChatGPT, painted on her body)
+
+Original art made by ChatGPT image generation at the owner's request, painted as worn on the avatar's own 887 × 1774 standing body (the ZIP 04 master, SHA256 640588c0…, same bytes). Seven existing coats repainted, replacing the earlier art for the same IDs (robe-black-fur, robe-burgundy-gold, robe-forest-embroidered, robe-purple-embroidered, cloak-purple-fur, outerwear-wine-hooded-cloak, outerwear-forest-fur-collar-cape), and eight new coats added with the owner's approval (robe-midnight-blue-fur, robe-deep-wine-fur, robe-sapphire-celestial, robe-emerald-celestial, robe-navy-botanical, robe-wine-gold-lapel, cloak-midnight-fur, outerwear-plum-fur-collar-cape). No photos of real people, no brands. Untouched garment files and ChatGPT's previews in `asset-sources/approved/chatgpt-dec15/worn-registered-batch04/`:
+- `cloak-midnight-fur.png`, SHA256 ca8c53d1cb1d21b71bd3176c8764387b065752d4741b3b7fdeeef397464c70b4
+- `cloak-purple-fur.png`, SHA256 f01a1aa38d70ba6a98b75321c0cb9ea574e81d5d00fc0ce326873bcdc3faf6f1
+- `outerwear-forest-fur-collar-cape.png`, SHA256 530ca09001ebff5c260fbda81f4feb1493e16c970f322e69c6834ce27a85cee1
+- `outerwear-plum-fur-collar-cape.png`, SHA256 13673b3fc0c504cc16a80219294bc83583ebf070dfbcda168fe5d54848bcbd1c
+- `outerwear-wine-hooded-cloak.png`, SHA256 6b7935d67ef790b26b07ebecaea42a26e5d555666530f54a1e4a21d2f5e2367d
+- `robe-black-fur.png`, SHA256 e73900ecccceb8950ed0e25b75b400d5b092fef637d7310087ac9f94c4a0885c
+- `robe-burgundy-gold.png`, SHA256 ba0b77b88f1f087141860e73a48957724582d550b189606b5ec8e36431d541ab
+- `robe-deep-wine-fur.png`, SHA256 7d468407c84cfcad57f1be9ca94709f71f928595f9a847e1c07e1906795c596a
+- `robe-emerald-celestial.png`, SHA256 9005f36ca7a4a5e2052e9386d00c99da1cbc0f798fd64e3a9201b7feb014e608
+- `robe-forest-embroidered.png`, SHA256 b09f9f3ac4fcc3bdd33a8930363b4d2a512f5b7f2cf7297da438402714156073
+- `robe-midnight-blue-fur.png`, SHA256 651297679b69e03f60fc9d2d429b7cfb6698225657fd8e4fe7d3017c7634317c
+- `robe-navy-botanical.png`, SHA256 14f872e00383aff22e94d752eb4dec7e7d2814e9f315d8fbf68333c0a98a7673
+- `robe-purple-embroidered.png`, SHA256 19418ee68a7dc30c3c9af42e32cabb8148d274c0cd4e85e171523e966748a646
+- `robe-sapphire-celestial.png`, SHA256 0be3f667c770c6520b5ce23e603ac10ebc76d183eca19fd08e2a8555592ab339
+- `robe-wine-gold-lapel.png`, SHA256 a2353bca7842ca71bb0705b106d3a4fec5edd42302e9a1ac3b35b2abacd5382b
+
+Fitted by Claude with `coatfit.py` (via `install.py`): mapped with `fit887.py` and cleaned; her neck in front of the back of each collar or hood; light edge fringe removed and `-under` mask built (`batch03.py`). The earlier versions stay in git history.
+
 ### Worn Registered Batch01 (Dec 13, ChatGPT, painted on her body)
 
 Original art made by ChatGPT image generation at the owner's request: six existing items repainted as worn on the avatar's own 887 × 1774 standing body, replacing the earlier art for the same IDs (robe-ivory-fur, also replacing the batch 03 version from the same day; outerwear-brown-collared-jacket; outerwear-forest-hooded-cloak; vest-forest-embroidered; vest-navy-double-breasted; top-wine-collared-shirt). No photos of real people, no brands. Untouched garment files and ChatGPT's previews in `asset-sources/approved/chatgpt-dec13/worn-registered-batch01/`:
