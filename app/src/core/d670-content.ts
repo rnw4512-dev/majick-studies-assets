@@ -47,5 +47,120 @@ export const d670Topics = [
 {id:'d670-p3',prompt:'A teacher previews chapter headings and asks students to predict the topic. When should this occur?',options:['After final assessment','During revision','Before reading','Only after independent reading'],answer:'Before reading',why:'Previewing and predicting prepare students for purposeful engagement.'},
 {id:'d670-p4',prompt:'Which statement describes an author’s purpose rather than an instructional reading goal?',options:['Identify two supporting details','Compare characters using evidence','Summarize the central idea','Persuade readers to support accessibility'],answer:'Persuade readers to support accessibility',why:'Persuasion describes why an author communicates a message.'}
 ]}
+,{
+  "id": "d670-1-6",
+  "title": "Text Structures and Language Frameworks",
+  "notes": [
+    "Description organizes characteristics and details; cause and effect connects reasons and outcomes; compare and contrast organizes similarities and differences; sequence orders events or steps; problem and solution connects challenges with responses.",
+    "Teach signal words alongside the actual relationships between ideas. Use detail maps, cause-effect maps, Venn diagrams, timelines and problem-solution organizers.",
+    "Language structure includes grammar, syntax and semantics. Explicitly unpack challenging sentences and connect reading to writing.",
+    "Scarborough’s Reading Rope: language comprehension includes background knowledge, vocabulary, language structures, verbal reasoning and literacy knowledge. Word recognition includes phonological awareness, decoding and sight recognition. Both coordinate in skilled reading."
+  ],
+  "terms": {
+    "textStructures": "Organizational patterns of information in a text",
+    "languageStructure": "Rules and patterns for combining words into meaningful language",
+    "grammar": "Rules and conventions governing language use",
+    "syntax": "Arrangement of words into phrases, clauses and sentences",
+    "semantics": "Meaning in language"
+  },
+  "questions": [
+    {
+      "id": "d670-ts1",
+      "prompt": "A passage explains how reduced rainfall leads to lower crop yields. Which organizer best represents its central relationship?",
+      "options": [
+        "Timeline",
+        "Cause-effect map",
+        "Venn diagram",
+        "Description web"
+      ],
+      "answer": "Cause-effect map",
+      "why": "The passage connects a condition to its consequence."
+    },
+    {
+      "id": "d670-ts2",
+      "prompt": "Students compare the adaptations of desert and rainforest animals. Which organizer fits?",
+      "options": [
+        "Sequence chart",
+        "Cause-effect chain",
+        "Venn diagram",
+        "Problem-solution chart"
+      ],
+      "answer": "Venn diagram",
+      "why": "A Venn diagram organizes shared and distinct characteristics."
+    },
+    {
+      "id": "d670-ts3",
+      "prompt": "A passage presents water shortages and evaluates conservation methods. Which structure dominates?",
+      "options": [
+        "Problem and solution",
+        "Description",
+        "Chronology",
+        "Compare and contrast"
+      ],
+      "answer": "Problem and solution",
+      "why": "The text presents a challenge and possible responses."
+    },
+    {
+      "id": "d670-ts4",
+      "prompt": "A text lists the physical characteristics of a rainforest canopy. Which structure is emphasized?",
+      "options": [
+        "Sequence",
+        "Cause and effect",
+        "Problem and solution",
+        "Description"
+      ],
+      "answer": "Description",
+      "why": "Characteristics and details describe the topic."
+    },
+    {
+      "id": "d670-ts5",
+      "prompt": "Students arrange the stages of a seed’s growth in order. Which structure are they practicing?",
+      "options": [
+        "Compare and contrast",
+        "Chronology or sequence",
+        "Description",
+        "Problem and solution"
+      ],
+      "answer": "Chronology or sequence",
+      "why": "Sequence organizes stages in order."
+    },
+    {
+      "id": "d670-ts6",
+      "prompt": "A learner reads each word accurately but misunderstands who performed an action in a complex sentence. What should the teacher examine?",
+      "options": [
+        "Phoneme segmentation",
+        "Letter-sound correspondence",
+        "Syntax",
+        "Sight recognition"
+      ],
+      "answer": "Syntax",
+      "why": "Syntax helps readers interpret relationships among sentence elements."
+    },
+    {
+      "id": "d670-ts7",
+      "prompt": "Which component belongs to language comprehension in Scarborough’s Reading Rope?",
+      "options": [
+        "Language structures",
+        "Decoding",
+        "Sight recognition",
+        "Phonological awareness"
+      ],
+      "answer": "Language structures",
+      "why": "Language structures support comprehension; the other components belong to word recognition."
+    },
+    {
+      "id": "d670-ts8",
+      "prompt": "Which instructional activity connects text structure to writing?",
+      "options": [
+        "Copy a list of transition words",
+        "Read a passage aloud repeatedly",
+        "Sort words by spelling pattern",
+        "Analyze a cause-effect passage and write a paragraph explaining a new causal relationship"
+      ],
+      "answer": "Analyze a cause-effect passage and write a paragraph explaining a new causal relationship",
+      "why": "Students transfer an organizational pattern from reading to written expression."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original, not official assessment questions.
