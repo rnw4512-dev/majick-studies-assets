@@ -821,19 +821,28 @@
    "Listening comprehension": "Syllable division"
   },
   "d669-s2-l3-10-memory": {
-   "To remove the need for revision": "To remove the need for later revision of drafts",
-   "To avoid teaching syntax": "To avoid having to teach sentence syntax",
-   "To replace planning": "To replace the planning stage of writing"
+   "To remove the need for revision": "To make finished writing neater for readers",
+   "To avoid teaching syntax": "To meet grade-level spelling benchmarks",
+   "To replace planning": "To let students write faster than they speak",
+   "To remove the need for later revision of drafts": "To make finished writing neater for readers",
+   "To avoid having to teach sentence syntax": "To meet grade-level spelling benchmarks",
+   "To replace the planning stage of writing": "To let students write faster than they speak"
   },
   "d669-fluency-automaticity": {
-   "It eliminates the need for vocabulary": "It eliminates the need to build vocabulary knowledge",
-   "It makes maximum speed the goal": "It makes maximum reading speed the main goal of reading instruction",
-   "It replaces accurate reading": "It replaces the need for accurate word reading"
+   "It eliminates the need for vocabulary": "It increases reading speed, which is the main goal of fluency",
+   "It makes maximum speed the goal": "It lets readers skip decoding and rely on context for words",
+   "It replaces accurate reading": "It builds vocabulary as readers meet more words each minute",
+   "It eliminates the need to build vocabulary knowledge": "It increases reading speed, which is the main goal of fluency",
+   "It makes maximum reading speed the main goal of reading instruction": "It lets readers skip decoding and rely on context for words",
+   "It replaces the need for accurate word reading": "It builds vocabulary as readers meet more words each minute"
   },
   "d669-fluency-mechanics": {
-   "Spelling, handwriting and writing fluency": "Spelling, handwriting and written composition fluency",
-   "Rate alone": "Reading rate alone, measured in words correct per minute",
-   "Vocabulary, spelling and handwriting": "Vocabulary, spelling and handwriting automaticity"
+   "Spelling, handwriting and writing fluency": "Accuracy, automaticity and prosody of oral reading",
+   "Rate alone": "Phonemic awareness, phonics and vocabulary fluency",
+   "Vocabulary, spelling and handwriting": "Letter naming, sight-word and reading-rate fluency",
+   "Spelling, handwriting and written composition fluency": "Accuracy, automaticity and prosody of oral reading",
+   "Reading rate alone, measured in words correct per minute": "Phonemic awareness, phonics and vocabulary fluency",
+   "Vocabulary, spelling and handwriting automaticity": "Letter naming, sight-word and reading-rate fluency"
   },
   "d669-s1-l2-diagnostic": {
    "Repeat every phonics skill for the whole class": "Reteach blending, since it underlies all decoding skills",
@@ -917,35 +926,51 @@
    "Avoid modeling sounds if students can touch letters": "Avoid modeling sounds aloud when students can touch and trace the letters instead"
   },
   "d669-s2-l1-processor-print": {
-   "Only background knowledge about ships": "Only background knowledge about ships and other words beginning with sh",
-   "Only sentence context while hiding the letters": "Only sentence context, while hiding the letters so the student must guess"
+   "Only background knowledge about ships": "Background knowledge about ships, to build the meaning of sh words",
+   "Only sentence context while hiding the letters": "Phonological awareness of /sh/ alone, practiced orally with no print",
+   "Only background knowledge about ships and other words beginning with sh": "Background knowledge about ships, to build the meaning of sh words",
+   "Only sentence context, while hiding the letters so the student must guess": "Phonological awareness of /sh/ alone, practiced orally with no print"
   },
   "d669-s2-l1-simple-view": {
-   "Language comprehension must be zero": "Language comprehension must be zero for this student"
+   "Language comprehension must be zero": "Language comprehension is the component limiting reading",
+   "Language comprehension must be zero for this student": "Language comprehension is the component limiting reading",
+   "Memorizing the passage will repair both components": "Both components are weak and need equal attention now"
   },
   "d669-s2-l1-context": {
-   "Change the printed word to race": "Change the printed word to race so the sentence's meaning is clearer",
-   "Reteach the letter r": "Reteach the letter r and have her reread run several times"
+   "Change the printed word to race": "Have her reread the sentence aloud more slowly and accurately",
+   "Reteach the letter r": "Look up run in a dictionary and use the first definition listed",
+   "Change the printed word to race so the sentence's meaning is clearer": "Have her reread the sentence aloud more slowly and accurately",
+   "Reteach the letter r and have her reread run several times": "Look up run in a dictionary and use the first definition listed"
   },
   "d669-s2-l1-phonemic-vs-phonics": {
-   "Practice identifying any sound in speech": "Practice identifying any sound she hears in spoken words",
-   "Use a picture to guess the word": "Use a picture of a ship beside the printed word so she can guess it"
+   "Practice identifying any sound in speech": "Practice isolating /sh/ in spoken words such as ship and shop",
+   "Use a picture to guess the word": "Practice writing high-frequency words such as she from memory",
+   "Practice identifying any sound she hears in spoken words": "Practice isolating /sh/ in spoken words such as ship and shop",
+   "Use a picture of a ship beside the printed word so she can guess it": "Practice writing high-frequency words such as she from memory"
   },
   "d669-s2-l1-blending": {
-   "Only repeat the word meaning": "Repeat the meaning of map until he remembers the word",
-   "Skip letter–sound practice and use sentence clues": "Skip letter–sound practice and use sentence clues instead"
+   "Only repeat the word meaning": "More segmenting practice, saying each sound separately",
+   "Skip letter–sound practice and use sentence clues": "Memorizing map as a sight word with repeated flashcards",
+   "Repeat the meaning of map until he remembers the word": "More segmenting practice, saying each sound separately",
+   "Skip letter–sound practice and use sentence clues instead": "Memorizing map as a sight word with repeated flashcards"
   },
   "d669-s2-l1-fluency": {
-   "Guessing from illustrations as a speed strategy": "Guessing words from the illustrations as a strategy for reading faster",
-   "Skipping words to increase speed": "Skipping difficult words so the passage can be read at a faster speed"
+   "Guessing from illustrations as a speed strategy": "Timed one-minute readings that push for a faster rate every day",
+   "Skipping words to increase speed": "Reteaching the passage's phonics patterns one word at a time",
+   "Guessing words from the illustrations as a strategy for reading faster": "Timed one-minute readings that push for a faster rate every day",
+   "Skipping difficult words so the passage can be read at a faster speed": "Reteaching the passage's phonics patterns one word at a time"
   },
   "d669-s2-l1-evidence": {
-   "The science of reading is a purchasable script": "The science of reading is a purchasable script that works for all learners in every school",
-   "Phonics is the only skill the research addresses": "Phonics is the only skill that the reading research actually addresses"
+   "The science of reading is a purchasable script": "Choose it, since any program labeled science of reading is evidence-based",
+   "Phonics is the only skill the research addresses": "Reject it, since reading research supports phonics drills but not programs",
+   "The science of reading is a purchasable script that works for all learners in every school": "Choose it, since any program labeled science of reading is evidence-based",
+   "Phonics is the only skill that the reading research actually addresses": "Reject it, since reading research supports phonics drills but not programs"
   },
   "d669-s2-l1-transfer": {
-   "Orthographic and phonological only": "Orthographic and phonological only, by rereading the word",
-   "Context alone to guess a different printed word": "Context alone, so the student guesses a different printed word"
+   "Orthographic and phonological only": "Orthographic and phonological, by reteaching how to decode bank",
+   "Context alone to guess a different printed word": "Orthographic and meaning, by spelling bank and defining it",
+   "Orthographic and phonological only, by rereading the word": "Orthographic and phonological, by reteaching how to decode bank",
+   "Context alone, so the student guesses a different printed word": "Orthographic and meaning, by spelling bank and defining it"
   },
   "d669-s2-l1-review-4": {
    "Parietal Lobe": "Parietal Lobe, where sensory information is integrated",
@@ -957,28 +982,41 @@
    "Understanding the meaning of words": "Understanding the meaning of words in context"
   },
   "d669-s2-l2-guided-vocabulary": {
-   "Improving handwriting skills": "Improving handwriting and spelling skills",
-   "Memorizing lists of words": "Memorizing lists of words and definitions"
+   "Improving handwriting skills": "Raising scores on weekly spelling tests",
+   "Memorizing lists of words": "Memorizing lists of words and definitions",
+   "Learning about different types of literature": "Building decoding accuracy and speed",
+   "Improving handwriting and spelling skills": "Raising scores on weekly spelling tests"
   },
   "d669-s2-l2-rope-components": {
    "Word recognition only": "Word recognition, especially decoding accuracy and sight recognition",
-   "Letter naming only": "Letter naming and alphabet knowledge only",
-   "Sight recognition only": "Sight recognition of high-frequency words only"
+   "Letter naming only": "Language structures, especially sentence syntax and grammar",
+   "Sight recognition only": "Fluency, especially reading with expression and appropriate pace",
+   "Letter naming and alphabet knowledge only": "Language structures, especially sentence syntax and grammar",
+   "Sight recognition of high-frequency words only": "Fluency, especially reading with expression and appropriate pace"
   },
   "d669-s2-l2-possum-morphology": {
-   "Memorize a picture of the word without discussing spelling": "Have the learner memorize a picture of the word without discussing its spelling",
-   "Treat the suffix as a new sentence meaning": "Treat the suffix -ing as changing the meaning of the whole sentence",
-   "Replace stop with a guessed word": "Replace stop with a guessed word that is easier to spell"
+   "Memorize a picture of the word without discussing spelling": "Explain that the base word stop stays the same whenever a suffix is added",
+   "Treat the suffix as a new sentence meaning": "Have the learner sound out stoping to hear that its vowel sound is long",
+   "Replace stop with a guessed word": "Teach that adding -ing turns stop from a verb into a noun in every sentence",
+   "Have the learner memorize a picture of the word without discussing its spelling": "Explain that the base word stop stays the same whenever a suffix is added",
+   "Treat the suffix -ing as changing the meaning of the whole sentence": "Have the learner sound out stoping to hear that its vowel sound is long",
+   "Replace stop with a guessed word that is easier to spell": "Teach that adding -ing turns stop from a verb into a noun in every sentence"
   },
   "d669-s2-l2-oral-receptive": {
-   "The word has no meaning for the student": "The word has no meaning for the student, since the student never says it",
-   "The student cannot decode any words": "The student cannot decode any words in the read-aloud text",
-   "Speaking always precedes understanding": "Speaking a new word always comes before understanding it"
+   "The word has no meaning for the student": "Expressive vocabulary is strong; receptive understanding needs work",
+   "The student cannot decode any words": "The word is fully learned, since understanding is the final step",
+   "Speaking always precedes understanding": "Decoding is the gap, so the word should be practiced in print",
+   "The word has no meaning for the student, since the student never says it": "Expressive vocabulary is strong; receptive understanding needs work",
+   "The student cannot decode any words in the read-aloud text": "The word is fully learned, since understanding is the final step",
+   "Speaking a new word always comes before understanding it": "Decoding is the gap, so the word should be practiced in print"
   },
   "d669-s2-l2-vocab-quality": {
-   "Time repeated decoding only": "Time repeated decoding of the word until it is read automatically",
-   "Ignore meaning until all words are memorized": "Ignore meaning for now until the student has memorized every new word in the unit",
-   "Skip the printed word and guess from the picture": "Skip the printed word and have the student guess from the picture"
+   "Time repeated decoding only": "Practice reading ecosystem in timed drills until it is read automatically",
+   "Ignore meaning until all words are memorized": "Give the glossary definition of ecosystem and have the student copy it",
+   "Skip the printed word and guess from the picture": "Teach the word's syllables and spelling pattern before discussing meaning",
+   "Time repeated decoding of the word until it is read automatically": "Practice reading ecosystem in timed drills until it is read automatically",
+   "Ignore meaning for now until the student has memorized every new word in the unit": "Give the glossary definition of ecosystem and have the student copy it",
+   "Skip the printed word and have the student guess from the picture": "Teach the word's syllables and spelling pattern before discussing meaning"
   },
   "d669-s2-l2-rope-model": {
    "Phonics alone guarantees comprehension": "Phonics alone guarantees comprehension once decoding becomes automatic",
@@ -1015,9 +1053,12 @@
   },
   "d669-s4-l1-1-teach": {
    "Compare two passages on the same topic and justify each purpose using textual clues": "Compare two passages on one topic and justify each purpose with textual clues",
-   "Count words in each passage": "Count the words in each passage and decide which of the two passages is longer",
-   "Identify every adjective in both passages": "Identify every adjective in both passages and list them alphabetically",
-   "Read both passages at the same speed": "Read both passages aloud at the same speed and time each reading carefully"
+   "Count words in each passage": "Label each passage as fiction or nonfiction and give one reason for the label",
+   "Identify every adjective in both passages": "Identify the main idea of each passage and list three supporting details",
+   "Read both passages at the same speed": "Sort several passages by text type using a chart of each type's features",
+   "Count the words in each passage and decide which of the two passages is longer": "Label each passage as fiction or nonfiction and give one reason for the label",
+   "Identify every adjective in both passages and list them alphabetically": "Identify the main idea of each passage and list three supporting details",
+   "Read both passages aloud at the same speed and time each reading carefully": "Sort several passages by text type using a chart of each type's features"
   },
   "d669-s4-l1-1-opinion": {
    "Add a fictional character": "Add a fictional character who wants a class pet",
@@ -1025,25 +1066,37 @@
    "Use more sensory adjectives only": "Use more sensory adjectives to describe the pet"
   },
   "d669-s4-l1-2-conflict-resolution": {
-   "Classroom and afternoon": "The classroom setting and the afternoon timing",
-   "Leo and the pet": "Leo as the main character and the pet as a friend",
-   "Beginning and middle": "The beginning of the story and the middle of the story"
+   "Classroom and afternoon": "Leo's worry and his relief once the pet is safe",
+   "Leo and the pet": "Losing the pet and telling the teacher about it",
+   "Beginning and middle": "Searching for the pet and finding the footprints",
+   "The classroom setting and the afternoon timing": "Leo's worry and his relief once the pet is safe",
+   "Leo as the main character and the pet as a friend": "Losing the pet and telling the teacher about it",
+   "The beginning of the story and the middle of the story": "Searching for the pet and finding the footprints"
   },
   "d669-s4-l1-2-organizer": {
-   "A list of unrelated vocabulary words": "A list of vocabulary words from the story with their definitions",
-   "A chart of letter-sound correspondences": "A chart of all the letter-sound correspondences that appear in the story",
-   "A tally of punctuation marks": "A tally of the punctuation marks the author used on each page"
+   "A list of unrelated vocabulary words": "A timeline of every event in the story, listed in the order they occur",
+   "A chart of letter-sound correspondences": "A character web describing the main character's traits with evidence",
+   "A tally of punctuation marks": "A Venn diagram comparing the story's two main characters side by side",
+   "A list of vocabulary words from the story with their definitions": "A timeline of every event in the story, listed in the order they occur",
+   "A chart of all the letter-sound correspondences that appear in the story": "A character web describing the main character's traits with evidence",
+   "A tally of the punctuation marks the author used on each page": "A Venn diagram comparing the story's two main characters side by side"
   },
   "d669-s4-l1-2-inference": {
-   "How many words appear in the sentence?": "How many words appear in the sentence that describes the character sharing her lunch?",
-   "Which word starts with a consonant?": "Which words in that sentence begin with a consonant, and which with a vowel?",
-   "What is the title?": "What is the title of the story, and what does the cover illustration show?",
-   "What does her action suggest about her character, and what evidence supports that idea?": "What does her action suggest about her character, and what evidence supports that?"
+   "How many words appear in the sentence?": "What did the character share, and who did she share her lunch with?",
+   "Which word starts with a consonant?": "What would you have done if you were in the same situation as her?",
+   "What is the title?": "How did the character feel when she gave away part of her lunch?",
+   "What does her action suggest about her character, and what evidence supports that idea?": "What does her action suggest about her character, and what evidence supports that?",
+   "How many words appear in the sentence that describes the character sharing her lunch?": "What did the character share, and who did she share her lunch with?",
+   "Which words in that sentence begin with a consonant, and which with a vowel?": "What would you have done if you were in the same situation as her?",
+   "What is the title of the story, and what does the cover illustration show?": "How did the character feel when she gave away part of her lunch?"
   },
   "d669-s4-l1-2-theme": {
-   "The story happens on Tuesday.": "The story happens on a Tuesday after school.",
-   "The character practices three times.": "The character practices three times before succeeding.",
-   "The narrator uses third person.": "The narrator tells the story in the third person."
+   "The story happens on Tuesday.": "A girl practices hard and wins after failing twice.",
+   "The character practices three times.": "Winning is the most important thing in any contest.",
+   "The narrator uses third person.": "The character is persistent and very hardworking.",
+   "The story happens on a Tuesday after school.": "A girl practices hard and wins after failing twice.",
+   "The character practices three times before succeeding.": "Winning is the most important thing in any contest.",
+   "The narrator tells the story in the third person.": "The character is persistent and very hardworking."
   },
   "d669-s4-l1-2-pov-instruction": {
    "Count paragraphs in a story.": "Count the paragraphs in a story and note which narrator speaks in each one.",
@@ -1134,10 +1187,13 @@
    "Nonfiction must use an index": "Nonfiction must use an index and headings instead"
   },
   "d669-s4-competency-20261126-assessment": {
-   "List the titles of three books": "List the titles, authors and genres of three books from the class library",
-   "Identify the longest passage": "Identify which of three passages is longest and count the sentences in each",
-   "Read three passages aloud at the same rate": "Read three passages aloud at the same rate and record the time taken to finish each",
-   "Identify features in fiction, nonfiction and poetry and explain how they support each text’s purpose": "Explain how features of fiction, nonfiction and poetry support each text's purpose"
+   "List the titles of three books": "Sort several passages into fiction, nonfiction and poetry using a checklist",
+   "Identify the longest passage": "Define the terms fiction, nonfiction and poetry and give one example of each",
+   "Read three passages aloud at the same rate": "List the features found in each genre on a chart without referring to texts",
+   "Identify features in fiction, nonfiction and poetry and explain how they support each text’s purpose": "Explain how features of fiction, nonfiction and poetry support each text's purpose",
+   "List the titles, authors and genres of three books from the class library": "Sort several passages into fiction, nonfiction and poetry using a checklist",
+   "Identify which of three passages is longest and count the sentences in each": "Define the terms fiction, nonfiction and poetry and give one example of each",
+   "Read three passages aloud at the same rate and record the time taken to finish each": "List the features found in each genre on a chart without referring to texts"
   },
   "d669-s4-competency-20261126-writing-audience": {
    "A chronological biography with no invitation": "A chronological biography of the school's founder with no invitation",
@@ -1207,6 +1263,21 @@
    "By discouraging reading activities altogether.": "By shaping students' reading level more than instruction does.",
    "By promoting a monocultural perspective in reading materials.": "By requiring texts written only about students' own cultures.",
    "By enforcing strict reading routines.": "By replacing the need for explicit vocabulary instruction."
+  },
+  "d669-s2-l2-rope-decoding": {
+   "Only evaluative comprehension": "Language comprehension, including vocabulary",
+   "Only verbal reasoning": "Background knowledge about the topic",
+   "Only background knowledge": "Verbal reasoning and inference skills"
+  },
+  "d669-s4-l1-2-setting-mood": {
+   "Plot and spelling": "Plot and conflict",
+   "Narration and decoding": "Theme and message",
+   "Solution and punctuation": "Character and tone"
+  },
+  "d669-s4-l1-3-narrative-guided": {
+   "It relies exclusively on images.": "It turns factual topics into fiction so they are easier to read.",
+   "It removes the need for critical thinking.": "It replaces text features with pictures that tell the story.",
+   "It presents purely fictional events.": "It teaches story elements, which are its main purpose for readers."
   }
  }
 }
