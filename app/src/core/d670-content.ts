@@ -1086,5 +1086,182 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l2-5",
+  "title": "2.5 Reading Comprehension: Summarizing",
+  "notes": [
+    "After-reading strategies reflect on, consolidate and extend understanding through discussion, summaries, visual representations and connections.",
+    "Summarizing condenses main ideas and key details in one's own words, supporting retention, recall and deeper comprehension.",
+    "Somebody, Wanted, But, So, Then identifies character, goal, obstacle, resolution and resulting consequence.",
+    "Sum It Up condenses main ideas and key details; Artistic Summary represents meaning through artwork and captions; Story Wheel organizes characters, setting, problem, events and resolution in a circular diagram.",
+    "Figure 1.13 calls the structured paragraph strategy The Framed Photograph; guided practice calls it Framed Paragraph. Preserve both course labels.",
+    "Explicit vocabulary instruction supports accurate, cohesive and concise summaries. Integrate oral discussion and written responses.",
+    "Video resource: Sequencing, summarizing and comprehending through group activities (Ms. Tocci and Ms. Edwards), https://lrps.wgu.edu/provision/543699865; video not reviewed."
+  ],
+  "terms": {
+    "summarize": "Condense main ideas and key points into a brief overview without unnecessary elaboration",
+    "SWBST": "Somebody, Wanted, But, So, Then: character, goal, obstacle, resolution and consequence",
+    "sumItUp": "Restate essential ideas and details concisely in one's own words",
+    "artisticSummary": "Represent main ideas through art and visual representations",
+    "storyWheel": "Circular organizer of narrative elements",
+    "framedParagraph": "Structured writing framework for summarizing; called The Framed Photograph in Figure 1.13"
+  },
+  "questions": [
+    {
+      "id": "d670-sum1",
+      "prompt": "A student identifies the protagonist, goal, obstacle, resolution and consequence. Which strategy is used?",
+      "options": [
+        "Story Wheel",
+        "Somebody, Wanted, But, So, Then",
+        "Context clues",
+        "DRTA"
+      ],
+      "answer": "Somebody, Wanted, But, So, Then",
+      "why": "SWBST organizes the essential narrative arc."
+    },
+    {
+      "id": "d670-sum2",
+      "prompt": "Which activity best demonstrates Sum It Up?",
+      "options": [
+        "Copy every sentence",
+        "Draw unrelated pictures",
+        "Condense essential ideas in one's own words",
+        "List every minor detail"
+      ],
+      "answer": "Condense essential ideas in one's own words",
+      "why": "Summarizing prioritizes essential information."
+    },
+    {
+      "id": "d670-sum3",
+      "prompt": "A student creates a collage representing a passage's central idea and adds an explanatory caption. Which strategy is this?",
+      "options": [
+        "Artistic Summary",
+        "Framed Paragraph",
+        "Prediction",
+        "Rereading"
+      ],
+      "answer": "Artistic Summary",
+      "why": "Artistic Summary communicates meaning through visual representation."
+    },
+    {
+      "id": "d670-sum4",
+      "prompt": "Which strategy organizes story elements in a circular diagram?",
+      "options": [
+        "Sum It Up",
+        "DRTA",
+        "Framed Paragraph",
+        "Story Wheel"
+      ],
+      "answer": "Story Wheel",
+      "why": "The wheel visually organizes narrative structure."
+    },
+    {
+      "id": "d670-sum5",
+      "prompt": "A student understands a science passage but struggles to express its main ideas accurately. What support is most relevant?",
+      "options": [
+        "Remove all writing",
+        "Teach relevant vocabulary and model concise summary writing",
+        "Require copying the whole passage",
+        "Focus only on reading rate"
+      ],
+      "answer": "Teach relevant vocabulary and model concise summary writing",
+      "why": "Vocabulary and writing scaffolds support accurate expression."
+    },
+    {
+      "id": "d670-sum6",
+      "prompt": "Which task most directly extends understanding after reading?",
+      "options": [
+        "Preview the title before reading",
+        "Guess the next event before reading",
+        "Synthesize key ideas and explain a connection using evidence",
+        "Identify letters"
+      ],
+      "answer": "Synthesize key ideas and explain a connection using evidence",
+      "why": "After-reading activities consolidate and extend meaning."
+    },
+    {
+      "id": "d670-sum7",
+      "prompt": "A student includes every minor event in a summary. What feedback is most appropriate?",
+      "options": [
+        "Identify essential ideas and remove details that do not support them",
+        "Add more unrelated details",
+        "Copy the text verbatim",
+        "Remove the main idea"
+      ],
+      "answer": "Identify essential ideas and remove details that do not support them",
+      "why": "Effective summaries retain essential ideas while omitting unnecessary elaboration."
+    },
+    {
+      "id": "d670-sum8",
+      "prompt": "A teacher provides sentence starters for a topic sentence, key details and conclusion. Which strategy is demonstrated?",
+      "options": [
+        "Story Wheel",
+        "Artistic Summary",
+        "SWBST",
+        "Framed Paragraph"
+      ],
+      "answer": "Framed Paragraph",
+      "why": "A framed paragraph scaffolds written organization."
+    }
+  ]
+},
+{
+  "id": "d670-s1-l2-5-wgu",
+  "title": "2.5 Official WGU Guided Practice",
+  "notes": [
+    "Supplied matching activity adapted into individual questions; correct classifications preserved."
+  ],
+  "terms": {},
+  "questions": [
+    {
+      "id": "d670-wgu-sum1",
+      "prompt": "Students write a short narrative paragraph summarizing a story by identifying the main character, their goal, the obstacle they face, the resolution, and the resulting consequence.",
+      "options": [
+        "Artistic Summary",
+        "Framed Paragraph",
+        "Story Wheel",
+        "Somebody, Wanted, But, So, Then"
+      ],
+      "answer": "Somebody, Wanted, But, So, Then",
+      "why": "Identifies the narrative elements in SWBST."
+    },
+    {
+      "id": "d670-wgu-sum2",
+      "prompt": "Students illustrate a scene from a story or article and write a caption summarizing the main idea or theme represented in their artwork.",
+      "options": [
+        "Artistic Summary",
+        "Framed Paragraph",
+        "Story Wheel",
+        "Somebody, Wanted, But, So, Then"
+      ],
+      "answer": "Artistic Summary",
+      "why": "Uses illustrations and captions to summarize meaning."
+    },
+    {
+      "id": "d670-wgu-sum3",
+      "prompt": "Students draw a circular diagram divided into sections representing different story elements, such as characters, setting, problem, events, and resolution, and fill in each section with key details from a narrative text.",
+      "options": [
+        "Artistic Summary",
+        "Framed Paragraph",
+        "Story Wheel",
+        "Somebody, Wanted, But, So, Then"
+      ],
+      "answer": "Story Wheel",
+      "why": "Organizes narrative elements in a circular diagram."
+    },
+    {
+      "id": "d670-wgu-sum4",
+      "prompt": "Students use a provided framework with sentence starters to write a paragraph summarizing the main points of an article, ensuring they include an introductory sentence, key details, and a concluding sentence.",
+      "options": [
+        "Artistic Summary",
+        "Framed Paragraph",
+        "Story Wheel",
+        "Somebody, Wanted, But, So, Then"
+      ],
+      "answer": "Framed Paragraph",
+      "why": "Uses a structured paragraph framework."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
