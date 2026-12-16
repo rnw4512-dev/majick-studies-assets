@@ -328,5 +328,131 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l2-1",
+  "title": "2.1 Reading Comprehension: Make Predictions",
+  "notes": [
+    "Grades 4–6 predictions use explicit textual clues, background knowledge and reasoning. Students justify and revise predictions as new evidence emerges.",
+    "DRTA (Directed Reading Thinking Activity) guides students through predicting, reading and thinking. Begin with titles, headings and illustrations; stop during reading to confirm or revise predictions using new evidence.",
+    "A reasonable prediction need not come true. Evaluate the evidence and reasoning rather than the outcome alone.",
+    "Official guided practice: Elena predicts Esperanza and her mother may relocate because their house is burning and their future is uncertain. Aaliyah revises her prediction about Homer using evidence of safety and friendships in Freewater.",
+    "Course resource: DRTA Prediction Log https://lrps.wgu.edu/provision/454052964"
+  ],
+  "terms": {
+    "inference": "Drawing logical conclusions from implicit information using prior knowledge and context clues",
+    "prediction": "Anticipating what may happen next using evidence and reasoning",
+    "DRTA": "Directed Reading Thinking Activity: structured predicting, reading and thinking",
+    "justification": "Evidence and reasoning supporting a conclusion",
+    "predictionRevision": "Adjusting a prediction based on new information"
+  },
+  "questions": [
+    {
+      "id": "d670-pred1",
+      "prompt": "A character packs a suitcase after receiving an urgent message. Which response is the strongest prediction?",
+      "options": [
+        "The character may leave soon because packing suggests preparation for travel",
+        "The character is definitely moving overseas",
+        "Suitcases have handles",
+        "The story will end happily"
+      ],
+      "answer": "The character may leave soon because packing suggests preparation for travel",
+      "why": "The prediction links a specific clue with reasonable background knowledge."
+    },
+    {
+      "id": "d670-pred2",
+      "prompt": "During DRTA, new evidence contradicts a student's initial prediction. What should the teacher encourage?",
+      "options": [
+        "Keep the original answer",
+        "Stop making predictions",
+        "Revise the prediction and explain the new evidence",
+        "Wait until the teacher reveals the ending"
+      ],
+      "answer": "Revise the prediction and explain the new evidence",
+      "why": "DRTA encourages flexible evidence-based thinking."
+    },
+    {
+      "id": "d670-pred3",
+      "prompt": "Which sequence best represents DRTA?",
+      "options": [
+        "Read, copy, memorize",
+        "Predict, read, evaluate and revise",
+        "Summarize, spell, publish",
+        "Decode, time, grade"
+      ],
+      "answer": "Predict, read, evaluate and revise",
+      "why": "DRTA guides prediction and ongoing evaluation during reading."
+    },
+    {
+      "id": "d670-pred4",
+      "prompt": "Which response is an inference rather than a prediction?",
+      "options": [
+        "The character may leave tomorrow",
+        "The storm may worsen",
+        "The team may win next week",
+        "The character feels anxious, as shown by trembling hands"
+      ],
+      "answer": "The character feels anxious, as shown by trembling hands",
+      "why": "The response draws a conclusion about an implied current state."
+    },
+    {
+      "id": "d670-pred5",
+      "prompt": "How should a teacher evaluate a prediction that does not come true?",
+      "options": [
+        "Examine whether the original evidence and reasoning were reasonable",
+        "Mark it incorrect automatically",
+        "Require the student to memorize the ending",
+        "Ignore the reasoning"
+      ],
+      "answer": "Examine whether the original evidence and reasoning were reasonable",
+      "why": "Prediction quality depends on available evidence and reasoning."
+    },
+    {
+      "id": "d670-pred6",
+      "prompt": "Which activity best develops upper elementary prediction skills?",
+      "options": [
+        "Guess from a picture without explanation",
+        "Record the teacher's prediction",
+        "Cite textual clues, explain reasoning and revise at stopping points",
+        "Read the final page first"
+      ],
+      "answer": "Cite textual clues, explain reasoning and revise at stopping points",
+      "why": "Upper elementary students justify and revise predictions using evidence."
+    }
+  ]
+},
+{
+  "id": "d670-s1-l2-1-wgu",
+  "title": "2.1 Official WGU Guided Practice",
+  "notes": [
+    "Supplied official ungraded questions; not original Aetheria items."
+  ],
+  "terms": {},
+  "questions": [
+    {
+      "id": "d670-wgu-pred1",
+      "prompt": "In a 5th-grade classroom, Ms. Alvarez reads an excerpt from Esperanza Rising: Esperanza watched as their house burned in the distance. She held Mama’s hand tightly, feeling scared and unsure of what would happen next. Which student makes the best prediction based on the excerpt?",
+      "options": [
+        "Javier says, “Esperanza will go back to her normal life tomorrow.”",
+        "Elena says, “I predict Esperanza and her mother may have to leave their home and start a new life somewhere else because their house is burning and they don’t know what will happen next.”",
+        "Lily says, “Fire can destroy houses and is dangerous.”",
+        "Marcus says, “Esperanza is excited because the fire looks interesting.”"
+      ],
+      "answer": "Elena says, “I predict Esperanza and her mother may have to leave their home and start a new life somewhere else because their house is burning and they don’t know what will happen next.”",
+      "why": "Elena uses specific evidence and logically predicts what might happen next."
+    },
+    {
+      "id": "d670-wgu-pred2",
+      "prompt": "Ms. Carter uses DRTA with Freewater. Students predict from the title and summary, read about Homer and Ada escaping the plantation, and discuss predictions. Which response best demonstrates DRTA?",
+      "options": [
+        "Marcus says, “I think something will happen later in the story.”",
+        "Jaden says, “This book is about two kids who escape from a plantation.”",
+        "Sofia says, “I liked the part about the secret community because it sounds interesting.”",
+        "Aaliyah says, “I predicted Homer would go back for his mother, but now I think he might stay in Freewater longer because he is starting to feel safer and make friends.”"
+      ],
+      "answer": "Aaliyah says, “I predicted Homer would go back for his mother, but now I think he might stay in Freewater longer because he is starting to feel safer and make friends.”",
+      "why": "Aaliyah revises her prediction using new evidence."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
