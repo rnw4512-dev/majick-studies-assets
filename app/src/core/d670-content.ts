@@ -1263,5 +1263,90 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l2-summary",
+  "title": "Lesson 2 Summary: The Impact of Vocabulary on Reading Comprehension",
+  "notes": [
+    "WGU summary: vocabulary supports during-reading comprehension by helping readers interpret unfamiliar words in context, navigate complex sentences and understand subtle meanings.",
+    "Questioning promotes deeper engagement and critical thinking; inference and connections support conclusions and meaningful relationships; monitoring identifies confusion and prompts clarification.",
+    "Cumulative review: prediction, questioning, inference, connections, monitoring and summarizing. Lesson 2.5 also introduces after-reading summarizing.",
+    "The supplied Next Step describes Lesson 3 as extending into after-reading strategies. The course outline names Lesson 3 Planning for Instruction; retain both descriptions pending the next course page."
+  ],
+  "terms": {},
+  "questions": [
+    {
+      "id": "d670-l2r1",
+      "prompt": "A student knows several comprehension strategies but cannot understand unfamiliar academic words in a passage. What is the best instructional response?",
+      "options": [
+        "Increase timed reading",
+        "Build vocabulary and relevant knowledge while modeling comprehension strategies",
+        "Require silent rereading only",
+        "Remove all challenging texts"
+      ],
+      "answer": "Build vocabulary and relevant knowledge while modeling comprehension strategies",
+      "why": "Vocabulary and knowledge support meaningful use of comprehension strategies."
+    },
+    {
+      "id": "d670-l2r2",
+      "prompt": "A reader notices an inconsistency in a character's explanation and asks a question about it. What is the main purpose?",
+      "options": [
+        "Improve handwriting",
+        "Identify phonemes",
+        "Deepen engagement and clarify meaning",
+        "Memorize punctuation"
+      ],
+      "answer": "Deepen engagement and clarify meaning",
+      "why": "Questioning supports active comprehension and critical thinking."
+    },
+    {
+      "id": "d670-l2r3",
+      "prompt": "A student interprets a character's unstated motivation using details from two chapters. Which strategy is most directly demonstrated?",
+      "options": [
+        "Inference",
+        "Prediction only",
+        "Alphabetizing",
+        "Fluency timing"
+      ],
+      "answer": "Inference",
+      "why": "Inference constructs implied meaning from evidence."
+    },
+    {
+      "id": "d670-l2r4",
+      "prompt": "A reader recognizes confusion and chooses to reread a difficult sentence. Which strategy is most directly demonstrated?",
+      "options": [
+        "Artistic summary",
+        "Text-to-world connection",
+        "Word sorting",
+        "Monitoring comprehension"
+      ],
+      "answer": "Monitoring comprehension",
+      "why": "Monitoring detects confusion and prompts repair."
+    },
+    {
+      "id": "d670-l2r5",
+      "prompt": "Which instructional sequence best integrates vocabulary and comprehension?",
+      "options": [
+        "Memorize definitions without reading",
+        "Teach relevant words, model evidence-based questioning during reading, and summarize using the words",
+        "Read quickly and omit discussion",
+        "Assess spelling alone"
+      ],
+      "answer": "Teach relevant words, model evidence-based questioning during reading, and summarize using the words",
+      "why": "Integrating word knowledge with meaningful reading and writing supports comprehension."
+    },
+    {
+      "id": "d670-l2r6",
+      "prompt": "After reading, a student condenses a passage into its central idea and essential details. Which strategy is used?",
+      "options": [
+        "Prediction",
+        "Look ahead",
+        "Summarizing",
+        "Phoneme segmentation"
+      ],
+      "answer": "Summarizing",
+      "why": "Summarizing consolidates essential meaning."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
