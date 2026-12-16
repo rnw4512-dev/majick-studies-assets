@@ -49,9 +49,11 @@ export const d670Topics = [
 ]}
 ,{
   "id": "d670-1-6",
-  "title": "Text Structures and Language Frameworks",
+  "title": "1.5 Identifying Text Structure and Language Structure",
   "notes": [
     "Description organizes characteristics and details; cause and effect connects reasons and outcomes; compare and contrast organizes similarities and differences; sequence orders events or steps; problem and solution connects challenges with responses.",
+    "Guided practice also recognizes narrative, persuasive, chronological and sequential classifications. Chronological refers to time order; sequential refers to ordered steps. Narrative includes characters, setting and plot; persuasive texts aim to influence opinions.",
+    "Review selected passages for longer sentences, unfamiliar phrases and Tier 3 words requiring support.",
     "Teach signal words alongside the actual relationships between ideas. Use detail maps, cause-effect maps, Venn diagrams, timelines and problem-solution organizers.",
     "Language structure includes grammar, syntax and semantics. Explicitly unpack challenging sentences and connect reading to writing.",
     "Scarborough’s Reading Rope: language comprehension includes background knowledge, vocabulary, language structures, verbal reasoning and literacy knowledge. Word recognition includes phonological awareness, decoding and sight recognition. Both coordinate in skilled reading."
@@ -159,7 +161,8 @@ export const d670Topics = [
       ],
       "answer": "Analyze a cause-effect passage and write a paragraph explaining a new causal relationship",
       "why": "Students transfer an organizational pattern from reading to written expression."
-    }
+    },{"id":"d670-ts9","prompt":"A teacher prepares a passage containing embedded clauses and unfamiliar scientific terms. Which preparation best addresses difficult language?","options":["Preview the cover only","Model sentence relationships and preteach relevant Tier 3 terms","Identify the genre only","Ask students to list chronological events"],"answer":"Model sentence relationships and preteach relevant Tier 3 terms","why":"The guided practice emphasizes complex sentences, unfamiliar phrases and specialized vocabulary."},
+{"id":"d670-ts10","prompt":"A passage explains the steps for assembling a model rather than recounting historical events. Which classification is most precise?","options":["Persuasive","Narrative","Sequential","Descriptive"],"answer":"Sequential","why":"Sequential structure organizes steps or procedures in order."}
   ]
 }
 ] as const
