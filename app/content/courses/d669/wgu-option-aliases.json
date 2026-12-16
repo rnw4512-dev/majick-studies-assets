@@ -710,9 +710,12 @@
    "Both examples use end rhyme.": "Both examples use end rhyme, since each pair of words shares sounds."
   },
   "d669-s4-l1-4-tone": {
-   "Both lines establish a steady meter.": "Both lines establish a steady meter that keeps the tone the same throughout.",
-   "Any mention of rain means the poem’s theme is sadness.": "Any mention of rain means the poem’s theme must be sadness.",
-   "Warm light makes the ending sound threatening.": "Warm light makes the ending sound threatening and suspenseful."
+   "Both lines establish a steady meter.": "Rain and light are both weather images, so the tone stays calm and even.",
+   "Any mention of rain means the poem’s theme is sadness.": "The stinging rain sets a sad tone, and the ending keeps that same sadness.",
+   "Warm light makes the ending sound threatening.": "Warm light signals danger ahead, shifting the tone from calm to fearful.",
+   "Both lines establish a steady meter that keeps the tone the same throughout.": "Rain and light are both weather images, so the tone stays calm and even.",
+   "Any mention of rain means the poem’s theme must be sadness.": "The stinging rain sets a sad tone, and the ending keeps that same sadness.",
+   "Warm light makes the ending sound threatening and suspenseful.": "Warm light signals danger ahead, shifting the tone from calm to fearful."
   },
   "d669-s4-l1-4-form": {
    "Only the first has rhythm.": "Only the first has rhythm, because rhythm requires a repeated stress arrangement.",
@@ -781,10 +784,13 @@
    "Replace the discussion with a silent multiple-choice quiz on the same questions.": "Call on students at random so everyone must be ready to give a one-word answer quickly."
   },
   "d669-depth-20261126-8": {
-   "Require an immediate public response to every question.": "Require an immediate public response to every question so the learner builds confidence speaking in front of the class.",
-   "Interpret quiet participation as evidence of weak literacy.": "Interpret the learner's quiet whole-class participation as evidence of weak literacy and plan remediation.",
+   "Require an immediate public response to every question.": "Call on the learner often in whole-class discussion so speaking in front of peers quickly becomes routine.",
+   "Interpret quiet participation as evidence of weak literacy.": "Let the learner skip whole-class discussion and give written responses instead, to avoid any discomfort.",
    "Offer partner rehearsal, wait time and multiple ways to contribute while gathering evidence of understanding.": "Offer partner rehearsal, wait time and several ways to contribute while gathering evidence of understanding.",
-   "Remove oral language objectives from the learner's instruction.": "Remove oral language objectives from the learner's plan until English proficiency improves substantially."
+   "Remove oral language objectives from the learner's instruction.": "Refer the learner for language intervention, since quiet whole-class participation signals weak oral language.",
+   "Require an immediate public response to every question so the learner builds confidence speaking in front of the class.": "Call on the learner often in whole-class discussion so speaking in front of peers quickly becomes routine.",
+   "Interpret the learner's quiet whole-class participation as evidence of weak literacy and plan remediation.": "Let the learner skip whole-class discussion and give written responses instead, to avoid any discomfort.",
+   "Remove oral language objectives from the learner's plan until English proficiency improves substantially.": "Refer the learner for language intervention, since quiet whole-class participation signals weak oral language."
   },
   "d669-s3-l1-1-transfer-0": {
    "Spelling": "Spelling accuracy",
@@ -948,13 +954,17 @@
    "One task for everyone regardless of student responses": "Extra texts at a higher level for early finishers"
   },
   "d669-s1-l1-quiz-1": {
-   "Because literacy is not important for children": "Because literacy matters mainly for students who already read and write at grade level",
-   "Because schools only teach math and science": "Because schools are expected to focus mainly on math and science instruction",
-   "To ensure all students receive an equitable education and have the opportunity to succeed": "To ensure all students receive an equitable education and opportunity to succeed"
+   "Because literacy is not important for children": "To raise test scores by focusing literacy support on students closest to the benchmark",
+   "Because schools only teach math and science": "To make sure every student follows the same literacy program at exactly the same pace",
+   "To ensure all students receive an equitable education and have the opportunity to succeed": "To ensure all students receive an equitable education and opportunity to succeed",
+   "Because literacy matters mainly for students who already read and write at grade level": "To raise test scores by focusing literacy support on students closest to the benchmark",
+   "Because schools are expected to focus mainly on math and science instruction": "To make sure every student follows the same literacy program at exactly the same pace"
   },
   "d669-s1-l1-quiz-2": {
-   "To make lessons more fun.": "To make lessons more fun and engaging for students.",
-   "To follow the school’s rules.": "To follow the school’s rules about how lessons should look."
+   "To make lessons more fun.": "To keep every lesson on the same schedule as other classes.",
+   "To follow the school’s rules.": "To choose which textbook pages to cover in each lesson.",
+   "To make lessons more fun and engaging for students.": "To keep every lesson on the same schedule as other classes.",
+   "To follow the school’s rules about how lessons should look.": "To choose which textbook pages to cover in each lesson."
   },
   "d669-s1-l1-quiz-3": {
    "Relies primarily on students’ natural exposure to language and reading.": "Relies primarily on students’ natural exposure to language and reading in a print-rich, book-filled classroom.",
@@ -962,9 +972,12 @@
    "Emphasizes the use of context and whole texts to teach reading.": "Emphasizes using context clues and whole texts as the main way to teach children to read."
   },
   "d669-s1-l2-intro-1": {
-   "Encouraging competition among students in reading and writing": "Encouraging competition among students to read and write the most each week",
-   "Providing digital literacy experiences only": "Providing digital literacy experiences in place of print and oral language activities",
-   "Limiting reading activities to the language arts curriculum": "Limiting reading and writing activities to the language arts block of the curriculum"
+   "Encouraging competition among students in reading and writing": "Displaying student work so that the classroom walls look colorful and inviting",
+   "Providing digital literacy experiences only": "Surrounding students with print so they learn to read without needing explicit teaching",
+   "Limiting reading activities to the language arts curriculum": "Providing a quiet reading corner where students read independently every day",
+   "Encouraging competition among students to read and write the most each week": "Displaying student work so that the classroom walls look colorful and inviting",
+   "Providing digital literacy experiences in place of print and oral language activities": "Surrounding students with print so they learn to read without needing explicit teaching",
+   "Limiting reading and writing activities to the language arts block of the curriculum": "Providing a quiet reading corner where students read independently every day"
   },
   "d669-s1-l2-intro-2": {
    "Labeling things and places throughout the classroom": "Labels on objects and places throughout the room",
@@ -972,15 +985,21 @@
    "Classroom libraries with fiction and nonfiction texts": "A classroom library of fiction and nonfiction"
   },
   "d669-s1-l2-word-map-cat": {
-   "Memorize the shape of cat without hearing its sounds": "Memorize the shape of cat as a whole picture without hearing or saying its sounds",
-   "Assign each child a permanent learning style": "Assign each child a permanent learning style, then teach cat through that sense only",
-   "Copy the word without discussing sounds": "Copy the word cat five times on lined paper without discussing its sounds"
+   "Memorize the shape of cat without hearing its sounds": "Show a picture of a cat, say the word, then have students copy c-a-t three times each",
+   "Assign each child a permanent learning style": "Say cat, clap its one syllable, then write the word and draw a picture of a cat",
+   "Copy the word without discussing sounds": "Trace c-a-t in sand while naming each letter, then read the whole word aloud",
+   "Memorize the shape of cat as a whole picture without hearing or saying its sounds": "Show a picture of a cat, say the word, then have students copy c-a-t three times each",
+   "Assign each child a permanent learning style, then teach cat through that sense only": "Say cat, clap its one syllable, then write the word and draw a picture of a cat",
+   "Copy the word cat five times on lined paper without discussing its sounds": "Trace c-a-t in sand while naming each letter, then read the whole word aloud"
   },
   "d669-s1-l2-learning-styles": {
    "Use purposeful sight, sound and touch to support a skill; do not label children as fixed visual, auditory or kinesthetic learners": "Combine sight, sound and touch to support a skill rather than labeling children as fixed learner types",
-   "Always teach a student only through their preferred sense": "Always teach a student only through their preferred sense so that new skills stick",
-   "Every multisensory activity automatically teaches decoding": "Every multisensory activity automatically teaches decoding, whatever the skill or lesson being practiced",
-   "Avoid modeling sounds if students can touch letters": "Avoid modeling sounds aloud when students can touch and trace the letters instead"
+   "Always teach a student only through their preferred sense": "Identify each student's learning style first, then add other senses only when that style does not work",
+   "Every multisensory activity automatically teaches decoding": "Multisensory instruction works because each student learns best through their own strongest single sense",
+   "Avoid modeling sounds if students can touch letters": "Use as many senses as possible in every activity, even when they do not connect to the skill being taught",
+   "Always teach a student only through their preferred sense so that new skills stick": "Identify each student's learning style first, then add other senses only when that style does not work",
+   "Every multisensory activity automatically teaches decoding, whatever the skill or lesson being practiced": "Multisensory instruction works because each student learns best through their own strongest single sense",
+   "Avoid modeling sounds aloud when students can touch and trace the letters instead": "Use as many senses as possible in every activity, even when they do not connect to the skill being taught"
   },
   "d669-s2-l1-processor-print": {
    "Only background knowledge about ships": "Background knowledge about ships, to build the meaning of sh words",
@@ -1034,9 +1053,12 @@
    "Occipital Lobe or Orthographic Processor": "Occipital Lobe or where the Orthographic Processor is located"
   },
   "d669-s2-l2-guided-phonics": {
-   "Recalling information from a text": "Recalling information and key details from a text after reading",
-   "Recognizing the letters of the alphabet": "Recognizing and naming the letters of the alphabet",
-   "Understanding the meaning of words": "Understanding the meaning of words in context"
+   "Recalling information from a text": "Hearing and manipulating individual sounds in spoken words",
+   "Recognizing the letters of the alphabet": "Recognizing common words by sight without sounding them out",
+   "Understanding the meaning of words": "Using pictures and context clues to figure out unknown words",
+   "Recalling information and key details from a text after reading": "Hearing and manipulating individual sounds in spoken words",
+   "Recognizing and naming the letters of the alphabet": "Recognizing common words by sight without sounding them out",
+   "Understanding the meaning of words in context": "Using pictures and context clues to figure out unknown words"
   },
   "d669-s2-l2-guided-vocabulary": {
    "Improving handwriting skills": "Raising scores on weekly spelling tests",
@@ -1076,22 +1098,31 @@
    "Skip the printed word and have the student guess from the picture": "Teach the word's syllables and spelling pattern before discussing meaning"
   },
   "d669-s2-l2-rope-model": {
-   "Phonics alone guarantees comprehension": "Phonics alone guarantees comprehension once decoding becomes automatic",
-   "Vocabulary replaces decoding": "Vocabulary knowledge can replace decoding for most beginning readers",
-   "Reading is a single skill acquired without teaching": "Reading is a single skill that most children acquire naturally without explicit teaching"
+   "Phonics alone guarantees comprehension": "Word recognition matters early, and language comprehension takes over in later grades",
+   "Vocabulary replaces decoding": "Skilled reading depends mostly on decoding, with comprehension following automatically",
+   "Reading is a single skill acquired without teaching": "The strands work separately, so each can be taught and mastered on its own",
+   "Phonics alone guarantees comprehension once decoding becomes automatic": "Word recognition matters early, and language comprehension takes over in later grades",
+   "Vocabulary knowledge can replace decoding for most beginning readers": "Skilled reading depends mostly on decoding, with comprehension following automatically",
+   "Reading is a single skill that most children acquire naturally without explicit teaching": "The strands work separately, so each can be taught and mastered on its own"
   },
   "d669-s4-l1-1-butterfly": {
    "Persuade": "Persuade readers"
   },
   "d669-s4-l1-1-sensory": {
-   "Sequencing plot events": "Sequencing plot events on a story timeline",
-   "Identifying an author’s claim": "Identifying an author’s claim and the reasons that support it",
-   "Following a recipe": "Following a recipe's numbered steps in order"
+   "Sequencing plot events": "Identifying the main idea and the key details of a passage",
+   "Identifying an author’s claim": "Listing an author's facts about a place in a chart",
+   "Following a recipe": "Retelling a story's events in order with a partner",
+   "Sequencing plot events on a story timeline": "Identifying the main idea and the key details of a passage",
+   "Identifying an author’s claim and the reasons that support it": "Listing an author's facts about a place in a chart",
+   "Following a recipe's numbered steps in order": "Retelling a story's events in order with a partner"
   },
   "d669-s4-l1-1-recycle": {
-   "Schools should require recycling because it reduces waste.": "Schools should require recycling because it reduces the waste sent to landfills.",
-   "Join our recycling club today.": "Join our recycling club today and help our school go green!",
-   "Every family must recycle more.": "Every family must recycle more, starting with plastic and paper."
+   "Schools should require recycling because it reduces waste.": "Recycling is the most important thing a family can do to help protect the planet.",
+   "Join our recycling club today.": "Our town should open a second recycling center, because the first one is full.",
+   "Every family must recycle more.": "You can make a real difference by recycling just one bottle each and every day.",
+   "Schools should require recycling because it reduces the waste sent to landfills.": "Recycling is the most important thing a family can do to help protect the planet.",
+   "Join our recycling club today and help our school go green!": "Our town should open a second recycling center, because the first one is full.",
+   "Every family must recycle more, starting with plastic and paper.": "You can make a real difference by recycling just one bottle each and every day."
   },
   "d669-s4-l1-1-recipe": {
    "Both may contain facts": "Both may contain scientific facts about food and the human body",
@@ -1100,13 +1131,19 @@
    "Both use content vocabulary": "Both use content vocabulary related to food and cooking"
   },
   "d669-s4-l1-1-poetry": {
-   "Require a claim and evidence": "Require a claim and supporting evidence drawn from the poem",
-   "Ask students to identify numbered steps": "Ask students to identify the poem's numbered steps",
-   "Count only factual statements": "Count only the factual statements in each stanza"
+   "Require a claim and evidence": "Identify the poem's main idea and two supporting details",
+   "Ask students to identify numbered steps": "Count the syllables in each line to find the poem's meter",
+   "Count only factual statements": "List the factual information the poem gives about rain",
+   "Require a claim and supporting evidence drawn from the poem": "Identify the poem's main idea and two supporting details",
+   "Ask students to identify the poem's numbered steps": "Count the syllables in each line to find the poem's meter",
+   "Count only the factual statements in each stanza": "List the factual information the poem gives about rain"
   },
   "d669-s4-l1-1-biography": {
-   "All narratives are fiction": "All narratives are fiction, so it is not a biography",
-   "Chronological order makes it procedural": "Chronological order makes the text procedural"
+   "All narratives are fiction": "It is fiction, since it reads like a story",
+   "Chronological order makes it procedural": "It is a memoir, since it covers a childhood",
+   "All narratives are fiction, so it is not a biography": "It is fiction, since it reads like a story",
+   "Nonfiction cannot contain plot-like sequences": "It is procedural, because it is chronological",
+   "Chronological order makes the text procedural": "It is a memoir, since it covers a childhood"
   },
   "d669-s4-l1-1-teach": {
    "Compare two passages on the same topic and justify each purpose using textual clues": "Compare two passages on one topic and justify each purpose with textual clues",
@@ -1118,9 +1155,12 @@
    "Read both passages aloud at the same speed and time each reading carefully": "Sort several passages by text type using a chart of each type's features"
   },
   "d669-s4-l1-1-opinion": {
-   "Add a fictional character": "Add a fictional character who wants a class pet",
-   "Include ordered cooking directions": "Include ordered directions for feeding and caring for the pet",
-   "Use more sensory adjectives only": "Use more sensory adjectives to describe the pet"
+   "Add a fictional character": "Restate the opinion more strongly in the final sentence",
+   "Include ordered cooking directions": "Add facts about pets in general to show knowledge",
+   "Use more sensory adjectives only": "Describe the pet the class should get in vivid detail",
+   "Add a fictional character who wants a class pet": "Restate the opinion more strongly in the final sentence",
+   "Include ordered directions for feeding and caring for the pet": "Add facts about pets in general to show knowledge",
+   "Use more sensory adjectives to describe the pet": "Describe the pet the class should get in vivid detail"
   },
   "d669-s4-l1-2-conflict-resolution": {
    "Classroom and afternoon": "Leo's worry and his relief once the pet is safe",
@@ -1156,15 +1196,21 @@
    "The narrator tells the story in the third person.": "The character is persistent and very hardworking."
   },
   "d669-s4-l1-2-pov-instruction": {
-   "Count paragraphs in a story.": "Count the paragraphs in a story and note which narrator speaks in each one.",
+   "Count paragraphs in a story.": "Identify the narrator of the story and whether the story is told in first or third person.",
    "Compare the same event narrated by two characters and explain differences in what readers learn.": "Compare one event narrated by two characters and explain what readers learn from each.",
-   "Identify all verbs.": "Identify all the verbs in the story and sort them into past-tense and present-tense groups.",
-   "Copy the story title.": "Copy the story title and the narrator's name onto a graphic organizer."
+   "Identify all verbs.": "Rewrite a scene in first person and check that every pronoun is used consistently.",
+   "Copy the story title.": "Describe how the main character feels at the end of the story and explain why that is.",
+   "Count the paragraphs in a story and note which narrator speaks in each one.": "Identify the narrator of the story and whether the story is told in first or third person.",
+   "Identify all the verbs in the story and sort them into past-tense and present-tense groups.": "Rewrite a scene in first person and check that every pronoun is used consistently.",
+   "Copy the story title and the narrator's name onto a graphic organizer.": "Describe how the main character feels at the end of the story and explain why that is."
   },
   "d669-s4-l1-2-summary": {
-   "A list of every minor detail": "A list of every minor detail in the order it appears in the story",
-   "An unrelated personal opinion": "A personal opinion about whether the story was enjoyable to read",
-   "A list of descriptive adjectives": "A list of the descriptive adjectives the author used to describe each character"
+   "A list of every minor detail": "A retelling of every event from the story in the exact order that it happened",
+   "An unrelated personal opinion": "A description of the main character's traits with examples from the story",
+   "A list of descriptive adjectives": "A statement of the story's theme with one quotation that supports it",
+   "A list of every minor detail in the order it appears in the story": "A retelling of every event from the story in the exact order that it happened",
+   "A personal opinion about whether the story was enjoyable to read": "A description of the main character's traits with examples from the story",
+   "A list of the descriptive adjectives the author used to describe each character": "A statement of the story's theme with one quotation that supports it"
   },
   "d669-s4-l1-3-comparison": {
    "Label": "Diagram label",
@@ -1184,8 +1230,11 @@
    "Caption": "Photo caption"
   },
   "d669-s4-l1-3-diagram-transfer": {
-   "Alphabetical index": "Alphabetical index of plant terms",
-   "Chapter title alone": "Chapter title and page number"
+   "Alphabetical index": "Glossary definition of transpiration",
+   "Chapter title alone": "Paragraph listing all the parts of a plant",
+   "Alphabetical index of plant terms": "Glossary definition of transpiration",
+   "Photograph of a garden without explanation": "Photograph of a plant's roots in soil",
+   "Chapter title and page number": "Paragraph listing all the parts of a plant"
   },
   "d669-s4-l1-3-main-idea": {
    "Skip all headings": "Reread the section slowly and highlight every fact",
@@ -1196,9 +1245,12 @@
    "Focus only on punctuation and capital letters": "Look up unfamiliar words in the glossary first"
   },
   "d669-s4-l1-3-structure": {
-   "Identify the fictional antagonist": "Identify the passage's antagonist and the main conflict of its plot",
-   "Sort words by syllable count": "Sort the passage's key words by syllable count",
-   "Retell it as an invented adventure": "Retell the passage as an invented adventure story"
+   "Identify the fictional antagonist": "Use a sequence timeline to list the passage's events in order",
+   "Sort words by syllable count": "Use a compare-and-contrast chart for floods and droughts",
+   "Retell it as an invented adventure": "Identify the main idea and key details with a main-idea web organizer",
+   "Identify the passage's antagonist and the main conflict of its plot": "Use a sequence timeline to list the passage's events in order",
+   "Sort the passage's key words by syllable count": "Use a compare-and-contrast chart for floods and droughts",
+   "Retell the passage as an invented adventure story": "Identify the main idea and key details with a main-idea web organizer"
   },
   "d669-s4-l1-3-independent": {
    "Remove nonfiction from independent reading": "Give the student a list of features to use during every independent reading time",
@@ -1225,9 +1277,12 @@
    "Treat every nonfiction story as a fantasy, since it uses familiar story elements": "Compare the book with a fictional story on the same topic and list differences"
   },
   "d669-s4-competency-20261126-audience": {
-   "Use a fictional conflict without directions": "Tell a story with a fictional conflict instead of giving directions",
-   "Use figurative language instead of instructions": "Use figurative language and imagery instead of step-by-step instructions",
-   "Use only a persuasive claim": "Use only a persuasive claim about why the library matters"
+   "Use a fictional conflict without directions": "Use a friendly story about a student's first visit to the library",
+   "Use figurative language instead of instructions": "Use a persuasive letter urging new students to visit the library",
+   "Use only a persuasive claim": "Use a detailed history of the library and how each of its rules developed",
+   "Tell a story with a fictional conflict instead of giving directions": "Use a friendly story about a student's first visit to the library",
+   "Use figurative language and imagery instead of step-by-step instructions": "Use a persuasive letter urging new students to visit the library",
+   "Use only a persuasive claim about why the library matters": "Use a detailed history of the library and how each of its rules developed"
   },
   "d669-s4-competency-20261126-compare": {
    "Fiction often uses imagined events, nonfiction presents factual information, and poetry frequently uses concentrated expressive language and deliberate form": "Fiction often imagines events, nonfiction presents facts, and poetry often uses concentrated language and deliberate form",
@@ -1247,19 +1302,28 @@
    "Add rhyming lines about insects between the paragraphs": "Add a concluding paragraph that states the writer's own opinion of insects"
   },
   "d669-s4-competency-20261126-teach-purpose": {
-   "Memorize feature names without examining texts": "Memorize the names of text features without examining any real texts",
+   "Memorize feature names without examining texts": "Label the text features in three articles and define what each feature is called in a glossary",
    "Compare a story, informational article and poem on the same topic, then explain how each communicates its purpose": "Compare a story, article and poem on one topic and explain how each communicates its purpose",
-   "Count pages in three books": "Count and compare the pages in three books from different genres",
-   "Use the same writing format for every task": "Use the same writing format for every task, so students master one structure before trying others"
+   "Count pages in three books": "Read a story, article and poem on different topics and choose a favorite genre to explain",
+   "Use the same writing format for every task": "Sort a stack of texts into fiction, nonfiction and poetry using a checklist of features",
+   "Memorize the names of text features without examining any real texts": "Label the text features in three articles and define what each feature is called in a glossary",
+   "Count and compare the pages in three books from different genres": "Read a story, article and poem on different topics and choose a favorite genre to explain",
+   "Use the same writing format for every task, so students master one structure before trying others": "Sort a stack of texts into fiction, nonfiction and poetry using a checklist of features"
   },
   "d669-s4-competency-20261126-poem": {
-   "It must be nonfiction": "It must be nonfiction because it describes real things",
-   "It cannot be poetry": "It cannot be poetry without a regular rhyme scheme"
+   "It must be nonfiction": "It must be prose, since it does not rhyme at all",
+   "It cannot be poetry": "It is a haiku, since it uses sensory imagery",
+   "It must be nonfiction because it describes real things": "It must be prose, since it does not rhyme at all",
+   "It cannot be poetry without a regular rhyme scheme": "It is a haiku, since it uses sensory imagery",
+   "It is procedural because lines appear in order": "It is a limerick, since it uses line breaks"
   },
   "d669-s4-competency-20261126-transfer": {
-   "Dialogue always makes a text fiction": "Dialogue always makes a text fiction, even about real events",
-   "Conflict proves that events are invented": "Conflict in a text proves that its events were invented",
-   "Nonfiction must use an index": "Nonfiction must use an index and headings instead"
+   "Dialogue always makes a text fiction": "Dialogue shows that the text is historical fiction",
+   "Conflict proves that events are invented": "Conflict means the events were partly invented",
+   "Nonfiction must use an index": "It is a memoir, because it tells a story with dialogue",
+   "Dialogue always makes a text fiction, even about real events": "Dialogue shows that the text is historical fiction",
+   "Conflict in a text proves that its events were invented": "Conflict means the events were partly invented",
+   "Nonfiction must use an index and headings instead": "It is a memoir, because it tells a story with dialogue"
   },
   "d669-s4-competency-20261126-assessment": {
    "List the titles of three books": "Sort several passages into fiction, nonfiction and poetry using a checklist",
@@ -1271,9 +1335,12 @@
    "Read three passages aloud at the same rate and record the time taken to finish each": "List the features found in each genre on a chart without referring to texts"
   },
   "d669-s4-competency-20261126-writing-audience": {
-   "A chronological biography with no invitation": "A chronological biography of the school's founder with no invitation",
-   "A glossary of unrelated terms": "A glossary of reading terms unrelated to the reading night event",
-   "A fictional plot with no connection to the event": "A fictional plot about a reading night with no connection to the real event"
+   "A chronological biography with no invitation": "A detailed schedule of every reading night activity with times and rooms",
+   "A glossary of unrelated terms": "Colorful pictures of books and happy readers with the date and time of the event",
+   "A fictional plot with no connection to the event": "A list of facts about why reading matters, with no mention of the event",
+   "A chronological biography of the school's founder with no invitation": "A detailed schedule of every reading night activity with times and rooms",
+   "A glossary of reading terms unrelated to the reading night event": "Colorful pictures of books and happy readers with the date and time of the event",
+   "A fictional plot about a reading night with no connection to the real event": "A list of facts about why reading matters, with no mention of the event"
   },
   "d669-s2-summary-processors": {
    "Meaning and context only": "Phonological and context",
@@ -1353,6 +1420,26 @@
    "It relies exclusively on images.": "It turns factual topics into fiction so they are easier to read.",
    "It removes the need for critical thinking.": "It replaces text features with pictures that tell the story.",
    "It presents purely fictional events.": "It teaches story elements, which are its main purpose for readers."
+  },
+  "d669-s3-representation-20261126-community": {
+   "Peer pressure to avoid reading.": "Competitive reading-minute contests.",
+   "Limited access to reading resources.": "Prizes awarded for each book finished.",
+   "Negative attitudes towards reading from teachers.": "Required daily reading logs signed at home."
+  },
+  "d669-s3-competency-20261126-oral-digital": {
+   "Have students create visual posters on paper to illustrate concepts learned in class to incorporate visual representation and present their posters to the class.": "Have students type their answers to prompts in a shared online document, so the whole class can read every written response and add comments to each other's work afterward.",
+   "Have students complete printed worksheets independently and then trade with a partner to compare and discuss their work.": "Have students give oral presentations to the class from note cards, while the teacher scores each one on a rubric and shares written feedback with every student afterward.",
+   "Have students write a Haiku poem in their notebooks and provide an option for adding poems to a class blog.": "Have students watch recorded videos of experts explaining concepts, then answer comprehension questions about each video on a printed worksheet before discussing them."
+  },
+  "d669-s4-supplied-20261126-expository": {
+   "Persuading the reader to adopt a specific viewpoint": "Using a personal voice to share the writer's feelings",
+   "Using sensory details to create vivid images": "Describing the topic with vivid sensory language and imagery",
+   "Developing a plot with characters": "Telling events about the topic in the order of a story"
+  },
+  "d669-s4-competency-20261126-source-fiction": {
+   "An index and glossary": "Facts and photographs",
+   "Headings and subheadings to organize information": "Headings and captions",
+   "Rhyme and rhythm to create a specific mood or feeling": "Stanzas and line breaks"
   }
  }
 }
