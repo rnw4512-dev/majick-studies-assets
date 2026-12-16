@@ -108,6 +108,156 @@
    "Best answer: organizing ideas into paragraphs is composition.",
    "Spelling is part of transcription, which is already strong.",
    "Handwriting is part of transcription, which is already strong."
+  ],
+  "d669-oa-align-01": [
+   "Retelling events shows recall of the plot, but it never asks students to explain how the character responded to the challenge.",
+   "Traits describe what the character is like, not how they responded to this challenge, so the objective's action is not measured.",
+   "Best answer: the objective asks students to explain a response to a challenge, and this task asks for exactly that, backed by a detail.",
+   "Close, but problem and solution focus on how the plot resolves. The character's own response and the reasoning behind it can be skipped."
+  ],
+  "d669-oa-align-02": [
+   "Best answer: the organizer directly measures both parts of the objective, the central idea and two supporting details from the paragraph.",
+   "Restating every sentence is copying, not summarizing. It does not show that students can pick out the central idea from the details.",
+   "Close, but the topic is not the central idea, and one detail chosen for interest is not two details that support the main point.",
+   "Vocabulary work can help comprehension, but defining words does not show the central idea or which details support it."
+  ],
+  "d669-oa-align-03": [
+   "Sequencing shows the order of events. Two events can happen in order without one causing the other, so it is not evidence of cause and effect.",
+   "Problem and solution is a related text structure, but describing how it ends does not require explaining why an event happened.",
+   "Compare and contrast is a different text structure: likenesses and differences, not causes and results.",
+   "Best answer: cause explains why something happened and effect is its result. The student must state both and connect them."
+  ],
+  "d669-oa-multi-02": [
+   "Students see the letters and hear the sounds, but they only watch. Nothing is tactile or kinesthetic, and they do not produce the sounds.",
+   "Tracing in sand is tactile, but the teacher names the letters. Letter names are not the sounds, so grapheme–phoneme mapping is not practiced.",
+   "Best answer: saying sounds (auditory), seeing the letters (visual) and moving tiles (tactile) all reinforce the same sound-to-letter mapping.",
+   "Sorting pictures by sound is phonemic awareness. With no letters involved, it does not teach which grapheme spells each phoneme."
+  ],
+  "d669-oa-multi-03": [
+   "Best answer: students hear and read the text, handle detail cards and explain a summary out loud, so it is multisensory and measures summarizing.",
+   "Acting out the process is kinesthetic and engaging, but the teacher narrates, so students never show that they can summarize the passage.",
+   "Close: highlighting and modeling are multisensory, but a clay model shows the process, not a summary of the passage's key ideas.",
+   "Hearing the passage is one sense, and recall questions test details. Neither shows that students can condense the passage into a summary."
+  ],
+  "d669-depth-20261126-0": [
+   "Retelling in order covers recounting, but the standard also asks for the central message, which this task never requires.",
+   "Best answer: the standard has two parts, recount the story and determine its message, and this task asks for both, with the message supported by events.",
+   "Character feelings are a related skill, but they are not the story's central message, and the events are not recounted.",
+   "Close, but stating the lesson without using events skips the recount and gives no evidence of how the message was determined."
+  ],
+  "d669-s1-l2-sequence": [
+   "Best answer: the skills follow a planned order (systematic), and earlier patterns are revisited before harder ones are added (cumulative).",
+   "Close: modeling and guided practice are explicit teaching moves, but the key detail is revisiting before a harder pattern, which is cumulative.",
+   "Checking responses is diagnostic, but the scenario's defining feature is the planned, building order of skills, not adjusting to one student's data.",
+   "Nothing in the scenario adds senses such as touch or movement, so multisensory instruction is not what is being illustrated."
+  ],
+  "d669-s1-l2-diagnostic": [
+   "Best answer: the check shows exactly which skill is missing (vowel spellings), so the next step is to teach that pattern and watch how the student responds.",
+   "Blending is already secure, according to the check. Reteaching it spends time on a skill the student has instead of the one they lack.",
+   "The quick check already identified the need. A full inventory delays instruction and adds testing without changing what should be taught.",
+   "Close, but practice with mixed vowels gives no explicit teaching of the specific vowel pattern, so the student may keep guessing."
+  ],
+  "d669-s1-l2-materials": [
+   "Best answer: the decision is about which resource to use, chosen for evidence alignment and accessibility, which is the selection of materials.",
+   "Engagement matters, but the fun resource is not accessible to students, so engagement alone cannot guide this choice.",
+   "Close: differentiation supports access, but the question is which resource to choose, a materials decision, not how to vary tasks.",
+   "The free resource costs less, but price is not what makes a resource evidence-aligned or accessible for these learners."
+  ],
+  "d669-s1-l2-mtss": [
+   "Best answer: MTSS organizes core instruction plus increasingly targeted tiers of support, guided by evidence of which skill is missing.",
+   "UDL designs lessons to be accessible to all learners from the start. It is not a framework of tiers for students who still struggle.",
+   "An IEP is an individual plan for a student with a disability, not the school-wide framework that organizes tiers of support.",
+   "Gradual release (I do, we do, you do) is a way of teaching a lesson, not a framework for organizing tiers of support."
+  ],
+  "d669-s1-l4-alignment": [
+   "Best answer: the standard asks students to explain how the text is organized, and this task asks for the sections and how they connect.",
+   "Close, but summarizing each section in turn shows the content, not how the sections connect to form the text's structure.",
+   "Labeling features shows that students can find headings and captions, not that they can explain how the text is organized.",
+   "Reading with accuracy and expression is fluency. It produces no evidence about the text's organization."
+  ],
+  "d669-s1-l4-progress": [
+   "Best answer: a sequence that builds toward explaining a main idea needs checks along the way and changes when students need more support.",
+   "A pacing guide keeps lessons on time, but staying on schedule without checking learning means struggling students fall further behind.",
+   "Close: an end-of-unit test measures learning, but it comes too late to adjust instruction while the sequence is being taught.",
+   "Enrichment for early finishers serves a few students and does nothing to monitor or support progress for the rest of the class."
+  ],
+  "d669-s1-l3-content-performance": [
+   "Best answer: the content standard names the skill to learn, and the performance standard says how well it must be demonstrated.",
+   "Close: an objective and a rubric are lesson-level tools. The scenario describes the two kinds of standards that guide them.",
+   "Formative and summative describe when and why assessment happens, not the difference between a skill and the level of proficiency.",
+   "Scope and sequence describes what is taught and in what order, not the difference between a skill and how well it is shown."
+  ],
+  "d669-oa-oral-01": [
+   "Pointing to a matching picture shows receptive vocabulary (understanding a word heard), not expressive use in speech.",
+   "Best answer: expressive vocabulary is using words in speech or writing. Using them in discussion and in new contexts shows real growth.",
+   "Close: matching a definition shows recognition, but it is not using the word, and without context it does not show flexible understanding.",
+   "Signaling when a word is heard is listening (receptive). Students never produce the words themselves."
+  ],
+  "d669-depth-20261126-6": [
+   "The student can already recount events. Asking for sequence again does not build the reasoning about why the character acted.",
+   "Close: feelings call for some inference, but the student needs to explain why the character chose, connecting clues to motivation.",
+   "Best answer: verbal reasoning means making inferences. Asking which clues suggest why the character chose connects evidence to motivation.",
+   "Word meaning is vocabulary. It may help understanding, but it does not develop reasoning about the character's motives."
+  ],
+  "d669-depth-20261126-7": [
+   "Close: wait time improves answers, but one volunteer still answers the teacher, so the I-R-E pattern and short replies remain.",
+   "Best answer: partners explaining, paraphrasing and responding to each other's reasoning replaces I-R-E with real student-to-student discourse.",
+   "Open questions help, but the teacher still praises and restates each answer, which keeps the teacher at the center of every exchange.",
+   "Random calling keeps students alert, but it invites quick one-word answers, the very pattern that limits discourse."
+  ],
+  "d669-s3-l2-3-transfer-2": [
+   "Repeating slowly may help, but it assumes the problem is pace. It does not find out which part confused the student.",
+   "Best answer: a specific clarifying question finds the exact part that was confusing, so the response can address it.",
+   "Close, but a yes or no question rarely reveals confusion, since many students say yes. It does not pinpoint what was unclear.",
+   "Sending the student to a peer passes on the problem without clarifying it, and the teacher learns nothing about what was unclear."
+  ],
+  "d669-s3-l2-review-transfer-1": [
+   "Politeness and quiet are classroom management. They are not why we respect different ways of communicating.",
+   "Close, but asking everyone to adopt one style erases differences instead of respecting them, which can shut some students out.",
+   "Avoiding topics limits discussion and learning. Respect means engaging with differences, not steering around them.",
+   "Best answer: respecting cultural differences in communication builds mutual understanding and trusting relationships in the class."
+  ],
+  "d669-s3-l2-review-transfer-2": [
+   "Silent reading can build comprehension, but there is no speaking or listening, so oral language is not developed.",
+   "Close: choral reading is oral and builds fluency, but there is no discussion of meaning, so comprehension is not the focus.",
+   "Best answer: talking about a text during a read-aloud develops oral language and comprehension at the same time.",
+   "An oral spelling bee uses speech, but it practices spelling, not comprehension of a text."
+  ],
+  "d669-s3-l2-intro-transfer-0": [
+   "Grammar in presentations is one narrow part of speaking, not the broad goal of speaking and listening instruction.",
+   "Best answer: the broad goal is effective communication, speaking clearly and listening well, across academic and social contexts.",
+   "Close: confident speaking matters, but it leaves out listening and the many contexts students must communicate in.",
+   "Turn-taking is one discussion skill. The goal is broader: communicating effectively, speaking and listening, in every context."
+  ],
+  "d669-s3-supplied-20261126-active-listening": [
+   "Planning a reply while the speaker talks splits attention, so the listener misses part of the message.",
+   "Best answer: eye contact and nodding show the speaker you are engaged and following, which is the heart of active listening.",
+   "Writing every word focuses on transcribing rather than understanding and responding, and it breaks eye contact with the speaker.",
+   "Close: not interrupting is polite, but silent waiting is passive. Active listening shows engagement while the speaker talks."
+  ],
+  "d669-s3-supplied-20261126-cultural-sensitivity": [
+   "Requiring the same norms for everyone ignores cultural differences, the opposite of cultural sensitivity.",
+   "Cultural sensitivity means acknowledging and respecting differences, not avoiding the subject.",
+   "Best answer: understanding and respecting different ways of communicating builds stronger relationships with students and families.",
+   "Close, but it is not mainly about language-learning speed. Its purpose is understanding, respect and stronger relationships."
+  ],
+  "d669-s3-supplied-20261126-healthy-foundations": [
+   "Phonics matters, but drilling it before social and emotional skills develop ignores the whole-child foundations that reading builds on.",
+   "Best answer: cognitive, emotional and social skills together form the foundation for reading, writing and understanding information.",
+   "Close, but literacy is not acquired on its own. All children need healthy foundations and instruction, not only those who start behind.",
+   "Physical health supports learning, but these foundations are about cognitive, emotional and social growth, not mainly nutrition."
+  ],
+  "d669-s3-representation-20261126-environment": [
+   "Quiet spaces can help, but reading alone in a quiet room does not supply the variety of books that builds literacy.",
+   "Logs count minutes, but tracking time does not give children access to the varied texts that grow interest and skill.",
+   "Best answer: a variety of books at home and at school builds skills, background knowledge and a love of reading.",
+   "Close: a leveled series offers texts, but one series for everyone limits variety, interest and representation."
+  ],
+  "d669-s3-representation-20261126-culture": [
+   "Culture influences literacy experiences, but it does not determine a reading level, and instruction still matters most for skill.",
+   "Close: texts that reflect students' cultures (mirrors) matter, but limiting texts to them removes windows onto other cultures.",
+   "Rich language experiences help vocabulary, but they do not replace explicit vocabulary instruction.",
+   "Best answer: cultural factors shape literacy by exposing children to varied languages, stories and ways of using language."
   ]
  }
 }

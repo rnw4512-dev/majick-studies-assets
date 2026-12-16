@@ -549,19 +549,28 @@
    "Entertain with invented events.": "Entertain readers with invented events."
   },
   "d669-oa-align-01": {
-   "Draw a favorite character.": "Draw a favorite character and label the drawing with the character's name.",
-   "Retell the setting using a map.": "Retell the story's setting using a map of the places the character visits.",
-   "Perform a scene without discussing the character's choices.": "Perform a scene from the story without discussing the character's choices."
+   "Draw a favorite character.": "Retell the story's main events in order, from the beginning to the end.",
+   "Retell the setting using a map.": "Describe the character's traits using two adjectives and one example.",
+   "Perform a scene without discussing the character's choices.": "Identify the story's problem and how it is finally solved by the end.",
+   "Draw a favorite character and label the drawing with the character's name.": "Retell the story's main events in order, from the beginning to the end.",
+   "Retell the story's setting using a map of the places the character visits.": "Describe the character's traits using two adjectives and one example.",
+   "Perform a scene from the story without discussing the character's choices.": "Identify the story's problem and how it is finally solved by the end."
   },
   "d669-oa-align-02": {
-   "Read the paragraph with expression.": "Read the paragraph aloud with expression while a partner listens.",
-   "Illustrate the topic without referring to details.": "Illustrate the paragraph's topic without referring to any of its details.",
-   "Write a persuasive response to the author's opinion.": "Write a persuasive response arguing against the author's opinion in the paragraph."
+   "Read the paragraph with expression.": "Write a summary of the paragraph that restates every sentence in its order.",
+   "Illustrate the topic without referring to details.": "Identify the topic of the paragraph and one detail that they find interesting.",
+   "Write a persuasive response to the author's opinion.": "List the paragraph's key vocabulary words and define each one from context.",
+   "Read the paragraph aloud with expression while a partner listens.": "Write a summary of the paragraph that restates every sentence in its order.",
+   "Illustrate the paragraph's topic without referring to any of its details.": "Identify the topic of the paragraph and one detail that they find interesting.",
+   "Write a persuasive response arguing against the author's opinion in the paragraph.": "List the paragraph's key vocabulary words and define each one from context."
   },
   "d669-oa-align-03": {
-   "List three events in chronological order.": "List three events from the text in chronological order.",
-   "Describe the main character.": "Describe the main character's appearance and feelings.",
-   "Predict a new ending.": "Predict a new ending and explain what would happen next instead."
+   "List three events in chronological order.": "Put the text's events in order using first, next and last.",
+   "Describe the main character.": "Identify the problem in the text and describe how it ends.",
+   "Predict a new ending.": "Compare two events and tell how they are alike and different.",
+   "List three events from the text in chronological order.": "Put the text's events in order using first, next and last.",
+   "Describe the main character's appearance and feelings.": "Identify the problem in the text and describe how it ends.",
+   "Predict a new ending and explain what would happen next instead.": "Compare two events and tell how they are alike and different."
   },
   "d669-oa-multi-01": {
    "Listen to the same reading again.": "Listen to the same read-aloud again and point to each picture as it appears.",
@@ -569,14 +578,20 @@
    "Listen with eyes closed.": "Listen with eyes closed and picture the story events in their minds."
   },
   "d669-oa-multi-02": {
-   "Students watch a video about letters.": "Students watch a video that shows each letter and its sound.",
-   "Students silently copy a word list.": "Students silently copy a list of words with the target spelling.",
-   "Students listen to a story and draw any favorite picture.": "Students listen to a story about letters and draw a picture of their favorite part."
+   "Students watch a video about letters.": "Students watch the teacher point to each letter and say its sound aloud.",
+   "Students silently copy a word list.": "Students trace each letter in sand while the teacher names the letters.",
+   "Students listen to a story and draw any favorite picture.": "Students sort picture cards by their beginning sound, then color the pictures.",
+   "Students watch a video that shows each letter and its sound.": "Students watch the teacher point to each letter and say its sound aloud.",
+   "Students silently copy a list of words with the target spelling.": "Students trace each letter in sand while the teacher names the letters.",
+   "Students listen to a story about letters and draw a picture of their favorite part.": "Students sort picture cards by their beginning sound, then color the pictures."
   },
   "d669-oa-multi-03": {
-   "Watch a science animation without using the text.": "Watch a science animation on the topic instead of reading the passage itself.",
-   "Copy the entire paragraph twice.": "Copy the entire passage twice so students remember its important information.",
-   "Color every unfamiliar word without explaining its meaning.": "Color every unfamiliar word in the passage without explaining or discussing what each one means."
+   "Watch a science animation without using the text.": "Act out the science process from the passage while the teacher narrates each of its steps.",
+   "Copy the entire paragraph twice.": "Highlight key terms in the passage, then build a labeled model of the process with clay.",
+   "Color every unfamiliar word without explaining its meaning.": "Listen to an audio version of the passage, then answer recall questions about its details.",
+   "Watch a science animation on the topic instead of reading the passage itself.": "Act out the science process from the passage while the teacher narrates each of its steps.",
+   "Copy the entire passage twice so students remember its important information.": "Highlight key terms in the passage, then build a labeled model of the process with clay.",
+   "Color every unfamiliar word in the passage without explaining or discussing what each one means.": "Listen to an audio version of the passage, then answer recall questions about its details."
   },
   "d669-oa-orth-02": {
    "Discuss what rabbits eat.": "Review the short-vowel sound in hop so the student hears the difference.",
@@ -592,9 +607,12 @@
    "Rearrange words to form a grammatical sentence.": "Rearrange scrambled words to form a grammatical sentence."
   },
   "d669-oa-oral-01": {
-   "Students repeat a dictionary definition without context.": "Students repeat each new word's dictionary definition from memory without using context.",
-   "Students silently underline every new word.": "Students silently underline every new word in a passage during independent reading.",
-   "Students count syllables without discussing meaning.": "Students count the syllables in each new word without discussing what it means."
+   "Students repeat a dictionary definition without context.": "Students point to the picture that matches each new word the teacher says aloud.",
+   "Students silently underline every new word.": "Students match each new word to its definition on a quiz that gives no context.",
+   "Students count syllables without discussing meaning.": "Students listen to the new words in a read-aloud and signal when they hear each one.",
+   "Students repeat each new word's dictionary definition from memory without using context.": "Students point to the picture that matches each new word the teacher says aloud.",
+   "Students silently underline every new word in a passage during independent reading.": "Students match each new word to its definition on a quiz that gives no context.",
+   "Students count the syllables in each new word without discussing what it means.": "Students listen to the new words in a read-aloud and signal when they hear each one."
   },
   "d669-oa-genre-01": {
    "Simile, because all comparisons use like or as.": "Simile, because the poem compares a hallway to a giant.",
@@ -646,9 +664,12 @@
    "Both have rhythm; the recurring stress arrangement in the first supplies evidence of meter.": "Both have rhythm; only the first's recurring stress arrangement shows meter."
   },
   "d669-depth-20261126-0": {
-   "Students name the story's author and illustrator.": "Students name the story's author and illustrator and describe the cover art in detail.",
-   "Students read the story aloud at a target rate.": "Students read the story aloud at a target rate with few decoding errors.",
-   "Students identify five unfamiliar words.": "Students identify and define five unfamiliar words from the story."
+   "Students name the story's author and illustrator.": "Students retell the story's events in order using first, next, then and last.",
+   "Students read the story aloud at a target rate.": "Students describe how the main character feels at the beginning and at the end.",
+   "Students identify five unfamiliar words.": "Students state the lesson of the story in one sentence without using its events.",
+   "Students name the story's author and illustrator and describe the cover art in detail.": "Students retell the story's events in order using first, next, then and last.",
+   "Students read the story aloud at a target rate with few decoding errors.": "Students describe how the main character feels at the beginning and at the end.",
+   "Students identify and define five unfamiliar words from the story.": "Students state the lesson of the story in one sentence without using its events."
   },
   "d669-depth-20261126-1": {
    "Introduce advanced patterns to maintain engagement.": "Introduce more advanced patterns each week to keep students engaged and challenged in lessons.",
@@ -687,14 +708,20 @@
    "Increase oral reading speed using a timed passage that contains both words.": "Practice segmenting and blending the syllables help-less until it is read smoothly."
   },
   "d669-depth-20261126-6": {
-   "What is the first letter in the character's name?": "What is the first letter in the character's name, and what sound does it make?",
-   "How many sentences are on this page?": "How many sentences are on this page, and which one is the longest?",
-   "Can you repeat the last sentence exactly?": "Can you repeat the last sentence exactly as I read it aloud?"
+   "What is the first letter in the character's name?": "What happened first, next and last in this part of the story?",
+   "How many sentences are on this page?": "How do you think the character felt when that happened to them?",
+   "Can you repeat the last sentence exactly?": "What does the word 'stubborn' mean in this sentence of the story?",
+   "What is the first letter in the character's name, and what sound does it make?": "What happened first, next and last in this part of the story?",
+   "How many sentences are on this page, and which one is the longest?": "How do you think the character felt when that happened to them?",
+   "Can you repeat the last sentence exactly as I read it aloud?": "What does the word 'stubborn' mean in this sentence of the story?"
   },
   "d669-depth-20261126-7": {
-   "Use more rapid teacher-led I-R-E exchanges.": "Use more rapid teacher-led I-R-E exchanges so that more students in the class get a turn to answer.",
-   "Require every student to copy the teacher's model answer.": "Require every student to copy the teacher's model answer into a discussion notebook.",
-   "Replace discussion with a silent multiple-choice quiz.": "Replace the discussion with a silent multiple-choice quiz on the same questions."
+   "Use more rapid teacher-led I-R-E exchanges.": "Wait three seconds after each question before calling on a volunteer to give the answer.",
+   "Require every student to copy the teacher's model answer.": "Ask more open-ended questions, then praise and restate each student's answer for the class.",
+   "Replace discussion with a silent multiple-choice quiz.": "Call on students at random so everyone must be ready to give a one-word answer quickly.",
+   "Use more rapid teacher-led I-R-E exchanges so that more students in the class get a turn to answer.": "Wait three seconds after each question before calling on a volunteer to give the answer.",
+   "Require every student to copy the teacher's model answer into a discussion notebook.": "Ask more open-ended questions, then praise and restate each student's answer for the class.",
+   "Replace the discussion with a silent multiple-choice quiz on the same questions.": "Call on students at random so everyone must be ready to give a one-word answer quickly."
   },
   "d669-depth-20261126-8": {
    "Require an immediate public response to every question.": "Require an immediate public response to every question so the learner builds confidence speaking in front of the class.",
@@ -722,27 +749,39 @@
    "Oral fluency": "Oral reading fluency"
   },
   "d669-s3-l2-intro-transfer-0": {
-   "Spelling only": "Spelling accuracy only",
-   "Identical gestures": "Identical gestures for everyone",
-   "Silent classrooms": "Quiet, silent classrooms"
+   "Spelling only": "Correct grammar in formal presentations",
+   "Identical gestures": "Confident speaking in front of a class",
+   "Silent classrooms": "Polite turn-taking in group discussions",
+   "Spelling accuracy only": "Correct grammar in formal presentations",
+   "Identical gestures for everyone": "Confident speaking in front of a class",
+   "Quiet, silent classrooms": "Polite turn-taking in group discussions"
   },
   "d669-s3-l2-2-transfer-1": {
    "Decoding": "Decoding practice",
    "Spelling": "Spelling review"
   },
   "d669-s3-l2-3-transfer-2": {
-   "Try harder.": "Just try harder next time.",
-   "You should know.": "You should already know.",
-   "Stop talking.": "Stop talking and listen."
+   "Try harder.": "Let me repeat it slowly.",
+   "You should know.": "Did you understand it?",
+   "Stop talking.": "Ask a friend to explain.",
+   "Just try harder next time.": "Let me repeat it slowly.",
+   "You should already know.": "Did you understand it?",
+   "Stop talking and listen.": "Ask a friend to explain."
   },
   "d669-s3-l2-review-transfer-1": {
-   "Enforce identical behavior": "Enforce identical behavior for all",
-   "Avoid discussion": "Avoid classroom discussion",
-   "Limit participation": "Limit student participation"
+   "Enforce identical behavior": "Keep discussions polite and quiet",
+   "Avoid discussion": "Help students adopt one shared style",
+   "Limit participation": "Avoid topics that might offend",
+   "Enforce identical behavior for all": "Keep discussions polite and quiet",
+   "Avoid classroom discussion": "Help students adopt one shared style",
+   "Limit student participation": "Avoid topics that might offend"
   },
   "d669-s3-l2-review-transfer-2": {
-   "Isolated handwriting": "Isolated handwriting practice",
-   "Copying letters": "Copying letters from the board"
+   "Isolated handwriting": "Choral reading of a familiar poem",
+   "Copying letters": "Oral spelling bee with partners",
+   "Silent spelling test": "Independent silent reading time",
+   "Isolated handwriting practice": "Choral reading of a familiar poem",
+   "Copying letters from the board": "Oral spelling bee with partners"
   },
   "d669-s2-summary-monitor": {
    "Rank students permanently": "Screen for reading risk",
@@ -797,32 +836,50 @@
    "Vocabulary, spelling and handwriting": "Vocabulary, spelling and handwriting automaticity"
   },
   "d669-s1-l2-diagnostic": {
-   "Repeat every phonics skill for the whole class": "Repeat every phonics skill from the year for the whole class",
-   "Wait until the next annual test": "Wait for the next annual test to confirm the difficulty",
-   "Assign a harder book without support": "Assign a harder book without support to build stamina"
+   "Repeat every phonics skill for the whole class": "Reteach blending, since it underlies all decoding skills",
+   "Wait until the next annual test": "Give a full phonics inventory before any new instruction",
+   "Assign a harder book without support": "Have the student read decodable texts with mixed vowels",
+   "Repeat every phonics skill from the year for the whole class": "Reteach blending, since it underlies all decoding skills",
+   "Wait for the next annual test to confirm the difficulty": "Give a full phonics inventory before any new instruction",
+   "Assign a harder book without support to build stamina": "Have the student read decodable texts with mixed vowels"
   },
   "d669-s1-l2-materials": {
-   "Ignoring accessibility": "Ignoring accessibility needs"
+   "Ignoring accessibility": "Student engagement",
+   "Ignoring accessibility needs": "Student engagement",
+   "Using one task for every student": "Differentiation of tasks",
+   "Avoiding progress checks": "Cost of resources"
   },
   "d669-s1-l2-mtss": {
-   "A fixed reading label": "A fixed reading label assigned to each student",
-   "A one-time book choice": "A one-time book choice for each group",
-   "A spelling game alone": "A spelling game used on its own"
+   "A fixed reading label": "Universal Design for Learning (UDL)",
+   "A one-time book choice": "Individualized Education Program (IEP)",
+   "A spelling game alone": "Gradual release of responsibility",
+   "A fixed reading label assigned to each student": "Universal Design for Learning (UDL)",
+   "A one-time book choice for each group": "Individualized Education Program (IEP)",
+   "A spelling game used on its own": "Gradual release of responsibility"
   },
   "d669-s1-l3-content-performance": {
-   "Phonology and semantics": "Phonology and semantics in oral language",
-   "Core instruction and recess": "Core instruction and recess scheduling",
-   "Materials and classroom decoration": "Materials selection and classroom decoration"
+   "Phonology and semantics": "Learning objective and assessment rubric",
+   "Core instruction and recess": "Formative and summative assessment",
+   "Materials and classroom decoration": "Scope and sequence of the curriculum",
+   "Phonology and semantics in oral language": "Learning objective and assessment rubric",
+   "Core instruction and recess scheduling": "Formative and summative assessment",
+   "Materials selection and classroom decoration": "Scope and sequence of the curriculum"
   },
   "d669-s1-l4-alignment": {
-   "Complete an unrelated word search": "Complete a word search unrelated to the text",
-   "Copy the cover illustration": "Copy the cover illustration and add a caption",
-   "Listen without discussing the organization": "Listen to the text without discussing its organization"
+   "Complete an unrelated word search": "Summarize the main idea of each section in order",
+   "Copy the cover illustration": "Label each heading, caption and bold word in the text",
+   "Listen without discussing the organization": "Read the text aloud with accuracy and expression",
+   "Complete a word search unrelated to the text": "Summarize the main idea of each section in order",
+   "Copy the cover illustration and add a caption": "Label each heading, caption and bold word in the text",
+   "Listen to the text without discussing its organization": "Read the text aloud with accuracy and expression"
   },
   "d669-s1-l4-progress": {
-   "Only an end-of-year grade": "Only an end-of-year grade for the whole unit",
-   "A new unrelated text every day": "A new unrelated text for students every day",
-   "One task regardless of student responses": "One task for everyone regardless of student responses"
+   "Only an end-of-year grade": "A pacing guide that keeps every lesson on schedule",
+   "A new unrelated text every day": "A final test that covers every skill in the unit",
+   "One task regardless of student responses": "Extra texts at a higher level for early finishers",
+   "Only an end-of-year grade for the whole unit": "A pacing guide that keeps every lesson on schedule",
+   "A new unrelated text for students every day": "A final test that covers every skill in the unit",
+   "One task for everyone regardless of student responses": "Extra texts at a higher level for early finishers"
   },
   "d669-s1-l1-quiz-1": {
    "Because literacy is not important for children": "Because literacy matters mainly for students who already read and write at grade level",
@@ -1120,6 +1177,36 @@
   "d669-s2-l3-10-composition": {
    "Keyboarding": "Spelling",
    "Letter formation": "Handwriting fluency"
+  },
+  "d669-s1-l2-sequence": {
+   "Discovery learning alone": "Explicit and direct",
+   "Unplanned exposure": "Diagnostic and responsive",
+   "Reading level labels": "Multisensory and engaging"
+  },
+  "d669-s3-supplied-20261126-active-listening": {
+   "Ignoring the speaker’s non-verbal cues.": "Planning your reply while the speaker is still talking.",
+   "Checking social media while pretending to listen.": "Writing down every word the speaker says during the talk.",
+   "Interrupting the speaker to ask questions.": "Staying silent and waiting until the speaker fully stops."
+  },
+  "d669-s3-supplied-20261126-cultural-sensitivity": {
+   "It allows individuals to disregard cultural differences.": "It ensures everyone follows the same speaking norms.",
+   "It limits understanding of non-verbal cues.": "It lets teachers avoid discussing cultural differences.",
+   "It encourages misunderstandings and conflicts.": "It mainly helps students learn a second language faster."
+  },
+  "d669-s3-supplied-20261126-healthy-foundations": {
+   "They are only necessary for children who struggle with reading.": "They help children reach reading benchmarks early by focusing on phonics drills before social and emotional skills develop.",
+   "They mainly focus on physical development and nutrition.": "They ensure children who start school behind receive intervention, since most other learners pick up literacy on their own.",
+   "They only support a child’s ability to memorize facts.": "They mainly support physical growth and nutrition, which matter more than cognitive skills for later reading and writing."
+  },
+  "d669-s3-representation-20261126-environment": {
+   "Absence of parental involvement in literacy activities.": "A quiet classroom where students mostly read on their own.",
+   "Limited exposure to reading materials.": "Daily reading logs that track the number of minutes read.",
+   "Lack of quiet spaces for reading.": "A single leveled reading series used by every student."
+  },
+  "d669-s3-representation-20261126-culture": {
+   "By discouraging reading activities altogether.": "By shaping students' reading level more than instruction does.",
+   "By promoting a monocultural perspective in reading materials.": "By requiring texts written only about students' own cultures.",
+   "By enforcing strict reading routines.": "By replacing the need for explicit vocabulary instruction."
   }
  }
 }
