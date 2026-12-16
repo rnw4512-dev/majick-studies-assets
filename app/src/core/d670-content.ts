@@ -503,5 +503,192 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l2-questioning",
+  "title": "2.2 Questioning Using Bloom's Taxonomy",
+  "notes": [
+    "Questioning before, during and after reading supports active meaning construction, clarification, connections and comprehension monitoring.",
+    "Bloom's six levels: Remember, Understand, Apply, Analyze, Evaluate, Create. Tier 2 academic vocabulary supports understanding and generating questions.",
+    "Video transcript Writing Higher Order Questions: teacher uses Frayer Model quadrants as brainstorming, Costa question starters, Bloom verb cards and text observations to generate questions about Iqbal.",
+    "Students notice quotations, surprising details and reactions, then turn observations into questions. The teacher encourages student ownership of questioning.",
+    "Supplemental Charlotte's Web application: recall characters and setting; explain Charlotte's motivation; apply friendship lessons; compare relationships; justify judgments; create an alternative scene."
+  ],
+  "terms": {
+    "bloomsTaxonomy": "Hierarchical framework categorizing cognitive processes into six levels",
+    "questioning": "Generating and answering questions to construct meaning and monitor comprehension",
+    "higherOrderThinking": "Analysis, evaluation and creation",
+    "frayerModel": "Four-quadrant organizer used in the demonstration to brainstorm questions"
+  },
+  "questions": [
+    {
+      "id": "d670-bloom1",
+      "prompt": "A student notices a surprising quotation and turns it into a question. Which strategy from the video is illustrated?",
+      "options": [
+        "Text observations",
+        "Timed decoding",
+        "Final grading",
+        "Copying definitions"
+      ],
+      "answer": "Text observations",
+      "why": "The teacher encourages students to transform observations into questions."
+    },
+    {
+      "id": "d670-bloom2",
+      "prompt": "Which support helps students formulate questions at different cognitive levels?",
+      "options": [
+        "Only yes/no prompts",
+        "Bloom verb starter cards",
+        "Reading speed chart",
+        "Spelling dictation"
+      ],
+      "answer": "Bloom verb starter cards",
+      "why": "The demonstration uses cards with verbs at different levels."
+    },
+    {
+      "id": "d670-bloom3",
+      "prompt": "A learner cannot understand a question asking them to justify a decision. What support is most relevant?",
+      "options": [
+        "Skip the question",
+        "Give the answer",
+        "Explicitly teach the academic meaning of justify",
+        "Measure phoneme awareness"
+      ],
+      "answer": "Explicitly teach the academic meaning of justify",
+      "why": "Tier 2 vocabulary supports understanding the cognitive demand."
+    },
+    {
+      "id": "d670-bloom4",
+      "prompt": "Which task most directly targets evaluation?",
+      "options": [
+        "Name the characters",
+        "Retell the events",
+        "List unfamiliar words",
+        "Judge a character's decision and defend the judgment with evidence"
+      ],
+      "answer": "Judge a character's decision and defend the judgment with evidence",
+      "why": "Evaluation requires a supported judgment."
+    },
+    {
+      "id": "d670-bloom5",
+      "prompt": "Which activity promotes independent comprehension monitoring?",
+      "options": [
+        "Generate questions about confusing passages and seek evidence",
+        "Wait for the teacher to ask every question",
+        "Copy answers from peers",
+        "Read without stopping to think"
+      ],
+      "answer": "Generate questions about confusing passages and seek evidence",
+      "why": "Student-generated questions support active monitoring."
+    },
+    {
+      "id": "d670-bloom6",
+      "prompt": "A teacher asks students to develop a new solution to a story problem. Which level is targeted?",
+      "options": [
+        "Remember",
+        "Understand",
+        "Apply",
+        "Analyze",
+        "Evaluate",
+        "Create"
+      ],
+      "answer": "Create",
+      "why": "Creating an original solution targets Create."
+    }
+  ]
+},
+{
+  "id": "d670-s1-l2-questioning-wgu",
+  "title": "2.2 Official WGU Bloom's Taxonomy Guided Practice",
+  "notes": [
+    "Supplied WGU matching activity adapted into six individual questions; original classifications preserved."
+  ],
+  "terms": {},
+  "questions": [
+    {
+      "id": "d670-wgu-bloom1",
+      "prompt": "Students answer questions about what happened in a story. Which level of Bloom's Taxonomy is being used?",
+      "options": [
+        "Remember",
+        "Understand",
+        "Apply",
+        "Analyze",
+        "Evaluate",
+        "Create"
+      ],
+      "answer": "Remember",
+      "why": "Recall specific details."
+    },
+    {
+      "id": "d670-wgu-bloom2",
+      "prompt": "Students describe the main character. Which level of Bloom's Taxonomy is being used?",
+      "options": [
+        "Remember",
+        "Understand",
+        "Apply",
+        "Analyze",
+        "Evaluate",
+        "Create"
+      ],
+      "answer": "Understand",
+      "why": "Explain meaning."
+    },
+    {
+      "id": "d670-wgu-bloom3",
+      "prompt": "Students determine what course of action they would take if faced with the same problem as a character. Which level of Bloom's Taxonomy is being used?",
+      "options": [
+        "Remember",
+        "Understand",
+        "Apply",
+        "Analyze",
+        "Evaluate",
+        "Create"
+      ],
+      "answer": "Apply",
+      "why": "Use knowledge in a new situation."
+    },
+    {
+      "id": "d670-wgu-bloom4",
+      "prompt": "Students compare and contrast two different animals in a similar habitat. Which level of Bloom's Taxonomy is being used?",
+      "options": [
+        "Remember",
+        "Understand",
+        "Apply",
+        "Analyze",
+        "Evaluate",
+        "Create"
+      ],
+      "answer": "Analyze",
+      "why": "Examine relationships and differences."
+    },
+    {
+      "id": "d670-wgu-bloom5",
+      "prompt": "Students debate whether a historical event impacted modern life. Which level of Bloom's Taxonomy is being used?",
+      "options": [
+        "Remember",
+        "Understand",
+        "Apply",
+        "Analyze",
+        "Evaluate",
+        "Create"
+      ],
+      "answer": "Evaluate",
+      "why": "Make and justify judgments."
+    },
+    {
+      "id": "d670-wgu-bloom6",
+      "prompt": "Students create a diagram of the water cycle. Which level of Bloom's Taxonomy is being used?",
+      "options": [
+        "Remember",
+        "Understand",
+        "Apply",
+        "Analyze",
+        "Evaluate",
+        "Create"
+      ],
+      "answer": "Create",
+      "why": "Construct an original representation."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
