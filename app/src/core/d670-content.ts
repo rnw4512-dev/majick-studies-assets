@@ -227,5 +227,52 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-l1-wgu-review",
+  "title": "Lesson 1 Official WGU Knowledge Check (Ungraded)",
+  "notes": [
+    "These three questions are supplied WGU ungraded review items, not original Aetheria practice or an official performance assessment score.",
+    "Distinguish the five before-reading comprehension strategies in this review from the separate lesson preparation checklist."
+  ],
+  "terms": {},
+  "questions": [
+    {
+      "id": "d670-wgu-l1-1",
+      "prompt": "What are the essential stages of the process writing routine?",
+      "options": [
+        "Think, plan, write, revise",
+        "Read, write, edit, submit",
+        "Brainstorm, outline, proofread",
+        "Analyze, discuss, draft, publish"
+      ],
+      "answer": "Think, plan, write, revise",
+      "why": "The four stages are Think, plan, write, and revise."
+    },
+    {
+      "id": "d670-wgu-l1-2",
+      "prompt": "When selecting high-quality literature, what are some aspects of the three-lens framework that are important to consider?",
+      "options": [
+        "Lexile level, author's background, and publication date",
+        "Genre, plot, and characters",
+        "Theme, setting, and language style",
+        "Literary quality, cultural representation, and student interest"
+      ],
+      "answer": "Literary quality, cultural representation, and student interest",
+      "why": "Consider how well-written the book is, whether it includes diverse perspectives, and whether it appeals to readers."
+    },
+    {
+      "id": "d670-wgu-l1-3",
+      "prompt": "What are the five \"before reading\" strategies?",
+      "options": [
+        "Summarizing, inferring, analyzing, synthesizing, and evaluating",
+        "Predicting, questioning, activating prior knowledge, visualizing, and setting a purpose",
+        "Skimming, scanning, annotating, highlighting, and summarizing",
+        "Asking questions, making connections, and, inferring"
+      ],
+      "answer": "Predicting, questioning, activating prior knowledge, visualizing, and setting a purpose",
+      "why": "These strategies prepare students to predict, ask questions, recall existing knowledge, visualize and understand their reading purpose."
+    }
+  ]
+}
 ] as const
-// Notes summarize supplied WGU lesson pages; practice items are original, not official assessment questions.
+// Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
