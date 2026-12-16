@@ -454,5 +454,54 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l2-1-video",
+  "title": "2.1 Video Study: Make and Adjust Predictions",
+  "notes": [
+    "Source: WGU supplied transcript, Making Predictions to Help with Reading Comprehension, pages 1–3. Debbie explicitly introduces the strategy and elicits a student definition.",
+    "During An Extraordinary Egg, the teacher previews the cover and title, notices the word extraordinary, and pauses to ask where the third frog might be.",
+    "The teacher invites several predictions, reads on to check them and asks students whether predicting helped them enjoy the story.",
+    "Supplemental grades 4–6 application: require specific textual evidence, justification and recorded revisions. These extensions are not explicitly demonstrated in the transcript."
+  ],
+  "terms": {},
+  "questions": [
+    {
+      "id": "d670-predvid1",
+      "prompt": "In the demonstration, Debbie asks where the third frog might be, then reads the rest of the page. What strategy does this illustrate?",
+      "options": [
+        "Making and checking predictions",
+        "Final summative assessment",
+        "Phoneme blending",
+        "Editing a draft"
+      ],
+      "answer": "Making and checking predictions",
+      "why": "Students anticipate an event and read further to check their thinking."
+    },
+    {
+      "id": "d670-predvid2",
+      "prompt": "Before reading An Extraordinary Egg, Debbie examines the cover and title. What is the instructional purpose?",
+      "options": [
+        "Measure oral reading rate",
+        "Provide clues for initial predictions",
+        "Assess final comprehension",
+        "Teach punctuation"
+      ],
+      "answer": "Provide clues for initial predictions",
+      "why": "Text features provide information students can use to anticipate content."
+    },
+    {
+      "id": "d670-predvid3",
+      "prompt": "Which extension would strengthen the demonstrated routine for grades 4–6?",
+      "options": [
+        "Require everyone to make the same guess",
+        "Reveal the ending before reading",
+        "Ask students to cite evidence and justify revisions",
+        "Remove stopping points"
+      ],
+      "answer": "Ask students to cite evidence and justify revisions",
+      "why": "Upper elementary prediction instruction emphasizes evidence-based reasoning and revision."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
