@@ -4,7 +4,7 @@
  // and pulsing crystal light. Positions are painting % (room-cast.json), mapped through the cover rect like RoomLife.
  // Static art only: motion is CSS transforms and cross-fades. Everything stops under .school.still / .magic-paused.
  import data from './room-cast.json' with {type:'json'}
- import {sceneUrl,type SceneId} from './scene-config'
+ import {sceneUrl,sceneFor,type SceneId} from './scene-config'
  import {safeBox} from './particles'
  import type {CoverRect} from './cover-geometry'
  import type {Exclusion} from './anchor-layout'
@@ -15,6 +15,8 @@
  const helperArt=(a:string)=>a.includes('/')?art('stickers/'+a):art('assistants/'+a)
  let {room,cover,viewport,exclusion,small}:{room:SceneId;cover:CoverRect|null;viewport:{width:number;height:number};exclusion:Exclusion|null;small:boolean}=$props()
  const cast=data as unknown as Record<string,Actor[]>
+ // Window-glass mask for this painting (tools/window-glass.py): weather shows only on the glass, never inside the room.
+ let glass=$derived(sceneUrl('weather/'+sceneFor(room).file.replace(/\.webp$/,'')+'-glass.webp'))
  const art=(f:string)=>sceneUrl('cast/'+f+'.webp')
  const ratio:Record<string,number>={flame:1.35,book:.8,quill:1,butterfly:.8,petals:1,helper:1,bubbles:2.5,glow:1,drift:.9,float:.85,comet:.72}
  let actors=$derived.by(()=>{
@@ -33,7 +35,7 @@
 </script>
 <div class="room-cast" aria-hidden="true">
  {#each actors as a (a.key)}
-  <span class="actor {a.actor}" class:fly={a.fly} data-actor={a.actor} data-art={a.art} style:left={a.px+'px'} style:top={a.py+'px'} style:width={a.pw+'px'} style:height={a.ph+'px'} style:--dx={a.dx+'px'} style:--dy={a.dy+'px'} style:--delay={a.delay+'s'}>
+  <span class="actor {a.actor}" class:fly={a.fly} style:mask-image={a.actor==='weather'&&cover?'url('+glass+')':undefined} style:-webkit-mask-image={a.actor==='weather'&&cover?'url('+glass+')':undefined} style:mask-size={a.actor==='weather'&&cover?cover.width+'px '+cover.height+'px':undefined} style:-webkit-mask-size={a.actor==='weather'&&cover?cover.width+'px '+cover.height+'px':undefined} style:mask-position={a.actor==='weather'&&cover?(cover.left-a.px)+'px '+(cover.top-a.py)+'px':undefined} style:-webkit-mask-position={a.actor==='weather'&&cover?(cover.left-a.px)+'px '+(cover.top-a.py)+'px':undefined} data-actor={a.actor} data-art={a.art} style:left={a.px+'px'} style:top={a.py+'px'} style:width={a.pw+'px'} style:height={a.ph+'px'} style:--dx={a.dx+'px'} style:--dy={a.dy+'px'} style:--delay={a.delay+'s'}>
    {#if a.actor==='weather'}
     <i class="clouds"></i><i class="rain"></i><i class="mist"></i><i class="bolt"></i>
    {:else if a.actor==='fireflies'}
@@ -80,8 +82,8 @@
 @keyframes f4{0%,65%{opacity:0}75%,90%{opacity:1}100%{opacity:0}}
 @keyframes sway{0%,100%{transform:scaleY(1) skewX(0)}30%{transform:scaleY(1.05) skewX(-2deg)}65%{transform:scaleY(.96) skewX(2deg)}}
 @keyframes light{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
-/* Weather seen through windows: drifting clouds, slanted rain, low mist and a rare lightning flash. Clipped to the pane. */
-.weather{transform:none;overflow:hidden;border-radius:40% 40% 4% 4%/12% 12% 2% 2%;mix-blend-mode:screen;opacity:.9}
+/* Weather seen through windows: drifting clouds, slanted rain, low mist and a rare lightning flash. Masked to the window glass. */
+.weather{transform:none;overflow:hidden;mix-blend-mode:screen;opacity:.9;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
 .weather i{position:absolute;inset:0}
 .clouds{inset:0 -60% 0 -60%!important;background:radial-gradient(ellipse 22% 14% at 20% 18%,#c9c3ef55,transparent 70%),radial-gradient(ellipse 26% 12% at 55% 10%,#b7b0e655,transparent 70%),radial-gradient(ellipse 20% 12% at 85% 22%,#d2ccf544,transparent 70%);animation:clouds 46s linear var(--delay) infinite}
 .rain{inset:-46px 0 0 -46px!important;background:repeating-linear-gradient(105deg,transparent 0 9px,#d6e4ff55 9px 10px,transparent 10px 23px);background-size:46px 46px;animation:rain .6s linear infinite;opacity:.55;will-change:transform}
