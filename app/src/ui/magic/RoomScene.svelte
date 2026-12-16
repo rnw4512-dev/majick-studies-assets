@@ -9,7 +9,9 @@
   import type {Exclusion} from './anchor-layout'
   import AmbientScene from './AmbientScene.svelte'
   import { sceneFor, sceneUrl, type SceneId } from './scene-config'
-  let { room, portrait = false, reaction, guardian, guardians = [], toys = {}, furniture = [], onFurnitureMove }: { room: SceneId; portrait?: boolean; reaction?:RoomReaction; guardian?:ReturnType<typeof gameGuardian>; guardians?:ReturnType<typeof guardianView>[]; toys?:Record<string,string>; furniture?:PlacedFurniture[]; onFurnitureMove?:(key:string,u:number,v:number)=>void } = $props()
+  import RoomAvatar from '../avatar/RoomAvatar.svelte'
+  import type {AvatarLook} from '../../core/avatar'
+  let { room, portrait = false, reaction, guardian, guardians = [], toys = {}, furniture = [], onFurnitureMove, scholar = null, cheer = 0 }: { scholar?: AvatarLook|null; cheer?: number; room: SceneId; portrait?: boolean; reaction?:RoomReaction; guardian?:ReturnType<typeof gameGuardian>; guardians?:ReturnType<typeof guardianView>[]; toys?:Record<string,string>; furniture?:PlacedFurniture[]; onFurnitureMove?:(key:string,u:number,v:number)=>void } = $props()
   let scene = $derived(sceneFor(room))
   let image = $state<HTMLImageElement>()
   let cover = $state<CoverRect|null>(null)
@@ -41,6 +43,7 @@
   <div class="college-scene-light"></div>
   {#if portrait}<AmbientScene {room} {cover} {viewport} {exclusion} {small} {reaction} guardian={room==='sanctuary'&&guardians.length?undefined:guardian}/>{/if}
   {#if portrait&&room==='sanctuary'}<FurnitureLayer pieces={furniture} {cover} onMove={onFurnitureMove}/>{/if}
+  {#if portrait&&scholar}<RoomAvatar look={scholar} {cheer}/>{/if}
   {#if portrait&&room==='sanctuary'&&guardians.length}<GuardianHabitat {guardians} {toys} {viewport} {exclusion}/>{/if}
 </div>
 <style>
