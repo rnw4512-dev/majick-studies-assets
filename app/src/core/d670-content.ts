@@ -1348,5 +1348,39 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l2-wgu-review",
+  "title": "Lesson 2 Official WGU Knowledge Check (Ungraded)",
+  "notes": [
+    "Two supplied official knowledge-check questions. Both marked correct in WGU; no application mastery credit inferred."
+  ],
+  "terms": {},
+  "questions": [
+    {
+      "id": "d670-wgu-l2r1",
+      "prompt": "What are three ways students can make connections with the text?",
+      "options": [
+        "Text-to-self, text-to-world, and text-to-text",
+        "Personal, social, and academic connections",
+        "Literal, inferential, and evaluative connections",
+        "Emotional, historical, and cultural connections"
+      ],
+      "answer": "Text-to-self, text-to-world, and text-to-text",
+      "why": "Text-to-self relates personal experience, text-to-world relates real-world situations, and text-to-text relates other texts."
+    },
+    {
+      "id": "d670-wgu-l2r2",
+      "prompt": "When teaching students to make inferences, what is the teacher guiding them to do?",
+      "options": [
+        "Use only background knowledge to interpret the text.",
+        "Make educated guesses based on evidence, reasoning, and interpretation.",
+        "Memorize explicit information provided in the text.",
+        "Ask questions about the author's intentions before reading the text."
+      ],
+      "answer": "Make educated guesses based on evidence, reasoning, and interpretation.",
+      "why": "Inferencing draws conclusions through evidence, reasoning and interpretation."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
