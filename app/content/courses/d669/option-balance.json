@@ -2,99 +2,99 @@
  "note": "Authored rewording of course-question options so option length gives no clue to the answer (Claude, 2026-12-08). course.json stays an exact extraction of the legacy content; d669-content.ts applies these options by position (the correct option keeps its position). Every former wording is mapped in wgu-option-aliases.json so saved answers stay valid.",
  "questions": {
   "d669-oa-mentor-01": [
-   "Have students memorize a mentor text's setting paragraph so they can recite its descriptive words.",
-   "Show the book cover, talk about how its illustration shows the setting, then give a spelling test on the setting words.",
+   "Read the mentor text aloud, then have students list the sensory words they hear and use five of them in their own setting.",
+   "Have students rate the mentor text's setting and explain whether they liked it before writing a setting of their own.",
    "Model how an author establishes time, place and sensory details, co-write a setting, then invite independent application.",
-   "Ask students to copy the author's setting paragraph exactly, changing only the character names to their own."
+   "Give students a checklist of setting features to include, then have them write independently and check off the list."
   ],
   "d669-oa-mentor-02": [
-   "Assign additional handwriting drills so students can produce longer stories more quickly.",
-   "Read an informational article aloud and have students list its facts without discussing structure.",
-   "Require a longer story with more events, without modeling how a problem should develop.",
+   "Review the plot-stage definitions and have students label each stage in their own drafts.",
+   "Have students add more events to the rising action so their stories build toward a climax.",
+   "Give students a list of common story problems and have each choose one to add to a draft.",
    "Use a mentor story to examine how a problem develops, then plan a new conflict together."
   ],
   "d669-oa-info-03": [
-   "Add a personal opinion about butterflies to make the explanation more engaging.",
-   "Add character dialogue so a caterpillar describes each change in its own voice.",
+   "Add more facts about each stage so the reader has complete, accurate information.",
+   "Add a labeled diagram of the life cycle to go with the written steps.",
    "Use accurate sequencing and transitions such as first, next and finally.",
-   "Remove the factual steps and replace them with a labeled butterfly drawing."
+   "Combine the steps into longer sentences with more descriptive details."
   ],
   "d669-oa-info-05": [
    "Model a factual sentence about one labeled part.",
-   "Assign a five-paragraph plant report to complete independently.",
-   "Ask for a persuasive paragraph arguing why plants matter.",
-   "Teach narrative dialogue using plant parts as story characters."
+   "Have the child add more labels to the plant diagram.",
+   "Ask the child to write a paragraph about the plant.",
+   "Have the child copy a model report about plants."
   ],
   "d669-oa-info-12": [
-   "Assign a multi-source research report so the learner is challenged to write at greater length.",
-   "Focus feedback exclusively on spelling accuracy until every factual statement is error-free.",
-   "Replace factual writing with an opinion piece so the learner practices giving personal reasons.",
+   "Have the learner write more factual statements each day to build stamina and writing volume.",
+   "Provide a five-paragraph template so the learner can fill each paragraph with facts on a topic.",
+   "Teach the learner to add descriptive adjectives to each factual statement to make it richer.",
    "Model combining related sentences with meaningful connections, gradually building paragraphs."
   ],
   "d669-oa-final-03": [
-   "Writing stages are completed once, in a fixed order.",
-   "Editing for conventions is the same as drafting.",
+   "Poor planning before the drafting stage began.",
+   "Revising, since the draft is being reworked.",
    "The recursive nature of the writing process.",
-   "The writer has reached the conventional spelling stage."
+   "The editing stage of the writing process."
   ],
   "d669-oa-final-04": [
-   "I believe our school needs a garden for every class.",
-   "The garden whispered secrets to the curious child.",
-   "Please vote for a new garden at our school this spring.",
+   "I think plants are the most amazing living things.",
+   "One morning, Maya's bean plant sprouted a new leaf.",
+   "Everyone should remember to water their plants every single day.",
    "Plant roots absorb water and minerals from the soil."
   ],
   "d669-oa-final-05": [
    "A position supported by relevant evidence and reasoning.",
-   "An imaginary character who solves a magical problem with plastic.",
-   "A chronology of school events that is unrelated to waste.",
-   "A list of recycling vocabulary definitions without any claim."
+   "Facts about plastic waste presented clearly but without any viewpoint.",
+   "A personal story about seeing plastic on a local beach.",
+   "Strong feelings about plastic stated in vivid language."
   ],
   "d669-oa-final-06": [
-   "Correct every comma and spelling error before discussing the content.",
+   "Ask the writer to add more facts about the topic so the piece seems well informed.",
    "Ask the writer to select reasons and evidence directly supporting the viewpoint.",
-   "Suggest replacing the opinion with a fictional plot that holds a reader's interest.",
-   "Add a glossary of key terms, whether or not the reader will need one."
+   "Ask the writer to restate the opinion more strongly in the opening and conclusion.",
+   "Ask the writer to drop the facts and explain the opinion using personal feelings."
   ],
   "d669-oa-process-05": [
-   "Finish the whole draft first and research missing facts only when publishing.",
-   "Discard the entire draft and start over with a fresh topic.",
+   "Leave a placeholder, finish the draft, then research the fact while editing.",
+   "Keep drafting without the fact, since revising comes only at the end.",
    "Return to thinking and planning as needed, then continue drafting.",
-   "Correct the punctuation in the draft instead of investigating the gap."
+   "Ask the teacher for the fact so the draft can be finished on time."
   ],
   "d669-oa-process-06": [
    "Edit the conventions during review.",
-   "Change the main argument of the draft.",
-   "Brainstorm a different topic to write about.",
-   "Reorganize all of the paragraphs."
+   "Revise the draft's word choice.",
+   "Reread the draft aloud for flow.",
+   "Rewrite the whole draft more carefully."
   ],
   "d669-oa-process-07": [
-   "Add more technical terms so the announcement sounds official.",
-   "Remove all supporting details to keep the announcement short.",
-   "Change the topic to one kindergarten families prefer.",
+   "Add a glossary at the end that defines each technical term.",
+   "Make the announcement longer with more details.",
+   "Check the spelling of the technical terms used.",
    "Adapt vocabulary and tone to the intended readers."
   ],
   "d669-oa-genrewrite-05": [
-   "Both are narratives because each one describes the writer's own experiences with art.",
+   "Both are persuasive, since each writer supports a view with reasons of some kind.",
    "The first expresses an opinion; the second aims to persuade an audience to act.",
-   "The first is informational and the second is a poem about art funding.",
-   "They differ only in punctuation, since both state a view about art."
+   "The first is persuasive because it gives reasons; the second is informational.",
+   "The first is narrative because it is personal; the second is an opinion piece."
   ],
   "d669-oa-genrewrite-06": [
-   "Add a fictional character who loves the library to make the letter more memorable.",
-   "List favorite library books in detail without connecting them to the request for more hours.",
+   "Add strong feelings and exclamation points so the reader can see just how much it matters.",
+   "Add facts about the library's history and collection to show that it is important.",
    "Provide a clear claim, relevant evidence and a specific request to the decision maker.",
-   "Remove the claim and add vivid imagery describing the quiet library after school."
+   "Address the letter to classmates and list the reasons students enjoy the library."
   ],
   "d669-oa-genrewrite-07": [
    "A sequence of events with a conflict and resolution.",
-   "A list of cited statistics about new students.",
-   "A set of step-by-step instructions for finding classrooms.",
-   "A thesis urging the principal to change a school policy."
+   "Vivid descriptions of the new school's classrooms.",
+   "The writer's opinion about starting at new schools.",
+   "Facts about what new students need on their first day."
   ],
   "d669-oa-genrewrite-08": [
-   "Persuade readers to adopt a pet for the winter.",
-   "Entertain readers with invented events.",
-   "Express an unsupported personal preference.",
+   "Describe winter scenes vividly.",
+   "Give steps for helping animals.",
+   "Recount one animal's winter.",
    "Inform readers about a topic."
   ],
   "d669-oa-align-01": [
@@ -164,22 +164,22 @@
    "Advanced figurative language lessons to make the oral story more vivid."
   ],
   "d669-oa-writing-02": [
-   "Handwriting drills to make the explanation neater and easier to read.",
+   "More practice writing facts as complete, correct sentences.",
    "An organizer and explicit modeling of logical connections.",
-   "More letter-sound drills to support accurate spelling.",
-   "Speed-copying practice to increase writing fluency."
+   "A word bank of key content vocabulary for the explanation.",
+   "Time to brainstorm more ideas before writing a new draft."
   ],
   "d669-oa-spell-03": [
-   "The child cannot yet hear individual sounds in spoken words.",
-   "The child already spells conventionally in every word attempted.",
-   "The child is only copying letter shapes from the room without linking them to sounds.",
+   "The child is spelling conventionally now, since every spoken sound in each word is represented.",
+   "The child is semiphonetic, since some vowel spellings are still incorrect.",
+   "The child needs phonemic awareness work to hear the sounds in each word.",
    "The child represents sounds and is still learning conventional spelling patterns."
   ],
   "d669-oa-conv-02": [
-   "Require perfect spelling before the student is allowed to write independently again.",
-   "Ignore all writing mechanics for the rest of the school year so the student stays motivated.",
+   "Correct every spelling error on the draft so the student sees all of the conventional forms.",
+   "Praise the message and save spelling instruction for later grades and assessments.",
    "Praise the message and explicitly model one appropriate spelling or punctuation target.",
-   "Replace independent writing with copying correct adult sentences from the board."
+   "Have the student rewrite the piece, looking up each misspelled word in a dictionary."
   ],
   "d669-oa-writing-05": [
    "Planning, drafting, revising, editing and publishing.",
@@ -562,10 +562,10 @@
    "Labeled diagram showing water movement"
   ],
   "d669-s4-l1-3-main-idea": [
-   "Skip the headings and reread every detail",
+   "Reread the section slowly and highlight every fact",
    "Preview headings and connect them to key details",
-   "Memorize the page numbers of each section heading",
-   "Focus only on punctuation and capital letters"
+   "Summarize each sentence of the section in order",
+   "Look up unfamiliar words in the glossary first"
   ],
   "d669-s4-l1-3-structure": [
    "Identify the passage's antagonist and the main conflict of its plot",
@@ -575,21 +575,21 @@
   ],
   "d669-s4-l1-3-independent": [
    "Model choosing a feature for a reading goal, guide practice, then fade prompts",
-   "Remove nonfiction from independent reading until features are mastered",
-   "Require memorization of every feature name before reading any nonfiction",
-   "Continue prompting and giving each answer immediately so the student always succeeds"
+   "Give the student a list of features to use during every independent reading time",
+   "Keep prompting during each reading so the student always uses the features correctly",
+   "Quiz the student on the name and purpose of each text feature until mastered"
   ],
   "d669-s4-l1-3-assessment": [
-   "Recite the definitions of index, glossary and table of contents from memory",
-   "Copy a glossary entry and its page number into a notebook",
-   "Name three types of nonfiction books found in the library",
+   "Match each text feature to its definition on a vocabulary matching worksheet",
+   "Find and label every text feature that appears on two pages of a book",
+   "Explain in writing what an index, glossary and table of contents are for",
    "Locate a specific fact using an appropriate feature and explain the choice"
   ],
   "d669-s4-l1-3-accuracy": [
-   "Ask students to invent facts and treat them as historical evidence",
-   "Ignore the narrative structure and list only the dates mentioned",
+   "Retell the story's key events in order using a story map, without fact-checking",
+   "Fact-check the dates and names in the text without discussing its storyline",
    "Identify key events and separate documented facts from reconstructed dialogue",
-   "Treat every nonfiction story as a fantasy, since it uses familiar story elements"
+   "Compare the book with a fictional story on the same topic and list differences"
   ],
   "d669-s4-competency-20261126-audience": [
    "Tell a story with a fictional conflict instead of giving directions",
@@ -599,14 +599,14 @@
   ],
   "d669-s4-competency-20261126-compare": [
    "Fiction often imagines events, nonfiction presents facts, and poetry often uses concentrated language and deliberate form",
-   "All fiction uses rhyme, all nonfiction uses dialogue, and all poetry includes an index and a glossary",
-   "Nonfiction cannot use narrative structure, fiction cannot contain facts, and poetry must always be short",
-   "Poetry must always rhyme, fiction can never contain any real facts, and nonfiction never describes real people's daily lives"
+   "Fiction is always made up, nonfiction is always written as lists of facts, and poetry always rhymes and has a fixed meter",
+   "Fiction uses dialogue, nonfiction uses headings and other features, and poetry uses stanzas, so each genre has one feature",
+   "Fiction entertains, nonfiction informs and poetry expresses feelings, so their features never overlap in any single text"
   ],
   "d669-s4-competency-20261126-write-features": [
-   "Replace some facts with invented dialogue between insects",
-   "Remove all section divisions so that the report reads as one long block",
-   "Add rhyming lines about insects between the paragraphs",
+   "Add more facts to each paragraph so the report is more complete",
+   "Add vivid adjectives so the descriptions of insects come alive",
+   "Add a concluding paragraph that states the writer's own opinion of insects",
    "Add informative headings and captions explaining relevant images"
   ],
   "d669-s4-competency-20261126-teach-purpose": [

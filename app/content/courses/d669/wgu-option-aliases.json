@@ -465,88 +465,136 @@
    "Replace drawing and writing time with oral vocabulary drills.": "Replace drawing and writing activities with oral vocabulary practice about transportation and travel."
   },
   "d669-oa-mentor-01": {
-   "Have students memorize the entire text.": "Have students memorize a mentor text's setting paragraph so they can recite its descriptive words.",
-   "Show the cover and assign a spelling test.": "Show the book cover, talk about how its illustration shows the setting, then give a spelling test on the setting words.",
-   "Ask students to copy the author's setting exactly.": "Ask students to copy the author's setting paragraph exactly, changing only the character names to their own."
+   "Have students memorize the entire text.": "Read the mentor text aloud, then have students list the sensory words they hear and use five of them in their own setting.",
+   "Show the cover and assign a spelling test.": "Have students rate the mentor text's setting and explain whether they liked it before writing a setting of their own.",
+   "Ask students to copy the author's setting exactly.": "Give students a checklist of setting features to include, then have them write independently and check off the list.",
+   "Have students memorize a mentor text's setting paragraph so they can recite its descriptive words.": "Read the mentor text aloud, then have students list the sensory words they hear and use five of them in their own setting.",
+   "Show the book cover, talk about how its illustration shows the setting, then give a spelling test on the setting words.": "Have students rate the mentor text's setting and explain whether they liked it before writing a setting of their own.",
+   "Ask students to copy the author's setting paragraph exactly, changing only the character names to their own.": "Give students a checklist of setting features to include, then have them write independently and check off the list."
   },
   "d669-oa-mentor-02": {
-   "Assign additional handwriting drills.": "Assign additional handwriting drills so students can produce longer stories more quickly.",
-   "Read an informational article without discussing structure.": "Read an informational article aloud and have students list its facts without discussing structure.",
-   "Require a longer story without modeling.": "Require a longer story with more events, without modeling how a problem should develop."
+   "Assign additional handwriting drills.": "Review the plot-stage definitions and have students label each stage in their own drafts.",
+   "Read an informational article without discussing structure.": "Have students add more events to the rising action so their stories build toward a climax.",
+   "Require a longer story without modeling.": "Give students a list of common story problems and have each choose one to add to a draft.",
+   "Assign additional handwriting drills so students can produce longer stories more quickly.": "Review the plot-stage definitions and have students label each stage in their own drafts.",
+   "Read an informational article aloud and have students list its facts without discussing structure.": "Have students add more events to the rising action so their stories build toward a climax.",
+   "Require a longer story with more events, without modeling how a problem should develop.": "Give students a list of common story problems and have each choose one to add to a draft."
   },
   "d669-oa-info-03": {
-   "Add an unrelated personal opinion.": "Add a personal opinion about butterflies to make the explanation more engaging.",
-   "Add character dialogue.": "Add character dialogue so a caterpillar describes each change in its own voice.",
-   "Remove the factual explanation.": "Remove the factual steps and replace them with a labeled butterfly drawing."
+   "Add an unrelated personal opinion.": "Add more facts about each stage so the reader has complete, accurate information.",
+   "Add character dialogue.": "Add a labeled diagram of the life cycle to go with the written steps.",
+   "Remove the factual explanation.": "Combine the steps into longer sentences with more descriptive details.",
+   "Add a personal opinion about butterflies to make the explanation more engaging.": "Add more facts about each stage so the reader has complete, accurate information.",
+   "Add character dialogue so a caterpillar describes each change in its own voice.": "Add a labeled diagram of the life cycle to go with the written steps.",
+   "Remove the factual steps and replace them with a labeled butterfly drawing.": "Combine the steps into longer sentences with more descriptive details."
   },
   "d669-oa-info-05": {
-   "Assign a five-paragraph essay immediately.": "Assign a five-paragraph plant report to complete independently.",
-   "Require a persuasive argument.": "Ask for a persuasive paragraph arguing why plants matter.",
-   "Teach only narrative dialogue.": "Teach narrative dialogue using plant parts as story characters."
+   "Assign a five-paragraph essay immediately.": "Have the child add more labels to the plant diagram.",
+   "Require a persuasive argument.": "Ask the child to write a paragraph about the plant.",
+   "Teach only narrative dialogue.": "Have the child copy a model report about plants.",
+   "Assign a five-paragraph plant report to complete independently.": "Have the child add more labels to the plant diagram.",
+   "Ask for a persuasive paragraph arguing why plants matter.": "Ask the child to write a paragraph about the plant.",
+   "Teach narrative dialogue using plant parts as story characters.": "Have the child copy a model report about plants."
   },
   "d669-oa-info-12": {
-   "Require a complex research report without scaffolding.": "Assign a multi-source research report so the learner is challenged to write at greater length.",
-   "Focus exclusively on spelling.": "Focus feedback exclusively on spelling accuracy until every factual statement is error-free.",
-   "Replace factual writing with an opinion task.": "Replace factual writing with an opinion piece so the learner practices giving personal reasons.",
-   "Model how to combine related sentences using meaningful connections and gradually build paragraphs.": "Model combining related sentences with meaningful connections, gradually building paragraphs."
+   "Require a complex research report without scaffolding.": "Have the learner write more factual statements each day to build stamina and writing volume.",
+   "Focus exclusively on spelling.": "Provide a five-paragraph template so the learner can fill each paragraph with facts on a topic.",
+   "Replace factual writing with an opinion task.": "Teach the learner to add descriptive adjectives to each factual statement to make it richer.",
+   "Model how to combine related sentences using meaningful connections and gradually build paragraphs.": "Model combining related sentences with meaningful connections, gradually building paragraphs.",
+   "Assign a multi-source research report so the learner is challenged to write at greater length.": "Have the learner write more factual statements each day to build stamina and writing volume.",
+   "Focus feedback exclusively on spelling accuracy until every factual statement is error-free.": "Provide a five-paragraph template so the learner can fill each paragraph with facts on a topic.",
+   "Replace factual writing with an opinion piece so the learner practices giving personal reasons.": "Teach the learner to add descriptive adjectives to each factual statement to make it richer."
   },
   "d669-oa-final-03": {
-   "Writing stages must happen only once.": "Writing stages are completed once, in a fixed order.",
-   "Editing is identical to drafting.": "Editing for conventions is the same as drafting.",
-   "The conventional spelling stage.": "The writer has reached the conventional spelling stage."
+   "Writing stages must happen only once.": "Poor planning before the drafting stage began.",
+   "Editing is identical to drafting.": "Revising, since the draft is being reworked.",
+   "The conventional spelling stage.": "The editing stage of the writing process.",
+   "Writing stages are completed once, in a fixed order.": "Poor planning before the drafting stage began.",
+   "Editing for conventions is the same as drafting.": "Revising, since the draft is being reworked.",
+   "The writer has reached the conventional spelling stage.": "The editing stage of the writing process."
   },
   "d669-oa-final-04": {
-   "I believe our school needs a garden.": "I believe our school needs a garden for every class.",
-   "The garden whispered secrets to the child.": "The garden whispered secrets to the curious child.",
-   "Please vote for a new garden.": "Please vote for a new garden at our school this spring."
+   "I believe our school needs a garden.": "I think plants are the most amazing living things.",
+   "The garden whispered secrets to the child.": "One morning, Maya's bean plant sprouted a new leaf.",
+   "Please vote for a new garden.": "Everyone should remember to water their plants every single day.",
+   "I believe our school needs a garden for every class.": "I think plants are the most amazing living things.",
+   "The garden whispered secrets to the curious child.": "One morning, Maya's bean plant sprouted a new leaf.",
+   "Please vote for a new garden at our school this spring.": "Everyone should remember to water their plants every single day."
   },
   "d669-oa-final-05": {
-   "An imaginary character with a magical problem.": "An imaginary character who solves a magical problem with plastic.",
-   "An unrelated chronology of school events.": "A chronology of school events that is unrelated to waste.",
-   "A list of vocabulary definitions alone.": "A list of recycling vocabulary definitions without any claim."
+   "An imaginary character with a magical problem.": "Facts about plastic waste presented clearly but without any viewpoint.",
+   "An unrelated chronology of school events.": "A personal story about seeing plastic on a local beach.",
+   "A list of vocabulary definitions alone.": "Strong feelings about plastic stated in vivid language.",
+   "An imaginary character who solves a magical problem with plastic.": "Facts about plastic waste presented clearly but without any viewpoint.",
+   "A chronology of school events that is unrelated to waste.": "A personal story about seeing plastic on a local beach.",
+   "A list of recycling vocabulary definitions without any claim.": "Strong feelings about plastic stated in vivid language."
   },
   "d669-oa-final-06": {
-   "Correct every comma before discussing the content.": "Correct every comma and spelling error before discussing the content.",
-   "Replace the opinion with a fictional plot.": "Suggest replacing the opinion with a fictional plot that holds a reader's interest.",
-   "Add a glossary regardless of purpose.": "Add a glossary of key terms, whether or not the reader will need one."
+   "Correct every comma before discussing the content.": "Ask the writer to add more facts about the topic so the piece seems well informed.",
+   "Replace the opinion with a fictional plot.": "Ask the writer to restate the opinion more strongly in the opening and conclusion.",
+   "Add a glossary regardless of purpose.": "Ask the writer to drop the facts and explain the opinion using personal feelings.",
+   "Correct every comma and spelling error before discussing the content.": "Ask the writer to add more facts about the topic so the piece seems well informed.",
+   "Suggest replacing the opinion with a fictional plot that holds a reader's interest.": "Ask the writer to restate the opinion more strongly in the opening and conclusion.",
+   "Add a glossary of key terms, whether or not the reader will need one.": "Ask the writer to drop the facts and explain the opinion using personal feelings."
   },
   "d669-oa-process-05": {
-   "Finish drafting before researching anything.": "Finish the whole draft first and research missing facts only when publishing.",
-   "Discard the entire draft and start over.": "Discard the entire draft and start over with a fresh topic.",
-   "Correct punctuation instead of investigating.": "Correct the punctuation in the draft instead of investigating the gap."
+   "Finish drafting before researching anything.": "Leave a placeholder, finish the draft, then research the fact while editing.",
+   "Discard the entire draft and start over.": "Keep drafting without the fact, since revising comes only at the end.",
+   "Correct punctuation instead of investigating.": "Ask the teacher for the fact so the draft can be finished on time.",
+   "Finish the whole draft first and research missing facts only when publishing.": "Leave a placeholder, finish the draft, then research the fact while editing.",
+   "Discard the entire draft and start over with a fresh topic.": "Keep drafting without the fact, since revising comes only at the end.",
+   "Correct the punctuation in the draft instead of investigating the gap.": "Ask the teacher for the fact so the draft can be finished on time."
   },
   "d669-oa-process-06": {
-   "Change the main argument.": "Change the main argument of the draft.",
-   "Brainstorm another topic.": "Brainstorm a different topic to write about.",
-   "Reorganize all paragraphs.": "Reorganize all of the paragraphs."
+   "Change the main argument.": "Revise the draft's word choice.",
+   "Brainstorm another topic.": "Reread the draft aloud for flow.",
+   "Reorganize all paragraphs.": "Rewrite the whole draft more carefully.",
+   "Change the main argument of the draft.": "Revise the draft's word choice.",
+   "Brainstorm a different topic to write about.": "Reread the draft aloud for flow.",
+   "Reorganize all of the paragraphs.": "Rewrite the whole draft more carefully."
   },
   "d669-oa-process-07": {
-   "Add more technical terms.": "Add more technical terms so the announcement sounds official.",
-   "Remove all supporting details.": "Remove all supporting details to keep the announcement short.",
-   "Change the topic entirely.": "Change the topic to one kindergarten families prefer."
+   "Add more technical terms.": "Add a glossary at the end that defines each technical term.",
+   "Remove all supporting details.": "Make the announcement longer with more details.",
+   "Change the topic entirely.": "Check the spelling of the technical terms used.",
+   "Add more technical terms so the announcement sounds official.": "Add a glossary at the end that defines each technical term.",
+   "Remove all supporting details to keep the announcement short.": "Make the announcement longer with more details.",
+   "Change the topic to one kindergarten families prefer.": "Check the spelling of the technical terms used."
   },
   "d669-oa-genrewrite-02": {
    "Fantasy": "Fantasy adventure",
    "Fable": "Animal fable"
   },
   "d669-oa-genrewrite-05": {
-   "Both are only narratives.": "Both are narratives because each one describes the writer's own experiences with art.",
-   "The first is informational; the second is a poem.": "The first is informational and the second is a poem about art funding.",
-   "The second differs only in punctuation.": "They differ only in punctuation, since both state a view about art."
+   "Both are only narratives.": "Both are persuasive, since each writer supports a view with reasons of some kind.",
+   "The first is informational; the second is a poem.": "The first is persuasive because it gives reasons; the second is informational.",
+   "The second differs only in punctuation.": "The first is narrative because it is personal; the second is an opinion piece.",
+   "Both are narratives because each one describes the writer's own experiences with art.": "Both are persuasive, since each writer supports a view with reasons of some kind.",
+   "The first is informational and the second is a poem about art funding.": "The first is persuasive because it gives reasons; the second is informational.",
+   "They differ only in punctuation, since both state a view about art.": "The first is narrative because it is personal; the second is an opinion piece."
   },
   "d669-oa-genrewrite-06": {
-   "Add an unrelated fictional character.": "Add a fictional character who loves the library to make the letter more memorable.",
-   "List favorite books without connecting them to the request.": "List favorite library books in detail without connecting them to the request for more hours.",
-   "Remove the claim and add imagery.": "Remove the claim and add vivid imagery describing the quiet library after school."
+   "Add an unrelated fictional character.": "Add strong feelings and exclamation points so the reader can see just how much it matters.",
+   "List favorite books without connecting them to the request.": "Add facts about the library's history and collection to show that it is important.",
+   "Remove the claim and add imagery.": "Address the letter to classmates and list the reasons students enjoy the library.",
+   "Add a fictional character who loves the library to make the letter more memorable.": "Add strong feelings and exclamation points so the reader can see just how much it matters.",
+   "List favorite library books in detail without connecting them to the request for more hours.": "Add facts about the library's history and collection to show that it is important.",
+   "Remove the claim and add vivid imagery describing the quiet library after school.": "Address the letter to classmates and list the reasons students enjoy the library."
   },
   "d669-oa-genrewrite-07": {
-   "A list of cited statistics only.": "A list of cited statistics about new students.",
-   "A set of step-by-step instructions.": "A set of step-by-step instructions for finding classrooms.",
-   "A thesis urging a policy change.": "A thesis urging the principal to change a school policy."
+   "A list of cited statistics only.": "Vivid descriptions of the new school's classrooms.",
+   "A set of step-by-step instructions.": "The writer's opinion about starting at new schools.",
+   "A thesis urging a policy change.": "Facts about what new students need on their first day.",
+   "A list of cited statistics about new students.": "Vivid descriptions of the new school's classrooms.",
+   "A set of step-by-step instructions for finding classrooms.": "The writer's opinion about starting at new schools.",
+   "A thesis urging the principal to change a school policy.": "Facts about what new students need on their first day."
   },
   "d669-oa-genrewrite-08": {
-   "Persuade readers to adopt a pet.": "Persuade readers to adopt a pet for the winter.",
-   "Entertain with invented events.": "Entertain readers with invented events."
+   "Persuade readers to adopt a pet.": "Describe winter scenes vividly.",
+   "Entertain with invented events.": "Give steps for helping animals.",
+   "Persuade readers to adopt a pet for the winter.": "Describe winter scenes vividly.",
+   "Entertain readers with invented events.": "Give steps for helping animals.",
+   "Express an unsupported personal preference.": "Recount one animal's winter."
   },
   "d669-oa-align-01": {
    "Draw a favorite character.": "Retell the story's main events in order, from the beginning to the end.",
@@ -625,20 +673,29 @@
    "Advanced figurative language.": "Advanced figurative language lessons to make the oral story more vivid."
   },
   "d669-oa-writing-02": {
-   "Handwriting drills.": "Handwriting drills to make the explanation neater and easier to read.",
-   "More letter-sound drills only.": "More letter-sound drills to support accurate spelling.",
-   "Speed-copying practice.": "Speed-copying practice to increase writing fluency."
+   "Handwriting drills.": "More practice writing facts as complete, correct sentences.",
+   "More letter-sound drills only.": "A word bank of key content vocabulary for the explanation.",
+   "Speed-copying practice.": "Time to brainstorm more ideas before writing a new draft.",
+   "Handwriting drills to make the explanation neater and easier to read.": "More practice writing facts as complete, correct sentences.",
+   "More letter-sound drills to support accurate spelling.": "A word bank of key content vocabulary for the explanation.",
+   "Speed-copying practice to increase writing fluency.": "Time to brainstorm more ideas before writing a new draft."
   },
   "d669-oa-spell-03": {
-   "The child cannot hear any sounds.": "The child cannot yet hear individual sounds in spoken words.",
-   "The child is conventional in every word.": "The child already spells conventionally in every word attempted.",
-   "The child is only drawing letters.": "The child is only copying letter shapes from the room without linking them to sounds.",
-   "The child represents sounds and is developing knowledge of conventional spelling patterns.": "The child represents sounds and is still learning conventional spelling patterns."
+   "The child cannot hear any sounds.": "The child is spelling conventionally now, since every spoken sound in each word is represented.",
+   "The child is conventional in every word.": "The child is semiphonetic, since some vowel spellings are still incorrect.",
+   "The child is only drawing letters.": "The child needs phonemic awareness work to hear the sounds in each word.",
+   "The child represents sounds and is developing knowledge of conventional spelling patterns.": "The child represents sounds and is still learning conventional spelling patterns.",
+   "The child cannot yet hear individual sounds in spoken words.": "The child is spelling conventionally now, since every spoken sound in each word is represented.",
+   "The child already spells conventionally in every word attempted.": "The child is semiphonetic, since some vowel spellings are still incorrect.",
+   "The child is only copying letter shapes from the room without linking them to sounds.": "The child needs phonemic awareness work to hear the sounds in each word."
   },
   "d669-oa-conv-02": {
-   "Require perfect spelling before any independent writing.": "Require perfect spelling before the student is allowed to write independently again.",
-   "Ignore all writing mechanics throughout the year.": "Ignore all writing mechanics for the rest of the school year so the student stays motivated.",
-   "Replace writing with copying adult sentences.": "Replace independent writing with copying correct adult sentences from the board."
+   "Require perfect spelling before any independent writing.": "Correct every spelling error on the draft so the student sees all of the conventional forms.",
+   "Ignore all writing mechanics throughout the year.": "Praise the message and save spelling instruction for later grades and assessments.",
+   "Replace writing with copying adult sentences.": "Have the student rewrite the piece, looking up each misspelled word in a dictionary.",
+   "Require perfect spelling before the student is allowed to write independently again.": "Correct every spelling error on the draft so the student sees all of the conventional forms.",
+   "Ignore all writing mechanics for the rest of the school year so the student stays motivated.": "Praise the message and save spelling instruction for later grades and assessments.",
+   "Replace independent writing with copying correct adult sentences from the board.": "Have the student rewrite the piece, looking up each misspelled word in a dictionary."
   },
   "d669-oa-writing-05": {
    "Planning, drafting, editing, publishing.": "Planning, drafting, revising, editing and publishing.",
@@ -1131,9 +1188,12 @@
    "Chapter title alone": "Chapter title and page number"
   },
   "d669-s4-l1-3-main-idea": {
-   "Skip all headings": "Skip the headings and reread every detail",
-   "Memorize page numbers": "Memorize the page numbers of each section heading",
-   "Focus only on punctuation": "Focus only on punctuation and capital letters"
+   "Skip all headings": "Reread the section slowly and highlight every fact",
+   "Memorize page numbers": "Summarize each sentence of the section in order",
+   "Focus only on punctuation": "Look up unfamiliar words in the glossary first",
+   "Skip the headings and reread every detail": "Reread the section slowly and highlight every fact",
+   "Memorize the page numbers of each section heading": "Summarize each sentence of the section in order",
+   "Focus only on punctuation and capital letters": "Look up unfamiliar words in the glossary first"
   },
   "d669-s4-l1-3-structure": {
    "Identify the fictional antagonist": "Identify the passage's antagonist and the main conflict of its plot",
@@ -1141,19 +1201,28 @@
    "Retell it as an invented adventure": "Retell the passage as an invented adventure story"
   },
   "d669-s4-l1-3-independent": {
-   "Remove nonfiction from independent reading": "Remove nonfiction from independent reading until features are mastered",
-   "Require memorization of all feature names without reading": "Require memorization of every feature name before reading any nonfiction",
-   "Continue giving every answer immediately": "Continue prompting and giving each answer immediately so the student always succeeds"
+   "Remove nonfiction from independent reading": "Give the student a list of features to use during every independent reading time",
+   "Require memorization of all feature names without reading": "Keep prompting during each reading so the student always uses the features correctly",
+   "Continue giving every answer immediately": "Quiz the student on the name and purpose of each text feature until mastered",
+   "Remove nonfiction from independent reading until features are mastered": "Give the student a list of features to use during every independent reading time",
+   "Require memorization of every feature name before reading any nonfiction": "Keep prompting during each reading so the student always uses the features correctly",
+   "Continue prompting and giving each answer immediately so the student always succeeds": "Quiz the student on the name and purpose of each text feature until mastered"
   },
   "d669-s4-l1-3-assessment": {
-   "Recite the definition of index": "Recite the definitions of index, glossary and table of contents from memory",
-   "Copy a glossary entry": "Copy a glossary entry and its page number into a notebook",
-   "Name three types of books": "Name three types of nonfiction books found in the library"
+   "Recite the definition of index": "Match each text feature to its definition on a vocabulary matching worksheet",
+   "Copy a glossary entry": "Find and label every text feature that appears on two pages of a book",
+   "Name three types of books": "Explain in writing what an index, glossary and table of contents are for",
+   "Recite the definitions of index, glossary and table of contents from memory": "Match each text feature to its definition on a vocabulary matching worksheet",
+   "Copy a glossary entry and its page number into a notebook": "Find and label every text feature that appears on two pages of a book",
+   "Name three types of nonfiction books found in the library": "Explain in writing what an index, glossary and table of contents are for"
   },
   "d669-s4-l1-3-accuracy": {
-   "Ignore the narrative structure": "Ignore the narrative structure and list only the dates mentioned",
+   "Ignore the narrative structure": "Fact-check the dates and names in the text without discussing its storyline",
    "Identify key events and distinguish documented facts from any reconstructed dialogue": "Identify key events and separate documented facts from reconstructed dialogue",
-   "Treat every nonfiction story as a fantasy": "Treat every nonfiction story as a fantasy, since it uses familiar story elements"
+   "Treat every nonfiction story as a fantasy": "Compare the book with a fictional story on the same topic and list differences",
+   "Ask students to invent facts and treat them as historical evidence": "Retell the story's key events in order using a story map, without fact-checking",
+   "Ignore the narrative structure and list only the dates mentioned": "Fact-check the dates and names in the text without discussing its storyline",
+   "Treat every nonfiction story as a fantasy, since it uses familiar story elements": "Compare the book with a fictional story on the same topic and list differences"
   },
   "d669-s4-competency-20261126-audience": {
    "Use a fictional conflict without directions": "Tell a story with a fictional conflict instead of giving directions",
@@ -1162,14 +1231,20 @@
   },
   "d669-s4-competency-20261126-compare": {
    "Fiction often uses imagined events, nonfiction presents factual information, and poetry frequently uses concentrated expressive language and deliberate form": "Fiction often imagines events, nonfiction presents facts, and poetry often uses concentrated language and deliberate form",
-   "All fiction uses rhyme, all nonfiction uses dialogue, and all poetry has an index": "All fiction uses rhyme, all nonfiction uses dialogue, and all poetry includes an index and a glossary",
-   "Nonfiction cannot use narrative structure": "Nonfiction cannot use narrative structure, fiction cannot contain facts, and poetry must always be short",
-   "Poetry must rhyme and fiction cannot contain facts": "Poetry must always rhyme, fiction can never contain any real facts, and nonfiction never describes real people's daily lives"
+   "All fiction uses rhyme, all nonfiction uses dialogue, and all poetry has an index": "Fiction is always made up, nonfiction is always written as lists of facts, and poetry always rhymes and has a fixed meter",
+   "Nonfiction cannot use narrative structure": "Fiction uses dialogue, nonfiction uses headings and other features, and poetry uses stanzas, so each genre has one feature",
+   "Poetry must rhyme and fiction cannot contain facts": "Fiction entertains, nonfiction informs and poetry expresses feelings, so their features never overlap in any single text",
+   "All fiction uses rhyme, all nonfiction uses dialogue, and all poetry includes an index and a glossary": "Fiction is always made up, nonfiction is always written as lists of facts, and poetry always rhymes and has a fixed meter",
+   "Nonfiction cannot use narrative structure, fiction cannot contain facts, and poetry must always be short": "Fiction uses dialogue, nonfiction uses headings and other features, and poetry uses stanzas, so each genre has one feature",
+   "Poetry must always rhyme, fiction can never contain any real facts, and nonfiction never describes real people's daily lives": "Fiction entertains, nonfiction informs and poetry expresses feelings, so their features never overlap in any single text"
   },
   "d669-s4-competency-20261126-write-features": {
-   "Replace facts with invented dialogue": "Replace some facts with invented dialogue between insects",
-   "Remove all section divisions": "Remove all section divisions so that the report reads as one long block",
-   "Add unrelated rhyming lines": "Add rhyming lines about insects between the paragraphs"
+   "Replace facts with invented dialogue": "Add more facts to each paragraph so the report is more complete",
+   "Remove all section divisions": "Add vivid adjectives so the descriptions of insects come alive",
+   "Add unrelated rhyming lines": "Add a concluding paragraph that states the writer's own opinion of insects",
+   "Replace some facts with invented dialogue between insects": "Add more facts to each paragraph so the report is more complete",
+   "Remove all section divisions so that the report reads as one long block": "Add vivid adjectives so the descriptions of insects come alive",
+   "Add rhyming lines about insects between the paragraphs": "Add a concluding paragraph that states the writer's own opinion of insects"
   },
   "d669-s4-competency-20261126-teach-purpose": {
    "Memorize feature names without examining texts": "Memorize the names of text features without examining any real texts",

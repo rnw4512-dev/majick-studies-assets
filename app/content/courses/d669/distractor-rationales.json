@@ -400,6 +400,156 @@
    "Definitions and examples show recall, not comparison of features across genres.",
    "Listing features without texts shows recall, not the ability to compare them in actual passages.",
    "Best answer: explaining how each genre's features support its purpose shows mastery of comparing features across genres."
+  ],
+  "d669-oa-mentor-01": [
+   "Close: collecting sensory words borrows vocabulary, but students never study how the author builds time and place, and nothing is co-written.",
+   "Rating the setting is a personal response. It does not analyze the author's technique or show students how to use it.",
+   "Best answer: explicit analysis of the author's technique, shared writing, then independent use moves students from the model to their own setting.",
+   "A checklist names features but gives no model of how an author combines them, so students are left to write without seeing the craft."
+  ],
+  "d669-oa-mentor-02": [
+   "Students can already list the plot stages, so reviewing definitions repeats what they know instead of building a meaningful conflict.",
+   "Close: more events can make a story longer, but without a real problem driving them, the story still lacks a meaningful conflict.",
+   "A ready-made problem fills the gap on paper, but students never see how a problem develops and raises the stakes in a story.",
+   "Best answer: examining how a mentor author develops a problem, then planning one together, targets exactly the missing skill."
+  ],
+  "d669-oa-info-03": [
+   "More facts add information, but the explanation is unclear because the steps are out of order, not because facts are missing.",
+   "Close: a diagram helps readers picture the cycle, but the written explanation still needs ordered steps and transitions to be coherent.",
+   "Best answer: a life cycle must be explained in the right order, and transitions such as first, next and finally signal that order.",
+   "Longer sentences with more detail can make an unclear sequence even harder to follow. Coherence comes from order and transitions."
+  ],
+  "d669-oa-info-05": [
+   "Best answer: the child can label, so the next step is modeling a factual sentence about one part, building from labels to sentences.",
+   "More labels keep the child at the stage they already reached. The next step is turning a label into a sentence.",
+   "Close, but a paragraph skips a step. The child has not yet written single factual sentences, so a paragraph is too big a leap.",
+   "Copying a report produces text without teaching the child to compose a factual sentence of their own."
+  ],
+  "d669-oa-info-12": [
+   "More statements build volume, but they stay disconnected. The learner needs to connect sentences, not just write more of them.",
+   "Close: a template gives structure, but it jumps to five paragraphs before the learner can connect related sentences.",
+   "Adjectives make sentences richer, but each statement still stands alone. The next step is connecting ideas across sentences.",
+   "Best answer: modeling how to connect related sentences, then gradually building paragraphs, matches the learner's next step."
+  ],
+  "d669-oa-final-03": [
+   "Returning to the outline is not a failure. Good writers revisit earlier stages when drafting shows a problem.",
+   "Close: the writer is changing the work, but going back from drafting to the outline shows that the stages are recursive, not one stage.",
+   "Best answer: the writer moves back from drafting to planning. Writing stages are revisited as needed, which is recursion.",
+   "Editing fixes conventions such as spelling and punctuation. Rethinking the structure is planning and revision, not editing."
+  ],
+  "d669-oa-final-04": [
+   "I think signals an opinion: the writer shares a personal view rather than information.",
+   "This is narrative: a character, a time (one morning) and an event, even though it sounds realistic.",
+   "Close, because it sounds factual, but should makes it a persuasive or procedural statement telling readers what to do.",
+   "Best answer: a factual statement that explains how roots work, with no opinion, story or request, is informational writing."
+  ],
+  "d669-oa-final-05": [
+   "Best answer: an editorial argues a position, so a clear stance backed by relevant evidence and reasoning is its key feature.",
+   "Facts without a viewpoint make an informational piece. An editorial must take and argue a position.",
+   "Close: a personal story can be used as an example, but it is not the feature that makes the text an editorial.",
+   "Emotional language may persuade, but without evidence and reasoning it is not a well-supported editorial."
+  ],
+  "d669-oa-final-06": [
+   "The problem is that the facts do not connect to the opinion. Adding more facts leaves that problem in place.",
+   "Best answer: evidence must support the claim, so the writer needs reasons and evidence that connect directly to the viewpoint.",
+   "Close: a stronger statement of the opinion helps clarity, but it does not fix the missing support for the claim.",
+   "Personal feelings are not evidence. Dropping the facts removes support instead of replacing it with relevant support."
+  ],
+  "d669-oa-process-05": [
+   "Close: a placeholder can keep momentum, but editing is for conventions. Missing content sends the writer back to thinking and planning.",
+   "Writing is not strictly linear. Drafting on without an important fact weakens the piece and misses the recursive routine.",
+   "Best answer: the routine is recursive, so returning to think and plan to find the missing fact, then drafting on, is exactly right.",
+   "Getting the fact from the teacher skips the thinking and research the writer should do, so it does not reflect the routine."
+  ],
+  "d669-oa-process-06": [
+   "Best answer: periods and capitalization are conventions, and editing is the part of review that fixes conventions.",
+   "Word choice is a revision for meaning and style. It does not fix missing periods or capital letters.",
+   "Close: reading aloud can reveal where sentences end, but improving flow is not the same as editing the conventions.",
+   "The sequence is already clear. Rewriting everything is unnecessary when only the conventions need editing."
+  ],
+  "d669-oa-process-07": [
+   "Close: a glossary helps a little, but it keeps the jargon in the announcement. Adapting the language itself serves the readers better.",
+   "More details add length, and the unexplained terms would still confuse the families.",
+   "Correct spelling of the terms does not make them understandable to kindergarten families.",
+   "Best answer: audience guides word choice, so plain vocabulary and a friendly tone make the announcement work for these families."
+  ],
+  "d669-oa-genrewrite-05": [
+   "Close: both give reasons, but only the second tries to move an audience (the school board) to act. That is the difference.",
+   "Best answer: the first shares a supported personal view (opinion), and the second tries to persuade an audience to take action.",
+   "This reverses the two. Giving reasons for a favorite subject is opinion writing, and the funding request is persuasion, not information.",
+   "The first piece shares a view with reasons, which is opinion writing, not a story. The second is persuasive, not just an opinion."
+  ],
+  "d669-oa-genrewrite-06": [
+   "Strong feelings may grab attention, but without evidence and a clear request the letter is not convincing.",
+   "Close: facts can support a request, but these do not connect to the need for more hours or tell the reader what to do.",
+   "Best answer: a persuasive letter needs a clear claim, evidence that supports it and a specific request to the person who can decide.",
+   "Classmates cannot change library hours. Persuasion must address the decision maker with reasons that matter to them."
+  ],
+  "d669-oa-genrewrite-07": [
+   "Best answer: a narrative is built on events in order, with a problem and how it is resolved.",
+   "Close: description can enrich a narrative, but without a sequence of events and a conflict it is not a story.",
+   "An opinion about new schools belongs to opinion writing, not to a narrative about one child's first day.",
+   "Facts about what new students need make informational writing, not a narrative."
+  ],
+  "d669-oa-genrewrite-08": [
+   "Descriptive writing paints a picture. Headings, factual examples and a diagram signal informational purpose.",
+   "Steps for doing something make a procedure. This piece explains how animals adapt rather than telling readers what to do.",
+   "Close: recounting one animal's winter could be narrative nonfiction, but headings and factual examples point to explaining a topic.",
+   "Best answer: headings, factual examples and a diagram are features of informational writing that explains a topic."
+  ],
+  "d669-oa-writing-02": [
+   "The student already writes accurate sentences. The problem is connecting the ideas, not sentence correctness.",
+   "Best answer: an organizer and explicit modeling show how ideas connect logically, which is the missing part of composition.",
+   "Vocabulary can sharpen an explanation, but a word bank does not show the student how to link ideas together.",
+   "Close: brainstorming generates ideas, but the student already has ideas. They need help organizing and connecting them."
+  ],
+  "d669-oa-spell-03": [
+   "Trane is not the conventional spelling, so the child is not yet spelling conventionally, even though each sound is represented.",
+   "Semiphonetic spellers leave out sounds, often vowels. This child represents every sound, which is a later stage.",
+   "The child represents every sound in train, so they can hear the sounds. Phonemic awareness is not the gap.",
+   "Best answer: the child represents all the sounds and is learning spelling patterns such as ai, which shows movement toward transitional spelling."
+  ],
+  "d669-oa-conv-02": [
+   "Correcting every error can overwhelm a young writer and discourage writing, and it does not teach one pattern explicitly.",
+   "Close: praising the message is right, but holding back all instruction leaves the student without the conventions they are ready for.",
+   "Best answer: praising the message keeps the writer motivated, and one explicit target teaches conventions at a manageable pace.",
+   "Looking up every word turns writing into a chore, and a first grader cannot yet use a dictionary well for words they cannot spell."
+  ],
+  "d669-s4-l1-3-main-idea": [
+   "Highlighting every fact keeps the student focused on details, which is the problem. They need a way to see the big picture.",
+   "Best answer: headings signal the section's topic, and connecting them to key details helps the student find the main idea.",
+   "Close: summarizing can help, but sentence-by-sentence summaries keep the focus on details instead of the main topic.",
+   "Unfamiliar words are not the problem described. The student reads all the details but cannot see the main topic."
+  ],
+  "d669-s4-l1-3-accuracy": [
+   "Close: a story map builds story comprehension, but skipping fact-checking leaves out the accuracy that narrative nonfiction requires.",
+   "Fact-checking builds accuracy, but ignoring the storyline leaves out story comprehension, the other half of the goal.",
+   "Best answer: tracking key events builds story comprehension, and separating documented facts from reconstructed dialogue builds accuracy.",
+   "Comparing with fiction can show differences, but it does not check facts in the text or build understanding of its events."
+  ],
+  "d669-s4-l1-3-independent": [
+   "Best answer: modeling which feature fits a reading goal, guided practice, then fading prompts builds independent, strategic use.",
+   "A list reminds the student that features exist, but it does not model how to choose one for a reading goal.",
+   "Close: prompting gets correct use now, but never fading the prompts keeps the student dependent on the teacher.",
+   "The student can already identify features. Quizzing names and purposes repeats what they know instead of building independent use."
+  ],
+  "d669-s4-l1-3-assessment": [
+   "Matching definitions tests vocabulary about features, not the ability to use them to find information.",
+   "Finding and labeling features shows recognition, but not that the student can use a feature to answer a question.",
+   "Close: explaining purposes shows understanding of what each feature is for, but not that the student can use one to find a fact.",
+   "Best answer: using a feature to locate a fact, and explaining why it fit, measures real use rather than naming."
+  ],
+  "d669-s4-competency-20261126-compare": [
+   "Best answer: these are typical tendencies, not strict rules, which fits real texts such as narrative nonfiction and free verse.",
+   "Absolute words make this inaccurate: fiction can include facts, nonfiction can tell stories, and free verse does not rhyme.",
+   "Close: each genre often uses these features, but they are not exclusive. Nonfiction can use dialogue, and fiction can use headings.",
+   "These purposes are typical, but features do overlap. Narrative nonfiction informs through story, and poems can inform."
+  ],
+  "d669-s4-competency-20261126-write-features": [
+   "More facts add content, but they do not help the reader navigate the report or understand its images.",
+   "Vivid language suits descriptive writing. An informational report is made clearer by organization and explained visuals.",
+   "An opinion conclusion shifts the report toward opinion writing and does not support understanding of the information.",
+   "Best answer: headings organize the information and captions explain the images, both helping readers understand an informational report."
   ]
  }
 }
