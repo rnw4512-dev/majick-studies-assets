@@ -894,5 +894,197 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l2-4",
+  "title": "2.4 Reading Comprehension: Monitoring Comprehension",
+  "notes": [
+    "Metacognition is the broader process of planning, monitoring and evaluating one's thinking. Monitoring comprehension checks understanding and identifies breakdowns before, during and after reading, especially during reading.",
+    "Explicitly model noticing confusion, pausing, selecting a fix-up strategy and rechecking meaning through teacher think-alouds.",
+    "Ten strategies: identify confusion, reread, ask questions, summarize, use context clues, visualize, slow down, look back, look ahead and use fix-up strategies.",
+    "Strategies alone cannot compensate for gaps in vocabulary and background knowledge. Build knowledge across content areas through rich reading and discussion.",
+    "Reading Is Language (RIL) Model: oral language supports later reading development. Phonological, semantic, syntactic and pragmatic knowledge interact. Vocabulary differences reflect varied experiences and opportunities, not intelligence or potential.",
+    "Rich responsive conversational turns, interactive read-alouds, explicit vocabulary teaching and opportunities to use words support oral language. Reading increasingly supports vocabulary growth as proficiency develops.",
+    "Course adaptation example: define adaptation, connect to polar bear fur, discuss hot environments, repeat the word, partner explanation, then grade-level reading.",
+    "The course gives a qualified estimate of 60–70% comprehension variance associated with prior knowledge depending on conditions; underlying research not independently verified."
+  ],
+  "terms": {
+    "monitoringComprehension": "Checking understanding and noticing when meaning breaks down",
+    "metacognition": "Thinking about and managing one's thinking through planning, monitoring and evaluation",
+    "fixUpStrategy": "Action taken to restore comprehension",
+    "oralLanguage": "Language developed through listening and speaking",
+    "RIL": "Reading Is Language model emphasizing language as a foundation for reading",
+    "semanticKnowledge": "Knowledge of meaning",
+    "syntacticKnowledge": "Knowledge of sentence structure",
+    "pragmaticKnowledge": "Knowledge of language use in social contexts"
+  },
+  "questions": [
+    {
+      "id": "d670-mon1",
+      "prompt": "A student plans to slow down before reading a difficult article. Which broader process is illustrated?",
+      "options": [
+        "Metacognition",
+        "Phonemic blending",
+        "Spelling",
+        "Literal recall"
+      ],
+      "answer": "Metacognition",
+      "why": "Planning how to approach reading is metacognition."
+    },
+    {
+      "id": "d670-mon2",
+      "prompt": "A student notices a paragraph makes no sense and rereads it. Which process is most specifically demonstrated?",
+      "options": [
+        "Prediction only",
+        "Comprehension monitoring and repair",
+        "Word recognition only",
+        "Summative assessment"
+      ],
+      "answer": "Comprehension monitoring and repair",
+      "why": "The student detects a breakdown and applies a fix-up strategy."
+    },
+    {
+      "id": "d670-mon3",
+      "prompt": "A student rereads a science passage repeatedly but lacks knowledge of its central concept. What should the teacher prioritize?",
+      "options": [
+        "More timed reading",
+        "Easier texts indefinitely",
+        "Build relevant vocabulary and background knowledge",
+        "Require memorization of every sentence"
+      ],
+      "answer": "Build relevant vocabulary and background knowledge",
+      "why": "Strategies cannot substitute for necessary knowledge."
+    },
+    {
+      "id": "d670-mon4",
+      "prompt": "Which practice best reflects the RIL model in kindergarten?",
+      "options": [
+        "Delay oral vocabulary until independent reading",
+        "Teach only letter names",
+        "Avoid complex words",
+        "Combine foundational skills with rich conversation and explicit vocabulary"
+      ],
+      "answer": "Combine foundational skills with rich conversation and explicit vocabulary",
+      "why": "Oral language is foundational to later reading."
+    },
+    {
+      "id": "d670-mon5",
+      "prompt": "A teacher defines adaptation, discusses examples, invites partner explanations and reads a related text. Why is this effective?",
+      "options": [
+        "It builds word and conceptual knowledge through meaningful repeated use",
+        "It eliminates the need for decoding",
+        "It measures spelling speed",
+        "It isolates vocabulary from content"
+      ],
+      "answer": "It builds word and conceptual knowledge through meaningful repeated use",
+      "why": "The routine integrates oral language, knowledge and text."
+    },
+    {
+      "id": "d670-mon6",
+      "prompt": "A student returns to an earlier paragraph to resolve a confusing reference. Which strategy is most specific?",
+      "options": [
+        "Look ahead",
+        "Look back",
+        "Predict",
+        "Visualize"
+      ],
+      "answer": "Look back",
+      "why": "Looking back uses earlier information to clarify meaning."
+    },
+    {
+      "id": "d670-mon7",
+      "prompt": "Which language component concerns how language is used in social situations?",
+      "options": [
+        "Phonological",
+        "Semantic",
+        "Pragmatic",
+        "Alphabetic"
+      ],
+      "answer": "Pragmatic",
+      "why": "Pragmatic knowledge concerns language use in context."
+    },
+    {
+      "id": "d670-mon8",
+      "prompt": "Which teacher response to vocabulary differences is appropriate?",
+      "options": [
+        "Lower expectations",
+        "Assume limited intelligence",
+        "Wait until independent decoding",
+        "Increase meaningful opportunities to hear and use sophisticated language"
+      ],
+      "answer": "Increase meaningful opportunities to hear and use sophisticated language",
+      "why": "Differences in opportunity call for rich instruction, not reduced expectations."
+    },
+    {
+      "id": "d670-mon9",
+      "prompt": "After applying a fix-up strategy, what should a reader do?",
+      "options": [
+        "Check whether understanding has improved",
+        "Always move on immediately",
+        "Stop monitoring",
+        "Memorize the paragraph"
+      ],
+      "answer": "Check whether understanding has improved",
+      "why": "Rechecking meaning completes the repair cycle."
+    },
+    {
+      "id": "d670-mon10",
+      "prompt": "Which strategy uses upcoming text to clarify a confusing idea?",
+      "options": [
+        "Look back",
+        "Look ahead",
+        "Visualize",
+        "Summarize"
+      ],
+      "answer": "Look ahead",
+      "why": "Looking ahead seeks clarification in upcoming text."
+    }
+  ]
+},
+{
+  "id": "d670-s1-l2-4-wgu",
+  "title": "2.4 Official WGU Guided Practice",
+  "notes": [
+    "Three supplied official ungraded questions; scenario wording condensed, options and correct answers preserved."
+  ],
+  "terms": {},
+  "questions": [
+    {
+      "id": "d670-wgu-mon1",
+      "prompt": "Ms. Lopez asks fourth graders what to do when they realize they do not understand a confusing paragraph. Which response best demonstrates monitoring comprehension and a fix-up strategy?",
+      "options": [
+        "Sofia says, “I didn’t understand the paragraph, so I went back and reread it slowly to figure it out.”",
+        "Ethan says, “I used the words around the sentence to guess what one word meant.”",
+        "Liam says, “I imagined the scene in my head to picture what was happening.”",
+        "Ava says, “I said the paragraph in my own words: it was about the character leaving home.”"
+      ],
+      "answer": "Sofia says, “I didn’t understand the paragraph, so I went back and reread it slowly to figure it out.”",
+      "why": "Sofia identifies confusion and applies rereading to repair understanding."
+    },
+    {
+      "id": "d670-wgu-mon2",
+      "prompt": "A kindergarten teacher notices substantial vocabulary differences at the beginning of the year. Which explanation best reflects research on oral language development?",
+      "options": [
+        "Students with smaller vocabularies have not developed the cognitive ability to learn sophisticated words.",
+        "Vocabulary differences may reflect differences in children's previous experiences with conversation, language, books, background knowledge, and opportunities to hear and use a variety of words.",
+        "Vocabulary differences primarily result from students having different abilities to memorize words.",
+        "The teacher should wait until students can read independently before providing explicit vocabulary instruction."
+      ],
+      "answer": "Vocabulary differences may reflect differences in children's previous experiences with conversation, language, books, background knowledge, and opportunities to hear and use a variety of words.",
+      "why": "Vocabulary develops through varied language experiences and opportunities."
+    },
+    {
+      "id": "d670-wgu-mon3",
+      "prompt": "Which teacher practice is most likely to support vocabulary development for students who enter school with smaller vocabularies?",
+      "options": [
+        "Provide easier books until students' vocabulary catches up.",
+        "Focus primarily on memorizing weekly vocabulary lists.",
+        "Provide frequent opportunities for rich conversation, explicit vocabulary instruction, interactive reading, and knowledge building.",
+        "Wait to teach sophisticated vocabulary until students can decode grade-level text independently."
+      ],
+      "answer": "Provide frequent opportunities for rich conversation, explicit vocabulary instruction, interactive reading, and knowledge building.",
+      "why": "Rich language and knowledge-building opportunities support vocabulary development."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
