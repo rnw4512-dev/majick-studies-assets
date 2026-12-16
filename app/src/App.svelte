@@ -31,6 +31,7 @@
   import AtelierRoom from './ui/vault/AtelierRoom.svelte'
   import FocusTools from './ui/focus/FocusTools.svelte'
   import D670Study from './ui/D670Study.svelte'
+  import { avatarLook, hasSavedLook } from './core/avatar'
   let studyCourse=$state<'D669'|'D670'>('D669')
   import D669Study from './ui/d669/D669Study.svelte'
   import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
@@ -68,6 +69,8 @@
   }
   let heading = $state<HTMLHeadingElement>()
   let rewardCue = $state(0)
+  // the scholar stands in every room once a look has been saved in the wardrobe
+  let scholarLook = $derived(workspace && hasSavedLook(workspace.state) ? avatarLook(workspace.state) : null)
   const reactionQueue=new ReactionQueue()
   let roomReaction=$state<RoomReaction>()
   let reactionTimer:ReturnType<typeof setTimeout>|undefined
@@ -180,7 +183,7 @@
       {:else}
         {#if storyView}<header class="room-heading utility-heading story-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>The Whispering Library</h1></header>
         {:else}<section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
-          <RoomScene room={current} portrait={true} guardians={current==='sanctuary'&&workspace?Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)):[]} toys={current==='sanctuary'&&workspace?habitatToys(workspace.state):{}} furniture={current==='sanctuary'&&workspace?readFurniture(workspace.state):[]} onFurnitureMove={moveFurniturePiece} reaction={roomReaction?.room===current?roomReaction:undefined}/>
+          <RoomScene room={current} portrait={true} scholar={scholarLook} cheer={rewardCue} guardians={current==='sanctuary'&&workspace?Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)):[]} toys={current==='sanctuary'&&workspace?habitatToys(workspace.state):{}} furniture={current==='sanctuary'&&workspace?readFurniture(workspace.state):[]} onFurnitureMove={moveFurniturePiece} reaction={roomReaction?.room===current?roomReaction:undefined}/>
           <header class="scene-plaque">
             <h1 id="main-heading" tabindex="-1" bind:this={heading}>{room.name}</h1>
             {#if current === 'home'}<p>Welcome home, Scholar. Your lessons await.</p>{/if}
