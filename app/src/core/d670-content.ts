@@ -690,5 +690,209 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l2-3",
+  "title": "2.3 Reading Comprehension: Make Inferences & Connections",
+  "notes": [
+    "Inferencing combines text, visuals and background knowledge to construct meaning not directly stated. Complex texts increasingly require textual clues and prior knowledge.",
+    "Explicitly teach students to notice gaps, identify clues, activate relevant knowledge and adjust interpretations. Build missing background knowledge when needed.",
+    "Text-to-self connects personal experiences and emotions; text-to-text compares ideas, characters or themes across works; text-to-world connects real events, issues and concepts.",
+    "Transcript: Elke Blanchard reads Carlos and the Squash Plant to second graders, then revisits passages. She asks why Papa shakes his head, probes evidence, and encourages students to build on peers' ideas.",
+    "Blanchard connects Carlos's isolation and quick eating to hiding the plant, scaffolds the inference that stress contributes to fatigue, and uses partner discussion to interpret Mother's wink. These are interpretations discussed in the demonstration.",
+    "The supplied lesson describes vocabulary review before connections in Making Connections through a Fairy Tale; its transcript was not supplied."
+  ],
+  "terms": {
+    "inference": "Constructing implied meaning from clues and background knowledge",
+    "textToSelf": "Connecting text to personal experience",
+    "textToText": "Connecting a text to another text",
+    "textToWorld": "Connecting text to real-world events or concepts"
+  },
+  "questions": [
+    {
+      "id": "d670-inf1",
+      "prompt": "A character avoids eye contact and hides a broken vase. A student concludes the character may feel guilty. Which strategy is used?",
+      "options": [
+        "Inference",
+        "Literal recall",
+        "Decoding",
+        "Sequence"
+      ],
+      "answer": "Inference",
+      "why": "The student interprets implied meaning using clues."
+    },
+    {
+      "id": "d670-inf2",
+      "prompt": "A learner cannot infer why a character reacts to an unfamiliar cultural event. What should the teacher do?",
+      "options": [
+        "Require faster reading",
+        "Build relevant background knowledge and model the inference",
+        "Reveal every answer",
+        "Skip the passage"
+      ],
+      "answer": "Build relevant background knowledge and model the inference",
+      "why": "Missing background knowledge can impede inference."
+    },
+    {
+      "id": "d670-inf3",
+      "prompt": "A student compares friendship themes in two novels. Which connection is this?",
+      "options": [
+        "Text-to-self",
+        "Text-to-world",
+        "Text-to-text",
+        "Literal recall"
+      ],
+      "answer": "Text-to-text",
+      "why": "The student relates two texts."
+    },
+    {
+      "id": "d670-inf4",
+      "prompt": "A student links a fictional protest to a historical civil rights movement. Which connection is this?",
+      "options": [
+        "Text-to-text",
+        "Text-to-self",
+        "Prediction",
+        "Text-to-world"
+      ],
+      "answer": "Text-to-world",
+      "why": "The connection relates literature to real-world history."
+    },
+    {
+      "id": "d670-inf5",
+      "prompt": "In Blanchard's demonstration, why ask students what makes them think Papa doubts Carlos?",
+      "options": [
+        "To elicit evidence and reasoning for an inference",
+        "To test spelling",
+        "To assess reading speed",
+        "To identify a rhyme"
+      ],
+      "answer": "To elicit evidence and reasoning for an inference",
+      "why": "The teacher probes the reasoning behind implied meaning."
+    },
+    {
+      "id": "d670-inf6",
+      "prompt": "Which activity best extends the wink discussion to grades 4–6?",
+      "options": [
+        "Copy the passage",
+        "Ignore earlier events",
+        "Cite clues from multiple passages and justify an interpretation",
+        "Memorize the teacher's answer"
+      ],
+      "answer": "Cite clues from multiple passages and justify an interpretation",
+      "why": "Students integrate evidence and justify implied meaning."
+    },
+    {
+      "id": "d670-inf7",
+      "prompt": "A reader connects a character's loneliness to their own experience. Which strategy is used?",
+      "options": [
+        "Text-to-world",
+        "Text-to-self",
+        "Text-to-text",
+        "Sequencing"
+      ],
+      "answer": "Text-to-self",
+      "why": "The connection is personal."
+    },
+    {
+      "id": "d670-inf8",
+      "prompt": "New evidence contradicts an earlier inference. What should a reader do?",
+      "options": [
+        "Ignore the evidence",
+        "Stop reading",
+        "Keep the original interpretation",
+        "Reevaluate the inference using the new evidence"
+      ],
+      "answer": "Reevaluate the inference using the new evidence",
+      "why": "Inferencing is flexible and evidence-based."
+    }
+  ]
+},
+{
+  "id": "d670-s1-l2-3-wgu",
+  "title": "2.3 Official WGU Guided Practice",
+  "notes": [
+    "Official supplied ungraded items; matching activity adapted to individual questions."
+  ],
+  "terms": {},
+  "questions": [
+    {
+      "id": "d670-wgu-inf1",
+      "prompt": "Which statement best explains what inferencing is and why it is important for comprehension?",
+      "options": [
+        "Inferencing involves determining the main idea after reading by focusing on key details in the text.",
+        "Inferencing involves understanding meaning that is not directly stated by combining text, visuals, and background knowledge.",
+        "Inferencing involves identifying information that an author clearly states to support overall understanding.",
+        "Inferencing involves predicting future events in a text by paying close attention to early story details."
+      ],
+      "answer": "Inferencing involves understanding meaning that is not directly stated by combining text, visuals, and background knowledge.",
+      "why": "Readers combine clues with what they know to construct deeper meaning."
+    },
+    {
+      "id": "d670-wgu-conn1",
+      "prompt": "Have you experienced a similar situation as this character?",
+      "options": [
+        "text-to-self",
+        "text-to-text",
+        "text-to-world"
+      ],
+      "answer": "text-to-self",
+      "why": "Connects personal experience."
+    },
+    {
+      "id": "d670-wgu-conn2",
+      "prompt": "What other story does this part remind you of?",
+      "options": [
+        "text-to-self",
+        "text-to-text",
+        "text-to-world"
+      ],
+      "answer": "text-to-text",
+      "why": "Connects another story."
+    },
+    {
+      "id": "d670-wgu-conn3",
+      "prompt": "Where in our city looks like this illustration?",
+      "options": [
+        "text-to-self",
+        "text-to-text",
+        "text-to-world"
+      ],
+      "answer": "text-to-world",
+      "why": "Connects the real-world environment."
+    },
+    {
+      "id": "d670-wgu-conn4",
+      "prompt": "What other historical things were happening in the world when this story was taking place?",
+      "options": [
+        "text-to-self",
+        "text-to-text",
+        "text-to-world"
+      ],
+      "answer": "text-to-world",
+      "why": "Connects historical context."
+    },
+    {
+      "id": "d670-wgu-conn5",
+      "prompt": "Of all the character's reactions, which one do you most relate to?",
+      "options": [
+        "text-to-self",
+        "text-to-text",
+        "text-to-world"
+      ],
+      "answer": "text-to-self",
+      "why": "Connects personal feelings."
+    },
+    {
+      "id": "d670-wgu-conn6",
+      "prompt": "How did this ending differ from the other book we read?",
+      "options": [
+        "text-to-self",
+        "text-to-text",
+        "text-to-world"
+      ],
+      "answer": "text-to-text",
+      "why": "Compares another book."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
