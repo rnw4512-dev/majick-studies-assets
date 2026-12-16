@@ -1382,5 +1382,94 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l3-intro",
+  "title": "Lesson 3 Introduction: Planning for Instruction",
+  "notes": [
+    "Official learning objective: You will interleave reading comprehension strategies and knowledge of vocabulary acquisition into a small group lesson.",
+    "After-reading strategies help readers reflect on, consolidate and extend understanding, retain information and make connections.",
+    "Connecting reading and writing enables integrated lessons that reinforce language skills and deepen comprehension.",
+    "Comprehension assessment provides insight into understanding and informs future instruction.",
+    "Supplemental application: use evidence of difficulty with main ideas, inference, vocabulary or written expression to select targeted instruction."
+  ],
+  "terms": {
+    "afterReading": "Strategies to reflect on, consolidate and extend understanding after reading",
+    "comprehensionAssessment": "Gathering evidence of text understanding to inform instruction"
+  },
+  "questions": [
+    {
+      "id": "d670-wgu-l3i1",
+      "prompt": "How does connecting reading and writing support instructional planning?",
+      "options": [
+        "It ensures students have enough time for both reading and writing practice during class.",
+        "It helps students develop handwriting skills for better writing fluency.",
+        "It allows teachers to identify appropriate reading materials based on students' writing levels.",
+        "It enables teachers to design integrated lessons that reinforce language skills and deepen comprehension."
+      ],
+      "answer": "It enables teachers to design integrated lessons that reinforce language skills and deepen comprehension.",
+      "why": "Integrated reading and writing reinforce language and deepen comprehension."
+    },
+    {
+      "id": "d670-wgu-l3i2",
+      "prompt": "How can comprehension assessment support instructional planning?",
+      "options": [
+        "By assigning grades to students' reading assignments",
+        "By focusing solely on students' reading speed and fluency",
+        "By providing insight into students' understanding of text and informing future instruction",
+        "By evaluating students' handwriting and grammar skills"
+      ],
+      "answer": "By providing insight into students' understanding of text and informing future instruction",
+      "why": "Evidence of understanding guides subsequent instruction."
+    },
+    {
+      "id": "d670-l3intro1",
+      "prompt": "Which small-group activity best interleaves vocabulary, comprehension and writing?",
+      "options": [
+        "Copy isolated definitions",
+        "Teach relevant words, discuss a passage and write an evidence-based summary",
+        "Time oral reading only",
+        "Practice handwriting alone"
+      ],
+      "answer": "Teach relevant words, discuss a passage and write an evidence-based summary",
+      "why": "Integrated activities reinforce language and comprehension."
+    },
+    {
+      "id": "d670-l3intro2",
+      "prompt": "Students can recall events but cannot explain a character's implied motivation. What should the teacher plan next?",
+      "options": [
+        "Model inferencing using textual clues and background knowledge",
+        "Assign only spelling practice",
+        "Increase reading speed targets",
+        "Repeat the same grade without feedback"
+      ],
+      "answer": "Model inferencing using textual clues and background knowledge",
+      "why": "Assessment evidence identifies a need for inference instruction."
+    },
+    {
+      "id": "d670-l3intro3",
+      "prompt": "Which activity most directly serves an after-reading objective?",
+      "options": [
+        "Preview the title",
+        "Predict from the cover",
+        "Synthesize key ideas and connect them to another text",
+        "Identify unfamiliar words before reading"
+      ],
+      "answer": "Synthesize key ideas and connect them to another text",
+      "why": "After-reading strategies consolidate and extend meaning."
+    },
+    {
+      "id": "d670-l3intro4",
+      "prompt": "Students understand a passage orally but struggle to express their understanding in writing. Which support is appropriate?",
+      "options": [
+        "Eliminate writing",
+        "Assign unrelated worksheets",
+        "Focus only on speed",
+        "Model a written response and provide a writing frame"
+      ],
+      "answer": "Model a written response and provide a writing frame",
+      "why": "Scaffolding connects comprehension to written expression."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
