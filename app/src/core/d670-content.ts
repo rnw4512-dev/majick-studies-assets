@@ -165,5 +165,67 @@ export const d670Topics = [
 {"id":"d670-ts10","prompt":"A passage explains the steps for assembling a model rather than recounting historical events. Which classification is most precise?","options":["Persuasive","Narrative","Sequential","Descriptive"],"answer":"Sequential","why":"Sequential structure organizes steps or procedures in order."}
   ]
 }
+,{
+  "id": "d670-l1-review",
+  "title": "Lesson 1 Summary: Characteristics of Literacy Acquisition",
+  "notes": [
+    "Literacy acquisition integrates writing, vocabulary and comprehension. Writing supports coherent expression, vocabulary provides language tools for complex texts, and comprehension supports meaning and critical thinking.",
+    "The writing process develops language, text organization and written communication. Tier 2 vocabulary supports comprehension across subjects and contexts.",
+    "Before-reading instruction prepares readers by activating prior knowledge, establishing a purpose and engaging students with the text. Lesson 2 extends this work into during-reading instruction."
+  ],
+  "terms": {
+    "beforeReadingInstruction": "Strategies, activities and guidance that prepare readers before engaging with a text"
+  },
+  "questions": [
+    {
+      "id": "d670-l1r1",
+      "prompt": "Which lesson plan best integrates the three components of literacy acquisition?",
+      "options": [
+        "Teach spelling lists and assess handwriting",
+        "Preview background knowledge, teach academic vocabulary, read for a purpose and write an evidence-based response",
+        "Assign independent reading and record completion",
+        "Teach grammar rules without a text"
+      ],
+      "answer": "Preview background knowledge, teach academic vocabulary, read for a purpose and write an evidence-based response",
+      "why": "The plan connects vocabulary, comprehension and written expression."
+    },
+    {
+      "id": "d670-l1r2",
+      "prompt": "Why prioritize Tier 2 vocabulary when preparing students for complex texts across subjects?",
+      "options": [
+        "It replaces the need for comprehension strategies",
+        "It focuses exclusively on technical terminology",
+        "It provides versatile academic language useful across contexts",
+        "It eliminates the need for background knowledge"
+      ],
+      "answer": "It provides versatile academic language useful across contexts",
+      "why": "Tier 2 words support comprehension across disciplines."
+    },
+    {
+      "id": "d670-l1r3",
+      "prompt": "Which activity best prepares students before reading an unfamiliar informational text?",
+      "options": [
+        "Grade a final written response",
+        "Ask students to revise a completed summary",
+        "Evaluate their answers after reading",
+        "Activate relevant knowledge and establish a specific reading goal"
+      ],
+      "answer": "Activate relevant knowledge and establish a specific reading goal",
+      "why": "Before-reading instruction prepares students for purposeful engagement."
+    },
+    {
+      "id": "d670-l1r4",
+      "prompt": "How does the writing process contribute to literacy acquisition?",
+      "options": [
+        "It develops organization, language refinement and coherent expression",
+        "It separates writing from reading comprehension",
+        "It prioritizes copying over meaning",
+        "It limits revision to spelling"
+      ],
+      "answer": "It develops organization, language refinement and coherent expression",
+      "why": "Writing develops language skills, organization and effective communication."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original, not official assessment questions.
