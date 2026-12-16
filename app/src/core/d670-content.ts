@@ -274,5 +274,59 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l2-intro",
+  "title": "Lesson 2 Introduction: The Impact of Vocabulary on Reading Comprehension",
+  "notes": [
+    "Learning objective: You will integrate evidence-based vocabulary strategies to support comprehension.",
+    "During-reading strategies include making predictions, questioning, making inferences, making connections and comprehension monitoring. They support engagement, critical thinking and transfer.",
+    "Integrate vocabulary-building activities with comprehension strategies to support recognition and understanding of unfamiliar words in context.",
+    "After-reading strategies support reflection, consolidation and extension of understanding.",
+    "Questions in this introductory topic are supplied official WGU ungraded guided practice."
+  ],
+  "terms": {
+    "prediction": "Anticipating what may happen next using available information",
+    "inference": "Drawing a conclusion using evidence and prior knowledge",
+    "comprehensionMonitoring": "Checking understanding and addressing confusion while reading"
+  },
+  "questions": [
+    {
+      "id": "d670-wgu-l2i-1",
+      "prompt": "Why is making predictions an essential strategy in reading comprehension?",
+      "options": [
+        "It discourages students from forming connections with the text.",
+        "It encourages students to rely solely on the text for information.",
+        "It activates students' prior knowledge and connects them to the text.",
+        "It ensures students understand every detail in the text."
+      ],
+      "answer": "It activates students' prior knowledge and connects them to the text.",
+      "why": "Making predictions activates prior knowledge and engages students with the text, helping them anticipate and infer what might happen next."
+    },
+    {
+      "id": "d670-wgu-l2i-2",
+      "prompt": "Which during-reading comprehension strategy involves making educated guesses about what will happen next in the text?",
+      "options": [
+        "Making inferences",
+        "Making predictions",
+        "Making connections",
+        "Questioning"
+      ],
+      "answer": "Making predictions",
+      "why": "Making predictions helps readers engage with the text by anticipating what might occur next."
+    },
+    {
+      "id": "d670-wgu-l2i-3",
+      "prompt": "What is the primary purpose of after reading strategies?",
+      "options": [
+        "To predict the outcome of a text before reading",
+        "To prepare readers for upcoming texts",
+        "To reflect on, consolidate, and extend understanding of a text after reading",
+        "To activate prior knowledge before reading"
+      ],
+      "answer": "To reflect on, consolidate, and extend understanding of a text after reading",
+      "why": "After reading strategies support reflection, consolidation and extension of understanding after reading."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
