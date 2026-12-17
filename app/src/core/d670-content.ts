@@ -2070,5 +2070,75 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s2-intro",
+  "title": "Section 2 Introduction: Plans Literacy Instruction",
+  "notes": [
+    "Competency 2068.3.2: You will plan literacy instruction and assessment at the 4–6 level by designing experiences to meet rigorous learning goals for all individuals.",
+    "Lesson 1: Inclusive Literacy Strategies for All Learner Needs, including dyslexia, dysgraphia, English learners and other learner needs.",
+    "Lesson 2: Comprehensive Literacy Intervention Techniques, including morphology-related strategies and fluency interventions.",
+    "Lesson 3: Planning Assessments for Instructional Insights and Progress Monitoring, including assessment selection and progress monitoring.",
+    "Lesson 4: Vocabulary Instruction and Formative Assessment Integration, including targeted support.",
+    "Official employability skills: Lesson Plan Creation; Develop an Instructional Plan for Varied Learner Needs; Educational Evaluation Best Practices; Assessment Data Analysis for Adaptations.",
+    "Official preparation questions: Can I develop instructions to incorporate the reciprocal relationship of reading to writing? Can I plan explicit instruction that meets the needs of all learners incorporating writing to show the process of comprehension, including questioning techniques? Can I plan assessments to gather data for instructional decision making? Can I use formative assessment data to guide instruction and determine MTSS needs?",
+    "Supplemental clarification: differentiate based on evidence of learner needs and accessibility, not fixed learning-style labels. The introduction previews topics; detailed lesson content remains to be supplied."
+  ],
+  "terms": {
+    "formativeAssessment": "Gathering evidence during learning to guide instructional decisions",
+    "progressMonitoring": "Repeated measurement of student performance to evaluate growth and response to instruction",
+    "differentiation": "Adjusting instructional supports to learner needs while maintaining appropriate goals",
+    "instructionalAdaptation": "Changing instruction based on evidence of student needs"
+  },
+  "questions": [
+    {
+      "id": "d670-s2intro1",
+      "prompt": "Which plan best demonstrates the Section 2 competency?",
+      "options": [
+        "Assign identical unsupported tasks regardless of needs",
+        "Design rigorous literacy instruction with appropriate supports and aligned assessment",
+        "Select activities without learning objectives",
+        "Use only a final grade to plan instruction"
+      ],
+      "answer": "Design rigorous literacy instruction with appropriate supports and aligned assessment",
+      "why": "The competency emphasizes rigorous goals for diverse learners and aligned instruction and assessment."
+    },
+    {
+      "id": "d670-s2intro2",
+      "prompt": "A teacher notices several students cannot explain a word in context during guided practice. What is the best next step?",
+      "options": [
+        "Wait until the end of the year",
+        "Remove the word from instruction",
+        "Provide targeted vocabulary instruction and check understanding again",
+        "Assign unrelated copying"
+      ],
+      "answer": "Provide targeted vocabulary instruction and check understanding again",
+      "why": "Formative evidence informs targeted support."
+    },
+    {
+      "id": "d670-s2intro3",
+      "prompt": "Which evidence is most useful for evaluating response to a literacy intervention over time?",
+      "options": [
+        "Repeated aligned progress-monitoring measures",
+        "A single preference survey",
+        "Attendance alone",
+        "One unrelated spelling grade"
+      ],
+      "answer": "Repeated aligned progress-monitoring measures",
+      "why": "Repeated relevant measures help evaluate growth and instructional response."
+    },
+    {
+      "id": "d670-s2intro4",
+      "prompt": "Which approach explicitly connects reading and writing while supporting varied learners?",
+      "options": [
+        "Assign unrelated writing after silent reading",
+        "Remove evidence requirements for all struggling readers",
+        "Use only independent worksheets",
+        "Model text analysis, guide evidence-based responses and provide appropriate scaffolds"
+      ],
+      "answer": "Model text analysis, guide evidence-based responses and provide appropriate scaffolds",
+      "why": "Explicit reciprocal instruction and scaffolding support rigorous literacy goals."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
