@@ -2402,5 +2402,194 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s2-l1-2",
+  "title": "1.2 Reading and Writing Instruction for Dyslexia and Dysgraphia",
+  "notes": [
+    "Upper elementary dyslexia: inaccurate or slow word reading, multisyllabic decoding difficulties, weak spelling, frustration and comprehension affected by decoding effort. Dysgraphia: inconsistent handwriting, slow writing, organization and spelling difficulties, written output below verbal abilities. Signs alone do not establish diagnosis.",
+    "OG is structured, explicit, sequential, multisensory and individualized. Dyslexia supports: syllable types, morphology, cumulative review, automaticity, saying/seeing/writing/manipulating words. Dysgraphia supports: spelling patterns, handwriting, word-to-sentence-to-paragraph scaffolds, sound-symbol connections.",
+    "IMSE adapts OG methodology across MTSS tiers. Tier 1 core, Tier 2 supplemental targeted support, Tier 3 intensive individualized support. Supplemental: group size alone does not establish tier.",
+    "Education Week transcript (2023 Nov 2): methodology rather than curriculum, specific cumulative K–2 scope and sequence, carpet red words, sand writing, finger tapping phonemes, pounding syllables, hand under chin for syllables in apostrophe, compound word color coding, vowel teams, alternative graphemes c/k/ck for /k/. Teacher reports proficiency rising from about 25% to almost 50% over four years; anecdotal report, not causal evidence. Teacher describes confidence, metacognition and transfer across day.",
+    "Course activity: explore California dyslexia guidelines and state-specific resources; NY resources not independently researched in this update.",
+    "Official first guided practice marked correct Tier 2; second unanswered, best answer inferred individualized instruction. Other two videos not independently reviewed."
+  ],
+  "terms": {
+    "ortonGillingham": "a structured, multisensory method designed to teach reading and writing to individuals with dyslexia and other language-based learning differences",
+    "dyslexia": "a learning disorder characterized by difficulties with accurate and/or fluent word recognition and by poor spelling and decoding abilities",
+    "dysgraphia": "a learning disability that affects writing abilities, resulting in difficulties with spelling, handwriting, and organizing thoughts on paper",
+    "multisensoryInstruction": "Integrating relevant sensory and motor activities with explicit instruction",
+    "cumulativeReview": "Revisiting previously taught skills alongside new learning",
+    "automaticity": "Accurate, efficient performance with reduced conscious effort"
+  },
+  "questions": [
+    {
+      "id": "d670-wgu-og1",
+      "prompt": "A teacher is working with a small group of students during reading hour using plastic letters to support short vowel sounds in multisyllabic words. Which tier of instruction is being used?",
+      "options": [
+        "Tier 2",
+        "Tier 1",
+        "Tier 3"
+      ],
+      "answer": "Tier 2",
+      "why": "WGU identifies targeted supplemental small-group instruction as Tier 2 in this scenario."
+    },
+    {
+      "id": "d670-wgu-og2",
+      "prompt": "How can the teacher enhance the scenario to provide tier 3 instruction?",
+      "options": [
+        "Individualize instruction based on each student's specific needs, focusing on personalized phonetic rules and vowel combinations.",
+        "Rotate students through different reading stations using plastic letters for multisyllabic words.",
+        "Encourage students to work independently with the plastic letters to practice multisyllabic words.",
+        "Increase the size of the group to include more students with similar reading needs."
+      ],
+      "answer": "Individualize instruction based on each student's specific needs, focusing on personalized phonetic rules and vowel combinations.",
+      "why": "Best answer inferred from lesson principles; official feedback not supplied. Tier 3 increases individualization and intensity."
+    },
+    {
+      "id": "d670-og1",
+      "prompt": "A fourth grader reads unfamiliar multisyllabic words slowly and spells inaccurately. Which instruction targets the difficulty?",
+      "options": [
+        "Explicit syllable patterns and morphology",
+        "Handwriting alone",
+        "Silent reading alone",
+        "Avoid complex words"
+      ],
+      "answer": "Explicit syllable patterns and morphology",
+      "why": "Target decoding and spelling."
+    },
+    {
+      "id": "d670-og2",
+      "prompt": "A student explains ideas orally but struggles with handwriting and written organization. Which support is most appropriate?",
+      "options": [
+        "More copying without feedback",
+        "Scaffolded writing and explicit transcription instruction",
+        "Remove all literacy instruction",
+        "Increase reading speed demands"
+      ],
+      "answer": "Scaffolded writing and explicit transcription instruction",
+      "why": "Support written production directly."
+    },
+    {
+      "id": "d670-og3",
+      "prompt": "Which practice illustrates cumulative review?",
+      "options": [
+        "Teach unrelated words daily",
+        "Never revisit mastered skills",
+        "Review previously taught patterns while introducing new ones",
+        "Only assess at year end"
+      ],
+      "answer": "Review previously taught patterns while introducing new ones",
+      "why": "Cumulative review builds on prior instruction."
+    },
+    {
+      "id": "d670-og4",
+      "prompt": "Which action best illustrates multisensory phoneme-grapheme instruction?",
+      "options": [
+        "Listen to music while reading",
+        "Choose a fixed learning style",
+        "Watch unrelated pictures",
+        "Say sounds, manipulate letters and write corresponding graphemes"
+      ],
+      "answer": "Say sounds, manipulate letters and write corresponding graphemes",
+      "why": "Integrate relevant sensory and motor activities."
+    },
+    {
+      "id": "d670-og5",
+      "prompt": "A student needs additional support despite effective core instruction. What is a reasonable next step?",
+      "options": [
+        "Targeted supplemental instruction and progress monitoring",
+        "Remove core instruction",
+        "Diagnose from one score",
+        "Use group size as sole criterion"
+      ],
+      "answer": "Targeted supplemental instruction and progress monitoring",
+      "why": "Tier 2 adds targeted support."
+    },
+    {
+      "id": "d670-og6",
+      "prompt": "Which activity from the supplied transcript targets phoneme segmentation?",
+      "options": [
+        "Coloring a picture",
+        "Finger tapping individual sounds",
+        "Reading a chapter silently",
+        "Counting paragraphs"
+      ],
+      "answer": "Finger tapping individual sounds",
+      "why": "Finger tapping supports sound segmentation."
+    },
+    {
+      "id": "d670-og7",
+      "prompt": "Which activity from the transcript targets syllables rather than individual phonemes?",
+      "options": [
+        "Writing a grapheme",
+        "Naming a letter",
+        "Pounding syllables in a word",
+        "Copying punctuation"
+      ],
+      "answer": "Pounding syllables in a word",
+      "why": "Syllable pounding marks larger spoken units."
+    },
+    {
+      "id": "d670-og8",
+      "prompt": "What can be concluded from the teacher's reported proficiency increase?",
+      "options": [
+        "OG alone caused the change",
+        "Every school will double proficiency",
+        "No students need further support",
+        "The teacher reported improvement; causal attribution requires stronger evidence"
+      ],
+      "answer": "The teacher reported improvement; causal attribution requires stronger evidence",
+      "why": "Anecdotal outcomes do not establish causality."
+    },
+    {
+      "id": "d670-og9",
+      "prompt": "Which strategy preserves grade-level comprehension access while addressing decoding?",
+      "options": [
+        "Provide supported access to complex texts plus explicit decoding intervention",
+        "Replace all grade-level content indefinitely",
+        "Assess handwriting only",
+        "Avoid vocabulary"
+      ],
+      "answer": "Provide supported access to complex texts plus explicit decoding intervention",
+      "why": "Address foundational needs while preserving access."
+    },
+    {
+      "id": "d670-og10",
+      "prompt": "Which sequence reflects scaffolded writing in the lesson?",
+      "options": [
+        "Paragraph to unrelated drawing",
+        "Word to sentence to paragraph",
+        "Essay without modeling",
+        "Copying without meaning"
+      ],
+      "answer": "Word to sentence to paragraph",
+      "why": "Gradually build written complexity."
+    },
+    {
+      "id": "d670-og11",
+      "prompt": "Which approach supports morphology?",
+      "options": [
+        "Memorize random letters",
+        "Ignore word meaning",
+        "Analyze prefixes, roots and suffixes",
+        "Count punctuation"
+      ],
+      "answer": "Analyze prefixes, roots and suffixes",
+      "why": "Morphology links word structure and meaning."
+    },
+    {
+      "id": "d670-og12",
+      "prompt": "Which evidence best guides individualization?",
+      "options": [
+        "Student's favorite color",
+        "A fixed learning-style label",
+        "Group size alone",
+        "Specific error patterns and repeated progress measures"
+      ],
+      "answer": "Specific error patterns and repeated progress measures",
+      "why": "Instruction should respond to assessed needs."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
