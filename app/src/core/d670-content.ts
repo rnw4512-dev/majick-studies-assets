@@ -1778,5 +1778,41 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l3-wgu-review",
+  "title": "Lesson 3 Official WGU Quiz (Ungraded)",
+  "notes": [
+    "Both supplied questions marked correct in WGU. Content knowledge provides background and context for deep comprehension and meaningful written responses. Interleaving reinforces connections across literacy skills, rather than merely saving instructional time. No independent Aetheria mastery credit inferred."
+  ],
+  "terms": {
+    "contentKnowledge": "Subject knowledge that supports comprehension and meaningful written expression"
+  },
+  "questions": [
+    {
+      "id": "d670-wgu-l3r1",
+      "prompt": "What role does content knowledge play in the connection between reading and writing?",
+      "options": [
+        "Content knowledge facilitates the connection between reading and writing in specific subjects, such as language arts.",
+        "Content knowledge provides students with background information and context to comprehend texts deeply.",
+        "Content knowledge is focused on reading and writing at a basic surface level for simplicity.",
+        "Content knowledge focuses mainly on memorizing facts to aid in literary development."
+      ],
+      "answer": "Content knowledge provides students with background information and context to comprehend texts deeply.",
+      "why": "Content knowledge supports deep comprehension and meaningful written responses."
+    },
+    {
+      "id": "d670-wgu-l3r2",
+      "prompt": "Why is interleaving reading comprehension strategies, vocabulary acquisition, and writing essential for fostering holistic literacy development among students?",
+      "options": [
+        "Interleaving these skills provides opportunities for students to practice and reinforce their understanding across different aspects of literacy.",
+        "Interleaving these skills helps teachers save time by covering multiple learning objectives in one lesson.",
+        "Interleaving these skills ensures that students focus on only one aspect of literacy at a time, leading to better mastery.",
+        "Interleaving these skills allows teachers to provide instruction that broadly meets the needs of learners."
+      ],
+      "answer": "Interleaving these skills provides opportunities for students to practice and reinforce their understanding across different aspects of literacy.",
+      "why": "Interleaving helps students recognize and reinforce connections among reading, vocabulary and writing."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
