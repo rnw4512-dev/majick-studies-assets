@@ -2591,5 +2591,258 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s2-l1-3",
+  "title": "1.3 Literacy Instruction for English Learners, Emergent Bilinguals, and Multilingual Students",
+  "notes": [
+    "EL is a policy/service label for developing English proficiency; EB emphasizes bilingual development and linguistic assets; multilingual learners use or learn two or more languages regardless of EL classification. Categories overlap.",
+    "Asset-based language builds on home-language and cultural knowledge, cognates, morphology, translanguaging and rigorous content.",
+    "Table 2.2 twelve strategies: explicit systematic phonological/phonemic awareness and phonics; oral language and linguistic assets; explicit vocabulary with definitions/visuals/multiple exposures; morphology; syntax; scaffolded complex grade-level texts; background/content knowledge; supported repeated reading connected to meaning; academic discourse; integrated reading/writing/speaking/listening; ongoing assessment; cumulative review.",
+    "MTSU transcript: opportunities to hear/use English, explicitly process/produce/read/write unfamiliar sounds, six syllable types, reading while learning English, morphology and cognates, meaningful repeated language use. Supplemental six types: closed, open, vowel-consonant-e, vowel team, r-controlled, consonant-le.",
+    "Reading Universe morphology transcript: Dr. Elsa Cárdenas-Hagan models artist/artista, pianist/pianista, dentist/dentista; identify -ist/-ista, meanings, sentences, noun classification and cross-language meta-morphological awareness. Verify inferred meanings in context. Etymological percentage claims not independently verified.",
+    "Reading Universe comprehension transcript: eight strategies monitoring, question answering, cooperative learning, question generation, graphic/semantic organizers, summarization, story structure, multiple strategy use. 3PV3RQ full transcript: Purpose, Prepare a connection, Prediction, Vocabulary; Read, Review, Retell, Questioning (answer and generate). Official glossary abbreviates preparation and combines retell/review; preserve both. Artisans passage: activate knowledge of art, predict title, teach content and zigzags, read/re-read, model review and retell, ask basic and higher-order questions, generate questions. Read aloud interesting texts above independent reading level to build vocabulary, listening comprehension and world knowledge.",
+    "Preflection emphasizes explicit foundational skills; supplemental expansion integrates oral language, home-language resources, academic vocabulary, comprehension and assessment."
+  ],
+  "terms": {
+    "assetBasedLanguage": "an approach to describing and teaching students that focuses on their strengths, cultural and linguistic resources, and potential rather than perceived limitations",
+    "englishLearner": "a student who is developing proficiency in English and may need targeted language support to access academic content",
+    "emergentBilingual": "a student who is in the process of becoming bilingual, with emphasis on their developing ability in two languages as an asset",
+    "multilingualLearner": "a student who uses or is learning two or more languages, recognizing multilingualism as a strength",
+    "morphology": "the study of word parts—such as prefixes, roots, and suffixes—and how they combine to create meaning",
+    "strategy3PV3RQ": "a structured approach to reading comprehension that includes Purpose, Prediction, Vocabulary before reading and Read, Retell (Review), Questioning during and after reading",
+    "cognate": "Words across languages sharing historical origin and often similar meaning and form",
+    "metaMorphologicalAwareness": "Conscious awareness of meaningful word-part connections across languages"
+  },
+  "questions": [
+    {
+      "id": "d670-wgu-el1",
+      "prompt": "Based on the video, which instructional practice best supports English learners in developing strong vocabulary and overall language proficiency?",
+      "options": [
+        "Simplifying instruction by focusing only on high-frequency vocabulary and avoiding complex word study.",
+        "Prioritizing fluency in spoken English before introducing students to reading and writing tasks.",
+        "Teaching students to identify and analyze word parts (prefixes, suffixes, and roots) while providing repeated opportunities to use new vocabulary in context.",
+        "Emphasizing correct pronunciation of individual sounds without connecting them to reading and writing activities."
+      ],
+      "answer": "Teaching students to identify and analyze word parts (prefixes, suffixes, and roots) while providing repeated opportunities to use new vocabulary in context.",
+      "why": "Morphology and repeated meaningful language use support vocabulary and proficiency."
+    },
+    {
+      "id": "d670-wgu-el2",
+      "prompt": "Ms. Lopez teaches fourth-grade English learners the suffix -ist using artist, pianist and dentist and home-language connections. A student encounters biologist. How does using knowledge of morphology help the student better understand the meaning of the word “biologist” in the text?",
+      "options": [
+        "It allows the student to focus on reading fluently without stopping to think about unfamiliar words.",
+        "It helps the student connect the word to familiar word patterns and infer meaning based on its parts within the sentence.",
+        "It helps the student rely on pictures or surrounding text instead of analyzing the word itself.",
+        "It encourages the student to replace the word with a simpler word that seems similar."
+      ],
+      "answer": "It helps the student connect the word to familiar word patterns and infer meaning based on its parts within the sentence.",
+      "why": "Meaningful word parts and context support inference."
+    },
+    {
+      "id": "d670-wgu-el3",
+      "prompt": "Mr. Chen uses 3-P-V, 3-R-Q with sixth graders reading Ancient Artisans: purpose, prediction, vocabulary, review, retell and questioning. How does using the 3-P-V, 3-R-Q strategy improve the student’s comprehension of the passage?",
+      "options": [
+        "It allows the student to focus mainly on remembering key vocabulary words without needing to revisit the text.",
+        "It helps the student build meaning by connecting prior knowledge, monitoring understanding, and engaging with the text through discussion and questioning.",
+        "It helps the student complete reading tasks efficiently by following steps, even if they do not fully understand the passage.",
+        "It supports comprehension by guiding the student to identify the main idea after reading without needing to think before or during reading."
+      ],
+      "answer": "It helps the student build meaning by connecting prior knowledge, monitoring understanding, and engaging with the text through discussion and questioning.",
+      "why": "The strategy engages students before, during and after reading."
+    },
+    {
+      "id": "d670-el1",
+      "prompt": "A fluent Spanish-English bilingual student no longer qualifies for EL services. Which broader term still applies?",
+      "options": [
+        "Multilingual learner",
+        "Only monolingual learner",
+        "Learning disability",
+        "Tier 3 learner"
+      ],
+      "answer": "Multilingual learner",
+      "why": "Multilingual status is broader than EL eligibility."
+    },
+    {
+      "id": "d670-el2",
+      "prompt": "Which statement reflects an asset-based perspective?",
+      "options": [
+        "Home language is a barrier to eliminate",
+        "Build on existing linguistic knowledge while developing English",
+        "Avoid complex content",
+        "Delay literacy until English fluency"
+      ],
+      "answer": "Build on existing linguistic knowledge while developing English",
+      "why": "Value linguistic resources."
+    },
+    {
+      "id": "d670-el3",
+      "prompt": "Which strategy supports both word meaning and decoding of unfamiliar academic words?",
+      "options": [
+        "Copy definitions only",
+        "Guess from pictures only",
+        "Analyze meaningful word parts and confirm in context",
+        "Avoid multisyllabic words"
+      ],
+      "answer": "Analyze meaningful word parts and confirm in context",
+      "why": "Morphology supports word analysis and meaning."
+    },
+    {
+      "id": "d670-el4",
+      "prompt": "Which sequence represents the full 3PV preparation described in the transcript?",
+      "options": [
+        "Read review retell",
+        "Predict only",
+        "Question then summarize",
+        "Purpose, prepare a connection, prediction, vocabulary"
+      ],
+      "answer": "Purpose, prepare a connection, prediction, vocabulary",
+      "why": "The three Ps include preparing a connection."
+    },
+    {
+      "id": "d670-el5",
+      "prompt": "What are the three Rs in the comprehension transcript?",
+      "options": [
+        "Read, review, retell",
+        "Recall, recite, rewrite",
+        "Read, revise, research",
+        "Review, repeat, record"
+      ],
+      "answer": "Read, review, retell",
+      "why": "The speaker distinguishes review and retell."
+    },
+    {
+      "id": "d670-el6",
+      "prompt": "Which activity extends question answering in 3RQ?",
+      "options": [
+        "Teacher asks all questions",
+        "Students generate their own questions",
+        "Copy vocabulary",
+        "Skip discussion"
+      ],
+      "answer": "Students generate their own questions",
+      "why": "Question generation extends active comprehension."
+    },
+    {
+      "id": "d670-el7",
+      "prompt": "A student cannot independently decode a complex science text. Which approach preserves knowledge building?",
+      "options": [
+        "Remove science content",
+        "Wait until fluent",
+        "Read aloud complex content and provide targeted decoding instruction",
+        "Use only isolated spelling lists"
+      ],
+      "answer": "Read aloud complex content and provide targeted decoding instruction",
+      "why": "Read-alouds support listening comprehension and knowledge."
+    },
+    {
+      "id": "d670-el8",
+      "prompt": "Which example integrates all four language domains?",
+      "options": [
+        "Silent copying",
+        "Listening only",
+        "Isolated spelling quiz",
+        "Read a text, discuss and listen to peers, then write an explanation"
+      ],
+      "answer": "Read a text, discuss and listen to peers, then write an explanation",
+      "why": "Integrate reading, writing, speaking and listening."
+    },
+    {
+      "id": "d670-el9",
+      "prompt": "Which pair illustrates the transcript's cross-language suffix connection?",
+      "options": [
+        "Artist and artista",
+        "Cat and perro",
+        "Book and mesa",
+        "Run and azul"
+      ],
+      "answer": "Artist and artista",
+      "why": "-ist and -ista are related suffixes."
+    },
+    {
+      "id": "d670-el10",
+      "prompt": "Which is the best response to an unfamiliar English phoneme?",
+      "options": [
+        "Assume disability",
+        "Explicitly model its production, perception, reading and spelling",
+        "Prohibit home-language speech",
+        "Delay all reading"
+      ],
+      "answer": "Explicitly model its production, perception, reading and spelling",
+      "why": "Explicit sound-symbol instruction supports language and literacy."
+    },
+    {
+      "id": "d670-el11",
+      "prompt": "Which assessment approach best informs EL instruction?",
+      "options": [
+        "One English vocabulary score alone",
+        "Home language assumptions",
+        "Monitor decoding, oral language, vocabulary and comprehension over time",
+        "Assess only handwriting"
+      ],
+      "answer": "Monitor decoding, oral language, vocabulary and comprehension over time",
+      "why": "Multiple relevant measures guide targeted instruction."
+    },
+    {
+      "id": "d670-el12",
+      "prompt": "Which is a closed syllable?",
+      "options": [
+        "me",
+        "cake",
+        "rain",
+        "cat"
+      ],
+      "answer": "cat",
+      "why": "A closed syllable ends in a consonant and commonly has a short vowel."
+    },
+    {
+      "id": "d670-el13",
+      "prompt": "What is the purpose of cumulative review?",
+      "options": [
+        "Strengthen retention and transfer of previously taught skills",
+        "Avoid new content",
+        "Replace formative assessment",
+        "Assign unrelated homework"
+      ],
+      "answer": "Strengthen retention and transfer of previously taught skills",
+      "why": "Revisit learned patterns and words across contexts."
+    },
+    {
+      "id": "d670-el14",
+      "prompt": "Which question best supports higher-order thinking after reading?",
+      "options": [
+        "What is the title?",
+        "How would the outcome change if the character made a different decision?",
+        "How many pages?",
+        "What is the first word?"
+      ],
+      "answer": "How would the outcome change if the character made a different decision?",
+      "why": "Higher-order questions require reasoning."
+    },
+    {
+      "id": "d670-el15",
+      "prompt": "Which approach best supports syntax?",
+      "options": [
+        "Memorize unrelated word lists",
+        "Avoid complex sentences",
+        "Model sentence structures and guide students in constructing meaningful sentences",
+        "Assess only reading speed"
+      ],
+      "answer": "Model sentence structures and guide students in constructing meaningful sentences",
+      "why": "Explicit syntax supports comprehension and writing."
+    },
+    {
+      "id": "d670-el16",
+      "prompt": "Which statement about cognates is most accurate?",
+      "options": [
+        "Every similar-looking word has identical meaning",
+        "Cognates replace all instruction",
+        "Only English words have roots",
+        "Cross-language similarities can support learning, but meanings should be checked"
+      ],
+      "answer": "Cross-language similarities can support learning, but meanings should be checked",
+      "why": "Verify meaning and avoid false cognate assumptions."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
