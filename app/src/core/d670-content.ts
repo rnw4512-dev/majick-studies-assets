@@ -2232,5 +2232,175 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s2-l1-1",
+  "title": "1.1 Differentiation in Elementary Literacy",
+  "notes": [
+    "Differentiation adjusts content, process, product and affect to support varied learners. UDL and HLPs guide differentiated planning.",
+    "HLPs are frequent, research-based, broadly applicable instructional practices requiring skillful execution. CEC and CEEDAR developed a set of HLPs.",
+    "Instructional approaches: adapt tasks/materials; scaffold; assistive/instructional technology; prioritize goals; systematic instruction; constructive feedback; strategic intensive instruction; cognitive/metacognitive strategies; explicit instruction; flexible grouping; maintenance/generalization; active engagement.",
+    "Content: varied texts (Cinderella versions); process: graphic organizers, peer brainstorming or independent checklist; product: comic, paragraph or video; affect: welcoming reading space and choice.",
+    "Learner groups include exceptionalities, EL/EB, gifted, varied reading levels, behavioral/emotional needs, ADD/ADHD, diverse cultural backgrounds and dialectal differences including AAVE. Supplemental: dialect differences are not deficiencies.",
+    "Learning menus offer choices for demonstrating learning while requiring evidence of learning. Teaching Channel Differentiating with Learning Menus (4:59) described in course, video not independently reviewed.",
+    "Hoot guided practice: learner proposes comic strip about protecting owls. Supplemental: require accurate main events, central conflict, resolution and evidence; individual evidence if collaborative. Maintain written response when writing itself is assessed.",
+    "Preflection: visuals, decodable texts, organizers, anchor charts and gradual release; maintain rigorous goals with appropriate support. Supplemental: targeted decodable practice should not replace access to rich grade-level content."
+  ],
+  "terms": {
+    "highLeveragePractices": "Instructional strategies or approaches identified as particularly effective in promoting student learning and achievement across various contexts and content areas.",
+    "contentDifferentiation": "Adjusting learning materials or content access",
+    "processDifferentiation": "Varying methods for learning and organizing work",
+    "productDifferentiation": "Varying how students demonstrate learning",
+    "affectDifferentiation": "Supporting emotional and motivational needs",
+    "learningMenu": "Choice of activities for demonstrating learning",
+    "flexibleGrouping": "Adjusting student groups according to current learning needs",
+    "UDL": "Universal Design for Learning"
+  },
+  "questions": [
+    {
+      "id": "d670-wgu-diff1",
+      "prompt": "How is this teacher differentiating? A teacher provides her students with reading materials at various levels of difficulty to match their individual reading abilities during a unit on ecosystems.",
+      "options": [
+        "Content",
+        "Process",
+        "Product",
+        "Affect"
+      ],
+      "answer": "Content",
+      "why": "Adjusting reading materials to suit abilities."
+    },
+    {
+      "id": "d670-wgu-diff2",
+      "prompt": "How is this teacher differentiating? During a writing workshop, a teacher allows some students to use graphic organizers to plan their essays, while others engage in peer discussions to brainstorm ideas.",
+      "options": [
+        "Content",
+        "Process",
+        "Product",
+        "Affect"
+      ],
+      "answer": "Process",
+      "why": "Offering different methods to plan and organize work."
+    },
+    {
+      "id": "d670-wgu-diff3",
+      "prompt": "How is this teacher differentiating? A teacher gives his students the option to either write a traditional book report, create a diorama, or produce a video summary to demonstrate their understanding of a novel.",
+      "options": [
+        "Content",
+        "Process",
+        "Product",
+        "Affect"
+      ],
+      "answer": "Product",
+      "why": "Different ways to demonstrate understanding."
+    },
+    {
+      "id": "d670-wgu-diff4",
+      "prompt": "How is this teacher differentiating? A teacher creates a welcoming reading environment with comfortable seating and lets students choose their own books from a diverse classroom library, catering to their emotional and motivational needs.",
+      "options": [
+        "Content",
+        "Process",
+        "Product",
+        "Affect"
+      ],
+      "answer": "Affect",
+      "why": "Supporting emotional and motivational needs."
+    },
+    {
+      "id": "d670-diff1",
+      "prompt": "Which feature distinguishes HLPs?",
+      "options": [
+        "Research-based, frequent, broadly applicable practices requiring skillful execution",
+        "Rare activities for one subject only",
+        "Fixed learning-style assignments",
+        "Unstructured independent work"
+      ],
+      "answer": "Research-based, frequent, broadly applicable practices requiring skillful execution",
+      "why": "HLPs are central to effective instruction."
+    },
+    {
+      "id": "d670-diff2",
+      "prompt": "Students change reading groups after a formative assessment. Which practice is illustrated?",
+      "options": [
+        "Permanent ability tracking",
+        "Flexible grouping",
+        "Product differentiation only",
+        "Peer grading"
+      ],
+      "answer": "Flexible grouping",
+      "why": "Flexible grouping responds to current needs."
+    },
+    {
+      "id": "d670-diff3",
+      "prompt": "Which learning menu best preserves a comprehension objective?",
+      "options": [
+        "Choices without evidence requirements",
+        "Only artistic quality is graded",
+        "Multiple formats with common comprehension criteria",
+        "Different unrelated objectives for each student"
+      ],
+      "answer": "Multiple formats with common comprehension criteria",
+      "why": "Product choices should measure the same intended learning."
+    },
+    {
+      "id": "d670-diff4",
+      "prompt": "A teacher models a strategy, guides practice, then reduces support. Which approach is illustrated?",
+      "options": [
+        "Fixed grouping",
+        "Summative assessment",
+        "Unrelated enrichment",
+        "Scaffolding"
+      ],
+      "answer": "Scaffolding",
+      "why": "Scaffolding supports growing independence."
+    },
+    {
+      "id": "d670-diff5",
+      "prompt": "Which response respects a student's AAVE dialect?",
+      "options": [
+        "Value the home dialect and explicitly teach academic language as an additional resource",
+        "Treat dialect as a disability",
+        "Prohibit all home-language use",
+        "Lower comprehension goals"
+      ],
+      "answer": "Value the home dialect and explicitly teach academic language as an additional resource",
+      "why": "Dialect differences are not deficits."
+    },
+    {
+      "id": "d670-diff6",
+      "prompt": "If the objective is writing an evidence-based paragraph, which adaptation preserves the objective?",
+      "options": [
+        "Replace all writing with drawing",
+        "Provide oral rehearsal and a paragraph organizer while retaining the written response",
+        "Assess only participation",
+        "Remove evidence requirements"
+      ],
+      "answer": "Provide oral rehearsal and a paragraph organizer while retaining the written response",
+      "why": "Supports should preserve the intended writing outcome."
+    },
+    {
+      "id": "d670-diff7",
+      "prompt": "A student uses a comprehension strategy in science after learning it in ELA. Which HLP goal is demonstrated?",
+      "options": [
+        "Fixed grouping",
+        "Editing only",
+        "Generalization",
+        "Product choice"
+      ],
+      "answer": "Generalization",
+      "why": "Generalization transfers learning across settings."
+    },
+    {
+      "id": "d670-diff8",
+      "prompt": "Which is an example of affect differentiation?",
+      "options": [
+        "Different text complexity",
+        "Different graphic organizers",
+        "Different response formats",
+        "A supportive reading environment with meaningful choice"
+      ],
+      "answer": "A supportive reading environment with meaningful choice",
+      "why": "Affect addresses motivation and emotional needs."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
