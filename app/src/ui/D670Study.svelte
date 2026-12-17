@@ -36,6 +36,7 @@
   <div class="d669-title"><RoomIcon room="study"/><h2>D670 · Elementary Literacy Methods</h2></div>
   <a class="portal" href="#/home">Return to Collegium <PortalArrow/></a>
   <p class="subtitle">Performance Assessment preparation · Grades 4–6</p>
+  <a class="portal" href="#/trials/pa">Practice the PA vocabulary simulation <PortalArrow/></a>
  </div>
  <div class="d669-glass">
   <div class="d669-controls">
@@ -92,3 +93,4 @@
  .rubric textarea{min-height:4.5rem;width:100%;box-sizing:border-box;border:1px solid #d9b876;border-radius:.5rem;padding:.55rem;background:#271738;color:#fff1dc;font:inherit;font-weight:400}
  .rubric textarea:focus-visible{outline:2px solid #ffe0a0;outline-offset:2px}
 </style>
+
