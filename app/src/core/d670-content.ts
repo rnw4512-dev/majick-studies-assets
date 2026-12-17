@@ -1814,5 +1814,174 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-summary",
+  "title": "Section 1 Summary and Official WGU Key Terms",
+  "notes": [
+    "Competency 2068.3.1: Analyzes Components of Literacy Acquisition for Elementary Grades.",
+    "Writing, comprehension and vocabulary support effective communication and academic success. Tier 2 vocabulary supports comprehension of complex texts. Instructional planning integrates comprehension, vocabulary, writing and assessment to meet student needs and objectives.",
+    "Official definitions transcribed from supplied 25-slide Section 1 Key Terms presentation; questions below are original application practice."
+  ],
+  "terms": {
+    "interleaving": "layering the teaching of literacy skills so students are exposed to how those skills work together",
+    "editing": "the process of reviewing and revising a draft for spelling, punctuation, syntax, and style",
+    "peerFeedback": "feedback provided by classmates or peers to help writers improve their writing through praise and suggestions",
+    "threeLensFramework": "a model used in literacy instruction to analyze and interpret texts from multiple perspectives",
+    "schema": "the mental framework or organized structure of knowledge that individuals use to understand and interpret new information based on their past experiences and existing understanding, also known as schema theory",
+    "textStructures": "the organizational pattern of information within a written text, guiding how ideas and details are arranged to enhance comprehension and coherence.",
+    "languageStructure": "the grammatical rules, syntax, and organizational patterns that govern how words are combined to form meaningful sentences and discourse",
+    "grammar": "the rules and conventions governing the structure and use of language, including word order, sentence structure, verb forms, tense, agreement, punctuation, and more",
+    "syntax": "the structure, arrangement, and organization of words into phrases, clauses, and sentences in a language",
+    "inference": "the process of drawing logical conclusions from implicit information within the text, using prior knowledge and context clues to understand deeper meanings beyond the explicit content",
+    "bloomsTaxonomy": "a hierarchical framework that categorizes cognitive processes into six levels, ranging from lower-order thinking skills, such as remembering and understanding, to higher-order thinking skills, such as analyzing and creating",
+    "summarize": "to condense the main ideas and key points of a text into a brief and concise overview, capturing the essence without detailed elaboration."
+  },
+  "questions": [
+    {
+      "id": "d670-s1key1",
+      "prompt": "A teacher alternates text analysis, vocabulary discussion and written responses within a lesson.",
+      "options": [
+        "Blocking",
+        "Interleaving",
+        "Transcription",
+        "Editing"
+      ],
+      "answer": "Interleaving",
+      "why": "Interleaving connects related literacy skills."
+    },
+    {
+      "id": "d670-s1key2",
+      "prompt": "A student corrects punctuation and spelling in a draft.",
+      "options": [
+        "Editing",
+        "Prediction",
+        "Schema",
+        "Inference"
+      ],
+      "answer": "Editing",
+      "why": "Editing addresses conventions and style."
+    },
+    {
+      "id": "d670-s1key3",
+      "prompt": "Classmates offer specific praise and suggestions about a draft.",
+      "options": [
+        "Summarizing",
+        "Syntax",
+        "Peer feedback",
+        "Schema"
+      ],
+      "answer": "Peer feedback",
+      "why": "Peer feedback supports writing improvement."
+    },
+    {
+      "id": "d670-s1key4",
+      "prompt": "A teacher considers student interest, literary quality and instructional alignment when choosing a text.",
+      "options": [
+        "Grammar",
+        "Inference",
+        "Transcription",
+        "Three Lens Framework"
+      ],
+      "answer": "Three Lens Framework",
+      "why": "The framework evaluates texts from multiple perspectives."
+    },
+    {
+      "id": "d670-s1key5",
+      "prompt": "Students use prior experiences with public transportation to understand a passage about subways.",
+      "options": [
+        "Schema",
+        "Editing",
+        "Syntax",
+        "Peer feedback"
+      ],
+      "answer": "Schema",
+      "why": "Schema organizes prior knowledge to interpret new information."
+    },
+    {
+      "id": "d670-s1key6",
+      "prompt": "A passage organizes information around causes and consequences.",
+      "options": [
+        "Grammar",
+        "Text structure",
+        "Peer feedback",
+        "Inference"
+      ],
+      "answer": "Text structure",
+      "why": "Text structure organizes ideas across a text."
+    },
+    {
+      "id": "d670-s1key7",
+      "prompt": "A teacher explains how grammatical rules and sentence patterns combine to convey meaning.",
+      "options": [
+        "Schema",
+        "Summarizing",
+        "Language structure",
+        "Peer feedback"
+      ],
+      "answer": "Language structure",
+      "why": "Language structure encompasses grammar and syntax."
+    },
+    {
+      "id": "d670-s1key8",
+      "prompt": "A student corrects subject-verb agreement and tense.",
+      "options": [
+        "Inference",
+        "Schema",
+        "Text structure",
+        "Grammar"
+      ],
+      "answer": "Grammar",
+      "why": "Grammar includes agreement and tense."
+    },
+    {
+      "id": "d670-s1key9",
+      "prompt": "Students rearrange phrases and clauses to form a clear sentence.",
+      "options": [
+        "Syntax",
+        "Schema",
+        "Summarizing",
+        "Text structure"
+      ],
+      "answer": "Syntax",
+      "why": "Syntax concerns word and phrase arrangement."
+    },
+    {
+      "id": "d670-s1key10",
+      "prompt": "A reader combines clues with prior knowledge to explain an unstated motivation.",
+      "options": [
+        "Prediction only",
+        "Inference",
+        "Editing",
+        "Transcription"
+      ],
+      "answer": "Inference",
+      "why": "Inference constructs implicit meaning."
+    },
+    {
+      "id": "d670-s1key11",
+      "prompt": "Students progress from recalling events to evaluating evidence and creating a response.",
+      "options": [
+        "Three Lens Framework",
+        "Schema",
+        "Bloom's Taxonomy",
+        "Editing"
+      ],
+      "answer": "Bloom's Taxonomy",
+      "why": "Bloom's Taxonomy categorizes cognitive processes."
+    },
+    {
+      "id": "d670-s1key12",
+      "prompt": "A student condenses a passage into its central ideas without unnecessary details.",
+      "options": [
+        "Peer feedback",
+        "Grammar",
+        "Prediction",
+        "Summarizing"
+      ],
+      "answer": "Summarizing",
+      "why": "Summarizing captures essential meaning concisely."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
