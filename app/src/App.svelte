@@ -31,6 +31,7 @@
   import AtelierRoom from './ui/vault/AtelierRoom.svelte'
   import FocusTools from './ui/focus/FocusTools.svelte'
   import D670Study from './ui/D670Study.svelte'
+  import D670PA from './ui/D670PA.svelte'
   import { avatarLook, hasSavedLook } from './core/avatar'
   let studyCourse=$state<'D669'|'D670'>('D669')
   import D669Study from './ui/d669/D669Study.svelte'
@@ -40,6 +41,7 @@
   let current = $state<RoomId>(roomFromHash(window.location.hash))
   const owner = 'aetheria-local-scholar'
   const vault = new BackupVault(window.indexedDB, owner)
+  let paView = $state(window.location.hash === '#/trials/pa')
   let storyView = $state(window.location.hash === '#/study/story')
   let archive = $state(window.location.hash === '#/archive')
   const exportKey = 'aetheria-local-scholar-last-export'
@@ -125,12 +127,14 @@
       replacingEntry = false
       const next = roomFromHash(window.location.hash)
       const nextStory = window.location.hash === '#/study/story'
+      const nextPA = window.location.hash === '#/trials/pa'
       const nextArchive = window.location.hash === '#/archive'
       const check = window.location.hash === '#/storage-check'
       const backup = window.location.hash === '#/backup-preview'
       const importing = window.location.hash === '#/import-preview'
-      if (nextStory === storyView && nextArchive === archive && next === current && check === checkingStorage && backup === checkingBackup && importing === checkingImport) return
+      if (nextPA === paView && nextStory === storyView && nextArchive === archive && next === current && check === checkingStorage && backup === checkingBackup && importing === checkingImport) return
       menuOpen = false
+      paView = nextPA
       storyView = nextStory
       archive = nextArchive
       checkingBackup = backup
@@ -181,7 +185,8 @@
         </header>
         {#if checkingImport}<LegacyImportPreview/>{:else if checkingBackup}<BackupPreview/>{:else}<StorageCheck/>{/if}
       {:else}
-        {#if storyView}<header class="room-heading utility-heading story-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>The Whispering Library</h1></header>
+        {#if paView}<header class="room-heading utility-heading story-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>D670 · Performance Assessment</h1></header>
+        {:else if storyView}<header class="room-heading utility-heading story-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>The Whispering Library</h1></header>
         {:else}<section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
           <RoomScene room={current} portrait={true} scholar={scholarLook} cheer={rewardCue} guardians={current==='sanctuary'&&workspace?Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)):[]} toys={current==='sanctuary'&&workspace?habitatToys(workspace.state):{}} furniture={current==='sanctuary'&&workspace?readFurniture(workspace.state):[]} onFurnitureMove={moveFurniturePiece} reaction={roomReaction?.room===current?roomReaction:undefined}/>
           <header class="scene-plaque">
@@ -196,6 +201,7 @@
           <section class="welcome-copy" aria-label="Welcome to Aetheria">
             <p>Bring over your old-app progress in Scholar’s Archive, or begin studying here. Your original application remains untouched.</p>
             <a class="portal" href={roomLink('learn')}>Explore Learning Lab <PortalArrow/></a>
+            <a class="portal" href="#/trials/pa">D670 PA rehearsal <PortalArrow/></a>
           </section>
           <section aria-labelledby="rooms-heading"><h2 id="rooms-heading" class="section-heading">Explore the Collegium</h2>
             <div class="room-grid">{#each rooms.slice(1) as item}<a class="room-card" href={roomLink(item.id)}><RoomIcon room={item.id}/><span><strong>{item.name}</strong><small>{item.description}</small></span><PortalArrow/></a>{/each}</div>
@@ -207,7 +213,7 @@
         {:else if current === 'observatory'}
           {#if workspace && studyStore}<LearningObservatory {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening your Learning Observatory…</p>{/if}
         {:else if current === 'trials'}
-          {#if workspace && studyStore}<ExamDay {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Exam Day…</p>{/if}
+          {#if workspace && studyStore}{#if paView}<a class="portal" href="#/trials">Back to Exam Day</a><D670PA {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else}<a class="portal" href="#/trials/pa">D670 PA rehearsal <PortalArrow/></a><ExamDay {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{/if}{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Exam Day…</p>{/if}
         {:else if current === 'journal'}
           {#if workspace && studyStore}<ScholarsGrimoire {workspace} store={studyStore} onWorkspace={commitWorkspace}/><FocusTools {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening Focus Tools…</p>{/if}
         {:else if current === 'atelier'}
@@ -246,3 +252,4 @@
   .room-back span { font-size: 20px; line-height: .9 }
   .room-back:hover { background: #654d75 }
   .story-heading{margin:0;padding:.25rem 0}.story-heading h1{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:0;color:#ffe1a2}:global(main:has(.realm-room .game-card) .room-stage){height:auto;min-height:0;aspect-ratio:auto}:global(main:has(.realm-room .game-card) .room-stage .scene-portrait),:global(main:has(.realm-room .game-card) .room-stage .ambient-scene){display:none}:global(main:has(.realm-room .game-card) .scene-plaque){position:static;padding:.25rem}:global(main:has(.realm-room .game-card) .scene-plaque h1){font-size:1.35rem;margin:0}.course-pick{margin-block:.5rem 0;padding-block:.6rem}.course-pick select{width:100%;min-height:44px;border:1px solid #d9b876;border-radius:.5rem;padding:.45rem;color:#fff1dc;background:#271738;font:inherit}</style>
+
