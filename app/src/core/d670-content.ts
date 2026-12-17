@@ -1471,5 +1471,226 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l3-1",
+  "title": "3.1 The Connection of Reading and Writing",
+  "notes": [
+    "Explicitly teach reciprocal reading-writing connections: reading models vocabulary, syntax, structure and craft; writing requires analysis, organization, evidence and expression. Use mentor texts, think-alouds, guided practice and independent application.",
+    "Responding to reading through writing belongs to the Critical Thinking strand of the Writing Rope. Five strands: critical thinking, syntax, text structure, writing craft and transcription.",
+    "Critical thinking: analyze claims, evidence and perspectives across texts; synthesize in writing. Syntax: examine clauses and phrases; combine and revise sentences. Text structure: identify organizational patterns and apply them in writing. Writing craft: notice precise vocabulary, tone and figurative language; apply voice and style. Transcription: decode multisyllabic words and spelling patterns; apply morphology, spelling, handwriting and keyboarding.",
+    "WGU fourth-grade Because of Winn-Dixie example: character traits and evidence, lonely/patient/respectful, teacher think-aloud about Opal, oral construction of evidence sentences, independent five-sentence paragraph.",
+    "WGU sixth-grade Esperanza Rising example: resilience, hardship/determination/responsibility, analyze challenges and responses, cite evidence. Objective specifies two paragraphs but independent practice specifies one; align task and objective in own lesson.",
+    "Before reading: set purpose and explicitly teach Tier 2 vocabulary through phoneme tapping, syllable clapping, morphology, writing, contextual reading, examples and nonexamples. During: I Do think-aloud and We Do Bloom's Remember/Analyze/Evaluate questions and shared sentences. After: You Do reread for evidence and write independently.",
+    "Course HLP labels: 8 positive constructive behavioral feedback; 11 active engagement; 12 systematic goal-directed instruction; 16 explicit instruction; 22 positive constructive learning feedback.",
+    "Dyslexia: read-alouds, rereading, oral rehearsal, frames, decoding and morphology. EL: visuals, applicable cognates, definitions, oral discussion and frames. Gifted: deeper evidence evaluation, comparisons or theme development without unnecessary workload.",
+    "User guided practice selects Charlotte's Web, explicit plot/POV instruction, think-alouds and turn-and-talks. Supplemental extension: model identifying perspective with evidence, jointly construct a sentence, then independently write an evidence-based paragraph.",
+    "Teaching Channel Analyzing Texts: Putting Thoughts on Paper (5:18), https://learn.teachingchannel.com/video/analyzing-text-writing; supplied description mentions targeted small-group support; video and transcript not reviewed."
+  ],
+  "terms": {
+    "reciprocalLiteracy": "Reading informs writing and writing reinforces reading comprehension",
+    "mentorText": "Text used to model a targeted reading or writing skill",
+    "criticalThinking": "Generating, organizing and refining ideas for meaning and purpose",
+    "syntax": "Sentence structure, grammar and punctuation",
+    "textStructure": "Organization of genres and text types",
+    "writingCraft": "Word choice, tone, voice and style for audience and purpose",
+    "transcription": "Accurate fluent spelling, handwriting and keyboarding",
+    "oralRehearsal": "Practicing a response aloud before writing",
+    "gradualRelease": "Model, guide and transfer responsibility to independent application"
+  },
+  "questions": [
+    {
+      "id": "d670-rw1",
+      "prompt": "Which Writing Rope strand includes responding to reading through writing?",
+      "options": [
+        "Syntax",
+        "Critical thinking",
+        "Transcription",
+        "Writing craft"
+      ],
+      "answer": "Critical thinking",
+      "why": "Analyzing and responding to text requires critical thinking."
+    },
+    {
+      "id": "d670-rw2",
+      "prompt": "Students examine an author's complex sentences and then combine their own sentences using clauses. Which strand is targeted?",
+      "options": [
+        "Syntax",
+        "Transcription",
+        "Critical thinking only",
+        "Text structure"
+      ],
+      "answer": "Syntax",
+      "why": "Syntax concerns sentence construction."
+    },
+    {
+      "id": "d670-rw3",
+      "prompt": "Students identify cause-effect organization in a text and write a cause-effect paragraph. Which strand is emphasized?",
+      "options": [
+        "Transcription",
+        "Writing craft",
+        "Text structure",
+        "Phonological awareness"
+      ],
+      "answer": "Text structure",
+      "why": "Students transfer organizational patterns into writing."
+    },
+    {
+      "id": "d670-rw4",
+      "prompt": "Students analyze an author's precise verbs and tone, then revise their own word choices. Which strand is targeted?",
+      "options": [
+        "Syntax",
+        "Transcription",
+        "Text structure",
+        "Writing craft"
+      ],
+      "answer": "Writing craft",
+      "why": "Craft concerns voice, tone and word choice."
+    },
+    {
+      "id": "d670-rw5",
+      "prompt": "Students decode multisyllabic words and apply their spelling patterns in writing. Which strand is most directly targeted?",
+      "options": [
+        "Transcription",
+        "Writing craft",
+        "Text structure",
+        "Critical thinking"
+      ],
+      "answer": "Transcription",
+      "why": "Transcription includes spelling and fluent written production."
+    },
+    {
+      "id": "d670-rw6",
+      "prompt": "A teacher models identifying a character trait using evidence and then models writing an evidence sentence. Which HLP is most directly demonstrated?",
+      "options": [
+        "HLP 8",
+        "HLP 16",
+        "HLP 22",
+        "HLP 11"
+      ],
+      "answer": "HLP 16",
+      "why": "HLP 16 is explicit instruction in the course examples."
+    },
+    {
+      "id": "d670-rw7",
+      "prompt": "A teacher aligns the learning goal, model, sentence frames, guided practice and independent response. Which course HLP best matches?",
+      "options": [
+        "HLP 8",
+        "HLP 11",
+        "HLP 12",
+        "HLP 22"
+      ],
+      "answer": "HLP 12",
+      "why": "HLP 12 systematically designs instruction toward a goal."
+    },
+    {
+      "id": "d670-rw8",
+      "prompt": "Which course HLP is most directly reflected by turn-and-talks and collaborative sentence construction?",
+      "options": [
+        "HLP 16",
+        "HLP 12",
+        "HLP 8",
+        "HLP 11"
+      ],
+      "answer": "HLP 11",
+      "why": "HLP 11 promotes active engagement."
+    },
+    {
+      "id": "d670-rw9",
+      "prompt": "A teacher corrects a student's unsupported interpretation and models connecting evidence to the claim. Which course HLP best matches?",
+      "options": [
+        "HLP 22",
+        "HLP 8",
+        "HLP 11",
+        "HLP 12"
+      ],
+      "answer": "HLP 22",
+      "why": "HLP 22 provides constructive academic feedback."
+    },
+    {
+      "id": "d670-rw10",
+      "prompt": "A teacher reinforces a student's persistence and appropriate discussion behavior. Which course HLP best matches?",
+      "options": [
+        "HLP 22",
+        "HLP 8",
+        "HLP 16",
+        "HLP 12"
+      ],
+      "answer": "HLP 8",
+      "why": "HLP 8 provides constructive behavioral feedback."
+    },
+    {
+      "id": "d670-rw11",
+      "prompt": "Which support preserves the analytical goal for a student with dyslexia?",
+      "options": [
+        "Replace analysis with letter copying",
+        "Remove evidence requirements",
+        "Offer oral rehearsal, text access and sentence frames while retaining evidence analysis",
+        "Require unsupported independent decoding"
+      ],
+      "answer": "Offer oral rehearsal, text access and sentence frames while retaining evidence analysis",
+      "why": "Scaffolds reduce barriers while maintaining rigor."
+    },
+    {
+      "id": "d670-rw12",
+      "prompt": "Which extension is most appropriate for a gifted student analyzing character traits?",
+      "options": [
+        "Copy more definitions",
+        "Skip instruction entirely",
+        "Complete more identical worksheets",
+        "Compare competing interpretations and justify the strongest using evidence"
+      ],
+      "answer": "Compare competing interpretations and justify the strongest using evidence",
+      "why": "Extend depth of reasoning rather than workload."
+    },
+    {
+      "id": "d670-rw13",
+      "prompt": "Which activity best supports an English learner's transfer from reading to writing?",
+      "options": [
+        "Teach relevant vocabulary with visuals and applicable cognates, discuss evidence orally, then use a sentence frame",
+        "Avoid academic vocabulary",
+        "Require silent copying",
+        "Lower the comprehension goal"
+      ],
+      "answer": "Teach relevant vocabulary with visuals and applicable cognates, discuss evidence orally, then use a sentence frame",
+      "why": "Language supports enable access to rigorous content."
+    },
+    {
+      "id": "d670-rw14",
+      "prompt": "An objective requires a two-paragraph essay but independent practice asks for one paragraph. What should the teacher do?",
+      "options": [
+        "Ignore the difference",
+        "Align the objective, task and assessment expectations",
+        "Remove all writing",
+        "Grade handwriting only"
+      ],
+      "answer": "Align the objective, task and assessment expectations",
+      "why": "Consistent alignment makes the learning goal assessable."
+    },
+    {
+      "id": "d670-rw15",
+      "prompt": "Which sequence explicitly connects reading and writing?",
+      "options": [
+        "Read silently then copy unrelated sentences",
+        "Teach spelling only",
+        "Model text analysis and written transfer, jointly construct a response, then independently write using evidence",
+        "Assign a summary without modeling"
+      ],
+      "answer": "Model text analysis and written transfer, jointly construct a response, then independently write using evidence",
+      "why": "Explicit modeling and gradual release make the reciprocal connection visible."
+    },
+    {
+      "id": "d670-rw16",
+      "prompt": "Which vocabulary routine matches the supplied WGU examples?",
+      "options": [
+        "Memorize definitions only",
+        "Clap syllables without meaning",
+        "Copy words without context",
+        "Say and tap phonemes, clap syllables, analyze morphology, write, read in context and discuss examples/nonexamples"
+      ],
+      "answer": "Say and tap phonemes, clap syllables, analyze morphology, write, read in context and discuss examples/nonexamples",
+      "why": "The routine integrates word form, meaning and application."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
