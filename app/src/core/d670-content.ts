@@ -2140,5 +2140,97 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s2-l1-intro",
+  "title": "Section 2 Lesson 1 Introduction: Inclusive Literacy Strategies for All Learner Needs",
+  "notes": [
+    "Official learning objective: Develop instruction to incorporate the reciprocal relationship of reading to writing.",
+    "Lesson previews reading and writing instruction and intervention for dyslexia and dysgraphia, differences between EL and EB terminology, and instructional strategies supporting EL/EB students.",
+    "WGU emphasizes developing English and home-language proficiency in its emergent bilingual definition. Supplemental clarification: EL and EB terminology can overlap; EB is an asset-based framing, not necessarily a separate eligibility category.",
+    "WGU guided practice emphasizes differentiated lessons, materials and activities. Supplemental clarification: respond to demonstrated learner needs rather than fixed learning-style categories.",
+    "Supplemental examples: dyslexia supports include systematic decoding and spelling instruction; dysgraphia supports include targeted transcription and writing instruction, oral rehearsal and appropriate assistive technology; EL/EB supports include visuals, explicit vocabulary, applicable cognates and academic discussion. Detailed official routines await subsequent pages."
+  ],
+  "terms": {
+    "dyslexia": "Learning disability primarily affecting accurate or fluent word reading and spelling",
+    "dysgraphia": "Difficulties with written production that may affect handwriting, spelling or written expression",
+    "englishLearner": "Student developing English proficiency",
+    "emergentBilingual": "Asset-based term emphasizing developing bilingual language abilities",
+    "differentiation": "Adjusting instruction and supports to demonstrated learner needs"
+  },
+  "questions": [
+    {
+      "id": "d670-wgu-s2l1i1",
+      "prompt": "What is a key difference between English learners (EL) and emergent bilinguals (EB)?",
+      "options": [
+        "English learners are students who speak only English at home, while emergent bilinguals speak multiple languages fluently.",
+        "English learners are students who are in the process of learning English, while emergent bilinguals are students who are learning English while also developing proficiency in their home language.",
+        "English learners and emergent bilinguals are the same and the terms are used interchangeably.",
+        "English learners are students who have learning disabilities, while emergent bilinguals are students without learning disabilities."
+      ],
+      "answer": "English learners are students who are in the process of learning English, while emergent bilinguals are students who are learning English while also developing proficiency in their home language.",
+      "why": "WGU emphasizes valuing bilingual development. The terms can overlap in practice."
+    },
+    {
+      "id": "d670-wgu-s2l1i2",
+      "prompt": "Why is differentiated instruction in reading and writing essential for students with dyslexia and dysgraphia, and how can it be implemented to meet their unique needs?",
+      "options": [
+        "It allows teachers to teach the same content to all students without modification, ensuring uniformity in learning.",
+        "It involves providing all students with the same books and activities to simplify classroom management.",
+        "It enables teachers to tailor lessons, materials, and activities to fit students' abilities, interests, and learning styles, providing targeted support for students with dyslexia and dysgraphia.",
+        "It requires teachers to focus only on students who need the most help, ignoring those who require more challenging material."
+      ],
+      "answer": "It enables teachers to tailor lessons, materials, and activities to fit students' abilities, interests, and learning styles, providing targeted support for students with dyslexia and dysgraphia.",
+      "why": "Targeted supports address individual needs. Fixed learning-style categories are not an evidence-based basis for differentiation."
+    },
+    {
+      "id": "d670-s2l1intro1",
+      "prompt": "A student has persistent difficulty decoding and spelling unfamiliar words. Which support most directly targets these needs?",
+      "options": [
+        "Explicit systematic decoding and encoding instruction",
+        "Remove all word-reading instruction",
+        "Assign only handwriting copying",
+        "Assume lack of motivation"
+      ],
+      "answer": "Explicit systematic decoding and encoding instruction",
+      "why": "Target word reading and spelling directly."
+    },
+    {
+      "id": "d670-s2l1intro2",
+      "prompt": "A student explains a text accurately aloud but struggles to produce a handwritten response. Which approach best preserves the comprehension objective?",
+      "options": [
+        "Lower the comprehension goal",
+        "Provide oral rehearsal and appropriate transcription supports while retaining evidence requirements",
+        "Ignore writing difficulties",
+        "Assign unrelated decoding tasks"
+      ],
+      "answer": "Provide oral rehearsal and appropriate transcription supports while retaining evidence requirements",
+      "why": "Support written production without removing the analytical goal."
+    },
+    {
+      "id": "d670-s2l1intro3",
+      "prompt": "Which approach values an emergent bilingual student's linguistic resources?",
+      "options": [
+        "Prohibit home-language connections",
+        "Treat bilingualism as a disability",
+        "Connect relevant home-language knowledge to English vocabulary and academic discussion",
+        "Avoid challenging texts"
+      ],
+      "answer": "Connect relevant home-language knowledge to English vocabulary and academic discussion",
+      "why": "Home-language knowledge can support learning and participation."
+    },
+    {
+      "id": "d670-s2l1intro4",
+      "prompt": "Which basis for differentiation is most appropriate?",
+      "options": [
+        "Fixed learning-style labels",
+        "Identical tasks without supports",
+        "Assumptions based on language background",
+        "Assessment evidence and individual accessibility needs"
+      ],
+      "answer": "Assessment evidence and individual accessibility needs",
+      "why": "Differentiation responds to demonstrated needs."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
