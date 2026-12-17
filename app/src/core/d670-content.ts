@@ -1692,5 +1692,91 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-l3-summary",
+  "title": "Lesson 3 Summary: Planning for Instruction",
+  "notes": [
+    "Interleaving comprehension and vocabulary supports holistic literacy development, scaffolds complex text understanding and expands word knowledge across subject areas.",
+    "Teaching reading and writing together strengthens language understanding, critical thinking and expression across contexts.",
+    "Plan comprehension and vocabulary instruction around diverse learner needs to deepen understanding and engagement.",
+    "Assess comprehension to identify strengths and weaknesses and tailor future instruction.",
+    "Supplemental cumulative Section 1 review connects vocabulary tiers, Writing Rope, Three Lens Framework, comprehension strategies, explicit instruction, differentiation and assessment."
+  ],
+  "terms": {},
+  "questions": [
+    {
+      "id": "d670-l3r1",
+      "prompt": "Which plan best reflects the Lesson 3 summary?",
+      "options": [
+        "Teach vocabulary separately without application",
+        "Integrate vocabulary, comprehension and written responses around a meaningful text",
+        "Assess handwriting exclusively",
+        "Use reading speed as the sole goal"
+      ],
+      "answer": "Integrate vocabulary, comprehension and written responses around a meaningful text",
+      "why": "Interleaving mutually reinforcing literacy skills supports comprehension and expression."
+    },
+    {
+      "id": "d670-l3r2",
+      "prompt": "A teacher reviews student summaries and notices several students omit central ideas. What should the teacher do?",
+      "options": [
+        "Assign grades and move on",
+        "Increase copying practice",
+        "Plan targeted main-idea and summarizing instruction",
+        "Remove all complex texts"
+      ],
+      "answer": "Plan targeted main-idea and summarizing instruction",
+      "why": "Comprehension assessment identifies instructional needs."
+    },
+    {
+      "id": "d670-l3r3",
+      "prompt": "Why teach reading and writing together?",
+      "options": [
+        "They reinforce language, critical thinking, comprehension and expression",
+        "They eliminate the need for explicit instruction",
+        "They only improve handwriting",
+        "They make assessment unnecessary"
+      ],
+      "answer": "They reinforce language, critical thinking, comprehension and expression",
+      "why": "The reciprocal relationship strengthens literacy across contexts."
+    },
+    {
+      "id": "d670-l3r4",
+      "prompt": "Which plan best supports diverse learners while maintaining rigorous comprehension goals?",
+      "options": [
+        "Give every struggling student an unrelated easy task",
+        "Remove vocabulary instruction",
+        "Require identical unsupported responses",
+        "Model comprehension, teach relevant vocabulary and scaffold evidence-based writing"
+      ],
+      "answer": "Model comprehension, teach relevant vocabulary and scaffold evidence-based writing",
+      "why": "Integrated scaffolds provide access while preserving the learning goal."
+    },
+    {
+      "id": "d670-l3r5",
+      "prompt": "Which sequence best reflects assessment-informed planning?",
+      "options": [
+        "Grade and stop",
+        "Identify needs, plan instruction, gather evidence and adjust",
+        "Teach unrelated skills and ignore responses",
+        "Select activities without objectives"
+      ],
+      "answer": "Identify needs, plan instruction, gather evidence and adjust",
+      "why": "Evidence of student understanding guides instructional adjustment."
+    },
+    {
+      "id": "d670-l3r6",
+      "prompt": "A teacher selects a text for its literary quality, cultural representation and instructional alignment, then models inference and evidence-based writing. What does this illustrate?",
+      "options": [
+        "Isolated transcription",
+        "Reading-rate assessment only",
+        "Integration of text selection, comprehension and writing instruction",
+        "Vocabulary memorization alone"
+      ],
+      "answer": "Integration of text selection, comprehension and writing instruction",
+      "why": "The plan connects concepts across Section 1."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
