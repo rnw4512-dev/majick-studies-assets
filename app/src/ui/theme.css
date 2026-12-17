@@ -85,3 +85,7 @@ main{min-width:0;width:100%;max-width:1200px;margin:0 auto;padding:clamp(14px,3v
 .paper :is(h1,h2,h3,h4,h5,h6),.d669-paper :is(h1,h2,h3,h4,h5,h6),.d669-feedback :is(h1,h2,h3,h4,h5,h6){color:#3a2050}
 .paper :is(input:not([type=checkbox]),textarea,select),.d669-paper :is(input:not([type=checkbox]),textarea,select){color:#302337;background:#fffaf0;border:1px solid #79617f;border-radius:7px;padding:.5rem;max-width:100%;color-scheme:light}
 @media(max-width:700px){.masthead{flex-wrap:wrap}.motion-preference{white-space:normal;max-width:100%;flex:0 1 auto}}
+/* Every dropdown is finger-sized on phones and matches the night-glass style unless a panel styles its own (Dec 16 audit). */
+select{min-height:44px;max-width:100%;padding:.4rem .55rem;border:1px solid #d9b876;border-radius:.5rem;color:#fff1dc;background:#271738;font:inherit;color-scheme:dark}
+select:focus-visible{outline:2px solid #ffe0a0;outline-offset:2px}
+label:has(> select){display:inline-flex;flex-wrap:wrap;align-items:center;gap:.45rem}
