@@ -21,7 +21,7 @@ export function workshopMastery(pack:CourseActivities,progress:WorkspaceState['p
   const firstCorrect=ids.filter(i=>firstIndependent.get(i)===true).length
   const repaired=ids.filter(i=>firstIndependent.get(i)===false&&latestIndependent.get(i)===true).length
   const guidedAttempted=ids.filter(i=>guided.has(i)).length
-  return {independentAttempted,independentCorrect,independentMissed:independentAttempted-independentCorrect,firstTryAccuracy:independentAttempted?Math.round(firstCorrect/independentAttempted*100):null,independentAccuracy:independentAttempted?Math.round(independentCorrect/independentAttempted*100):null,repaired,guidedAttempted,id,title:workshopTitles[id],attempted,correct,missed,total,unseen:total-attempted,accuracy:attempted?Math.round(correct/attempted*100):null,coverage:total?Math.round(attempted/total*100):0}
+  return {independentAttempted,independentCorrect,independentMissed:independentAttempted-independentCorrect,firstTryAccuracy:independentAttempted?Math.round(firstCorrect/independentAttempted*100):null,independentAccuracy:independentAttempted?Math.round(independentCorrect/independentAttempted*100):null,repaired,guidedAttempted,id,title:pack.cards?.[id]?.title??workshopTitles[id],attempted,correct,missed,total,unseen:total-attempted,accuracy:attempted?Math.round(correct/attempted*100):null,coverage:total?Math.round(attempted/total*100):0}
  })
 }
 export function nextWorkshop(pack:CourseActivities,progress:WorkspaceState['progress']){
