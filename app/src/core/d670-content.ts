@@ -1983,5 +1983,92 @@ export const d670Topics = [
     }
   ]
 }
+,{
+  "id": "d670-s1-wgu-test",
+  "title": "Section 1 Official WGU Competency Test (Ungraded)",
+  "notes": [
+    "Competency 2068.3.1. All six supplied responses marked correct in WGU; not imported as independent mastery.",
+    "Official question 1 answer retained. Supplemental distinction: phonemic awareness concerns spoken phonemes; phonics explicitly connects phonemes and graphemes. Both support decoding and encoding.",
+    "This knowledge check supports preparation but does not establish performance assessment readiness."
+  ],
+  "terms": {
+    "phonemicAwareness": "Identifying and manipulating individual phonemes in spoken words",
+    "phonics": "Connecting written graphemes to speech sounds"
+  },
+  "questions": [
+    {
+      "id": "d670-wgu-s1test1",
+      "prompt": "Which of the following exemplifies how a teacher applies characteristics of literacy acquisition to design vocabulary and writing lessons?",
+      "options": [
+        "Focusing solely on rote memorization of spelling rules rather than integrating them into writing tasks",
+        "Implementing advanced grammatical structures to challenge students' writing skills from an early age",
+        "Providing students with lengthy vocabulary lists without contextualizing the words within meaningful texts",
+        "Employing phonemic awareness activities to enhance students' understanding of letter-sound correspondence"
+      ],
+      "answer": "Employing phonemic awareness activities to enhance students' understanding of letter-sound correspondence",
+      "why": "WGU identifies foundational phonemic awareness as supporting decoding and encoding. Clarification: letter-sound correspondence itself is phonics."
+    },
+    {
+      "id": "d670-wgu-s1test2",
+      "prompt": "Which instructional strategy aligns with the principles of literacy acquisition for vocabulary and writing development?",
+      "options": [
+        "Administering weekly grammar quizzes focused on memorization of rules",
+        "Incorporating vocabulary words into meaningful reading and writing contexts",
+        "Providing students with a list of complex vocabulary words to memorize each week",
+        "Encouraging students to recite spelling rules without practical application in writing tasks"
+      ],
+      "answer": "Incorporating vocabulary words into meaningful reading and writing contexts",
+      "why": "Meaningful contexts support understanding, application and retention."
+    },
+    {
+      "id": "d670-wgu-s1test3",
+      "prompt": "What is a description of how teachers use evidence-based comprehension strategies to develop a text-driven lesson plan?",
+      "options": [
+        "Integrating comprehension strategies supported by research findings to enhance students' understanding of the text",
+        "Relying solely on personal teaching experience rather than evidence-based research",
+        "Following a rigid lesson structure that does not allow for flexibility in adapting to students' needs",
+        "Incorporating diverse instructional materials without considering their relevance to the text"
+      ],
+      "answer": "Integrating comprehension strategies supported by research findings to enhance students' understanding of the text",
+      "why": "Research-supported strategies guide instructional decisions."
+    },
+    {
+      "id": "d670-wgu-s1test4",
+      "prompt": "What is an effective method to incorporate evidence-based comprehension strategies into a text-driven lesson plan?",
+      "options": [
+        "Encouraging students to visualize key concepts from the text without providing any guidance",
+        "Providing a lecture on comprehension strategies before reading the text",
+        "Having students summarize the text orally in small groups",
+        "Assigning comprehension questions at the end of the text for students to answer independently"
+      ],
+      "answer": "Having students summarize the text orally in small groups",
+      "why": "Oral summarizing requires processing and synthesizing information."
+    },
+    {
+      "id": "d670-wgu-s1test5",
+      "prompt": "What is an example of how teachers can effectively interleave reading comprehension strategies and knowledge of vocabulary acquisition into a reading comprehension lesson?",
+      "options": [
+        "Assigning separate homework tasks for reading comprehension and vocabulary acquisition",
+        "Teaching reading comprehension strategies separately from vocabulary acquisition to avoid confusion",
+        "Conducting a vocabulary quiz before introducing reading comprehension strategies",
+        "Integrating vocabulary instruction within the context of reading comprehension activities"
+      ],
+      "answer": "Integrating vocabulary instruction within the context of reading comprehension activities",
+      "why": "Integrated vocabulary instruction supports comprehension and word knowledge."
+    },
+    {
+      "id": "d670-wgu-s1test6",
+      "prompt": "Ms. Lee, a third-grade teacher, integrates vocabulary acquisition into her reading comprehension lesson on a story about the rainforest. She introduces new vocabulary words such as \"canopy,\" \"biodiversity,\" and \"ecosystem,\" and provides context clues and visual aids to aid understanding. How does Ms. Lee's approach to integrating vocabulary acquisition into the reading comprehension lesson benefit students?",
+      "options": [
+        "By teaching students grammar rules related to the vocabulary words",
+        "By conducting a spelling bee competition using the new vocabulary words",
+        "By using context clues and visual aids to help students understand unfamiliar words in the text",
+        "By assigning a list of vocabulary words for memorization without context"
+      ],
+      "answer": "By using context clues and visual aids to help students understand unfamiliar words in the text",
+      "why": "Context clues and visuals support word meaning and text comprehension."
+    }
+  ]
+}
 ] as const
 // Notes summarize supplied WGU lesson pages; practice items are original except explicitly labeled WGU ungraded knowledge checks.
