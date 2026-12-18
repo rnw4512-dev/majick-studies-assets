@@ -1038,6 +1038,402 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-2-1',
+    title: 'Morphology-Related Strategies',
+    notes: [
+      'Lesson 2.1 companion materials: Morphology: A Window Into Word Learning; Teaching Suffixes -s and -es; Teaching Prefixes; Root Word Instruction; Conclusion: Reflections and Takeaways; and Using a Mentor Text as a Writing Guide (PDF transcript). The supplied duplicate overview recordings cover the same demonstration.',
+      'Morphology studies how words are formed from meaning-bearing units called morphemes. A free morpheme can stand alone (help); a bound morpheme must attach to another morpheme (un-, -ful, -s, or a bound root such as struct). A base is the part to which another morpheme attaches; a root is the core meaningful part and may be free or bound.',
+      "The lesson's instructional language-layer framework emphasizes high-frequency Old English words in grades 1–3 (dog, run); French/Latin academic vocabulary in grades 4–6 (predict, educate); and Greek technical vocabulary in grades 6–8 (biology and other technical terms). Treat these as teaching emphases, not rigid grade restrictions or guarantees about every word's origin.",
+      "POSSUM = Phonology, Orthography, Syntax, Semantics, Understanding, Morphology. The M focuses on meaningful word parts and how they contribute to a word's form and meaning. Etymology can help explain relationships between words, but not every similar letter sequence is a meaningful morpheme.",
+      'Two strategies from the lesson: explicitly teach a few affixes at a time, including meanings, spellings, pronunciations, examples and student-generated words; and identify familiar word parts in new text, including compound bases, then say the parts slowly and read the whole word fluently.',
+      'Inflectional suffixes such as plural -s/-es change grammatical information, not the core lexical meaning. Connect form and meaning: puppy → puppies (consonant + y changes y to i before adding -es); toy → toys (vowel + y normally keeps y). Model, practice together, and check a novel example.',
+      'Prefix de- can mean down or away in words such as descend, depart and decrease. Model highlighting the meaningful prefix, explain its contribution in a sentence, and have students sort true prefix examples versus words such as desk and delight where the initial letters do not function as that meaningful prefix in modern English.',
+      'Latin root port means carry. Model pronunciation and meaning with a gesture, analyze import (carry in), export (carry out) and transport (carry across), and use a contextual sentence to verify meaning. Syllable boundaries and morpheme boundaries are distinct: scooping syllables supports pronunciation while analyzing morphemes supports word meaning.',
+      'Build a personal morpheme lexicon: record the part, its meaning, related words and a sentence that demonstrates meaning. Build a root tree with the root at the center and related words as branches. Have learners explain relationships, not merely copy a list.',
+      'Use a growing morpheme wall as an instructional reference: add taught morphemes with student-generated examples, pronunciation/meaning as useful, and refer to the wall during reading and writing. Prompt learners to notice and apply patterns independently.',
+      'Gradual release: I do (think aloud and model), we do (guided practice with feedback), you do (independent word analysis, reading and meaningful sentence or explanation). Use responses and written application to assess understanding and decide what to reteach.',
+      'PA practice: model construct (con- together + struct build); transport (trans- across + port carry); disrupt (dis- apart + rupt break; interrupt/disturb); destruct (de- down + struct build; destroy); dehydrate (de- remove/away + hydr water + -ate verbal ending; remove water). Explain the meaning of the whole word in context, and check independent transfer rather than requiring students to memorize a word-part formula.',
+      'Companion video demonstrations: the overview distinguishes free and bound morphemes and explores language layers; suffix instruction models plural spelling; prefix instruction distinguishes meaningful prefixes from similar letter strings and uses a lexicon; root instruction models port with gestures, related words and contextual choices; the conclusion shows a growing morpheme wall that students use in reading and writing.',
+      'Companion PDF — Using a Mentor Text as a Writing Guide: the teacher reads Aunt Isabel Tells a Good One, models noticing the setting (when and where), pauses over descriptive details, then invites students to visualize a school in a jungle, share details and develop their own writing. Extend this model in a new morphology application: identify a useful word such as reconstructed (re- + construct + -ed), discuss its meaning, model a descriptive sentence, guide students in creating one, and check independent writing for accurate meaning and word choice. The transcript models reading-to-writing transfer; the morphology extension is a new teaching application.',
+    ],
+    terms: {
+      'free morpheme': 'A meaningful unit that can stand alone as a word (help, dog).',
+      'bound morpheme':
+        'A meaningful unit that cannot stand alone and must attach to another morpheme, including affixes and bound roots.',
+      prefix: 'An affix attached before a base or root that can change meaning (re-, de-, un-).',
+      suffix:
+        'An affix attached after a base or root that can change meaning, grammatical form or word class (-s, -ful, -ness).',
+      'base word':
+        'A word that can stand alone and serve as a foundation for adding affixes; a base more generally is the form to which an affix attaches.',
+      'inflectional suffix':
+        'A suffix conveying grammatical information, such as plural -s/-es or past-tense -ed, without changing the basic word class.',
+      'derivational affix':
+        'An affix that can create a new word or change its meaning or word class, such as un- or -ness.',
+      etymology: "The study of a word's history and origins.",
+      POSSUM:
+        'Phonology, Orthography, Syntax, Semantics, Understanding, Morphology — a framework for considering word structure, sound, meaning and language.',
+      'morpheme wall':
+        'An evolving classroom reference displaying taught meaningful word parts, their meanings and examples used in ongoing reading and writing.',
+      'morpheme lexicon':
+        'A personal vocabulary journal recording word parts, meanings, related words and contextual applications.',
+      'root word tree': 'A visual organizer connecting a central root to related words and their meanings.',
+    },
+    reflection: [
+      'How can you use modeling, guided practice, and independent transfer to teach morphological awareness to a struggling reader?',
+      'Plan how you would teach an affix, distinguish it from a similar-looking letter sequence, and check that students can use its meaning in context.',
+      'Choose an approved PA vocabulary word. Write a model, a question about its parts, a guided example, a corrective response to a misunderstanding, and a prompt for independent use.',
+      'After reading a mentor text, plan a guided description and an independent writing task. Explain how you will model meaningful word parts, help students use the new word in context, and check that their writing shows both comprehension and accurate word choice.',
+    ],
+    resources: [
+      {
+        label:
+          'Explicit Vocabulary Instruction Using the POSSUM Approach — Leslie Coker (2024), morphology segment 14:07–17:45',
+        url: 'https://www.youtube.com/watch?v=2_tR0O1HaBE',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-morph-free-bound',
+        prompt: 'Which statement accurately distinguishes free and bound morphemes?',
+        options: [
+          'Free morphemes must attach to a root; bound morphemes can stand alone.',
+          'Free morphemes can stand alone; bound morphemes must attach to another morpheme.',
+          'Free morphemes come only from Greek and Latin; bound morphemes come from Old English.',
+          'Free morphemes change grammatical function; bound morphemes do not affect meaning.',
+        ],
+        answer: 'Free morphemes can stand alone; bound morphemes must attach to another morpheme.',
+        why: 'A free morpheme such as help stands alone. Affixes such as un- and -ful and bound roots such as struct require other morphemes.',
+        source: 'WGU D670 Section 2 Lesson 2.1 — supplied guided practice, adapted to single-answer format',
+      },
+      {
+        id: 'd670-morph-old-english',
+        prompt:
+          'In the language-layer framework, everyday high-frequency words such as dog and run, emphasized in grades 1–3, belong primarily to which layer?',
+        options: ['French/Latin layer', 'Greek layer', 'Old English layer', 'Technical Greek and Latin compounds only'],
+        answer: 'Old English layer',
+        why: 'The framework emphasizes foundational everyday Anglo-Saxon/Old English vocabulary in earlier grades. This is a teaching emphasis rather than a rigid grade limit.',
+        source: 'WGU D670 Section 2 Lesson 2.1 — supplied guided practice, adapted to single-answer format',
+      },
+      {
+        id: 'd670-morph-greek',
+        prompt:
+          'In the language-layer framework, specialized terminology in mathematics and science, such as biology and other technical terms, is emphasized in grades 6–8. Which layer is most associated with this category?',
+        options: ['Old English layer', 'French/Latin layer', 'Everyday conversational layer', 'Greek layer'],
+        answer: 'Greek layer',
+        why: 'The language-layer framework associates Greek-derived, specialized academic and technical word parts with the Greek layer. Some words have mixed histories, so this is an instructional framework, not a universal origin rule.',
+        source: 'WGU D670 Section 2 Lesson 2.1 — supplied guided practice, adapted to single-answer format',
+      },
+      {
+        id: 'd670-morph-french-latin',
+        prompt:
+          'Which language layer is emphasized for many academic and content-area words in grades 4–6, such as predict and educate?',
+        options: ['French/Latin layer', 'Old English layer', 'Greek layer', 'Informal conversational language only'],
+        answer: 'French/Latin layer',
+        why: 'In the language-layer instructional framework, the French/Latin layer includes many broadly useful academic words and roots emphasized in upper elementary instruction.',
+        source: 'WGU D670 Section 2 Lesson 2.1 — supplied guided practice, adapted to single-answer format',
+      },
+      {
+        id: 'd670-morph-plural-puppy',
+        prompt:
+          "Ms. Rodriguez asks students to make puppy plural. A student writes puppys. Which response explicitly connects the plural suffix's meaning to the spelling rule?",
+        options: [
+          '“Adding s always makes a word plural, so puppys is correct.”',
+          '“When a word ends in a consonant followed by y, change y to i before adding -es. Puppies means more than one puppy.”',
+          '“Puppies is correct; copy the word and memorize its spelling.”',
+          '“Choose another word that does not change its spelling instead.”',
+        ],
+        answer:
+          '“When a word ends in a consonant followed by y, change y to i before adding -es. Puppies means more than one puppy.”',
+        why: 'The response connects the plural meaning to the spelling pattern: consonant + y changes to i before -es. Model the pattern and have the student apply it to another word.',
+        source: 'WGU D670 Section 2 Lesson 2.1 — supplied guided practice, adapted to single-answer format',
+      },
+      {
+        id: 'd670-morph-descend',
+        prompt:
+          'Students read, “The hikers began to descend the mountain.” Which next step best develops morphological awareness and comprehension?',
+        options: [
+          'Have students copy the dictionary definition without examining word parts.',
+          'Ask students to use phonics alone and guess the meaning.',
+          "Highlight de-, explain down or away, and connect it to the hikers' movement in the sentence.",
+          'Explain that every word beginning with de has the same meaningful prefix.',
+        ],
+        answer: "Highlight de-, explain down or away, and connect it to the hikers' movement in the sentence.",
+        why: "Explicitly teach the meaningful prefix and use the sentence to verify the whole word's meaning. Similar initial letters do not always function as a prefix.",
+        source: 'WGU D670 Section 2 Lesson 2.1 — supplied guided practice, adapted to single-answer format',
+      },
+      {
+        id: 'd670-morph-export',
+        prompt:
+          'Students complete “Countries ______ goods to other nations” using import, export or teleport. After modeling that port means carry, what should the teacher do next?',
+        options: [
+          'Ask which word sounds best without considering meaning.',
+          'Allow any word because all three contain the same root.',
+          'Have students copy the word bank to memorize its spelling.',
+          "Guide students to connect port to carry and ex- to out, using the sentence's meaning to choose export.",
+        ],
+        answer:
+          "Guide students to connect port to carry and ex- to out, using the sentence's meaning to choose export.",
+        why: 'The root supplies shared meaning; the prefix distinguishes direction. The sentence indicates goods are carried out of the country.',
+        source: 'WGU D670 Section 2 Lesson 2.1 — supplied guided practice, adapted to single-answer format',
+      },
+      {
+        id: 'd670-morph-wall',
+        prompt: 'Which practice turns a classroom morpheme wall into a useful ongoing literacy tool?',
+        options: [
+          'Add taught morphemes with their meanings and student-generated examples, and refer to the wall during reading and writing.',
+          'Post a finished list in September and expect students to use it alone.',
+          'Refer to the wall only before spelling tests.',
+          'Include only affixes and avoid student-generated words.',
+        ],
+        answer:
+          'Add taught morphemes with their meanings and student-generated examples, and refer to the wall during reading and writing.',
+        why: 'A growing, actively used wall supports pattern recognition, word meaning, discussion and application in authentic literacy tasks.',
+        source: 'WGU D670 Section 2 Lesson 2.1 — supplied guided practice, adapted to single-answer format',
+      },
+      {
+        id: 'd670-morph-base-root',
+        prompt: 'Which statement about the word helpful is accurate?',
+        options: [
+          'Help is a bound root because it must attach to -ful.',
+          'Help is a free base and -ful is a bound suffix meaning full of or characterized by.',
+          'The two syllables help and ful must be free words.',
+          'The letters he are a prefix because they appear first.',
+        ],
+        answer: 'Help is a free base and -ful is a bound suffix meaning full of or characterized by.',
+        why: 'Help stands alone; -ful functions as a bound derivational suffix. Together they make helpful, meaning giving help or useful.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-toy',
+        prompt:
+          'A learner changes toy to toies because puppy becomes puppies. Which feedback best addresses the misconception?',
+        options: [
+          '“All words ending in y change to i before adding a plural suffix.”',
+          '“There is no helpful spelling pattern for plural nouns.”',
+          '“Toy ends in vowel + y, so keep the y and add s. Puppy ends in consonant + y, so change y to i and add es.”',
+          '“Just memorize toys and avoid looking at word parts.”',
+        ],
+        answer:
+          '“Toy ends in vowel + y, so keep the y and add s. Puppy ends in consonant + y, so change y to i and add es.”',
+        why: 'Compare vowel + y and consonant + y patterns while preserving the meaning more than one. Ask the learner to apply the distinction to a new example.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-prefix-sort',
+        prompt:
+          'A teacher asks students to sort depart, decrease, desk and delight. What sorting principle best builds morphological awareness?',
+        options: [
+          'Sort by number of letters and read every item aloud.',
+          'Put every word starting with de in the same category.',
+          'Sort by whether students already know the dictionary definition.',
+          'Distinguish de- as a meaningful prefix from words that merely begin with the same letters.',
+        ],
+        answer: 'Distinguish de- as a meaningful prefix from words that merely begin with the same letters.',
+        why: 'Morphemes are meaningful units, not just letter strings. Use known word structure and meaning in context to distinguish true prefix examples.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-port-tree',
+        prompt: 'Which root-word tree activity best supports transfer?',
+        options: [
+          'Write port in the center, connect import, export and transport, and explain how their prefixes contribute to whole-word meaning.',
+          'Write unrelated words that happen to start with p without explaining their relationships.',
+          'List words by length and ask students to copy them repeatedly.',
+          'Put every word containing the letters port on a tree without discussing whether meanings relate.',
+        ],
+        answer:
+          'Write port in the center, connect import, export and transport, and explain how their prefixes contribute to whole-word meaning.',
+        why: 'A root tree should reveal meaningful relationships and contrasts. Students explain how the root and prefixes contribute to the meanings and then apply them in context.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-lexicon',
+        prompt: 'Which student journal entry provides the strongest evidence of morphological understanding?',
+        options: [
+          'A copied list of ten words without meanings.',
+          'De- = down/away; descend, decrease; “The temperature will decrease after sunset,” with an explanation of the decrease.',
+          'A repeated spelling of descend without a meaning or sentence.',
+          'A drawing of a mountain with no written explanation or word parts.',
+        ],
+        answer:
+          'De- = down/away; descend, decrease; “The temperature will decrease after sunset,” with an explanation of the decrease.',
+        why: 'A useful morpheme lexicon includes the part, meaning, related examples, and a sentence that shows meaningful use rather than transcription alone.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-possum',
+        prompt: 'What does the M in POSSUM represent?',
+        options: ['Memory', 'Monitoring', 'Morphology', 'Motivation'],
+        answer: 'Morphology',
+        why: 'Morphology is the analysis of meaningful word parts and how they help build words and meanings.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-syllable',
+        prompt:
+          'A student correctly divides a long word into syllables but cannot explain its meaningful parts. Which instructional distinction matters?',
+        options: [
+          'Syllables and morphemes always have identical boundaries.',
+          'Once a student divides a word into syllables, its meaning is automatically understood.',
+          'Morphemes are simply individual sounds, while syllables are meanings.',
+          'Syllables support pronunciation; morphemes support meaning, and their boundaries do not always match.',
+        ],
+        answer: 'Syllables support pronunciation; morphemes support meaning, and their boundaries do not always match.',
+        why: 'Syllabic analysis helps with pronunciation and phonological structure. Morphological analysis identifies meaning-bearing units, which may or may not align with syllables.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-construct-script',
+        prompt: 'A student reads construct accurately but says it means destroy. Which teacher response is strongest?',
+        options: [
+          "“Con- means together and struct means build. Let's put the meanings together: construct means build. Now explain what workers construct when they build a bridge.”",
+          '“That is wrong. Copy the correct definition from the board.”',
+          '“Read construct three more times until you recognize it.”',
+          '“Construct means anything with the letters struct, so destroy is acceptable.”',
+        ],
+        answer:
+          "“Con- means together and struct means build. Let's put the meanings together: construct means build. Now explain what workers construct when they build a bridge.”",
+        why: 'The response addresses the meaning error directly with explicit word-part modeling, a contextual example, and an opportunity to apply the corrected meaning.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-transport-script',
+        prompt:
+          'A student can explain port but confuses import and transport. Which response most directly clarifies the distinction?',
+        options: [
+          '“All words containing port have exactly the same meaning.”',
+          '“Port means carry; im- means in here, and trans- means across. Which word describes carrying boxes across town? Explain why.”',
+          '“Memorize the definitions without comparing the word parts.”',
+          '“Treat transport as a sight word and skip the prefix.”',
+        ],
+        answer:
+          '“Port means carry; im- means in here, and trans- means across. Which word describes carrying boxes across town? Explain why.”',
+        why: 'Contrasting prefixes helps students differentiate related words. A new contextual choice with an explanation assesses transfer.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-disrupt-script',
+        prompt:
+          'A learner associates disrupt with rip or tear and cannot explain “The noise disrupted the lesson.” Which response best supports meaning?',
+        options: [
+          '“Disrupt always means physically tearing an object in half.”',
+          '“Say the word faster and the sentence will make sense.”',
+          '“Rupt carries the idea of breaking; dis- contributes apart. Here, the noise breaks the flow of the lesson or interrupts it. What else could disrupt a class?”',
+          '“Copy rupt and memorize the sentence without explaining it.”',
+        ],
+        answer:
+          '“Rupt carries the idea of breaking; dis- contributes apart. Here, the noise breaks the flow of the lesson or interrupts it. What else could disrupt a class?”',
+        why: "Connect the root's meaning to the figurative, whole-word meaning in the sentence, then prompt an original example. Word parts guide meaning but context verifies it.",
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-destruct-script',
+        prompt:
+          'A student asks why construct and destruct share struct but have different meanings. Which teacher explanation is most helpful?',
+        options: [
+          '“The words are unrelated because one begins with con and one with de.”',
+          '“They mean the same thing since the ending is the same.”',
+          '“Only the syllables matter, so ignore the prefixes.”',
+          '“Struct means build. Con- contributes together; de- contributes down. Construct means build, while destruct means destroy or break down. Compare them in sentences.”',
+        ],
+        answer:
+          '“Struct means build. Con- contributes together; de- contributes down. Construct means build, while destruct means destroy or break down. Compare them in sentences.”',
+        why: 'Distinguish shared root and prefix contributions, then verify the actual whole-word meanings. Contrasting examples deepen understanding.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-dehydrate-script',
+        prompt: 'A learner says dehydrate means add water. Which response directly corrects the misunderstanding?',
+        options: [
+          '“Hydr refers to water, and de- can mean remove or away. Dehydrate means remove water. What happens when fruit is dehydrated?”',
+          '“Hydr means water, so every word with hydr means add water.”',
+          '“Read the word again but do not discuss its meaning.”',
+          '“Dehydrate is a difficult word; skip it for now.”',
+        ],
+        answer:
+          '“Hydr refers to water, and de- can mean remove or away. Dehydrate means remove water. What happens when fruit is dehydrated?”',
+        why: 'Use meaningful word parts and a familiar context to correct the meaning. The learner should explain the word and apply it independently.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-gradual-release',
+        prompt: 'Which sequence best supports a struggling reader learning to analyze unfamiliar multisyllabic words?',
+        options: [
+          'Give a list of unfamiliar words for independent study, then tell the student the answers.',
+          'Model identifying and explaining word parts, practice together with feedback, then ask the student to analyze a new word independently.',
+          'Teach roots and affixes once, then move on without checking transfer.',
+          'Ask the student to guess the word from its first letter and the illustration.',
+        ],
+        answer:
+          'Model identifying and explaining word parts, practice together with feedback, then ask the student to analyze a new word independently.',
+        why: 'Gradual release builds from explicit demonstration to supported practice and independent application. An unfamiliar example measures transfer.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-affix-practice',
+        prompt:
+          'A teacher has introduced re- and -ful. Which follow-up best reinforces spelling, pronunciation and meaning?',
+        options: [
+          'Have students silently copy the affixes many times.',
+          'Ask students to generate only words with the same number of syllables.',
+          'Model pronunciations and meanings, analyze sample words, have students create new examples and apply them in sentences.',
+          'Post the affixes in the classroom and do not refer to them again.',
+        ],
+        answer:
+          'Model pronunciations and meanings, analyze sample words, have students create new examples and apply them in sentences.',
+        why: 'The two morphology strategies explicitly teach affix sound/spelling/meaning and apply familiar word parts during reading and writing.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-formative',
+        prompt:
+          'After a root lesson, which student product provides the best evidence that comprehension and vocabulary transfer occurred?',
+        options: [
+          'A neatly copied root-word tree from the board.',
+          'The correct pronunciation of one word already modeled many times.',
+          'A list of definitions copied exactly from a glossary.',
+          "An independent written explanation of a new related word's parts, meaning, and appropriate use in context.",
+        ],
+        answer:
+          "An independent written explanation of a new related word's parts, meaning, and appropriate use in context.",
+        why: 'Independent analysis plus meaningful writing reveals whether the student can transfer the strategy beyond a taught example, supporting formative instructional decisions.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-mentor-model',
+        prompt:
+          'A teacher reads a story with a vivid setting and asks students to write their own description. Which plan best connects mentor-text comprehension, morphology, and writing?',
+        options: [
+          'Ask students to copy the description and underline every long word.',
+          'Model how the author establishes the setting, teach a relevant word and its meaningful parts, guide students in using it, then ask them to write their own description.',
+          'Explain the word parts separately and assign an unrelated spelling test.',
+          'Ask students to write immediately and supply the meanings only after grading.',
+        ],
+        answer:
+          'Model how the author establishes the setting, teach a relevant word and its meaningful parts, guide students in using it, then ask them to write their own description.',
+        why: 'A mentor text provides a model of author craft. Explicit word analysis, guided use, and independent writing connect vocabulary and comprehension to purposeful written expression.',
+        source:
+          'Aetheria original practice — based on the supplied mentor-text writing transcript and WGU D670 Section 2 Lesson 2.1',
+      },
+      {
+        id: 'd670-morph-mentor-transfer',
+        prompt:
+          'After modeling a jungle-school description and teaching reconstructed, how can the teacher best check independent application?',
+        options: [
+          'Ask students to repeat the modeled sentence in unison.',
+          'Have students copy reconstructed and its definition.',
+          'Ask students to write a new setting description using reconstructed in a meaningful sentence and explain how its parts support the meaning.',
+          'Score handwriting neatness without considering word meaning or setting.',
+        ],
+        answer:
+          'Ask students to write a new setting description using reconstructed in a meaningful sentence and explain how its parts support the meaning.',
+        why: 'A new written description and explanation reveal independent transfer of setting comprehension and morphological knowledge. Use the response to decide whether to reteach meaning, word structure, or descriptive writing.',
+        source:
+          'Aetheria original practice — based on the supplied mentor-text writing transcript and WGU D670 Section 2 Lesson 2.1',
+      },
+    ],
+  },
 ] as const
 // Notes summarize supplied WGU lesson pages. Internal source metadata distinguishes adapted course practice from original items; none are official assessment questions.
 

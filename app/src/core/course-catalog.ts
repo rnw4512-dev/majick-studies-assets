@@ -35,7 +35,7 @@ export const d670 = {
         },
         {
           title: 'Comprehensive Literacy Intervention Techniques',
-          topics: ['Introduction to Comprehensive Literacy Interventions'],
+          topics: ['Introduction to Comprehensive Literacy Interventions', 'Morphology-Related Strategies'],
         },
         { title: 'Planning Assessments for Instructional Insights and Progress Monitoring', topics: [] },
         { title: 'Vocabulary Instruction and Formative Assessment Integration', topics: [] },

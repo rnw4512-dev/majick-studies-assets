@@ -16,7 +16,8 @@ describe('D670 game pack', () => {
   })
   it('builds the PA approved words in the forge', () => {
     const built = p.forge.map(a => a.solution.map(id => a.tiles.find(t => t.id === id)!.label).join(''))
-    for (const w of ['construct', 'transport', 'disrupt', 'destruct', 'dehydrate']) expect(built).toContain(w)
+    for (const w of ['construct', 'transport', 'disrupt', 'destruct', 'dehydrate', 'import', 'export', 'helpful'])
+      expect(built).toContain(w)
   })
   it('turns every D670 practice item into an oracle decision', () => {
     const ids = d670Topics.flatMap(t => d670PracticeIds(t))
@@ -28,6 +29,11 @@ describe('D670 game pack', () => {
     const intervention = p.diagnosis.filter(d => d.topic === 'd670-2-2-intro')
     expect(intervention).toHaveLength(8)
     expect(intervention.every(d => d.competency === '2068.3.2')).toBe(true)
+    const morphology = p.diagnosis.filter(d => d.topic === 'd670-2-2-1')
+    expect(morphology).toHaveLength(25)
+    expect(morphology.every(d => d.competency === '2068.3.2')).toBe(true)
+    expect(p.forge.filter(a => a.topic === 'd670-2-2-1')).toHaveLength(3)
+    expect(p.pattern.filter(a => a.topic === 'd670-2-2-1')).toHaveLength(2)
   })
   it('gives every council case evidence, an answer among its options and a reason for every option', () => {
     for (const d of p.council) {

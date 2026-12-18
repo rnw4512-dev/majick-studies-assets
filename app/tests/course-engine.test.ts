@@ -73,7 +73,7 @@ describe('shared course engine', () => {
     expect(dys.filter(q => q.source?.startsWith('WGU'))).toHaveLength(2)
     expect(review).toHaveLength(10)
     expect(review.filter(q => q.source?.startsWith('WGU'))).toHaveLength(6)
-    expect(d670Content.sectionPractice(1, 'independent')).toHaveLength(42)
+    expect(d670Content.sectionPractice(1, 'independent')).toHaveLength(67)
   })
 
   it('places Lesson 2 introduction in its own lesson and retains internal source metadata without visible labels', () => {
@@ -91,6 +91,18 @@ describe('shared course engine', () => {
       expect(q.prompt).not.toMatch(/WGU guided practice|WGU Lesson|Aetheria original|PA rehearsal:/i)
       expect(q.why).not.toMatch(/WGU’s intended|WGU identifies|supplied quiz|WGU course names/i)
     }
+  })
+
+  it('groups all morphology demonstrations and the mentor-text PDF under Lesson 2.1', () => {
+    const topic = d670Content.sections[1].lessons[1].sublessons![1]
+    expect(topic.id).toBe('d670-2-2-1')
+    const questions = d670Content.topicPractice(1, 'guided', topic, 1).questions
+    expect(questions).toHaveLength(25)
+    expect(questions.filter(q => q.source?.startsWith('WGU'))).toHaveLength(8)
+    expect(questions.filter(q => q.source?.startsWith('Aetheria original'))).toHaveLength(17)
+    expect(d670Content.topicPractice(1, 'independent', topic, 1).questions).toHaveLength(25)
+    expect(topic.keyIdeas?.some(s => s.includes('Using a Mentor Text as a Writing Guide'))).toBe(true)
+    expect(questions.some(q => q.id === 'd670-morph-mentor-transfer')).toBe(true)
   })
 
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {

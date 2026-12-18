@@ -4,6 +4,7 @@ import { d670Questions, d670Content } from '../../src/core/d670-course'
 // no rewards yet, and the course choice is remembered and shared with the Trial Chamber.
 for (const width of [390, 1366])
   test('D670 studies on the shared course screen ' + width, async ({ page }) => {
+    test.setTimeout(60000)
     const errors: string[] = []
     page.on('pageerror', e => errors.push(String(e)))
     page.on('dialog', d => d.accept())
@@ -37,6 +38,7 @@ for (const width of [390, 1366])
     await expect(page.getByLabel('Study rewards')).toContainText('0 XP')
     await page.reload()
     await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('D670')
+    await page.getByRole('button', { name: 'End session', exact: true }).click()
     await page.getByRole('button', { name: 'Course home' }).click()
     await expect(
       page.getByText(
@@ -70,6 +72,10 @@ for (const width of [390, 1366])
     await expect(
       page.getByRole('heading', { name: 'Introduction to Comprehensive Literacy Interventions' }),
     ).toBeVisible()
+    await page.getByRole('combobox', { name: 'Topic', exact: true }).selectOption('1')
+    await expect(page.getByRole('heading', { name: 'Morphology-Related Strategies' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Guided topic questions (25)' })).toBeEnabled()
+    await page.getByRole('combobox', { name: 'Topic', exact: true }).selectOption('0')
     await page.getByRole('button', { name: 'Guided topic questions (8)' }).click()
     const intro = d670Content.sections[1].lessons[1].sublessons![0]
     const mixed = d670Content.topicPractice(1, 'guided', intro, 1).questions

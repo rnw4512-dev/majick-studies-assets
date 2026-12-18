@@ -89,6 +89,31 @@ export const d670Forge: Activity[] = [
     [2, 0, 1],
     'Dis- (apart) + rupt (break) + -ive (tending to) makes disruptive.',
   ),
+
+  make(
+    'morph-import',
+    'd670-2-2-1',
+    'Build a word meaning to carry goods into a country.',
+    ['port', 'ex', 'im', 'trans', 'ion'],
+    [2, 0],
+    'Im- means in here and port means carry. Import means bring goods in.',
+  ),
+  make(
+    'morph-export',
+    'd670-2-2-1',
+    'Build a word meaning to carry goods out of a country.',
+    ['port', 'im', 'trans', 'ex', 'ion'],
+    [3, 0],
+    'Ex- means out and port means carry. Export means send goods out.',
+  ),
+  make(
+    'morph-helpful',
+    'd670-2-2-1',
+    'Build an adjective describing something that gives help.',
+    ['ful', 'help', 'less', 'ness'],
+    [1, 0],
+    'Help is a free base; -ful is a bound suffix. Helpful describes something that provides help.',
+  ),
 ]
 
 // Pattern Sanctum: put the routines from the D670 notes in order.
@@ -157,6 +182,31 @@ export const d670Pattern: Activity[] = [
     ],
     [2, 1, 0],
     'Communicate the learning goal first, then preview the text features, then predict from what the preview shows.',
+  ),
+
+  make(
+    'morph-gradual-release',
+    'd670-2-2-1',
+    'Arrange an explicit lesson on unfamiliar words by gradual release.',
+    [
+      'Independent word analysis and writing',
+      'Model and think aloud about word parts',
+      'Guide students through a related word with feedback',
+    ],
+    [1, 2, 0],
+    'I do: model. We do: practice together. You do: transfer independently.',
+  ),
+  make(
+    'morph-mentor-text',
+    'd670-2-2-1',
+    'Arrange an instructional sequence connecting mentor-text reading, morphology and writing.',
+    [
+      'Students independently write a new description using the word',
+      'Read the mentor text and model how the author describes the setting',
+      'Guide students to analyze and use the target word in a shared description',
+    ],
+    [1, 2, 0],
+    'A model from reading informs explicit vocabulary instruction and supported writing, followed by independent application.',
   ),
 ]
 
@@ -550,9 +600,12 @@ export const d670Council: Decision[] = [
 
 // Card wording for the Game Realm when D670 is selected.
 export const d670Cards = {
-  forge: { desc: 'Build the PA’s approved words from their prefixes, roots and suffixes.', mechanic: 'Build words' },
+  forge: {
+    desc: 'Build the PA’s approved words and other vocabulary from meaningful word parts.',
+    mechanic: 'Build words',
+  },
   pattern: {
-    desc: 'Put the writing routine, reading phases and vocabulary moves in order.',
+    desc: 'Put reading, writing, vocabulary and intervention routines in order.',
     mechanic: 'Order the stages',
   },
   pillars: {
