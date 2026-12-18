@@ -24,6 +24,8 @@ export type RehearsalStep = {
   prompt: string
   model: string
   options: string[]
+  /** Feedback for each option, in the same order as options. */
+  choiceFeedback?: string[]
   answer: number
   rationale: string
   repair: string
@@ -41,6 +43,8 @@ export type Rehearsal = {
   students: { name: string; age: string }[]
   words: Record<string, RehearsalWord>
   steps: (word: string) => RehearsalStep[]
+  /** Display order of a step's options (indices into options). Saved choices keep the canonical index. */
+  optionOrder?: (word: string, step: number) => number[]
   checklist: readonly string[]
   mapFields: readonly string[]
   strategies: readonly (readonly [string, string])[]

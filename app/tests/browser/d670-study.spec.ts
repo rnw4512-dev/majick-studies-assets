@@ -1,29 +1,49 @@
 import { test, expect } from '@playwright/test'
-// D670 panel: Study Hall style, one-click answers that save, survive reload, and never touch D669.
-for (const width of [390, 1366]) test('D670 answers save and survive reload ' + width, async ({ page }) => {
-  const errors: string[] = []; page.on('pageerror', e => errors.push(String(e)))
-  await page.setViewportSize({ width, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' })
+import { d670Questions } from '../../src/core/d670-course'
+// D670 on the shared course study screen: same lessons, practice and saves as D669, its own save key,
+// no rewards yet, and the course choice is remembered and shared with the Trial Chamber.
+for (const width of [390, 1366]) test('D670 studies on the shared course screen ' + width, async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', e => errors.push(String(e)))
+  page.on('dialog', d => d.accept())
+  await page.setViewportSize({ width, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/study')
-  const course = page.getByRole('combobox', { name: 'Study course' })
+  const course = page.getByRole('combobox', { name: 'Course', exact: true })
   await expect(course).toHaveValue('D669')
   await course.selectOption('D670')
   await expect(page.getByRole('heading', { name: 'D670 · Elementary Literacy Methods' })).toBeVisible()
-  await page.getByRole('combobox', { name: 'Practice mode' }).selectOption('guided')
+  await expect(page.getByRole('link', { name: 'Performance Assessment rehearsal' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /practice test/ })).toHaveCount(0)
+
+  // Lessons come from the D670 notes, with key terms.
+  await page.getByRole('button', { name: 'Open section 1' }).click()
+  await expect(page.getByRole('heading', { name: 'Explicit Vocabulary Instruction' })).toBeVisible()
+  await expect(page.getByText('interleaving', { exact: true })).toBeVisible()
+
+  // Guided practice explains a miss.
+  await page.getByRole('button', { name: 'Guided topic questions (2)' }).click()
   await page.getByRole('button', { name: 'Molecule' }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'The correct answer is Evaluate' })).toBeVisible()
+  await expect(page.getByText('The correct answer is')).toBeVisible()
   await expect(page.getByText('The Star Scholar explains:')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Evaluate' })).toBeDisabled()
-  await expect(page.getByText('Independent mastery: 0/2 · 0 attempted')).toBeVisible()
-  await page.getByRole('combobox', { name: 'Practice mode' }).selectOption('independent')
-  await page.getByRole('button', { name: 'Evaluate' }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'Correct' })).toBeVisible()
-  await expect(page.getByText('Independent mastery: 1/2 · 1 attempted')).toBeVisible()
-  await page.getByRole('button', { name: /Next question/ }).click()
-  await expect(page.getByRole('heading', { name: 'Which activity integrates word usage, comprehension and writing?' })).toBeVisible()
+  await page.getByRole('button', { name: 'End session' }).click()
+
+  // Independent practice is saved as evidence and survives a reload; D670 grants no rewards yet.
+  await page.getByRole('button', { name: 'Course home' }).click()
+  await page.getByRole('button', { name: 'Independent section 1' }).click()
+  await page.getByRole('button', { name: 'Evaluate', exact: true }).click()
+  await expect(page.locator('.d669-feedback strong').first()).toHaveText('Correct')
+  await expect(page.getByLabel('Study rewards')).toContainText('0 XP')
   await page.reload()
-  await page.getByRole('combobox', { name: 'Study course' }).selectOption('D670')
-  await expect(page.getByText('Independent mastery: 1/2 · 1 attempted')).toBeVisible()
-  await page.getByRole('combobox', { name: 'Study course' }).selectOption('D669')
+  await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('D670')
+  await page.getByRole('button', { name: 'Course home' }).click()
+  await expect(page.getByText('Independent and test coverage: 1 / ' + d670Questions.length + ' attempted · 1 currently correct')).toBeVisible()
+
+  // The Trial Chamber follows the same course choice; D669 is still one choice away.
+  await page.goto('/#/trials')
+  await expect(page.getByRole('heading', { name: 'Vocabulary Intervention Rehearsal' })).toBeVisible()
+  await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D669')
+  await page.goto('/#/study')
   await expect(page.getByRole('button', { name: 'Guided section 4', exact: true })).toBeVisible()
   expect(errors).toEqual([])
 })

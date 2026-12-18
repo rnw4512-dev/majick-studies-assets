@@ -21,18 +21,21 @@
   const wordKeys = $derived(Object.keys(rehearsal.words))
   let record = $derived(readRecord(rehearsal, workspace.state.progress))
   let session = $derived(record.current)
-  let selected = $state(Object.keys(rehearsal.words)[0])
+  let selected = $state('')
+  $effect.pre(() => { if (!selected) selected = Object.keys(rehearsal.words)[0] })
   let mode = $state<RehearsalMode>('guided')
   let busy = $state(false)
   let error = $state('')
-  let showChoices = $state(false)
-  let showReference = $state(false)
+  // Coaching shows by default in guided mode; the scholar can hide or reveal it.
+  let referenceOverride = $state<boolean | null>(null)
+  let showReference = $derived(referenceOverride ?? session?.mode === 'guided')
   let retry = $state(false)
 
   let wordKey = $derived(session?.word ?? selected)
   let word = $derived(rehearsal.words[wordKey])
   let steps = $derived(rehearsal.steps(wordKey))
   let step = $derived(steps[session?.step ?? 0])
+  let order = $derived(session ? (rehearsal.optionOrder?.(session.word, session.step) ?? step.options.map((_, i) => i)) : [])
   let last = $derived(session?.attempts.at(-1))
   let feedback = $derived(last?.step === session?.step && !retry ? last : undefined)
   let summary = $derived(session ? sessionSummary(rehearsal, session) : null)
@@ -59,22 +62,17 @@
 
   async function start() {
     if (await save(newSession(rehearsal, selected, mode))) {
-      showChoices = false
-      showReference = false
+      referenceOverride = null
       retry = false
     }
   }
   async function choose(choice: number) {
-    if (session && (await save(answerStep(rehearsal, session, choice)))) {
-      retry = false
-      showChoices = true
-    }
+    if (session && (await save(answerStep(rehearsal, session, choice)))) retry = false
   }
   async function advance() {
     if (session && (await save(nextStep(rehearsal, session)))) {
-      showChoices = false
       retry = false
-      showReference = false
+      referenceOverride = null
     }
   }
   function edit(field: 'map' | 'evidence', index: number, value: string) {
@@ -125,8 +123,8 @@
       </label>
       <label>Practice mode
         <select bind:value={mode} disabled={busy}>
-          <option value="guided">Guided — see coaching</option>
-          <option value="rehearsal">Rehearsal — respond before seeing feedback</option>
+          <option value="guided">Guided — coaching visible</option>
+          <option value="rehearsal">Rehearsal — choose before feedback</option>
         </select>
       </label>
     </div>
@@ -157,26 +155,25 @@
         <p class="eyebrow">Step {session.step + 1} of {steps.length}</p>
         <h3>{step.title}</h3>
         <div class="student-voice"><strong>{step.student}</strong><p>{step.prompt}</p></div>
-        <p class="say"><strong>Your turn:</strong> Say what you would teach or ask, including how you will check that student's understanding.</p>
-        {#if session.mode === 'guided' || showReference}
-          <div class="coach"><strong>Coach’s model</strong><p>{step.model}</p></div>
-        {:else}
-          <button class="portal" disabled={busy} onclick={() => (showReference = true)}>Reveal coaching (optional)</button>
-        {/if}
-        {#if showChoices || feedback}
-          <div class="d669-answers">
-            {#each step.options as option, i}
-              <button class="portal" class:answer-correct={feedback?.correct && i === feedback.choice} class:answer-wrong={feedback && !feedback.correct && i === feedback.choice} disabled={busy || !!feedback} onclick={() => choose(i)}>{option}</button>
-            {/each}
-          </div>
-        {:else}
-          <button class="portal primary" disabled={busy} onclick={() => (showChoices = true)}>I’ve responded aloud — choose my next move</button>
+        <p class="say"><strong>Your turn:</strong> Choose the response you would actually say to the learner. Read your choice aloud before selecting it.</p>
+        <div class="d669-answers scripted-answers" aria-label="Scripted teacher responses">
+          {#each order as i, position}
+            <button class="portal scripted-choice" class:answer-correct={feedback?.correct && i === feedback.choice} class:answer-wrong={feedback && !feedback.correct && i === feedback.choice} disabled={busy || !!feedback} onclick={() => choose(i)}>
+              <span class="choice-letter" aria-hidden="true">{String.fromCharCode(65 + position)}</span><span>{step.options[i]}</span>
+            </button>
+          {/each}
+        </div>
+        {#if !feedback}
+          <button class="portal" disabled={busy} onclick={() => (referenceOverride = !showReference)}>{showReference ? 'Hide coaching' : 'Need a hint? Reveal coaching'}</button>
+          {#if showReference}<div class="coach"><strong>Coach’s tip</strong><p>{step.model}</p></div>{/if}
         {/if}
         {#if feedback}
           <div class="d669-feedback" class:correct={feedback.correct} role="status">
             <strong>{feedback.correct ? 'Effective teaching move' : 'Try a different approach'}</strong>
-            <p>{feedback.correct ? step.rationale : 'This move leaves the learner’s understanding unverified or reinforces a misconception. ' + step.rationale}</p>
-            <p><strong>What to say next:</strong> {step.repair}</p>
+            <p>{step.choiceFeedback?.[feedback.choice] ?? step.rationale}</p>
+            {#if !feedback.correct}<p><strong>A stronger response to rehearse:</strong></p><p class="spoken-model">{step.options[step.answer]}</p>{/if}
+            <p><strong>Follow-up script:</strong> {step.repair}</p>
+            <p class="fine-script">Read the response and follow-up out loud. On the real PA, allow the student time to answer before continuing.</p>
           </div>
           {#if feedback.correct}
             <button class="portal primary" disabled={busy} onclick={advance}>{session.step === steps.length - 1 ? 'Complete rehearsal' : 'Next student response'} →</button>
@@ -187,8 +184,8 @@
       {/if}
     </article>
 
-    <details class="d669-glass" open={session.mode === 'guided' || session.complete}>
-      <summary>Word reference and practice script</summary>
+    <details class="d669-glass" open={session.complete}>
+      <summary>Complete teacher script and word reference</summary>
       <div class="reference">
         <div><strong>Phonemes ({word.count})</strong><p>{word.sounds}</p></div>
         <div><strong>Syllables</strong><p>{word.syllables}</p></div>
@@ -196,7 +193,7 @@
         <div><strong>Sentence · verb</strong><p>{word.sentence}</p></div>
       </div>
       <p class="fine">Sound models reflect a common American English pronunciation; dialects may vary. Tap sounds, clap syllables, and use written word parts for meaning.</p>
-      <ol>{#each steps as s}<li><strong>{s.title}:</strong> {s.model}</li>{/each}</ol>
+      <ol>{#each steps as s}<li><strong>{s.title}</strong><p>{s.options[s.answer]}</p><p><strong>Follow-up:</strong> {s.repair}</p></li>{/each}</ol>
     </details>
 
     <div class="d669-glass">
@@ -310,4 +307,10 @@
   .pa .d669-answers .portal { white-space: normal; }
   .pa .rehearsal .eyebrow { color: #6b4827; }
   .pa .rehearsal .d669-feedback p { color: #31243b; }
+  .scripted-answers { display: grid; gap: 0.65rem; margin: 0.9rem 0; }
+  .scripted-choice { display: flex !important; align-items: flex-start; text-align: left; gap: 0.8rem !important; line-height: 1.55 !important; min-height: 3.2rem; padding: 0.8rem !important; width: 100%; box-sizing: border-box; }
+  .choice-letter { flex: 0 0 1.8rem; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 0.35rem; min-height: 1.8rem; font-weight: 700; }
+  .scripted-choice span:last-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .spoken-model { padding: 0.65rem 0.8rem; background: #f6edda; border-left: 3px solid #977243; }
+  .fine-script { font-size: 0.9rem; }
 </style>

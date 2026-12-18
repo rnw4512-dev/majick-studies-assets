@@ -6,7 +6,7 @@ for(const width of [390,1366])test('D670 games are playable at '+width,async({pa
  const errors:string[]=[];page.on('pageerror',e=>errors.push(String(e)))
  await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'})
  await page.goto('/#/games')
- const course=page.getByRole('combobox',{name:'Interactive activity course'})
+ const course=page.getByRole('combobox',{name:'Course',exact:true})
  await expect(course).toHaveValue('D669')
  await course.selectOption('D670')
  await expect(page.getByText('Build, weave, investigate and cast your way through D670.')).toBeVisible()
