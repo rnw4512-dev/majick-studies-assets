@@ -46,7 +46,7 @@ describe('shared course engine', () => {
     expect(section.title).toBe('Section 2: Plans Literacy Instruction')
     const lesson = section.lessons[0]
     expect(lesson.title).toBe('Inclusive Literacy Strategies for All Learner Needs')
-    const topic = lesson.sublessons![0]
+    const topic = lesson.sublessons!.find(t => t.id === 'd670-2-1-4')!
     expect(topic.id).toBe('d670-2-1-4')
     expect(topic.resources).toHaveLength(2)
     expect(topic.reflection).toHaveLength(2)
@@ -61,6 +61,19 @@ describe('shared course engine', () => {
     )
     expect(d670Content.sectionPractice(0, 'independent').every(q => q.section === 'Section 1')).toBe(true)
     expect(new Set(d670Questions.map(q => q.id)).size).toBe(d670Questions.length)
+  })
+
+  it('includes the supplied dyslexia/dysgraphia lesson and inclusive-literacy summary without duplicating the DLD lesson', () => {
+    const topics = d670Content.sections[1].lessons[0].sublessons!
+    expect(topics.map(t => t.id)).toEqual(['d670-2-1-2', 'd670-2-1-4', 'd670-2-1-review'])
+    expect(topics[0].resources).toHaveLength(3)
+    const dys = d670Content.topicPractice(1, 'guided', topics[0], 0).questions
+    const review = d670Content.topicPractice(1, 'independent', topics[2], 0).questions
+    expect(dys).toHaveLength(12)
+    expect(dys.filter(q => q.source?.startsWith('WGU'))).toHaveLength(2)
+    expect(review).toHaveLength(6)
+    expect(review.filter(q => q.source?.startsWith('WGU'))).toHaveLength(2)
+    expect(d670Content.sectionPractice(1, 'independent')).toHaveLength(30)
   })
 
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {

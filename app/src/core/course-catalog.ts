@@ -27,7 +27,11 @@ export const d670 = {
       lessons: [
         {
           title: 'Inclusive Literacy Strategies for All Learner Needs',
-          topics: ['Developmental Language Disorder and Students with Intellectual Disabilities'],
+          topics: [
+            'Reading and Writing Instruction for Dyslexia and Dysgraphia',
+            'Developmental Language Disorder and Students with Intellectual Disabilities',
+            'Lesson 1: Inclusive Literacy Strategies — Summary and Review',
+          ],
         },
         { title: 'Comprehensive Literacy Intervention Techniques', topics: [] },
         { title: 'Planning Assessments for Instructional Insights and Progress Monitoring', topics: [] },

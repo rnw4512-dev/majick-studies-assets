@@ -39,17 +39,32 @@ for (const width of [390, 1366])
     await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('D670')
     await page.getByRole('button', { name: 'Course home' }).click()
     await expect(
-      page.getByText('Independent and test coverage: 1 / ' + d670Questions.length + ' attempted · 1 currently correct'),
+      page.getByText(
+        'Independent and test coverage: 1 / ' +
+          d670Questions.filter(q => q.section === 'Section 1').length +
+          ' attempted · 1 currently correct',
+      ),
     ).toBeVisible()
 
     // New Section 2 content stays separate and exposes topic practice.
     await page.getByRole('button', { name: 'Open section 2' }).click()
+    await expect(
+      page.getByRole('heading', { name: 'Reading and Writing Instruction for Dyslexia and Dysgraphia' }),
+    ).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Guided topic questions (12)' })).toBeVisible()
+    await page.getByRole('combobox', { name: 'Topic', exact: true }).selectOption('1')
     await expect(
       page.getByRole('heading', {
         name: 'Developmental Language Disorder and Students with Intellectual Disabilities',
       }),
     ).toBeVisible()
     await expect(page.getByRole('button', { name: 'Guided topic questions (12)' })).toBeVisible()
+
+    await page.getByRole('combobox', { name: 'Topic', exact: true }).selectOption('2')
+    await expect(
+      page.getByRole('heading', { name: 'Lesson 1: Inclusive Literacy Strategies — Summary and Review' }),
+    ).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Guided topic questions (6)' })).toBeVisible()
 
     // The Trial Chamber follows the same course choice; D669 is still one choice away.
     await page.goto('/#/trials')

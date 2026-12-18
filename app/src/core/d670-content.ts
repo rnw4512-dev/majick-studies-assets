@@ -311,6 +311,222 @@ export const d670Topics = [
     ],
   },
   {
+    id: 'd670-2-1-2',
+    title: 'Reading and Writing Instruction for Dyslexia and Dysgraphia',
+    notes: [
+      'Section 2 • Lesson 1.2. Source: supplied WGU D670 lesson, pre-flection, guided practice, and video references.',
+      'In grades 4–6, students move from learning to read toward reading to learn. Dyslexia is associated with difficulty recognizing and decoding words accurately or automatically and spelling them; laborious reading can constrain comprehension and confidence.',
+      'Look for reading patterns such as slow or effortful reading, trouble with unfamiliar multisyllabic words, spelling difficulty, and frustration. These observations inform support, not a diagnosis.',
+      'Dysgraphia affects written production, including handwriting, spacing, speed, spelling, sentence construction, or organization. Compare written performance with oral expression to identify barriers to showing knowledge.',
+      'The Orton–Gillingham (OG) approach emphasizes explicit, sequential, structured, multisensory, individualized teaching. The supplied WGU lesson presents it as a framework for addressing language-based reading and writing difficulties; monitor each student’s response to the actual instruction.',
+      'For dyslexia: explicitly model syllable patterns and morphology (prefixes, suffixes, roots); have students say, see, manipulate and write the word; use cumulative review to support accurate word reading, spelling, and fluency.',
+      'For dysgraphia: teach sound–symbol and spelling patterns, explicitly model handwriting where needed, and scaffold from words to sentences and paragraphs. Provide appropriate access supports without confusing handwriting difficulty with lack of understanding.',
+      'MTSS: Tier 1 is high-quality core instruction for all; Tier 2 adds targeted supplemental intervention based on demonstrated need; Tier 3 increases intensity and individualization based on progress data. A small group alone does not determine a tier.',
+      'The supplied course describes IMSE as adapting structured literacy methods for Tier 1 as well as Tier 2 and Tier 3. Review state literacy guidance and use screening, diagnostic information, and ongoing progress monitoring to guide intervention.',
+    ],
+    terms: {
+      dyslexia:
+        'A learning difference involving difficulties with accurate or fluent word recognition, decoding, and spelling.',
+      dysgraphia:
+        'A learning difference affecting efficient written production, including handwriting, spelling, and/or organization of written expression.',
+      'Orton–Gillingham approach':
+        'A structured, explicit, sequential, multisensory approach to individualized reading and writing instruction.',
+      'structured literacy':
+        'Explicit, systematic teaching of language structures, such as sounds, letter patterns, syllables, morphemes, and syntax.',
+      morphology: 'The study of meaningful word parts, including roots, prefixes and suffixes.',
+      'multisensory instruction':
+        'Intentional use of connected visual, auditory, and tactile or kinesthetic activities to teach a skill; not assignment to a fixed learning style.',
+      MTSS: 'Multi-tiered system of supports: coordinated core instruction, increasingly targeted interventions, and data-based decision making.',
+      transcription: 'The handwriting and spelling processes used to put language into written form.',
+    },
+    reflection: [
+      'How can structured explicit instruction with multisensory practice support a grade 4–6 student whose accurate word recognition, spelling, or handwriting is weak? Include a way to monitor progress.',
+      'PA connection: choose a word from the approved vocabulary set and model its meaningful parts; ask the learner to say, manipulate or write it, explain its meaning, and apply it in a new sentence.',
+    ],
+    resources: [
+      {
+        label: 'An overview of dyslexia — Center for Dyslexia MTSU (2019)',
+        url: 'https://www.youtube.com/watch?v=klG8vHRLtJU',
+      },
+      {
+        label: 'Supporting students with dysgraphia — Edutopia (2019)',
+        url: 'https://www.youtube.com/watch?v=HPMaxsSJMwI',
+      },
+      {
+        label: 'How this multi-sensory approach helps students learn to read (4:29) — Education Week (2023)',
+        url: 'https://www.youtube.com/watch?v=HwO5q02iweg',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-og-wgu-tier2',
+        prompt:
+          'WGU guided practice (adapted): During reading hour, a teacher provides targeted supplemental small-group instruction using plastic letters to practice short vowel sounds in multisyllabic words. Which MTSS tier best fits this example?',
+        options: ['Tier 2', 'Tier 1', 'Tier 3'],
+        answer: 'Tier 2',
+        why: 'WGU identifies Tier 2: targeted supplemental instruction for learners needing additional support beyond the core. The group size is a clue, but the purpose and intensity of the support distinguish the tier.',
+        source: 'WGU D670 Section 2 Lesson 1.2 — supplied guided practice, adapted wording',
+      },
+      {
+        id: 'd670-og-wgu-tier3',
+        prompt:
+          'WGU guided practice (adapted): How could the teacher intensify the small-group multisyllabic-word intervention to Tier 3?',
+        options: [
+          'Rotate students through the same reading centers.',
+          'Individualize intensive instruction to specific phonetic patterns and needs.',
+          'Have students practice independently without feedback.',
+          'Increase the group size using the same lesson and intensity.',
+        ],
+        answer: 'Individualize intensive instruction to specific phonetic patterns and needs.',
+        why: 'Tier 3 intensifies and individualizes intervention for specific needs, informed by assessment and ongoing response to instruction. Simply changing materials or group size does not make instruction Tier 3.',
+        source: 'WGU D670 Section 2 Lesson 1.2 — supplied guided practice, adapted wording',
+      },
+      {
+        id: 'd670-og-profile',
+        prompt:
+          'A fourth grader explains scientific concepts clearly when listening but reads multisyllabic words slowly and spells them inaccurately. Which skill should the teacher assess more closely?',
+        options: [
+          'Organization of oral discussion and presentation skills.',
+          'Understanding of scientific diagrams and background facts.',
+          'Accurate word reading, decoding patterns, and spelling.',
+          'Handwriting grip, letter size, and writing posture.',
+        ],
+        answer: 'Accurate word reading, decoding patterns, and spelling.',
+        why: 'The word-reading and spelling pattern is consistent with dyslexia-related needs; use skill-specific assessment and instruction rather than diagnosing from one observation.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.2',
+      },
+      {
+        id: 'd670-og-written',
+        prompt:
+          'A fifth grader explains a passage accurately aloud, but handwriting is slow, inconsistent, and barely reflects the ideas expressed. What is the most appropriate first instructional response?',
+        options: [
+          'Replace reading comprehension with a lower-grade curriculum.',
+          'Require longer handwritten answers to improve handwriting naturally.',
+          'Reduce discussion opportunities so writing gets more class time.',
+          'Assess transcription and writing needs; offer explicit instruction and accessible ways to show comprehension.',
+        ],
+        answer:
+          'Assess transcription and writing needs; offer explicit instruction and accessible ways to show comprehension.',
+        why: 'Oral expression suggests that the student knows more than the written response shows. Address handwriting/spelling/organization barriers and maintain high expectations for comprehension.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.2',
+      },
+      {
+        id: 'd670-og-morph',
+        prompt:
+          'Which OG-aligned activity most directly supports decoding and meaningful vocabulary use for a sixth grader who struggles with complex words?',
+        options: [
+          'Model trans- and port, have the student blend and write transport, then explain its meaning in a sentence.',
+          'Ask the student to copy transport silently until it looks familiar.',
+          'Have the student guess transport from the illustration and move on.',
+          'Ask students to recite unrelated spelling rules without using the word.',
+        ],
+        answer:
+          'Model trans- and port, have the student blend and write transport, then explain its meaning in a sentence.',
+        why: 'Word parts connect accurate word reading and spelling to vocabulary meaning. Modeling, connected practice, and application are explicit and multisensory.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.2',
+      },
+      {
+        id: 'd670-og-pa-script',
+        prompt:
+          'PA rehearsal: a student reads transport as two disconnected parts and cannot explain the word. Which teacher script best models and links reading to meaning?',
+        options: [
+          '“Keep looking at it. Try to figure it out on your own.”',
+          '“Trans- means across and port means carry. Say each part with me, blend transport, then tell me what it means.”',
+          '“Look at the picture and guess what word fits the sentence.”',
+          "“Copy transport ten times and I'll tell you the answer later.”",
+        ],
+        answer:
+          '“Trans- means across and port means carry. Say each part with me, blend transport, then tell me what it means.”',
+        why: 'This models meaningful word parts, invites vocal practice, connects blending to meaning, and checks understanding. Ask the student to apply the word in a new context next.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.2',
+      },
+      {
+        id: 'd670-og-tier1',
+        prompt:
+          'A teacher provides all fourth-grade students with explicit syllable-pattern instruction, word building with letters, and guided practice during core literacy. What level of MTSS support is this?',
+        options: [
+          'Tier 3, because multisensory materials appear in the lesson.',
+          'Tier 2, because the teacher explicitly teaches word patterns.',
+          'Tier 1, because the practice is part of core whole-class instruction.',
+          'Tier 3, because students with disabilities may be included.',
+        ],
+        answer: 'Tier 1, because the practice is part of core whole-class instruction.',
+        why: 'Tier 1 is core instruction available to all learners. Structured literacy and multisensory techniques can be used at all tiers; materials do not determine tier.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.2',
+      },
+      {
+        id: 'd670-og-data',
+        prompt:
+          'A targeted Tier 2 group has practiced vowel patterns for several weeks. One student continues to make the same errors despite consistent instruction. What should the teacher do next?',
+        options: [
+          'Move the student to Tier 3 immediately based solely on their disability label.',
+          'Have the student reread the same passage without changing support.',
+          'Discontinue the intervention because the original plan was delivered.',
+          'Review error patterns and progress data; individualize and intensify the intervention as indicated.',
+        ],
+        answer: 'Review error patterns and progress data; individualize and intensify the intervention as indicated.',
+        why: 'Response to consistent instruction and skill-specific data guide intensification. Tier 3 should provide increasingly individualized, monitored support.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.2',
+      },
+      {
+        id: 'd670-og-scaffold',
+        prompt: 'Which activity best supports a student with dysgraphia during an evidence-based writing task?',
+        options: [
+          'Model a sentence, use oral rehearsal and a graphic organizer, then support the student in composing a paragraph.',
+          'Require the student to copy a model paragraph word for word without explaining the text.',
+          'Assess handwriting quality only and ignore the meaning of the response.',
+          'Remove all writing tasks and assess the student only through handwriting drills.',
+        ],
+        answer:
+          'Model a sentence, use oral rehearsal and a graphic organizer, then support the student in composing a paragraph.',
+        why: 'Explicit models and scaffolded composition address writing barriers while maintaining the goal of using text evidence. Fade support as independence grows.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.2',
+      },
+      {
+        id: 'd670-og-review',
+        prompt:
+          'After explicit instruction on a new syllable pattern, which follow-up best supports automaticity and transfer?',
+        options: [
+          'Teach only the next new pattern during every subsequent session.',
+          'Mix cumulative practice of previously taught patterns with new examples in reading and spelling.',
+          'Memorize a single familiar word and avoid other examples of the pattern.',
+          'Ask for a speed score alone without checking word-reading accuracy.',
+        ],
+        answer: 'Mix cumulative practice of previously taught patterns with new examples in reading and spelling.',
+        why: 'Cumulative review gives repeated, accurate practice and supports application to unfamiliar words. Check accuracy and transfer as well as fluency.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.2',
+      },
+      {
+        id: 'd670-og-contrast',
+        prompt: 'What best explains why a multisensory literacy activity is useful?',
+        options: [
+          'Every learner has one fixed sensory learning style that determines instruction.',
+          'Touching materials is enough to teach reading without explicit instruction.',
+          'Connecting seeing, saying, manipulating and writing target patterns supports purposeful practice.',
+          'Sensory materials replace systematic teaching and corrective feedback.',
+        ],
+        answer: 'Connecting seeing, saying, manipulating and writing target patterns supports purposeful practice.',
+        why: 'Multisensory activities are meaningful when connected to explicitly taught language skills. They are not a learning-style diagnosis and do not replace systematic instruction.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.2',
+      },
+      {
+        id: 'd670-og-support',
+        prompt:
+          'A student reads and spells words accurately but tires while handwriting extended responses. Which adjustment maintains the literacy goal while addressing the barrier?',
+        options: [
+          'Lower the comprehension goal to matching single words with pictures.',
+          'Count the number of handwritten words as the only evidence of comprehension.',
+          'Remove all evidence requirements from the assignment.',
+          'Provide a suitable response support, such as typing or dictation, while assessing the same text-based reasoning.',
+        ],
+        answer:
+          'Provide a suitable response support, such as typing or dictation, while assessing the same text-based reasoning.',
+        why: 'Appropriate access supports reduce transcription barriers while preserving rigorous comprehension and evidence requirements; teach any needed writing skills separately.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.2',
+      },
+    ],
+  },
+  {
     id: 'd670-2-1-4',
     title: 'Developmental Language Disorder and Students with Intellectual Disabilities',
     notes: [
@@ -522,6 +738,118 @@ export const d670Topics = [
         answer: 'Use skill-specific assessment results, individual goals, and response to instruction.',
         why: 'A diagnosis or eligibility category does not specify an individual’s reading profile. Match explicit instruction and scaffolds to data, goals, and ongoing performance.',
         source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-1-review',
+    title: 'Lesson 1: Inclusive Literacy Strategies — Summary and Review',
+    notes: [
+      'Source: supplied WGU D670 Section 2 Lesson 1 summary. Differentiate core literacy instruction to support all learners while maintaining rigorous learning goals.',
+      'Differentiate content (what students access), process (how they engage), product (how they show understanding), and learning environment (conditions and supports for participation). Use flexible, evidence-based grouping and meaningful choice.',
+      'Orton–Gillingham emphasizes explicit, structured, sequential and multisensory literacy instruction. Connect reading and writing by modeling word reading and spelling, then applying meaning in oral and written responses.',
+      'Support English learners (EL) and emergent bilinguals (EB) with visuals, explicitly taught vocabulary, language scaffolds, oral rehearsal, collaborative learning, and opportunities to draw on home-language knowledge. An emergent bilingual framing values developing more than one language.',
+      'Maintain rigorous comprehension goals and provide access supports that match demonstrated needs; distinguish language development from a disability rather than assuming multilingualism is a deficit.',
+      'Use assessment, observation and student work to adjust differentiated instruction. When a student needs additional support, match it to the specific skill and monitor the response.',
+    ],
+    terms: {
+      'differentiated instruction':
+        'Adjusting content, process, product and/or learning environment based on student readiness, needs, and interests while maintaining clear learning goals.',
+      'English learner (EL)': 'A student developing proficiency in English.',
+      'emergent bilingual (EB)':
+        'An asset-oriented term highlighting learners developing English and their bilingual or multilingual language resources.',
+      'language scaffolding':
+        'Temporary support, such as visuals, sentence frames or oral rehearsal, used to make language demands accessible and promote independence.',
+    },
+    reflection: [
+      'Plan a grade 4–6 text-based lesson that maintains one comprehension objective while adapting materials, interaction, and response supports for students with distinct needs.',
+    ],
+    resources: [
+      {
+        label: 'WGU Lesson 1 summary graphic (supplied source)',
+        url: 'https://assets.wgu.edu/eddbd8b7a42f3a7690d7cd0e00071a17',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-inclusive-intro-eb',
+        prompt:
+          'WGU guided practice (adapted): Which distinction best reflects the course’s use of English learner (EL) and emergent bilingual (EB)?',
+        options: [
+          "An EL is learning English; EB emphasizes development of English and the learner's home-language resources.",
+          'An EL speaks only English; an EB is already fluent in every language.',
+          'EL and EB indicate different categories of learning disability.',
+          'A student can become an EB only after abandoning their home language.',
+        ],
+        answer:
+          "An EL is learning English; EB emphasizes development of English and the learner's home-language resources.",
+        why: 'The EB framing values bilingual language development. In practice the terms can overlap; multilingualism is an asset, not a disability.',
+        source: 'WGU D670 Section 2 Lesson 1 — supplied guided practice, adapted wording',
+      },
+      {
+        id: 'd670-inclusive-intro-diff',
+        prompt:
+          'WGU guided practice (adapted): Why differentiate reading and writing instruction for students with dyslexia and dysgraphia?',
+        options: [
+          'Give students identical activities regardless of their assessed needs.',
+          'Provide targeted supports by adjusting lessons, materials and activities to learner needs.',
+          'Assign all students the same texts and response format for convenience.',
+          'Focus only on the lowest-performing learners and remove challenge for others.',
+        ],
+        answer: 'Provide targeted supports by adjusting lessons, materials and activities to learner needs.',
+        why: 'Differentiation helps each learner reach the rigorous goal through appropriate supports, materials and opportunities for practice.',
+        source: 'WGU D670 Section 2 Lesson 1 — supplied guided practice, adapted wording',
+      },
+      {
+        id: 'd670-inclusive-content',
+        prompt:
+          'Students analyze the same central idea, but the teacher offers accessible text versions and relevant visual supports. Which differentiation choice is most evident?',
+        options: ['Product', 'Environment', 'Content', 'Evaluation score'],
+        answer: 'Content',
+        why: 'Content differentiation changes access to the lesson material while preserving the core comprehension goal.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1 summary',
+      },
+      {
+        id: 'd670-inclusive-process',
+        prompt:
+          'Students use teacher-guided oral rehearsal, partner discussion or independent annotation before writing text evidence. What is primarily differentiated?',
+        options: [
+          'The academic standard',
+          'The final grading criteria',
+          'The author’s purpose',
+          'The learning process',
+        ],
+        answer: 'The learning process',
+        why: 'Process refers to how students engage with and make sense of content. Oral and collaborative rehearsal are instructional routes to the same objective.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1 summary',
+      },
+      {
+        id: 'd670-inclusive-product',
+        prompt:
+          'Students can show comprehension through a written paragraph, an oral explanation with evidence, or a supported graphic organizer. Which differentiation dimension is emphasized?',
+        options: [
+          'Product — how students demonstrate learning.',
+          "Content — the text's subject matter.",
+          'Environment — seating and classroom conditions.',
+          'Pacing — the time available to read the text.',
+        ],
+        answer: 'Product — how students demonstrate learning.',
+        why: 'The product is the way students demonstrate knowledge. Ensure each option assesses the intended comprehension goal; when writing is itself the objective, retain a meaningful writing component.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1 summary',
+      },
+      {
+        id: 'd670-inclusive-el',
+        prompt:
+          'A multilingual student understands a story in discussion but needs support producing English written explanations. Which lesson choice best preserves challenge?',
+        options: [
+          'Replace the grade-level lesson with unrelated beginner vocabulary worksheets.',
+          'Use visuals, explicit vocabulary, oral rehearsal and a sentence frame before writing with evidence.',
+          'Ask the student to avoid the home language and work in silence.',
+          'Delay comprehension instruction until the student is fluent in English.',
+        ],
+        answer: 'Use visuals, explicit vocabulary, oral rehearsal and a sentence frame before writing with evidence.',
+        why: 'Visual and language scaffolds support access to complex meaning while recognizing existing language knowledge. Keep the comprehension goal and gradually reduce supports.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1 summary',
       },
     ],
   },
