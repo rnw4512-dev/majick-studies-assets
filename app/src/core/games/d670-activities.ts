@@ -309,7 +309,7 @@ export const d670Oracle: Decision[] = d670Topics.flatMap(t =>
   t.questions.map(q => ({
     id: q.id,
     course: 'D670',
-    competency: '2068.3.1',
+    competency: t.id.startsWith('d670-2-') ? '2068.3.2' : '2068.3.1',
     topic: t.id,
     prompt: q.prompt,
     options: [...q.options],

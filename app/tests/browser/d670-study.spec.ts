@@ -42,6 +42,15 @@ for (const width of [390, 1366])
       page.getByText('Independent and test coverage: 1 / ' + d670Questions.length + ' attempted · 1 currently correct'),
     ).toBeVisible()
 
+    // New Section 2 content stays separate and exposes topic practice.
+    await page.getByRole('button', { name: 'Open section 2' }).click()
+    await expect(
+      page.getByRole('heading', {
+        name: 'Developmental Language Disorder and Students with Intellectual Disabilities',
+      }),
+    ).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Guided topic questions (12)' })).toBeVisible()
+
     // The Trial Chamber follows the same course choice; D669 is still one choice away.
     await page.goto('/#/trials')
     await expect(page.getByRole('heading', { name: 'Vocabulary Intervention Rehearsal' })).toBeVisible()

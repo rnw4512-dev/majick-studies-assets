@@ -33,7 +33,34 @@ describe('shared course engine', () => {
   it('places every D670 question in a D670 lesson topic', () => {
     const topics = d670Content.sections.flatMap(s => s.lessons.flatMap(l => l.sublessons ?? []))
     for (const q of d670Questions) expect(topics.some(t => belongsToTopic(q, t))).toBe(true)
-    expect(d670Content.sectionPractice(0, 'independent').length).toBe(d670Questions.length)
+    expect(d670Content.sectionPractice(0, 'independent').length).toBe(
+      d670Questions.filter(q => q.section === 'Section 1').length,
+    )
+    expect(d670Content.sectionPractice(1, 'independent').length).toBe(
+      d670Questions.filter(q => q.section === 'Section 2').length,
+    )
+  })
+
+  it('places DLD and intellectual disability practice in Section 2 Lesson 1.4', () => {
+    const section = d670Content.sections[1]
+    expect(section.title).toBe('Section 2: Plans Literacy Instruction')
+    const lesson = section.lessons[0]
+    expect(lesson.title).toBe('Inclusive Literacy Strategies for All Learner Needs')
+    const topic = lesson.sublessons![0]
+    expect(topic.id).toBe('d670-2-1-4')
+    expect(topic.resources).toHaveLength(2)
+    expect(topic.reflection).toHaveLength(2)
+    const guided = d670Content.topicPractice(1, 'guided', topic, 0).questions
+    const independent = d670Content.topicPractice(1, 'independent', topic, 0).questions
+    expect(guided).toHaveLength(12)
+    expect(independent).toHaveLength(12)
+    expect(guided.filter(q => q.source?.startsWith('WGU'))).toHaveLength(2)
+    expect(guided.filter(q => q.source?.startsWith('Aetheria original'))).toHaveLength(10)
+    expect(independent.every(q => q.section === 'Section 2' && q.topicId === topic.id && assessmentEligible(q))).toBe(
+      true,
+    )
+    expect(d670Content.sectionPractice(0, 'independent').every(q => q.section === 'Section 1')).toBe(true)
+    expect(new Set(d670Questions.map(q => q.id)).size).toBe(d670Questions.length)
   })
 
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {

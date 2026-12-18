@@ -25,7 +25,10 @@ export const d670 = {
       competency: '2068.3.2',
       title: 'Plans Literacy Instruction',
       lessons: [
-        { title: 'Inclusive Literacy Strategies for All Learner Needs', topics: [] },
+        {
+          title: 'Inclusive Literacy Strategies for All Learner Needs',
+          topics: ['Developmental Language Disorder and Students with Intellectual Disabilities'],
+        },
         { title: 'Comprehensive Literacy Intervention Techniques', topics: [] },
         { title: 'Planning Assessments for Instructional Insights and Progress Monitoring', topics: [] },
         { title: 'Vocabulary Instruction and Formative Assessment Integration', topics: [] },

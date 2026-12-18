@@ -10,26 +10,42 @@ export function termLabel(key: string): string {
   return key.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase()
 }
 
-// Every supplied D670 topic belongs to the first competency's first lesson (topic ids d670-1-1 … d670-1-5).
-// Lessons listed in the catalog without supplied topics are not shown as empty pages.
-const competency = d670.sections[0]
-const lessonTitle = competency.lessons[0].title
+// Keep the existing topic and section IDs stable so previously saved attempts remain valid.
+// New supplied topics are assigned to their actual competency instead of flattening into Section 1.
+type D670Topic = (typeof d670Topics)[number]
+const topicView = (topic: D670Topic) => ({
+  id: topic.id,
+  title: topic.title,
+  keyIdeas: [...topic.notes],
+  terms: Object.fromEntries(Object.entries(topic.terms).map(([key, text]) => [termLabel(key), text])),
+  ...('resources' in topic ? { resources: [...topic.resources] } : {}),
+  ...('reflection' in topic ? { reflection: [...topic.reflection] } : {}),
+})
+const firstTopics = d670Topics.filter(topic => topic.id.startsWith('d670-1-'))
+const secondTopics = d670Topics.filter(topic => topic.id.startsWith('d670-2-1-'))
 
 export const d670Sections: Section[] = [
   {
     id: 'd670-s1',
-    title: 'Section 1: ' + competency.title,
-    learningObjective: 'Competency ' + competency.competency,
+    title: 'Section 1: ' + d670.sections[0].title,
+    learningObjective: 'Competency ' + d670.sections[0].competency,
     lessons: [
       {
         id: 'd670-s1-l1',
-        title: lessonTitle,
-        sublessons: d670Topics.map(topic => ({
-          id: topic.id,
-          title: topic.title,
-          keyIdeas: [...topic.notes],
-          terms: Object.fromEntries(Object.entries(topic.terms).map(([key, text]) => [termLabel(key), text])),
-        })),
+        title: d670.sections[0].lessons[0].title,
+        sublessons: firstTopics.map(topicView),
+      },
+    ],
+  },
+  {
+    id: 'd670-s2',
+    title: 'Section 2: ' + d670.sections[1].title,
+    learningObjective: 'Competency ' + d670.sections[1].competency,
+    lessons: [
+      {
+        id: 'd670-s2-l1',
+        title: d670.sections[1].lessons[0].title,
+        sublessons: secondTopics.map(topicView),
       },
     ],
   },
@@ -38,12 +54,13 @@ export const d670Sections: Section[] = [
 export const d670Questions: CourseQuestion[] = d670Topics.flatMap(topic =>
   topic.questions.map(q => ({
     id: q.id,
-    section: 'Section 1',
+    section: topic.id.startsWith('d670-2-') ? 'Section 2' : 'Section 1',
     topicId: topic.id,
     prompt: q.prompt,
     options: [...q.options],
     answer: q.answer,
     why: q.why,
+    ...('source' in q ? { source: q.source } : {}),
   })),
 )
 
