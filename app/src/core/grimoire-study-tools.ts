@@ -1,4 +1,8 @@
+// Grimoire search tools. The term lists and comparison cards come from the course;
+// D669's are the defaults (comparisons below are D669's authored comparison cards).
 import { glossary } from './d669-content'
+
+export type Comparison = { section: string; a: string; b: string; left: string; right: string; clue: string }
 export const comparisons = [
   {
     section: 'Section 1',
@@ -113,15 +117,15 @@ export const comparisons = [
     clue: 'Meaning versus mechanics.',
   },
 ] as const
-export function searchGlossary(query: string) {
+export function searchGlossary(query: string, entries: readonly (readonly [string, string])[] = glossary) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  return glossary.filter(([term, definition]) =>
+  return entries.filter(([term, definition]) =>
     terms.every(word => (term + ' ' + definition).toLowerCase().includes(word)),
   )
 }
-export function searchComparisons(query: string, section: string) {
+export function searchComparisons(query: string, section: string, list: readonly Comparison[] = comparisons) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  return comparisons.filter(
+  return list.filter(
     c =>
       (section === 'all' || c.section === section) &&
       terms.every(word => [c.a, c.b, c.left, c.right, c.clue].join(' ').toLowerCase().includes(word)),

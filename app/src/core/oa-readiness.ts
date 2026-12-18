@@ -1,79 +1,9 @@
-import { questions, sections, assessmentEligible, belongsToLesson, belongsToTopic } from './d669-content'
-import type { Study } from './d669-study'
-import { assessmentHistory } from './d669-observatory'
-import { adaptiveEvidence, adaptivePool } from './adaptive-learning'
-const bank = new Map(questions.filter(assessmentEligible).map(q => [q.id, q]))
-export function examAnalysis(study: Study, now = Date.now()) {
-  const history = assessmentHistory(study).filter(
-    a =>
-      [50, 55].includes(a.ids.length) &&
-      new Set(a.ids).size === a.ids.length &&
-      a.choices.length === a.ids.length &&
-      a.ids.every((id, i) => bank.get(id)?.options.includes(a.choices[i])),
-  )
-  const exams = history.map(a => {
-    const items = a.ids.map((id, i) => {
-      const q = bank.get(id)!
-      return { question: q, chosen: a.choices[i], correct: a.choices[i] === q.answer }
-    })
-    return {
-      items,
-      score: items.filter(x => x.correct).length,
-      sections: sections.map((s, i) => {
-        const subset = items.filter(x => x.question.section === 'Section ' + (i + 1))
-        return { index: i, title: s.title, total: subset.length, correct: subset.filter(x => x.correct).length }
-      }),
-    }
-  })
-  const latest = exams.at(-1),
-    previous = exams.at(-2)
-  const priorIds = new Set(history.slice(0, -1).flatMap(a => a.ids))
-  const fresh = latest?.items.filter(x => !priorIds.has(x.question.id)) ?? []
-  const evidence = adaptiveEvidence(study, now)
-  const topics = sections
-    .flatMap((s, si) =>
-      s.lessons.flatMap((l, li) =>
-        (l.sublessons ?? []).map((t, ti) => {
-          const pool = adaptivePool.filter(q => q.section === 'Section ' + (si + 1) && belongsToTopic(q, t))
-          const seen = pool.filter(q => evidence.has(q.id))
-          const missed = seen.filter(q => !evidence.get(q.id)!.correct).length
-          return {
-            section: si,
-            lesson: li,
-            topic: ti,
-            title: t.title,
-            total: pool.length,
-            attempted: seen.length,
-            missed,
-          }
-        }),
-      ),
-    )
-    .filter(t => t.total > 0 && t.missed > 0)
-    .sort((a, b) => b.missed - a.missed || a.section - b.section || a.lesson - b.lesson || a.topic - b.topic)
-  const errors = (latest?.items ?? [])
-    .filter(x => !x.correct)
-    .map(x => {
-      const q = x.question,
-        si = sections.findIndex((_, i) => q.section === 'Section ' + (i + 1))
-      const lessons = sections[si]?.lessons ?? []
-      const li = lessons.findIndex(l => belongsToLesson(q, l))
-      const lesson = lessons[li],
-        ts = lesson?.sublessons ?? []
-      const ti = ts.findIndex(t => belongsToTopic(q, t))
-      return { ...x, section: si, lesson: li, topic: ti, lessonTitle: lesson?.title, topicTitle: ts[ti]?.title }
-    })
-  return {
-    exams,
-    latest,
-    previous,
-    delta:
-      latest && previous
-        ? Math.round(100 * (latest.score / latest.items.length - previous.score / previous.items.length))
-        : null,
-    freshTotal: fresh.length,
-    freshCorrect: fresh.filter(x => x.correct).length,
-    topics,
-    errors,
-  }
-}
+// D669's OA readiness analysis: the shared readiness analysis bound to D669.
+import { createReadiness } from './course/readiness'
+import { d669Content } from './d669-content'
+import { d669Study } from './d669-study'
+import { d669Observatory } from './d669-observatory'
+import { d669Adaptive } from './adaptive-learning'
+
+export const d669Readiness = createReadiness(d669Content, d669Study, d669Observatory, d669Adaptive)
+export const { examAnalysis } = d669Readiness

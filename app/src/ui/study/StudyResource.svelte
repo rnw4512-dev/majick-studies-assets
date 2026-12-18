@@ -1,6 +1,6 @@
 <script lang="ts">
   import Self from './StudyResource.svelte'
-  import { sourceLink } from '../../core/d669-content'
+  import { sourceLink } from '../../core/course/content'
   let { value }: { value: unknown } = $props()
   const label = (key: string) => key.replaceAll('_', ' ').replace(/([a-z])([A-Z])/g, '$1 $2')
 </script>

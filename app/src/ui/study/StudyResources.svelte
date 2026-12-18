@@ -1,9 +1,14 @@
 <script lang="ts">
-  import { glossary, sourceLink } from '../../core/d669-content'
-  import activities from '../../../content/courses/d669/activities.json'
-  import documents from '../../../content/courses/d669/source-documents.json'
-  import supplemental from '../../../content/courses/d669/supplemental-practice.json'
+  // The Study toolkit for a course that supplies resources (course.resources).
+  import { sourceLink } from '../../core/course/content'
+  import type { Course } from '../../core/courses'
+  import type { CourseResources } from '../../core/courses'
   import StudyResource from './StudyResource.svelte'
+  let { course, resources }: { course: Course; resources: CourseResources } = $props()
+  let glossary = $derived(course.content.glossary)
+  let activities = $derived(resources.activities)
+  let documents = $derived(resources.documents)
+  let supplemental = $derived({ handsOn: resources.handsOn })
   let tab = $state<'cards' | 'activities' | 'scenarios' | 'sources'>('cards')
   let search = $state('')
   let index = $state(0)
@@ -23,8 +28,8 @@
   let scenario = $derived(supplemental.handsOn[scenarioIndex])
 </script>
 
-<section class="d669-glass" aria-label="D669 study toolkit">
-  <h3>D669 Study Toolkit</h3>
+<section class="d669-glass" aria-label={course.id + ' study toolkit'}>
+  <h3>{course.id} Study Toolkit</h3>
   <p>
     Practice and review the supplied course material. Toolkit activities are guided review and do not award independent
     mastery or XP.

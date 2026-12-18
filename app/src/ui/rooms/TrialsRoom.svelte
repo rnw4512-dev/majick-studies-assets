@@ -30,7 +30,7 @@
   {/key}
 {:else if course.features.examDay}
   {#if course.rehearsal}<a class="portal" href="#/trials/pa">{course.id} PA rehearsal <PortalArrow /></a>{/if}
-  <ExamDay {workspace} {store} {onWorkspace} />
+  <ExamDay {course} {workspace} {store} {onWorkspace} />
 {:else}
   <p class="d669-glass">{course.label} has no assessment practice in the Trial Chamber yet.</p>
 {/if}

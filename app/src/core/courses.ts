@@ -4,10 +4,22 @@ import { d669Content } from './d669-content'
 import { d669Study } from './d669-study'
 import { d670Content, d670Study } from './d670-course'
 import { d670Rehearsal } from './d670-pa'
+import { d669Resources, type CourseResources } from './d669-resources'
+export type { CourseResources }
+import * as d669Story from './d669-story'
+import * as d669Lens from './d669-oracle'
+import { comparisons as d669Comparisons, type Comparison } from './grimoire-study-tools'
 import type { CourseContent } from './course/content'
 import type { StudyEngine } from './course/study'
 import type { Rehearsal } from './pa-rehearsal'
 import type { CourseId } from './course-ids'
+import { createCourseTools, type CourseTools } from './course/tools'
+import { d669Observatory } from './d669-observatory'
+import { d669Adaptive } from './adaptive-learning'
+import { d669Exam } from './d669-exam'
+import { d669Readiness } from './oa-readiness'
+import { d669Oracle } from './scholars-oracle'
+import { d669MemoryVault } from './memory-vault'
 
 export type Course = {
   id: CourseId
@@ -18,15 +30,23 @@ export type Course = {
   completed?: boolean
   content: CourseContent
   study: StudyEngine
+  /** Observatory, adaptive review, exam helpers, OA readiness, Scholar's Oracle and Memory Vault. */
+  tools: CourseTools
   /** Course-specific extras; screens show them only when present. */
   features: {
-    /** The Whispering Library story mode (#/study/story). */
-    story?: boolean
+    /** The classic realm games (Guardian Gauntlet, Hex Breaker, …) and the Oracle Lens in the Game Realm. */
+    classicGames?: boolean
     /** OA readiness in the Learning Observatory and Exam Day in the Trial Chamber. */
     examDay?: boolean
-    /** The Study toolkit of supplied resources and activities. */
-    toolkit?: boolean
   }
+  /** Supplied study resources: the Study toolkit and lesson activity packs. */
+  resources?: CourseResources
+  /** The Whispering Library story mode (#/study/story). */
+  story?: typeof d669Story
+  /** The Oracle Lens hands-on cases in the Game Realm. */
+  lens?: typeof d669Lens
+  /** Concept comparison cards for the Grimoire. */
+  comparisons?: readonly Comparison[]
   /** Performance-assessment rehearsal in the Trial Chamber (#/trials/pa). */
   rehearsal?: Rehearsal
 }
@@ -40,7 +60,19 @@ export const courses: Course[] = [
     completed: true,
     content: d669Content,
     study: d669Study,
-    features: { story: true, examDay: true, toolkit: true },
+    tools: {
+      observatory: d669Observatory,
+      adaptive: d669Adaptive,
+      exam: d669Exam,
+      readiness: d669Readiness,
+      oracle: d669Oracle,
+      memoryVault: d669MemoryVault,
+    },
+    features: { examDay: true, classicGames: true },
+    story: d669Story,
+    lens: d669Lens,
+    resources: d669Resources,
+    comparisons: d669Comparisons,
   },
   {
     id: 'D670',
@@ -49,6 +81,7 @@ export const courses: Course[] = [
     assessment: 'PA',
     content: d670Content,
     study: d670Study,
+    tools: createCourseTools(d670Content, d670Study),
     features: {},
     rehearsal: d670Rehearsal,
   },

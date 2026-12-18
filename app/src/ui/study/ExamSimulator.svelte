@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte'
-  import { examQuestion, type Study } from '../../core/d669-study'
+  import type { Study, StudyEngine } from '../../core/course/study'
   import ExamChamber from './ExamChamber.svelte'
   let {
     study,
@@ -10,8 +10,11 @@
     onFlag,
     onFinish,
     onEnd,
+    engine,
   }: {
     study: Study
+    /** The course's study engine (reads the current exam question). */
+    engine: StudyEngine
     busy: boolean
     onChoose: (choice: string) => void
     onMove: (index: number) => void
@@ -20,7 +23,7 @@
     onEnd?: () => void
   } = $props()
   let draft = $derived(study.session!.exam!)
-  let question = $derived(examQuestion(study))
+  let question = $derived(engine.examQuestion(study))
   let answered = $derived(draft.answers.filter(Boolean).length)
   let review = $state(false),
     now = $state(Date.now()),

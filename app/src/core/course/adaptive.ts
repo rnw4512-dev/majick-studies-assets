@@ -1,0 +1,134 @@
+// Course-neutral version of the former adaptive-learning.ts; the D669 binding keeps the old module name.
+import type { CourseContent, CourseQuestion } from './content'
+import type { Study, StudyEngine, AssessmentResult } from './study'
+import { assessmentEligible } from './content'
+
+export type Evidence = {
+  correct: boolean
+  misses: number
+  totalMisses: number
+  streak: number
+  last: number
+  chosen: string
+  at: number | null
+  due: number | null
+}
+
+export function createAdaptive(content: CourseContent, engine: StudyEngine) {
+  const { questions, transferMission } = content
+  const adaptivePool = [...new Map(questions.filter(assessmentEligible).map(q => [q.id, q])).values()]
+  const byId = new Map(adaptivePool.map(q => [q.id, q]))
+  const day = 86400000
+  function adaptiveEvidence(study: Study, now: number) {
+    const map = new Map<string, Evidence>()
+    study.attempts.forEach((a, last) => {
+      const q = byId.get(a.question)
+      if (!q || (a.mode !== 'independent' && a.mode !== 'test') || !q.options.includes(a.chosen)) return
+      const correct = a.chosen === q.answer,
+        p = map.get(q.id),
+        streak = correct ? (p?.streak ?? 0) + 1 : 0
+      const t = typeof a.at === 'string' ? Date.parse(a.at) : NaN
+      const at = Number.isFinite(t) && t <= now ? t : null
+      const days = [1, 3, 7, 14, 30][Math.min(4, Math.max(0, streak - 1))]
+      map.set(q.id, {
+        correct,
+        misses: correct ? 0 : (p?.misses ?? 0) + 1,
+        totalMisses: (p?.totalMisses ?? 0) + Number(!correct),
+        streak,
+        last,
+        chosen: a.chosen,
+        at,
+        due: correct && at !== null ? at + days * day : null,
+      })
+    })
+    return map
+  }
+  function adaptiveMission(study: Study, now: number, limit = 10) {
+    const history = adaptiveEvidence(study, now),
+      counts = new Map<string, number>(),
+      selected: CourseQuestion[] = []
+    const level = new Map<string, number>()
+    for (const q of adaptivePool) {
+      if (level.has(q.section)) continue
+      const seen = adaptivePool.filter(x => x.section === q.section && history.has(x.id))
+      const ratio = seen.length ? seen.filter(x => history.get(x.id)!.correct).length / seen.length : 0
+      level.set(
+        q.section,
+        seen.length >= 15 && ratio >= 0.85
+          ? 5
+          : seen.length >= 10 && ratio >= 0.85
+            ? 4
+            : seen.length >= 5 && ratio >= 0.7
+              ? 3
+              : 2,
+      )
+    }
+    const alternatives = transferMission(study.attempts, now, limit)
+    const replacementConcepts = new Set(alternatives.map(q => q.conceptId))
+    // When a new scenario can test a weak/due concept, prefer it over repeating
+    // the same question. Non-tagged items retain the existing schedule.
+    for (const q of alternatives.filter(q =>
+      adaptivePool.some(
+        p =>
+          p.conceptId === q.conceptId &&
+          history.has(p.id) &&
+          (!history.get(p.id)!.correct || (history.get(p.id)!.due ?? Infinity) <= now),
+      ),
+    )) {
+      selected.push(q)
+      counts.set(q.section, (counts.get(q.section) ?? 0) + 1)
+    }
+    const tier = (q: CourseQuestion) => {
+      const h = history.get(q.id)
+      return !h ? 3 : !h.correct ? (h.misses >= 2 ? 0 : 1) : h.due !== null && h.due <= now ? 2 : h.due === null ? 4 : 5
+    }
+    // Never fill a mission with items whose known review date is still in the future.
+    for (const rank of [0, 1, 2, 3, 4]) {
+      const pool = adaptivePool.filter(
+        q =>
+          tier(q) === rank &&
+          !selected.some(x => x.id === q.id) &&
+          !(q.conceptId && replacementConcepts.has(q.conceptId) && selected.some(x => x.conceptId === q.conceptId)),
+      )
+      while (pool.length && selected.length < limit) {
+        pool.sort(
+          (a, b) =>
+            (counts.get(a.section) ?? 0) - (counts.get(b.section) ?? 0) ||
+            (history.get(b.id)?.misses ?? 0) - (history.get(a.id)?.misses ?? 0) ||
+            (rank === 3
+              ? Math.abs((a.difficulty ?? 3) - (level.get(a.section) ?? 2)) -
+                Math.abs((b.difficulty ?? 3) - (level.get(b.section) ?? 2))
+              : 0) ||
+            (history.get(a.id)?.due ?? history.get(a.id)?.last ?? 0) -
+              (history.get(b.id)?.due ?? history.get(b.id)?.last ?? 0) ||
+            a.id.localeCompare(b.id),
+        )
+        const q = pool.shift()!
+        selected.push(q)
+        counts.set(q.section, (counts.get(q.section) ?? 0) + 1)
+      }
+    }
+    return {
+      questions: selected,
+      repair: selected.filter(q => tier(q) <= 1).length,
+      unseen: selected.filter(q => tier(q) === 3).length,
+      review: selected.filter(q => [2, 4].includes(tier(q))).length,
+      due: adaptivePool.filter(q => tier(q) === 2).length,
+    }
+  }
+  function grimoireEntries(study: Study, now: number) {
+    const h = adaptiveEvidence(study, now)
+    return adaptivePool
+      .filter(q => (h.get(q.id)?.totalMisses ?? 0) > 0)
+      .map(q => ({ question: q, evidence: h.get(q.id)! }))
+      .sort(
+        (a, b) =>
+          Number(a.evidence.correct) - Number(b.evidence.correct) ||
+          b.evidence.totalMisses - a.evidence.totalMisses ||
+          a.question.id.localeCompare(b.question.id),
+      )
+  }
+  return { adaptivePool, adaptiveEvidence, adaptiveMission, grimoireEntries }
+}
+
+export type Adaptive = ReturnType<typeof createAdaptive>

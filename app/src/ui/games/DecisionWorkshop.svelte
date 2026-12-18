@@ -1,6 +1,6 @@
 <script lang="ts">
+  import type { Course } from '../../core/courses'
   import { untrack } from 'svelte'
-  import { studyFrom } from '../../core/d669-study'
   import { decisionCheckpoint, saveRound } from '../../core/games/workshop-checkpoints'
   import { recordWorkshop, type WorkshopReward } from '../../core/games/workshop-rewards'
   import WorkshopRewards from './WorkshopRewards.svelte'
@@ -10,6 +10,7 @@
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
   let reward = $state<WorkshopReward | null>(null)
   let {
+    course,
     bank,
     title,
     workspace,
@@ -17,6 +18,7 @@
     onWorkspace,
     onCorrect,
   }: {
+    course: Course
     bank: Decision[]
     title: string
     workspace: Workspace
@@ -36,7 +38,10 @@
             typeof x.correct === 'boolean',
         )
       : []
-    return [...studyFrom(w.state.progress).attempts.map(a => ({ id: a.question, correct: a.correct })), ...workshop]
+    return [
+      ...course.study.studyFrom(w.state.progress).attempts.map(a => ({ id: a.question, correct: a.correct })),
+      ...workshop,
+    ]
   }
   const key = untrack(() => 'decision:' + bank[0]?.id)
   // Restore once per mounted workshop; subsequent saves must not reset an active round.

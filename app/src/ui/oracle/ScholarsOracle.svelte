@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { examInProgress, type Study } from '../../core/d669-study'
-  import { examAnalysis } from '../../core/oa-readiness'
-  import { scholarOracle } from '../../core/scholars-oracle'
+  import type { Course } from '../../core/courses'
+  import type { Study } from '../../core/course/study'
   let {
+    course,
     study,
     disabled,
     onMission,
     onRehearsal,
-  }: { study: Study; disabled: boolean; onMission: () => void; onRehearsal: () => void } = $props()
-  let oracle = $derived(scholarOracle(study))
-  let analysis = $derived(examAnalysis(study))
-  let locked = $derived(examInProgress(study))
+  }: { course: Course; study: Study; disabled: boolean; onMission: () => void; onRehearsal: () => void } = $props()
+  let oracle = $derived(course.tools.oracle.scholarOracle(study))
+  let analysis = $derived(course.tools.readiness.examAnalysis(study))
+  let locked = $derived(course.study.examInProgress(study))
 </script>
 
 <article class="d669-glass oracle" aria-label="Scholar's Oracle">

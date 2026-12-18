@@ -1,6 +1,9 @@
 import type { WorkspaceState } from './workspace'
 import { adaptivePool } from './adaptive-learning'
-const ids = new Set(adaptivePool.map(q => q.id))
+import { d670Questions } from './d670-course'
+import { assessmentEligible } from './course/content'
+// One Grimoire for every course: pins may name any course's practice question.
+const ids = new Set([...adaptivePool, ...d670Questions.filter(assessmentEligible)].map(q => q.id))
 export function readGrimoire(s: WorkspaceState): { notes: string; pins: string[] } {
   const raw = s.journal.scholarGrimoireV1
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { notes: '', pins: [] }

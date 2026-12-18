@@ -2,7 +2,7 @@
   // The Star Scholar, the Study Hall's learning guide. She walks the learner through the lesson one tip at a time.
   // Every tip is the lesson's own supplied text (objective, key ideas, worked examples, reflection prompts, what's next);
   // only the short lead-in phrases are hers. Visual and navigational only: no progress, XP or rewards change here.
-  import type { LessonTopic } from '../../core/d669-content'
+  import type { LessonTopic } from '../../core/course/content'
 
   let { topic, objective, ideas }: { topic?: LessonTopic & { next?: string }; objective?: string; ideas?: string[] } =
     $props()

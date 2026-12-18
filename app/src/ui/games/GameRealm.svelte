@@ -19,6 +19,7 @@
   import MatchingWorkshop from './MatchingWorkshop.svelte'
   import TileWorkshop from './TileWorkshop.svelte'
   import OracleLens from '../study/OracleLens.svelte'
+  import { courses, courseById } from '../../core/courses'
   let {
     workspace,
     store,
@@ -33,6 +34,9 @@
   // The course comes from the shared course choice (the same picker as the Study Hall and Trial Chamber).
   let courseId = $derived(courseChoice.id)
   let course = $derived(builtInCourses.get(courseId) ?? builtInCourses.get('D669')!)
+  // The chosen course's study record, and the course whose question bank the classic realm games use.
+  let studyCourse = $derived(courseById(courseId))
+  const classic = courses.find(c => c.features.classicGames)!
   let mastery = $derived(workshopMastery(course, workspace.state.progress))
   let recommendation = $derived(nextWorkshop(course, workspace.state.progress))
   let workshop = $state<'forge' | 'pattern' | 'pillars' | 'rope' | 'diagnosis' | 'council' | null>(null)
@@ -144,6 +148,7 @@
     </div>{/if}
   {#if workshop === 'diagnosis' || workshop === 'council'}
     {#key courseId + ':' + workshop}<DecisionWorkshop
+        course={studyCourse}
         {workspace}
         {store}
         {onWorkspace}
@@ -197,6 +202,7 @@
     </div>
   {:else if selected && info}
     {#key serial}{#if selected === 'memory-constellation' && games.rounds[selected]?.board}<ConstellationBoard
+          course={classic}
           {workspace}
           {store}
           {onWorkspace}
@@ -204,6 +210,7 @@
           onReplay={() => open(info.id, true)}
           onFinish={() => (selected = undefined)}
         />{:else}<GameCard
+          course={classic}
           {workspace}
           {store}
           game={selected}
@@ -287,47 +294,61 @@
               </button>
             </article>
           {/each}{/key}
-        <article class="quest-card" style:--quest-accent={'#e9cb85'}>
-          <div class="quest-emblem" aria-hidden="true">
-            <GameBanner game="exam-day" label="The Scholar’s Trial" thumbnail /><img
-              class="quest-sprite"
-              src={icon(rewardIcons.seal)}
-              alt=""
-            />
-          </div>
-          <small>Whole-course rehearsal</small>
-          <h3>The Scholar's Trial</h3>
-          <p>Enter the weighted timed assessment or resume your saved exam.</p>
-          <a class="portal" href="#/trials">Open Exam Day</a>
-        </article>
+        {#if studyCourse.features.examDay}<article class="quest-card" style:--quest-accent={'#e9cb85'}>
+            <div class="quest-emblem" aria-hidden="true">
+              <GameBanner game="exam-day" label="The Scholar’s Trial" thumbnail /><img
+                class="quest-sprite"
+                src={icon(rewardIcons.seal)}
+                alt=""
+              />
+            </div>
+            <small>Whole-course rehearsal</small>
+            <h3>The Scholar's Trial</h3>
+            <p>Enter the weighted timed assessment or resume your saved exam.</p>
+            <a class="portal" href="#/trials">Open Exam Day</a>
+          </article>{:else if studyCourse.rehearsal}<article class="quest-card" style:--quest-accent={'#e9cb85'}>
+            <div class="quest-emblem" aria-hidden="true">
+              <GameBanner game="exam-day" label="The Performance Trial" thumbnail /><img
+                class="quest-sprite"
+                src={icon(rewardIcons.seal)}
+                alt=""
+              />
+            </div>
+            <small>Performance assessment rehearsal</small>
+            <h3>The Performance Trial</h3>
+            <p>Rehearse the {studyCourse.id} performance assessment in the Trial Chamber.</p>
+            <a class="portal" href="#/trials/pa">Open the rehearsal</a>
+          </article>{/if}
       </div>
     </section>
-    <h2>Classic realm games</h2>
-    <div class="realm-grid">
-      {#each realmGames as g}<article class="art-panel">
-          <GameBanner game={g.id} label={g.title} thumbnail />
-          <h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3>
-          <p>{g.description}</p>
-          <p>
-            <img class="reward-icon" src={icon(rewardIcons.seal)} alt="" />
-            {workspace.state.rewards.receipts['game:seal:' + g.id] ? '✓ Realm Seal earned' : 'Realm Seal available'} · {games
-              .bests[g.id]?.score ?? 0}% best
-          </p>
-          <button
-            class="portal"
-            disabled={busy}
-            onclick={() => open(g.id, !games.rounds[g.id] || !!games.rounds[g.id]?.complete)}
-          >
-            {games.rounds[g.id] && !games.rounds[g.id].complete ? 'Resume' : 'Play'}
-            {g.title}
-          </button>
-        </article>{/each}
-    </div>
-    <button class="portal" aria-expanded={oracle} onclick={() => (oracle = !oracle)}>
-      {oracle ? 'Hide' : 'Open'} Oracle Lens
-    </button>
-    {#if oracle}<OracleLens {workspace} {store} {onWorkspace} {onCorrect} />{/if}
-    <p><a class="portal" href="#/study/story">The Whispering Library</a></p>
+    {#if studyCourse.features.classicGames}
+      <h2>Classic realm games</h2>
+      <div class="realm-grid">
+        {#each realmGames as g}<article class="art-panel">
+            <GameBanner game={g.id} label={g.title} thumbnail />
+            <h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3>
+            <p>{g.description}</p>
+            <p>
+              <img class="reward-icon" src={icon(rewardIcons.seal)} alt="" />
+              {workspace.state.rewards.receipts['game:seal:' + g.id] ? '✓ Realm Seal earned' : 'Realm Seal available'} · {games
+                .bests[g.id]?.score ?? 0}% best
+            </p>
+            <button
+              class="portal"
+              disabled={busy}
+              onclick={() => open(g.id, !games.rounds[g.id] || !!games.rounds[g.id]?.complete)}
+            >
+              {games.rounds[g.id] && !games.rounds[g.id].complete ? 'Resume' : 'Play'}
+              {g.title}
+            </button>
+          </article>{/each}
+      </div>
+      <button class="portal" aria-expanded={oracle} onclick={() => (oracle = !oracle)}>
+        {oracle ? 'Hide' : 'Open'} Oracle Lens
+      </button>
+      {#if oracle && classic.lens}<OracleLens course={classic} {workspace} {store} {onWorkspace} {onCorrect} />{/if}
+    {/if}
+    {#if studyCourse.story}<p><a class="portal" href="#/study/story">The Whispering Library</a></p>{/if}
   {/if}
 </section>
 

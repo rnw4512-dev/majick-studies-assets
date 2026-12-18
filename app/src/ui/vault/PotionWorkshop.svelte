@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { Course } from '../../core/courses'
+  import { assessmentEligible, type CourseQuestion } from '../../core/course/content'
   import { tick } from 'svelte'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
@@ -20,17 +22,17 @@
     type Potion,
     type Category,
   } from '../../core/alchemy'
-  import { questions, assessmentEligible, sections, type D669Question } from '../../core/d669-content'
-  import { studyFrom, updateStudy, recordStudyAnswer } from '../../core/d669-study'
   import { gameGuardian } from '../../core/games/guardian'
   import { guardianView } from '../../core/sanctuary'
   import BottleSvg, { preloadBottle } from './BottleSvg.svelte'
   let {
+    course,
     workspace,
     store,
     onWorkspace,
     onCorrect,
   }: {
+    course: Course
     workspace: Workspace
     store: LocalWorkspaceStore
     onWorkspace: (w: Workspace) => void
@@ -97,31 +99,32 @@
     selected = null
     resetBrew()
   }
-  // ── Gather: one D669 independent question per missing ingredient unit ──
-  let question = $state<D669Question | null>(null),
+  // ── Gather: one independent course question per missing ingredient unit ──
+  let question = $state<CourseQuestion | null>(null),
     picked = $state<string | null>(null),
     lastCorrect = $state<boolean | null>(null),
     flying = $state<string | null>(null)
   const used = new Set<string>()
   let toGather = $derived(selected ? missing(workspace.state, selected) : [])
   function nextQuestion() {
-    const attempts = studyFrom(workspace.state.progress).attempts
+    const attempts = course.study.studyFrom(workspace.state.progress).attempts
     const latest = new Map<string, { correct: boolean; i: number }>()
     attempts.forEach((a, i) => {
       if (a.mode !== 'guided') latest.set(a.question, { correct: a.correct, i })
     })
-    const pool = questions.filter(q => assessmentEligible(q) && !used.has(q.id))
-    const rank = (q: D669Question) => {
+    const pool = course.content.questions.filter(q => assessmentEligible(q) && !used.has(q.id))
+    const rank = (q: CourseQuestion) => {
       const l = latest.get(q.id)
       return !l ? 0 : !l.correct ? 1 : 2
     }
-    const age = (q: D669Question) => latest.get(q.id)?.i ?? -1
-    const sec = (q: D669Question) => Number(q.section.replace(/\D/g, '')) || 0
+    const age = (q: CourseQuestion) => latest.get(q.id)?.i ?? -1
+    const sec = (q: CourseQuestion) => Number(q.section.replace(/\D/g, '')) || 0
     pool.sort(
       (a, b) =>
         rank(a) - rank(b) ||
         (rank(a) === 2 ? age(a) - age(b) : 0) ||
-        ((sec(a) + used.size) % sections.length) - ((sec(b) + used.size) % sections.length) ||
+        ((sec(a) + used.size) % course.content.sections.length) -
+          ((sec(b) + used.size) % course.content.sections.length) ||
         a.id.localeCompare(b.id),
     )
     question = pool[0] ?? null
@@ -139,7 +142,7 @@
       op = uid(),
       correct = q.answer === choice
     const ok = await change(s => {
-      updateStudy(s, d => recordStudyAnswer(s, d, q, choice, 'independent'))
+      course.study.updateStudy(s, d => course.study.recordStudyAnswer(s, d, q, choice, 'independent'))
       if (correct && target) gatherIngredient(s, target, q.id, op)
     })
     if (!ok) return
@@ -497,7 +500,7 @@
                   {selected && !missing(workspace.state, selected).length ? 'Start brewing' : 'Next ingredient'}
                 </button>
               </div>{/if}
-            <small>Counts as independent D669 practice.</small>
+            <small>Counts as independent {course.id} practice.</small>
           {:else}<p>No more questions are available right now.</p>{/if}
         </div>
       {:else}

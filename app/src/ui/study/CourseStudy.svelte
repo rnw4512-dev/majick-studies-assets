@@ -4,7 +4,6 @@
   import RewardLedger from '../magic/RewardLedger.svelte'
   import { activeGuardian, guardianView, focusEgg, object } from '../../core/sanctuary'
   import ExamSimulator from './ExamSimulator.svelte'
-  import { improvedSections } from '../../core/d669-exam'
   import { emitRoomReaction } from '../magic/room-reactions'
   import { tick } from 'svelte'
   import { assessmentEligible, sourceLink, type CourseQuestion } from '../../core/course/content'
@@ -260,6 +259,7 @@
     {#if issue}<p role="alert">{issue}</p>{/if}
     <ExamSimulator
       {study}
+      engine={S}
       {busy}
       onChoose={choice => {
         void change(s => S.updateStudy(s, d => S.examChoose(d, choice)))
@@ -284,11 +284,11 @@
         <h2>{course.label}</h2>
       </div>
       <button class="portal" onclick={() => (panel = 'home')} disabled={busy}>Course home</button>
-      {#if course.features.toolkit}<button class="portal" disabled={busy} onclick={() => (panel = 'toolkit')}>
+      {#if course.resources}<button class="portal" disabled={busy} onclick={() => (panel = 'toolkit')}>
           Study toolkit
         </button>{/if}
       {#if course.features.examDay}<a class="portal" href="#/observatory">OA readiness</a>{/if}
-      {#if course.features.story}<a class="portal" href="#/study/story">The Whispering Library</a>{/if}
+      {#if course.story}<a class="portal" href="#/study/story">The Whispering Library</a>{/if}
       {#if course.rehearsal}<a class="portal" href="#/trials/pa">Performance Assessment rehearsal</a>{/if}
       <a class="portal" href="#/home">Return to Collegium <PortalArrow /></a>
       {#if session && view !== 'session'}<button class="portal" onclick={() => (panel = 'session')} disabled={busy}>
@@ -388,7 +388,7 @@
         </dl>
       </details>
     {:else if view === 'toolkit'}
-      <StudyResources />
+      {#if course.resources}<StudyResources {course} resources={course.resources} />{/if}
     {:else if view === 'lesson'}
       <div class="d669-glass">
         <h3 tabindex="-1" bind:this={anchor}>{section.title}</h3>
@@ -438,6 +438,7 @@
         {/if}
       </div>
       <LessonReader
+        resources={course.resources}
         title={lesson.title}
         objective={lesson.learningObjective ?? section.learningObjective}
         summary={lesson.summary ?? section.summary}
@@ -683,7 +684,7 @@
             <AssessmentReport {session} content={C} {busy} onRepair={repairSession} onLesson={openLesson} />
             {#if rewardNotice}<p role="status">{rewardNotice}</p>{/if}
             {#if session.review?.kind === 'final-moon'}
-              {@const improved = improvedSections(study, session.review.baseline)}
+              {@const improved = course.tools.exam.improvedSections(study, session.review.baseline)}
               <h4>Sections improved</h4>
               {#if improved.length}<ul>
                   {#each improved as item}<li>
