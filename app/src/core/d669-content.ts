@@ -31,7 +31,8 @@ function withRationales<T extends { id: string; options: string[] }>(q: T): T {
 const courseQuestions: D669Question[] = source.questionBank.map(original => {
   const q = Object.hasOwn(fullerWhy, original.id) ? { ...original, why: fullerWhy[original.id] } : original
   if (!Object.hasOwn(balanced, q.id)) return withRationales(q)
-  const options = balanced[q.id], at = q.options.indexOf(q.answer)
+  const options = balanced[q.id],
+    at = q.options.indexOf(q.answer)
   if (options.length !== q.options.length || at < 0) throw Error('Option balance does not fit ' + q.id)
   return withRationales({ ...q, options, answer: options[at] })
 })
@@ -40,15 +41,31 @@ export const questions: D669Question[] = [...courseQuestions, ...wguFormatQuesti
 // question only (the same short text can be a valid, unchanged option elsewhere), so saved history stays valid.
 const optionAliases = optionAliasFile.aliases as Record<string, Record<string, string>>
 export function currentOption(questionId: unknown, text: unknown): unknown {
-  if (typeof questionId !== 'string' || typeof text !== 'string' || !Object.hasOwn(optionAliases, questionId)) return text
+  if (typeof questionId !== 'string' || typeof text !== 'string' || !Object.hasOwn(optionAliases, questionId))
+    return text
   const map = optionAliases[questionId]
   return Object.hasOwn(map, text) ? map[text] : text
 }
 const glossaryEntries = Object.entries(source.glossary).sort(([a], [b]) => a.localeCompare(b)) as [string, string][]
 
-export const d669Content = createCourseContent({ sections, questions, glossary: glossaryEntries, blueprint: d669Blueprint })
+export const d669Content = createCourseContent({
+  sections,
+  questions,
+  glossary: glossaryEntries,
+  blueprint: d669Blueprint,
+})
 export const glossary = d669Content.glossary
 export const {
-  wholeCourseTest, adjacentTopic, orderPractice, sectionPractice, lessonPractice, topicPractice, quickPractice,
-  conceptEvidence, transferCoverage, conceptLearningProfile, transferMission, mixedPractice,
+  wholeCourseTest,
+  adjacentTopic,
+  orderPractice,
+  sectionPractice,
+  lessonPractice,
+  topicPractice,
+  quickPractice,
+  conceptEvidence,
+  transferCoverage,
+  conceptLearningProfile,
+  transferMission,
+  mixedPractice,
 } = d669Content

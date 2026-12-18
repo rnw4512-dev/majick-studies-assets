@@ -7,7 +7,12 @@ export async function runConsoleCheck(expectedOrigin = 'https://rnw4512-dev.gith
     console.warn('Wrong website. Open your existing Aetheria website first. No scan ran.')
     return null
   }
-  if (!window.confirm('List storage names only? Other projects on this website may share storage. Saved values will not be read. Review the list before sharing.')) return null
+  if (
+    !window.confirm(
+      'List storage names only? Other projects on this website may share storage. Saved values will not be read. Review the list before sharing.',
+    )
+  )
+    return null
   const result = formatReport(await inspectStorage(browserSources()))
   console.log('AETHERIA STORAGE NAMES — review before sharing')
   console.log(result)
