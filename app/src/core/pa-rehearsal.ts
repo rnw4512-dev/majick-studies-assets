@@ -54,7 +54,14 @@ export type Rehearsal = {
 }
 
 export type RehearsalMode = 'guided' | 'rehearsal'
-export type RehearsalAttempt = { word: string; step: number; choice: number; correct: boolean; mode: RehearsalMode; at: string }
+export type RehearsalAttempt = {
+  word: string
+  step: number
+  choice: number
+  correct: boolean
+  mode: RehearsalMode
+  at: string
+}
 export type RehearsalSession = {
   word: string
   mode: RehearsalMode
@@ -93,9 +100,20 @@ function validSession(r: Rehearsal, s: unknown): s is RehearsalSession {
   if (s.mode !== 'guided' && s.mode !== 'rehearsal') return false
   const total = r.steps(s.word).length
   if (!Number.isInteger(s.step) || (s.step as number) < 0 || (s.step as number) >= total) return false
-  if (!Array.isArray(s.attempts) || !s.attempts.every(a => isRecord(a) && Number.isInteger(a.step) && Number.isInteger(a.choice) && typeof a.correct === 'boolean')) return false
+  if (
+    !Array.isArray(s.attempts) ||
+    !s.attempts.every(
+      a => isRecord(a) && Number.isInteger(a.step) && Number.isInteger(a.choice) && typeof a.correct === 'boolean',
+    )
+  )
+    return false
   if (!strings(s.map, r.mapFields.length) || !strings(s.evidence, r.students.length)) return false
-  if (!Array.isArray(s.checklist) || s.checklist.length !== r.checklist.length || !s.checklist.every(x => typeof x === 'boolean')) return false
+  if (
+    !Array.isArray(s.checklist) ||
+    s.checklist.length !== r.checklist.length ||
+    !s.checklist.every(x => typeof x === 'boolean')
+  )
+    return false
   return typeof s.notes === 'string' && typeof s.complete === 'boolean' && typeof s.updatedAt === 'string'
 }
 
@@ -109,13 +127,19 @@ export function readRecord(r: Rehearsal, progress: JsonObject): RehearsalRecord 
   let current: RehearsalSession | null = null
   if (raw.current !== null && raw.current !== undefined) {
     if (validSession(r, raw.current)) current = raw.current
-    else { unreadable.current = raw.current as Json; moved = true }
+    else {
+      unreadable.current = raw.current as Json
+      moved = true
+    }
   }
   const history: RehearsalSession[] = []
   if (Array.isArray(raw.history)) {
     const bad = raw.history.filter(h => !validSession(r, h))
     for (const h of raw.history) if (validSession(r, h)) history.push(h)
-    if (bad.length) { unreadable.history = bad as Json; moved = true }
+    if (bad.length) {
+      unreadable.history = bad as Json
+      moved = true
+    }
   }
   return moved ? { current, history, unreadable } : { current, history }
 }
@@ -129,20 +153,33 @@ export function saveSession(r: Rehearsal, state: WorkspaceState, session: Rehear
     : updatingFinished
       ? [...prior.history.slice(0, -1), session]
       : prior.history
-  const record: RehearsalRecord = { current: session, history, ...(prior.unreadable ? { unreadable: prior.unreadable } : {}) }
+  const record: RehearsalRecord = {
+    current: session,
+    history,
+    ...(prior.unreadable ? { unreadable: prior.unreadable } : {}),
+  }
   state.progress[r.key] = record as unknown as JsonObject
 }
 
 export function answerStep(r: Rehearsal, s: RehearsalSession, choice: number): RehearsalSession {
   const step = r.steps(s.word)[s.step]
-  if (s.complete || !step || !Number.isInteger(choice) || choice < 0 || choice >= step.options.length) throw Error('Invalid rehearsal choice')
-  const attempt: RehearsalAttempt = { word: s.word, step: s.step, choice, correct: choice === step.answer, mode: s.mode, at: new Date().toISOString() }
+  if (s.complete || !step || !Number.isInteger(choice) || choice < 0 || choice >= step.options.length)
+    throw Error('Invalid rehearsal choice')
+  const attempt: RehearsalAttempt = {
+    word: s.word,
+    step: s.step,
+    choice,
+    correct: choice === step.answer,
+    mode: s.mode,
+    at: new Date().toISOString(),
+  }
   return { ...s, attempts: [...s.attempts, attempt] }
 }
 
 export function nextStep(r: Rehearsal, s: RehearsalSession): RehearsalSession {
   const attempt = s.attempts.at(-1)
-  if (s.complete || !attempt || attempt.step !== s.step || !attempt.correct) throw Error('Practice the correction first')
+  if (s.complete || !attempt || attempt.step !== s.step || !attempt.correct)
+    throw Error('Practice the correction first')
   const last = s.step === r.steps(s.word).length - 1
   return { ...s, step: last ? s.step : s.step + 1, complete: last }
 }

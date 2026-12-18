@@ -2,18 +2,33 @@
   import { favoriteItem, CARE_CATALOG } from './core/guardian-care'
   import type { WorkspaceState } from './core/workspace'
   // The toy each Guardian bats in the Sanctuary painting: its favorite when owned, otherwise the starter ribbon.
-  const habitatToys = (st: WorkspaceState) => Object.fromEntries(Object.keys(st.guardians).map(id => { const f = favoriteItem(st, id); return [id, f.owned ? CARE_CATALOG.find(i => i.id === f.id)?.icon ?? '〰' : '〰'] }))
+  const habitatToys = (st: WorkspaceState) =>
+    Object.fromEntries(
+      Object.keys(st.guardians).map(id => {
+        const f = favoriteItem(st, id)
+        return [id, f.owned ? (CARE_CATALOG.find(i => i.id === f.id)?.icon ?? '〰') : '〰']
+      }),
+    )
   import { LOCAL_DB } from './core/local-workspace'
   import RewardLedger from './ui/magic/RewardLedger.svelte'
   import { onMount, tick, untrack } from 'svelte'
   import SchoolAudio from './ui/magic/SchoolAudio.svelte'
   import { committedReactions, emitRoomReaction, type RoomReaction, ReactionQueue } from './ui/magic/room-reactions'
-  import {guardianView} from './core/sanctuary'
-  import {readFurniture,moveFurniture} from './core/sanctuary-furniture'
-  import {arrange} from './ui/magic/furniture-arrange.svelte'
+  import { guardianView } from './core/sanctuary'
+  import { readFurniture, moveFurniture } from './core/sanctuary-furniture'
+  import { arrange } from './ui/magic/furniture-arrange.svelte'
   import RoomScene from './ui/magic/RoomScene.svelte'
   import { installMagic } from './ui/magic/interaction'
-  import { rooms, routeFromHash, roomLink, sameRoute, isUtility, isFocused, subPageFor, type Route } from './core/router'
+  import {
+    rooms,
+    routeFromHash,
+    roomLink,
+    sameRoute,
+    isUtility,
+    isFocused,
+    subPageFor,
+    type Route,
+  } from './core/router'
   import { panelFor, utilityPageFor, loadPanel, type PanelInstance } from './ui/rooms/panels'
   import RoomIcon from './ui/RoomIcon.svelte'
   import RoomNavigation from './ui/RoomNavigation.svelte'
@@ -32,9 +47,22 @@
   const owner = 'aetheria-local-scholar'
   const vault = new BackupVault(window.indexedDB, owner)
   const exportKey = 'aetheria-local-scholar-last-export'
-  function readExport() { try { return localStorage.getItem(exportKey) } catch { return null } }
+  function readExport() {
+    try {
+      return localStorage.getItem(exportKey)
+    } catch {
+      return null
+    }
+  }
   let lastExport = $state(readExport())
-  function recordExport(at: string) { lastExport = at; try { localStorage.setItem(exportKey, at) } catch { /* reminder remains available this session */ } }
+  function recordExport(at: string) {
+    lastExport = at
+    try {
+      localStorage.setItem(exportKey, at)
+    } catch {
+      /* reminder remains available this session */
+    }
+  }
   let workspace = $state.raw<Workspace>()
   let migrationNotice = $state('')
   let studyStore = $state.raw<LocalWorkspaceStore>()
@@ -56,37 +84,106 @@
   let rewardCue = $state(0)
   // the scholar stands in every room once a look has been saved in the wardrobe
   let scholarLook = $derived(workspace && hasSavedLook(workspace.state) ? avatarLook(workspace.state) : null)
-  const reactionQueue=new ReactionQueue()
-  let roomReaction=$state<RoomReaction>()
-  let reactionTimer:ReturnType<typeof setTimeout>|undefined
-  function clearActiveReaction(){clearTimeout(reactionTimer);roomReaction=undefined}
-  function playReaction(reaction:RoomReaction){clearActiveReaction();if(reduced||document.hidden)return;roomReaction=reaction;reactionTimer=setTimeout(()=>{if(roomReaction?.id===reaction.id)roomReaction=undefined},1400)}
-  function visibleRoom(){return utility||isFocused(route)?undefined:current}
-  function celebrate(element:HTMLElement|undefined){magic?.poof(element);rewardCue++}
-  function receiveReaction(event:Event){const detail=(event as CustomEvent<Omit<RoomReaction,'id'>>).detail;if(!detail||reduced||document.hidden)return;const reaction=reactionQueue.offer(detail,visibleRoom());if(reaction)playReaction(reaction)}
-  function commitWorkspace(next:Workspace){const prior=workspace;workspace=next;if(!prior||next.localRevision!==prior.localRevision+1)return;const changes=committedReactions(prior,next);if(changes.evolved)emitRoomReaction('evolve','sanctuary');if(changes.seal){emitRoomReaction('victory','games');emitRoomReaction('trial','trials')}if(changes.test)emitRoomReaction('trial','trials')}
+  const reactionQueue = new ReactionQueue()
+  let roomReaction = $state<RoomReaction>()
+  let reactionTimer: ReturnType<typeof setTimeout> | undefined
+  function clearActiveReaction() {
+    clearTimeout(reactionTimer)
+    roomReaction = undefined
+  }
+  function playReaction(reaction: RoomReaction) {
+    clearActiveReaction()
+    if (reduced || document.hidden) return
+    roomReaction = reaction
+    reactionTimer = setTimeout(() => {
+      if (roomReaction?.id === reaction.id) roomReaction = undefined
+    }, 1400)
+  }
+  function visibleRoom() {
+    return utility || isFocused(route) ? undefined : current
+  }
+  function celebrate(element: HTMLElement | undefined) {
+    magic?.poof(element)
+    rewardCue++
+  }
+  function receiveReaction(event: Event) {
+    const detail = (event as CustomEvent<Omit<RoomReaction, 'id'>>).detail
+    if (!detail || reduced || document.hidden) return
+    const reaction = reactionQueue.offer(detail, visibleRoom())
+    if (reaction) playReaction(reaction)
+  }
+  function commitWorkspace(next: Workspace) {
+    const prior = workspace
+    workspace = next
+    if (!prior || next.localRevision !== prior.localRevision + 1) return
+    const changes = committedReactions(prior, next)
+    if (changes.evolved) emitRoomReaction('evolve', 'sanctuary')
+    if (changes.seal) {
+      emitRoomReaction('victory', 'games')
+      emitRoomReaction('trial', 'trials')
+    }
+    if (changes.test) emitRoomReaction('trial', 'trials')
+  }
   // Dragging furniture in the Sanctuary picture saves the piece's new spot (decorative only; no rewards change).
-  let furnitureSaving=false
-  async function moveFurniturePiece(key:string,u:number,v:number){if(!workspace||!studyStore||furnitureSaving)return;furnitureSaving=true;try{commitWorkspace(await studyStore.update(workspace.localRevision,s=>moveFurniture(s,key,u,v)))}catch{/* the panel shows the current spot; a failed save leaves it where it was */}finally{furnitureSaving=false}}
-  $effect(()=>{if(reduced){reactionQueue.clear();clearActiveReaction()}})
-  const motionKey='aetheria-motion-preference'
-  type Motion='device'|'on'|'reduced'
-  function readMotion():Motion{try{const v=localStorage.getItem(motionKey);return v==='on'||v==='reduced'?v:'device'}catch{return 'device'}}
-  const media=matchMedia('(prefers-reduced-motion: reduce)')
-  let motion=$state<Motion>(readMotion()),deviceReduced=$state(media.matches)
-  let reduced=$derived(motion==='reduced'||(motion==='device'&&deviceReduced))
-  let motionLabel=$derived(motion==='on'?'Motion on':motion==='reduced'?'Reduced motion':'Motion: device setting ('+(deviceReduced?'reduced':'on')+')')
-  function cycleMotion(){motion=motion==='device'?'on':motion==='on'?'reduced':'device';try{localStorage.setItem(motionKey,motion)}catch{}}
+  let furnitureSaving = false
+  async function moveFurniturePiece(key: string, u: number, v: number) {
+    if (!workspace || !studyStore || furnitureSaving) return
+    furnitureSaving = true
+    try {
+      commitWorkspace(await studyStore.update(workspace.localRevision, s => moveFurniture(s, key, u, v)))
+    } catch {
+      /* the panel shows the current spot; a failed save leaves it where it was */
+    } finally {
+      furnitureSaving = false
+    }
+  }
+  $effect(() => {
+    if (reduced) {
+      reactionQueue.clear()
+      clearActiveReaction()
+    }
+  })
+  const motionKey = 'aetheria-motion-preference'
+  type Motion = 'device' | 'on' | 'reduced'
+  function readMotion(): Motion {
+    try {
+      const v = localStorage.getItem(motionKey)
+      return v === 'on' || v === 'reduced' ? v : 'device'
+    } catch {
+      return 'device'
+    }
+  }
+  const media = matchMedia('(prefers-reduced-motion: reduce)')
+  let motion = $state<Motion>(readMotion()),
+    deviceReduced = $state(media.matches)
+  let reduced = $derived(motion === 'reduced' || (motion === 'device' && deviceReduced))
+  let motionLabel = $derived(
+    motion === 'on'
+      ? 'Motion on'
+      : motion === 'reduced'
+        ? 'Reduced motion'
+        : 'Motion: device setting (' + (deviceReduced ? 'reduced' : 'on') + ')',
+  )
+  function cycleMotion() {
+    motion = motion === 'device' ? 'on' : motion === 'on' ? 'reduced' : 'device'
+    try {
+      localStorage.setItem(motionKey, motion)
+    } catch {}
+  }
   let menuOpen = $state(false)
   let school: HTMLDivElement
   let magic: ReturnType<typeof installMagic> | undefined
-  $effect(() => { reduced; motion; magic?.update() })
+  $effect(() => {
+    reduced
+    motion
+    magic?.update()
+  })
   async function openStudyWorkspace() {
     if (studyStore) return
     studyError = ''
     try {
       studyStore = new LocalWorkspaceStore(new IndexedWorkspaceBackend(window.indexedDB), 'aetheria-local-scholar')
-      workspace = await studyStore.initialize(text=>vault.retain(text))
+      workspace = await studyStore.initialize(text => vault.retain(text))
       migrationNotice = studyStore.migrationNotice
     } catch {
       studyStore = undefined
@@ -94,17 +191,32 @@
     }
   }
   // Home shows Bramble's Reward Ledger only for an existing save: a first visit never creates browser storage.
-  $effect(() => { if (current === 'home' && !workspace) untrack(() => void (async () => { try { const names = (await indexedDB.databases?.())?.map(d => d.name) ?? []; if (names.includes(LOCAL_DB) && current === 'home') await openStudyWorkspace() } catch { /* no ledger without a readable save */ } })()) })
+  $effect(() => {
+    if (current === 'home' && !workspace)
+      untrack(
+        () =>
+          void (async () => {
+            try {
+              const names = (await indexedDB.databases?.())?.map(d => d.name) ?? []
+              if (names.includes(LOCAL_DB) && current === 'home') await openStudyWorkspace()
+            } catch {
+              /* no ledger without a readable save */
+            }
+          })(),
+      )
+  })
   // Rooms with a study screen, and the Archive, open the saved workspace on entry.
-  $effect(() => { if (panel || route.view === 'archive') untrack(() => void openStudyWorkspace()) })
+  $effect(() => {
+    if (panel || route.view === 'archive') untrack(() => void openStudyWorkspace())
+  })
   let room = $derived(rooms.find(item => item.id === current) ?? rooms[0])
   onMount(() => {
-    const syncMotion=()=>deviceReduced=media.matches
-    media.addEventListener('change',syncMotion)
+    const syncMotion = () => (deviceReduced = media.matches)
+    media.addEventListener('change', syncMotion)
     magic = installMagic(school)
     function markEntry(hasPrevious: boolean) {
       if (history.state?.aetheriaPrevious === undefined)
-        history.replaceState({...history.state, aetheriaPrevious: hasPrevious}, '')
+        history.replaceState({ ...history.state, aetheriaPrevious: hasPrevious }, '')
     }
     markEntry(false)
     const update = async () => {
@@ -116,35 +228,82 @@
       if (next.room !== 'sanctuary') arrange.on = false
       route = next
       clearActiveReaction()
-      const entered=visibleRoom();if(entered&&!reduced&&!document.hidden){const pending=reactionQueue.take(entered);if(pending)playReaction(pending)}
+      const entered = visibleRoom()
+      if (entered && !reduced && !document.hidden) {
+        const pending = reactionQueue.take(entered)
+        if (pending) playReaction(pending)
+      }
       await tick()
       heading?.focus()
       if (!isUtility(next)) magic?.poof(heading)
     }
     window.addEventListener('hashchange', update)
-    window.addEventListener('aetheria-room-reaction',receiveReaction)
-    const visibility=()=>{if(document.hidden)clearActiveReaction()};document.addEventListener('visibilitychange',visibility)
-    return () => { clearActiveReaction();reactionQueue.clear();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('hashchange', update);window.removeEventListener('aetheria-room-reaction',receiveReaction); media.removeEventListener('change',syncMotion); magic?.destroy() }
+    window.addEventListener('aetheria-room-reaction', receiveReaction)
+    const visibility = () => {
+      if (document.hidden) clearActiveReaction()
+    }
+    document.addEventListener('visibilitychange', visibility)
+    return () => {
+      clearActiveReaction()
+      reactionQueue.clear()
+      document.removeEventListener('visibilitychange', visibility)
+      window.removeEventListener('hashchange', update)
+      window.removeEventListener('aetheria-room-reaction', receiveReaction)
+      media.removeEventListener('change', syncMotion)
+      magic?.destroy()
+    }
   })
 </script>
+
 <div class="school" class:still={reduced} data-motion={motion} bind:this={school}>
-  <RoomScene room={utility ? 'utility' : current}/>
-  <a class="skip" href="#main-heading" onclick={(event) => {event.preventDefault(); heading?.focus()}}>Skip to room content</a>
+  <RoomScene room={utility ? 'utility' : current} />
+  <a
+    class="skip"
+    href="#main-heading"
+    onclick={event => {
+      event.preventDefault()
+      heading?.focus()
+    }}
+  >
+    Skip to room content
+  </a>
   <header class="masthead">
     {#if showBack}
       <button class="seal room-back" aria-label="Back" title="Back" onclick={goBack}>
         <span aria-hidden="true">←</span>Back
       </button>
     {/if}
-    <a class="brand" href={roomLink('home')}>{#if !showBack}<span class="seal" aria-hidden="true">☾</span>{/if}<span>Aetheria<small>Moonlit Collegium</small></span></a>
-    {#if workspace}<span class="preview-label" aria-label="Study rewards">{workspace.state.rewards.xp} XP · {workspace.state.rewards.crystals} {workspace.state.rewards.crystals === 1 ? 'crystal' : 'crystals'}</span>
+    <a class="brand" href={roomLink('home')}>
+      {#if !showBack}<span class="seal" aria-hidden="true">☾</span>{/if}<span>
+        Aetheria<small>Moonlit Collegium</small>
+      </span>
+    </a>
+    {#if workspace}<span class="preview-label" aria-label="Study rewards">
+        {workspace.state.rewards.xp} XP · {workspace.state.rewards.crystals}
+        {workspace.state.rewards.crystals === 1 ? 'crystal' : 'crystals'}
+      </span>
     {:else}<span class="preview-label">Foundation preview</span>{/if}
     <a class="portal" href="#/archive">Scholar’s Archive</a>
-    <button class="motion-toggle motion-preference" aria-label={motionLabel} title="Cycle device setting, motion on, reduced motion" onclick={cycleMotion}><span>{motionLabel}</span></button>
-    <button class="nav-toggle" aria-label="School rooms" aria-expanded={menuOpen} aria-controls="room-links" onclick={() => menuOpen = !menuOpen}>Rooms <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
+    <button
+      class="motion-toggle motion-preference"
+      aria-label={motionLabel}
+      title="Cycle device setting, motion on, reduced motion"
+      onclick={cycleMotion}
+    >
+      <span>{motionLabel}</span>
+    </button>
+    <button
+      class="nav-toggle"
+      aria-label="School rooms"
+      aria-expanded={menuOpen}
+      aria-controls="room-links"
+      onclick={() => (menuOpen = !menuOpen)}
+    >
+      Rooms <span aria-hidden="true">{menuOpen ? '−' : '+'}</span>
+    </button>
   </header>
   <div class="school-layout">
-    <RoomNavigation current={utility ? null : current} expanded={menuOpen} onSelect={() => menuOpen = false}/>
+    <RoomNavigation current={utility ? null : current} expanded={menuOpen} onSelect={() => (menuOpen = false)} />
     <main id="main-content">
       {#if utility}
         <header class="room-heading utility-heading">
@@ -157,15 +316,24 @@
           {:then screen}
             {@const Page = screen.default}
             {#if route.view === 'archive' && studyStore}
-              <Page store={studyStore} {owner} {vault} {lastExport} onExport={recordExport} onRestore={(next: Workspace) => workspace = next}/>
+              <Page
+                store={studyStore}
+                {owner}
+                {vault}
+                {lastExport}
+                onExport={recordExport}
+                onRestore={(next: Workspace) => (workspace = next)}
+              />
             {:else}
-              <Page/>
+              <Page />
             {/if}
           {:catch}
-            <p role="alert">This page could not load. Check your connection, then retry.</p><button class="portal" onclick={() => location.reload()}>Retry</button>
+            <p role="alert">This page could not load. Check your connection, then retry.</p>
+            <button class="portal" onclick={() => location.reload()}>Retry</button>
           {/await}
         {:else if studyError}
-          <p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>
+          <p role="alert">{studyError}</p>
+          <button class="portal" onclick={openStudyWorkspace}>Retry</button>
         {:else}
           <p role="status">Opening your study workspace…</p>
         {/if}
@@ -176,12 +344,19 @@
           </header>
         {:else}
           <section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
-            <RoomScene room={current} portrait={true} scholar={scholarLook} cheer={rewardCue}
-              guardians={current === 'sanctuary' && workspace ? Object.entries(workspace.state.guardians).map(([id, p]) => guardianView(id, p)) : []}
+            <RoomScene
+              room={current}
+              portrait={true}
+              scholar={scholarLook}
+              cheer={rewardCue}
+              guardians={current === 'sanctuary' && workspace
+                ? Object.entries(workspace.state.guardians).map(([id, p]) => guardianView(id, p))
+                : []}
               toys={current === 'sanctuary' && workspace ? habitatToys(workspace.state) : {}}
               furniture={current === 'sanctuary' && workspace ? readFurniture(workspace.state) : []}
               onFurnitureMove={moveFurniturePiece}
-              reaction={roomReaction?.room === current ? roomReaction : undefined}/>
+              reaction={roomReaction?.room === current ? roomReaction : undefined}
+            />
             <header class="scene-plaque">
               <h1 id="main-heading" tabindex="-1" bind:this={heading}>{room.name}</h1>
               {#if current === 'home'}<p>Welcome home, Scholar. Your lessons await.</p>{/if}
@@ -189,17 +364,24 @@
           </section>
         {/if}
         {#if current === 'home'}
-          {#if workspace}<RewardLedger state={workspace.state}/>{/if}
+          {#if workspace}<RewardLedger state={workspace.state} />{/if}
           <section class="welcome-copy" aria-label="Welcome to Aetheria">
-            <p>Bring over your old-app progress in Scholar’s Archive, or begin studying here. Your original application remains untouched.</p>
-            <a class="portal" href={roomLink('learn')}>Explore Learning Lab <PortalArrow/></a>
-            <a class="portal" href="#/trials/pa">PA rehearsal in the Trial Chamber <PortalArrow/></a>
+            <p>
+              Bring over your old-app progress in Scholar’s Archive, or begin studying here. Your original application
+              remains untouched.
+            </p>
+            <a class="portal" href={roomLink('learn')}>Explore Learning Lab <PortalArrow /></a>
+            <a class="portal" href="#/trials/pa">PA rehearsal in the Trial Chamber <PortalArrow /></a>
           </section>
           <section aria-labelledby="rooms-heading">
             <h2 id="rooms-heading" class="section-heading">Explore the Collegium</h2>
             <div class="room-grid">
               {#each rooms.slice(1) as item}
-                <a class="room-card" href={roomLink(item.id)}><RoomIcon room={item.id}/><span><strong>{item.name}</strong><small>{item.description}</small></span><PortalArrow/></a>
+                <a class="room-card" href={roomLink(item.id)}>
+                  <RoomIcon room={item.id} /><span>
+                    <strong>{item.name}</strong><small>{item.description}</small>
+                  </span><PortalArrow />
+                </a>
               {/each}
             </div>
           </section>
@@ -209,12 +391,25 @@
               <p class="room-intro" role="status">Opening {panel.opening}…</p>
             {:then screen}
               {@const Screen = screen.default}
-              <Screen bind:this={activePanel} {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={celebrate} {route}/>
+              <Screen
+                bind:this={activePanel}
+                {workspace}
+                store={studyStore}
+                onWorkspace={commitWorkspace}
+                onCorrect={celebrate}
+                {route}
+              />
             {:catch}
-              <section class="room-intro"><p role="alert">This room could not load. Check your connection, then retry.</p><button class="portal" onclick={() => location.reload()}>Retry</button></section>
+              <section class="room-intro">
+                <p role="alert">This room could not load. Check your connection, then retry.</p>
+                <button class="portal" onclick={() => location.reload()}>Retry</button>
+              </section>
             {/await}
           {:else if studyError}
-            <section class="room-intro"><p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button></section>
+            <section class="room-intro">
+              <p role="alert">{studyError}</p>
+              <button class="portal" onclick={openStudyWorkspace}>Retry</button>
+            </section>
           {:else}
             <p class="room-intro" role="status">Opening {panel.opening}…</p>
           {/if}
@@ -222,13 +417,21 @@
           <section class="room-intro" aria-labelledby="stage-heading">
             <h2 id="stage-heading">Room foundation</h2>
             <p>{room.description} The learning activities and saved progression have not yet been migrated.</p>
-            <a class="portal" href={roomLink('home')}>Return to Collegium <PortalArrow/></a>
+            <a class="portal" href={roomLink('home')}>Return to Collegium <PortalArrow /></a>
           </section>
         {/if}
       {/if}
-      <SchoolAudio room={current} {rewardCue}/>
+      <SchoolAudio room={current} {rewardCue} />
       {#if migrationNotice}<aside class="notice" role="status">{migrationNotice}</aside>{/if}
-      <aside class="notice"><strong>Your existing learning is protected.</strong> Your study saves to the new workspace on this device. Legacy progress remains in the original application. <a href="#/archive">Export your progress after studying</a>. <a href="#/storage-check">Storage safety check</a>. <a href="#/backup-preview">Backup practice</a>. <a href="#/import-preview">Legacy import practice</a>. <a href="https://rnw4512-dev.github.io/majick-studies-assets/current-site/">Open the existing application</a>. <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>. <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.</aside>
+      <aside class="notice">
+        <strong>Your existing learning is protected.</strong> Your study saves to the new workspace on this device.
+        Legacy progress remains in the original application.
+        <a href="#/archive">Export your progress after studying</a>. <a href="#/storage-check">Storage safety check</a>.
+        <a href="#/backup-preview">Backup practice</a>. <a href="#/import-preview">Legacy import practice</a>.
+        <a href="https://rnw4512-dev.github.io/majick-studies-assets/current-site/">Open the existing application</a>.
+        <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>.
+        <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.
+      </aside>
     </main>
   </div>
 </div>
@@ -244,7 +447,37 @@
     font: 600 12px/1.1 system-ui;
     cursor: pointer;
   }
-  .room-back span { font-size: 20px; line-height: .9 }
-  .room-back:hover { background: #654d75 }
-  .story-heading{margin:0;padding:.25rem 0}.story-heading h1{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:0;color:#ffe1a2}:global(main:has(.realm-room .game-card) .room-stage){height:auto;min-height:0;aspect-ratio:auto}:global(main:has(.realm-room .game-card) .room-stage .scene-portrait),:global(main:has(.realm-room .game-card) .room-stage .ambient-scene){display:none}:global(main:has(.realm-room .game-card) .scene-plaque){position:static;padding:.25rem}:global(main:has(.realm-room .game-card) .scene-plaque h1){font-size:1.35rem;margin:0}</style>
-
+  .room-back span {
+    font-size: 20px;
+    line-height: 0.9;
+  }
+  .room-back:hover {
+    background: #654d75;
+  }
+  .story-heading {
+    margin: 0;
+    padding: 0.25rem 0;
+  }
+  .story-heading h1 {
+    font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+    margin: 0;
+    color: #ffe1a2;
+  }
+  :global(main:has(.realm-room .game-card) .room-stage) {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  :global(main:has(.realm-room .game-card) .room-stage .scene-portrait),
+  :global(main:has(.realm-room .game-card) .room-stage .ambient-scene) {
+    display: none;
+  }
+  :global(main:has(.realm-room .game-card) .scene-plaque) {
+    position: static;
+    padding: 0.25rem;
+  }
+  :global(main:has(.realm-room .game-card) .scene-plaque h1) {
+    font-size: 1.35rem;
+    margin: 0;
+  }
+</style>

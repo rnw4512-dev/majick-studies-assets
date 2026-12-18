@@ -28,6 +28,8 @@ jobs:
       - name: Typecheck, unit test and build
         run: |
           npm run check
+          # Code must stay in the shared format (npm run format fixes it).
+          npm run format:check
           npm test
           npm run build
       - name: Test responsive shell

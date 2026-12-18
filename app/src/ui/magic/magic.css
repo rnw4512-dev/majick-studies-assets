@@ -1,181 +1,1080 @@
 /* One shared effects layer. Original CSS light and spark art. */
-.school{--magic-gold:#ffe3a4;--magic-glow:#f4bd6570}
-.school :where(button:not(:disabled),a[href],input[type=file]:not(:disabled)):is(:hover,:focus-visible){
-  box-shadow:0 0 0 1px var(--magic-gold),0 0 15px var(--magic-glow);
+.school {
+  --magic-gold: #ffe3a4;
+  --magic-glow: #f4bd6570;
 }
-.school :where(button:not(:disabled),a[href],input[type=file]:not(:disabled)):not([aria-disabled=true]):is(:hover,:focus-visible){
-  animation:magic-shimmer 650ms ease-out;
+.school :where(button:not(:disabled), a[href], input[type='file']:not(:disabled)):is(:hover, :focus-visible) {
+  box-shadow:
+    0 0 0 1px var(--magic-gold),
+    0 0 15px var(--magic-glow);
 }
-@keyframes magic-shimmer{
-  0%{box-shadow:0 0 0 1px var(--magic-gold),0 0 7px var(--magic-glow)}
-  50%{box-shadow:0 0 0 2px var(--magic-gold),0 0 21px var(--magic-glow)}
-  100%{box-shadow:0 0 0 1px var(--magic-gold),0 0 15px var(--magic-glow)}
+.school
+  :where(button:not(:disabled), a[href], input[type='file']:not(:disabled)):not([aria-disabled='true']):is(
+    :hover,
+    :focus-visible
+  ) {
+  animation: magic-shimmer 650ms ease-out;
 }
-.school :where(a,button):focus-visible{outline:3px solid #ffdc91;outline-offset:3px}
-.school .paper :where(a,button,input):focus-visible{outline-color:#6b3b92}
-.school input[type=file]::file-selector-button{
-  font:inherit;font-weight:650;color:#fff5dc;background:#24483b;border:1px solid #92703e;
-  border-radius:7px;padding:9px 12px;margin-right:8px;min-height:44px;cursor:pointer;
+@keyframes magic-shimmer {
+  0% {
+    box-shadow:
+      0 0 0 1px var(--magic-gold),
+      0 0 7px var(--magic-glow);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px var(--magic-gold),
+      0 0 21px var(--magic-glow);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px var(--magic-gold),
+      0 0 15px var(--magic-glow);
+  }
 }
-.school input[type=file]:disabled::file-selector-button{opacity:.65;cursor:not-allowed}
-.school :where(.portal,.room-card):is(:hover,:focus-visible) .portal-arrow{transform:translateX(3px)}
-.school :where(.portal,.room-card):is(:hover,:focus-visible) .arrow-spark{animation:magic-twinkle 650ms ease-out}
-.portal-arrow{transition:transform 180ms ease-out}
-@keyframes magic-twinkle{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
-.magic-sparks{position:fixed;inset:0;overflow:clip;pointer-events:none;z-index:100;contain:strict}
-.magic-spark{position:absolute;width:9px;height:9px;background:#ffdd9a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none}
-.school:is(.still,.magic-paused) :is(button,a,input[type=file],.portal-arrow,.arrow-spark){animation:none;transition:none}
-.school:is(.still,.magic-paused) .portal-arrow{transform:none}
-.school:is(.still,.magic-paused) .magic-sparks{display:none}
-
+.school :where(a, button):focus-visible {
+  outline: 3px solid #ffdc91;
+  outline-offset: 3px;
+}
+.school .paper :where(a, button, input):focus-visible {
+  outline-color: #6b3b92;
+}
+.school input[type='file']::file-selector-button {
+  font: inherit;
+  font-weight: 650;
+  color: #fff5dc;
+  background: #24483b;
+  border: 1px solid #92703e;
+  border-radius: 7px;
+  padding: 9px 12px;
+  margin-right: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.school input[type='file']:disabled::file-selector-button {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.school :where(.portal, .room-card):is(:hover, :focus-visible) .portal-arrow {
+  transform: translateX(3px);
+}
+.school :where(.portal, .room-card):is(:hover, :focus-visible) .arrow-spark {
+  animation: magic-twinkle 650ms ease-out;
+}
+.portal-arrow {
+  transition: transform 180ms ease-out;
+}
+@keyframes magic-twinkle {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+.magic-sparks {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 100;
+  contain: strict;
+}
+.magic-spark {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #ffdd9a;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  pointer-events: none;
+}
+.school:is(.still, .magic-paused) :is(button, a, input[type='file'], .portal-arrow, .arrow-spark) {
+  animation: none;
+  transition: none;
+}
+.school:is(.still, .magic-paused) .portal-arrow {
+  transform: none;
+}
+.school:is(.still, .magic-paused) .magic-sparks {
+  display: none;
+}
 
 /* Shared living magic. Original geometry; no flat tint. */
-.ambient-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:layout paint;z-index:1}
-.ambient-scene>*,.ambient-anchors>*{position:absolute;left:var(--x);top:var(--y);pointer-events:none}
-.ambient-anchors{pointer-events:none}
-.ambient-firefly,.ambient-mote{width:var(--size);height:var(--size);border-radius:50%;background:#fff4b3;box-shadow:0 0 8px 3px #ffcb61bc,0 0 15px 5px #dfae4a55;opacity:.8;animation:ambient-firefly var(--duration) ease-in-out var(--delay) infinite}
-.ambient-mote{background:#f4daff;box-shadow:0 0 5px 2px #c8a3f677;opacity:.5}
-@keyframes ambient-firefly{0%,100%{transform:translate(0,0);opacity:.4}45%{transform:translate(var(--dx),var(--dy));opacity:1}75%{transform:translate(calc(var(--dx)*.5),8px);opacity:.65}}
-.ambient-wisp{width:clamp(55px,10vw,130px);height:5px;border-radius:50%;background:linear-gradient(90deg,transparent,#c694ffcc 42%,#ffdfa7 80%,transparent);box-shadow:0 0 9px #bc87ff88;filter:blur(.5px);mix-blend-mode:screen;opacity:.8;animation:ambient-wisp 16s ease-in-out var(--delay) infinite}
-@keyframes ambient-wisp{0%,100%{transform:translate(-20px,0) rotate(-8deg);opacity:.25}50%{transform:translate(35px,-17px) rotate(6deg);opacity:.95}}
-.ambient-lantern,.ambient-painted-candle{width:clamp(65px,11vw,140px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffd88e75,#f7b44b25 35%,transparent 70%);mix-blend-mode:screen;animation:ambient-lantern 4.7s ease-in-out var(--delay,0s) infinite}
-.ambient-painted-candle{width:clamp(40px,7vw,90px)}
-@keyframes ambient-lantern{0%,100%{opacity:.65}50%{opacity:1}}
-.ambient-moonbeam{width:clamp(40px,8vw,105px);height:45%;transform:rotate(24deg);transform-origin:top center;background:linear-gradient(90deg,transparent,#f8e9cb16,transparent);mix-blend-mode:screen;opacity:.45;animation:ambient-lantern 19s ease-in-out infinite}
-.ambient-candle{width:clamp(34px,4.4vw,55px);height:auto;filter:drop-shadow(0 0 8px #fbd59266);animation:ambient-float 7s ease-in-out var(--delay) infinite}
-.ambient-flame{transform-box:fill-box;transform-origin:bottom center;filter:drop-shadow(0 0 5px #ffb658);animation:ambient-flame 3s ease-in-out var(--delay) infinite}
-@keyframes ambient-flame{0%,100%{transform:scale(.92,1);opacity:.9}40%{transform:scale(1.05,.94);opacity:.82}70%{transform:scale(.96,1.08);opacity:1}}
-.ambient-quill{width:clamp(35px,4.4vw,64px);height:auto;filter:drop-shadow(0 0 5px #ddbd8f55);animation:ambient-float 9s ease-in-out var(--delay) infinite}
-.ambient-nib{filter:drop-shadow(0 0 3px #ffd078)}
-.ambient-trail{animation:ambient-lantern 5s ease-in-out var(--delay) infinite}
-@keyframes ambient-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
-@media(max-width:700px){.ambient-desktop{display:none}.ambient-candle{width:34px}.ambient-quill{width:35px}}
-.school:is(.still,.magic-paused) .ambient-motion{animation:none}
+.ambient-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+  z-index: 1;
+}
+.ambient-scene > *,
+.ambient-anchors > * {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  pointer-events: none;
+}
+.ambient-anchors {
+  pointer-events: none;
+}
+.ambient-firefly,
+.ambient-mote {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff4b3;
+  box-shadow:
+    0 0 8px 3px #ffcb61bc,
+    0 0 15px 5px #dfae4a55;
+  opacity: 0.8;
+  animation: ambient-firefly var(--duration) ease-in-out var(--delay) infinite;
+}
+.ambient-mote {
+  background: #f4daff;
+  box-shadow: 0 0 5px 2px #c8a3f677;
+  opacity: 0.5;
+}
+@keyframes ambient-firefly {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.4;
+  }
+  45% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 1;
+  }
+  75% {
+    transform: translate(calc(var(--dx) * 0.5), 8px);
+    opacity: 0.65;
+  }
+}
+.ambient-wisp {
+  width: clamp(55px, 10vw, 130px);
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #c694ffcc 42%, #ffdfa7 80%, transparent);
+  box-shadow: 0 0 9px #bc87ff88;
+  filter: blur(0.5px);
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  animation: ambient-wisp 16s ease-in-out var(--delay) infinite;
+}
+@keyframes ambient-wisp {
+  0%,
+  100% {
+    transform: translate(-20px, 0) rotate(-8deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(35px, -17px) rotate(6deg);
+    opacity: 0.95;
+  }
+}
+.ambient-lantern,
+.ambient-painted-candle {
+  width: clamp(65px, 11vw, 140px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #ffd88e75, #f7b44b25 35%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: ambient-lantern 4.7s ease-in-out var(--delay, 0s) infinite;
+}
+.ambient-painted-candle {
+  width: clamp(40px, 7vw, 90px);
+}
+@keyframes ambient-lantern {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.ambient-moonbeam {
+  width: clamp(40px, 8vw, 105px);
+  height: 45%;
+  transform: rotate(24deg);
+  transform-origin: top center;
+  background: linear-gradient(90deg, transparent, #f8e9cb16, transparent);
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  animation: ambient-lantern 19s ease-in-out infinite;
+}
+.ambient-candle {
+  width: clamp(34px, 4.4vw, 55px);
+  height: auto;
+  filter: drop-shadow(0 0 8px #fbd59266);
+  animation: ambient-float 7s ease-in-out var(--delay) infinite;
+}
+.ambient-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 0 5px #ffb658);
+  animation: ambient-flame 3s ease-in-out var(--delay) infinite;
+}
+@keyframes ambient-flame {
+  0%,
+  100% {
+    transform: scale(0.92, 1);
+    opacity: 0.9;
+  }
+  40% {
+    transform: scale(1.05, 0.94);
+    opacity: 0.82;
+  }
+  70% {
+    transform: scale(0.96, 1.08);
+    opacity: 1;
+  }
+}
+.ambient-quill {
+  width: clamp(35px, 4.4vw, 64px);
+  height: auto;
+  filter: drop-shadow(0 0 5px #ddbd8f55);
+  animation: ambient-float 9s ease-in-out var(--delay) infinite;
+}
+.ambient-nib {
+  filter: drop-shadow(0 0 3px #ffd078);
+}
+.ambient-trail {
+  animation: ambient-lantern 5s ease-in-out var(--delay) infinite;
+}
+@keyframes ambient-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(5deg);
+  }
+}
+@media (max-width: 700px) {
+  .ambient-desktop {
+    display: none;
+  }
+  .ambient-candle {
+    width: 34px;
+  }
+  .ambient-quill {
+    width: 35px;
+  }
+}
+.school:is(.still, .magic-paused) .ambient-motion {
+  animation: none;
+}
 
-.magic-poof{position:absolute;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff0bd88 0%,#c8a2ef55 28%,#e3ba7930 43%,transparent 72%);pointer-events:none}
+.magic-poof {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff0bd88 0%, #c8a2ef55 28%, #e3ba7930 43%, transparent 72%);
+  pointer-events: none;
+}
 
 /* Independent scene sprites. Translation covers meaningful room distance, never the question card. */
-.ambient-sprite{width:clamp(40px,6vw,96px);height:auto;object-fit:contain;filter:drop-shadow(0 0 7px #efc88066);animation:arcade-candle-flight var(--duration) ease-in-out var(--delay) infinite}
-.ambient-sprite[data-kind=feather]{width:clamp(42px,6.5vw,104px);animation-name:arcade-feather-flight}
-.ambient-sprite[data-kind=chess],.ambient-sprite[data-kind=puzzle]{width:clamp(50px,7vw,112px);animation-name:arcade-relic-flight}
-@keyframes arcade-candle-flight{0%,100%{transform:translate(0,0)}25%{transform:translate(6vw,12px)}50%{transform:translate(-3vw,38px)}75%{transform:translate(-5vw,-6px)}}
-@keyframes arcade-feather-flight{0%,100%{transform:translate(0,0) rotate(-18deg)}18%{transform:translate(10vw,-28px) rotate(15deg)}38%{transform:translate(17vw,12px) rotate(48deg)}62%{transform:translate(-6vw,48px) rotate(-35deg)}82%{transform:translate(-8vw,-12px) rotate(-65deg)}}
-@keyframes arcade-relic-flight{0%,100%{transform:translate(0,0) rotate(-5deg)}33%{transform:translate(5vw,-20px) rotate(9deg)}66%{transform:translate(-4vw,15px) rotate(-12deg)}}
+.ambient-sprite {
+  width: clamp(40px, 6vw, 96px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 7px #efc88066);
+  animation: arcade-candle-flight var(--duration) ease-in-out var(--delay) infinite;
+}
+.ambient-sprite[data-kind='feather'] {
+  width: clamp(42px, 6.5vw, 104px);
+  animation-name: arcade-feather-flight;
+}
+.ambient-sprite[data-kind='chess'],
+.ambient-sprite[data-kind='puzzle'] {
+  width: clamp(50px, 7vw, 112px);
+  animation-name: arcade-relic-flight;
+}
+@keyframes arcade-candle-flight {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(6vw, 12px);
+  }
+  50% {
+    transform: translate(-3vw, 38px);
+  }
+  75% {
+    transform: translate(-5vw, -6px);
+  }
+}
+@keyframes arcade-feather-flight {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-18deg);
+  }
+  18% {
+    transform: translate(10vw, -28px) rotate(15deg);
+  }
+  38% {
+    transform: translate(17vw, 12px) rotate(48deg);
+  }
+  62% {
+    transform: translate(-6vw, 48px) rotate(-35deg);
+  }
+  82% {
+    transform: translate(-8vw, -12px) rotate(-65deg);
+  }
+}
+@keyframes arcade-relic-flight {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-5deg);
+  }
+  33% {
+    transform: translate(5vw, -20px) rotate(9deg);
+  }
+  66% {
+    transform: translate(-4vw, 15px) rotate(-12deg);
+  }
+}
 /* Existing SVG fallback now travels rather than bobbing in place. */
-.ambient-candle{animation-name:arcade-candle-flight}
-.ambient-quill{animation-name:arcade-feather-flight}
-.school:is(.still,.magic-paused) .ambient-motion{animation:none}
-
+.ambient-candle {
+  animation-name: arcade-candle-flight;
+}
+.ambient-quill {
+  animation-name: arcade-feather-flight;
+}
+.school:is(.still, .magic-paused) .ambient-motion {
+  animation: none;
+}
 
 /* Effective device preference is resolved once by the school shell. */
-.school.still .ambient-sprite,.school.still .ambient-candle,.school.still .ambient-quill,.school.still .ambient-wisp,.school.still .ambient-ember,.school.still .ambient-mote,.school.still .ambient-star{display:none}
-.ambient-painted-flame{width:clamp(5px,1.2vw,14px);height:clamp(8px,1.8vw,23px);border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#fff7c9aa,#ffb35455 45%,transparent 75%);mix-blend-mode:screen;animation:painted-flicker 2.8s ease-in-out var(--delay) infinite}
-@keyframes painted-flicker{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(.9)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.12,.95)}70%{opacity:.55;transform:translate(-50%,-50%) scale(.95,1.15)}}
-.ambient-ember,.ambient-star{width:3px;height:3px;border-radius:50%;background:#ffe6a3;box-shadow:0 0 8px 2px #ffbf6d99;animation:ember-rise var(--duration,14s) linear var(--delay,0s) infinite}.ambient-star{animation:ambient-lantern 4s ease-in-out var(--delay) infinite}
-@keyframes ember-rise{0%{transform:translate(0,12px);opacity:0}25%{opacity:.75}85%{opacity:.5}100%{transform:translate(9px,-48px);opacity:0}}
-.ambient-scene[data-painted=true] .ambient-sprite{width:3%;animation-duration:calc(var(--duration)*1.6)}
-.school:is(.still,.magic-paused) .ambient-motion{animation:none}
+.school.still .ambient-sprite,
+.school.still .ambient-candle,
+.school.still .ambient-quill,
+.school.still .ambient-wisp,
+.school.still .ambient-ember,
+.school.still .ambient-mote,
+.school.still .ambient-star {
+  display: none;
+}
+.ambient-painted-flame {
+  width: clamp(5px, 1.2vw, 14px);
+  height: clamp(8px, 1.8vw, 23px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, #fff7c9aa, #ffb35455 45%, transparent 75%);
+  mix-blend-mode: screen;
+  animation: painted-flicker 2.8s ease-in-out var(--delay) infinite;
+}
+@keyframes painted-flicker {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12, 0.95);
+  }
+  70% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.95, 1.15);
+  }
+}
+.ambient-ember,
+.ambient-star {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe6a3;
+  box-shadow: 0 0 8px 2px #ffbf6d99;
+  animation: ember-rise var(--duration, 14s) linear var(--delay, 0s) infinite;
+}
+.ambient-star {
+  animation: ambient-lantern 4s ease-in-out var(--delay) infinite;
+}
+@keyframes ember-rise {
+  0% {
+    transform: translate(0, 12px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(9px, -48px);
+    opacity: 0;
+  }
+}
+.ambient-scene[data-painted='true'] .ambient-sprite {
+  width: 3%;
+  animation-duration: calc(var(--duration) * 1.6);
+}
+.school:is(.still, .magic-paused) .ambient-motion {
+  animation: none;
+}
 
 /* Living room art: a clipped upper-stage zone keeps all floating objects away from the plaque. */
-.living-safe-zone{position:absolute;inset:0 0 38%;overflow:hidden;pointer-events:none}
-.living-safe-zone>*{position:absolute;left:var(--x);top:var(--y);pointer-events:none}
-.living-sprite{width:clamp(34px,5vw,76px);height:auto;object-fit:contain;filter:drop-shadow(0 0 6px #f7d39488);animation:living-drift var(--duration) ease-in-out var(--delay) infinite}
-.living-sprite[data-depth=back]{width:clamp(27px,3.4vw,50px);filter:blur(.35px) drop-shadow(0 0 5px #e0c8ff66);opacity:.72;z-index:1}
-.living-sprite[data-depth=mid]{z-index:2}
-.living-sprite[data-depth=front]{width:clamp(40px,6vw,90px);z-index:3}
-.living-effect{width:12px;height:12px;border-radius:50%;color:#ffe3a4;background:radial-gradient(circle,#fff5ca,#e4b5ff55 45%,transparent 72%);box-shadow:0 0 8px #f6c58466;animation:living-drift var(--duration) ease-in-out var(--delay) infinite}
-.living-effect[data-depth=back]{opacity:.55;scale:.7;filter:blur(.4px);z-index:1}.living-effect[data-depth=mid]{z-index:2}.living-effect[data-depth=front]{scale:1.25;z-index:3}
-.living-effect:is([data-effect=ring],[data-effect=ripple],[data-effect=target]){width:clamp(24px,4vw,58px);height:auto;aspect-ratio:1;background:none;border:1px solid #e7c6ff99;box-shadow:0 0 10px #c99bff55,inset 0 0 8px #c99bff55;animation-name:living-ring}
-.living-effect[data-effect=ripple]{border-color:#b4e7f0;aspect-ratio:2}
-.living-effect:is([data-effect=thread],[data-effect=energy],[data-effect=wisp]){width:clamp(30px,5vw,85px);height:3px;background:linear-gradient(90deg,transparent,#ffe4a4,transparent);box-shadow:none}
-.living-effect:is([data-effect=dice],[data-effect=rune],[data-effect=page]){font-size:clamp(17px,2.5vw,32px);line-height:1;width:auto;height:auto;background:none;box-shadow:none;text-shadow:0 0 8px #d3a5ff}
-.living-effect[data-effect=bubble]{background:none;border:1px solid #dac0ff88}
-@keyframes living-drift{0%,100%{transform:translate(0,0) rotate(0);opacity:.75}35%{transform:translate(var(--dx),var(--dy)) rotate(var(--turn));opacity:1}70%{transform:translate(calc(var(--dx)*-.6),calc(var(--dy)*.5)) rotate(calc(var(--turn)*-.5));opacity:.65}}
-@keyframes living-ring{0%,100%{transform:scale(.8) rotate(0deg);opacity:.45}50%{transform:scale(1.15) rotate(120deg);opacity:.9}}
-@media(max-width:700px){.living-desktop{display:none}.living-safe-zone{inset:0 0 45%}}
-.school.still .living-sprite,.school.still .living-effect{animation:none}
-.school:not(.still).magic-paused .living-room .ambient-motion{animation-play-state:paused;animation-name:none}
+.living-safe-zone {
+  position: absolute;
+  inset: 0 0 38%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.living-safe-zone > * {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  pointer-events: none;
+}
+.living-sprite {
+  width: clamp(34px, 5vw, 76px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px #f7d39488);
+  animation: living-drift var(--duration) ease-in-out var(--delay) infinite;
+}
+.living-sprite[data-depth='back'] {
+  width: clamp(27px, 3.4vw, 50px);
+  filter: blur(0.35px) drop-shadow(0 0 5px #e0c8ff66);
+  opacity: 0.72;
+  z-index: 1;
+}
+.living-sprite[data-depth='mid'] {
+  z-index: 2;
+}
+.living-sprite[data-depth='front'] {
+  width: clamp(40px, 6vw, 90px);
+  z-index: 3;
+}
+.living-effect {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  color: #ffe3a4;
+  background: radial-gradient(circle, #fff5ca, #e4b5ff55 45%, transparent 72%);
+  box-shadow: 0 0 8px #f6c58466;
+  animation: living-drift var(--duration) ease-in-out var(--delay) infinite;
+}
+.living-effect[data-depth='back'] {
+  opacity: 0.55;
+  scale: 0.7;
+  filter: blur(0.4px);
+  z-index: 1;
+}
+.living-effect[data-depth='mid'] {
+  z-index: 2;
+}
+.living-effect[data-depth='front'] {
+  scale: 1.25;
+  z-index: 3;
+}
+.living-effect:is([data-effect='ring'], [data-effect='ripple'], [data-effect='target']) {
+  width: clamp(24px, 4vw, 58px);
+  height: auto;
+  aspect-ratio: 1;
+  background: none;
+  border: 1px solid #e7c6ff99;
+  box-shadow:
+    0 0 10px #c99bff55,
+    inset 0 0 8px #c99bff55;
+  animation-name: living-ring;
+}
+.living-effect[data-effect='ripple'] {
+  border-color: #b4e7f0;
+  aspect-ratio: 2;
+}
+.living-effect:is([data-effect='thread'], [data-effect='energy'], [data-effect='wisp']) {
+  width: clamp(30px, 5vw, 85px);
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffe4a4, transparent);
+  box-shadow: none;
+}
+.living-effect:is([data-effect='dice'], [data-effect='rune'], [data-effect='page']) {
+  font-size: clamp(17px, 2.5vw, 32px);
+  line-height: 1;
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
+  text-shadow: 0 0 8px #d3a5ff;
+}
+.living-effect[data-effect='bubble'] {
+  background: none;
+  border: 1px solid #dac0ff88;
+}
+@keyframes living-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 0.75;
+  }
+  35% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--turn));
+    opacity: 1;
+  }
+  70% {
+    transform: translate(calc(var(--dx) * -0.6), calc(var(--dy) * 0.5)) rotate(calc(var(--turn) * -0.5));
+    opacity: 0.65;
+  }
+}
+@keyframes living-ring {
+  0%,
+  100% {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.15) rotate(120deg);
+    opacity: 0.9;
+  }
+}
+@media (max-width: 700px) {
+  .living-desktop {
+    display: none;
+  }
+  .living-safe-zone {
+    inset: 0 0 45%;
+  }
+}
+.school.still .living-sprite,
+.school.still .living-effect {
+  animation: none;
+}
+.school:not(.still).magic-paused .living-room .ambient-motion {
+  animation-play-state: paused;
+  animation-name: none;
+}
 
 /* Calibrated source-image coordinates; outer position never animates. */
-.calibrated-anchor{position:absolute;transform:translate(-50%,-50%);pointer-events:none;isolation:isolate}
-.anchor-effect{display:block;width:100%;height:100%;border-radius:50%;opacity:.64;background:radial-gradient(ellipse,color-mix(in srgb,var(--anchor-color) 55%,transparent),transparent 70%);transform-origin:center;pointer-events:none}
-.anchor-effect.ambient-motion{animation:anchor-pulse var(--duration) ease-in-out var(--delay) infinite}
-.anchor-effect[data-effect-kind=flicker].ambient-motion{animation-name:anchor-flicker}
-.anchor-effect:is([data-effect-kind=portal-swirl],[data-effect-kind=ring-spin],[data-effect-kind=orbit],[data-effect-kind=ripple]){background:radial-gradient(ellipse,transparent 44%,var(--anchor-color) 50%,transparent 58%);border:1px dashed var(--anchor-color)}
-.anchor-effect:is([data-effect-kind=portal-swirl],[data-effect-kind=ring-spin],[data-effect-kind=orbit]).ambient-motion{animation-name:anchor-spin}
-.anchor-effect[data-effect-kind=ripple].ambient-motion{animation-name:anchor-ripple}
-.anchor-effect:is([data-effect-kind=trace],[data-effect-kind=trail],[data-effect-kind=shimmer],[data-effect-kind=glint]){border-radius:30%;background:linear-gradient(110deg,transparent 25%,color-mix(in srgb,var(--anchor-color) 50%,transparent) 49%,transparent 65%)}
-.anchor-effect:is([data-effect-kind=trace],[data-effect-kind=trail],[data-effect-kind=shimmer],[data-effect-kind=glint]).ambient-motion{animation-name:anchor-shimmer}
-.anchor-effect:is([data-effect-kind=rising],[data-effect-kind=twinkle],[data-effect-kind=fireflies],[data-effect-kind=fairies]){background:radial-gradient(circle at 25% 20%,var(--anchor-color) 0 1px,transparent 3px),radial-gradient(circle at 65% 40%,var(--anchor-color) 0 2px,transparent 4px),radial-gradient(circle at 40% 75%,var(--anchor-color) 0 1px,transparent 3px)}
-.anchor-effect[data-effect-kind=fairies]{background:radial-gradient(ellipse at 25% 20%,#f7deff 0 2px,transparent 5px),radial-gradient(ellipse at 65% 40%,#ffedc9 0 2px,transparent 5px),radial-gradient(circle at 40% 75%,#deb0ff 0 2px,transparent 5px)}
-.anchor-effect:is([data-effect-kind=rising],[data-effect-kind=drift],[data-effect-kind=bob],[data-effect-kind=sway],[data-effect-kind=fireflies],[data-effect-kind=fairies]).ambient-motion,.anchor-effect.anchor-sway.ambient-motion{animation-name:anchor-bob}
-.anchor-effect.anchor-embers{box-shadow:inset 0 0 8px #ffc06c55}
-@keyframes anchor-pulse{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:.9;transform:scale(1.14)}}
-@keyframes anchor-flicker{0%,100%{opacity:.45;transform:scale(.95)}30%{opacity:.9;transform:scale(1.08)}55%{opacity:.5}75%{opacity:.85}}
-@keyframes anchor-spin{0%{transform:rotate(0);opacity:.65}100%{transform:rotate(360deg);opacity:.65}}
-@keyframes anchor-ripple{0%{transform:scale(.7);opacity:.85}100%{transform:scale(1.18);opacity:.15}}
-@keyframes anchor-shimmer{0%,100%{transform:translateX(-4px);opacity:.3}50%{transform:translateX(4px);opacity:.85}}
-@keyframes anchor-bob{0%,100%{transform:translateY(3px);opacity:.45}50%{transform:translateY(-5px);opacity:.95}}
-.living-safe-zone{clip-path:inset(0);overflow:hidden}
-.school:is(.still,.magic-paused) .anchor-effect.ambient-motion{animation:none}
+.calibrated-anchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  isolation: isolate;
+}
+.anchor-effect {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0.64;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--anchor-color) 55%, transparent), transparent 70%);
+  transform-origin: center;
+  pointer-events: none;
+}
+.anchor-effect.ambient-motion {
+  animation: anchor-pulse var(--duration) ease-in-out var(--delay) infinite;
+}
+.anchor-effect[data-effect-kind='flicker'].ambient-motion {
+  animation-name: anchor-flicker;
+}
+.anchor-effect:is(
+  [data-effect-kind='portal-swirl'],
+  [data-effect-kind='ring-spin'],
+  [data-effect-kind='orbit'],
+  [data-effect-kind='ripple']
+) {
+  background: radial-gradient(ellipse, transparent 44%, var(--anchor-color) 50%, transparent 58%);
+  border: 1px dashed var(--anchor-color);
+}
+.anchor-effect:is(
+    [data-effect-kind='portal-swirl'],
+    [data-effect-kind='ring-spin'],
+    [data-effect-kind='orbit']
+  ).ambient-motion {
+  animation-name: anchor-spin;
+}
+.anchor-effect[data-effect-kind='ripple'].ambient-motion {
+  animation-name: anchor-ripple;
+}
+.anchor-effect:is(
+  [data-effect-kind='trace'],
+  [data-effect-kind='trail'],
+  [data-effect-kind='shimmer'],
+  [data-effect-kind='glint']
+) {
+  border-radius: 30%;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    color-mix(in srgb, var(--anchor-color) 50%, transparent) 49%,
+    transparent 65%
+  );
+}
+.anchor-effect:is(
+    [data-effect-kind='trace'],
+    [data-effect-kind='trail'],
+    [data-effect-kind='shimmer'],
+    [data-effect-kind='glint']
+  ).ambient-motion {
+  animation-name: anchor-shimmer;
+}
+.anchor-effect:is(
+  [data-effect-kind='rising'],
+  [data-effect-kind='twinkle'],
+  [data-effect-kind='fireflies'],
+  [data-effect-kind='fairies']
+) {
+  background:
+    radial-gradient(circle at 25% 20%, var(--anchor-color) 0 1px, transparent 3px),
+    radial-gradient(circle at 65% 40%, var(--anchor-color) 0 2px, transparent 4px),
+    radial-gradient(circle at 40% 75%, var(--anchor-color) 0 1px, transparent 3px);
+}
+.anchor-effect[data-effect-kind='fairies'] {
+  background:
+    radial-gradient(ellipse at 25% 20%, #f7deff 0 2px, transparent 5px),
+    radial-gradient(ellipse at 65% 40%, #ffedc9 0 2px, transparent 5px),
+    radial-gradient(circle at 40% 75%, #deb0ff 0 2px, transparent 5px);
+}
+.anchor-effect:is(
+    [data-effect-kind='rising'],
+    [data-effect-kind='drift'],
+    [data-effect-kind='bob'],
+    [data-effect-kind='sway'],
+    [data-effect-kind='fireflies'],
+    [data-effect-kind='fairies']
+  ).ambient-motion,
+.anchor-effect.anchor-sway.ambient-motion {
+  animation-name: anchor-bob;
+}
+.anchor-effect.anchor-embers {
+  box-shadow: inset 0 0 8px #ffc06c55;
+}
+@keyframes anchor-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.14);
+  }
+}
+@keyframes anchor-flicker {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  30% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+  55% {
+    opacity: 0.5;
+  }
+  75% {
+    opacity: 0.85;
+  }
+}
+@keyframes anchor-spin {
+  0% {
+    transform: rotate(0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: rotate(360deg);
+    opacity: 0.65;
+  }
+}
+@keyframes anchor-ripple {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0.15;
+  }
+}
+@keyframes anchor-shimmer {
+  0%,
+  100% {
+    transform: translateX(-4px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateX(4px);
+    opacity: 0.85;
+  }
+}
+@keyframes anchor-bob {
+  0%,
+  100% {
+    transform: translateY(3px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 0.95;
+  }
+}
+.living-safe-zone {
+  clip-path: inset(0);
+  overflow: hidden;
+}
+.school:is(.still, .magic-paused) .anchor-effect.ambient-motion {
+  animation: none;
+}
 
 /* Feathered light, never a flat disc. Preserve the calibrated positions. */
-.calibrated-anchor{isolation:auto;mix-blend-mode:screen}
-.anchor-effect{border:0;border-radius:0;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--anchor-color) 25%,transparent) 0%,color-mix(in srgb,var(--anchor-color) 10%,transparent) 25%,transparent 66%);opacity:.75}
-.anchor-effect[data-effect-kind=breathe]{background:radial-gradient(ellipse,color-mix(in srgb,var(--anchor-color) 18%,transparent),transparent 60%)}
-.anchor-effect:is([data-effect-kind=portal-swirl],[data-effect-kind=ring-spin],[data-effect-kind=orbit],[data-effect-kind=ripple]){border:0;background:radial-gradient(ellipse,transparent 32%,color-mix(in srgb,var(--anchor-color) 15%,transparent) 40%,color-mix(in srgb,var(--anchor-color) 65%,transparent) 48%,transparent 66%)}
-.anchor-effect:is([data-effect-kind=trace],[data-effect-kind=trail],[data-effect-kind=shimmer],[data-effect-kind=glint]){border-radius:0;background:radial-gradient(ellipse,color-mix(in srgb,var(--anchor-color) 22%,transparent),transparent 65%)}
-.anchor-effect.anchor-embers{box-shadow:none}
-.room-reaction{position:absolute;pointer-events:none;z-index:2;transform:translate(-50%,-50%);width:100px;height:100px;mix-blend-mode:screen;background:radial-gradient(ellipse,#fff1bc88,#d4acff33 30%,transparent 68%);animation:room-react 1.2s ease-out both}
-.room-reaction[data-reaction=affection]{background:none;color:#ffb1dc;text-shadow:0 0 8px #ffc3f2;font-size:1.6rem;display:grid;place-items:center}
-.room-reaction:is([data-reaction=evolve],[data-reaction=trial],[data-reaction=portal]){background:radial-gradient(ellipse,transparent 28%,#ffe9a6bb 43%,#d9b4ff44 52%,transparent 70%)}
-@keyframes room-react{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
-.school:is(.still,.magic-paused) .room-reaction{display:none;animation:none}
+.calibrated-anchor {
+  isolation: auto;
+  mix-blend-mode: screen;
+}
+.anchor-effect {
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--anchor-color) 25%, transparent) 0%,
+    color-mix(in srgb, var(--anchor-color) 10%, transparent) 25%,
+    transparent 66%
+  );
+  opacity: 0.75;
+}
+.anchor-effect[data-effect-kind='breathe'] {
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--anchor-color) 18%, transparent), transparent 60%);
+}
+.anchor-effect:is(
+  [data-effect-kind='portal-swirl'],
+  [data-effect-kind='ring-spin'],
+  [data-effect-kind='orbit'],
+  [data-effect-kind='ripple']
+) {
+  border: 0;
+  background: radial-gradient(
+    ellipse,
+    transparent 32%,
+    color-mix(in srgb, var(--anchor-color) 15%, transparent) 40%,
+    color-mix(in srgb, var(--anchor-color) 65%, transparent) 48%,
+    transparent 66%
+  );
+}
+.anchor-effect:is(
+  [data-effect-kind='trace'],
+  [data-effect-kind='trail'],
+  [data-effect-kind='shimmer'],
+  [data-effect-kind='glint']
+) {
+  border-radius: 0;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--anchor-color) 22%, transparent), transparent 65%);
+}
+.anchor-effect.anchor-embers {
+  box-shadow: none;
+}
+.room-reaction {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  mix-blend-mode: screen;
+  background: radial-gradient(ellipse, #fff1bc88, #d4acff33 30%, transparent 68%);
+  animation: room-react 1.2s ease-out both;
+}
+.room-reaction[data-reaction='affection'] {
+  background: none;
+  color: #ffb1dc;
+  text-shadow: 0 0 8px #ffc3f2;
+  font-size: 1.6rem;
+  display: grid;
+  place-items: center;
+}
+.room-reaction:is([data-reaction='evolve'], [data-reaction='trial'], [data-reaction='portal']) {
+  background: radial-gradient(ellipse, transparent 28%, #ffe9a6bb 43%, #d9b4ff44 52%, transparent 70%);
+}
+@keyframes room-react {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+}
+.school:is(.still, .magic-paused) .room-reaction {
+  display: none;
+  animation: none;
+}
 
 /* Room Life v2 — original drawn particles, grounded owner artwork. */
-.ambient-scene>.room-life-layer{inset:0;pointer-events:none}
-.room-floater{position:absolute;display:block;transform:translate(-50%,-50%);pointer-events:none;opacity:.65;animation:life-drift var(--duration) ease-in-out var(--delay) infinite}
-.room-floater img,.room-floater svg{width:100%;height:100%;object-fit:contain;display:block}
-.room-floater[data-kind=firefly]{background:radial-gradient(circle,#fff7bb 0 12%,#f7ce6877 22%,transparent 70%);mix-blend-mode:screen}
-.room-floater:is([data-kind=dust],[data-kind=chalk],[data-kind=thread-spark],[data-kind=ember]){background:radial-gradient(circle,#ffe5a8 0 15%,#f6c77777 28%,transparent 68%);mix-blend-mode:screen}
-.room-floater[data-kind=chalk]{background:radial-gradient(circle,#fff 0 15%,#d3d9ff88 25%,transparent 65%)}
-.room-floater[data-kind=orb]{background:radial-gradient(circle,#e9ffe5 0%,#9ae8c480 24%,transparent 68%);mix-blend-mode:screen}
-.room-floater[data-kind=water-sparkle]{background:radial-gradient(ellipse,#d8ffffbb,transparent 70%);height:3px!important;mix-blend-mode:screen}
-.room-floater:is([data-kind=ember],[data-kind=bubble],[data-kind=petal]){animation-name:life-rise}
-.room-floater[data-kind=star-link]{mix-blend-mode:screen}
-.room-floater[data-kind=sprite]{filter:drop-shadow(0 0 3px #efc88055)}
-@keyframes life-drift{0%,100%{transform:translate(-50%,-50%);opacity:.32}50%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:.8}}
-@keyframes life-rise{0%{transform:translate(-50%,-50%);opacity:0}25%{opacity:.65}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:0}}
-.room-prop{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
-.room-prop img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
-.contact-shadow{position:absolute;bottom:-7%;left:5%;width:90%;height:14%;background:#0a00148c;filter:blur(4px);border-radius:50%}
-.den-glow{position:absolute;inset:-15%;background:radial-gradient(ellipse,#c9a2ff35,transparent 66%);animation:anchor-pulse 6s ease-in-out infinite;mix-blend-mode:screen}
-.guardian-corner img{transform-origin:bottom center;animation:guardian-breathe 4.5s ease-in-out infinite}
-@keyframes guardian-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.02)}}
-.anchor-effect[data-fx=portal]{background:conic-gradient(from 0deg,transparent 0 10%,var(--anchor-color) 15%,transparent 30%,var(--anchor-color) 50%,transparent 65%,var(--anchor-color) 80%,transparent 95%);mask-image:radial-gradient(ellipse,transparent 20%,#000 32%,#000 56%,transparent 72%);mix-blend-mode:screen;opacity:.68}
-.anchor-effect[data-fx=portal].ambient-motion{animation:anchor-spin 10s linear infinite}
-.anchor-effect[data-fx=floor-ring]{background:repeating-conic-gradient(var(--anchor-color) 0 2deg,transparent 2deg 12deg);mask-image:radial-gradient(ellipse,transparent 43%,#000 47%,#000 53%,transparent 59%);mix-blend-mode:screen;opacity:.7}
-.anchor-effect[data-fx=floor-ring].ambient-motion{animation:anchor-spin 40s linear infinite}
-.anchor-effect[data-fx=mushroom]{background:radial-gradient(ellipse,#e9dcff66,transparent 65%);mix-blend-mode:screen}
-.anchor-effect[data-fx=mushroom].ambient-motion{animation:anchor-pulse 6s ease-in-out var(--delay) infinite}
-.school.still .room-floater{display:none}
-.school:is(.still,.magic-paused) :is(.room-floater,.den-glow,.guardian-corner img,.anchor-effect){animation:none!important}
+.ambient-scene > .room-life-layer {
+  inset: 0;
+  pointer-events: none;
+}
+.room-floater {
+  position: absolute;
+  display: block;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.65;
+  animation: life-drift var(--duration) ease-in-out var(--delay) infinite;
+}
+.room-floater img,
+.room-floater svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.room-floater[data-kind='firefly'] {
+  background: radial-gradient(circle, #fff7bb 0 12%, #f7ce6877 22%, transparent 70%);
+  mix-blend-mode: screen;
+}
+.room-floater:is([data-kind='dust'], [data-kind='chalk'], [data-kind='thread-spark'], [data-kind='ember']) {
+  background: radial-gradient(circle, #ffe5a8 0 15%, #f6c77777 28%, transparent 68%);
+  mix-blend-mode: screen;
+}
+.room-floater[data-kind='chalk'] {
+  background: radial-gradient(circle, #fff 0 15%, #d3d9ff88 25%, transparent 65%);
+}
+.room-floater[data-kind='orb'] {
+  background: radial-gradient(circle, #e9ffe5 0%, #9ae8c480 24%, transparent 68%);
+  mix-blend-mode: screen;
+}
+.room-floater[data-kind='water-sparkle'] {
+  background: radial-gradient(ellipse, #d8ffffbb, transparent 70%);
+  height: 3px !important;
+  mix-blend-mode: screen;
+}
+.room-floater:is([data-kind='ember'], [data-kind='bubble'], [data-kind='petal']) {
+  animation-name: life-rise;
+}
+.room-floater[data-kind='star-link'] {
+  mix-blend-mode: screen;
+}
+.room-floater[data-kind='sprite'] {
+  filter: drop-shadow(0 0 3px #efc88055);
+}
+@keyframes life-drift {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)));
+    opacity: 0.8;
+  }
+}
+@keyframes life-rise {
+  0% {
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)));
+    opacity: 0;
+  }
+}
+.room-prop {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+.room-prop img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.contact-shadow {
+  position: absolute;
+  bottom: -7%;
+  left: 5%;
+  width: 90%;
+  height: 14%;
+  background: #0a00148c;
+  filter: blur(4px);
+  border-radius: 50%;
+}
+.den-glow {
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(ellipse, #c9a2ff35, transparent 66%);
+  animation: anchor-pulse 6s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+.guardian-corner img {
+  transform-origin: bottom center;
+  animation: guardian-breathe 4.5s ease-in-out infinite;
+}
+@keyframes guardian-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.02);
+  }
+}
+.anchor-effect[data-fx='portal'] {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 10%,
+    var(--anchor-color) 15%,
+    transparent 30%,
+    var(--anchor-color) 50%,
+    transparent 65%,
+    var(--anchor-color) 80%,
+    transparent 95%
+  );
+  mask-image: radial-gradient(ellipse, transparent 20%, #000 32%, #000 56%, transparent 72%);
+  mix-blend-mode: screen;
+  opacity: 0.68;
+}
+.anchor-effect[data-fx='portal'].ambient-motion {
+  animation: anchor-spin 10s linear infinite;
+}
+.anchor-effect[data-fx='floor-ring'] {
+  background: repeating-conic-gradient(var(--anchor-color) 0 2deg, transparent 2deg 12deg);
+  mask-image: radial-gradient(ellipse, transparent 43%, #000 47%, #000 53%, transparent 59%);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+.anchor-effect[data-fx='floor-ring'].ambient-motion {
+  animation: anchor-spin 40s linear infinite;
+}
+.anchor-effect[data-fx='mushroom'] {
+  background: radial-gradient(ellipse, #e9dcff66, transparent 65%);
+  mix-blend-mode: screen;
+}
+.anchor-effect[data-fx='mushroom'].ambient-motion {
+  animation: anchor-pulse 6s ease-in-out var(--delay) infinite;
+}
+.school.still .room-floater {
+  display: none;
+}
+.school:is(.still, .magic-paused) :is(.room-floater, .den-glow, .guardian-corner img, .anchor-effect) {
+  animation: none !important;
+}
 
 /* Rotate circular artwork in its own plane, then project into the painted ellipse.
    The calibrated anchor remains fixed; only its circular inner layer rotates. */
-.anchor-effect:is([data-fx=portal],[data-fx=floor-ring]){position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;transform:translateY(-50%) scaleY(var(--squash,1));transform-origin:center;overflow:hidden;clip-path:circle(50%);border-radius:50%;background:none;mask-image:none;animation:none!important}
-.anchor-effect:is([data-fx=portal],[data-fx=floor-ring])::before{content:'';position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1;border-radius:50%;mask-image:radial-gradient(circle,transparent 20%,#000 32%,#000 56%,transparent 72%);background:conic-gradient(transparent 0 10%,var(--anchor-color) 15%,transparent 30%,var(--anchor-color) 50%,transparent 65%,var(--anchor-color) 80%,transparent 95%)}
-.anchor-effect[data-fx=portal]::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--anchor-color),transparent 60%);opacity:.35}
-.anchor-effect[data-fx=floor-ring]::before{background:repeating-conic-gradient(var(--anchor-color) 0 2deg,transparent 2deg 12deg);mask-image:radial-gradient(circle,transparent 43%,#000 47%,#000 53%,transparent 60%)}
-.anchor-effect[data-fx=floor-ring]::after{content:'';position:absolute;inset:16%;border-radius:50%;background:repeating-conic-gradient(var(--anchor-color) 0 1deg,transparent 1deg 15deg);mask-image:radial-gradient(circle,transparent 40%,#000 48%,#000 54%,transparent 62%)}
-.anchor-effect[data-fx=portal].ambient-motion::before{animation:life-swirl 10s linear infinite}
-.anchor-effect[data-fx=floor-ring].ambient-motion::before{animation:life-swirl 40s linear infinite}
-.anchor-effect[data-fx=floor-ring].ambient-motion::after{animation:life-swirl 40s linear infinite reverse}
-.anchor-effect[data-fx=portal].ambient-motion::after{animation:life-breathe 4s ease-in-out infinite}
-.anchor-effect[data-fx=portal][data-color=teal]{opacity:.4}
-@keyframes life-swirl{to{transform:rotate(360deg)}}
-@keyframes life-breathe{0%,100%{opacity:.25}50%{opacity:.65}}
-.school:is(.still,.magic-paused) .anchor-effect::before,.school:is(.still,.magic-paused) .anchor-effect::after{animation:none!important}
-.room-floater[data-kind=star-link] path{stroke-dasharray:32;animation:life-trace 8s ease-in-out infinite}
-@keyframes life-trace{0%,100%{stroke-dashoffset:32;opacity:0}50%{stroke-dashoffset:0;opacity:.65}}
-.school:is(.still,.magic-paused) .room-floater path{animation:none!important}
+.anchor-effect:is([data-fx='portal'], [data-fx='floor-ring']) {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translateY(-50%) scaleY(var(--squash, 1));
+  transform-origin: center;
+  overflow: hidden;
+  clip-path: circle(50%);
+  border-radius: 50%;
+  background: none;
+  mask-image: none;
+  animation: none !important;
+}
+.anchor-effect:is([data-fx='portal'], [data-fx='floor-ring'])::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  mask-image: radial-gradient(circle, transparent 20%, #000 32%, #000 56%, transparent 72%);
+  background: conic-gradient(
+    transparent 0 10%,
+    var(--anchor-color) 15%,
+    transparent 30%,
+    var(--anchor-color) 50%,
+    transparent 65%,
+    var(--anchor-color) 80%,
+    transparent 95%
+  );
+}
+.anchor-effect[data-fx='portal']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--anchor-color), transparent 60%);
+  opacity: 0.35;
+}
+.anchor-effect[data-fx='floor-ring']::before {
+  background: repeating-conic-gradient(var(--anchor-color) 0 2deg, transparent 2deg 12deg);
+  mask-image: radial-gradient(circle, transparent 43%, #000 47%, #000 53%, transparent 60%);
+}
+.anchor-effect[data-fx='floor-ring']::after {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--anchor-color) 0 1deg, transparent 1deg 15deg);
+  mask-image: radial-gradient(circle, transparent 40%, #000 48%, #000 54%, transparent 62%);
+}
+.anchor-effect[data-fx='portal'].ambient-motion::before {
+  animation: life-swirl 10s linear infinite;
+}
+.anchor-effect[data-fx='floor-ring'].ambient-motion::before {
+  animation: life-swirl 40s linear infinite;
+}
+.anchor-effect[data-fx='floor-ring'].ambient-motion::after {
+  animation: life-swirl 40s linear infinite reverse;
+}
+.anchor-effect[data-fx='portal'].ambient-motion::after {
+  animation: life-breathe 4s ease-in-out infinite;
+}
+.anchor-effect[data-fx='portal'][data-color='teal'] {
+  opacity: 0.4;
+}
+@keyframes life-swirl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes life-breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+.school:is(.still, .magic-paused) .anchor-effect::before,
+.school:is(.still, .magic-paused) .anchor-effect::after {
+  animation: none !important;
+}
+.room-floater[data-kind='star-link'] path {
+  stroke-dasharray: 32;
+  animation: life-trace 8s ease-in-out infinite;
+}
+@keyframes life-trace {
+  0%,
+  100% {
+    stroke-dashoffset: 32;
+    opacity: 0;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 0.65;
+  }
+}
+.school:is(.still, .magic-paused) .room-floater path {
+  animation: none !important;
+}

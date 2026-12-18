@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { assessmentEligible, questions, sections, belongsToLesson, wguFormatQuestions } from '../src/core/d669-content'
 import { realmPool } from '../src/core/games/realm-content'
-import { startRealmGame, gamesFrom, gauntletWard, bossRematch, answerGame, advanceGame, currentGameQuestion, judgeHex } from '../src/core/games/session'
+import {
+  startRealmGame,
+  gamesFrom,
+  gauntletWard,
+  bossRematch,
+  answerGame,
+  advanceGame,
+  currentGameQuestion,
+  judgeHex,
+} from '../src/core/games/session'
 import { grantSeal } from '../src/core/games/rewards'
 import { newWorkspace } from '../src/core/workspace'
 
@@ -16,9 +25,15 @@ describe('WGU-format challenge items', () => {
       expect(q.why?.length ?? 0).toBeGreaterThan(30)
       expect(q.prompt.trim().endsWith('?'), q.id).toBe(true)
       expect(q.options.some(o => /all of the above|none of the above/i.test(o))).toBe(false)
-      expect(sections[Number(q.section.slice(-1)) - 1].lessons.some(l => belongsToLesson(q, l)), q.id).toBe(true)
+      expect(
+        sections[Number(q.section.slice(-1)) - 1].lessons.some(l => belongsToLesson(q, l)),
+        q.id,
+      ).toBe(true)
     }
-    for (const s of [1, 2, 3, 4, 5]) expect(wguFormatQuestions.filter(q => q.section === 'Section ' + s).length).toBeGreaterThanOrEqual([16, 25, 18, 23, 18][s - 1])
+    for (const s of [1, 2, 3, 4, 5])
+      expect(wguFormatQuestions.filter(q => q.section === 'Section ' + s).length).toBeGreaterThanOrEqual(
+        [16, 25, 18, 23, 18][s - 1],
+      )
     const prompts = questions.map(q => q.prompt.trim().toLowerCase())
     expect(new Set(prompts).size).toBe(prompts.length)
     expect(new Set(wguFormatQuestions.map(q => q.correctIndex)).size).toBe(4)
@@ -32,7 +47,7 @@ describe('WGU-format challenge items', () => {
       const mean = distractors.reduce((sum, length) => sum + length, 0) / distractors.length
       return { longest: correct >= Math.max(...distractors), ratio: correct / mean }
     })
-    expect(metrics.filter(item => item.longest).length / metrics.length).toBeLessThanOrEqual(0.30)
+    expect(metrics.filter(item => item.longest).length / metrics.length).toBeLessThanOrEqual(0.3)
     const meanRatio = metrics.reduce((sum, item) => sum + item.ratio, 0) / metrics.length
     expect(meanRatio).toBeGreaterThanOrEqual(0.9)
     expect(meanRatio).toBeLessThanOrEqual(1.1)
@@ -69,7 +84,8 @@ describe('WGU-format challenge items', () => {
         seen.add(slot.id)
       }
       while (!gamesFrom(s).rounds['hex-breaker'].complete) {
-        const round = gamesFrom(s).rounds['hex-breaker'], q = currentGameQuestion(round)!
+        const round = gamesFrom(s).rounds['hex-breaker'],
+          q = currentGameQuestion(round)!
         judgeHex(s, 'hex-breaker', round.slots[round.index].claim === q.answer ? 'valid' : 'hexed')
         if (round.slots[round.index].claim !== q.answer) answerGame(s, 'hex-breaker', q.answer)
         advanceGame(s, 'hex-breaker')
@@ -86,7 +102,8 @@ describe('boss ward', () => {
     for (let i = 0; i < 40; i++) {
       const r = gamesFrom(s).rounds['guardian-gauntlet']
       if (r.complete) break
-      const q = currentGameQuestion(r)!, slot = r.slots[r.index]
+      const q = currentGameQuestion(r)!,
+        slot = r.slots[r.index]
       const wrong = !slot.repair && misses < 3
       if (wrong) misses++
       answerGame(s, 'guardian-gauntlet', wrong ? q.options.find(o => o !== q.answer)! : q.answer)
@@ -94,7 +111,7 @@ describe('boss ward', () => {
     }
     const r = gamesFrom(s).rounds['guardian-gauntlet']
     expect(r.answers.some(a => a.repair && a.correct)).toBe(true)
-    expect(gauntletWard(r)).toBe(100 - Math.floor(9 * 100 / 12))
+    expect(gauntletWard(r)).toBe(100 - Math.floor((9 * 100) / 12))
     expect(gauntletWard(r)).toBeGreaterThan(0)
   })
 })

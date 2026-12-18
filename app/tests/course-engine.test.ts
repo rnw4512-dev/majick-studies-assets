@@ -39,7 +39,9 @@ describe('shared course engine', () => {
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
     const state = fresh()
     state.progress.d670StudyV1 = {
-      attempts: [{ question: 'd670-v1', chosen: 'Evaluate', correct: true, mode: 'independent', at: '2026-12-15T10:00:00.000Z' }],
+      attempts: [
+        { question: 'd670-v1', chosen: 'Evaluate', correct: true, mode: 'independent', at: '2026-12-15T10:00:00.000Z' },
+      ],
       rubric: { A1: 'Review text selection' },
     }
     const study = d670Study.studyFrom(state.progress)
@@ -64,8 +66,14 @@ describe('shared course engine', () => {
   it('sets damaged study data aside in `unreadable` instead of deleting it', () => {
     const state = fresh()
     state.progress.d670StudyV1 = {
-      section: 9, lesson: 'x', topic: 0,
-      attempts: [{ question: 'd670-v1', chosen: 'Evaluate', correct: true, mode: 'independent' }, 'garbage', { question: 3 }],
+      section: 9,
+      lesson: 'x',
+      topic: 0,
+      attempts: [
+        { question: 'd670-v1', chosen: 'Evaluate', correct: true, mode: 'independent' },
+        'garbage',
+        { question: 3 },
+      ],
       session: { mode: 'independent', ids: ['no-such-question'], index: 0, choices: [] },
     }
     const study = d670Study.studyFrom(state.progress)

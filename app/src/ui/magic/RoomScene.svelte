@@ -1,62 +1,181 @@
 <script lang="ts">
   import { coverRect, type CoverRect } from './cover-geometry'
-  import type {gameGuardian} from '../../core/games/guardian'
-  import type {guardianView} from '../../core/sanctuary'
+  import type { gameGuardian } from '../../core/games/guardian'
+  import type { guardianView } from '../../core/sanctuary'
   import GuardianHabitat from './GuardianHabitat.svelte'
   import FurnitureLayer from './FurnitureLayer.svelte'
-  import type {PlacedFurniture} from '../../core/sanctuary-furniture'
-  import type {RoomReaction} from './room-reactions'
-  import type {Exclusion} from './anchor-layout'
+  import type { PlacedFurniture } from '../../core/sanctuary-furniture'
+  import type { RoomReaction } from './room-reactions'
+  import type { Exclusion } from './anchor-layout'
   import AmbientScene from './AmbientScene.svelte'
   import { sceneFor, sceneUrl, type SceneId } from './scene-config'
   import RoomAvatar from '../avatar/RoomAvatar.svelte'
-  import type {AvatarLook} from '../../core/avatar'
-  let { room, portrait = false, reaction, guardian, guardians = [], toys = {}, furniture = [], onFurnitureMove, scholar = null, cheer = 0 }: { scholar?: AvatarLook|null; cheer?: number; room: SceneId; portrait?: boolean; reaction?:RoomReaction; guardian?:ReturnType<typeof gameGuardian>; guardians?:ReturnType<typeof guardianView>[]; toys?:Record<string,string>; furniture?:PlacedFurniture[]; onFurnitureMove?:(key:string,u:number,v:number)=>void } = $props()
+  import type { AvatarLook } from '../../core/avatar'
+  let {
+    room,
+    portrait = false,
+    reaction,
+    guardian,
+    guardians = [],
+    toys = {},
+    furniture = [],
+    onFurnitureMove,
+    scholar = null,
+    cheer = 0,
+  }: {
+    scholar?: AvatarLook | null
+    cheer?: number
+    room: SceneId
+    portrait?: boolean
+    reaction?: RoomReaction
+    guardian?: ReturnType<typeof gameGuardian>
+    guardians?: ReturnType<typeof guardianView>[]
+    toys?: Record<string, string>
+    furniture?: PlacedFurniture[]
+    onFurnitureMove?: (key: string, u: number, v: number) => void
+  } = $props()
   let scene = $derived(sceneFor(room))
   let image = $state<HTMLImageElement>()
-  let cover = $state<CoverRect|null>(null)
-  let viewport=$state({width:0,height:0})
-  let exclusion=$state<Exclusion|null>(null)
-  let small=$state(false)
+  let cover = $state<CoverRect | null>(null)
+  let viewport = $state({ width: 0, height: 0 })
+  let exclusion = $state<Exclusion | null>(null)
+  let small = $state(false)
   function measure() {
     if (!portrait || !image) return
-    cover = coverRect(image.clientWidth,image.clientHeight,image.naturalWidth,image.naturalHeight,getComputedStyle(image).objectPosition)
-    viewport={width:image.clientWidth,height:image.clientHeight};small=window.innerWidth<=700
-    const rect=image.getBoundingClientRect(),plaque=image.closest('.room-stage')?.querySelector('.scene-plaque')?.getBoundingClientRect()
-    exclusion=plaque?{left:plaque.left-rect.left-8,top:plaque.top-rect.top-8,right:plaque.right-rect.left+8,bottom:plaque.bottom-rect.top+8}:null
+    cover = coverRect(
+      image.clientWidth,
+      image.clientHeight,
+      image.naturalWidth,
+      image.naturalHeight,
+      getComputedStyle(image).objectPosition,
+    )
+    viewport = { width: image.clientWidth, height: image.clientHeight }
+    small = window.innerWidth <= 700
+    const rect = image.getBoundingClientRect(),
+      plaque = image.closest('.room-stage')?.querySelector('.scene-plaque')?.getBoundingClientRect()
+    exclusion = plaque
+      ? {
+          left: plaque.left - rect.left - 8,
+          top: plaque.top - rect.top - 8,
+          right: plaque.right - rect.left + 8,
+          bottom: plaque.bottom - rect.top + 8,
+        }
+      : null
   }
   $effect(() => {
     if (!portrait || !image) return
     const observer = new ResizeObserver(measure)
     observer.observe(image)
-    const plaque=image.closest('.room-stage')?.querySelector('.scene-plaque');if(plaque)observer.observe(plaque)
-    window.addEventListener('resize',measure)
+    const plaque = image.closest('.room-stage')?.querySelector('.scene-plaque')
+    if (plaque) observer.observe(plaque)
+    window.addEventListener('resize', measure)
     measure()
-    return () => {observer.disconnect();window.removeEventListener('resize',measure)}
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
   })
 </script>
-<div class="college-scene" class:scene-portrait={portrait} data-scene={room} aria-hidden="true" style:--scene-focal={scene.focal} style:--scene-mobile-focal={scene.mobileFocal}>
+
+<div
+  class="college-scene"
+  class:scene-portrait={portrait}
+  data-scene={room}
+  aria-hidden="true"
+  style:--scene-focal={scene.focal}
+  style:--scene-mobile-focal={scene.mobileFocal}
+>
   {#key room}<picture>
-    {#if scene.compact}<source media="(max-width: 820px)" srcset={sceneUrl(scene.compact)}/>{/if}
-    <img bind:this={image} onload={measure} src={sceneUrl(scene.file)} alt="" decoding="async" fetchpriority={room === 'home' ? 'high' : 'auto'}/>
-  </picture>{/key}
+      {#if scene.compact}<source media="(max-width: 820px)" srcset={sceneUrl(scene.compact)} />{/if}
+      <img
+        bind:this={image}
+        onload={measure}
+        src={sceneUrl(scene.file)}
+        alt=""
+        decoding="async"
+        fetchpriority={room === 'home' ? 'high' : 'auto'}
+      />
+    </picture>{/key}
   <div class="college-scene-light"></div>
-  {#if portrait}<AmbientScene {room} {cover} {viewport} {exclusion} {small} {reaction} guardian={room==='sanctuary'&&guardians.length?undefined:guardian}/>{/if}
-  {#if portrait&&room==='sanctuary'}<FurnitureLayer pieces={furniture} {cover} onMove={onFurnitureMove}/>{/if}
-  {#if portrait&&scholar}<RoomAvatar look={scholar} {cheer}/>{/if}
-  {#if portrait&&room==='sanctuary'&&guardians.length}<GuardianHabitat {guardians} {toys} {viewport} {exclusion}/>{/if}
+  {#if portrait}<AmbientScene
+      {room}
+      {cover}
+      {viewport}
+      {exclusion}
+      {small}
+      {reaction}
+      guardian={room === 'sanctuary' && guardians.length ? undefined : guardian}
+    />{/if}
+  {#if portrait && room === 'sanctuary'}<FurnitureLayer pieces={furniture} {cover} onMove={onFurnitureMove} />{/if}
+  {#if portrait && scholar}<RoomAvatar look={scholar} {cheer} />{/if}
+  {#if portrait && room === 'sanctuary' && guardians.length}<GuardianHabitat
+      {guardians}
+      {toys}
+      {viewport}
+      {exclusion}
+    />{/if}
 </div>
+
 <style>
-  .college-scene{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:#2d2041}
-  .scene-portrait{position:absolute;z-index:0}
-  .college-scene:not(.scene-portrait) picture{filter:blur(9px);transform:scale(1.035)}
-  picture,img{width:100%;height:100%;display:block}
-  img{object-fit:cover;object-position:var(--scene-focal)}
-  .college-scene-light{position:absolute;inset:0;background:linear-gradient(#2713394d,#2713394d),radial-gradient(ellipse at 50% 44%,transparent 30%,#140b207d 100%)}
+  .college-scene {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+    background: #2d2041;
+  }
+  .scene-portrait {
+    position: absolute;
+    z-index: 0;
+  }
+  .college-scene:not(.scene-portrait) picture {
+    filter: blur(9px);
+    transform: scale(1.035);
+  }
+  picture,
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  img {
+    object-fit: cover;
+    object-position: var(--scene-focal);
+  }
+  .college-scene-light {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(#2713394d, #2713394d), radial-gradient(ellipse at 50% 44%, transparent 30%, #140b207d 100%);
+  }
   /* Bright, crisp foreground stage: no flat haze, only an edge vignette and a soft base for the plaque. */
-  .scene-portrait img{filter:brightness(1.12) contrast(1.18) saturate(1.3)}
-  .scene-portrait .college-scene-light{background:radial-gradient(ellipse at 50% 42%,transparent 55%,#12081e66 100%),linear-gradient(to top,#12081e8c 0%,transparent 32%)}
-  .scene-portrait::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at 18% 22%,#ffcf7a33,transparent 22%),radial-gradient(circle at 80% 30%,#b98cff2e,transparent 26%)}
-  @media(max-width:820px){img{object-position:var(--scene-mobile-focal)}}
-  @media(max-width:700px){.scene-portrait img{object-position:var(--scene-mobile-focal)}}
+  .scene-portrait img {
+    filter: brightness(1.12) contrast(1.18) saturate(1.3);
+  }
+  .scene-portrait .college-scene-light {
+    background:
+      radial-gradient(ellipse at 50% 42%, transparent 55%, #12081e66 100%),
+      linear-gradient(to top, #12081e8c 0%, transparent 32%);
+  }
+  .scene-portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    background:
+      radial-gradient(circle at 18% 22%, #ffcf7a33, transparent 22%),
+      radial-gradient(circle at 80% 30%, #b98cff2e, transparent 26%);
+  }
+  @media (max-width: 820px) {
+    img {
+      object-position: var(--scene-mobile-focal);
+    }
+  }
+  @media (max-width: 700px) {
+    .scene-portrait img {
+      object-position: var(--scene-mobile-focal);
+    }
+  }
 </style>

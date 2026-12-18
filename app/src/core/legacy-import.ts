@@ -2,24 +2,49 @@ import { dedupeGuardianNames, migrateGuardianIdentities, normalizeGuardianIdenti
 import { mapD669Legacy } from './legacy-d669'
 import type { LocalWorkspaceStore } from './local-workspace'
 import { BackupSizeError, exportBackup, restoreBackup } from './workspace-backup'
-import { newWorkspace, validateWorkspace, WorkspaceError, type Json, type JsonObject, type Workspace, type WorkspaceState } from './workspace'
+import {
+  newWorkspace,
+  validateWorkspace,
+  WorkspaceError,
+  type Json,
+  type JsonObject,
+  type Workspace,
+  type WorkspaceState,
+} from './workspace'
 
 const durableKeys = ['primary-workspace-v2', 'previous-workspace', 'primary-workspace']
 const knownGood = 'moonlit_learning_v1__known_good'
 const materialKey = 'majick-study-materials-v1'
 const pin = 'moonlit_learning_v1__before_restore'
-const localKeys = ['moonlit_learning_v1', 'moonlit_learning_v1__recovery_previous',
-  pin, 'moonlit_learning_v1__good_backup', 'moonlit_learning_v1__session_backup', knownGood]
+const localKeys = [
+  'moonlit_learning_v1',
+  'moonlit_learning_v1__recovery_previous',
+  pin,
+  'moonlit_learning_v1__good_backup',
+  'moonlit_learning_v1__session_backup',
+  knownGood,
+]
 const auxiliaryKeys = new Set([
-  'majick-learning-observatory-v1', 'majick-fragment-study-evidence-v1', 'majick-universal-hands-on-v1',
-  'majick-d772-mixed-exam-review-v1', materialKey, 'aetheria-experiences-v1', 'aetheria-adventure-journal-v1'
+  'majick-learning-observatory-v1',
+  'majick-fragment-study-evidence-v1',
+  'majick-universal-hands-on-v1',
+  'majick-d772-mixed-exam-review-v1',
+  materialKey,
+  'aetheria-experiences-v1',
+  'aetheria-adventure-journal-v1',
 ])
 const preservedKeys = new Set([
-  'majick-reward-sanctuary-v3411', 'majick-sanctuary-furniture-v1', 'majick-sanctuary-layout-v2',
-  'majick-sanctuary-object-interactions-v1', 'majick-sanctuary-renderer', 'majick-sitewide-response-mode-v1',
-  'aetheria-learning-path-current-v2', 'aetheria-d772-oa-focus-cs229-v1'
+  'majick-reward-sanctuary-v3411',
+  'majick-sanctuary-furniture-v1',
+  'majick-sanctuary-layout-v2',
+  'majick-sanctuary-object-interactions-v1',
+  'majick-sanctuary-renderer',
+  'majick-sitewide-response-mode-v1',
+  'aetheria-learning-path-current-v2',
+  'aetheria-d772-oa-focus-cs229-v1',
 ])
-const credentials = /^(?:api[_-]?key|access[_-]?token|refresh[_-]?token|app[_-]?token|password|secret[_-]?key|service[_-]?role(?:[_-]?key)?|authorization|aetheria-cloud-session-v1|majick_cloud_ai_.+)$/i
+const credentials =
+  /^(?:api[_-]?key|access[_-]?token|refresh[_-]?token|app[_-]?token|password|secret[_-]?key|service[_-]?role(?:[_-]?key)?|authorization|aetheria-cloud-session-v1|majick_cloud_ai_.+)$/i
 
 type Records = Readonly<Partial<Record<string, string>>>
 export interface LegacyFixture {
@@ -35,9 +60,11 @@ function scrub(value: Json, depth = 0): Json {
   if (depth > 72) throw new WorkspaceError('invalid', 'Legacy record exceeds nesting limit')
   if (Array.isArray(value)) return value.map(entry => scrub(entry, depth + 1))
   if (!isObject(value)) return value
-  return Object.fromEntries(Object.entries(value)
-    .filter(([key]) => !credentials.test(key))
-    .map(([key, entry]) => [key, scrub(entry, depth + 1)]))
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([key]) => !credentials.test(key))
+      .map(([key, entry]) => [key, scrub(entry, depth + 1)]),
+  )
 }
 
 function auxiliary(key: string): boolean {
@@ -62,21 +89,35 @@ function balance(value: Json | undefined): number | undefined {
   return Number.isSafeInteger(number) && number >= 0 ? number : undefined
 }
 
-function mapRewards(legacy: JsonObject, progress: JsonObject, world: JsonObject | null | undefined): WorkspaceState['rewards'] {
+function mapRewards(
+  legacy: JsonObject,
+  progress: JsonObject,
+  world: JsonObject | null | undefined,
+): WorkspaceState['rewards'] {
   const account = isObject(legacy.majickAccount) ? legacy.majickAccount : {}
   const rewardCore = isObject(account.rewardCore) ? account.rewardCore : {}
   const merge = isObject(account.progressMergeV3323) ? account.progressMergeV3323 : {}
   const recovery = isObject(account.balanceRecoveryV3322) ? account.balanceRecoveryV3322 : {}
   const restored = isObject(recovery.restoredTo) ? recovery.restoredTo : {}
   const courses = Object.values(progress).filter(isObject)
-  const xp = [account.xp, account.xpHighWater, account.lifetimeXpHighWater,
-    merge.mergedXp, restored.xp, legacy.xp, legacy.totalXp, world?.xp, world?.totalXp]
-    .reduce<number>((best, value) => Math.max(best, balance(value) ?? 0), 0)
+  const xp = [
+    account.xp,
+    account.xpHighWater,
+    account.lifetimeXpHighWater,
+    merge.mergedXp,
+    restored.xp,
+    legacy.xp,
+    legacy.totalXp,
+    world?.xp,
+    world?.totalXp,
+  ].reduce<number>((best, value) => Math.max(best, balance(value) ?? 0), 0)
   const courseXp = courses.reduce((best, row) => Math.max(best, balance(row.xp) ?? 0), xp)
   const courseCrystals = courses.map(row => balance(row.crystals)).filter(value => value !== undefined)
-  const crystals = balance(account.crystals) ?? (courseCrystals.length
-    ? courseCrystals.reduce((best, value) => Math.max(best, value), 0)
-    : balance(world?.crystals) ?? 0)
+  const crystals =
+    balance(account.crystals) ??
+    (courseCrystals.length
+      ? courseCrystals.reduce((best, value) => Math.max(best, value), 0)
+      : (balance(world?.crystals) ?? 0))
 
   const chests = balance(account.chests) ?? courses.reduce((best, row) => Math.max(best, balance(row.chests) ?? 0), 0)
 
@@ -95,14 +136,19 @@ function mapRewards(legacy: JsonObject, progress: JsonObject, world: JsonObject 
     }
   }
   return {
-    xp: courseXp, crystals, chests, fragments: balance(rewardCore.eggFragments) ?? 0,
-    receipts: Object.fromEntries([...receipts].map(id => [id, true]))
+    xp: courseXp,
+    crystals,
+    chests,
+    fragments: balance(rewardCore.eggFragments) ?? 0,
+    receipts: Object.fromEntries([...receipts].map(id => [id, true])),
   }
 }
 
 function exceedsBackupLimit(workspace: Workspace): boolean {
-  try { exportBackup(workspace, workspace.updatedAt); return false }
-  catch (error) {
+  try {
+    exportBackup(workspace, workspace.updatedAt)
+    return false
+  } catch (error) {
     if (error instanceof BackupSizeError) return true
     throw error
   }
@@ -114,8 +160,13 @@ function withoutImportedMaterials(workspace: Workspace): Workspace | undefined {
   const { [materialKey]: _deferred, ...auxiliary } = extension.auxiliary
   return {
     ...workspace,
-    state: { ...workspace.state, extensions: { ...workspace.state.extensions,
-      legacyImportV1: { ...extension, auxiliary, deferredMaterials: true } } }
+    state: {
+      ...workspace.state,
+      extensions: {
+        ...workspace.state.extensions,
+        legacyImportV1: { ...extension, auxiliary, deferredMaterials: true },
+      },
+    },
   }
 }
 
@@ -149,28 +200,45 @@ function mapCandidate(raw: string, aux: JsonObject, standalone: JsonObject, dest
 function canonical(value: Json): string {
   if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']'
   if (!isObject(value)) return JSON.stringify(value)
-  return '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + canonical(value[key])).join(',') + '}'
+  return (
+    '{' +
+    Object.keys(value)
+      .sort()
+      .map(key => JSON.stringify(key) + ':' + canonical(value[key]))
+      .join(',') +
+    '}'
+  )
 }
 
 function stateKey(workspace: Workspace): string {
   return canonical(workspace.state as unknown as JsonObject)
 }
 
-function parseRecords(records: Readonly<Record<string, unknown>>, allow: (key: string) => boolean, unreadable: string[]): JsonObject {
+function parseRecords(
+  records: Readonly<Record<string, unknown>>,
+  allow: (key: string) => boolean,
+  unreadable: string[],
+): JsonObject {
   const parsed: JsonObject = {}
   for (const [key, value] of Object.entries(records)) {
     if (!allow(key)) continue
     try {
       if (typeof value !== 'string') throw new Error('Invalid record')
-      const choices = key === 'majick-sanctuary-renderer' ? ['pixi', 'phaser']
-        : key === 'majick-sitewide-response-mode-v1' ? ['choice', 'writing', 'both'] : undefined
+      const choices =
+        key === 'majick-sanctuary-renderer'
+          ? ['pixi', 'phaser']
+          : key === 'majick-sitewide-response-mode-v1'
+            ? ['choice', 'writing', 'both']
+            : undefined
       if (choices) {
         if (!choices.includes(value)) throw new Error('Invalid preference')
         parsed[key] = value
         continue
       }
       parsed[key] = scrub(JSON.parse(value))
-    } catch { unreadable.push(key) }
+    } catch {
+      unreadable.push(key)
+    }
   }
   return parsed
 }
@@ -179,7 +247,8 @@ export function mapLegacyBackup(raw: string, browserData: Record<string, unknown
   const unreadable: string[] = []
   const records = parseRecords(browserData, auxiliary, unreadable)
   const standalone = parseRecords(browserData, key => preservedKeys.has(key), unreadable)
-  if (unreadable.length) throw new WorkspaceError('invalid', 'This backup contains unreadable study or progress records.')
+  if (unreadable.length)
+    throw new WorkspaceError('invalid', 'This backup contains unreadable study or progress records.')
   return mapCandidate(raw, records, standalone, newWorkspace(owner, at))
 }
 
@@ -198,7 +267,7 @@ export function summarizeLegacyWorkspace(workspace: Workspace) {
     crystals: state.rewards.crystals,
     chests: state.rewards.chests,
     fragments: state.rewards.fragments,
-    receipts: Object.keys(state.rewards.receipts).length
+    receipts: Object.keys(state.rewards.receipts).length,
   }
 }
 
@@ -217,8 +286,9 @@ export function previewLegacyFixture(fixture: LegacyFixture, destination: Worksp
     options.set(id, workspace)
   }
   function inspect(id: string, read: () => void) {
-    try { read() }
-    catch (error) {
+    try {
+      read()
+    } catch (error) {
       if (error instanceof WorkspaceError && error.code === 'newer-schema') throw error
       unreadable.push(id)
     }
@@ -229,18 +299,31 @@ export function previewLegacyFixture(fixture: LegacyFixture, destination: Worksp
     if (text === undefined) continue
     inspect(key, () => {
       const record = JSON.parse(text)
-      if (key === 'primary-workspace' && isObject(record) && record.format == null &&
-          typeof record.raw === 'string' && typeof record.at === 'number' && Number.isFinite(record.at) &&
-          (record.browserData == null || isObject(record.browserData))) {
+      if (
+        key === 'primary-workspace' &&
+        isObject(record) &&
+        record.format == null &&
+        typeof record.raw === 'string' &&
+        typeof record.at === 'number' &&
+        Number.isFinite(record.at) &&
+        (record.browserData == null || isObject(record.browserData))
+      ) {
         const invalidAux: string[] = []
         const records = parseRecords(record.browserData ?? {}, auxiliary, invalidAux)
         if (invalidAux.length) throw new Error('Invalid quota records')
         overflow = { raw: record.raw, at: record.at, records }
         return
       }
-      if (!isObject(record) || record.format !== 1 || typeof record.revision !== 'number' ||
-        !Number.isSafeInteger(record.revision) || record.revision < 1 ||
-        typeof record.raw !== 'string' || (record.browserData != null && !isObject(record.browserData))) throw new Error('Invalid checkpoint')
+      if (
+        !isObject(record) ||
+        record.format !== 1 ||
+        typeof record.revision !== 'number' ||
+        !Number.isSafeInteger(record.revision) ||
+        record.revision < 1 ||
+        typeof record.raw !== 'string' ||
+        (record.browserData != null && !isObject(record.browserData))
+      )
+        throw new Error('Invalid checkpoint')
       const invalidAux: string[] = []
       const stored = parseRecords(record.browserData ?? {}, auxiliary, invalidAux)
       if (invalidAux.length) throw new Error('Invalid checkpoint records')
@@ -251,7 +334,10 @@ export function previewLegacyFixture(fixture: LegacyFixture, destination: Worksp
     const text = fixture.local[key]
     if (text === undefined) continue
     inspect(key, () => {
-      if (key !== pin) { add(key, text, aux); return }
+      if (key !== pin) {
+        add(key, text, aux)
+        return
+      }
       const paired = fixture.local[pin + '__council']
       const records = paired === undefined ? {} : JSON.parse(paired)
       if (!isObject(records)) throw new Error('Invalid pinned records')
@@ -270,8 +356,8 @@ export function previewLegacyFixture(fixture: LegacyFixture, destination: Worksp
     inspect('primary-workspace', () => add('primary-workspace', raw, { ...aux, ...records }))
     const noModern = !preferred || !durableKeys.includes(preferred)
     const localAt = isObject(meta) ? meta.at : undefined
-    if (noModern && options.has('primary-workspace') &&
-      (typeof localAt !== 'number' || localAt <= at || !preferred)) suggested = 'primary-workspace'
+    if (noModern && options.has('primary-workspace') && (typeof localAt !== 'number' || localAt <= at || !preferred))
+      suggested = 'primary-workspace'
   }
   const archivedKnownGood = fixture.snapshots[knownGood]
   if (archivedKnownGood !== undefined)
@@ -284,7 +370,13 @@ export function previewLegacyFixture(fixture: LegacyFixture, destination: Worksp
     summaries: [...options].map(([id, workspace]) => ({ id, ...summarizeLegacyWorkspace(workspace) })),
     conflict: candidates.length > 1 || (isObject(meta) && meta.legacyDivergence === true),
     unreadable,
-    async apply(store: LocalWorkspaceStore, selected: string, confirmed: boolean, retain: (backup: string) => Promise<void>, deferMaterials = false) {
+    async apply(
+      store: LocalWorkspaceStore,
+      selected: string,
+      confirmed: boolean,
+      retain: (backup: string) => Promise<void>,
+      deferMaterials = false,
+    ) {
       let incoming = options.get(selected)
       if (!confirmed || !incoming) throw new WorkspaceError('invalid', 'Select and confirm a reviewed candidate')
       const current = await store.read()
@@ -292,7 +384,8 @@ export function previewLegacyFixture(fixture: LegacyFixture, destination: Worksp
         throw new WorkspaceError('conflict', 'A matching local workspace is required')
       if (deferMaterials) {
         const progressOnly = exceedsBackupLimit(incoming) ? withoutImportedMaterials(incoming) : undefined
-        if (!progressOnly) throw new WorkspaceError('invalid', 'This copy does not need a separate study materials transfer.')
+        if (!progressOnly)
+          throw new WorkspaceError('invalid', 'This copy does not need a separate study materials transfer.')
         incoming = progressOnly
       }
       // Compare the same identity representation that restoreBackup persists.
@@ -305,14 +398,29 @@ export function previewLegacyFixture(fixture: LegacyFixture, destination: Worksp
       if (current.localRevision !== before.localRevision || stateKey(current) !== stateKey(before))
         throw new WorkspaceError('conflict', 'Destination changed. Review the import again.')
       if (exceedsBackupLimit(current))
-        throw new WorkspaceError('invalid', 'Your current workspace is too large to back up safely. Nothing was changed.')
+        throw new WorkspaceError(
+          'invalid',
+          'Your current workspace is too large to back up safely. Nothing was changed.',
+        )
       if (exceedsBackupLimit(incoming)) {
         const progressOnly = withoutImportedMaterials(incoming)
         if (progressOnly && !exceedsBackupLimit(progressOnly))
-          throw new WorkspaceError('invalid', 'This copy is over 20 MB with study materials. Review and confirm importing progress while leaving those materials in the original app.')
-        throw new WorkspaceError('invalid', 'This progress copy is over 20 MB and cannot be imported safely. Nothing was changed.')
+          throw new WorkspaceError(
+            'invalid',
+            'This copy is over 20 MB with study materials. Review and confirm importing progress while leaving those materials in the original app.',
+          )
+        throw new WorkspaceError(
+          'invalid',
+          'This progress copy is over 20 MB and cannot be imported safely. Nothing was changed.',
+        )
       }
-      return restoreBackup(store, before.owner, exportBackup(incoming, incoming.updatedAt), before.localRevision, retain)
-    }
+      return restoreBackup(
+        store,
+        before.owner,
+        exportBackup(incoming, incoming.updatedAt),
+        before.localRevision,
+        retain,
+      )
+    },
   }
 }

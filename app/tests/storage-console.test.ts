@@ -3,15 +3,31 @@ import { runConsoleCheck } from '../src/core/storage-console-entry'
 import { browserSources, inspectStorage, formatReport } from '../src/core/storage-inventory'
 
 function setup(origin = 'https://rnw4512-dev.github.io', consent = true) {
-  const storage = { length: 2, key: (i: number) => ['legacy', 'odd\n"key'][i] ?? null,
-    getItem: vi.fn(() => { throw Error('Value read forbidden') }),
-    setItem: vi.fn(), removeItem: vi.fn(), clear: vi.fn() }
+  const storage = {
+    length: 2,
+    key: (i: number) => ['legacy', 'odd\n"key'][i] ?? null,
+    getItem: vi.fn(() => {
+      throw Error('Value read forbidden')
+    }),
+    setItem: vi.fn(),
+    removeItem: vi.fn(),
+    clear: vi.fn(),
+  }
   const factory = { databases: vi.fn(async () => []), open: vi.fn() }
   const confirm = vi.fn(() => consent)
-  vi.stubGlobal('window', { location: { origin }, localStorage: storage, sessionStorage: storage, indexedDB: factory, confirm })
+  vi.stubGlobal('window', {
+    location: { origin },
+    localStorage: storage,
+    sessionStorage: storage,
+    indexedDB: factory,
+    confirm,
+  })
   return { storage, factory, confirm }
 }
-afterEach(() => {vi.unstubAllGlobals(); vi.restoreAllMocks()})
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
 describe('console adapter uses the canonical inventory', () => {
   it('produces the identical report and never calls value APIs', async () => {
     const { storage, factory } = setup()

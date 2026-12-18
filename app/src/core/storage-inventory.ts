@@ -1,5 +1,11 @@
 // Metadata only. Never call getItem, get, getAll, openCursor or any mutation.
-export type Entry = { area: 'localStorage' | 'sessionStorage' | 'IndexedDB'; name: string; database?: string; store?: string; bytes: null }
+export type Entry = {
+  area: 'localStorage' | 'sessionStorage' | 'IndexedDB'
+  name: string
+  database?: string
+  store?: string
+  bytes: null
+}
 export type Report = { origin: string; entries: Entry[]; notes: string[] }
 export type KeyStorage = Pick<Storage, 'length' | 'key'>
 export type DatabaseInfo = { name?: string; version?: number }
@@ -32,10 +38,17 @@ function stores(factory: DatabaseAccess, name: string): Promise<string[]> {
     // an initial upgrade. Abort that transaction before any creation commits.
     const request = factory.open(name)
     let cancelled = false
-    const fail = () => { cancelled = true; reject(new Error('Database metadata unavailable')) }
+    const fail = () => {
+      cancelled = true
+      reject(new Error('Database metadata unavailable'))
+    }
     request.onupgradeneeded = () => {
       cancelled = true
-      try { request.transaction?.abort() } finally { fail() }
+      try {
+        request.transaction?.abort()
+      } finally {
+        fail()
+      }
     }
     request.onerror = fail
     request.onblocked = fail
@@ -43,18 +56,29 @@ function stores(factory: DatabaseAccess, name: string): Promise<string[]> {
       const db = request.result
       try {
         if (!cancelled) resolve(Array.from(db.objectStoreNames))
-      } catch { fail() } finally { db.close() }
+      } catch {
+        fail()
+      } finally {
+        db.close()
+      }
     }
   })
 }
 
 export async function inspectStorage(sources: Sources): Promise<Report> {
-  const report: Report = { origin: sources.origin, entries: [], notes: [
-    'Names only. Exact byte sizes are unavailable without reading stored values.',
-    'Storage is origin-wide; names may belong to other applications on this host.',
-    'Session storage covers only this tab (not other tabs). Review names before sharing.'
-  ] }
-  for (const [area, access] of [['localStorage', sources.local], ['sessionStorage', sources.session]] as const) {
+  const report: Report = {
+    origin: sources.origin,
+    entries: [],
+    notes: [
+      'Names only. Exact byte sizes are unavailable without reading stored values.',
+      'Storage is origin-wide; names may belong to other applications on this host.',
+      'Session storage covers only this tab (not other tabs). Review names before sharing.',
+    ],
+  }
+  for (const [area, access] of [
+    ['localStorage', sources.local],
+    ['sessionStorage', sources.session],
+  ] as const) {
     try {
       const storage = access()
       const names = new Set<string>()
@@ -63,7 +87,9 @@ export async function inspectStorage(sources: Sources): Promise<Report> {
         if (key !== null) names.add(key)
       }
       for (const name of [...names].sort()) report.entries.push({ area, name, bytes: null })
-    } catch { report.notes.push(area + ': unavailable; not equivalent to empty.') }
+    } catch {
+      report.notes.push(area + ': unavailable; not equivalent to empty.')
+    }
   }
   try {
     const factory = sources.idb()
@@ -72,7 +98,9 @@ export async function inspectStorage(sources: Sources): Promise<Report> {
       return report
     }
     const listed = await factory.databases()
-    const names = [...new Set(listed.flatMap(db => typeof db.name === 'string' && db.name.length ? [db.name] : []))].sort()
+    const names = [
+      ...new Set(listed.flatMap(db => (typeof db.name === 'string' && db.name.length ? [db.name] : []))),
+    ].sort()
     for (const name of names) {
       report.entries.push({ area: 'IndexedDB', name, database: name, bytes: null })
       try {
@@ -84,9 +112,13 @@ export async function inspectStorage(sources: Sources): Promise<Report> {
         for (const store of (await stores(factory, name)).sort()) {
           report.entries.push({ area: 'IndexedDB', name: store, database: name, store, bytes: null })
         }
-      } catch { report.notes.push('IndexedDB stores unavailable for ' + JSON.stringify(name)) }
+      } catch {
+        report.notes.push('IndexedDB stores unavailable for ' + JSON.stringify(name))
+      }
     }
-  } catch { report.notes.push('IndexedDB: enumeration unavailable; not equivalent to empty.') }
+  } catch {
+    report.notes.push('IndexedDB: enumeration unavailable; not equivalent to empty.')
+  }
   return report
 }
 
@@ -104,8 +136,8 @@ export function browserSources(): Sources {
       const factory = window.indexedDB
       return {
         databases: typeof factory.databases === 'function' ? () => factory.databases() : undefined,
-        open: name => factory.open(name) as unknown as MetadataRequest
+        open: name => factory.open(name) as unknown as MetadataRequest,
       }
-    }
+    },
   }
 }
