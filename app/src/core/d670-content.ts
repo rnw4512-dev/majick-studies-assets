@@ -746,15 +746,19 @@ export const d670Topics = [
     title: 'Lesson 1: Inclusive Literacy Strategies — Summary and Review',
     notes: [
       'Source: supplied WGU D670 Section 2 Lesson 1 summary. Differentiate core literacy instruction to support all learners while maintaining rigorous learning goals.',
-      'Differentiate content (what students access), process (how they engage), product (how they show understanding), and learning environment (conditions and supports for participation). Use flexible, evidence-based grouping and meaningful choice.',
+      'WGU identifies four ways to differentiate: content (what students access), process (how they engage), product (how they show understanding), and affect (emotions, confidence, engagement and belonging). Adapt classroom conditions to support affect and participation; use flexible grouping and meaningful choice.',
       'Orton–Gillingham emphasizes explicit, structured, sequential and multisensory literacy instruction. Connect reading and writing by modeling word reading and spelling, then applying meaning in oral and written responses.',
       'Support English learners (EL) and emergent bilinguals (EB) with visuals, explicitly taught vocabulary, language scaffolds, oral rehearsal, collaborative learning, and opportunities to draw on home-language knowledge. An emergent bilingual framing values developing more than one language.',
       'Maintain rigorous comprehension goals and provide access supports that match demonstrated needs; distinguish language development from a disability rather than assuming multilingualism is a deficit.',
       'Use assessment, observation and student work to adjust differentiated instruction. When a student needs additional support, match it to the specific skill and monitor the response.',
     ],
     terms: {
+      affect:
+        'Students’ emotional engagement, confidence, sense of belonging and motivation; support through a responsive classroom environment and meaningful choice.',
+      'learning menu':
+        'A menu of purposeful activity or response choices aligned to a common learning goal, encouraging student ownership and access.',
       'differentiated instruction':
-        'Adjusting content, process, product and/or learning environment based on student readiness, needs, and interests while maintaining clear learning goals.',
+        'Adjusting content, process, product and/or affect based on student readiness, needs, and interests while maintaining clear learning goals.',
       'English learner (EL)': 'A student developing proficiency in English.',
       'emergent bilingual (EB)':
         'An asset-oriented term highlighting learners developing English and their bilingual or multilingual language resources.',
@@ -850,6 +854,56 @@ export const d670Topics = [
         answer: 'Use visuals, explicit vocabulary, oral rehearsal and a sentence frame before writing with evidence.',
         why: 'Visual and language scaffolds support access to complex meaning while recognizing existing language knowledge. Keep the comprehension goal and gradually reduce supports.',
         source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1 summary',
+      },
+      {
+        id: 'd670-inclusive-wgu-quiz-content',
+        prompt: 'WGU Lesson 1 Quiz: Which example demonstrates differentiation by content?',
+        options: [
+          'All students read the same version of Cinderella.',
+          'Students receive texts at different reading levels.',
+          'All students write essays on the same topic.',
+          'Students take a standardized test.',
+        ],
+        answer: 'Students receive texts at different reading levels.',
+        why: "Differentiating content means adjusting access to learning materials to meet students' needs or readiness while working toward the learning objective.",
+        source: 'WGU D670 Section 2 Lesson 1 Quiz — supplied question, adapted to single-answer practice',
+      },
+      {
+        id: 'd670-inclusive-wgu-quiz-affect',
+        prompt:
+          'WGU Lesson 1 Quiz (adapted fill-in): Teachers can differentiate by ________, process, product, and affect to support learners in different ways.',
+        options: ['Pacing', 'Grouping', 'Fluency', 'Content'],
+        answer: 'Content',
+        why: 'The WGU course names content, process, product, and affect. Content differentiation provides appropriate materials or learning experiences based on student needs, readiness, or interests.',
+        source: 'WGU D670 Section 2 Lesson 1 Quiz — supplied question, adapted to single-answer practice',
+      },
+      {
+        id: 'd670-inclusive-wgu-quiz-og',
+        prompt: 'WGU Lesson 1 Quiz: How can Orton–Gillingham support differentiated instruction?',
+        options: [
+          'By providing structured, multisensory and individualized instruction.',
+          'By focusing only on students without learning difficulties.',
+          'By using random, unplanned teaching methods.',
+          'By providing the same approach regardless of individual needs.',
+        ],
+        answer: 'By providing structured, multisensory and individualized instruction.',
+        why: "Explicit, structured and systematic instruction permits adjustments based on each learner's skills and needs; progress monitoring guides those adjustments.",
+        source: 'WGU D670 Section 2 Lesson 1 Quiz — supplied question, adapted to single-answer practice',
+      },
+      {
+        id: 'd670-inclusive-wgu-quiz-menu',
+        prompt:
+          'WGU Lesson 1 Quiz (select-all adapted to one paired choice): Which TWO benefits best describe a learning menu for differentiation?',
+        options: [
+          'Limits the variety of activities; promotes uniform responses.',
+          'Encourages ownership; requires every learner to use the same response format.',
+          'Encourages student ownership; supports diverse abilities, preferences and ways of demonstrating learning.',
+          'Reduces student choice; limits learning to one modality.',
+        ],
+        answer:
+          'Encourages student ownership; supports diverse abilities, preferences and ways of demonstrating learning.',
+        why: 'The supplied quiz identifies student ownership and support for diverse abilities and ways of learning. Offer purposeful choices aligned to the same learning goal rather than assigning students fixed learning styles.',
+        source: 'WGU D670 Section 2 Lesson 1 Quiz — supplied question, adapted to single-answer practice',
       },
     ],
   },

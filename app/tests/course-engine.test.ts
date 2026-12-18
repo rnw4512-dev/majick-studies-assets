@@ -71,9 +71,9 @@ describe('shared course engine', () => {
     const review = d670Content.topicPractice(1, 'independent', topics[2], 0).questions
     expect(dys).toHaveLength(12)
     expect(dys.filter(q => q.source?.startsWith('WGU'))).toHaveLength(2)
-    expect(review).toHaveLength(6)
-    expect(review.filter(q => q.source?.startsWith('WGU'))).toHaveLength(2)
-    expect(d670Content.sectionPractice(1, 'independent')).toHaveLength(30)
+    expect(review).toHaveLength(10)
+    expect(review.filter(q => q.source?.startsWith('WGU'))).toHaveLength(6)
+    expect(d670Content.sectionPractice(1, 'independent')).toHaveLength(34)
   })
 
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {

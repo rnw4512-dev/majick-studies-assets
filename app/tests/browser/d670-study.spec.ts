@@ -64,7 +64,7 @@ for (const width of [390, 1366])
     await expect(
       page.getByRole('heading', { name: 'Lesson 1: Inclusive Literacy Strategies — Summary and Review' }),
     ).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Guided topic questions (6)' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Guided topic questions (10)' })).toBeVisible()
 
     // The Trial Chamber follows the same course choice; D669 is still one choice away.
     await page.goto('/#/trials')

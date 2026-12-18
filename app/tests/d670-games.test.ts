@@ -23,7 +23,7 @@ describe('D670 game pack', () => {
     expect(p.diagnosis.map(d => d.id)).toEqual(ids)
     expect(p.diagnosis.every(d => d.options.includes(d.answer))).toBe(true)
     const inclusive = p.diagnosis.filter(d => d.topic?.startsWith('d670-2-1-'))
-    expect(inclusive).toHaveLength(30)
+    expect(inclusive).toHaveLength(34)
     expect(inclusive.every(d => d.competency === '2068.3.2')).toBe(true)
   })
   it('gives every council case evidence, an answer among its options and a reason for every option', () => {
