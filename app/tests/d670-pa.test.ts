@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {paWords,wordKeys,paSteps,paAnswer,paNext,paSave,paRead,paSummary,newPASession,paStudents} from '../src/core/d670-pa'
+import {paWords,wordKeys,paSteps,paOptionOrder,paAnswer,paNext,paSave,paRead,paSummary,newPASession,paStudents} from '../src/core/d670-pa'
 import {newWorkspace,validateWorkspace} from '../src/core/workspace'
 describe('D670 simulated vocabulary rehearsal',()=>{
  it('covers all approved words, word map elements, and five individual learners',()=>{
@@ -8,7 +8,15 @@ describe('D670 simulated vocabulary rehearsal',()=>{
    const steps=paSteps(key);expect(steps.length).toBe(11)
    expect(new Set(steps.map(s=>s.student))).toEqual(new Set(paStudents))
    expect(paWords[key].sounds.split(' ').length).toBe(paWords[key].count)
-   for(const s of steps)expect(s.options[s.answer]).toBeTruthy()
+   for(const [i,s] of steps.entries()){
+    expect(s.options).toHaveLength(3)
+    expect(s.choiceFeedback).toHaveLength(3)
+    expect(s.options.every(option=>option.startsWith('“')&&option.endsWith('”'))).toBe(true)
+    expect(s.options[s.answer]).toBeTruthy()
+    expect(s.repair.startsWith('“')).toBe(true)
+    expect([...paOptionOrder(key,i)].sort()).toEqual([0,1,2])
+   }
+   expect(new Set(steps.map((s,i)=>paOptionOrder(key,i).indexOf(s.answer))).size).toBe(3)
   }
  })
  it('requires correction before advancing, tracks first attempts separately and preserves existing workspace',()=>{
