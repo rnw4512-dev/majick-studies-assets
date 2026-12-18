@@ -228,7 +228,7 @@
       {/if}
       <SchoolAudio room={current} {rewardCue}/>
       {#if migrationNotice}<aside class="notice" role="status">{migrationNotice}</aside>{/if}
-      <aside class="notice"><strong>Your existing learning is protected.</strong> D669 study saves to the new workspace on this device. Legacy progress remains in the original application. <a href="#/archive">Export your progress after studying</a>. <a href="#/storage-check">Storage safety check</a>. <a href="#/backup-preview">Backup practice</a>. <a href="#/import-preview">Legacy import practice</a>. <a href="https://rnw4512-dev.github.io/majick-studies-assets/current-site/">Open the existing application</a>. <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>. <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.</aside>
+      <aside class="notice"><strong>Your existing learning is protected.</strong> Your study saves to the new workspace on this device. Legacy progress remains in the original application. <a href="#/archive">Export your progress after studying</a>. <a href="#/storage-check">Storage safety check</a>. <a href="#/backup-preview">Backup practice</a>. <a href="#/import-preview">Legacy import practice</a>. <a href="https://rnw4512-dev.github.io/majick-studies-assets/current-site/">Open the existing application</a>. <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>. <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.</aside>
     </main>
   </div>
 </div>

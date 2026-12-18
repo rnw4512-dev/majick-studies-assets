@@ -1,4 +1,6 @@
 // Original rehearsal based on the supplied D670/D675 scenario materials; not official scoring.
+import { d670 } from './course-catalog'
+import { newSession, readRecord, saveSession, answerStep, nextStep, sessionSummary, type Rehearsal, type RehearsalSession } from './pa-rehearsal'
 import type { JsonObject, WorkspaceState } from './workspace'
 export const paWords = {
  construct: {sounds:'/k/ /ə/ /n/ /s/ /t/ /r/ /ʌ/ /k/ /t/', count:9, syllables:'con · struct', morphemes:'con- (together) + struct (build)', definition:'to build or put parts together to make something', sentence:'The students construct a model bridge from craft sticks.', synonym:'build, assemble', antonym:'dismantle, demolish', drawing:'A student joining sticks into a bridge.', transfer:'How could you construct an argument using evidence?', wrong:'It means to tear something down.'},
@@ -33,7 +35,7 @@ export const comprehensionStrategies = [
  ['Summarizing','Have students explain the word and its use in their own words.']
 ] as const
 export const paMapFields = ['Definition','Synonym','Antonym','Illustration'] as const
-export type PAStep = { title:string; student:string; prompt:string; model:string; options:string[]; choiceFeedback:string[]; answer:number; rationale:string; repair:string }
+export type PAStep = import('./pa-rehearsal').RehearsalStep
 export function paSteps(word:PAWord):PAStep[]{
  const w=paWords[word]
  const name=(i:number)=>paStudents[i]!
@@ -100,35 +102,37 @@ export function paOptionOrder(word:PAWord,step:number):number[]{
  const orders=[[2,0,1],[0,2,1],[1,0,2],[2,1,0],[0,1,2],[1,2,0]]
  return orders[(step*5+Math.floor(step/3)+wordKeys.indexOf(word)*3)%orders.length]!
 }
-export type PAAttempt = {word:PAWord;step:number;choice:number;correct:boolean;mode:'guided'|'rehearsal';at:string}
-export type PASession = {word:PAWord;mode:'guided'|'rehearsal';step:number;attempts:PAAttempt[];map:string[];evidence:string[];checklist:boolean[];notes:string;complete:boolean;updatedAt:string}
-export type PARecord = {current:PASession|null;history:PASession[]}
-export const paKey='d670PAPracticeV1'
-export function newPASession(word:PAWord,mode:PASession['mode']):PASession{
- return {word,mode,step:0,attempts:[],map:paMapFields.map(()=>''),evidence:paStudents.map(()=>''),checklist:paChecklist.map(()=>false),notes:'',complete:false,updatedAt:new Date().toISOString()}
+export const d670Rehearsal: Rehearsal = {
+  course: 'D670',
+  key: 'd670PAPracticeV1',
+  title: 'Vocabulary Intervention Rehearsal',
+  intro: 'Practice the sixth-grade small-group simulation before your PA. Choose a spoken teacher response, read it aloud, and practice responding to the students.',
+  scenario: 'Early in the school year, teach one approved Tier 2 word to five sixth-grade learners. Establish rapport, explicitly teach sounds, syllables, morphemes and the word in a sentence, then guide a word map and use individual responses to address gaps.',
+  learnerNote: 'They can raise hands, nod, read, write and draw on tablets. They can see visual supports held near your camera, but you cannot see their tablet work: ask them to read it aloud or describe it.',
+  students: paStudents.map((name, i) => ({ name, age: i === 0 || i === 2 ? 'Age 12' : 'Age 11' })),
+  words: paWords,
+  steps: word => paSteps(word as PAWord),
+  optionOrder: (word, step) => paOptionOrder(word as PAWord, step),
+  checklist: paChecklist,
+  mapFields: paMapFields,
+  strategies: comprehensionStrategies,
+  materials: [
+    'One approved word; visual word card and model sentence.',
+    'Blank four-part word map, paper or whiteboard, marker and optional counters.',
+    'Individual observation tracker; a fresh sentence prompt and a closing check.',
+    'During the official simulation, remember the platform’s pause option if needed. The practice here is original rehearsal, not the live Mursion experience.',
+    'Part A: text-driven grades 4–6 reading comprehension lesson plan; Part B: vocabulary intervention simulation; Part C: reflection. Use your WGU task for exact rubric requirements.',
+  ],
+  rubric: { parts: d670.assessment.parts, shared: d670.assessment.sharedCriteria },
 }
-export function paRead(progress:JsonObject):PARecord{
- return (progress[paKey] as unknown as PARecord|undefined)??{current:null,history:[]}
-}
-export function paSave(state:WorkspaceState,session:PASession){
- const prior=paRead(state.progress)
- const completed=session.complete && !prior.current?.complete
- const history=completed?[...prior.history,session].slice(-50):session.complete&&prior.current?.complete&&prior.history.length?[...prior.history.slice(0,-1),session]:prior.history
- state.progress[paKey]={current:session,history} as unknown as JsonObject
-}
-export function paAnswer(s:PASession,choice:number):PASession{
- const step=paSteps(s.word)[s.step]
- if(s.complete||!step||!Number.isInteger(choice)||choice<0||choice>=step.options.length)throw Error('Invalid rehearsal choice')
- return {...s,attempts:[...s.attempts,{word:s.word,step:s.step,choice,correct:choice===step.answer,mode:s.mode,at:new Date().toISOString()}]}
-}
-export function paNext(s:PASession):PASession{
- const attempt=s.attempts.at(-1)
- if(s.complete||!attempt||attempt.step!==s.step||!attempt.correct)throw Error('Practice the correction first')
- const last=s.step===paSteps(s.word).length-1
- return {...s,step:last?s.step:s.step+1,complete:last}
-}
-export function paSummary(s:PASession){
- const first=new Map<number,PAAttempt>()
- for(const a of s.attempts)if(!first.has(a.step))first.set(a.step,a)
- return {firstCorrect:[...first.values()].filter(a=>a.correct).length,attempted:first.size,total:paSteps(s.word).length,corrected:new Set(s.attempts.filter(a=>a.correct).map(a=>a.step)).size,checked:s.checklist.filter(Boolean).length}
-}
+
+// Earlier names, kept for existing callers and tests.
+export type PASession = RehearsalSession
+export type PARecord = ReturnType<typeof paRead>
+export const paKey = d670Rehearsal.key
+export const newPASession = (word: PAWord, mode: PASession['mode']) => newSession(d670Rehearsal, word, mode)
+export const paRead = (progress: JsonObject) => readRecord(d670Rehearsal, progress)
+export const paSave = (state: WorkspaceState, session: PASession) => saveSession(d670Rehearsal, state, session)
+export const paAnswer = (s: PASession, choice: number) => answerStep(d670Rehearsal, s, choice)
+export const paNext = (s: PASession) => nextStep(d670Rehearsal, s)
+export const paSummary = (s: PASession) => sessionSummary(d670Rehearsal, s)

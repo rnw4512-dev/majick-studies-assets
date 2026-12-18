@@ -1,9 +1,9 @@
-import {questions,sections,assessmentEligible,belongsToLesson,belongsToTopic} from './d669-content'
-import type {Study} from './d669-study'
+import {d669Content} from './d669-content'
+import {assessmentEligible,belongsToLesson,belongsToTopic,type CourseContent} from './course/content'
+import type {Study} from './course/study'
 import {readVault,ingredientById} from './alchemy'
 import {guardianView} from './sanctuary'
 import type {WorkspaceState,JsonObject} from './workspace'
-const bank=new Map(questions.map(q=>[q.id,q]))
 type Session=NonNullable<Study['session']>
 export type ReportHistoryRow={kind:string;total:number;correct:number;sections:number[];at:string}
 export type SessionReportData={rewards:RewardTotals;recordedAnswers:number;previous:ReportHistoryRow|null;finishedAt?:string}
@@ -25,7 +25,9 @@ export function addRewards(a:RewardTotals,b:RewardTotals):RewardTotals{
 export function emptyRewards():RewardTotals{return {xp:0,crystals:0,fragments:0,chests:0,ingredients:{},guardians:{}}}
 export const ingredientName=(id:string)=>ingredientById.get(id)?.name??id
 export function sessionKind(s:Session){return s.review?'final-moon':s.exam?'exam':s.mode}
-export function summarizeSession(s:Session){
+// Reports read the course the session belongs to; D669 is the default for existing callers.
+export function summarizeSession(s:Session,content:CourseContent=d669Content){
+ const {byId:bank,sections}=content
  if(!s.ids.length||s.index!==s.ids.length||s.choices.length!==s.ids.length)return null
  const items=s.ids.flatMap((id,i)=>{const q=bank.get(id),chosen=s.choices[i];return q&&q.options.includes(chosen)&&assessmentEligible(q)?[{question:q,chosen,correct:chosen===q.answer}]:[]})
  const rows=sections.map((section,index)=>{const group=items.filter(x=>x.question.section==='Section '+(index+1));return {index,title:section.title,total:group.length,correct:group.filter(x=>x.correct).length}})
@@ -41,19 +43,19 @@ export function summarizeSession(s:Session){
  })
  return {total:items.length,correct:items.filter(x=>x.correct).length,excluded:s.ids.length-items.length,rows,misses,kind:sessionKind(s)}
 }
-export function comparableHistory(study:Study,s:Session):ReportHistoryRow|null{
- const current=summarizeSession(s)
+export function comparableHistory(study:Study,s:Session,content:CourseContent=d669Content):ReportHistoryRow|null{
+ const current=summarizeSession(s,content)
  if(!current)return null
  const coverage=current.rows.filter(r=>r.total>0).map(r=>r.index)
  const history=study.reportHistory??[]
  return [...history].reverse().find(r=>r.kind===current.kind&&r.total===current.total&&Array.isArray(r.sections)&&r.sections.join(',')===coverage.join(',')&&Number.isFinite(r.correct)&&r.correct>=0&&r.correct<=r.total)??null
 }
-export function completeReport(study:Study,now=Date.now()){
+export function completeReport(study:Study,now=Date.now(),content:CourseContent=d669Content){
  const s=study.session
  if(!s||s.report?.finishedAt)return
- const report=summarizeSession(s)
+ const report=summarizeSession(s,content)
  if(!report||!report.total)return
- const previous=comparableHistory(study,s)
+ const previous=comparableHistory(study,s,content)
  // Historical sessions without captured rewards must not be assigned invented totals.
  if(s.report){s.report.previous=previous;s.report.finishedAt=new Date(now).toISOString()}else{s.report={rewards:emptyRewards(),recordedAnswers:0,previous,finishedAt:new Date(now).toISOString()}}
  const row:ReportHistoryRow={kind:report.kind,total:report.total,correct:report.correct,sections:report.rows.filter(r=>r.total>0).map(r=>r.index),at:new Date(now).toISOString()}
@@ -61,10 +63,10 @@ export function completeReport(study:Study,now=Date.now()){
  study.reportHistory=[...(study.reportHistory??[]),row].slice(-100)
 }
 
-export function scheduleReportMisses(state:WorkspaceState,study:Study,now=Date.now()){
+export function scheduleReportMisses(state:WorkspaceState,study:Study,now=Date.now(),content:CourseContent=d669Content){
  const session=study.session
  if(!session||session.mode==='guided')return
- const report=summarizeSession(session)
+ const report=summarizeSession(session,content)
  if(!report?.misses.length)return
  const raw=state.progress.memoryVaultV1
  const root=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{}

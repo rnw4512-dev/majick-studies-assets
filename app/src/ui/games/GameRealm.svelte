@@ -1,4 +1,6 @@
 <script lang="ts">
+ import CoursePicker from '../rooms/CoursePicker.svelte'
+ import {courseChoice} from '../rooms/course-choice.svelte'
  import {emitRoomReaction} from '../magic/room-reactions'
  import {tick} from 'svelte'
  import {icon,rewardIcons,backdrop} from './game-art'
@@ -16,10 +18,11 @@
  import {builtInCourses} from '../../core/games/builtin-courses'
  import MatchingWorkshop from './MatchingWorkshop.svelte'
  import TileWorkshop from './TileWorkshop.svelte'
- import OracleLens from '../d669/OracleLens.svelte'
+ import OracleLens from '../study/OracleLens.svelte'
  let {workspace,store,onWorkspace,onCorrect}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
- let courseId=$state('D669')
- let course=$derived(builtInCourses.get(courseId)!)
+ // The course comes from the shared course choice (the same picker as the Study Hall and Trial Chamber).
+ let courseId=$derived(courseChoice.id)
+ let course=$derived(builtInCourses.get(courseId)??builtInCourses.get('D669')!)
  let mastery=$derived(workshopMastery(course,workspace.state.progress))
  let recommendation=$derived(nextWorkshop(course,workspace.state.progress))
  let workshop=$state<'forge'|'pattern'|'pillars'|'rope'|'diagnosis'|'council'|null>(null)
@@ -75,7 +78,7 @@
   {#key serial}{#if selected==='memory-constellation'&&games.rounds[selected]?.board}<ConstellationBoard {workspace} {store} {onWorkspace} {onCorrect} onReplay={()=>open(info.id,true)} onFinish={()=>selected=undefined}/>{:else}<GameCard {workspace} {store} game={selected} title={info.title} scenes={info.scenes} {onWorkspace} {onCorrect} onFinish={()=>selected=undefined} onReplay={()=>open(info.id,true)}/>{/if}{/key}
   <div class="session-actions"><button class="portal" onclick={()=>selected=undefined}>Save and return to Game Realm</button>{#if games.rounds[selected]&&!games.rounds[selected].complete}<button class="end-session" disabled={busy} onclick={endGame}>End game</button>{/if}</div>
  {:else}
-  <header class="realm-intro"><h2>Choose your trial</h2><label>Interactive activity course <select bind:value={courseId}>{#each [...builtInCourses.values()] as pack}<option value={pack.id}>{pack.id} · {pack.title}</option>{/each}</select></label><p>Guardian-powered practice · {Object.keys(games.mending).length} items awaiting mending</p></header>
+  <header class="realm-intro"><h2>Choose your trial</h2><CoursePicker/><p>Guardian-powered practice · {Object.keys(games.mending).length} items awaiting mending</p></header>
   {#if recommendation}<article class="art-panel"><h3>Recommended guided quest</h3><p>{recommendation.title} · {recommendation.missed?recommendation.missed+' activities to repair':recommendation.unseen+' unseen activities'}</p><button class="portal" onclick={()=>workshop=recommendation!.id}>Start recommended game</button></article>{/if}
   <section class="featured-workshops" aria-label="New interactive learning games">
    <h2>Interactive learning quests</h2><p>Build, weave, investigate and cast your way through {course.id}. These are hands-on guided activities, not another multiple-choice test.</p>
