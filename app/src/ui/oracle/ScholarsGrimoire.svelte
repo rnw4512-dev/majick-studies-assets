@@ -1,29 +1,34 @@
 <script lang="ts">
+  import type { Course } from '../../core/courses'
   import { untrack, onMount, tick } from 'svelte'
-  import { memoryVault, reviewMemoryCard, MEMORY_INTERVALS } from '../../core/memory-vault'
-  import type { D669Question } from '../../core/d669-content'
+  import type { CourseQuestion } from '../../core/course/content'
   import { searchGlossary, searchComparisons } from '../../core/grimoire-study-tools'
   import type { Workspace } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
-  import { studyFrom, examInProgress } from '../../core/d669-study'
-  import { grimoireEntries, adaptivePool } from '../../core/adaptive-learning'
   import { readGrimoire, saveGrimoire } from '../../core/scholars-grimoire'
   let {
+    course,
     workspace,
     store,
     onWorkspace,
-  }: { workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } = $props()
+  }: { course: Course; workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } =
+    $props()
+  // The Grimoire for the chosen course: S its study engine, T its review tools, V its Memory Vault.
+  let S = $derived(course.study)
+  let T = $derived(course.tools)
+  let V = $derived(course.tools.memoryVault)
+  let sectionNumbers = $derived(course.content.sections.map((_, i) => i + 1))
   let draft = $state(untrack(() => readGrimoire(workspace.state))),
     busy = $state(false),
     notice = $state(''),
     issue = $state('')
   let filter = $state<'unresolved' | 'all' | 'pinned'>('unresolved'),
     revealed = $state<string[]>([])
-  let locked = $derived(examInProgress(studyFrom(workspace.state.progress)))
-  let entries = $derived(grimoireEntries(studyFrom(workspace.state.progress), Date.now()))
+  let locked = $derived(S.examInProgress(S.studyFrom(workspace.state.progress)))
+  let entries = $derived(T.adaptive.grimoireEntries(S.studyFrom(workspace.state.progress), Date.now()))
   let cards = $derived(
     filter === 'pinned'
-      ? adaptivePool.filter(q => draft.pins.includes(q.id))
+      ? T.adaptive.adaptivePool.filter(q => draft.pins.includes(q.id))
       : entries.filter(e => filter === 'all' || !e.evidence.correct).map(e => e.question),
   )
   let tab = $state<'mistakes' | 'glossary' | 'comparisons' | 'print' | 'memory'>('mistakes'),
@@ -31,28 +36,28 @@
     section = $state('all'),
     termIndex = $state(0),
     termOpen = $state(false)
-  let terms = $derived(searchGlossary(search)),
-    pairings = $derived(searchComparisons(search, section))
+  let terms = $derived(searchGlossary(search, course.content.glossary)),
+    pairings = $derived(searchComparisons(search, section, course.comparisons ?? []))
   let term = $derived(terms[termIndex])
   let printScope = $state('unresolved'),
     includeNotes = $state(true)
   let printCards = $derived(
     (printScope === 'pinned'
-      ? adaptivePool.filter(q => draft.pins.includes(q.id))
+      ? T.adaptive.adaptivePool.filter(q => draft.pins.includes(q.id))
       : entries.filter(e => printScope === 'all' || !e.evidence.correct).map(e => e.question)
     ).filter(q => section === 'all' || q.section === section),
   )
-  let printPairs = $derived(searchComparisons('', section))
+  let printPairs = $derived(searchComparisons('', section, course.comparisons ?? []))
   let now = $state(Date.now()),
     reviewFeedback = $state<{
-      question: D669Question
+      question: CourseQuestion
       choice: string
       correct: boolean
       box: number
       due: number
     } | null>(null),
     reviewIssue = $state('')
-  let vault = $derived(memoryVault(workspace.state, now)),
+  let vault = $derived(V.memoryVault(workspace.state, now)),
     dueCard = $derived(vault.due[0])
   let reviewHeading = $state<HTMLElement>()
   onMount(() => {
@@ -75,7 +80,7 @@
     reviewIssue = ''
     try {
       const next = await store.update(workspace.localRevision, s => {
-        reviewMemoryCard(s, question.id, choice, at)
+        V.reviewMemoryCard(s, question.id, choice, at)
       })
       onWorkspace(next)
       now = at
@@ -85,7 +90,7 @@
         choice,
         correct: choice === question.answer,
         box,
-        due: at + MEMORY_INTERVALS[box - 1] * 86400000,
+        due: at + V.MEMORY_INTERVALS[box - 1] * 86400000,
       }
       await tick()
       reviewHeading?.focus()
@@ -224,7 +229,7 @@
           existing study history.
         </p>
         <div class="memory-boxes" aria-label="Review intervals">
-          {#each MEMORY_INTERVALS as days, i}<span>Box {i + 1}<br />{days} {days === 1 ? 'day' : 'days'}</span>{/each}
+          {#each V.MEMORY_INTERVALS as days, i}<span>Box {i + 1}<br />{days} {days === 1 ? 'day' : 'days'}</span>{/each}
         </div>
         {#if reviewIssue}<p role="alert">{reviewIssue}</p>{/if}
         {#if reviewFeedback}
@@ -295,7 +300,7 @@
       <label>Search comparisons<input type="search" bind:value={search} placeholder="Concept or exam clue" /></label>
       <label>
         Course section<select bind:value={section}>
-          <option value="all">All sections</option>{#each [1, 2, 3, 4, 5] as n}<option value={'Section ' + n}>
+          <option value="all">All sections</option>{#each sectionNumbers as n}<option value={'Section ' + n}>
               Section {n}
             </option>{/each}
         </select>
@@ -324,7 +329,7 @@
       </label>
       <label>
         Course section<select bind:value={section}>
-          <option value="all">All sections</option>{#each [1, 2, 3, 4, 5] as n}<option value={'Section ' + n}>
+          <option value="all">All sections</option>{#each sectionNumbers as n}<option value={'Section ' + n}>
               Section {n}
             </option>{/each}
         </select>
@@ -332,7 +337,7 @@
       <label class="inline"><input type="checkbox" bind:checked={includeNotes} /> Include personal notes</label>
       <button class="portal" onclick={printSheet}>Print / Save as PDF</button>
       <div class="study-sheet">
-        <h2>D669 · Personalized Study Sheet</h2>
+        <h2>{course.id} · Personalized Study Sheet</h2>
         <p>{section === 'all' ? 'All sections' : section} · {printCards.length} selected questions</p>
         {#if !printCards.length}<p>
             No matching mistake or pinned evidence yet. The comparisons below are general course review.

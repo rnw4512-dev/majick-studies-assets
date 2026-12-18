@@ -1,37 +1,32 @@
 <script lang="ts">
+  import type { Course } from '../../core/courses'
   import { tick } from 'svelte'
   import GameBanner from '../games/GameBanner.svelte'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
-  import {
-    chapters,
-    chapterId,
-    chapterCompleted,
-    legacyCompleted,
-    startChapter,
-    storyRound,
-    oldStoryPending,
-    migrateStory,
-  } from '../../core/d669-story'
   import { gamesFrom } from '../../core/games/session'
   import GameCard from '../games/GameCard.svelte'
   import './d669.css'
   let {
+    course,
     workspace,
     store,
     onWorkspace,
     onCorrect,
   }: {
+    course: Course
     workspace: Workspace
     store: LocalWorkspaceStore
     onWorkspace: (w: Workspace) => void
     onCorrect: (e: HTMLElement | undefined) => void
   } = $props()
+  // The story mode of a course that has one (course.story).
+  let L = $derived(course.story!)
   let selected = $state<string>()
-  let game = $derived(selected ?? storyRound(workspace.state)?.game)
+  let game = $derived(selected ?? L.storyRound(workspace.state)?.game)
   let chapterIndex = $derived(game ? Number(game.split('-').at(-1)) - 1 : -1)
-  let chapter = $derived(chapters[chapterIndex])
-  let following = $derived(chapters[chapterIndex + 1])
+  let chapter = $derived(L.chapters[chapterIndex])
+  let following = $derived(L.chapters[chapterIndex + 1])
   let busy = $state(false),
     issue = $state(''),
     lightning = $state(false)
@@ -52,8 +47,8 @@
     }
   }
   async function begin(i: number) {
-    if (await change(s => startChapter(s, i, lightning))) {
-      selected = chapterId(i)
+    if (await change(s => L.startChapter(s, i, lightning))) {
+      selected = L.chapterId(i)
       await tick()
     }
   }
@@ -63,6 +58,7 @@
   {#if issue}<p role="alert">{issue}</p>{/if}
   {#if game && chapter && gamesFrom(workspace.state).rounds[game]}
     {#key game}<GameCard
+        {course}
         {workspace}
         {store}
         {game}
@@ -76,11 +72,11 @@
           ? () => begin(chapterIndex + 1)
           : undefined}
       />{/key}
-  {:else if oldStoryPending(workspace.state)}
+  {:else if L.oldStoryPending(workspace.state)}
     <article class="d669-glass">
       <h2>Resume saved chapter</h2>
       <p>Earlier guided answers remain guided. New answers use the shared game engine.</p>
-      <button class="portal" disabled={busy} onclick={() => change(migrateStory)}>Resume checkpoint</button>
+      <button class="portal" disabled={busy} onclick={() => change(L.migrateStory)}>Resume checkpoint</button>
     </article>
   {:else}
     <article class="d669-glass art-panel">
@@ -92,16 +88,16 @@
       </p>
       <label><input type="checkbox" bind:checked={lightning} /> Lightning challenge (optional 30-second goal)</label>
       <div class="chapter-list">
-        {#each chapters as c, i}<div class="chapter-row">
+        {#each L.chapters as c, i}<div class="chapter-row">
             <div>
-              <strong>Chapter {i + 1}: {c.title}</strong>{#if chapterCompleted(workspace.state, i)}
-                <span class="completed">✓ Completed</span>{:else if legacyCompleted(workspace.state, i)}
+              <strong>Chapter {i + 1}: {c.title}</strong>{#if L.chapterCompleted(workspace.state, i)}
+                <span class="completed">✓ Completed</span>{:else if L.legacyCompleted(workspace.state, i)}
                 <small>Old completion retained</small>{/if}<small>
                 9 questions · {c.sections.map(n => 'S' + n).join(', ')} · {c.gate} XP
               </small>
             </div>
             <button class="portal" disabled={busy || workspace.state.rewards.xp < c.gate} onclick={() => begin(i)}>
-              {chapterCompleted(workspace.state, i) ? 'Replay' : 'Begin chapter'}
+              {L.chapterCompleted(workspace.state, i) ? 'Replay' : 'Begin chapter'}
               {i + 1}
             </button>
           </div>{/each}

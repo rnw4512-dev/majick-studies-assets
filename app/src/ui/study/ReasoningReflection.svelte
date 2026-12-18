@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import type { D669Question } from '../../core/d669-content'
+  import type { CourseQuestion } from '../../core/course/content'
   let {
     question,
     chosen,
@@ -8,7 +8,7 @@
     busy = false,
     onSave,
   }: {
-    question: D669Question
+    question: CourseQuestion
     chosen: string
     saved?: string
     busy?: boolean

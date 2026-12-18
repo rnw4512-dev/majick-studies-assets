@@ -3,7 +3,7 @@
   // assistant. The owl only speaks before or after a test, never while an independent test is in progress, and only
   // reports real saved results (no invented readiness scores).
   import { onMount } from 'svelte'
-  import type { Study } from '../../core/d669-study'
+  import type { Study } from '../../core/course/study'
   let { study }: { study: Study } = $props()
   const base = import.meta.env.BASE_URL + 'assets/scenes/'
   const NW = 1672,

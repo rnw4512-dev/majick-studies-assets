@@ -1,0 +1,29 @@
+import { test, expect } from '@playwright/test'
+// With D670 chosen, every room follows it; D669-only extras appear only for D669.
+test('rooms follow the chosen course', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', e => errors.push(String(e)))
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/observatory')
+  const course = page.getByRole('combobox', { name: 'Course', exact: true })
+  await expect(page.getByRole('heading', { name: 'Your exam readiness constellation' })).toBeVisible()
+  await course.selectOption('D670')
+  await expect(page.getByRole('heading', { name: 'Your learning constellation' })).toBeVisible()
+  await expect(page.getByText('✦ D670 · Elementary Literacy Methods')).toBeVisible()
+  await expect(page.getByRole('button', { name: /practice test/ })).toHaveCount(0)
+
+  await page.goto('/#/journal')
+  await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('D670')
+  await expect(page.getByRole('region', { name: "Scholar's Grimoire" })).toBeVisible()
+
+  await page.goto('/#/games')
+  await expect(page.getByRole('heading', { name: 'The Performance Trial' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Classic realm games' })).toHaveCount(0)
+  await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D669')
+  await expect(page.getByRole('heading', { name: 'Classic realm games' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: "The Scholar's Trial" })).toBeVisible()
+
+  await page.goto('/#/study/story')
+  await expect(page.getByRole('heading', { name: 'The Whispering Library' }).first()).toBeVisible()
+  expect(errors).toEqual([])
+})

@@ -1,25 +1,30 @@
 <script lang="ts">
+  import type { Course } from '../../core/courses'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
-  import { readiness, targetedBank, assessmentHistory, missedTopics } from '../../core/d669-observatory'
-  import { studyFrom, updateStudy, startStudy, selectLesson, mistakeBank } from '../../core/d669-study'
-  import { wholeCourseTest, conceptLearningProfile, transferMission } from '../../core/d669-content'
   import { builtInCourses } from '../../core/games/builtin-courses'
   import { workshopMastery, nextWorkshop } from '../../core/games/workshop-mastery'
   import PortalArrow from '../PortalArrow.svelte'
   import './d669.css'
   let {
+    course,
     workspace,
     store,
     onWorkspace,
-  }: { workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } = $props()
-  let gameReport = $derived(workshopMastery(builtInCourses.get('D669')!, workspace.state.progress))
-  let gameNext = $derived(nextWorkshop(builtInCourses.get('D669')!, workspace.state.progress))
-  let study = $derived(studyFrom(workspace.state.progress))
-  let report = $derived(readiness(study))
-  let history = $derived(assessmentHistory(study))
-  let concepts = $derived(conceptLearningProfile(study.attempts))
-  let transferBank = $derived(transferMission(study.attempts))
+  }: { course: Course; workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } =
+    $props()
+  // The Observatory for any course. OA readiness parts show only for courses with an objective-assessment blueprint.
+  let C = $derived(course.content)
+  let S = $derived(course.study)
+  let T = $derived(course.tools)
+  let pack = $derived(builtInCourses.get(course.id))
+  let gameReport = $derived(pack ? workshopMastery(pack, workspace.state.progress) : [])
+  let gameNext = $derived(pack ? nextWorkshop(pack, workspace.state.progress) : undefined)
+  let study = $derived(S.studyFrom(workspace.state.progress))
+  let report = $derived(T.observatory.readiness(study))
+  let history = $derived(T.observatory.assessmentHistory(study))
+  let concepts = $derived(C.conceptLearningProfile(study.attempts))
+  let transferBank = $derived(C.transferMission(study.attempts))
   let unfinished = $derived(!!study.session && study.session.index < study.session.ids.length)
   let busy = $state(false),
     message = $state('')
@@ -41,10 +46,10 @@
   function practice(index: number) {
     void navigate(
       s =>
-        updateStudy(s, d => {
-          const bank = targetedBank(d, index)
-          selectLesson(d, index, 0, 0)
-          startStudy(d, 'independent', bank)
+        S.updateStudy(s, d => {
+          const bank = T.observatory.targetedBank(d, index)
+          S.selectLesson(d, index, 0, 0)
+          S.startStudy(d, 'independent', bank)
         }),
       '#/study',
     )
@@ -53,24 +58,24 @@
     if (transferBank.length)
       void navigate(
         s =>
-          updateStudy(s, d => {
-            const bank = transferMission(d.attempts)
-            if (bank.length) startStudy(d, 'independent', bank)
+          S.updateStudy(s, d => {
+            const bank = C.transferMission(d.attempts)
+            if (bank.length) S.startStudy(d, 'independent', bank)
           }),
         '#/study',
       )
   }
   function repair() {
-    void navigate(s => updateStudy(s, d => startStudy(d, 'independent', mistakeBank(d))), '#/study')
+    void navigate(s => S.updateStudy(s, d => S.startStudy(d, 'independent', S.mistakeBank(d))), '#/study')
   }
   function test() {
-    void navigate(s => updateStudy(s, d => startStudy(d, 'test', wholeCourseTest(d.attempts))), '#/study')
+    void navigate(s => S.updateStudy(s, d => S.startStudy(d, 'test', C.wholeCourseTest(d.attempts))), '#/study')
   }
   function lesson(index: number, li: number, ti: number) {
     void navigate(
       s =>
-        updateStudy(s, d => {
-          selectLesson(d, index, li, ti)
+        S.updateStudy(s, d => {
+          S.selectLesson(d, index, li, ti)
           d.session = null
         }),
       '#/learn',
@@ -78,10 +83,15 @@
   }
 </script>
 
-<section class="d669-course observatory" aria-label="D669 OA readiness">
+<section
+  class="d669-course observatory"
+  aria-label={course.id + (course.content.blueprint ? ' OA readiness' : ' learning progress')}
+>
   <div class="d669-glass">
-    <p class="eyebrow">✦ D669 · Early Literacy Methods</p>
-    <h2>Your exam readiness constellation</h2>
+    <p class="eyebrow">✦ {course.label}</p>
+    <h2>
+      {course.content.blueprint ? 'Your exam readiness constellation' : 'Your learning constellation'}
+    </h2>
     <p>Practice evidence only — not an official WGU score or passing prediction.</p>
     <div class="metrics">
       <div>
@@ -116,9 +126,9 @@
       <div class="d669-controls">
         <button class="portal" disabled={busy || !report.missed} onclick={repair}>
           Repair all mistakes ({report.missed})
-        </button><button class="portal" disabled={busy} onclick={test}>
-          Start 55-question practice test <PortalArrow />
-        </button>
+        </button>{#if course.content.blueprint}<button class="portal" disabled={busy} onclick={test}>
+            Start {course.content.blueprint.questions}-question practice test <PortalArrow />
+          </button>{/if}
       </div>{/if}
     {#if message}<p role="alert">{message}</p>{/if}
   </div>
@@ -178,7 +188,7 @@
     </div>
     <div class="d669-grid">
       {#each report.cards as c}
-        {@const topics = missedTopics(study, c.index)}
+        {@const topics = T.observatory.missedTopics(study, c.index)}
         <article class="section-card">
           <h4>{c.title}</h4>
           <p>{c.label}</p>

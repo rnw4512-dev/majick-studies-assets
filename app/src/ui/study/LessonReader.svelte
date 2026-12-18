@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { sourceLink, type LessonTopic } from '../../core/d669-content'
-  import packs from '../../../content/courses/d669/activities.json'
+  import { sourceLink, type LessonTopic } from '../../core/course/content'
+  import type { CourseResources } from '../../core/courses'
   import StudyResource from './StudyResource.svelte'
   import RoomScene from '../magic/RoomScene.svelte'
   import StarScholarGuide from './StarScholarGuide.svelte'
@@ -11,25 +11,18 @@
     summary,
     topics,
     topic,
+    resources,
   }: {
     title: string
     objective?: string
     summary?: string
     topics?: string[]
     topic?: LessonTopic
+    /** The course's supplied resources, when it has any. */
+    resources?: CourseResources
   } = $props()
 
-  const activityTopics: Record<string, string> = {
-    'd669-s2-l3-8': 'lesson-3-8',
-    'd669-s2-l3-9': 'lesson-3-9',
-  }
-  let companions = $derived(
-    packs.packs.filter(pack => {
-      const id = topic && activityTopics[topic.id]
-      if (topic?.id === 'd669-s2-phonics-detail') return ['lesson-3-3', 'lesson-3-4', 'lesson-3-6'].includes(pack.id)
-      return id && (pack.id === id || pack.id === id + '-video')
-    }),
-  )
+  let companions = $derived(resources?.lessonActivities(topic?.id) ?? [])
 </script>
 
 <div class="d669-reading-room">

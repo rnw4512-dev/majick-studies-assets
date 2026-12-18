@@ -1,10 +1,10 @@
 <script lang="ts">
+  import type { Course } from '../../core/courses'
   import { tick, onMount } from 'svelte'
   import { icon, rewardIcon, rewardIcons } from './game-art'
   import GameBanner from './GameBanner.svelte'
   import ReasoningReflection from '../study/ReasoningReflection.svelte'
   import BossArena from './BossArena.svelte'
-  import { sections } from '../../core/d669-content'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
   import {
@@ -27,8 +27,8 @@
   import { investigationById, academicBankIds, isClassification } from '../../core/games/realm-content'
   import { gameGuardian } from '../../core/games/guardian'
   import { summarizeAnswers, lessonPosition, gameQuestionById } from '../../core/games/analytics'
-  import { updateStudy, selectLesson, studyFrom, saveReasoning } from '../../core/d669-study'
   let {
+    course,
     workspace,
     store,
     game,
@@ -40,6 +40,7 @@
     onReplay,
     onNextChapter,
   }: {
+    course: Course
     workspace: Workspace
     store: LocalWorkspaceStore
     game: string
@@ -187,7 +188,10 @@
           lesson: 0,
           topic: 0,
         })
-    if (p && (await change(s => updateStudy(s, d => selectLesson(d, p.section, p.lesson, p.topic)))))
+    if (
+      p &&
+      (await change(s => course.study.updateStudy(s, d => course.study.selectLesson(d, p.section, p.lesson, p.topic))))
+    )
       window.location.hash = '#/learn'
   }
   function key(e: KeyboardEvent) {
@@ -391,9 +395,10 @@
             </p>{/if}{#if !classification && q.conceptId && academicBankIds.has(q.id)}{#key q.id}<ReasoningReflection
                 question={q}
                 chosen={answer.choice}
-                saved={studyFrom(workspace.state.progress).reflections?.[q.id] ?? ''}
+                saved={course.study.studyFrom(workspace.state.progress).reflections?.[q.id] ?? ''}
                 {busy}
-                onSave={note => change(s => updateStudy(s, d => saveReasoning(d, q!.id, note)))}
+                onSave={note =>
+                  change(s => course.study.updateStudy(s, d => course.study.saveReasoning(d, q!.id, note)))}
               />{/key}{/if}{#if game !== 'memory-constellation' && q.distractorRationales?.length === q.options.length}<details>
               <summary>Review every answer choice</summary>
               <ul>

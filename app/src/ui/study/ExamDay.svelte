@@ -1,24 +1,27 @@
 <script lang="ts">
+  import type { Course } from '../../core/courses'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
-  import { studyFrom, updateStudy, startStudy, selectLesson, startExam } from '../../core/d669-study'
-  import { targetedBank, missedTopics } from '../../core/d669-observatory'
-  import { riskSections, finalMoonBank, sectionEvidence, fatigueSignal } from '../../core/d669-exam'
-  import { sections, topicPractice, wholeCourseTest } from '../../core/d669-content'
   import { gameGuardian } from '../../core/games/guardian'
   import ExamChamber from './ExamChamber.svelte'
   import ScholarsOracle from '../oracle/ScholarsOracle.svelte'
-  import { oracleMission } from '../../core/scholars-oracle'
   import './d669.css'
   let {
+    course,
     workspace,
     store,
     onWorkspace,
-  }: { workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } = $props()
-  let study = $derived(studyFrom(workspace.state.progress))
-  let risks = $derived(riskSections(study))
-  let topics = $derived(missedTopics(study, risks[0].index).slice(0, 3))
-  let fatigue = $derived(fatigueSignal(study))
+  }: { course: Course; workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } =
+    $props()
+  // Exam Day for an objective-assessment course: C its content, S its study engine, T its review tools.
+  let C = $derived(course.content)
+  let S = $derived(course.study)
+  let T = $derived(course.tools)
+  let blueprint = $derived(C.blueprint!)
+  let study = $derived(S.studyFrom(workspace.state.progress))
+  let risks = $derived(T.exam.riskSections(study))
+  let topics = $derived(T.observatory.missedTopics(study, risks[0].index).slice(0, 3))
+  let fatigue = $derived(T.exam.fatigueSignal(study))
   let guardian = $derived(gameGuardian(workspace.state))
   let unfinished = $derived(!!study.session && study.session.index < study.session.ids.length)
   let busy = $state(false),
@@ -31,7 +34,7 @@
     try {
       onWorkspace(
         await store.update(workspace.localRevision, s => {
-          const current = studyFrom(s.progress)
+          const current = S.studyFrom(s.progress)
           if (current.session && current.session.index < current.session.ids.length)
             throw Error('Resume your saved session first.')
           edit(s)
@@ -48,53 +51,53 @@
   }
   function mission() {
     void launch(s =>
-      updateStudy(s, d => {
-        const plan = oracleMission(d)
+      S.updateStudy(s, d => {
+        const plan = T.oracle.oracleMission(d)
         if (!plan.questions.length) throw Error('No eligible practice')
-        startStudy(d, 'independent', plan.questions)
+        S.startStudy(d, 'independent', plan.questions)
       }),
     )
   }
   function repair(i: number) {
     void launch(s =>
-      updateStudy(s, d => {
-        selectLesson(d, i, 0, 0)
-        startStudy(d, 'independent', targetedBank(d, i, 5))
+      S.updateStudy(s, d => {
+        S.selectLesson(d, i, 0, 0)
+        S.startStudy(d, 'independent', T.observatory.targetedBank(d, i, 5))
       }),
     )
   }
   function practice(i: number, li: number, ti: number) {
     void launch(s =>
-      updateStudy(s, d => {
-        selectLesson(d, i, li, ti)
-        startStudy(
+      S.updateStudy(s, d => {
+        S.selectLesson(d, i, li, ti)
+        S.startStudy(
           d,
           'independent',
-          topicPractice(i, 'independent', sections[i].lessons[li].sublessons?.[ti], li, d.attempts).questions,
+          C.topicPractice(i, 'independent', C.sections[i].lessons[li].sublessons?.[ti], li, d.attempts).questions,
         )
       }),
     )
   }
   function moon() {
     void launch(s =>
-      updateStudy(s, d => {
-        const baseline = sectionEvidence(d),
-          bank = finalMoonBank(d, d.attempts.length)
+      S.updateStudy(s, d => {
+        const baseline = T.exam.sectionEvidence(d),
+          bank = T.exam.finalMoonBank(d, d.attempts.length)
         if (bank.length !== 15) throw Error('Review unavailable')
-        startStudy(d, 'independent', bank)
+        S.startStudy(d, 'independent', bank)
         d.session!.review = { kind: 'final-moon', baseline }
       }),
     )
   }
   function test() {
-    void launch(s => updateStudy(s, d => startExam(d, wholeCourseTest(d.attempts), minutes)))
+    void launch(s => S.updateStudy(s, d => S.startExam(d, C.wholeCourseTest(d.attempts), minutes)))
   }
 </script>
 
-<section class="d669-course exam-day" aria-label="D669 Exam Day">
+<section class="d669-course exam-day" aria-label={course.id + ' Exam Day'}>
   <article class="d669-glass">
     <ExamChamber {study} />
-    <p class="exam-eyebrow">D669 · Early Literacy Methods</p>
+    <p class="exam-eyebrow">{course.label}</p>
     <h2>Exam Day</h2>
     <p>Practice evidence only — not an official WGU score or passing prediction.</p>
     {#if guardian}<div class="exam-companion">
@@ -112,7 +115,7 @@
       <a class="portal" href="#/study">Resume saved session</a>{/if}
     {#if issue}<p role="alert">{issue}</p>{/if}
   </article>
-  <ScholarsOracle {study} disabled={busy || unfinished} onMission={mission} onRehearsal={test} />
+  <ScholarsOracle {course} {study} disabled={busy || unfinished} onMission={mission} onRehearsal={test} />
   <article class="d669-glass">
     <h3>Highest-risk sections</h3>
     <div class="risk-list">
@@ -172,9 +175,9 @@
   <article class="d669-glass">
     <h3>Whole-course rehearsal</h3>
     <p>
-      Weighted by the D669 competency blueprint (19/33/14/14/19); 100 minutes is the supplied OA time. Independent
-      simulation: change answers, flag questions and review before final submission. The optional timer continues while
-      away; overtime is permitted.
+      Weighted by the {course.id} competency blueprint ({blueprint.weights.join('/')}); {blueprint.minutes} minutes is the
+      supplied OA time. Independent simulation: change answers, flag questions and review before final submission. The optional
+      timer continues while away; overtime is permitted.
     </p>
     <label>
       Practice time <select bind:value={minutes} disabled={busy || unfinished}>
@@ -183,7 +186,7 @@
           </option>{/each}
       </select>
     </label><button class="portal" disabled={busy || unfinished} onclick={test}>
-      Take the 55-question practice test
+      Take the {blueprint.questions}-question practice test
     </button>
   </article>
 </section>

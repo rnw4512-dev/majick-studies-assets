@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Course } from '../../core/courses'
   import { tick, onMount } from 'svelte'
   import { icon, rewardIcons } from './game-art'
   import GameBanner from './GameBanner.svelte'
@@ -8,8 +9,8 @@
   import { gamesFrom, selectMatchClue, matchStar, bossRematch } from '../../core/games/session'
   import { gameQuestionById, lessonPosition, summarizeAnswers } from '../../core/games/analytics'
   import { gameGuardian } from '../../core/games/guardian'
-  import { updateStudy, selectLesson } from '../../core/d669-study'
   let {
+    course,
     workspace,
     store,
     onWorkspace,
@@ -17,6 +18,7 @@
     onReplay,
     onFinish,
   }: {
+    course: Course
     workspace: Workspace
     store: LocalWorkspaceStore
     onWorkspace: (w: Workspace) => void
@@ -136,7 +138,10 @@
   }
   async function review() {
     const p = last && lessonPosition(last)
-    if (p && (await change(s => updateStudy(s, d => selectLesson(d, p.section, p.lesson, p.topic)))))
+    if (
+      p &&
+      (await change(s => course.study.updateStudy(s, d => course.study.selectLesson(d, p.section, p.lesson, p.topic))))
+    )
       window.location.hash = '#/learn'
   }
 </script>

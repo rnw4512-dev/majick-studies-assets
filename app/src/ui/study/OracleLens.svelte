@@ -1,39 +1,32 @@
 <script lang="ts">
+  import type { Course } from '../../core/courses'
   import { tick } from 'svelte'
   import GameBanner from '../games/GameBanner.svelte'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
-  import {
-    oracleFrom,
-    oracleItem,
-    oracleOptions,
-    oracleSummary,
-    startOracle,
-    scanOracle,
-    chooseOracle,
-    saveOracleReflection,
-    reviewOracle,
-    finishOracle,
-  } from '../../core/d669-oracle'
   import { gameGuardian } from '../../core/games/guardian'
   import { oracleMendingPending } from '../../core/games/session'
   import PortalArrow from '../PortalArrow.svelte'
   import './d669.css'
   let {
+    course,
     workspace,
     store,
     onWorkspace,
     onCorrect,
   }: {
+    course: Course
     workspace: Workspace
     store: LocalWorkspaceStore
     onWorkspace: (w: Workspace) => void
     onCorrect: (element: HTMLElement | undefined) => void
   } = $props()
-  let oracle = $derived(oracleFrom(workspace.state.progress))
+  // The Oracle Lens of a course that has hands-on cases (course.lens).
+  let O = $derived(course.lens!)
+  let oracle = $derived(O.oracleFrom(workspace.state.progress))
   let round = $derived(oracle.round)
-  let item = $derived(round && oracleItem(round))
-  let summary = $derived(oracleSummary(workspace.state.progress))
+  let item = $derived(round && O.oracleItem(round))
+  let summary = $derived(O.oracleSummary(workspace.state.progress))
   let companion = $derived(gameGuardian(workspace.state))
   let pending = $derived(!!round && oracleMendingPending(workspace.state, round.mode, round.id))
   let busy = $state(false),
@@ -67,15 +60,15 @@
     }
   }
   async function choose(answer: string) {
-    if ((await change(s => chooseOracle(s, answer), true)) && item?.answer === answer) onCorrect(anchor)
+    if ((await change(s => O.chooseOracle(s, answer), true)) && item?.answer === answer) onCorrect(anchor)
   }
   async function save(reveal = false) {
     const text = draft
     saved = false
     if (
       await change(s => {
-        saveOracleReflection(s, text)
-        if (reveal) reviewOracle(s)
+        O.saveOracleReflection(s, text)
+        if (reveal) O.reviewOracle(s)
       }, reveal)
     ) {
       dirty = false
@@ -90,7 +83,7 @@
     <div class="oracle-heading">
       <div class="lens" aria-hidden="true">✧</div>
       <div>
-        <p class="eyebrow">Game Realm · D669</p>
+        <p class="eyebrow">Game Realm · {course.id}</p>
         <h2>Oracle Lens</h2>
         <p>Investigate the evidence. Choose the teaching response. Explain your reasoning.</p>
       </div>
@@ -100,7 +93,7 @@
       a clue
     </p>
     <p class="note">
-      Practice — not an official WGU question. Oracle results stay in your existing D669 record. No academic XP, mastery
+      Practice — not an official WGU question. Oracle results stay in your existing {course.id} record. No academic XP, mastery
       or crystals are awarded.
     </p>
     {#if companion}<details>
@@ -121,7 +114,7 @@
           disabled={busy}
           onclick={() => {
             dirty = false
-            void change(s => startOracle(s, 'diagnosis'), true)
+            void change(s => O.startOracle(s, 'diagnosis'), true)
           }}
         >
           Investigate a literacy difficulty
@@ -130,7 +123,7 @@
           disabled={busy}
           onclick={() => {
             dirty = false
-            void change(s => startOracle(s, 'classroom'), true)
+            void change(s => O.startOracle(s, 'classroom'), true)
           }}
         >
           Practice a teaching decision
@@ -168,7 +161,7 @@
         {#if item.student}<p>{item.student}</p>{/if}
       </div>
       {#if round.choice === null}
-        <button class="portal scan" disabled={busy || round.scanned} onclick={() => change(scanOracle)}>
+        <button class="portal scan" disabled={busy || round.scanned} onclick={() => change(O.scanOracle)}>
           ✧ Activate Oracle Lens — reveal a clue
         </button>
         {#if round.scanned}<div class="clue">
@@ -178,7 +171,7 @@
           </div>{/if}
         <h4>{item.prompt}</h4>
         <div class="d669-answers">
-          {#each oracleOptions(round) as option}<button class="portal" disabled={busy} onclick={() => choose(option)}>
+          {#each O.oracleOptions(round) as option}<button class="portal" disabled={busy} onclick={() => choose(option)}>
               {option}
             </button>{/each}
         </div>
@@ -231,7 +224,7 @@
                 <p>{item.challenge}</p>
               </details>{/if}<small>Written responses are self-reviewed, not automatically graded.</small>
           </div>
-          {#if !round.complete}<button class="portal" disabled={busy} onclick={() => change(finishOracle, true)}>
+          {#if !round.complete}<button class="portal" disabled={busy} onclick={() => change(O.finishOracle, true)}>
               Seal investigation <PortalArrow />
             </button>{:else}<p role="status">✦ Investigation saved. Choose your next investigation above.</p>{/if}{/if}
       {/if}
