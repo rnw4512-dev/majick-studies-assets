@@ -7,9 +7,9 @@ const storageKey = 'aetheria-course-choice'
 function remembered(): CourseId {
   try {
     const saved = localStorage.getItem(storageKey)
-    return isCourseId(saved) ? saved : 'D669'
+    return isCourseId(saved) ? saved : 'D670'
   } catch {
-    return 'D669'
+    return 'D670'
   }
 }
 
