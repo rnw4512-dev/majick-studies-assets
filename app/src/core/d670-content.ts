@@ -361,16 +361,15 @@ export const d670Topics = [
       {
         id: 'd670-og-wgu-tier2',
         prompt:
-          'WGU guided practice (adapted): During reading hour, a teacher provides targeted supplemental small-group instruction using plastic letters to practice short vowel sounds in multisyllabic words. Which MTSS tier best fits this example?',
+          'During reading hour, a teacher provides targeted supplemental small-group instruction using plastic letters to practice short vowel sounds in multisyllabic words. Which MTSS tier best fits this example?',
         options: ['Tier 2', 'Tier 1', 'Tier 3'],
         answer: 'Tier 2',
-        why: 'WGU identifies Tier 2: targeted supplemental instruction for learners needing additional support beyond the core. The group size is a clue, but the purpose and intensity of the support distinguish the tier.',
+        why: 'Tier 2 provides targeted supplemental instruction for learners needing additional support beyond the core. The group size is a clue, but the purpose and intensity of the support distinguish the tier.',
         source: 'WGU D670 Section 2 Lesson 1.2 — supplied guided practice, adapted wording',
       },
       {
         id: 'd670-og-wgu-tier3',
-        prompt:
-          'WGU guided practice (adapted): How could the teacher intensify the small-group multisyllabic-word intervention to Tier 3?',
+        prompt: 'How could the teacher intensify the small-group multisyllabic-word intervention to Tier 3?',
         options: [
           'Rotate students through the same reading centers.',
           'Individualize intensive instruction to specific phonetic patterns and needs.',
@@ -428,7 +427,7 @@ export const d670Topics = [
       {
         id: 'd670-og-pa-script',
         prompt:
-          'PA rehearsal: a student reads transport as two disconnected parts and cannot explain the word. Which teacher script best models and links reading to meaning?',
+          'a student reads transport as two disconnected parts and cannot explain the word. Which teacher script best models and links reading to meaning?',
         options: [
           '“Keep looking at it. Try to figure it out on your own.”',
           '“Trans- means across and port means carry. Say each part with me, blend transport, then tell me what it means.”',
@@ -572,7 +571,7 @@ export const d670Topics = [
       {
         id: 'd670-dldid-wgu-ben',
         prompt:
-          'WGU guided practice (adapted): Ben reads grade-level text accurately and fluently, but struggles to summarize ideas, understand words, and organize spoken sentences. Which interpretation and next step fit the Simple View of Reading?',
+          'Ben reads grade-level text accurately and fluently, but struggles to summarize ideas, understand words, and organize spoken sentences. Which interpretation and next step fit the Simple View of Reading?',
         options: [
           'Increase independent reading and expect comprehension to develop naturally.',
           'Provide no support because Ben already reads the text accurately.',
@@ -581,13 +580,13 @@ export const d670Topics = [
         ],
         answer:
           'Recognize a language-comprehension difficulty consistent with DLD; explicitly teach vocabulary, grammar, and language comprehension.',
-        why: 'WGU’s intended answer is DLD and explicit language instruction. Ben’s accurate word reading contrasts with weak language comprehension; a classroom scenario suggests instructional needs, not a diagnosis. Assess both components and collaborate with relevant specialists.',
+        why: 'Ben’s accurate word reading contrasts with weak language comprehension; a classroom scenario suggests instructional needs, not a diagnosis. Assess both components and collaborate with relevant specialists.',
         source: 'WGU D670 Section 2 Lesson 1.4 — supplied guided practice, adapted wording',
       },
       {
         id: 'd670-dldid-wgu-ethan',
         prompt:
-          'WGU guided practice (adapted): Ethan, a sixth grader with an intellectual disability, knows some sight words and individual letter sounds but cannot blend unfamiliar words and forgets skills. Which instructional adjustment is best?',
+          'Ethan, a sixth grader with an intellectual disability, knows some sight words and individual letter sounds but cannot blend unfamiliar words and forgets skills. Which instructional adjustment is best?',
         options: [
           'Move to more advanced texts and expect exposure to accelerate progress.',
           'Model blending, use guided practice and independent practice, and provide frequent cumulative repetition and review.',
@@ -596,7 +595,7 @@ export const d670Topics = [
         ],
         answer:
           'Model blending, use guided practice and independent practice, and provide frequent cumulative repetition and review.',
-        why: 'WGU’s intended answer is explicit, systematic blending instruction with modeling, gradual release and repeated review. Identifying sounds is not the same as blending them into words; instruction should also continue to develop language comprehension.',
+        why: 'Explicit, systematic blending instruction with modeling, gradual release and repeated review builds retention and independence. Identifying sounds is not the same as blending them into words; instruction should also continue to develop language comprehension.',
         source: 'WGU D670 Section 2 Lesson 1.4 — supplied guided practice, adapted wording',
       },
       {
@@ -630,7 +629,7 @@ export const d670Topics = [
       {
         id: 'd670-dldid-script-vocab',
         prompt:
-          "PA rehearsal: a student reads disrupt correctly but says, “I don't know what it means.” Which teacher response most directly builds language comprehension?",
+          "a student reads disrupt correctly but says, “I don't know what it means.” Which teacher response most directly builds language comprehension?",
         options: [
           '“Read it five more times. Then try to say it more quickly.”',
           '“Copy the definition three times, then put the list away.”',
@@ -645,7 +644,7 @@ export const d670Topics = [
       {
         id: 'd670-dldid-script-blend',
         prompt:
-          'PA rehearsal: a learner says each sound in /s/ /t/ /o/ /p/ separately but cannot read stop as a word. Which teacher response models the needed skill?',
+          'a learner says each sound in /s/ /t/ /o/ /p/ separately but cannot read stop as a word. Which teacher response models the needed skill?',
         options: [
           '“Listen as I blend /s/ /t/ /o/ /p/ into stop. Now blend with me. Your turn.”',
           '“Tell me the first sound again; then memorize the whole word.”',
@@ -777,8 +776,7 @@ export const d670Topics = [
     questions: [
       {
         id: 'd670-inclusive-intro-eb',
-        prompt:
-          'WGU guided practice (adapted): Which distinction best reflects the course’s use of English learner (EL) and emergent bilingual (EB)?',
+        prompt: 'Which distinction best reflects the course’s use of English learner (EL) and emergent bilingual (EB)?',
         options: [
           "An EL is learning English; EB emphasizes development of English and the learner's home-language resources.",
           'An EL speaks only English; an EB is already fluent in every language.',
@@ -792,8 +790,7 @@ export const d670Topics = [
       },
       {
         id: 'd670-inclusive-intro-diff',
-        prompt:
-          'WGU guided practice (adapted): Why differentiate reading and writing instruction for students with dyslexia and dysgraphia?',
+        prompt: 'Why differentiate reading and writing instruction for students with dyslexia and dysgraphia?',
         options: [
           'Give students identical activities regardless of their assessed needs.',
           'Provide targeted supports by adjusting lessons, materials and activities to learner needs.',
@@ -857,7 +854,7 @@ export const d670Topics = [
       },
       {
         id: 'd670-inclusive-wgu-quiz-content',
-        prompt: 'WGU Lesson 1 Quiz: Which example demonstrates differentiation by content?',
+        prompt: 'Which example demonstrates differentiation by content?',
         options: [
           'All students read the same version of Cinderella.',
           'Students receive texts at different reading levels.',
@@ -871,15 +868,15 @@ export const d670Topics = [
       {
         id: 'd670-inclusive-wgu-quiz-affect',
         prompt:
-          'WGU Lesson 1 Quiz (adapted fill-in): Teachers can differentiate by ________, process, product, and affect to support learners in different ways.',
+          'Teachers can differentiate by ________, process, product, and affect to support learners in different ways.',
         options: ['Pacing', 'Grouping', 'Fluency', 'Content'],
         answer: 'Content',
-        why: 'The WGU course names content, process, product, and affect. Content differentiation provides appropriate materials or learning experiences based on student needs, readiness, or interests.',
+        why: 'The four dimensions are content, process, product, and affect. Content differentiation provides appropriate materials or learning experiences based on student needs, readiness, or interests.',
         source: 'WGU D670 Section 2 Lesson 1 Quiz — supplied question, adapted to single-answer practice',
       },
       {
         id: 'd670-inclusive-wgu-quiz-og',
-        prompt: 'WGU Lesson 1 Quiz: How can Orton–Gillingham support differentiated instruction?',
+        prompt: 'How can Orton–Gillingham support differentiated instruction?',
         options: [
           'By providing structured, multisensory and individualized instruction.',
           'By focusing only on students without learning difficulties.',
@@ -892,8 +889,7 @@ export const d670Topics = [
       },
       {
         id: 'd670-inclusive-wgu-quiz-menu',
-        prompt:
-          'WGU Lesson 1 Quiz (select-all adapted to one paired choice): Which TWO benefits best describe a learning menu for differentiation?',
+        prompt: 'Which TWO benefits best describe a learning menu for differentiation?',
         options: [
           'Limits the variety of activities; promotes uniform responses.',
           'Encourages ownership; requires every learner to use the same response format.',
@@ -902,10 +898,157 @@ export const d670Topics = [
         ],
         answer:
           'Encourages student ownership; supports diverse abilities, preferences and ways of demonstrating learning.',
-        why: 'The supplied quiz identifies student ownership and support for diverse abilities and ways of learning. Offer purposeful choices aligned to the same learning goal rather than assigning students fixed learning styles.',
+        why: 'Learning menus encourage student ownership and support diverse abilities and ways of demonstrating learning. Offer purposeful choices aligned to the same learning goal rather than assigning students fixed learning styles.',
         source: 'WGU D670 Section 2 Lesson 1 Quiz — supplied question, adapted to single-answer practice',
       },
     ],
   },
+  {
+    id: 'd670-2-2-intro',
+    title: 'Introduction to Comprehensive Literacy Interventions',
+    notes: [
+      'Section 2 • Lesson 2 introduction. The course explores morphology, fluency, multicomponent literacy interventions and reading comprehension.',
+      'Polysyllabic (multisyllabic) word reading means accurately and fluently reading words containing multiple syllables. Longer words are common across grades 4–6 content areas; explicit word-analysis instruction helps students access increasingly complex texts.',
+      'Morphology examines meaningful word parts (morphemes), such as roots, prefixes and suffixes. Students use these parts to understand word meaning, read complex words, and recognize spelling patterns.',
+      'Morphology supplements rather than replaces phonics. Teach students to connect sound–spelling patterns, syllables, meaningful word parts, and the meaning of the whole word in context.',
+      'Plan explicit reading and writing instruction to meet varied learner needs: model the word-analysis process, guide practice, check independent application, and ask students to explain their reasoning orally or in writing.',
+      'Learning objective: plan explicit instruction for all learners that incorporates writing to show the process of comprehension, including purposeful questioning. Use assessment to choose the intervention focus, rather than assuming every older struggling reader needs the same support.',
+    ],
+    terms: {
+      'polysyllabic word': 'A word with more than one syllable; also called a multisyllabic word.',
+      morpheme: 'A meaningful unit in a word, such as a root, prefix or suffix.',
+      root: 'A core word part that carries meaning.',
+      affix: 'A meaningful word part added to a base or root, such as a prefix or suffix.',
+      'multicomponent literacy intervention':
+        'Instruction addressing multiple interacting literacy needs, such as word reading, fluency, language comprehension and written application.',
+    },
+    reflection: [
+      'How might you model the structure, pronunciation and meaning of a multisyllabic word, then ask a student to demonstrate comprehension in writing?',
+      'PA connection: for an approved word, model the relevant meaningful parts, ask purposeful questions, and check transfer to a new word or sentence.',
+    ],
+    questions: [
+      {
+        id: 'd670-intervention-intro-role',
+        prompt: 'Which description best explains the role of morphology in elementary literacy interventions?',
+        options: [
+          'Using pictures to guess the meaning of unfamiliar words.',
+          'Understanding the structure and meaning of words to support reading comprehension.',
+          'Focusing solely on phonics and letter-sound relationships.',
+          'Memorizing whole words for faster recall.',
+        ],
+        answer: 'Understanding the structure and meaning of words to support reading comprehension.',
+        why: 'Morphology teaches students to analyze meaningful word parts and connect the parts to the meaning of the whole word, supporting comprehension.',
+        source: 'WGU D670 Section 2 Lesson 2 introduction — supplied guided practice, adapted wording',
+      },
+      {
+        id: 'd670-intervention-intro-multi',
+        prompt:
+          'A fifth grader can read short words but struggles to read unfamiliar words with several syllables. Which targeted intervention is most appropriate?',
+        options: [
+          'Assign longer independent passages and check completion.',
+          'Teach only the definitions of complex words without practicing reading.',
+          'Practice reading longer words through explicit syllable and word-part analysis.',
+          'Ask the student to recognize the words solely by visual memorization.',
+        ],
+        answer: 'Practice reading longer words through explicit syllable and word-part analysis.',
+        why: 'The difficulty is reading polysyllabic words. Explicitly analyzing their syllables and meaningful parts supports accurate word reading and provides a foundation for fluency and comprehension.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+      {
+        id: 'd670-intervention-intro-spelling',
+        prompt: "How does teaching morphology benefit elementary students' literacy development?",
+        options: [
+          'It eliminates the need for phonics instruction.',
+          'It focuses primarily on handwriting formation.',
+          'It encourages longer sentences without addressing word structure.',
+          'It supports spelling by helping students recognize and apply meaningful word patterns.',
+        ],
+        answer: 'It supports spelling by helping students recognize and apply meaningful word patterns.',
+        why: 'Knowledge of meaningful word parts aids recognition, spelling and application of related word patterns. Phonics remains important.',
+        source: 'WGU D670 Section 2 Lesson 2 introduction — supplied guided practice, adapted wording',
+      },
+      {
+        id: 'd670-intervention-intro-script',
+        prompt:
+          'A learner reads construct but cannot explain its meaning. Which teacher response best models morphological analysis and a comprehension check?',
+        options: [
+          '“Con- means together and struct means build. What does construct mean when we put the parts together? Use it in a sentence.”',
+          '“Read construct again, but more quickly, then move on.”',
+          '“Copy the word ten times and I will give you its meaning.”',
+          '“Ignore the word parts and guess from the picture.”',
+        ],
+        answer:
+          '“Con- means together and struct means build. What does construct mean when we put the parts together? Use it in a sentence.”',
+        why: 'The teacher explicitly models meaningful parts, asks a purposeful word-meaning question and prompts independent use in a sentence.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+      {
+        id: 'd670-intervention-intro-comprehension',
+        prompt: 'Which activity best integrates morphology with writing to demonstrate comprehension?',
+        options: [
+          'Copy a list of prefixes without using them in context.',
+          "Write a response explaining how a prefix and root help reveal a word's meaning in a passage.",
+          'Read a paragraph as quickly as possible without discussing its meaning.',
+          'Trace each letter in a word while ignoring the passage.',
+        ],
+        answer: "Write a response explaining how a prefix and root help reveal a word's meaning in a passage.",
+        why: "A written explanation makes the learner's meaning-making visible and links word-part knowledge to comprehension of a real text.",
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+      {
+        id: 'd670-intervention-intro-phonics',
+        prompt: 'Which lesson design correctly connects morphology to phonics for older readers?',
+        options: [
+          'Teach word meanings only, because knowing roots removes the need to decode.',
+          'Practice sound patterns only, because meaningful word parts are irrelevant to comprehension.',
+          'Model sound–spelling patterns and syllables alongside meaningful prefixes, roots and suffixes.',
+          'Require students to memorize every unfamiliar multisyllabic word as a whole.',
+        ],
+        answer: 'Model sound–spelling patterns and syllables alongside meaningful prefixes, roots and suffixes.',
+        why: 'Morphology and phonics are complementary. Sound–spelling knowledge supports decoding; meaningful parts help reveal word structure and meaning.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+      {
+        id: 'd670-intervention-intro-progress',
+        prompt:
+          'A student accurately reads transport after the teacher models it. Which next step gives the strongest evidence of independent morphological transfer?',
+        options: [
+          "Ask the student to repeat the teacher's exact pronunciation.",
+          'Have the student copy transport into a notebook.',
+          'Count correct repetitions of the same teacher-modeled word.',
+          'Ask the student to analyze a new word with a familiar part and explain the meaning in context.',
+        ],
+        answer: 'Ask the student to analyze a new word with a familiar part and explain the meaning in context.',
+        why: 'Independent analysis of a new example shows whether the student can transfer the modeled strategy rather than merely imitate or recall one word.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+      {
+        id: 'd670-intervention-intro-question',
+        prompt:
+          'Which question best encourages a student to explain the process of comprehension during a morphology intervention?',
+        options: [
+          '“Which parts of dehydrate helped you determine its meaning? Explain using the sentence as evidence.”',
+          '“Did you finish the word list?”',
+          '“How many letters are in the word?”',
+          '“Can you repeat the definition exactly as I said it?”',
+        ],
+        answer: '“Which parts of dehydrate helped you determine its meaning? Explain using the sentence as evidence.”',
+        why: 'Purposeful questioning asks the student to explain how word parts and textual evidence contributed to meaning. The teacher can use the explanation to guide further instruction.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+    ],
+  },
 ] as const
-// Notes summarize supplied WGU lesson pages. Practice items are original unless labeled as adapted WGU guided practice; none are official assessment questions.
+// Notes summarize supplied WGU lesson pages. Internal source metadata distinguishes adapted course practice from original items; none are official assessment questions.
+
+/** Stable mixed order without using provenance, difficulty, or answer position as a cue. */
+export function d670PracticeIds(topic: (typeof d670Topics)[number]): string[] {
+  const ids: string[] = topic.questions.map(q => q.id)
+  if (!topic.id.startsWith('d670-2-')) return ids
+  const hash = (id: string) => {
+    let result = 2166136261
+    for (const character of id) result = Math.imul(result ^ character.charCodeAt(0), 16777619)
+    return result >>> 0
+  }
+  return ids.sort((a, b) => hash(a) - hash(b) || a.localeCompare(b))
+}

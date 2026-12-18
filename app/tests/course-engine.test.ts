@@ -73,7 +73,24 @@ describe('shared course engine', () => {
     expect(dys.filter(q => q.source?.startsWith('WGU'))).toHaveLength(2)
     expect(review).toHaveLength(10)
     expect(review.filter(q => q.source?.startsWith('WGU'))).toHaveLength(6)
-    expect(d670Content.sectionPractice(1, 'independent')).toHaveLength(34)
+    expect(d670Content.sectionPractice(1, 'independent')).toHaveLength(42)
+  })
+
+  it('places Lesson 2 introduction in its own lesson and retains internal source metadata without visible labels', () => {
+    const lesson = d670Content.sections[1].lessons[1]
+    expect(lesson.title).toBe('Comprehensive Literacy Intervention Techniques')
+    const topic = lesson.sublessons![0]
+    expect(topic.id).toBe('d670-2-2-intro')
+    const questions = d670Content.topicPractice(1, 'guided', topic, 1).questions
+    expect(questions).toHaveLength(8)
+    expect(questions.filter(q => q.source?.startsWith('WGU'))).toHaveLength(2)
+    expect(questions.filter(q => q.source?.startsWith('Aetheria original'))).toHaveLength(6)
+    expect(questions.map(q => q.id)).toEqual(topic.quizIds)
+    for (const q of d670Questions.filter(q => q.section === 'Section 2')) {
+      expect(q.source).toBeTruthy()
+      expect(q.prompt).not.toMatch(/WGU guided practice|WGU Lesson|Aetheria original|PA rehearsal:/i)
+      expect(q.why).not.toMatch(/WGU’s intended|WGU identifies|supplied quiz|WGU course names/i)
+    }
   })
 
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {

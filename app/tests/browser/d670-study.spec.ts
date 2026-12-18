@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { d670Questions } from '../../src/core/d670-course'
+import { d670Questions, d670Content } from '../../src/core/d670-course'
 // D670 on the shared course study screen: same lessons, practice and saves as D669, its own save key,
 // no rewards yet, and the course choice is remembered and shared with the Trial Chamber.
 for (const width of [390, 1366])
@@ -65,6 +65,25 @@ for (const width of [390, 1366])
       page.getByRole('heading', { name: 'Lesson 1: Inclusive Literacy Strategies — Summary and Review' }),
     ).toBeVisible()
     await expect(page.getByRole('button', { name: 'Guided topic questions (10)' })).toBeVisible()
+
+    await page.getByRole('combobox', { name: 'Lesson', exact: true }).selectOption('1')
+    await expect(
+      page.getByRole('heading', { name: 'Introduction to Comprehensive Literacy Interventions' }),
+    ).toBeVisible()
+    await page.getByRole('button', { name: 'Guided topic questions (8)' }).click()
+    const intro = d670Content.sections[1].lessons[1].sublessons![0]
+    const mixed = d670Content.topicPractice(1, 'guided', intro, 1).questions
+    const encountered = new Set<string>()
+    for (const q of mixed) {
+      await expect(page.getByRole('heading', { name: q.prompt, exact: true })).toBeVisible()
+      await page.getByRole('button', { name: q.answer, exact: true }).click()
+      await expect(page.getByText(q.source!, { exact: true })).toHaveCount(0)
+      encountered.add(q.source!.startsWith('WGU') ? 'supplied' : 'original')
+      if (encountered.size === 2) break
+      await page.getByRole('button', { name: 'Next question', exact: true }).click()
+    }
+    expect(encountered.size).toBe(2)
+    await page.getByRole('button', { name: 'End session' }).click()
 
     // The Trial Chamber follows the same course choice; D669 is still one choice away.
     await page.goto('/#/trials')

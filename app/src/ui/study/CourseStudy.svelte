@@ -327,6 +327,10 @@
           {C.sections.length === 1 ? 'The section is open.' : 'All ' + C.sections.length + ' sections are open.'} Choose a
           section to study its lessons or begin its questions directly.
         </p>
+        <small>
+          Practice combines course review and supplemental questions; it is not an official assessment. Item sources are
+          not shown during practice.
+        </small>
         <button class="portal" disabled={busy || !canStart || !mistakes.length} onclick={repairMistakes}>
           Repair mistakes ({mistakes.length})
         </button>
@@ -662,7 +666,6 @@
                     {#if growthNotice.length}<div class="guardian-growth" role="status">
                         {#each growthNotice as message}<p>{message}</p>{/each}<a href="#/sanctuary">Visit Sanctuary</a>
                       </div>{/if}
-                    {#if question.source}<small>{question.source}</small>{/if}
                   </div>
                 {/if}
               {/each}

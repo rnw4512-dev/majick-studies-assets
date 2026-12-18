@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { builtInCourses } from '../src/core/games/builtin-courses'
 import { checkActivity } from '../src/core/games/activity-engine'
-import { d670Topics } from '../src/core/d670-content'
+import { d670Topics, d670PracticeIds } from '../src/core/d670-content'
 import { workshopMastery } from '../src/core/games/workshop-mastery'
 import { newWorkspace } from '../src/core/workspace'
 // D670 Game Realm pack (owner request 2026-12-16): built from D670 study content only.
@@ -19,12 +19,15 @@ describe('D670 game pack', () => {
     for (const w of ['construct', 'transport', 'disrupt', 'destruct', 'dehydrate']) expect(built).toContain(w)
   })
   it('turns every D670 practice item into an oracle decision', () => {
-    const ids = d670Topics.flatMap(t => t.questions.map(q => q.id))
+    const ids = d670Topics.flatMap(t => d670PracticeIds(t))
     expect(p.diagnosis.map(d => d.id)).toEqual(ids)
     expect(p.diagnosis.every(d => d.options.includes(d.answer))).toBe(true)
     const inclusive = p.diagnosis.filter(d => d.topic?.startsWith('d670-2-1-'))
     expect(inclusive).toHaveLength(34)
     expect(inclusive.every(d => d.competency === '2068.3.2')).toBe(true)
+    const intervention = p.diagnosis.filter(d => d.topic === 'd670-2-2-intro')
+    expect(intervention).toHaveLength(8)
+    expect(intervention.every(d => d.competency === '2068.3.2')).toBe(true)
   })
   it('gives every council case evidence, an answer among its options and a reason for every option', () => {
     for (const d of p.council) {

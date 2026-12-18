@@ -4,7 +4,7 @@
 import type { Activity } from './activity-engine'
 import type { MatchPack } from './matching-engine'
 import type { Decision } from './decision-engine'
-import { d670Topics } from '../d670-content'
+import { d670Topics, d670PracticeIds } from '../d670-content'
 
 const make = (
   id: string,
@@ -306,16 +306,19 @@ export const d670WritingRope: MatchPack = {
 
 // Learning Oracle: the D670 practice items as clue-based decisions.
 export const d670Oracle: Decision[] = d670Topics.flatMap(t =>
-  t.questions.map(q => ({
-    id: q.id,
-    course: 'D670',
-    competency: t.id.startsWith('d670-2-') ? '2068.3.2' : '2068.3.1',
-    topic: t.id,
-    prompt: q.prompt,
-    options: [...q.options],
-    answer: q.answer,
-    why: q.why,
-  })),
+  d670PracticeIds(t).map(id => {
+    const q = t.questions.find(item => item.id === id)!
+    return {
+      id: q.id,
+      course: 'D670',
+      competency: t.id.startsWith('d670-2-') ? '2068.3.2' : '2068.3.1',
+      topic: t.id,
+      prompt: q.prompt,
+      options: [...q.options],
+      answer: q.answer,
+      why: q.why,
+    }
+  }),
 )
 
 // Intervention Council: fictional vocabulary-intervention cases built around the PA's approved words.

@@ -1,7 +1,7 @@
 // The D670 course, built from the supplied D670 study notes (d670-content.ts) and the course
 // catalog, in the same shape as D669 so both courses share the study screens and selectors.
 import { d670 } from './course-catalog'
-import { d670Topics } from './d670-content'
+import { d670Topics, d670PracticeIds } from './d670-content'
 import { createCourseContent, type CourseQuestion, type Section } from './course/content'
 import { createStudyEngine } from './course/study'
 
@@ -17,12 +17,14 @@ const topicView = (topic: D670Topic) => ({
   id: topic.id,
   title: topic.title,
   keyIdeas: [...topic.notes],
+  ...(topic.id.startsWith('d670-2-') ? { quizIds: d670PracticeIds(topic) } : {}),
   terms: Object.fromEntries(Object.entries(topic.terms).map(([key, text]) => [termLabel(key), text])),
   ...('resources' in topic ? { resources: [...topic.resources] } : {}),
   ...('reflection' in topic ? { reflection: [...topic.reflection] } : {}),
 })
 const firstTopics = d670Topics.filter(topic => topic.id.startsWith('d670-1-'))
-const secondTopics = d670Topics.filter(topic => topic.id.startsWith('d670-2-1-'))
+const inclusiveTopics = d670Topics.filter(topic => topic.id.startsWith('d670-2-1-'))
+const interventionTopics = d670Topics.filter(topic => topic.id.startsWith('d670-2-2-'))
 
 export const d670Sections: Section[] = [
   {
@@ -45,7 +47,12 @@ export const d670Sections: Section[] = [
       {
         id: 'd670-s2-l1',
         title: d670.sections[1].lessons[0].title,
-        sublessons: secondTopics.map(topicView),
+        sublessons: inclusiveTopics.map(topicView),
+      },
+      {
+        id: 'd670-s2-l2',
+        title: d670.sections[1].lessons[1].title,
+        sublessons: interventionTopics.map(topicView),
       },
     ],
   },

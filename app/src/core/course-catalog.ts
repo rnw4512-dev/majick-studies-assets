@@ -33,7 +33,10 @@ export const d670 = {
             'Lesson 1: Inclusive Literacy Strategies — Summary and Review',
           ],
         },
-        { title: 'Comprehensive Literacy Intervention Techniques', topics: [] },
+        {
+          title: 'Comprehensive Literacy Intervention Techniques',
+          topics: ['Introduction to Comprehensive Literacy Interventions'],
+        },
         { title: 'Planning Assessments for Instructional Insights and Progress Monitoring', topics: [] },
         { title: 'Vocabulary Instruction and Formative Assessment Integration', topics: [] },
       ],
