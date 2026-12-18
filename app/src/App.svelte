@@ -193,7 +193,7 @@
           <section class="welcome-copy" aria-label="Welcome to Aetheria">
             <p>Bring over your old-app progress in Scholar’s Archive, or begin studying here. Your original application remains untouched.</p>
             <a class="portal" href={roomLink('learn')}>Explore Learning Lab <PortalArrow/></a>
-            <a class="portal" href="#/trials/pa">D670 PA rehearsal <PortalArrow/></a>
+            <a class="portal" href="#/trials/pa">PA rehearsal in the Trial Chamber <PortalArrow/></a>
           </section>
           <section aria-labelledby="rooms-heading">
             <h2 id="rooms-heading" class="section-heading">Explore the Collegium</h2>

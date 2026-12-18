@@ -6,6 +6,7 @@
     newSession, readRecord, saveSession, answerStep, nextStep, sessionSummary, saveRubricNote,
     type Rehearsal, type RehearsalMode, type RehearsalSession,
   } from '../../core/pa-rehearsal'
+  import RoomScene from '../magic/RoomScene.svelte'
   import type { Course } from '../../core/courses'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
@@ -41,6 +42,17 @@
   let summary = $derived(session ? sessionSummary(rehearsal, session) : null)
   let rubricNotes = $derived(course.study.studyFrom(workspace.state.progress).rubric ?? {})
   let activeStudent = $derived(session && !session.complete ? step?.student : undefined)
+  // One rune per teaching step: gold when right the first time, silver when corrected, lit when current.
+  let runes = $derived(
+    session
+      ? steps.map((_, i) => {
+          const tries = session.attempts.filter(a => a.step === i)
+          if (tries.some(a => a.correct)) return tries[0].correct ? 'first' : 'corrected'
+          return i === session.step && !session.complete ? 'current' : 'ahead'
+        })
+      : [],
+  )
+  const runeLabel = { first: 'right first time', corrected: 'corrected', current: 'current step', ahead: 'not yet' }
   const mapExample = (i: number) => [word.definition, word.synonym, word.antonym, word.drawing][i]
 
   async function commit(edit: (state: WorkspaceState) => void): Promise<boolean> {
@@ -95,7 +107,7 @@
 <section class="pa d669-course" aria-label={course.id + ' performance assessment rehearsal'}>
   <header class="d669-glass pa-head">
     <div>
-      <p class="eyebrow">{course.id} · Trial Chamber</p>
+      <p class="eyebrow">{course.id} · Trial Chamber quest</p>
       <h2>{rehearsal.title}</h2>
       <p>{rehearsal.intro}</p>
     </div>
@@ -141,14 +153,19 @@
   </div>
 
   {#if session && summary}
+    <div class="d669-reading-room">
+    <RoomScene room="trials" portrait />
     <article class="d669-paper rehearsal" aria-label="Simulated student practice">
       <div class="progress-row">
         <strong>{session.word.toUpperCase()} · {session.mode === 'guided' ? 'Guided practice' : 'Rehearsal'}</strong>
         <span>{summary.corrected}/{summary.total} steps practiced</span>
       </div>
       <progress max={summary.total} value={summary.corrected} aria-label="Rehearsal progress"></progress>
+      <ol class="runes" aria-label="Trial steps">
+        {#each runes as rune, i}<li class={rune} title={'Step ' + (i + 1) + ': ' + runeLabel[rune]}><span class="sr-only">Step {i + 1}: {runeLabel[rune]}</span></li>{/each}
+      </ol>
       {#if session.complete}
-        <h3>Rehearsal complete</h3>
+        <h3>Trial complete</h3>
         <p><strong>{summary.firstCorrect}/{summary.total}</strong> first-try decisions · {summary.corrected} corrected steps · {summary.checked}/{rehearsal.checklist.length} self-checked teaching actions.</p>
         <p>Review the checklist, learner evidence, and your word map below. Rehearse missed moves with a different word next time. This is practice feedback, not a WGU rubric score.</p>
       {:else if step}
@@ -183,6 +200,7 @@
         {/if}
       {/if}
     </article>
+    </div>
 
     <details class="d669-glass" open={session.complete}>
       <summary>Complete teacher script and word reference</summary>
@@ -284,6 +302,12 @@
   .initial { border: 1px solid #c7a978; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; flex: none; border-radius: 50%; background: #59406e; color: #fff1dc; font-weight: 700; }
   .initial.active { background: #246050; box-shadow: 0 0 8px #8debc9; border-color: #94ead0; }
   .rehearsal { width: 100%; box-sizing: border-box; }
+  .runes { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0 0 0.5rem; padding: 0; }
+  .runes li { width: 1.1rem; height: 1.1rem; transform: rotate(45deg); border: 1px solid #8a6a3a; background: #e9dcc0; }
+  .runes li.first { background: #d9a83a; border-color: #7a5512; box-shadow: 0 0 6px #e8c46a; }
+  .runes li.corrected { background: #b9bdc6; border-color: #5d6270; }
+  .runes li.current { background: #f7ecd2; border: 2px solid #276951; box-shadow: 0 0 6px #6fcfa9; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .progress-row { display: flex; gap: 0.5rem; justify-content: space-between; flex-wrap: wrap; }
   progress { width: 100%; height: 12px; accent-color: #276951; margin: 0.65rem 0; }
   .student-voice { background: #eddfc3; border-left: 4px solid #765629; border-radius: 0.4rem; padding: 0.75rem; margin: 0.7rem 0; }

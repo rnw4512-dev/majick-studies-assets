@@ -34,3 +34,18 @@ describe('D670 simulated vocabulary rehearsal',()=>{
   expect(workspace.state.progress.existing).toEqual({seen:true})
  })
 })
+
+describe('PA rehearsal choices are not guessable by length or position',()=>{
+ it('keeps the right response from standing out',()=>{
+  let longest=0,total=0,ratios=0
+  for(const key of wordKeys)paSteps(key).forEach(s=>{
+   const others=s.options.filter((_,i)=>i!==s.answer).map(o=>o.length)
+   total++;if(s.options[s.answer].length>Math.max(...others))longest++
+   ratios+=s.options[s.answer].length/(others.reduce((a,b)=>a+b,0)/others.length)
+  })
+  // Same rule as the D669 question bank: the right answer is the longest in at most 30% of items.
+  expect(longest/total).toBeLessThanOrEqual(0.3)
+  expect(ratios/total).toBeGreaterThan(0.9)
+  expect(ratios/total).toBeLessThan(1.15)
+ })
+})

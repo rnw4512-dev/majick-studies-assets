@@ -5,7 +5,7 @@ test('PA rehearsal corrects misconceptions, saves word map and resumes without a
  await page.getByLabel('Practice mode').selectOption('rehearsal')
  await page.getByRole('button',{name:'Start new rehearsal'}).click()
  await expect(page.getByText('Step 1 of 11')).toBeVisible()
- await page.getByRole('button',{name:/Today we’re learning construct\. I’ll explain it first/}).click()
+ await page.getByRole('button',{name:/I’ll read you the dictionary definition/}).click()
  await expect(page.getByText('Try a different approach')).toBeVisible()
  await expect(page.getByText('A stronger response to rehearse:')).toBeVisible()
  await expect(page.getByText('Follow-up script:')).toBeVisible()
