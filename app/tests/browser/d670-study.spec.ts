@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { d670Questions } from '../../src/core/d670-course'
 // D670 on the shared course study screen: same lessons, practice and saves as D669, its own save key,
-// no rewards yet, and the course choice is remembered and shared with the Trial Chamber.
+// rewards like D669, and the course choice is remembered and shared with the Trial Chamber.
 for (const width of [390, 1366])
   test('D670 studies on the shared course screen ' + width, async ({ page }) => {
     const errors: string[] = []
@@ -29,17 +29,22 @@ for (const width of [390, 1366])
     await expect(page.getByText('The Star Scholar explains:')).toBeVisible()
     await page.getByRole('button', { name: 'End session' }).click()
 
-    // Independent practice is saved as evidence and survives a reload; D670 grants no rewards yet.
+    // Independent practice is saved as evidence, earns rewards and survives a reload.
     await page.getByRole('button', { name: 'Course home' }).click()
     await page.getByRole('button', { name: 'Independent section 1' }).click()
     await page.getByRole('button', { name: 'Evaluate', exact: true }).click()
     await expect(page.locator('.d669-feedback strong').first()).toHaveText('Correct')
-    await expect(page.getByLabel('Study rewards')).toContainText('0 XP')
+    // D670 earns rewards like D669: a first correct independent answer gives 10 XP.
+    await expect(page.getByLabel('Study rewards')).toContainText('10 XP')
     await page.reload()
     await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('D670')
     await page.getByRole('button', { name: 'Course home' }).click()
     await expect(
-      page.getByText('Independent and test coverage: 1 / ' + d670Questions.length + ' attempted · 1 currently correct'),
+      page.getByText(
+        'Independent and test coverage: 1 / ' +
+          d670Questions.filter(q => q.section === 'Section 1').length +
+          ' attempted · 1 currently correct',
+      ),
     ).toBeVisible()
 
     // The Trial Chamber follows the same course choice; D669 is still one choice away.

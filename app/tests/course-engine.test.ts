@@ -33,7 +33,21 @@ describe('shared course engine', () => {
   it('places every D670 question in a D670 lesson topic', () => {
     const topics = d670Content.sections.flatMap(s => s.lessons.flatMap(l => l.sublessons ?? []))
     for (const q of d670Questions) expect(topics.some(t => belongsToTopic(q, t))).toBe(true)
-    expect(d670Content.sectionPractice(0, 'independent').length).toBe(d670Questions.length)
+    const perSection = d670Content.sections.map((_, i) => d670Content.sectionPractice(i, 'independent').length)
+    expect(perSection.reduce((a, b) => a + b, 0)).toBe(d670Questions.length)
+    expect(d670Content.sections.map(s => s.title.split(':')[0])).toEqual(['Section 1', 'Section 2'])
+    // Lessons keep the catalog's order.
+    expect(d670Content.sections[0].lessons.map(l => l.title)).toEqual([
+      'Characteristics of Literacy Acquisition',
+      'The Impact of Vocabulary on Reading Comprehension',
+      'Planning for Instruction',
+    ])
+  })
+
+  it('ships no WGU-supplied quiz or test items (Aetheria is public)', () => {
+    const topics = d670Content.sections.flatMap(s => s.lessons.flatMap(l => l.sublessons ?? []))
+    expect(topics.filter(t => /official wgu/i.test(t.title))).toEqual([])
+    expect(d670Questions.filter(q => /wgu/i.test(q.id))).toEqual([])
   })
 
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
@@ -52,15 +66,32 @@ describe('shared course engine', () => {
     expect((state.progress.d670StudyV1 as JsonObject).rubric).toEqual({ A1: 'Review text selection' })
   })
 
-  it('records D670 answers as evidence without touching rewards', () => {
+  it('rewards D670 answers like D669, under its own receipts', () => {
     const state = fresh()
-    const before = JSON.stringify(state.rewards)
     const q = d670Questions[0]
     d670Study.updateStudy(state, s => d670Study.startStudy(s, 'independent', [q]))
     d670Study.submitAnswer(state, q.answer)
     expect(d670Study.studyFrom(state.progress).attempts).toHaveLength(1)
-    expect(JSON.stringify(state.rewards)).toBe(before)
+    expect(state.rewards.receipts['d670:first-correct:' + q.id]).toBe(true)
+    expect(state.rewards.xp).toBe(10)
     expect(state.progress.d669StudyV1).toBeUndefined()
+  })
+
+  it('pays earlier D670 answers nothing until answered again, then once, without a fragment', () => {
+    const state = fresh()
+    const q = d670Questions[0]
+    state.progress.d670StudyV1 = {
+      attempts: [
+        { question: q.id, chosen: q.answer, correct: true, mode: 'independent', at: '2026-12-15T10:00:00.000Z' },
+      ],
+    }
+    expect(state.rewards.xp).toBe(0)
+    for (let i = 0; i < 2; i++) {
+      d670Study.updateStudy(state, s => d670Study.startStudy(s, 'independent', [q]))
+      d670Study.submitAnswer(state, q.answer)
+    }
+    expect(state.rewards.xp).toBe(10)
+    expect(state.rewards.fragments).toBe(0)
   })
 
   it('sets damaged study data aside in `unreadable` instead of deleting it', () => {

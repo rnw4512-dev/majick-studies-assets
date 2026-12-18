@@ -1,3 +1,6 @@
+// D670 study notes and practice, by topic. Notes summarize supplied WGU lesson pages; practice items are original.
+// WGU's own guided practice, knowledge checks, quizzes and competency test are not included here:
+// Aetheria is a public site, so those stay in the WGU course (owner decision 2026-12-18).
 export const d670Topics = [
   {
     id: 'd670-1-1',
@@ -7,7 +10,9 @@ export const d670Topics = [
       'Select words relevant to the text, developmental level and prior knowledge; prioritize general academic usefulness.',
       'Interleaving layers vocabulary, comprehension and writing. Connect definitions with context clues and sentence writing; synonyms and antonyms with comparison and paragraph construction; word usage with summarizing.',
     ],
-    terms: { interleaving: 'Layering literacy skills so learners experience how they work together' },
+    terms: {
+      interleaving: 'Layering literacy skills so learners experience how they work together',
+    },
     questions: [
       {
         id: 'd670-v1',
@@ -310,5 +315,2215 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-1-6',
+    title: '1.5 Identifying Text Structure and Language Structure',
+    notes: [
+      'Description organizes characteristics and details; cause and effect connects reasons and outcomes; compare and contrast organizes similarities and differences; sequence orders events or steps; problem and solution connects challenges with responses.',
+      'Guided practice also recognizes narrative, persuasive, chronological and sequential classifications. Chronological refers to time order; sequential refers to ordered steps. Narrative includes characters, setting and plot; persuasive texts aim to influence opinions.',
+      'Review selected passages for longer sentences, unfamiliar phrases and Tier 3 words requiring support.',
+      'Teach signal words alongside the actual relationships between ideas. Use detail maps, cause-effect maps, Venn diagrams, timelines and problem-solution organizers.',
+      'Language structure includes grammar, syntax and semantics. Explicitly unpack challenging sentences and connect reading to writing.',
+      'Scarborough’s Reading Rope: language comprehension includes background knowledge, vocabulary, language structures, verbal reasoning and literacy knowledge. Word recognition includes phonological awareness, decoding and sight recognition. Both coordinate in skilled reading.',
+    ],
+    terms: {
+      textStructures: 'Organizational patterns of information in a text',
+      languageStructure: 'Rules and patterns for combining words into meaningful language',
+      grammar: 'Rules and conventions governing language use',
+      syntax: 'Arrangement of words into phrases, clauses and sentences',
+      semantics: 'Meaning in language',
+    },
+    questions: [
+      {
+        id: 'd670-ts1',
+        prompt:
+          'A passage explains how reduced rainfall leads to lower crop yields. Which organizer best represents its central relationship?',
+        options: ['Timeline', 'Cause-effect map', 'Venn diagram', 'Description web'],
+        answer: 'Cause-effect map',
+        why: 'The passage connects a condition to its consequence.',
+      },
+      {
+        id: 'd670-ts2',
+        prompt: 'Students compare the adaptations of desert and rainforest animals. Which organizer fits?',
+        options: ['Sequence chart', 'Cause-effect chain', 'Venn diagram', 'Problem-solution chart'],
+        answer: 'Venn diagram',
+        why: 'A Venn diagram organizes shared and distinct characteristics.',
+      },
+      {
+        id: 'd670-ts3',
+        prompt: 'A passage presents water shortages and evaluates conservation methods. Which structure dominates?',
+        options: ['Problem and solution', 'Description', 'Chronology', 'Compare and contrast'],
+        answer: 'Problem and solution',
+        why: 'The text presents a challenge and possible responses.',
+      },
+      {
+        id: 'd670-ts4',
+        prompt: 'A text lists the physical characteristics of a rainforest canopy. Which structure is emphasized?',
+        options: ['Sequence', 'Cause and effect', 'Problem and solution', 'Description'],
+        answer: 'Description',
+        why: 'Characteristics and details describe the topic.',
+      },
+      {
+        id: 'd670-ts5',
+        prompt: 'Students arrange the stages of a seed’s growth in order. Which structure are they practicing?',
+        options: ['Compare and contrast', 'Chronology or sequence', 'Description', 'Problem and solution'],
+        answer: 'Chronology or sequence',
+        why: 'Sequence organizes stages in order.',
+      },
+      {
+        id: 'd670-ts6',
+        prompt:
+          'A learner reads each word accurately but misunderstands who performed an action in a complex sentence. What should the teacher examine?',
+        options: ['Phoneme segmentation', 'Letter-sound correspondence', 'Syntax', 'Sight recognition'],
+        answer: 'Syntax',
+        why: 'Syntax helps readers interpret relationships among sentence elements.',
+      },
+      {
+        id: 'd670-ts7',
+        prompt: 'Which component belongs to language comprehension in Scarborough’s Reading Rope?',
+        options: ['Language structures', 'Decoding', 'Sight recognition', 'Phonological awareness'],
+        answer: 'Language structures',
+        why: 'Language structures support comprehension; the other components belong to word recognition.',
+      },
+      {
+        id: 'd670-ts8',
+        prompt: 'Which instructional activity connects text structure to writing?',
+        options: [
+          'Copy a list of transition words',
+          'Read a passage aloud repeatedly',
+          'Sort words by spelling pattern',
+          'Analyze a cause-effect passage and write a paragraph explaining a new causal relationship',
+        ],
+        answer: 'Analyze a cause-effect passage and write a paragraph explaining a new causal relationship',
+        why: 'Students transfer an organizational pattern from reading to written expression.',
+      },
+      {
+        id: 'd670-ts9',
+        prompt:
+          'A teacher prepares a passage containing embedded clauses and unfamiliar scientific terms. Which preparation best addresses difficult language?',
+        options: [
+          'Preview the cover only',
+          'Model sentence relationships and preteach relevant Tier 3 terms',
+          'Identify the genre only',
+          'Ask students to list chronological events',
+        ],
+        answer: 'Model sentence relationships and preteach relevant Tier 3 terms',
+        why: 'The guided practice emphasizes complex sentences, unfamiliar phrases and specialized vocabulary.',
+      },
+      {
+        id: 'd670-ts10',
+        prompt:
+          'A passage explains the steps for assembling a model rather than recounting historical events. Which classification is most precise?',
+        options: ['Persuasive', 'Narrative', 'Sequential', 'Descriptive'],
+        answer: 'Sequential',
+        why: 'Sequential structure organizes steps or procedures in order.',
+      },
+    ],
+  },
+  {
+    id: 'd670-l1-review',
+    title: 'Lesson 1 Summary: Characteristics of Literacy Acquisition',
+    notes: [
+      'Literacy acquisition integrates writing, vocabulary and comprehension. Writing supports coherent expression, vocabulary provides language tools for complex texts, and comprehension supports meaning and critical thinking.',
+      'The writing process develops language, text organization and written communication. Tier 2 vocabulary supports comprehension across subjects and contexts.',
+      'Before-reading instruction prepares readers by activating prior knowledge, establishing a purpose and engaging students with the text. Lesson 2 extends this work into during-reading instruction.',
+    ],
+    terms: {
+      beforeReadingInstruction: 'Strategies, activities and guidance that prepare readers before engaging with a text',
+    },
+    questions: [
+      {
+        id: 'd670-l1r1',
+        prompt: 'Which lesson plan best integrates the three components of literacy acquisition?',
+        options: [
+          'Teach spelling lists and assess handwriting',
+          'Preview background knowledge, teach academic vocabulary, read for a purpose and write an evidence-based response',
+          'Assign independent reading and record completion',
+          'Teach grammar rules without a text',
+        ],
+        answer:
+          'Preview background knowledge, teach academic vocabulary, read for a purpose and write an evidence-based response',
+        why: 'The plan connects vocabulary, comprehension and written expression.',
+      },
+      {
+        id: 'd670-l1r2',
+        prompt: 'Why prioritize Tier 2 vocabulary when preparing students for complex texts across subjects?',
+        options: [
+          'It replaces the need for comprehension strategies',
+          'It focuses exclusively on technical terminology',
+          'It provides versatile academic language useful across contexts',
+          'It eliminates the need for background knowledge',
+        ],
+        answer: 'It provides versatile academic language useful across contexts',
+        why: 'Tier 2 words support comprehension across disciplines.',
+      },
+      {
+        id: 'd670-l1r3',
+        prompt: 'Which activity best prepares students before reading an unfamiliar informational text?',
+        options: [
+          'Grade a final written response',
+          'Ask students to revise a completed summary',
+          'Evaluate their answers after reading',
+          'Activate relevant knowledge and establish a specific reading goal',
+        ],
+        answer: 'Activate relevant knowledge and establish a specific reading goal',
+        why: 'Before-reading instruction prepares students for purposeful engagement.',
+      },
+      {
+        id: 'd670-l1r4',
+        prompt: 'How does the writing process contribute to literacy acquisition?',
+        options: [
+          'It develops organization, language refinement and coherent expression',
+          'It separates writing from reading comprehension',
+          'It prioritizes copying over meaning',
+          'It limits revision to spelling',
+        ],
+        answer: 'It develops organization, language refinement and coherent expression',
+        why: 'Writing develops language skills, organization and effective communication.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s1-l2-intro',
+    title: 'Lesson 2 Introduction: The Impact of Vocabulary on Reading Comprehension',
+    notes: [
+      'Learning objective: You will integrate evidence-based vocabulary strategies to support comprehension.',
+      'During-reading strategies include making predictions, questioning, making inferences, making connections and comprehension monitoring. They support engagement, critical thinking and transfer.',
+      'Integrate vocabulary-building activities with comprehension strategies to support recognition and understanding of unfamiliar words in context.',
+      'After-reading strategies support reflection, consolidation and extension of understanding.',
+    ],
+    terms: {
+      prediction: 'Anticipating what may happen next using available information',
+      inference: 'Drawing a conclusion using evidence and prior knowledge',
+      comprehensionMonitoring: 'Checking understanding and addressing confusion while reading',
+    },
+    questions: [],
+  },
+  {
+    id: 'd670-s1-l2-1',
+    title: '2.1 Reading Comprehension: Make Predictions',
+    notes: [
+      'Grades 4–6 predictions use explicit textual clues, background knowledge and reasoning. Students justify and revise predictions as new evidence emerges.',
+      'DRTA (Directed Reading Thinking Activity) guides students through predicting, reading and thinking. Begin with titles, headings and illustrations; stop during reading to confirm or revise predictions using new evidence.',
+      'A reasonable prediction need not come true. Evaluate the evidence and reasoning rather than the outcome alone.',
+      'Course resource: DRTA Prediction Log https://lrps.wgu.edu/provision/454052964',
+    ],
+    terms: {
+      inference: 'Drawing logical conclusions from implicit information using prior knowledge and context clues',
+      prediction: 'Anticipating what may happen next using evidence and reasoning',
+      DRTA: 'Directed Reading Thinking Activity: structured predicting, reading and thinking',
+      justification: 'Evidence and reasoning supporting a conclusion',
+      predictionRevision: 'Adjusting a prediction based on new information',
+    },
+    questions: [
+      {
+        id: 'd670-pred1',
+        prompt:
+          'A character packs a suitcase after receiving an urgent message. Which response is the strongest prediction?',
+        options: [
+          'The character may leave soon because packing suggests preparation for travel',
+          'The character is definitely moving overseas',
+          'Suitcases have handles',
+          'The story will end happily',
+        ],
+        answer: 'The character may leave soon because packing suggests preparation for travel',
+        why: 'The prediction links a specific clue with reasonable background knowledge.',
+      },
+      {
+        id: 'd670-pred2',
+        prompt:
+          "During DRTA, new evidence contradicts a student's initial prediction. What should the teacher encourage?",
+        options: [
+          'Keep the original answer',
+          'Stop making predictions',
+          'Revise the prediction and explain the new evidence',
+          'Wait until the teacher reveals the ending',
+        ],
+        answer: 'Revise the prediction and explain the new evidence',
+        why: 'DRTA encourages flexible evidence-based thinking.',
+      },
+      {
+        id: 'd670-pred3',
+        prompt: 'Which sequence best represents DRTA?',
+        options: [
+          'Read, copy, memorize',
+          'Predict, read, evaluate and revise',
+          'Summarize, spell, publish',
+          'Decode, time, grade',
+        ],
+        answer: 'Predict, read, evaluate and revise',
+        why: 'DRTA guides prediction and ongoing evaluation during reading.',
+      },
+      {
+        id: 'd670-pred4',
+        prompt: 'Which response is an inference rather than a prediction?',
+        options: [
+          'The character may leave tomorrow',
+          'The storm may worsen',
+          'The team may win next week',
+          'The character feels anxious, as shown by trembling hands',
+        ],
+        answer: 'The character feels anxious, as shown by trembling hands',
+        why: 'The response draws a conclusion about an implied current state.',
+      },
+      {
+        id: 'd670-pred5',
+        prompt: 'How should a teacher evaluate a prediction that does not come true?',
+        options: [
+          'Examine whether the original evidence and reasoning were reasonable',
+          'Mark it incorrect automatically',
+          'Require the student to memorize the ending',
+          'Ignore the reasoning',
+        ],
+        answer: 'Examine whether the original evidence and reasoning were reasonable',
+        why: 'Prediction quality depends on available evidence and reasoning.',
+      },
+      {
+        id: 'd670-pred6',
+        prompt: 'Which activity best develops upper elementary prediction skills?',
+        options: [
+          'Guess from a picture without explanation',
+          "Record the teacher's prediction",
+          'Cite textual clues, explain reasoning and revise at stopping points',
+          'Read the final page first',
+        ],
+        answer: 'Cite textual clues, explain reasoning and revise at stopping points',
+        why: 'Upper elementary students justify and revise predictions using evidence.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s1-l2-1-video',
+    title: '2.1 Video Study: Make and Adjust Predictions',
+    notes: [
+      'Source: WGU supplied transcript, Making Predictions to Help with Reading Comprehension, pages 1–3. Debbie explicitly introduces the strategy and elicits a student definition.',
+      'During An Extraordinary Egg, the teacher previews the cover and title, notices the word extraordinary, and pauses to ask where the third frog might be.',
+      'The teacher invites several predictions, reads on to check them and asks students whether predicting helped them enjoy the story.',
+      'Supplemental grades 4–6 application: require specific textual evidence, justification and recorded revisions. These extensions are not explicitly demonstrated in the transcript.',
+    ],
+    terms: {},
+    questions: [
+      {
+        id: 'd670-predvid1',
+        prompt:
+          'In the demonstration, Debbie asks where the third frog might be, then reads the rest of the page. What strategy does this illustrate?',
+        options: [
+          'Making and checking predictions',
+          'Final summative assessment',
+          'Phoneme blending',
+          'Editing a draft',
+        ],
+        answer: 'Making and checking predictions',
+        why: 'Students anticipate an event and read further to check their thinking.',
+      },
+      {
+        id: 'd670-predvid2',
+        prompt:
+          'Before reading An Extraordinary Egg, Debbie examines the cover and title. What is the instructional purpose?',
+        options: [
+          'Measure oral reading rate',
+          'Provide clues for initial predictions',
+          'Assess final comprehension',
+          'Teach punctuation',
+        ],
+        answer: 'Provide clues for initial predictions',
+        why: 'Text features provide information students can use to anticipate content.',
+      },
+      {
+        id: 'd670-predvid3',
+        prompt: 'Which extension would strengthen the demonstrated routine for grades 4–6?',
+        options: [
+          'Require everyone to make the same guess',
+          'Reveal the ending before reading',
+          'Ask students to cite evidence and justify revisions',
+          'Remove stopping points',
+        ],
+        answer: 'Ask students to cite evidence and justify revisions',
+        why: 'Upper elementary prediction instruction emphasizes evidence-based reasoning and revision.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s1-l2-questioning',
+    title: "2.2 Questioning Using Bloom's Taxonomy",
+    notes: [
+      'Questioning before, during and after reading supports active meaning construction, clarification, connections and comprehension monitoring.',
+      "Bloom's six levels: Remember, Understand, Apply, Analyze, Evaluate, Create. Tier 2 academic vocabulary supports understanding and generating questions.",
+      'Video transcript Writing Higher Order Questions: teacher uses Frayer Model quadrants as brainstorming, Costa question starters, Bloom verb cards and text observations to generate questions about Iqbal.',
+      'Students notice quotations, surprising details and reactions, then turn observations into questions. The teacher encourages student ownership of questioning.',
+      "Supplemental Charlotte's Web application: recall characters and setting; explain Charlotte's motivation; apply friendship lessons; compare relationships; justify judgments; create an alternative scene.",
+    ],
+    terms: {
+      bloomsTaxonomy: 'Hierarchical framework categorizing cognitive processes into six levels',
+      questioning: 'Generating and answering questions to construct meaning and monitor comprehension',
+      higherOrderThinking: 'Analysis, evaluation and creation',
+      frayerModel: 'Four-quadrant organizer used in the demonstration to brainstorm questions',
+    },
+    questions: [
+      {
+        id: 'd670-bloom1',
+        prompt:
+          'A student notices a surprising quotation and turns it into a question. Which strategy from the video is illustrated?',
+        options: ['Text observations', 'Timed decoding', 'Final grading', 'Copying definitions'],
+        answer: 'Text observations',
+        why: 'The teacher encourages students to transform observations into questions.',
+      },
+      {
+        id: 'd670-bloom2',
+        prompt: 'Which support helps students formulate questions at different cognitive levels?',
+        options: ['Only yes/no prompts', 'Bloom verb starter cards', 'Reading speed chart', 'Spelling dictation'],
+        answer: 'Bloom verb starter cards',
+        why: 'The demonstration uses cards with verbs at different levels.',
+      },
+      {
+        id: 'd670-bloom3',
+        prompt:
+          'A learner cannot understand a question asking them to justify a decision. What support is most relevant?',
+        options: [
+          'Skip the question',
+          'Give the answer',
+          'Explicitly teach the academic meaning of justify',
+          'Measure phoneme awareness',
+        ],
+        answer: 'Explicitly teach the academic meaning of justify',
+        why: 'Tier 2 vocabulary supports understanding the cognitive demand.',
+      },
+      {
+        id: 'd670-bloom4',
+        prompt: 'Which task most directly targets evaluation?',
+        options: [
+          'Name the characters',
+          'Retell the events',
+          'List unfamiliar words',
+          "Judge a character's decision and defend the judgment with evidence",
+        ],
+        answer: "Judge a character's decision and defend the judgment with evidence",
+        why: 'Evaluation requires a supported judgment.',
+      },
+      {
+        id: 'd670-bloom5',
+        prompt: 'Which activity promotes independent comprehension monitoring?',
+        options: [
+          'Generate questions about confusing passages and seek evidence',
+          'Wait for the teacher to ask every question',
+          'Copy answers from peers',
+          'Read without stopping to think',
+        ],
+        answer: 'Generate questions about confusing passages and seek evidence',
+        why: 'Student-generated questions support active monitoring.',
+      },
+      {
+        id: 'd670-bloom6',
+        prompt: 'A teacher asks students to develop a new solution to a story problem. Which level is targeted?',
+        options: ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 'Create'],
+        answer: 'Create',
+        why: 'Creating an original solution targets Create.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s1-l2-3',
+    title: '2.3 Reading Comprehension: Make Inferences & Connections',
+    notes: [
+      'Inferencing combines text, visuals and background knowledge to construct meaning not directly stated. Complex texts increasingly require textual clues and prior knowledge.',
+      'Explicitly teach students to notice gaps, identify clues, activate relevant knowledge and adjust interpretations. Build missing background knowledge when needed.',
+      'Text-to-self connects personal experiences and emotions; text-to-text compares ideas, characters or themes across works; text-to-world connects real events, issues and concepts.',
+      "Transcript: Elke Blanchard reads Carlos and the Squash Plant to second graders, then revisits passages. She asks why Papa shakes his head, probes evidence, and encourages students to build on peers' ideas.",
+      "Blanchard connects Carlos's isolation and quick eating to hiding the plant, scaffolds the inference that stress contributes to fatigue, and uses partner discussion to interpret Mother's wink. These are interpretations discussed in the demonstration.",
+      'The supplied lesson describes vocabulary review before connections in Making Connections through a Fairy Tale; its transcript was not supplied.',
+    ],
+    terms: {
+      inference: 'Constructing implied meaning from clues and background knowledge',
+      textToSelf: 'Connecting text to personal experience',
+      textToText: 'Connecting a text to another text',
+      textToWorld: 'Connecting text to real-world events or concepts',
+    },
+    questions: [
+      {
+        id: 'd670-inf1',
+        prompt:
+          'A character avoids eye contact and hides a broken vase. A student concludes the character may feel guilty. Which strategy is used?',
+        options: ['Inference', 'Literal recall', 'Decoding', 'Sequence'],
+        answer: 'Inference',
+        why: 'The student interprets implied meaning using clues.',
+      },
+      {
+        id: 'd670-inf2',
+        prompt:
+          'A learner cannot infer why a character reacts to an unfamiliar cultural event. What should the teacher do?',
+        options: [
+          'Require faster reading',
+          'Build relevant background knowledge and model the inference',
+          'Reveal every answer',
+          'Skip the passage',
+        ],
+        answer: 'Build relevant background knowledge and model the inference',
+        why: 'Missing background knowledge can impede inference.',
+      },
+      {
+        id: 'd670-inf3',
+        prompt: 'A student compares friendship themes in two novels. Which connection is this?',
+        options: ['Text-to-self', 'Text-to-world', 'Text-to-text', 'Literal recall'],
+        answer: 'Text-to-text',
+        why: 'The student relates two texts.',
+      },
+      {
+        id: 'd670-inf4',
+        prompt: 'A student links a fictional protest to a historical civil rights movement. Which connection is this?',
+        options: ['Text-to-text', 'Text-to-self', 'Prediction', 'Text-to-world'],
+        answer: 'Text-to-world',
+        why: 'The connection relates literature to real-world history.',
+      },
+      {
+        id: 'd670-inf5',
+        prompt: "In Blanchard's demonstration, why ask students what makes them think Papa doubts Carlos?",
+        options: [
+          'To elicit evidence and reasoning for an inference',
+          'To test spelling',
+          'To assess reading speed',
+          'To identify a rhyme',
+        ],
+        answer: 'To elicit evidence and reasoning for an inference',
+        why: 'The teacher probes the reasoning behind implied meaning.',
+      },
+      {
+        id: 'd670-inf6',
+        prompt: 'Which activity best extends the wink discussion to grades 4–6?',
+        options: [
+          'Copy the passage',
+          'Ignore earlier events',
+          'Cite clues from multiple passages and justify an interpretation',
+          "Memorize the teacher's answer",
+        ],
+        answer: 'Cite clues from multiple passages and justify an interpretation',
+        why: 'Students integrate evidence and justify implied meaning.',
+      },
+      {
+        id: 'd670-inf7',
+        prompt: "A reader connects a character's loneliness to their own experience. Which strategy is used?",
+        options: ['Text-to-world', 'Text-to-self', 'Text-to-text', 'Sequencing'],
+        answer: 'Text-to-self',
+        why: 'The connection is personal.',
+      },
+      {
+        id: 'd670-inf8',
+        prompt: 'New evidence contradicts an earlier inference. What should a reader do?',
+        options: [
+          'Ignore the evidence',
+          'Stop reading',
+          'Keep the original interpretation',
+          'Reevaluate the inference using the new evidence',
+        ],
+        answer: 'Reevaluate the inference using the new evidence',
+        why: 'Inferencing is flexible and evidence-based.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s1-l2-4',
+    title: '2.4 Reading Comprehension: Monitoring Comprehension',
+    notes: [
+      "Metacognition is the broader process of planning, monitoring and evaluating one's thinking. Monitoring comprehension checks understanding and identifies breakdowns before, during and after reading, especially during reading.",
+      'Explicitly model noticing confusion, pausing, selecting a fix-up strategy and rechecking meaning through teacher think-alouds.',
+      'Ten strategies: identify confusion, reread, ask questions, summarize, use context clues, visualize, slow down, look back, look ahead and use fix-up strategies.',
+      'Strategies alone cannot compensate for gaps in vocabulary and background knowledge. Build knowledge across content areas through rich reading and discussion.',
+      'Reading Is Language (RIL) Model: oral language supports later reading development. Phonological, semantic, syntactic and pragmatic knowledge interact. Vocabulary differences reflect varied experiences and opportunities, not intelligence or potential.',
+      'Rich responsive conversational turns, interactive read-alouds, explicit vocabulary teaching and opportunities to use words support oral language. Reading increasingly supports vocabulary growth as proficiency develops.',
+      'Course adaptation example: define adaptation, connect to polar bear fur, discuss hot environments, repeat the word, partner explanation, then grade-level reading.',
+      'The course gives a qualified estimate of 60–70% comprehension variance associated with prior knowledge depending on conditions; underlying research not independently verified.',
+    ],
+    terms: {
+      monitoringComprehension: 'Checking understanding and noticing when meaning breaks down',
+      metacognition: "Thinking about and managing one's thinking through planning, monitoring and evaluation",
+      fixUpStrategy: 'Action taken to restore comprehension',
+      oralLanguage: 'Language developed through listening and speaking',
+      RIL: 'Reading Is Language model emphasizing language as a foundation for reading',
+      semanticKnowledge: 'Knowledge of meaning',
+      syntacticKnowledge: 'Knowledge of sentence structure',
+      pragmaticKnowledge: 'Knowledge of language use in social contexts',
+    },
+    questions: [
+      {
+        id: 'd670-mon1',
+        prompt:
+          'A student plans to slow down before reading a difficult article. Which broader process is illustrated?',
+        options: ['Metacognition', 'Phonemic blending', 'Spelling', 'Literal recall'],
+        answer: 'Metacognition',
+        why: 'Planning how to approach reading is metacognition.',
+      },
+      {
+        id: 'd670-mon2',
+        prompt:
+          'A student notices a paragraph makes no sense and rereads it. Which process is most specifically demonstrated?',
+        options: [
+          'Prediction only',
+          'Comprehension monitoring and repair',
+          'Word recognition only',
+          'Summative assessment',
+        ],
+        answer: 'Comprehension monitoring and repair',
+        why: 'The student detects a breakdown and applies a fix-up strategy.',
+      },
+      {
+        id: 'd670-mon3',
+        prompt:
+          'A student rereads a science passage repeatedly but lacks knowledge of its central concept. What should the teacher prioritize?',
+        options: [
+          'More timed reading',
+          'Easier texts indefinitely',
+          'Build relevant vocabulary and background knowledge',
+          'Require memorization of every sentence',
+        ],
+        answer: 'Build relevant vocabulary and background knowledge',
+        why: 'Strategies cannot substitute for necessary knowledge.',
+      },
+      {
+        id: 'd670-mon4',
+        prompt: 'Which practice best reflects the RIL model in kindergarten?',
+        options: [
+          'Delay oral vocabulary until independent reading',
+          'Teach only letter names',
+          'Avoid complex words',
+          'Combine foundational skills with rich conversation and explicit vocabulary',
+        ],
+        answer: 'Combine foundational skills with rich conversation and explicit vocabulary',
+        why: 'Oral language is foundational to later reading.',
+      },
+      {
+        id: 'd670-mon5',
+        prompt:
+          'A teacher defines adaptation, discusses examples, invites partner explanations and reads a related text. Why is this effective?',
+        options: [
+          'It builds word and conceptual knowledge through meaningful repeated use',
+          'It eliminates the need for decoding',
+          'It measures spelling speed',
+          'It isolates vocabulary from content',
+        ],
+        answer: 'It builds word and conceptual knowledge through meaningful repeated use',
+        why: 'The routine integrates oral language, knowledge and text.',
+      },
+      {
+        id: 'd670-mon6',
+        prompt:
+          'A student returns to an earlier paragraph to resolve a confusing reference. Which strategy is most specific?',
+        options: ['Look ahead', 'Look back', 'Predict', 'Visualize'],
+        answer: 'Look back',
+        why: 'Looking back uses earlier information to clarify meaning.',
+      },
+      {
+        id: 'd670-mon7',
+        prompt: 'Which language component concerns how language is used in social situations?',
+        options: ['Phonological', 'Semantic', 'Pragmatic', 'Alphabetic'],
+        answer: 'Pragmatic',
+        why: 'Pragmatic knowledge concerns language use in context.',
+      },
+      {
+        id: 'd670-mon8',
+        prompt: 'Which teacher response to vocabulary differences is appropriate?',
+        options: [
+          'Lower expectations',
+          'Assume limited intelligence',
+          'Wait until independent decoding',
+          'Increase meaningful opportunities to hear and use sophisticated language',
+        ],
+        answer: 'Increase meaningful opportunities to hear and use sophisticated language',
+        why: 'Differences in opportunity call for rich instruction, not reduced expectations.',
+      },
+      {
+        id: 'd670-mon9',
+        prompt: 'After applying a fix-up strategy, what should a reader do?',
+        options: [
+          'Check whether understanding has improved',
+          'Always move on immediately',
+          'Stop monitoring',
+          'Memorize the paragraph',
+        ],
+        answer: 'Check whether understanding has improved',
+        why: 'Rechecking meaning completes the repair cycle.',
+      },
+      {
+        id: 'd670-mon10',
+        prompt: 'Which strategy uses upcoming text to clarify a confusing idea?',
+        options: ['Look back', 'Look ahead', 'Visualize', 'Summarize'],
+        answer: 'Look ahead',
+        why: 'Looking ahead seeks clarification in upcoming text.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s1-l2-5',
+    title: '2.5 Reading Comprehension: Summarizing',
+    notes: [
+      'After-reading strategies reflect on, consolidate and extend understanding through discussion, summaries, visual representations and connections.',
+      "Summarizing condenses main ideas and key details in one's own words, supporting retention, recall and deeper comprehension.",
+      'Somebody, Wanted, But, So, Then identifies character, goal, obstacle, resolution and resulting consequence.',
+      'Sum It Up condenses main ideas and key details; Artistic Summary represents meaning through artwork and captions; Story Wheel organizes characters, setting, problem, events and resolution in a circular diagram.',
+      'Figure 1.13 calls the structured paragraph strategy The Framed Photograph; guided practice calls it Framed Paragraph. Preserve both course labels.',
+      'Explicit vocabulary instruction supports accurate, cohesive and concise summaries. Integrate oral discussion and written responses.',
+      'Video resource: Sequencing, summarizing and comprehending through group activities (Ms. Tocci and Ms. Edwards), https://lrps.wgu.edu/provision/543699865; video not reviewed.',
+    ],
+    terms: {
+      summarize: 'Condense main ideas and key points into a brief overview without unnecessary elaboration',
+      SWBST: 'Somebody, Wanted, But, So, Then: character, goal, obstacle, resolution and consequence',
+      sumItUp: "Restate essential ideas and details concisely in one's own words",
+      artisticSummary: 'Represent main ideas through art and visual representations',
+      storyWheel: 'Circular organizer of narrative elements',
+      framedParagraph: 'Structured writing framework for summarizing; called The Framed Photograph in Figure 1.13',
+    },
+    questions: [
+      {
+        id: 'd670-sum1',
+        prompt:
+          'A student identifies the protagonist, goal, obstacle, resolution and consequence. Which strategy is used?',
+        options: ['Story Wheel', 'Somebody, Wanted, But, So, Then', 'Context clues', 'DRTA'],
+        answer: 'Somebody, Wanted, But, So, Then',
+        why: 'SWBST organizes the essential narrative arc.',
+      },
+      {
+        id: 'd670-sum2',
+        prompt: 'Which activity best demonstrates Sum It Up?',
+        options: [
+          'Copy every sentence',
+          'Draw unrelated pictures',
+          "Condense essential ideas in one's own words",
+          'List every minor detail',
+        ],
+        answer: "Condense essential ideas in one's own words",
+        why: 'Summarizing prioritizes essential information.',
+      },
+      {
+        id: 'd670-sum3',
+        prompt:
+          "A student creates a collage representing a passage's central idea and adds an explanatory caption. Which strategy is this?",
+        options: ['Artistic Summary', 'Framed Paragraph', 'Prediction', 'Rereading'],
+        answer: 'Artistic Summary',
+        why: 'Artistic Summary communicates meaning through visual representation.',
+      },
+      {
+        id: 'd670-sum4',
+        prompt: 'Which strategy organizes story elements in a circular diagram?',
+        options: ['Sum It Up', 'DRTA', 'Framed Paragraph', 'Story Wheel'],
+        answer: 'Story Wheel',
+        why: 'The wheel visually organizes narrative structure.',
+      },
+      {
+        id: 'd670-sum5',
+        prompt:
+          'A student understands a science passage but struggles to express its main ideas accurately. What support is most relevant?',
+        options: [
+          'Remove all writing',
+          'Teach relevant vocabulary and model concise summary writing',
+          'Require copying the whole passage',
+          'Focus only on reading rate',
+        ],
+        answer: 'Teach relevant vocabulary and model concise summary writing',
+        why: 'Vocabulary and writing scaffolds support accurate expression.',
+      },
+      {
+        id: 'd670-sum6',
+        prompt: 'Which task most directly extends understanding after reading?',
+        options: [
+          'Preview the title before reading',
+          'Guess the next event before reading',
+          'Synthesize key ideas and explain a connection using evidence',
+          'Identify letters',
+        ],
+        answer: 'Synthesize key ideas and explain a connection using evidence',
+        why: 'After-reading activities consolidate and extend meaning.',
+      },
+      {
+        id: 'd670-sum7',
+        prompt: 'A student includes every minor event in a summary. What feedback is most appropriate?',
+        options: [
+          'Identify essential ideas and remove details that do not support them',
+          'Add more unrelated details',
+          'Copy the text verbatim',
+          'Remove the main idea',
+        ],
+        answer: 'Identify essential ideas and remove details that do not support them',
+        why: 'Effective summaries retain essential ideas while omitting unnecessary elaboration.',
+      },
+      {
+        id: 'd670-sum8',
+        prompt:
+          'A teacher provides sentence starters for a topic sentence, key details and conclusion. Which strategy is demonstrated?',
+        options: ['Story Wheel', 'Artistic Summary', 'SWBST', 'Framed Paragraph'],
+        answer: 'Framed Paragraph',
+        why: 'A framed paragraph scaffolds written organization.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s1-l2-summary',
+    title: 'Lesson 2 Summary: The Impact of Vocabulary on Reading Comprehension',
+    notes: [
+      'WGU summary: vocabulary supports during-reading comprehension by helping readers interpret unfamiliar words in context, navigate complex sentences and understand subtle meanings.',
+      'Questioning promotes deeper engagement and critical thinking; inference and connections support conclusions and meaningful relationships; monitoring identifies confusion and prompts clarification.',
+      'Cumulative review: prediction, questioning, inference, connections, monitoring and summarizing. Lesson 2.5 also introduces after-reading summarizing.',
+      'The supplied Next Step describes Lesson 3 as extending into after-reading strategies. The course outline names Lesson 3 Planning for Instruction; retain both descriptions pending the next course page.',
+    ],
+    terms: {},
+    questions: [
+      {
+        id: 'd670-l2r1',
+        prompt:
+          'A student knows several comprehension strategies but cannot understand unfamiliar academic words in a passage. What is the best instructional response?',
+        options: [
+          'Increase timed reading',
+          'Build vocabulary and relevant knowledge while modeling comprehension strategies',
+          'Require silent rereading only',
+          'Remove all challenging texts',
+        ],
+        answer: 'Build vocabulary and relevant knowledge while modeling comprehension strategies',
+        why: 'Vocabulary and knowledge support meaningful use of comprehension strategies.',
+      },
+      {
+        id: 'd670-l2r2',
+        prompt:
+          "A reader notices an inconsistency in a character's explanation and asks a question about it. What is the main purpose?",
+        options: [
+          'Improve handwriting',
+          'Identify phonemes',
+          'Deepen engagement and clarify meaning',
+          'Memorize punctuation',
+        ],
+        answer: 'Deepen engagement and clarify meaning',
+        why: 'Questioning supports active comprehension and critical thinking.',
+      },
+      {
+        id: 'd670-l2r3',
+        prompt:
+          "A student interprets a character's unstated motivation using details from two chapters. Which strategy is most directly demonstrated?",
+        options: ['Inference', 'Prediction only', 'Alphabetizing', 'Fluency timing'],
+        answer: 'Inference',
+        why: 'Inference constructs implied meaning from evidence.',
+      },
+      {
+        id: 'd670-l2r4',
+        prompt:
+          'A reader recognizes confusion and chooses to reread a difficult sentence. Which strategy is most directly demonstrated?',
+        options: ['Artistic summary', 'Text-to-world connection', 'Word sorting', 'Monitoring comprehension'],
+        answer: 'Monitoring comprehension',
+        why: 'Monitoring detects confusion and prompts repair.',
+      },
+      {
+        id: 'd670-l2r5',
+        prompt: 'Which instructional sequence best integrates vocabulary and comprehension?',
+        options: [
+          'Memorize definitions without reading',
+          'Teach relevant words, model evidence-based questioning during reading, and summarize using the words',
+          'Read quickly and omit discussion',
+          'Assess spelling alone',
+        ],
+        answer: 'Teach relevant words, model evidence-based questioning during reading, and summarize using the words',
+        why: 'Integrating word knowledge with meaningful reading and writing supports comprehension.',
+      },
+      {
+        id: 'd670-l2r6',
+        prompt:
+          'After reading, a student condenses a passage into its central idea and essential details. Which strategy is used?',
+        options: ['Prediction', 'Look ahead', 'Summarizing', 'Phoneme segmentation'],
+        answer: 'Summarizing',
+        why: 'Summarizing consolidates essential meaning.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s1-l3-intro',
+    title: 'Lesson 3 Introduction: Planning for Instruction',
+    notes: [
+      'Official learning objective: You will interleave reading comprehension strategies and knowledge of vocabulary acquisition into a small group lesson.',
+      'After-reading strategies help readers reflect on, consolidate and extend understanding, retain information and make connections.',
+      'Connecting reading and writing enables integrated lessons that reinforce language skills and deepen comprehension.',
+      'Comprehension assessment provides insight into understanding and informs future instruction.',
+      'Supplemental application: use evidence of difficulty with main ideas, inference, vocabulary or written expression to select targeted instruction.',
+    ],
+    terms: {
+      afterReading: 'Strategies to reflect on, consolidate and extend understanding after reading',
+      comprehensionAssessment: 'Gathering evidence of text understanding to inform instruction',
+    },
+    questions: [
+      {
+        id: 'd670-l3intro1',
+        prompt: 'Which small-group activity best interleaves vocabulary, comprehension and writing?',
+        options: [
+          'Copy isolated definitions',
+          'Teach relevant words, discuss a passage and write an evidence-based summary',
+          'Time oral reading only',
+          'Practice handwriting alone',
+        ],
+        answer: 'Teach relevant words, discuss a passage and write an evidence-based summary',
+        why: 'Integrated activities reinforce language and comprehension.',
+      },
+      {
+        id: 'd670-l3intro2',
+        prompt:
+          "Students can recall events but cannot explain a character's implied motivation. What should the teacher plan next?",
+        options: [
+          'Model inferencing using textual clues and background knowledge',
+          'Assign only spelling practice',
+          'Increase reading speed targets',
+          'Repeat the same grade without feedback',
+        ],
+        answer: 'Model inferencing using textual clues and background knowledge',
+        why: 'Assessment evidence identifies a need for inference instruction.',
+      },
+      {
+        id: 'd670-l3intro3',
+        prompt: 'Which activity most directly serves an after-reading objective?',
+        options: [
+          'Preview the title',
+          'Predict from the cover',
+          'Synthesize key ideas and connect them to another text',
+          'Identify unfamiliar words before reading',
+        ],
+        answer: 'Synthesize key ideas and connect them to another text',
+        why: 'After-reading strategies consolidate and extend meaning.',
+      },
+      {
+        id: 'd670-l3intro4',
+        prompt:
+          'Students understand a passage orally but struggle to express their understanding in writing. Which support is appropriate?',
+        options: [
+          'Eliminate writing',
+          'Assign unrelated worksheets',
+          'Focus only on speed',
+          'Model a written response and provide a writing frame',
+        ],
+        answer: 'Model a written response and provide a writing frame',
+        why: 'Scaffolding connects comprehension to written expression.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s1-l3-1',
+    title: '3.1 The Connection of Reading and Writing',
+    notes: [
+      'Explicitly teach reciprocal reading-writing connections: reading models vocabulary, syntax, structure and craft; writing requires analysis, organization, evidence and expression. Use mentor texts, think-alouds, guided practice and independent application.',
+      'Responding to reading through writing belongs to the Critical Thinking strand of the Writing Rope. Five strands: critical thinking, syntax, text structure, writing craft and transcription.',
+      'Critical thinking: analyze claims, evidence and perspectives across texts; synthesize in writing. Syntax: examine clauses and phrases; combine and revise sentences. Text structure: identify organizational patterns and apply them in writing. Writing craft: notice precise vocabulary, tone and figurative language; apply voice and style. Transcription: decode multisyllabic words and spelling patterns; apply morphology, spelling, handwriting and keyboarding.',
+      'WGU fourth-grade Because of Winn-Dixie example: character traits and evidence, lonely/patient/respectful, teacher think-aloud about Opal, oral construction of evidence sentences, independent five-sentence paragraph.',
+      'WGU sixth-grade Esperanza Rising example: resilience, hardship/determination/responsibility, analyze challenges and responses, cite evidence. Objective specifies two paragraphs but independent practice specifies one; align task and objective in own lesson.',
+      "Before reading: set purpose and explicitly teach Tier 2 vocabulary through phoneme tapping, syllable clapping, morphology, writing, contextual reading, examples and nonexamples. During: I Do think-aloud and We Do Bloom's Remember/Analyze/Evaluate questions and shared sentences. After: You Do reread for evidence and write independently.",
+      'Course HLP labels: 8 positive constructive behavioral feedback; 11 active engagement; 12 systematic goal-directed instruction; 16 explicit instruction; 22 positive constructive learning feedback.',
+      'Dyslexia: read-alouds, rereading, oral rehearsal, frames, decoding and morphology. EL: visuals, applicable cognates, definitions, oral discussion and frames. Gifted: deeper evidence evaluation, comparisons or theme development without unnecessary workload.',
+      "User guided practice selects Charlotte's Web, explicit plot/POV instruction, think-alouds and turn-and-talks. Supplemental extension: model identifying perspective with evidence, jointly construct a sentence, then independently write an evidence-based paragraph.",
+      'Teaching Channel Analyzing Texts: Putting Thoughts on Paper (5:18), https://learn.teachingchannel.com/video/analyzing-text-writing; supplied description mentions targeted small-group support; video and transcript not reviewed.',
+    ],
+    terms: {
+      reciprocalLiteracy: 'Reading informs writing and writing reinforces reading comprehension',
+      mentorText: 'Text used to model a targeted reading or writing skill',
+      criticalThinking: 'Generating, organizing and refining ideas for meaning and purpose',
+      syntax: 'Sentence structure, grammar and punctuation',
+      textStructure: 'Organization of genres and text types',
+      writingCraft: 'Word choice, tone, voice and style for audience and purpose',
+      transcription: 'Accurate fluent spelling, handwriting and keyboarding',
+      oralRehearsal: 'Practicing a response aloud before writing',
+      gradualRelease: 'Model, guide and transfer responsibility to independent application',
+    },
+    questions: [
+      {
+        id: 'd670-rw1',
+        prompt: 'Which Writing Rope strand includes responding to reading through writing?',
+        options: ['Syntax', 'Critical thinking', 'Transcription', 'Writing craft'],
+        answer: 'Critical thinking',
+        why: 'Analyzing and responding to text requires critical thinking.',
+      },
+      {
+        id: 'd670-rw2',
+        prompt:
+          "Students examine an author's complex sentences and then combine their own sentences using clauses. Which strand is targeted?",
+        options: ['Syntax', 'Transcription', 'Critical thinking only', 'Text structure'],
+        answer: 'Syntax',
+        why: 'Syntax concerns sentence construction.',
+      },
+      {
+        id: 'd670-rw3',
+        prompt:
+          'Students identify cause-effect organization in a text and write a cause-effect paragraph. Which strand is emphasized?',
+        options: ['Transcription', 'Writing craft', 'Text structure', 'Phonological awareness'],
+        answer: 'Text structure',
+        why: 'Students transfer organizational patterns into writing.',
+      },
+      {
+        id: 'd670-rw4',
+        prompt:
+          "Students analyze an author's precise verbs and tone, then revise their own word choices. Which strand is targeted?",
+        options: ['Syntax', 'Transcription', 'Text structure', 'Writing craft'],
+        answer: 'Writing craft',
+        why: 'Craft concerns voice, tone and word choice.',
+      },
+      {
+        id: 'd670-rw5',
+        prompt:
+          'Students decode multisyllabic words and apply their spelling patterns in writing. Which strand is most directly targeted?',
+        options: ['Transcription', 'Writing craft', 'Text structure', 'Critical thinking'],
+        answer: 'Transcription',
+        why: 'Transcription includes spelling and fluent written production.',
+      },
+      {
+        id: 'd670-rw6',
+        prompt:
+          'A teacher models identifying a character trait using evidence and then models writing an evidence sentence. Which HLP is most directly demonstrated?',
+        options: ['HLP 8', 'HLP 16', 'HLP 22', 'HLP 11'],
+        answer: 'HLP 16',
+        why: 'HLP 16 is explicit instruction in the course examples.',
+      },
+      {
+        id: 'd670-rw7',
+        prompt:
+          'A teacher aligns the learning goal, model, sentence frames, guided practice and independent response. Which course HLP best matches?',
+        options: ['HLP 8', 'HLP 11', 'HLP 12', 'HLP 22'],
+        answer: 'HLP 12',
+        why: 'HLP 12 systematically designs instruction toward a goal.',
+      },
+      {
+        id: 'd670-rw8',
+        prompt:
+          'Which course HLP is most directly reflected by turn-and-talks and collaborative sentence construction?',
+        options: ['HLP 16', 'HLP 12', 'HLP 8', 'HLP 11'],
+        answer: 'HLP 11',
+        why: 'HLP 11 promotes active engagement.',
+      },
+      {
+        id: 'd670-rw9',
+        prompt:
+          "A teacher corrects a student's unsupported interpretation and models connecting evidence to the claim. Which course HLP best matches?",
+        options: ['HLP 22', 'HLP 8', 'HLP 11', 'HLP 12'],
+        answer: 'HLP 22',
+        why: 'HLP 22 provides constructive academic feedback.',
+      },
+      {
+        id: 'd670-rw10',
+        prompt:
+          "A teacher reinforces a student's persistence and appropriate discussion behavior. Which course HLP best matches?",
+        options: ['HLP 22', 'HLP 8', 'HLP 16', 'HLP 12'],
+        answer: 'HLP 8',
+        why: 'HLP 8 provides constructive behavioral feedback.',
+      },
+      {
+        id: 'd670-rw11',
+        prompt: 'Which support preserves the analytical goal for a student with dyslexia?',
+        options: [
+          'Replace analysis with letter copying',
+          'Remove evidence requirements',
+          'Offer oral rehearsal, text access and sentence frames while retaining evidence analysis',
+          'Require unsupported independent decoding',
+        ],
+        answer: 'Offer oral rehearsal, text access and sentence frames while retaining evidence analysis',
+        why: 'Scaffolds reduce barriers while maintaining rigor.',
+      },
+      {
+        id: 'd670-rw12',
+        prompt: 'Which extension is most appropriate for a gifted student analyzing character traits?',
+        options: [
+          'Copy more definitions',
+          'Skip instruction entirely',
+          'Complete more identical worksheets',
+          'Compare competing interpretations and justify the strongest using evidence',
+        ],
+        answer: 'Compare competing interpretations and justify the strongest using evidence',
+        why: 'Extend depth of reasoning rather than workload.',
+      },
+      {
+        id: 'd670-rw13',
+        prompt: "Which activity best supports an English learner's transfer from reading to writing?",
+        options: [
+          'Teach relevant vocabulary with visuals and applicable cognates, discuss evidence orally, then use a sentence frame',
+          'Avoid academic vocabulary',
+          'Require silent copying',
+          'Lower the comprehension goal',
+        ],
+        answer:
+          'Teach relevant vocabulary with visuals and applicable cognates, discuss evidence orally, then use a sentence frame',
+        why: 'Language supports enable access to rigorous content.',
+      },
+      {
+        id: 'd670-rw14',
+        prompt:
+          'An objective requires a two-paragraph essay but independent practice asks for one paragraph. What should the teacher do?',
+        options: [
+          'Ignore the difference',
+          'Align the objective, task and assessment expectations',
+          'Remove all writing',
+          'Grade handwriting only',
+        ],
+        answer: 'Align the objective, task and assessment expectations',
+        why: 'Consistent alignment makes the learning goal assessable.',
+      },
+      {
+        id: 'd670-rw15',
+        prompt: 'Which sequence explicitly connects reading and writing?',
+        options: [
+          'Read silently then copy unrelated sentences',
+          'Teach spelling only',
+          'Model text analysis and written transfer, jointly construct a response, then independently write using evidence',
+          'Assign a summary without modeling',
+        ],
+        answer:
+          'Model text analysis and written transfer, jointly construct a response, then independently write using evidence',
+        why: 'Explicit modeling and gradual release make the reciprocal connection visible.',
+      },
+      {
+        id: 'd670-rw16',
+        prompt: 'Which vocabulary routine matches the supplied WGU examples?',
+        options: [
+          'Memorize definitions only',
+          'Clap syllables without meaning',
+          'Copy words without context',
+          'Say and tap phonemes, clap syllables, analyze morphology, write, read in context and discuss examples/nonexamples',
+        ],
+        answer:
+          'Say and tap phonemes, clap syllables, analyze morphology, write, read in context and discuss examples/nonexamples',
+        why: 'The routine integrates word form, meaning and application.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s1-l3-summary',
+    title: 'Lesson 3 Summary: Planning for Instruction',
+    notes: [
+      'Interleaving comprehension and vocabulary supports holistic literacy development, scaffolds complex text understanding and expands word knowledge across subject areas.',
+      'Teaching reading and writing together strengthens language understanding, critical thinking and expression across contexts.',
+      'Plan comprehension and vocabulary instruction around diverse learner needs to deepen understanding and engagement.',
+      'Assess comprehension to identify strengths and weaknesses and tailor future instruction.',
+      'Supplemental cumulative Section 1 review connects vocabulary tiers, Writing Rope, Three Lens Framework, comprehension strategies, explicit instruction, differentiation and assessment.',
+    ],
+    terms: {},
+    questions: [
+      {
+        id: 'd670-l3r1',
+        prompt: 'Which plan best reflects the Lesson 3 summary?',
+        options: [
+          'Teach vocabulary separately without application',
+          'Integrate vocabulary, comprehension and written responses around a meaningful text',
+          'Assess handwriting exclusively',
+          'Use reading speed as the sole goal',
+        ],
+        answer: 'Integrate vocabulary, comprehension and written responses around a meaningful text',
+        why: 'Interleaving mutually reinforcing literacy skills supports comprehension and expression.',
+      },
+      {
+        id: 'd670-l3r2',
+        prompt:
+          'A teacher reviews student summaries and notices several students omit central ideas. What should the teacher do?',
+        options: [
+          'Assign grades and move on',
+          'Increase copying practice',
+          'Plan targeted main-idea and summarizing instruction',
+          'Remove all complex texts',
+        ],
+        answer: 'Plan targeted main-idea and summarizing instruction',
+        why: 'Comprehension assessment identifies instructional needs.',
+      },
+      {
+        id: 'd670-l3r3',
+        prompt: 'Why teach reading and writing together?',
+        options: [
+          'They reinforce language, critical thinking, comprehension and expression',
+          'They eliminate the need for explicit instruction',
+          'They only improve handwriting',
+          'They make assessment unnecessary',
+        ],
+        answer: 'They reinforce language, critical thinking, comprehension and expression',
+        why: 'The reciprocal relationship strengthens literacy across contexts.',
+      },
+      {
+        id: 'd670-l3r4',
+        prompt: 'Which plan best supports diverse learners while maintaining rigorous comprehension goals?',
+        options: [
+          'Give every struggling student an unrelated easy task',
+          'Remove vocabulary instruction',
+          'Require identical unsupported responses',
+          'Model comprehension, teach relevant vocabulary and scaffold evidence-based writing',
+        ],
+        answer: 'Model comprehension, teach relevant vocabulary and scaffold evidence-based writing',
+        why: 'Integrated scaffolds provide access while preserving the learning goal.',
+      },
+      {
+        id: 'd670-l3r5',
+        prompt: 'Which sequence best reflects assessment-informed planning?',
+        options: [
+          'Grade and stop',
+          'Identify needs, plan instruction, gather evidence and adjust',
+          'Teach unrelated skills and ignore responses',
+          'Select activities without objectives',
+        ],
+        answer: 'Identify needs, plan instruction, gather evidence and adjust',
+        why: 'Evidence of student understanding guides instructional adjustment.',
+      },
+      {
+        id: 'd670-l3r6',
+        prompt:
+          'A teacher selects a text for its literary quality, cultural representation and instructional alignment, then models inference and evidence-based writing. What does this illustrate?',
+        options: [
+          'Isolated transcription',
+          'Reading-rate assessment only',
+          'Integration of text selection, comprehension and writing instruction',
+          'Vocabulary memorization alone',
+        ],
+        answer: 'Integration of text selection, comprehension and writing instruction',
+        why: 'The plan connects concepts across Section 1.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s2-intro',
+    title: 'Section 2 Introduction: Plans Literacy Instruction',
+    notes: [
+      'Competency 2068.3.2: You will plan literacy instruction and assessment at the 4–6 level by designing experiences to meet rigorous learning goals for all individuals.',
+      'Lesson 1: Inclusive Literacy Strategies for All Learner Needs, including dyslexia, dysgraphia, English learners and other learner needs.',
+      'Lesson 2: Comprehensive Literacy Intervention Techniques, including morphology-related strategies and fluency interventions.',
+      'Lesson 3: Planning Assessments for Instructional Insights and Progress Monitoring, including assessment selection and progress monitoring.',
+      'Lesson 4: Vocabulary Instruction and Formative Assessment Integration, including targeted support.',
+      'Official employability skills: Lesson Plan Creation; Develop an Instructional Plan for Varied Learner Needs; Educational Evaluation Best Practices; Assessment Data Analysis for Adaptations.',
+      'Official preparation questions: Can I develop instructions to incorporate the reciprocal relationship of reading to writing? Can I plan explicit instruction that meets the needs of all learners incorporating writing to show the process of comprehension, including questioning techniques? Can I plan assessments to gather data for instructional decision making? Can I use formative assessment data to guide instruction and determine MTSS needs?',
+      'Supplemental clarification: differentiate based on evidence of learner needs and accessibility, not fixed learning-style labels. The introduction previews topics; detailed lesson content remains to be supplied.',
+    ],
+    terms: {
+      formativeAssessment: 'Gathering evidence during learning to guide instructional decisions',
+      progressMonitoring: 'Repeated measurement of student performance to evaluate growth and response to instruction',
+      differentiation: 'Adjusting instructional supports to learner needs while maintaining appropriate goals',
+      instructionalAdaptation: 'Changing instruction based on evidence of student needs',
+    },
+    questions: [
+      {
+        id: 'd670-s2intro1',
+        prompt: 'Which plan best demonstrates the Section 2 competency?',
+        options: [
+          'Assign identical unsupported tasks regardless of needs',
+          'Design rigorous literacy instruction with appropriate supports and aligned assessment',
+          'Select activities without learning objectives',
+          'Use only a final grade to plan instruction',
+        ],
+        answer: 'Design rigorous literacy instruction with appropriate supports and aligned assessment',
+        why: 'The competency emphasizes rigorous goals for diverse learners and aligned instruction and assessment.',
+      },
+      {
+        id: 'd670-s2intro2',
+        prompt:
+          'A teacher notices several students cannot explain a word in context during guided practice. What is the best next step?',
+        options: [
+          'Wait until the end of the year',
+          'Remove the word from instruction',
+          'Provide targeted vocabulary instruction and check understanding again',
+          'Assign unrelated copying',
+        ],
+        answer: 'Provide targeted vocabulary instruction and check understanding again',
+        why: 'Formative evidence informs targeted support.',
+      },
+      {
+        id: 'd670-s2intro3',
+        prompt: 'Which evidence is most useful for evaluating response to a literacy intervention over time?',
+        options: [
+          'Repeated aligned progress-monitoring measures',
+          'A single preference survey',
+          'Attendance alone',
+          'One unrelated spelling grade',
+        ],
+        answer: 'Repeated aligned progress-monitoring measures',
+        why: 'Repeated relevant measures help evaluate growth and instructional response.',
+      },
+      {
+        id: 'd670-s2intro4',
+        prompt: 'Which approach explicitly connects reading and writing while supporting varied learners?',
+        options: [
+          'Assign unrelated writing after silent reading',
+          'Remove evidence requirements for all struggling readers',
+          'Use only independent worksheets',
+          'Model text analysis, guide evidence-based responses and provide appropriate scaffolds',
+        ],
+        answer: 'Model text analysis, guide evidence-based responses and provide appropriate scaffolds',
+        why: 'Explicit reciprocal instruction and scaffolding support rigorous literacy goals.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s2-l1-intro',
+    title: 'Section 2 Lesson 1 Introduction: Inclusive Literacy Strategies for All Learner Needs',
+    notes: [
+      'Official learning objective: Develop instruction to incorporate the reciprocal relationship of reading to writing.',
+      'Lesson previews reading and writing instruction and intervention for dyslexia and dysgraphia, differences between EL and EB terminology, and instructional strategies supporting EL/EB students.',
+      'WGU emphasizes developing English and home-language proficiency in its emergent bilingual definition. Supplemental clarification: EL and EB terminology can overlap; EB is an asset-based framing, not necessarily a separate eligibility category.',
+      'WGU guided practice emphasizes differentiated lessons, materials and activities. Supplemental clarification: respond to demonstrated learner needs rather than fixed learning-style categories.',
+      'Supplemental examples: dyslexia supports include systematic decoding and spelling instruction; dysgraphia supports include targeted transcription and writing instruction, oral rehearsal and appropriate assistive technology; EL/EB supports include visuals, explicit vocabulary, applicable cognates and academic discussion. Detailed official routines await subsequent pages.',
+    ],
+    terms: {
+      dyslexia: 'Learning disability primarily affecting accurate or fluent word reading and spelling',
+      dysgraphia: 'Difficulties with written production that may affect handwriting, spelling or written expression',
+      englishLearner: 'Student developing English proficiency',
+      emergentBilingual: 'Asset-based term emphasizing developing bilingual language abilities',
+      differentiation: 'Adjusting instruction and supports to demonstrated learner needs',
+    },
+    questions: [
+      {
+        id: 'd670-s2l1intro1',
+        prompt:
+          'A student has persistent difficulty decoding and spelling unfamiliar words. Which support most directly targets these needs?',
+        options: [
+          'Explicit systematic decoding and encoding instruction',
+          'Remove all word-reading instruction',
+          'Assign only handwriting copying',
+          'Assume lack of motivation',
+        ],
+        answer: 'Explicit systematic decoding and encoding instruction',
+        why: 'Target word reading and spelling directly.',
+      },
+      {
+        id: 'd670-s2l1intro2',
+        prompt:
+          'A student explains a text accurately aloud but struggles to produce a handwritten response. Which approach best preserves the comprehension objective?',
+        options: [
+          'Lower the comprehension goal',
+          'Provide oral rehearsal and appropriate transcription supports while retaining evidence requirements',
+          'Ignore writing difficulties',
+          'Assign unrelated decoding tasks',
+        ],
+        answer: 'Provide oral rehearsal and appropriate transcription supports while retaining evidence requirements',
+        why: 'Support written production without removing the analytical goal.',
+      },
+      {
+        id: 'd670-s2l1intro3',
+        prompt: "Which approach values an emergent bilingual student's linguistic resources?",
+        options: [
+          'Prohibit home-language connections',
+          'Treat bilingualism as a disability',
+          'Connect relevant home-language knowledge to English vocabulary and academic discussion',
+          'Avoid challenging texts',
+        ],
+        answer: 'Connect relevant home-language knowledge to English vocabulary and academic discussion',
+        why: 'Home-language knowledge can support learning and participation.',
+      },
+      {
+        id: 'd670-s2l1intro4',
+        prompt: 'Which basis for differentiation is most appropriate?',
+        options: [
+          'Fixed learning-style labels',
+          'Identical tasks without supports',
+          'Assumptions based on language background',
+          'Assessment evidence and individual accessibility needs',
+        ],
+        answer: 'Assessment evidence and individual accessibility needs',
+        why: 'Differentiation responds to demonstrated needs.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s2-l1-1',
+    title: '1.1 Differentiation in Elementary Literacy',
+    notes: [
+      'Differentiation adjusts content, process, product and affect to support varied learners. UDL and HLPs guide differentiated planning.',
+      'HLPs are frequent, research-based, broadly applicable instructional practices requiring skillful execution. CEC and CEEDAR developed a set of HLPs.',
+      'Instructional approaches: adapt tasks/materials; scaffold; assistive/instructional technology; prioritize goals; systematic instruction; constructive feedback; strategic intensive instruction; cognitive/metacognitive strategies; explicit instruction; flexible grouping; maintenance/generalization; active engagement.',
+      'Content: varied texts (Cinderella versions); process: graphic organizers, peer brainstorming or independent checklist; product: comic, paragraph or video; affect: welcoming reading space and choice.',
+      'Learner groups include exceptionalities, EL/EB, gifted, varied reading levels, behavioral/emotional needs, ADD/ADHD, diverse cultural backgrounds and dialectal differences including AAVE. Supplemental: dialect differences are not deficiencies.',
+      'Learning menus offer choices for demonstrating learning while requiring evidence of learning. Teaching Channel Differentiating with Learning Menus (4:59) described in course, video not independently reviewed.',
+      'Hoot guided practice: learner proposes comic strip about protecting owls. Supplemental: require accurate main events, central conflict, resolution and evidence; individual evidence if collaborative. Maintain written response when writing itself is assessed.',
+      'Preflection: visuals, decodable texts, organizers, anchor charts and gradual release; maintain rigorous goals with appropriate support. Supplemental: targeted decodable practice should not replace access to rich grade-level content.',
+    ],
+    terms: {
+      highLeveragePractices:
+        'Instructional strategies or approaches identified as particularly effective in promoting student learning and achievement across various contexts and content areas.',
+      contentDifferentiation: 'Adjusting learning materials or content access',
+      processDifferentiation: 'Varying methods for learning and organizing work',
+      productDifferentiation: 'Varying how students demonstrate learning',
+      affectDifferentiation: 'Supporting emotional and motivational needs',
+      learningMenu: 'Choice of activities for demonstrating learning',
+      flexibleGrouping: 'Adjusting student groups according to current learning needs',
+      UDL: 'Universal Design for Learning',
+    },
+    questions: [
+      {
+        id: 'd670-diff1',
+        prompt: 'Which feature distinguishes HLPs?',
+        options: [
+          'Research-based, frequent, broadly applicable practices requiring skillful execution',
+          'Rare activities for one subject only',
+          'Fixed learning-style assignments',
+          'Unstructured independent work',
+        ],
+        answer: 'Research-based, frequent, broadly applicable practices requiring skillful execution',
+        why: 'HLPs are central to effective instruction.',
+      },
+      {
+        id: 'd670-diff2',
+        prompt: 'Students change reading groups after a formative assessment. Which practice is illustrated?',
+        options: ['Permanent ability tracking', 'Flexible grouping', 'Product differentiation only', 'Peer grading'],
+        answer: 'Flexible grouping',
+        why: 'Flexible grouping responds to current needs.',
+      },
+      {
+        id: 'd670-diff3',
+        prompt: 'Which learning menu best preserves a comprehension objective?',
+        options: [
+          'Choices without evidence requirements',
+          'Only artistic quality is graded',
+          'Multiple formats with common comprehension criteria',
+          'Different unrelated objectives for each student',
+        ],
+        answer: 'Multiple formats with common comprehension criteria',
+        why: 'Product choices should measure the same intended learning.',
+      },
+      {
+        id: 'd670-diff4',
+        prompt: 'A teacher models a strategy, guides practice, then reduces support. Which approach is illustrated?',
+        options: ['Fixed grouping', 'Summative assessment', 'Unrelated enrichment', 'Scaffolding'],
+        answer: 'Scaffolding',
+        why: 'Scaffolding supports growing independence.',
+      },
+      {
+        id: 'd670-diff5',
+        prompt: "Which response respects a student's AAVE dialect?",
+        options: [
+          'Value the home dialect and explicitly teach academic language as an additional resource',
+          'Treat dialect as a disability',
+          'Prohibit all home-language use',
+          'Lower comprehension goals',
+        ],
+        answer: 'Value the home dialect and explicitly teach academic language as an additional resource',
+        why: 'Dialect differences are not deficits.',
+      },
+      {
+        id: 'd670-diff6',
+        prompt: 'If the objective is writing an evidence-based paragraph, which adaptation preserves the objective?',
+        options: [
+          'Replace all writing with drawing',
+          'Provide oral rehearsal and a paragraph organizer while retaining the written response',
+          'Assess only participation',
+          'Remove evidence requirements',
+        ],
+        answer: 'Provide oral rehearsal and a paragraph organizer while retaining the written response',
+        why: 'Supports should preserve the intended writing outcome.',
+      },
+      {
+        id: 'd670-diff7',
+        prompt:
+          'A student uses a comprehension strategy in science after learning it in ELA. Which HLP goal is demonstrated?',
+        options: ['Fixed grouping', 'Editing only', 'Generalization', 'Product choice'],
+        answer: 'Generalization',
+        why: 'Generalization transfers learning across settings.',
+      },
+      {
+        id: 'd670-diff8',
+        prompt: 'Which is an example of affect differentiation?',
+        options: [
+          'Different text complexity',
+          'Different graphic organizers',
+          'Different response formats',
+          'A supportive reading environment with meaningful choice',
+        ],
+        answer: 'A supportive reading environment with meaningful choice',
+        why: 'Affect addresses motivation and emotional needs.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s2-l1-2',
+    title: '1.2 Reading and Writing Instruction for Dyslexia and Dysgraphia',
+    notes: [
+      'Upper elementary dyslexia: inaccurate or slow word reading, multisyllabic decoding difficulties, weak spelling, frustration and comprehension affected by decoding effort. Dysgraphia: inconsistent handwriting, slow writing, organization and spelling difficulties, written output below verbal abilities. Signs alone do not establish diagnosis.',
+      'OG is structured, explicit, sequential, multisensory and individualized. Dyslexia supports: syllable types, morphology, cumulative review, automaticity, saying/seeing/writing/manipulating words. Dysgraphia supports: spelling patterns, handwriting, word-to-sentence-to-paragraph scaffolds, sound-symbol connections.',
+      'IMSE adapts OG methodology across MTSS tiers. Tier 1 core, Tier 2 supplemental targeted support, Tier 3 intensive individualized support. Supplemental: group size alone does not establish tier.',
+      'Education Week transcript (2023 Nov 2): methodology rather than curriculum, specific cumulative K–2 scope and sequence, carpet red words, sand writing, finger tapping phonemes, pounding syllables, hand under chin for syllables in apostrophe, compound word color coding, vowel teams, alternative graphemes c/k/ck for /k/. Teacher reports proficiency rising from about 25% to almost 50% over four years; anecdotal report, not causal evidence. Teacher describes confidence, metacognition and transfer across day.',
+      'Course activity: explore California dyslexia guidelines and state-specific resources; NY resources not independently researched in this update.',
+    ],
+    terms: {
+      ortonGillingham:
+        'a structured, multisensory method designed to teach reading and writing to individuals with dyslexia and other language-based learning differences',
+      dyslexia:
+        'a learning disorder characterized by difficulties with accurate and/or fluent word recognition and by poor spelling and decoding abilities',
+      dysgraphia:
+        'a learning disability that affects writing abilities, resulting in difficulties with spelling, handwriting, and organizing thoughts on paper',
+      multisensoryInstruction: 'Integrating relevant sensory and motor activities with explicit instruction',
+      cumulativeReview: 'Revisiting previously taught skills alongside new learning',
+      automaticity: 'Accurate, efficient performance with reduced conscious effort',
+    },
+    questions: [
+      {
+        id: 'd670-og1',
+        prompt:
+          'A fourth grader reads unfamiliar multisyllabic words slowly and spells inaccurately. Which instruction targets the difficulty?',
+        options: [
+          'Explicit syllable patterns and morphology',
+          'Handwriting alone',
+          'Silent reading alone',
+          'Avoid complex words',
+        ],
+        answer: 'Explicit syllable patterns and morphology',
+        why: 'Target decoding and spelling.',
+      },
+      {
+        id: 'd670-og2',
+        prompt:
+          'A student explains ideas orally but struggles with handwriting and written organization. Which support is most appropriate?',
+        options: [
+          'More copying without feedback',
+          'Scaffolded writing and explicit transcription instruction',
+          'Remove all literacy instruction',
+          'Increase reading speed demands',
+        ],
+        answer: 'Scaffolded writing and explicit transcription instruction',
+        why: 'Support written production directly.',
+      },
+      {
+        id: 'd670-og3',
+        prompt: 'Which practice illustrates cumulative review?',
+        options: [
+          'Teach unrelated words daily',
+          'Never revisit mastered skills',
+          'Review previously taught patterns while introducing new ones',
+          'Only assess at year end',
+        ],
+        answer: 'Review previously taught patterns while introducing new ones',
+        why: 'Cumulative review builds on prior instruction.',
+      },
+      {
+        id: 'd670-og4',
+        prompt: 'Which action best illustrates multisensory phoneme-grapheme instruction?',
+        options: [
+          'Listen to music while reading',
+          'Choose a fixed learning style',
+          'Watch unrelated pictures',
+          'Say sounds, manipulate letters and write corresponding graphemes',
+        ],
+        answer: 'Say sounds, manipulate letters and write corresponding graphemes',
+        why: 'Integrate relevant sensory and motor activities.',
+      },
+      {
+        id: 'd670-og5',
+        prompt:
+          'A student needs additional support despite effective core instruction. What is a reasonable next step?',
+        options: [
+          'Targeted supplemental instruction and progress monitoring',
+          'Remove core instruction',
+          'Diagnose from one score',
+          'Use group size as sole criterion',
+        ],
+        answer: 'Targeted supplemental instruction and progress monitoring',
+        why: 'Tier 2 adds targeted support.',
+      },
+      {
+        id: 'd670-og6',
+        prompt: 'Which activity from the supplied transcript targets phoneme segmentation?',
+        options: [
+          'Coloring a picture',
+          'Finger tapping individual sounds',
+          'Reading a chapter silently',
+          'Counting paragraphs',
+        ],
+        answer: 'Finger tapping individual sounds',
+        why: 'Finger tapping supports sound segmentation.',
+      },
+      {
+        id: 'd670-og7',
+        prompt: 'Which activity from the transcript targets syllables rather than individual phonemes?',
+        options: ['Writing a grapheme', 'Naming a letter', 'Pounding syllables in a word', 'Copying punctuation'],
+        answer: 'Pounding syllables in a word',
+        why: 'Syllable pounding marks larger spoken units.',
+      },
+      {
+        id: 'd670-og8',
+        prompt: "What can be concluded from the teacher's reported proficiency increase?",
+        options: [
+          'OG alone caused the change',
+          'Every school will double proficiency',
+          'No students need further support',
+          'The teacher reported improvement; causal attribution requires stronger evidence',
+        ],
+        answer: 'The teacher reported improvement; causal attribution requires stronger evidence',
+        why: 'Anecdotal outcomes do not establish causality.',
+      },
+      {
+        id: 'd670-og9',
+        prompt: 'Which strategy preserves grade-level comprehension access while addressing decoding?',
+        options: [
+          'Provide supported access to complex texts plus explicit decoding intervention',
+          'Replace all grade-level content indefinitely',
+          'Assess handwriting only',
+          'Avoid vocabulary',
+        ],
+        answer: 'Provide supported access to complex texts plus explicit decoding intervention',
+        why: 'Address foundational needs while preserving access.',
+      },
+      {
+        id: 'd670-og10',
+        prompt: 'Which sequence reflects scaffolded writing in the lesson?',
+        options: [
+          'Paragraph to unrelated drawing',
+          'Word to sentence to paragraph',
+          'Essay without modeling',
+          'Copying without meaning',
+        ],
+        answer: 'Word to sentence to paragraph',
+        why: 'Gradually build written complexity.',
+      },
+      {
+        id: 'd670-og11',
+        prompt: 'Which approach supports morphology?',
+        options: [
+          'Memorize random letters',
+          'Ignore word meaning',
+          'Analyze prefixes, roots and suffixes',
+          'Count punctuation',
+        ],
+        answer: 'Analyze prefixes, roots and suffixes',
+        why: 'Morphology links word structure and meaning.',
+      },
+      {
+        id: 'd670-og12',
+        prompt: 'Which evidence best guides individualization?',
+        options: [
+          "Student's favorite color",
+          'A fixed learning-style label',
+          'Group size alone',
+          'Specific error patterns and repeated progress measures',
+        ],
+        answer: 'Specific error patterns and repeated progress measures',
+        why: 'Instruction should respond to assessed needs.',
+      },
+    ],
+  },
+  {
+    id: 'd670-s2-l1-3',
+    title: '1.3 Literacy Instruction for English Learners, Emergent Bilinguals, and Multilingual Students',
+    notes: [
+      'EL is a policy/service label for developing English proficiency; EB emphasizes bilingual development and linguistic assets; multilingual learners use or learn two or more languages regardless of EL classification. Categories overlap.',
+      'Asset-based language builds on home-language and cultural knowledge, cognates, morphology, translanguaging and rigorous content.',
+      'Table 2.2 twelve strategies: explicit systematic phonological/phonemic awareness and phonics; oral language and linguistic assets; explicit vocabulary with definitions/visuals/multiple exposures; morphology; syntax; scaffolded complex grade-level texts; background/content knowledge; supported repeated reading connected to meaning; academic discourse; integrated reading/writing/speaking/listening; ongoing assessment; cumulative review.',
+      'MTSU transcript: opportunities to hear/use English, explicitly process/produce/read/write unfamiliar sounds, six syllable types, reading while learning English, morphology and cognates, meaningful repeated language use. Supplemental six types: closed, open, vowel-consonant-e, vowel team, r-controlled, consonant-le.',
+      'Reading Universe morphology transcript: Dr. Elsa Cárdenas-Hagan models artist/artista, pianist/pianista, dentist/dentista; identify -ist/-ista, meanings, sentences, noun classification and cross-language meta-morphological awareness. Verify inferred meanings in context. Etymological percentage claims not independently verified.',
+      'Reading Universe comprehension transcript: eight strategies monitoring, question answering, cooperative learning, question generation, graphic/semantic organizers, summarization, story structure, multiple strategy use. 3PV3RQ full transcript: Purpose, Prepare a connection, Prediction, Vocabulary; Read, Review, Retell, Questioning (answer and generate). Official glossary abbreviates preparation and combines retell/review; preserve both. Artisans passage: activate knowledge of art, predict title, teach content and zigzags, read/re-read, model review and retell, ask basic and higher-order questions, generate questions. Read aloud interesting texts above independent reading level to build vocabulary, listening comprehension and world knowledge.',
+      'Preflection emphasizes explicit foundational skills; supplemental expansion integrates oral language, home-language resources, academic vocabulary, comprehension and assessment.',
+    ],
+    terms: {
+      assetBasedLanguage:
+        'an approach to describing and teaching students that focuses on their strengths, cultural and linguistic resources, and potential rather than perceived limitations',
+      englishLearner:
+        'a student who is developing proficiency in English and may need targeted language support to access academic content',
+      emergentBilingual:
+        'a student who is in the process of becoming bilingual, with emphasis on their developing ability in two languages as an asset',
+      multilingualLearner:
+        'a student who uses or is learning two or more languages, recognizing multilingualism as a strength',
+      morphology:
+        'the study of word parts—such as prefixes, roots, and suffixes—and how they combine to create meaning',
+      strategy3PV3RQ:
+        'a structured approach to reading comprehension that includes Purpose, Prediction, Vocabulary before reading and Read, Retell (Review), Questioning during and after reading',
+      cognate: 'Words across languages sharing historical origin and often similar meaning and form',
+      metaMorphologicalAwareness: 'Conscious awareness of meaningful word-part connections across languages',
+    },
+    questions: [
+      {
+        id: 'd670-el1',
+        prompt:
+          'A fluent Spanish-English bilingual student no longer qualifies for EL services. Which broader term still applies?',
+        options: ['Multilingual learner', 'Only monolingual learner', 'Learning disability', 'Tier 3 learner'],
+        answer: 'Multilingual learner',
+        why: 'Multilingual status is broader than EL eligibility.',
+      },
+      {
+        id: 'd670-el2',
+        prompt: 'Which statement reflects an asset-based perspective?',
+        options: [
+          'Home language is a barrier to eliminate',
+          'Build on existing linguistic knowledge while developing English',
+          'Avoid complex content',
+          'Delay literacy until English fluency',
+        ],
+        answer: 'Build on existing linguistic knowledge while developing English',
+        why: 'Value linguistic resources.',
+      },
+      {
+        id: 'd670-el3',
+        prompt: 'Which strategy supports both word meaning and decoding of unfamiliar academic words?',
+        options: [
+          'Copy definitions only',
+          'Guess from pictures only',
+          'Analyze meaningful word parts and confirm in context',
+          'Avoid multisyllabic words',
+        ],
+        answer: 'Analyze meaningful word parts and confirm in context',
+        why: 'Morphology supports word analysis and meaning.',
+      },
+      {
+        id: 'd670-el4',
+        prompt: 'Which sequence represents the full 3PV preparation described in the transcript?',
+        options: [
+          'Read review retell',
+          'Predict only',
+          'Question then summarize',
+          'Purpose, prepare a connection, prediction, vocabulary',
+        ],
+        answer: 'Purpose, prepare a connection, prediction, vocabulary',
+        why: 'The three Ps include preparing a connection.',
+      },
+      {
+        id: 'd670-el5',
+        prompt: 'What are the three Rs in the comprehension transcript?',
+        options: [
+          'Read, review, retell',
+          'Recall, recite, rewrite',
+          'Read, revise, research',
+          'Review, repeat, record',
+        ],
+        answer: 'Read, review, retell',
+        why: 'The speaker distinguishes review and retell.',
+      },
+      {
+        id: 'd670-el6',
+        prompt: 'Which activity extends question answering in 3RQ?',
+        options: [
+          'Teacher asks all questions',
+          'Students generate their own questions',
+          'Copy vocabulary',
+          'Skip discussion',
+        ],
+        answer: 'Students generate their own questions',
+        why: 'Question generation extends active comprehension.',
+      },
+      {
+        id: 'd670-el7',
+        prompt:
+          'A student cannot independently decode a complex science text. Which approach preserves knowledge building?',
+        options: [
+          'Remove science content',
+          'Wait until fluent',
+          'Read aloud complex content and provide targeted decoding instruction',
+          'Use only isolated spelling lists',
+        ],
+        answer: 'Read aloud complex content and provide targeted decoding instruction',
+        why: 'Read-alouds support listening comprehension and knowledge.',
+      },
+      {
+        id: 'd670-el8',
+        prompt: 'Which example integrates all four language domains?',
+        options: [
+          'Silent copying',
+          'Listening only',
+          'Isolated spelling quiz',
+          'Read a text, discuss and listen to peers, then write an explanation',
+        ],
+        answer: 'Read a text, discuss and listen to peers, then write an explanation',
+        why: 'Integrate reading, writing, speaking and listening.',
+      },
+      {
+        id: 'd670-el9',
+        prompt: "Which pair illustrates the transcript's cross-language suffix connection?",
+        options: ['Artist and artista', 'Cat and perro', 'Book and mesa', 'Run and azul'],
+        answer: 'Artist and artista',
+        why: '-ist and -ista are related suffixes.',
+      },
+      {
+        id: 'd670-el10',
+        prompt: 'Which is the best response to an unfamiliar English phoneme?',
+        options: [
+          'Assume disability',
+          'Explicitly model its production, perception, reading and spelling',
+          'Prohibit home-language speech',
+          'Delay all reading',
+        ],
+        answer: 'Explicitly model its production, perception, reading and spelling',
+        why: 'Explicit sound-symbol instruction supports language and literacy.',
+      },
+      {
+        id: 'd670-el11',
+        prompt: 'Which assessment approach best informs EL instruction?',
+        options: [
+          'One English vocabulary score alone',
+          'Home language assumptions',
+          'Monitor decoding, oral language, vocabulary and comprehension over time',
+          'Assess only handwriting',
+        ],
+        answer: 'Monitor decoding, oral language, vocabulary and comprehension over time',
+        why: 'Multiple relevant measures guide targeted instruction.',
+      },
+      {
+        id: 'd670-el12',
+        prompt: 'Which is a closed syllable?',
+        options: ['me', 'cake', 'rain', 'cat'],
+        answer: 'cat',
+        why: 'A closed syllable ends in a consonant and commonly has a short vowel.',
+      },
+      {
+        id: 'd670-el13',
+        prompt: 'What is the purpose of cumulative review?',
+        options: [
+          'Strengthen retention and transfer of previously taught skills',
+          'Avoid new content',
+          'Replace formative assessment',
+          'Assign unrelated homework',
+        ],
+        answer: 'Strengthen retention and transfer of previously taught skills',
+        why: 'Revisit learned patterns and words across contexts.',
+      },
+      {
+        id: 'd670-el14',
+        prompt: 'Which question best supports higher-order thinking after reading?',
+        options: [
+          'What is the title?',
+          'How would the outcome change if the character made a different decision?',
+          'How many pages?',
+          'What is the first word?',
+        ],
+        answer: 'How would the outcome change if the character made a different decision?',
+        why: 'Higher-order questions require reasoning.',
+      },
+      {
+        id: 'd670-el15',
+        prompt: 'Which approach best supports syntax?',
+        options: [
+          'Memorize unrelated word lists',
+          'Avoid complex sentences',
+          'Model sentence structures and guide students in constructing meaningful sentences',
+          'Assess only reading speed',
+        ],
+        answer: 'Model sentence structures and guide students in constructing meaningful sentences',
+        why: 'Explicit syntax supports comprehension and writing.',
+      },
+      {
+        id: 'd670-el16',
+        prompt: 'Which statement about cognates is most accurate?',
+        options: [
+          'Every similar-looking word has identical meaning',
+          'Cognates replace all instruction',
+          'Only English words have roots',
+          'Cross-language similarities can support learning, but meanings should be checked',
+        ],
+        answer: 'Cross-language similarities can support learning, but meanings should be checked',
+        why: 'Verify meaning and avoid false cognate assumptions.',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-1-4',
+    title: 'Developmental Language Disorder and Students with Intellectual Disabilities',
+    notes: [
+      'Section 2 • Lesson 1.4. Source: WGU D670 Elementary Literacy Methods, supplied lesson and guided practice.',
+      'Simple View of Reading: reading comprehension depends on both word reading (decoding) and language comprehension. Assess each component independently; accurate reading does not guarantee understanding.',
+      'Developmental Language Disorder (DLD) involves persistent difficulty understanding and using language. A student may decode accurately but struggle with vocabulary, grammar, oral language, retelling, or making meaning. Use explicit, systematic instruction in those language skills; assess decoding too because DLD and dyslexia can co-occur.',
+      'For students with intellectual disabilities, plan comprehensive, age-respectful literacy instruction across phonemic awareness, phonics, blending, vocabulary, and comprehension. Individualize intensity, pacing, scaffolding, and repetition based on assessment; avoid limiting instruction to sight-word memorization.',
+      'Model a skill, practice it together, then release responsibility (I do, we do, you do). Use immediate supportive prompts and feedback, fade help toward independence, and review previously learned skills cumulatively to support retention.',
+      'Check both areas regularly: word-reading probes for decoding and blending; oral or written explanations, vocabulary use, retells, and text-dependent questions for language comprehension. Adapt instruction to the pattern of performance rather than assuming every learner with a disability has the same needs.',
+      'Reading and writing are reciprocal: after explicit vocabulary and sentence-structure modeling, support an oral rehearsal and a written response using text evidence. Adapt response mode, pacing, and supports without reducing the comprehension goal.',
+    ],
+    terms: {
+      'developmental language disorder (DLD)':
+        'Persistent difficulty understanding and using language, including vocabulary, grammar, and meaning-making; word reading may be relatively strong or may also require instruction.',
+      'intellectual disability':
+        'A disability involving significant limitations in intellectual functioning and adaptive behavior; literacy instruction should be comprehensive and tailored to the learner’s actual strengths and needs.',
+      'simple view of reading':
+        'Reading comprehension depends on both accurate word reading and language comprehension.',
+      'language comprehension': 'Understanding vocabulary, grammar, and meaning in spoken or written language.',
+      'gradual release':
+        'Explicit modeling, guided practice, and independent practice with scaffolds adjusted and faded as appropriate.',
+      'cumulative review':
+        'Revisiting previously taught skills alongside new learning to support retention and transfer.',
+      'errorless learning':
+        'Providing enough timely prompting to support a correct response, then systematically fading assistance toward independence.',
+    },
+    reflection: [
+      'How would your lesson differ for a learner who decodes grade-level text accurately but cannot explain its meaning and a learner who knows individual sounds but cannot blend them? Name a targeted support for each and a way to check progress.',
+      'PA rehearsal connection: explain why you chose a scaffold, model an explicit instructional routine, invite the learner to respond, provide feedback, and check independent use.',
+    ],
+    resources: [
+      {
+        label: 'What is Developmental Language Disorder? (4:07) — Center for Dyslexia MTSU',
+        url: 'https://www.youtube.com/watch?v=4gcvjHOa968',
+      },
+      {
+        label:
+          'Reading Instruction for Students with Intellectual Disabilities (7:01) — Center for Dyslexia MTSU (2019)',
+        url: 'https://www.youtube.com/watch?v=ePdeV6v5FHg',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-dldid-profile',
+        prompt:
+          'A student accurately reads unfamiliar words aloud but has difficulty explaining sentences and understanding spoken directions. Which skill should the teacher investigate most closely?',
+        options: [
+          'Language comprehension, including syntax and vocabulary.',
+          'Reading rate and automatic recognition of familiar words.',
+          'Handwriting speed and correct letter formation.',
+          'Knowledge of initial consonant sounds and letter names.',
+        ],
+        answer: 'Language comprehension, including syntax and vocabulary.',
+        why: 'Word reading is strong in this observation; oral directions and sentence meaning point to language comprehension. Assess decoding and language separately rather than assuming a diagnosis.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+      {
+        id: 'd670-dldid-both',
+        prompt:
+          'A learner has difficulty decoding unfamiliar words AND explaining a story read aloud. Which instructional plan fits the Simple View of Reading?',
+        options: [
+          'Teach only oral vocabulary and wait to introduce decoding instruction.',
+          'Teach decoding until mastery before allowing access to meaningful texts.',
+          'Teach systematic word reading alongside explicit oral-language comprehension.',
+          'Assign more silent reading and check the number of pages completed.',
+        ],
+        answer: 'Teach systematic word reading alongside explicit oral-language comprehension.',
+        why: 'Both dimensions need support. An oral read-aloud isolates some language demands while systematic phonics addresses word reading; these can be taught alongside each other.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+      {
+        id: 'd670-dldid-script-vocab',
+        prompt:
+          "a student reads disrupt correctly but says, “I don't know what it means.” Which teacher response most directly builds language comprehension?",
+        options: [
+          '“Read it five more times. Then try to say it more quickly.”',
+          '“Copy the definition three times, then put the list away.”',
+          '“Try the next word. We can work on reading this one later.”',
+          '“Disrupt means interrupt. If noise disrupts a lesson, what happens? Now use disrupt to explain a new example.”',
+        ],
+        answer:
+          '“Disrupt means interrupt. If noise disrupts a lesson, what happens? Now use disrupt to explain a new example.”',
+        why: 'The strongest response gives a student-friendly meaning, demonstrates it in context, asks a meaning question and elicits application. Repetition of pronunciation or copying alone does not develop depth of word knowledge.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+      {
+        id: 'd670-dldid-script-blend',
+        prompt:
+          'a learner says each sound in /s/ /t/ /o/ /p/ separately but cannot read stop as a word. Which teacher response models the needed skill?',
+        options: [
+          '“Listen as I blend /s/ /t/ /o/ /p/ into stop. Now blend with me. Your turn.”',
+          '“Tell me the first sound again; then memorize the whole word.”',
+          '“Use the illustration to guess the word and skip the sounds.”',
+          "“Let's discuss the meaning of stop without practicing the sounds.”",
+        ],
+        answer: '“Listen as I blend /s/ /t/ /o/ /p/ into stop. Now blend with me. Your turn.”',
+        why: 'This explicitly models connecting sounds, then uses guided and independent practice. Letter-sound identification alone does not show the learner can blend sounds into a word.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+      {
+        id: 'd670-dldid-repeat',
+        prompt:
+          'A student with an intellectual disability blends a word correctly on Monday but cannot read a similar word on Thursday. What change best supports retention and transfer?',
+        options: [
+          'Replace decoding work with sight-word lists for the rest of the unit.',
+          'Review previously taught patterns alongside new ones, with repeated practice.',
+          'Move immediately to harder words to avoid repeating familiar content.',
+          'Record the Monday success as mastery and end targeted practice.',
+        ],
+        answer: 'Review previously taught patterns alongside new ones, with repeated practice.',
+        why: 'Cumulative review and repeated application strengthen retention and transfer. One correct response is not enough evidence of durable independent mastery.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+      {
+        id: 'd670-dldid-assess',
+        prompt: 'Which assessment pair gives the most useful information about decoding versus language comprehension?',
+        options: [
+          'A handwriting rubric and a score from a spelling-list quiz.',
+          'A timed silent-reading log and a count of completed worksheets.',
+          'An unfamiliar-word reading probe and an oral retell after listening to a passage.',
+          'A count of correctly copied words and a survey about reading preferences.',
+        ],
+        answer: 'An unfamiliar-word reading probe and an oral retell after listening to a passage.',
+        why: 'Unfamiliar-word reading reveals word-reading skills. An oral retell after listening reduces the decoding demand and informs language comprehension; interpret results with other evidence too.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+      {
+        id: 'd670-dldid-syntax',
+        prompt:
+          'A fifth grader understands individual words but misinterprets a sentence containing although. Which support addresses the likely language need?',
+        options: [
+          'Model the contrast in the sentence and practice explaining it in simpler words.',
+          'Increase timed word-reading tasks and have the learner repeat the sentence faster.',
+          'Provide a longer spelling list containing the words from the passage.',
+          'Replace all complex sentences with unrelated short texts and omit discussion.',
+        ],
+        answer: 'Model the contrast in the sentence and practice explaining it in simpler words.',
+        why: 'Explicit syntax and connective-word instruction show how ideas relate. Rephrasing and explaining the sentence allow the teacher to check meaning instead of fluency alone.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+      {
+        id: 'd670-dldid-scaffold',
+        prompt:
+          'During guided reading, a student responds correctly only after the teacher provides a cue. What is the best next step toward independence?',
+        options: [
+          'Keep giving the same full cue on every future task.',
+          'Remove the entire scaffold and move to a much more difficult passage.',
+          'Stop practice because a supported correct answer proves mastery.',
+          'Gradually reduce the cue and check whether the student can apply the skill independently.',
+        ],
+        answer: 'Gradually reduce the cue and check whether the student can apply the skill independently.',
+        why: 'Supported success is useful evidence but not independent mastery. Prompt fading and independent checks help determine whether the learner can transfer the skill.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+      {
+        id: 'd670-dldid-writing',
+        prompt:
+          'Which activity best connects reading and writing for a learner who struggles to organize spoken and written explanations?',
+        options: [
+          'Have the student copy the passage verbatim without discussing meaning.',
+          'Model a text-based sentence, rehearse ideas orally, and write a supported evidence-based response.',
+          'Grade spelling and punctuation only, regardless of the meaning of the response.',
+          'Skip writing until the student can explain every sentence without support.',
+        ],
+        answer: 'Model a text-based sentence, rehearse ideas orally, and write a supported evidence-based response.',
+        why: 'Modeling, oral rehearsal and a sentence scaffold connect comprehension to writing while preserving the learning goal. The teacher can fade support as the learner demonstrates independence.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+      {
+        id: 'd670-dldid-individualize',
+        prompt:
+          'Two students have the same disability label but show different reading strengths. How should the teacher select instructional supports?',
+        options: [
+          'Select identical intervention activities because the disability label is the same.',
+          'Use the students’ age alone to select the same level of independent reading.',
+          'Use skill-specific assessment results, individual goals, and response to instruction.',
+          'Use only a favorite activity and avoid checking skills that require support.',
+        ],
+        answer: 'Use skill-specific assessment results, individual goals, and response to instruction.',
+        why: 'A diagnosis or eligibility category does not specify an individual’s reading profile. Match explicit instruction and scaffolds to data, goals, and ongoing performance.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1.4',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-1-review',
+    title: 'Lesson 1: Inclusive Literacy Strategies — Summary and Review',
+    notes: [
+      'WGU identifies four ways to differentiate: content (what students access), process (how they engage), product (how they show understanding), and affect (emotions, confidence, engagement and belonging). Adapt classroom conditions to support affect and participation; use flexible grouping and meaningful choice.',
+      'Orton–Gillingham emphasizes explicit, structured, sequential and multisensory literacy instruction. Connect reading and writing by modeling word reading and spelling, then applying meaning in oral and written responses.',
+      'Support English learners (EL) and emergent bilinguals (EB) with visuals, explicitly taught vocabulary, language scaffolds, oral rehearsal, collaborative learning, and opportunities to draw on home-language knowledge. An emergent bilingual framing values developing more than one language.',
+      'Maintain rigorous comprehension goals and provide access supports that match demonstrated needs; distinguish language development from a disability rather than assuming multilingualism is a deficit.',
+      'Use assessment, observation and student work to adjust differentiated instruction. When a student needs additional support, match it to the specific skill and monitor the response.',
+    ],
+    terms: {
+      affect:
+        'Students’ emotional engagement, confidence, sense of belonging and motivation; support through a responsive classroom environment and meaningful choice.',
+      'learning menu':
+        'A menu of purposeful activity or response choices aligned to a common learning goal, encouraging student ownership and access.',
+      'differentiated instruction':
+        'Adjusting content, process, product and/or affect based on student readiness, needs, and interests while maintaining clear learning goals.',
+      'English learner (EL)': 'A student developing proficiency in English.',
+      'emergent bilingual (EB)':
+        'An asset-oriented term highlighting learners developing English and their bilingual or multilingual language resources.',
+      'language scaffolding':
+        'Temporary support, such as visuals, sentence frames or oral rehearsal, used to make language demands accessible and promote independence.',
+    },
+    reflection: [
+      'Plan a grade 4–6 text-based lesson that maintains one comprehension objective while adapting materials, interaction, and response supports for students with distinct needs.',
+    ],
+    resources: [
+      {
+        label: 'WGU Lesson 1 summary graphic (supplied source)',
+        url: 'https://assets.wgu.edu/eddbd8b7a42f3a7690d7cd0e00071a17',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-inclusive-intro-eb',
+        prompt: 'Which distinction best reflects the course’s use of English learner (EL) and emergent bilingual (EB)?',
+        options: [
+          "An EL is learning English; EB emphasizes development of English and the learner's home-language resources.",
+          'An EL speaks only English; an EB is already fluent in every language.',
+          'EL and EB indicate different categories of learning disability.',
+          'A student can become an EB only after abandoning their home language.',
+        ],
+        answer:
+          "An EL is learning English; EB emphasizes development of English and the learner's home-language resources.",
+        why: 'The EB framing values bilingual language development. In practice the terms can overlap; multilingualism is an asset, not a disability.',
+        source: 'WGU D670 Section 2 Lesson 1 — supplied guided practice, adapted wording',
+      },
+      {
+        id: 'd670-inclusive-intro-diff',
+        prompt: 'Why differentiate reading and writing instruction for students with dyslexia and dysgraphia?',
+        options: [
+          'Give students identical activities regardless of their assessed needs.',
+          'Provide targeted supports by adjusting lessons, materials and activities to learner needs.',
+          'Assign all students the same texts and response format for convenience.',
+          'Focus only on the lowest-performing learners and remove challenge for others.',
+        ],
+        answer: 'Provide targeted supports by adjusting lessons, materials and activities to learner needs.',
+        why: 'Differentiation helps each learner reach the rigorous goal through appropriate supports, materials and opportunities for practice.',
+        source: 'WGU D670 Section 2 Lesson 1 — supplied guided practice, adapted wording',
+      },
+      {
+        id: 'd670-inclusive-content',
+        prompt:
+          'Students analyze the same central idea, but the teacher offers accessible text versions and relevant visual supports. Which differentiation choice is most evident?',
+        options: ['Product', 'Environment', 'Content', 'Evaluation score'],
+        answer: 'Content',
+        why: 'Content differentiation changes access to the lesson material while preserving the core comprehension goal.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1 summary',
+      },
+      {
+        id: 'd670-inclusive-process',
+        prompt:
+          'Students use teacher-guided oral rehearsal, partner discussion or independent annotation before writing text evidence. What is primarily differentiated?',
+        options: [
+          'The academic standard',
+          'The final grading criteria',
+          'The author’s purpose',
+          'The learning process',
+        ],
+        answer: 'The learning process',
+        why: 'Process refers to how students engage with and make sense of content. Oral and collaborative rehearsal are instructional routes to the same objective.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1 summary',
+      },
+      {
+        id: 'd670-inclusive-product',
+        prompt:
+          'Students can show comprehension through a written paragraph, an oral explanation with evidence, or a supported graphic organizer. Which differentiation dimension is emphasized?',
+        options: [
+          'Product — how students demonstrate learning.',
+          "Content — the text's subject matter.",
+          'Environment — seating and classroom conditions.',
+          'Pacing — the time available to read the text.',
+        ],
+        answer: 'Product — how students demonstrate learning.',
+        why: 'The product is the way students demonstrate knowledge. Ensure each option assesses the intended comprehension goal; when writing is itself the objective, retain a meaningful writing component.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1 summary',
+      },
+      {
+        id: 'd670-inclusive-el',
+        prompt:
+          'A multilingual student understands a story in discussion but needs support producing English written explanations. Which lesson choice best preserves challenge?',
+        options: [
+          'Replace the grade-level lesson with unrelated beginner vocabulary worksheets.',
+          'Use visuals, explicit vocabulary, oral rehearsal and a sentence frame before writing with evidence.',
+          'Ask the student to avoid the home language and work in silence.',
+          'Delay comprehension instruction until the student is fluent in English.',
+        ],
+        answer: 'Use visuals, explicit vocabulary, oral rehearsal and a sentence frame before writing with evidence.',
+        why: 'Visual and language scaffolds support access to complex meaning while recognizing existing language knowledge. Keep the comprehension goal and gradually reduce supports.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 1 summary',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-2-intro',
+    title: 'Introduction to Comprehensive Literacy Interventions',
+    notes: [
+      'Section 2 • Lesson 2 introduction. The course explores morphology, fluency, multicomponent literacy interventions and reading comprehension.',
+      'Polysyllabic (multisyllabic) word reading means accurately and fluently reading words containing multiple syllables. Longer words are common across grades 4–6 content areas; explicit word-analysis instruction helps students access increasingly complex texts.',
+      'Morphology examines meaningful word parts (morphemes), such as roots, prefixes and suffixes. Students use these parts to understand word meaning, read complex words, and recognize spelling patterns.',
+      'Morphology supplements rather than replaces phonics. Teach students to connect sound–spelling patterns, syllables, meaningful word parts, and the meaning of the whole word in context.',
+      'Plan explicit reading and writing instruction to meet varied learner needs: model the word-analysis process, guide practice, check independent application, and ask students to explain their reasoning orally or in writing.',
+      'Learning objective: plan explicit instruction for all learners that incorporates writing to show the process of comprehension, including purposeful questioning. Use assessment to choose the intervention focus, rather than assuming every older struggling reader needs the same support.',
+    ],
+    terms: {
+      'polysyllabic word': 'A word with more than one syllable; also called a multisyllabic word.',
+      morpheme: 'A meaningful unit in a word, such as a root, prefix or suffix.',
+      root: 'A core word part that carries meaning.',
+      affix: 'A meaningful word part added to a base or root, such as a prefix or suffix.',
+      'multicomponent literacy intervention':
+        'Instruction addressing multiple interacting literacy needs, such as word reading, fluency, language comprehension and written application.',
+    },
+    reflection: [
+      'How might you model the structure, pronunciation and meaning of a multisyllabic word, then ask a student to demonstrate comprehension in writing?',
+      'PA connection: for an approved word, model the relevant meaningful parts, ask purposeful questions, and check transfer to a new word or sentence.',
+    ],
+    questions: [
+      {
+        id: 'd670-intervention-intro-role',
+        prompt: 'Which description best explains the role of morphology in elementary literacy interventions?',
+        options: [
+          'Using pictures to guess the meaning of unfamiliar words.',
+          'Understanding the structure and meaning of words to support reading comprehension.',
+          'Focusing solely on phonics and letter-sound relationships.',
+          'Memorizing whole words for faster recall.',
+        ],
+        answer: 'Understanding the structure and meaning of words to support reading comprehension.',
+        why: 'Morphology teaches students to analyze meaningful word parts and connect the parts to the meaning of the whole word, supporting comprehension.',
+        source: 'WGU D670 Section 2 Lesson 2 introduction — supplied guided practice, adapted wording',
+      },
+      {
+        id: 'd670-intervention-intro-multi',
+        prompt:
+          'A fifth grader can read short words but struggles to read unfamiliar words with several syllables. Which targeted intervention is most appropriate?',
+        options: [
+          'Assign longer independent passages and check completion.',
+          'Teach only the definitions of complex words without practicing reading.',
+          'Practice reading longer words through explicit syllable and word-part analysis.',
+          'Ask the student to recognize the words solely by visual memorization.',
+        ],
+        answer: 'Practice reading longer words through explicit syllable and word-part analysis.',
+        why: 'The difficulty is reading polysyllabic words. Explicitly analyzing their syllables and meaningful parts supports accurate word reading and provides a foundation for fluency and comprehension.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+      {
+        id: 'd670-intervention-intro-spelling',
+        prompt: "How does teaching morphology benefit elementary students' literacy development?",
+        options: [
+          'It eliminates the need for phonics instruction.',
+          'It focuses primarily on handwriting formation.',
+          'It encourages longer sentences without addressing word structure.',
+          'It supports spelling by helping students recognize and apply meaningful word patterns.',
+        ],
+        answer: 'It supports spelling by helping students recognize and apply meaningful word patterns.',
+        why: 'Knowledge of meaningful word parts aids recognition, spelling and application of related word patterns. Phonics remains important.',
+        source: 'WGU D670 Section 2 Lesson 2 introduction — supplied guided practice, adapted wording',
+      },
+      {
+        id: 'd670-intervention-intro-script',
+        prompt:
+          'A learner reads construct but cannot explain its meaning. Which teacher response best models morphological analysis and a comprehension check?',
+        options: [
+          '“Con- means together and struct means build. What does construct mean when we put the parts together? Use it in a sentence.”',
+          '“Read construct again, but more quickly, then move on.”',
+          '“Copy the word ten times and I will give you its meaning.”',
+          '“Ignore the word parts and guess from the picture.”',
+        ],
+        answer:
+          '“Con- means together and struct means build. What does construct mean when we put the parts together? Use it in a sentence.”',
+        why: 'The teacher explicitly models meaningful parts, asks a purposeful word-meaning question and prompts independent use in a sentence.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+      {
+        id: 'd670-intervention-intro-comprehension',
+        prompt: 'Which activity best integrates morphology with writing to demonstrate comprehension?',
+        options: [
+          'Copy a list of prefixes without using them in context.',
+          "Write a response explaining how a prefix and root help reveal a word's meaning in a passage.",
+          'Read a paragraph as quickly as possible without discussing its meaning.',
+          'Trace each letter in a word while ignoring the passage.',
+        ],
+        answer: "Write a response explaining how a prefix and root help reveal a word's meaning in a passage.",
+        why: "A written explanation makes the learner's meaning-making visible and links word-part knowledge to comprehension of a real text.",
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+      {
+        id: 'd670-intervention-intro-phonics',
+        prompt: 'Which lesson design correctly connects morphology to phonics for older readers?',
+        options: [
+          'Teach word meanings only, because knowing roots removes the need to decode.',
+          'Practice sound patterns only, because meaningful word parts are irrelevant to comprehension.',
+          'Model sound–spelling patterns and syllables alongside meaningful prefixes, roots and suffixes.',
+          'Require students to memorize every unfamiliar multisyllabic word as a whole.',
+        ],
+        answer: 'Model sound–spelling patterns and syllables alongside meaningful prefixes, roots and suffixes.',
+        why: 'Morphology and phonics are complementary. Sound–spelling knowledge supports decoding; meaningful parts help reveal word structure and meaning.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+      {
+        id: 'd670-intervention-intro-progress',
+        prompt:
+          'A student accurately reads transport after the teacher models it. Which next step gives the strongest evidence of independent morphological transfer?',
+        options: [
+          "Ask the student to repeat the teacher's exact pronunciation.",
+          'Have the student copy transport into a notebook.',
+          'Count correct repetitions of the same teacher-modeled word.',
+          'Ask the student to analyze a new word with a familiar part and explain the meaning in context.',
+        ],
+        answer: 'Ask the student to analyze a new word with a familiar part and explain the meaning in context.',
+        why: 'Independent analysis of a new example shows whether the student can transfer the modeled strategy rather than merely imitate or recall one word.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+      {
+        id: 'd670-intervention-intro-question',
+        prompt:
+          'Which question best encourages a student to explain the process of comprehension during a morphology intervention?',
+        options: [
+          '“Which parts of dehydrate helped you determine its meaning? Explain using the sentence as evidence.”',
+          '“Did you finish the word list?”',
+          '“How many letters are in the word?”',
+          '“Can you repeat the definition exactly as I said it?”',
+        ],
+        answer: '“Which parts of dehydrate helped you determine its meaning? Explain using the sentence as evidence.”',
+        why: 'Purposeful questioning asks the student to explain how word parts and textual evidence contributed to meaning. The teacher can use the explanation to guide further instruction.',
+        source: 'Aetheria original practice — based on WGU D670 Section 2 Lesson 2 introduction',
+      },
+    ],
+  },
 ] as const
-// Notes summarize supplied WGU lesson pages; practice items are original, not official assessment questions.

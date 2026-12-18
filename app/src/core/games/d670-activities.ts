@@ -5,6 +5,7 @@ import type { Activity } from './activity-engine'
 import type { MatchPack } from './matching-engine'
 import type { Decision } from './decision-engine'
 import { d670Topics } from '../d670-content'
+import { d670Place } from '../d670-course'
 
 const make = (
   id: string,
@@ -309,7 +310,8 @@ export const d670Oracle: Decision[] = d670Topics.flatMap(t =>
   t.questions.map(q => ({
     id: q.id,
     course: 'D670',
-    competency: '2068.3.1',
+    // Section 1 topics assess competency 2068.3.1; Section 2 topics assess 2068.3.2.
+    competency: d670Place(t.id).section === 1 ? '2068.3.2' : '2068.3.1',
     topic: t.id,
     prompt: q.prompt,
     options: [...q.options],
