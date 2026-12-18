@@ -1,9 +1,9 @@
 <script lang="ts">
  import {summarizeSession,ingredientName} from '../../core/assessment-report'
- import type {Study} from '../../core/d669-study'
- import type {D669Question} from '../../core/d669-content'
- let {session,busy,onRepair,onLesson}:{session:NonNullable<Study['session']>;busy:boolean;onRepair:(bank:D669Question[])=>void;onLesson:(section:number,lesson:number,topic:number)=>void}=$props()
- let report=$derived(summarizeSession(session))
+ import type {Study} from '../../core/course/study'
+ import type {CourseContent,CourseQuestion} from '../../core/course/content'
+ let {session,content,busy,onRepair,onLesson}:{session:NonNullable<Study['session']>;content:CourseContent;busy:boolean;onRepair:(bank:CourseQuestion[])=>void;onLesson:(section:number,lesson:number,topic:number)=>void}=$props()
+ let report=$derived(summarizeSession(session,content))
  let rewards=$derived(session.report?.rewards)
  let previous=$derived(session.report?.previous)
  let priorities=$derived(report?.rows.filter(r=>r.total>r.correct).sort((a,b)=>(b.total-b.correct)-(a.total-a.correct))??[])

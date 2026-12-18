@@ -2,7 +2,7 @@
  import {tick,onMount} from 'svelte'
  import {icon,rewardIcon,rewardIcons} from './game-art'
  import GameBanner from './GameBanner.svelte'
- import ReasoningReflection from '../d669/ReasoningReflection.svelte'
+ import ReasoningReflection from '../study/ReasoningReflection.svelte'
  import BossArena from './BossArena.svelte'
  import {sections} from '../../core/d669-content'
  import type {Workspace,WorkspaceState} from '../../core/workspace'

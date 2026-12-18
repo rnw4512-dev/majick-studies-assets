@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {paWords,wordKeys,paSteps,paAnswer,paNext,paSave,paRead,paSummary,newPASession,paStudents} from '../src/core/d670-pa'
+import {paWords,wordKeys,paSteps,paAnswer,paNext,paSave,paRead,paSummary,newPASession,paStudents,type PAWord} from '../src/core/d670-pa'
 import {newWorkspace,validateWorkspace} from '../src/core/workspace'
 describe('D670 simulated vocabulary rehearsal',()=>{
  it('covers all approved words, word map elements, and five individual learners',()=>{
@@ -18,7 +18,7 @@ describe('D670 simulated vocabulary rehearsal',()=>{
   s=paAnswer(s,0);expect(()=>paNext(s)).toThrow()
   s=paAnswer(s,1);s=paNext(s)
   expect(paSummary(s).firstCorrect).toBe(0)
-  for(let i=1;i<11;i++){s=paAnswer(s,paSteps(s.word)[i].answer);s=paNext(s)}
+  for(let i=1;i<11;i++){s=paAnswer(s,paSteps(s.word as PAWord)[i].answer);s=paNext(s)}
   expect(s.complete).toBe(true)
   paSave(workspace.state,s);paSave(workspace.state,s)
   expect(paRead(workspace.state.progress).history).toHaveLength(1)

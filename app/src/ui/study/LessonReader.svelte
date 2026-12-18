@@ -31,6 +31,10 @@
     {#if (topic?.keyIdeas ?? topics)?.length}
       <ul>{#each topic?.keyIdeas ?? topics ?? [] as idea}<li>{idea}</li>{/each}</ul>
     {/if}
+    {#if topic?.terms && Object.keys(topic.terms).length}
+      <h4>Key terms</h4>
+      <dl class="key-terms">{#each Object.entries(topic.terms) as [term, meaning]}<dt>{term}</dt><dd>{meaning}</dd>{/each}</dl>
+    {/if}
     {#if topic?.example || topic?.examples?.length}
       <h4>Worked examples</h4>
       {#if topic.example}<dl>{#each Object.entries(topic.example) as [label, text]}<dt>{label}</dt><dd>{text}</dd>{/each}</dl>{/if}

@@ -16,7 +16,7 @@
  import {builtInCourses} from '../../core/games/builtin-courses'
  import MatchingWorkshop from './MatchingWorkshop.svelte'
  import TileWorkshop from './TileWorkshop.svelte'
- import OracleLens from '../d669/OracleLens.svelte'
+ import OracleLens from '../study/OracleLens.svelte'
  let {workspace,store,onWorkspace,onCorrect}:{workspace:Workspace;store:LocalWorkspaceStore;onWorkspace:(w:Workspace)=>void;onCorrect:(e:HTMLElement|undefined)=>void}=$props()
  let courseId=$state('D669')
  let course=$derived(builtInCourses.get(courseId)!)
