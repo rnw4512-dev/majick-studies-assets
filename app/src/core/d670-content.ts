@@ -2526,4 +2526,1157 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-2-1',
+    title: 'Morphology-Related Strategies',
+    notes: [
+      'Lesson 2.1 companion materials: Morphology: A Window Into Word Learning; Teaching Suffixes -s and -es; Teaching Prefixes; Root Word Instruction; Conclusion: Reflections and Takeaways; and Using a Mentor Text as a Writing Guide (PDF transcript). The supplied duplicate overview recordings cover the same demonstration.',
+      'Morphology studies how words are formed from meaning-bearing units called morphemes. A free morpheme can stand alone (help); a bound morpheme must attach to another morpheme (un-, -ful, -s, or a bound root such as struct). A base is the part to which another morpheme attaches; a root is the core meaningful part and may be free or bound.',
+      "The lesson's instructional language-layer framework emphasizes high-frequency Old English words in grades 1–3 (dog, run); French/Latin academic vocabulary in grades 4–6 (predict, educate); and Greek technical vocabulary in grades 6–8 (biology and other technical terms). Treat these as teaching emphases, not rigid grade restrictions or guarantees about every word's origin.",
+      "POSSUM = Phonology, Orthography, Syntax, Semantics, Understanding, Morphology. The M focuses on meaningful word parts and how they contribute to a word's form and meaning. Etymology can help explain relationships between words, but not every similar letter sequence is a meaningful morpheme.",
+      'Two strategies from the lesson: explicitly teach a few affixes at a time, including meanings, spellings, pronunciations, examples and student-generated words; and identify familiar word parts in new text, including compound bases, then say the parts slowly and read the whole word fluently.',
+      'Inflectional suffixes such as plural -s/-es change grammatical information, not the core lexical meaning. Connect form and meaning: puppy → puppies (consonant + y changes y to i before adding -es); toy → toys (vowel + y normally keeps y). Model, practice together, and check a novel example.',
+      'Prefix de- can mean down or away in words such as descend, depart and decrease. Model highlighting the meaningful prefix, explain its contribution in a sentence, and have students sort true prefix examples versus words such as desk and delight where the initial letters do not function as that meaningful prefix in modern English.',
+      'Latin root port means carry. Model pronunciation and meaning with a gesture, analyze import (carry in), export (carry out) and transport (carry across), and use a contextual sentence to verify meaning. Syllable boundaries and morpheme boundaries are distinct: scooping syllables supports pronunciation while analyzing morphemes supports word meaning.',
+      'Build a personal morpheme lexicon: record the part, its meaning, related words and a sentence that demonstrates meaning. Build a root tree with the root at the center and related words as branches. Have learners explain relationships, not merely copy a list.',
+      'Use a growing morpheme wall as an instructional reference: add taught morphemes with student-generated examples, pronunciation/meaning as useful, and refer to the wall during reading and writing. Prompt learners to notice and apply patterns independently.',
+      'Gradual release: I do (think aloud and model), we do (guided practice with feedback), you do (independent word analysis, reading and meaningful sentence or explanation). Use responses and written application to assess understanding and decide what to reteach.',
+      'PA practice: model construct (con- together + struct build); transport (trans- across + port carry); disrupt (dis- apart + rupt break; interrupt/disturb); destruct (de- down + struct build; destroy); dehydrate (de- remove/away + hydr water + -ate verbal ending; remove water). Explain the meaning of the whole word in context, and check independent transfer rather than requiring students to memorize a word-part formula.',
+      'Companion video demonstrations: the overview distinguishes free and bound morphemes and explores language layers; suffix instruction models plural spelling; prefix instruction distinguishes meaningful prefixes from similar letter strings and uses a lexicon; root instruction models port with gestures, related words and contextual choices; the conclusion shows a growing morpheme wall that students use in reading and writing.',
+      'Companion PDF — Using a Mentor Text as a Writing Guide: the teacher reads Aunt Isabel Tells a Good One, models noticing the setting (when and where), pauses over descriptive details, then invites students to visualize a school in a jungle, share details and develop their own writing. Extend this model in a new morphology application: identify a useful word such as reconstructed (re- + construct + -ed), discuss its meaning, model a descriptive sentence, guide students in creating one, and check independent writing for accurate meaning and word choice. The transcript models reading-to-writing transfer; the morphology extension is a new teaching application.',
+    ],
+    terms: {
+      'free morpheme': 'A meaningful unit that can stand alone as a word (help, dog).',
+      'bound morpheme':
+        'A meaningful unit that cannot stand alone and must attach to another morpheme, including affixes and bound roots.',
+      prefix: 'An affix attached before a base or root that can change meaning (re-, de-, un-).',
+      suffix:
+        'An affix attached after a base or root that can change meaning, grammatical form or word class (-s, -ful, -ness).',
+      'base word':
+        'A word that can stand alone and serve as a foundation for adding affixes; a base more generally is the form to which an affix attaches.',
+      'inflectional suffix':
+        'A suffix conveying grammatical information, such as plural -s/-es or past-tense -ed, without changing the basic word class.',
+      'derivational affix':
+        'An affix that can create a new word or change its meaning or word class, such as un- or -ness.',
+      etymology: "The study of a word's history and origins.",
+      POSSUM:
+        'Phonology, Orthography, Syntax, Semantics, Understanding, Morphology — a framework for considering word structure, sound, meaning and language.',
+      'morpheme wall':
+        'An evolving classroom reference displaying taught meaningful word parts, their meanings and examples used in ongoing reading and writing.',
+      'morpheme lexicon':
+        'A personal vocabulary journal recording word parts, meanings, related words and contextual applications.',
+      'root word tree': 'A visual organizer connecting a central root to related words and their meanings.',
+    },
+    reflection: [
+      'How can you use modeling, guided practice, and independent transfer to teach morphological awareness to a struggling reader?',
+      'Plan how you would teach an affix, distinguish it from a similar-looking letter sequence, and check that students can use its meaning in context.',
+      'Choose an approved PA vocabulary word. Write a model, a question about its parts, a guided example, a corrective response to a misunderstanding, and a prompt for independent use.',
+      'After reading a mentor text, plan a guided description and an independent writing task. Explain how you will model meaningful word parts, help students use the new word in context, and check that their writing shows both comprehension and accurate word choice.',
+    ],
+    resources: [
+      {
+        label:
+          'Explicit Vocabulary Instruction Using the POSSUM Approach — Leslie Coker (2024), morphology segment 14:07–17:45',
+        url: 'https://www.youtube.com/watch?v=2_tR0O1HaBE',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-morph-base-root',
+        prompt: 'Which statement about the word helpful is accurate?',
+        options: [
+          'Help is a bound root that needs a suffix to become a word.',
+          'Help is a free base; -ful is a bound suffix.',
+          'Help is a free base, and ful is another free base in the compound.',
+          'Help and -ful are separate syllables, so neither contributes a meaning.',
+        ],
+        answer: 'Help is a free base; -ful is a bound suffix.',
+        why: 'Help stands alone; -ful functions as a bound derivational suffix. Together they make helpful, meaning giving help or useful.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-toy',
+        prompt:
+          'A learner changes toy to toies because puppy becomes puppies. Which feedback best addresses the misconception?',
+        options: [
+          '“All words ending in y change to i before adding a plural suffix.”',
+          '“There is no helpful spelling pattern for plural nouns.”',
+          '“Keep y after a vowel; change y to i before -es after a consonant.”',
+          '“Listen for the final /z/ sound and use -es whenever that plural sound is heard.”',
+        ],
+        answer: '“Keep y after a vowel; change y to i before -es after a consonant.”',
+        why: 'Compare vowel + y and consonant + y patterns while preserving the meaning more than one. Ask the learner to apply the distinction to a new example.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-prefix-sort',
+        prompt:
+          'A teacher asks students to sort depart, decrease, desk and delight. What sorting principle best builds morphological awareness?',
+        options: [
+          'Sort by whether the initial de has the same pronunciation across both words.',
+          'Sort by the number of remaining letters after students remove de from each word.',
+          'Sort words according to their frequency in connected text rather than word structure.',
+          'Sort by whether de- contributes meaning.',
+        ],
+        answer: 'Sort by whether de- contributes meaning.',
+        why: 'Morphemes are meaningful units, not just letter strings. Use known word structure and meaning in context to distinguish true prefix examples.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-port-tree',
+        prompt: 'Which root-word tree activity best supports transfer?',
+        options: [
+          'Connect import, export and transport to port; explain the contrasting prefixes.',
+          'Connect words with port and sort them by syllable count without discussing shared meaning.',
+          'List words by length and ask students to copy them repeatedly.',
+          'Connect words that start with similar sounds and use each in a sentence without comparing the roots.',
+        ],
+        answer: 'Connect import, export and transport to port; explain the contrasting prefixes.',
+        why: 'A root tree should reveal meaningful relationships and contrasts. Students explain how the root and prefixes contribute to the meanings and then apply them in context.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-lexicon',
+        prompt: 'Which student journal entry provides the strongest evidence of morphological understanding?',
+        options: [
+          'Descend and decrease: both have two syllables, and both are listed in the spelling notebook.',
+          'De- = down/away; descend, decrease; “The temperature will decrease after sunset,” with an explanation of the decrease.',
+          'De- and several examples are copied into the notebook with their dictionary definitions but no explanation.',
+          'The student records ten words beginning with de, grouping them alphabetically without analyzing meaning.',
+        ],
+        answer:
+          'De- = down/away; descend, decrease; “The temperature will decrease after sunset,” with an explanation of the decrease.',
+        why: 'A useful morpheme lexicon includes the part, meaning, related examples, and a sentence that shows meaningful use rather than transcription alone.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-possum',
+        prompt: 'What does the M in POSSUM represent?',
+        options: ['Metacognition', 'Meaningfulness', 'Morphology', 'Memorization'],
+        answer: 'Morphology',
+        why: 'Morphology is the analysis of meaningful word parts and how they help build words and meanings.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-syllable',
+        prompt:
+          'A student correctly divides a long word into syllables but cannot explain its meaningful parts. Which instructional distinction matters?',
+        options: [
+          'Syllables and morphemes always have identical boundaries.',
+          'Syllabic analysis reveals the base word meaning; morpheme analysis identifies the vowel sounds.',
+          'Use morpheme analysis for pronunciation and syllabic analysis to identify each meaningful prefix.',
+          'Syllables support pronunciation; morphemes convey meaning.',
+        ],
+        answer: 'Syllables support pronunciation; morphemes convey meaning.',
+        why: 'Syllabic analysis helps with pronunciation and phonological structure. Morphological analysis identifies meaning-bearing units, which may or may not align with syllables.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-construct-script',
+        prompt: 'A student reads construct accurately but says it means destroy. Which teacher response is strongest?',
+        options: [
+          '“Con- means together; struct means build. What do workers construct when making a bridge?”',
+          '“That is wrong. Copy the correct definition from the board.”',
+          '“Read construct three more times until you recognize it.”',
+          '“The clue is the spelling of struct. Look at the first syllable and predict what kind of action the word describes.”',
+        ],
+        answer: '“Con- means together; struct means build. What do workers construct when making a bridge?”',
+        why: 'The response addresses the meaning error directly with explicit word-part modeling, a contextual example, and an opportunity to apply the corrected meaning.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-transport-script',
+        prompt:
+          'A student can explain port but confuses import and transport. Which response most directly clarifies the distinction?',
+        options: [
+          '“All words containing port have exactly the same meaning.”',
+          '“Port means carry; im- means in, trans- across. Which describes moving boxes across town?”',
+          '“Import means bring in and transport means move. Repeat each definition until you can recall the pair.”',
+          '“Im- and trans- look different. Highlight both prefixes, pronounce the words, and sort them into two spelling groups.”',
+        ],
+        answer: '“Port means carry; im- means in, trans- across. Which describes moving boxes across town?”',
+        why: 'Contrasting prefixes helps students differentiate related words. A new contextual choice with an explanation assesses transfer.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-disrupt-script',
+        prompt:
+          'A learner associates disrupt with rip or tear and cannot explain “The noise disrupted the lesson.” Which response best supports meaning?',
+        options: [
+          '“Rupt is related to rupture, meaning tear. Use the physical definition every time you see that root in another word.”',
+          '“Disrupt means disturb. Copy the definition, then underline the word and read the sentence again.”',
+          '“Rupt suggests break. Disrupt means interrupt the lesson’s flow. What else could disrupt a class?”',
+          '“The word has a prefix and root. Separate them and practice reading each part aloud, leaving the meaning for later.”',
+        ],
+        answer: '“Rupt suggests break. Disrupt means interrupt the lesson’s flow. What else could disrupt a class?”',
+        why: "Connect the root's meaning to the figurative, whole-word meaning in the sentence, then prompt an original example. Word parts guide meaning but context verifies it.",
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-destruct-script',
+        prompt:
+          'A student asks why construct and destruct share struct but have different meanings. Which teacher explanation is most helpful?',
+        options: [
+          '“Struct means build in both words. Treat the different prefixes as spelling variations and use the same definition.”',
+          '“Construct and destruct have opposite meanings. Write the two definitions and practice recalling them with flashcards.”',
+          '“The words share a root, so we can discuss the root in one word and learn the other as an unrelated exception.”',
+          '“Struct means build. Con- contributes together; de- contributes down. Construct means build, while destruct means destroy or break down. Compare them in sentences.”',
+        ],
+        answer:
+          '“Struct means build. Con- contributes together; de- contributes down. Construct means build, while destruct means destroy or break down. Compare them in sentences.”',
+        why: 'Distinguish shared root and prefix contributions, then verify the actual whole-word meanings. Contrasting examples deepen understanding.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-dehydrate-script',
+        prompt: 'A learner says dehydrate means add water. Which response directly corrects the misunderstanding?',
+        options: [
+          '“Hydr means water; de- can mean remove. What happens when we dehydrate fruit?”',
+          '“Hydr means water, so every word with hydr means add water.”',
+          '“Read the word again but do not discuss its meaning.”',
+          '“Break dehydrate into three syllables. Practice saying each syllable, then say the whole word in the sentence.”',
+        ],
+        answer: '“Hydr means water; de- can mean remove. What happens when we dehydrate fruit?”',
+        why: 'Use meaningful word parts and a familiar context to correct the meaning. The learner should explain the word and apply it independently.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-gradual-release',
+        prompt: 'Which sequence best supports a struggling reader learning to analyze unfamiliar multisyllabic words?',
+        options: [
+          'Show a chart of the affixes and then assign several unfamiliar words for independent analysis before modeling.',
+          'Model word-part analysis, guide a related example, then check a new word independently.',
+          'Teach roots and affixes once, then move on without checking transfer.',
+          'Model one familiar word, have students memorize its definition, then give a recall test of the modeled example.',
+        ],
+        answer: 'Model word-part analysis, guide a related example, then check a new word independently.',
+        why: 'Gradual release builds from explicit demonstration to supported practice and independent application. An unfamiliar example measures transfer.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-affix-practice',
+        prompt:
+          'A teacher has introduced re- and -ful. Which follow-up best reinforces spelling, pronunciation and meaning?',
+        options: [
+          'Present the meanings of re- and -ful, then have students copy ten examples and read the list aloud.',
+          'Teach pronunciation and spelling of the affixes, but have students learn their word meanings from an unrelated list.',
+          'Model pronunciations and meanings, analyze sample words, have students create new examples and apply them in sentences.',
+          'Provide complete words sorted by syllable count, and ask students to highlight letters they recognize.',
+        ],
+        answer:
+          'Model pronunciations and meanings, analyze sample words, have students create new examples and apply them in sentences.',
+        why: 'The two morphology strategies explicitly teach affix sound/spelling/meaning and apply familiar word parts during reading and writing.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-formative',
+        prompt:
+          'After a root lesson, which student product provides the best evidence that comprehension and vocabulary transfer occurred?',
+        options: [
+          'An accurately copied root tree with several examples supplied by the teacher during guided practice.',
+          'A fluent oral reading of every familiar word from the modeled lesson, scored for correct pronunciation.',
+          'A vocabulary notebook containing memorized definitions and highlighted morphemes from the lesson.',
+          'Independent analysis and contextual written use of an untaught related word.',
+        ],
+        answer: 'Independent analysis and contextual written use of an untaught related word.',
+        why: 'Independent analysis plus meaningful writing reveals whether the student can transfer the strategy beyond a taught example, supporting formative instructional decisions.',
+        source: 'Aetheria original practice — based on supplied WGU D670 Section 2 Lesson 2.1 and video captions',
+      },
+      {
+        id: 'd670-morph-mentor-model',
+        prompt:
+          'A teacher reads a story with a vivid setting and asks students to write their own description. Which plan best connects mentor-text comprehension, morphology, and writing?',
+        options: [
+          'Ask students to copy the description and underline every long word.',
+          'Model setting, analyze a useful morpheme, guide its use, then have students draft.',
+          'Teach morphology explicitly with a separate word list and have students independently write a setting without applying those words.',
+          'Model the author’s descriptive language, then have students choose familiar words without discussing their structure or meaning.',
+        ],
+        answer: 'Model setting, analyze a useful morpheme, guide its use, then have students draft.',
+        why: 'A mentor text provides a model of author craft. Explicit word analysis, guided use, and independent writing connect vocabulary and comprehension to purposeful written expression.',
+        source:
+          'Aetheria original practice — based on the supplied mentor-text writing transcript and WGU D670 Section 2 Lesson 2.1',
+      },
+      {
+        id: 'd670-morph-mentor-transfer',
+        prompt:
+          'After modeling a jungle-school description and teaching reconstructed, how can the teacher best check independent application?',
+        options: [
+          'Ask students to repeat the modeled sentence in unison.',
+          'Have students copy reconstructed and its definition.',
+          'Write a new setting with reconstructed and explain how its parts support meaning.',
+          'Draw the new setting and label it with familiar words from the shared description, without explaining the target word.',
+        ],
+        answer: 'Write a new setting with reconstructed and explain how its parts support meaning.',
+        why: 'A new written description and explanation reveal independent transfer of setting comprehension and morphological knowledge. Use the response to decide whether to reteach meaning, word structure, or descriptive writing.',
+        source:
+          'Aetheria original practice — based on the supplied mentor-text writing transcript and WGU D670 Section 2 Lesson 2.1',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-2-2',
+    title: 'Fluency Interventions',
+    notes: [
+      'Fluency connects word recognition to understanding. Accuracy means reading words correctly; automaticity means efficient recognition with little conscious effort; rate measures pace; prosody means expression, intonation and meaningful phrasing. Rate is not a substitute for automaticity, and fast reading alone is not fluent reading.',
+      'Choose guided, repeated oral reading with useful feedback instead of round-robin or popcorn reading, which gives each learner relatively little active reading practice. Model fluent reading; echo, choral or partner read; check individual performance.',
+      'Repeated timed reading cycle: (1) select and preview a roughly 100–200-word passage at the learner’s instructional level; (2) set an attainable goal and review the graph; (3) conduct a one-minute oral reading while noting errors; (4) give specific constructive feedback; (5) compute WCPM; (6) plot the score; (7) analyze trends and check the goal; (8) celebrate progress and select continued practice or a new passage. Revisit the cycle as appropriate.',
+      'Worked example: a learner attempts 108 words in one minute with 8 scored errors. WCPM = 108 − 8 = 100. Accuracy = 100 ÷ 108 × 100 ≈ 92.6%. Compare scores on comparable passages and use consistent scoring rules; monitor phrasing and understanding separately.',
+      'Example progress record: 78 → 85 → 93 WCPM on comparable checks. If accuracy and comprehension hold steady, the trend is encouraging. If accuracy falls as rate rises, address word-reading errors rather than simply raising the speed target. Graph with the learner and set a specific next goal.',
+      'Phrase-cued reading: model natural grouping and pauses; explain the marks and preview text; state why meaningful phrasing matters; guide rereading marked text and offer feedback; finally transfer to unmarked text. Example: “After the storm / the neighbors repaired the roof.” The slash groups the introductory phrase; punctuation and syntax guide intonation.',
+      'Preteach challenging passage words using sound–spelling connections, relevant morphology and meaning in context. For example, shine + -ing becomes shining (drop final e); daisy + plural ending becomes daisies (consonant + y changes to i before -es); quick + -ly becomes quickly; sparkle + past ending becomes sparkled (base ends in e, add d). Teach unfamiliar words before the passage and revisit them during reading.',
+      'Diagnostic planning: identify whether the learner needs accuracy, automaticity or prosody support; assess the relevant skill directly. For accuracy, review misread word patterns and reread the corrected words in the passage. For automaticity, provide accurate repeated practice; for prosody, model punctuation, stress and phrasing. Check comprehension and transfer to a new text.',
+      'Companion demonstrations described in the lesson: Phrase-Cued Text (0:52), Fluency Passage (0:57), and Linda Farrell’s Mastering Reading Accuracy (4:19). Practice listening for meaningful phrases and using specific word-level corrections before rereading.',
+    ],
+    terms: {
+      'reading fluency':
+        'Accurate, increasingly automatic, appropriately paced and expressive reading of connected text.',
+      'reading accuracy': 'Correct word identification during reading.',
+      'reading rate': 'The pace of reading, often represented by words correct per minute.',
+      prosody: 'Appropriate expression, intonation, stress and meaningful phrasing.',
+      WCPM: 'Words correct per minute; in a one-minute probe, attempted words minus scored errors.',
+      'repeated timed reading':
+        'A structured fluency practice and monitoring routine involving repeated oral reading, specific feedback, graphing and goal review.',
+      'phrase-cued text': 'Text annotated to make meaningful word groups and pauses visible.',
+    },
+    reflection: [
+      'Plan a fluency cycle for an upper-elementary reader who substitutes words and reads hesitantly. Include a goal, a targeted correction, WCPM calculation, and a fresh transfer passage.',
+      'Mark meaningful phrases in two sentences, model them aloud, then explain how you would remove the marks and check comprehension.',
+      'Explain why a student who improves speed but loses accuracy has not necessarily improved overall fluency.',
+    ],
+    resources: [
+      {
+        label: 'Reading Rockets — Linda Farrell: Mastering Reading Accuracy (2019)',
+        url: 'https://www.youtube.com/watch?v=h9arfAtnI6c',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-fluency-bridge',
+        prompt:
+          'A fourth grader spends most of a paragraph sounding out words. She can explain the same paragraph when a teacher reads it aloud. What does this contrast suggest?',
+        options: [
+          'Oral language is the main barrier; provide explicit retelling and inferencing without checking decoding.',
+          'Effortful decoding may limit comprehension; assess word reading and build automaticity.',
+          'She should practice listening to complex passages and write summaries before returning to word recognition.',
+          'Prosody is the immediate priority; practice expressive reading without addressing the effort required to recognize words.',
+        ],
+        answer: 'Effortful decoding may limit comprehension; assess word reading and build automaticity.',
+        why: 'Understanding the listening version suggests language comprehension is a relative strength. Assess word recognition and target accuracy and automaticity so attention can shift toward meaning.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-accuracy',
+        prompt:
+          'Maya reads “trail” as “trial,” then continues without noticing the meaning change. Which feedback most directly targets accuracy?',
+        options: [
+          '“Check the vowel pattern in trail, read the word, then reread the sentence.”',
+          '“Try to keep your pace steady and wait until the end to check the passage.”',
+          '“Make your voice more expressive on the important words.”',
+          '“Trail is the word I heard you misread. Copy it into your notebook and practice it after the passage.”',
+        ],
+        answer: '“Check the vowel pattern in trail, read the word, then reread the sentence.”',
+        why: 'A precise prompt identifies the misread pattern, connects the corrected word to meaning, and asks for immediate accurate rereading.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-wcpm',
+        prompt:
+          'During a 60-second reading, a student attempts 112 words and makes 9 scored word-reading errors. What score should be plotted for this reading?',
+        options: ['112 WCPM', '9 WCPM', '103 WCPM', '121 WCPM'],
+        answer: '103 WCPM',
+        why: 'Words correct per minute = attempted words minus scored errors: 112 − 9 = 103 WCPM. Follow the same scoring rules and timing consistently.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-trend',
+        prompt:
+          'Three comparable one-minute checks yield 72, 80 and 87 correct words per minute. Accuracy stays above 95%, but the learner rushes through punctuation. What should the next teaching goal emphasize?',
+        options: [
+          'Raise the rate goal and stop discussing how text sounds.',
+          'Repeat the first passage until a much higher rate is reached.',
+          'Switch to silent reading and judge fluency only with a written quiz.',
+          'Maintain accuracy; model meaningful phrasing and continue monitoring rate.',
+        ],
+        answer: 'Maintain accuracy; model meaningful phrasing and continue monitoring rate.',
+        why: 'The trend shows growing rate with strong accuracy, but punctuation and meaningful phrasing remain a need. A balanced fluency goal supports prosody and comprehension.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-automaticity',
+        prompt:
+          'Which observation best shows improvement in automaticity rather than only memorization of a practiced passage?',
+        options: [
+          'Rapid rereading of the practiced passage with no check on a comparable unfamiliar passage.',
+          'Accurate reading with less hesitation in a new comparable passage.',
+          'A faster score during a new reading, even though several words were misread or skipped.',
+          'A learner recites a definition of fluency without reading.',
+        ],
+        answer: 'Accurate reading with less hesitation in a new comparable passage.',
+        why: 'Transfer to a new comparable passage with accuracy and reduced hesitation is evidence of increasingly automatic word recognition.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-phrase-boundary',
+        prompt:
+          'A student reads “At the end / of the trail we / found a cabin.” Which teacher-marked version best groups the meaning?',
+        options: [
+          'At the end of / the trail we found a cabin.',
+          'At the end / of the trail we found a cabin.',
+          'At the end of the trail / we found a cabin.',
+          'At the end of the trail we / found a cabin.',
+        ],
+        answer: 'At the end of the trail / we found a cabin.',
+        why: 'The opening prepositional phrase establishes location; the independent clause completes the idea. Meaningful syntactic groups support comprehension.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-phrase-transfer',
+        prompt:
+          'Students can read smoothly when the teacher has marked every phrase. How can the teacher determine whether they have learned to phrase independently?',
+        options: [
+          'Listen to phrasing on a new unmarked passage and check its meaning.',
+          'Provide a new marked passage with model audio, then compare student phrasing with the recording.',
+          'Remove the marks from the familiar passage and let students repeat the teacher’s exact reading.',
+          'Have students read only single words from the marked passage.',
+        ],
+        answer: 'Listen to phrasing on a new unmarked passage and check its meaning.',
+        why: 'Moving from marked text to a new unmarked passage tests whether students can apply phrasing independently and understand what they read.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-rate-goal',
+        prompt:
+          'A student equates fluency with reading as fast as possible. Which teacher response establishes the strongest goal?',
+        options: [
+          '“Beat your previous time, even when you miss a few difficult words.”',
+          '“Say each word correctly as slowly as you need to, even if it interrupts the natural phrasing of the sentence.”',
+          '“Focus on expressive voice changes; we will not need to measure word accuracy until your expression improves.”',
+          '“Read accurately and smoothly, like meaningful speech. We’ll check your understanding, too.”',
+        ],
+        answer: '“Read accurately and smoothly, like meaningful speech. We’ll check your understanding, too.”',
+        why: 'Fluency includes accuracy, automaticity/rate and prosody. Speed alone can hide word errors or lack of comprehension.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-repeated-feedback',
+        prompt:
+          'During the first reading of an instructional-level passage, a learner hesitates and misreads several target words. What should happen before another timed attempt?',
+        options: [
+          'Give the learner the WCPM score and a new rate target, then repeat the passage before addressing individual errors.',
+          'Correct the observed errors, model needed patterns, and practice the words in context.',
+          'Model fluent reading of the full text and have the student listen, without revisiting the words that caused the difficulty.',
+          'Use independent reading of a different passage to determine whether the same reading errors occur before giving feedback.',
+        ],
+        answer: 'Correct the observed errors, model needed patterns, and practice the words in context.',
+        why: 'Repeated reading is instructional when feedback corrects errors and supports improved rereading. Timing records progress; it is not the intervention by itself.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-practice-access',
+        prompt:
+          'In a group of six, one learner reads one sentence at a time while classmates wait. Which change increases purposeful oral reading practice?',
+        options: [
+          'Assign each learner a longer section to read in turn and ask the others to track each sentence silently.',
+          'Use unpredictable turns so all learners attend to the passage; provide feedback to the one learner reading aloud.',
+          'Model a short passage, then use simultaneous partner or choral practice with specific feedback and individual checks.',
+          'Ask silent readers to follow along while the highest-performing learner reads the passage.',
+        ],
+        answer:
+          'Model a short passage, then use simultaneous partner or choral practice with specific feedback and individual checks.',
+        why: 'Structured partner, echo or choral reading and supported rereading give learners many more chances to practice. Individual checks prevent group participation from hiding needs.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-word-preview',
+        prompt:
+          'Before a passage about a river cleanup, students are likely to stumble over “polluted,” “current” and “discarded.” What preview best connects fluency and meaning?',
+        options: [
+          'Teach pronunciation, word parts and contextual meaning; practice each word in a sentence.',
+          'Review only the spelling of each word without mentioning the river.',
+          'Give students dictionary definitions to silently copy before oral reading.',
+          'Provide the words with student-friendly definitions, have learners copy them, then check spelling before reading.',
+        ],
+        answer: 'Teach pronunciation, word parts and contextual meaning; practice each word in a sentence.',
+        why: 'Targeted preteaching removes predictable word-reading and vocabulary barriers. Hearing, reading and using the word prepares both accurate reading and comprehension.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-meaning-phrasing',
+        prompt:
+          'A student reads the line “Wait, don’t open that gate!” accurately but in a monotone. Which prompt most directly improves prosody?',
+        options: [
+          '“Find the word with the longest vowel and read it aloud.”',
+          '“Try to read every word with the same clear pronunciation and keep your voice level as you read the sentence.”',
+          '“Find the words that have long vowels, read them accurately in isolation, then reread the sentence at a faster rate.”',
+          '“What is the speaker trying to convey? Listen to my expression, then reread.”',
+        ],
+        answer: '“What is the speaker trying to convey? Listen to my expression, then reread.”',
+        why: 'Prosody reflects meaning through appropriate pausing, emphasis, expression and intonation; modeling and a meaningful reread link these features to comprehension.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-select-text',
+        prompt:
+          'A learner makes frequent decoding errors in an unfamiliar grade-level article. What is the best choice for repeated-reading intervention?',
+        options: [
+          'Use the same challenging article and increase the target speed.',
+          'Choose a short instructional-level passage, coach rereads and increase difficulty gradually.',
+          'Use isolated high-frequency words only until the learner reaches a rate target.',
+          'Use a very easy familiar passage forever so the learner never hesitates.',
+        ],
+        answer: 'Choose a short instructional-level passage, coach rereads and increase difficulty gradually.',
+        why: 'Choose text at an instructional level so supported practice can improve accuracy, automaticity and expression. Preserve access to grade-level content through appropriate supports.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+      {
+        id: 'd670-fluency-after-goal',
+        prompt:
+          'A learner reaches a fluency goal on a repeatedly practiced passage. Which next step best prevents interpreting memorization as mastery?',
+        options: [
+          'Record the practiced passage score and increase its rate target for another session before attempting any new material.',
+          'Ask the learner to recite the practiced passage from memory and compare it to the score from the first reading.',
+          'Celebrate, then check accuracy, rate, prosody and meaning in an unfamiliar comparable text.',
+          'Give a more difficult passage with the same goal rate, but do not compare word errors or ask about comprehension.',
+        ],
+        answer: 'Celebrate, then check accuracy, rate, prosody and meaning in an unfamiliar comparable text.',
+        why: 'Repeated passage scores can reflect familiarity. A comparable unfamiliar passage is needed to check independent transfer, with comprehension and prosody alongside WCPM.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.2',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-2-3',
+    title: 'Multicomponent Literacy Intervention',
+    notes: [
+      'A multicomponent intervention intentionally connects several interrelated skills rather than assuming one deficit explains all reading difficulties. Use diagnostic evidence to prioritize needs while continuing development across word recognition and language comprehension.',
+      'Core components: phonological awareness (spoken sound awareness and manipulation); phonics and decoding (sound–symbol patterns and word recognition); fluency (accuracy, automaticity, prosody); vocabulary and morphology (word meaning and structure); comprehension (language, knowledge, reasoning and strategies). Encoding and writing connect these components and show understanding.',
+      'High-quality intervention is explicit (model directly), systematic (logical sequence), cumulative (review and build), integrated (same words/text/meaning across components), diagnostic and responsive (adapt to data), and language-based (grounded in spoken and written language). Delivery can occur in whole-class instruction, small groups or individual tutoring according to need.',
+      'Example 90-minute upper-elementary intervention block: 10 minutes oral phonemic awareness; 20 minutes explicit phonics/encoding; 25 minutes decodable connected reading and fluency; 15 minutes vocabulary/morphology; 15 minutes comprehension and discussion/writing; 5 minutes cumulative review. Total: 90 minutes. Adapt timing to the learner and program rather than treating the schedule as a universal prescription.',
+      'CVCe example: orally compare cap/cape by replacing short /ă/ with long /ā/ (no print, no added silent-e sound); display the spellings and explicitly model the final-e pattern; blend and spell words such as make, ride and hope; read them in a controlled passage. Silent e is a grapheme marker here, not an extra spoken phoneme, and the pattern has exceptions.',
+      'Use first reading for accurate decoding and feedback, then reread with attention to phrasing and expression. Teach relevant vocabulary such as hopeful (hope + -ful) or careless (care + -less), connect words to the text, and guide students to apply them in oral and written language.',
+      'Teach a comprehension routine such as beginning–middle–end retelling, asking text-dependent questions about events, causes and character motivations. Have students explain their reasoning using details in a short written response. Review the phonics pattern, vocabulary and reading strategy together.',
+      'Transfer example: for a learner mixing oi and oy, model the shared /oy/ diphthong and the common position patterns (oi often inside a word, oy often at the end). Guide decoding and spelling, read a short connected passage that contains target spellings, reread with feedback, discuss meaning and write a text-linked response. Check new words, not only rehearsed examples.',
+      'The Louisa Moats demonstration and companion transcript emphasize sustained daily instruction for older readers with multiple needs, integrating word-level instruction (phonemic awareness, decoding, spelling and morphology) with higher-level language, text comprehension and writing. Moats describes an adolescent intervention study in which learners receiving both strands progressed more than learners receiving only one; this is a reported study finding, not a guaranteed gain for every learner. The transcript advocates protected daily blocks of roughly 90 minutes to two hours for substantially struggling older readers. Adapt intensity to assessment evidence and the intervention plan.',
+      'Use formative data from each component: phoneme manipulation, decoding/encoding, oral reading, vocabulary use, oral/ written comprehension. Review response patterns to decide whether to intensify, reteach, scaffold, or gradually release; do not treat a single score as evidence of mastery of every component.',
+    ],
+    terms: {
+      'multicomponent intervention':
+        'Explicit, systematic instruction that intentionally integrates multiple connected literacy skills.',
+      'systematic instruction': 'Teaching skills in a deliberately sequenced progression.',
+      'cumulative instruction': 'New learning builds on and reviews prior skills.',
+      'diagnostic and responsive instruction':
+        'Using learner evidence to select instructional targets and adjust pace, intensity or supports.',
+      CVCe: 'Consonant–vowel–consonant–silent e pattern, often indicating a long vowel.',
+      diphthong: 'A vowel sound that glides within one syllable, such as /oy/ in coin and boy.',
+      encoding: 'Representing speech sounds and word structure in written spelling.',
+      'decodable connected text':
+        'Connected reading that allows application of previously taught sound–spelling patterns.',
+    },
+    reflection: [
+      'Design a multicomponent intervention for a student with accurate oral comprehension and difficulty reading and spelling vowel teams. Include an explicit script, guided practice, connected text, meaning and a written exit task.',
+      'Adapt the 90-minute example for a learner whose decoding has improved but whose expressive reading and comprehension remain weak. Explain how you use formative data.',
+      'For a learner who reads hopeful but cannot explain it, model its parts and connect it to a text-dependent written response.',
+    ],
+    resources: [
+      {
+        label:
+          'The Center for Literacy & Learning — Plain Talk from Louisa Moats on Multicomponent Interventions (2015)',
+        url: 'https://www.youtube.com/watch?v=hlXI3NkwRgk',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-multi-integration',
+        prompt:
+          'A fifth grader struggles to recognize vowel patterns, reads lab directions in fragments, and cannot explain the results in writing. Which intervention best responds to the connected needs?',
+        options: [
+          'Teach the vowel pattern and spelling, reread related directions, discuss words and write an evidence-based explanation.',
+          'Provide separate weekly worksheets on spelling, reading rate, science vocabulary and paragraph structure.',
+          'Focus on text structure and oral discussion of the lab directions, followed by writing; postpone decoding until the learner can organize an explanation.',
+          'Read the lab directions aloud, clarify academic vocabulary, and model the written report; assess independent word recognition only at the end of the unit.',
+        ],
+        answer:
+          'Teach the vowel pattern and spelling, reread related directions, discuss words and write an evidence-based explanation.',
+        why: 'Multicomponent teaching deliberately connects word recognition, fluent connected reading, language comprehension and writing around the same instructional goal.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-diagnostic',
+        prompt:
+          'A sixth grader reads unfamiliar vowel-team words inaccurately, but retells spoken stories with detailed causal explanations. What does responsive multicomponent planning prioritize?',
+        options: [
+          'Replace decoding instruction with spoken discussions because oral language is a strength.',
+          'Spend the entire lesson on retelling and vocabulary; revisit decoding later.',
+          'Intensify vowel-team decoding and spelling while linking fluency and comprehension to text.',
+          'Divide equal time between every component without using the learner’s word-reading or language comprehension evidence to adjust instruction.',
+        ],
+        answer: 'Intensify vowel-team decoding and spelling while linking fluency and comprehension to text.',
+        why: 'Diagnostic and responsive instruction adjusts emphasis to the learner’s data while preserving integrated access to meaning and writing.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-oral-phonology',
+        prompt:
+          'Before showing printed words, the teacher says “tap,” then asks learners to replace /ă/ with /ā/. What component is being practiced?',
+        options: [
+          'Explicit phonics: connecting the short and long printed vowel spellings.',
+          'Phonological awareness: phoneme substitution.',
+          'Morphological awareness: adding a meaningful morpheme to the base word.',
+          'Fluency: reading connected text accurately and with natural expressive phrasing.',
+        ],
+        answer: 'Phonological awareness: phoneme substitution.',
+        why: 'The task manipulates spoken phonemes without print. Tap and tape differ in vowel sound; silent e is a spelling marker, not an added spoken phoneme.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-cvce',
+        prompt: 'A student reads “hop” correctly but reads “hope” as hop. Which explicit phonics correction is best?',
+        options: [
+          '“Say every letter sound separately, including the final e.”',
+          '“Look at the first letter and use the picture to guess.”',
+          '“Use the picture and sentence context first to decide which word sounds right, then reread the passage without analyzing the vowel.”',
+          '“Final e often signals a long vowel. Compare hop/hope, blend, then spell a new example.”',
+        ],
+        answer: '“Final e often signals a long vowel. Compare hop/hope, blend, then spell a new example.”',
+        why: 'Silent e usually signals the preceding vowel’s long sound in CVCe words. Model the sound–spelling change, practice blending and spelling, then verify transfer.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-sequence',
+        prompt:
+          'Which instructional order best uses a target long-vowel pattern to build from sound awareness to meaningful reading?',
+        options: [
+          'Oral sound manipulation → explicit pattern and spelling → connected controlled text and rereading → vocabulary, discussion and written application.',
+          'Explicit writing response → teacher model of the spelling pattern → independent oral reading → check isolated phonemes.',
+          'Connected reading for rate → unrelated vocabulary definitions → oral phoneme manipulation → teacher model of the spelling pattern.',
+          'Independent word list → comprehension discussion on a separate passage → copied spelling rule → practice individual sounds.',
+        ],
+        answer:
+          'Oral sound manipulation → explicit pattern and spelling → connected controlled text and rereading → vocabulary, discussion and written application.',
+        why: 'A systematic, cumulative sequence supports increasingly complex applications. The same pattern and text connect word-level and meaning-level skills.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-diphthong-transfer',
+        prompt:
+          'A learner spells “point” as poynt and “joy” as joi. Which next lesson best supports transfer of the /oy/ sound–spelling pattern?',
+        options: [
+          'Correct each spelling and assign a separate comprehension passage without the target sound.',
+          'Use repeated reading of a passage containing oi and oy, correcting misread words as they occur without explicitly modeling the spelling distinction.',
+          'Compare oi inside and oy at word ends; decode, spell, reread a related passage and write about it.',
+          'Teach the vocabulary of each example in oral sentences, then assign a written response but defer sound–spelling instruction.',
+        ],
+        answer: 'Compare oi inside and oy at word ends; decode, spell, reread a related passage and write about it.',
+        why: 'Meaningful integration pairs the typical spelling pattern with decoding, encoding, connected reading and comprehension. The positional generalization has exceptions; new examples check transfer.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-encoding',
+        prompt:
+          'During a CVCe lesson, a learner can read “fine” and “mine” but spells “shine” as shin. What should the teacher do?',
+        options: [
+          'Move on because successful reading of two examples proves spelling mastery.',
+          'Model the spelling contrast, guide sound-to-print mapping and dictation, then check a sentence.',
+          'Teach the meaning of shine without returning to the sound–spelling pattern.',
+          'Provide a correct model of shine for copying and grade the copied spelling before moving to a different pattern.',
+        ],
+        answer: 'Model the spelling contrast, guide sound-to-print mapping and dictation, then check a sentence.',
+        why: 'Decoding and encoding are reciprocal, not identical. Dictation and sound-to-print mapping reveal spelling knowledge and strengthen reading–writing connections.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-cumulative',
+        prompt: 'Which routine makes an intervention systematic and cumulative over several days?',
+        options: [
+          'Select new phonics patterns at random based on the passage title.',
+          'Repeat the same set of learned words across every session, delaying new patterns until the term ends.',
+          'Teach all related spellings in one lesson and then use different texts without revisiting the earlier patterns or checking retention.',
+          'Review taught patterns, introduce one new pattern and apply both in related reading and writing.',
+        ],
+        answer: 'Review taught patterns, introduce one new pattern and apply both in related reading and writing.',
+        why: 'Systematic means skills follow a logical sequence; cumulative means each lesson retrieves and applies previously learned skills while introducing new learning.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-vocabulary',
+        prompt:
+          'A lesson targets final-e patterns using a story about a lost kite. Which vocabulary and writing task most meaningfully reinforces the reading?',
+        options: [
+          'Analyze hope + -ful, discuss the character’s feelings, and write why the character felt hopeful.',
+          'Define hopeful, display examples from other books and ask students to copy the definition before reading the story.',
+          'Model how to decode hopeful and identify its suffix, but ask students to write about an unrelated topic after reading.',
+          'Explain the character’s feelings and ask for a written retelling without discussing or applying the target word.',
+        ],
+        answer: 'Analyze hope + -ful, discuss the character’s feelings, and write why the character felt hopeful.',
+        why: 'Analyzing the meaningful parts of a word, connecting it to text and generating a written explanation reinforces decoding, vocabulary and comprehension together.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-comprehension',
+        prompt:
+          'A student accurately rereads a decodable story but cannot explain why a character changed plans. Which question and follow-up best support comprehension?',
+        options: [
+          '“Which words in the sentence use the pattern we practiced? Circle each one, then rewrite the sentence.”',
+          '“Can you reread the paragraph with better phrasing and tell me which punctuation marks influenced your voice?”',
+          '“What happened that made the character change plans? Show the detail, tell your explanation and write it in your own words.”',
+          '“What was the story title?” followed by a spelling quiz.',
+        ],
+        answer:
+          '“What happened that made the character change plans? Show the detail, tell your explanation and write it in your own words.”',
+        why: 'A text-dependent causal question, oral rehearsal and written response directly support meaning-making and provide evidence of comprehension.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-timing',
+        prompt:
+          'A team is planning a 90-minute multicomponent block. Which allocation resembles an integrated intervention lesson rather than isolated skill drills?',
+        options: [
+          '45 minutes of speed drills and 45 minutes of independent definitions.',
+          '10 sound work, 20 phonics/spelling, 25 connected reading, 15 vocabulary, 15 comprehension, 5 review (minutes).',
+          '30 minutes silent reading, 30 minutes grammar worksheets, 30 minutes unrelated spelling homework.',
+          '20 sound work, 25 phonics workbook, 20 isolated word lists, 15 spelling list memorization, 10 cumulative sound review (minutes).',
+        ],
+        answer:
+          '10 sound work, 20 phonics/spelling, 25 connected reading, 15 vocabulary, 15 comprehension, 5 review (minutes).',
+        why: 'The example block totals 90 minutes (10+20+25+15+15+5). Time allocations are illustrative; the important features are explicit, responsive, connected instruction and sufficient practice.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-exit-check',
+        prompt: 'Which exit task best gives the interventionist information for the next session?',
+        options: [
+          'Ask learners if they enjoyed the intervention and record attendance.',
+          'Time every learner on the exact sentence just modeled, then ask whether they feel more confident reading the new pattern.',
+          'Ask learners to read the teacher-provided target list aloud with coaching and submit a written copy of the modeled response.',
+          'Decode and spell a new pattern example, read a comparable sentence, explain its meaning in writing.',
+        ],
+        answer: 'Decode and spell a new pattern example, read a comparable sentence, explain its meaning in writing.',
+        why: 'Independent measures of decoding, encoding, connected reading and meaning reveal which components need reteaching and which skills transfer.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-intensity',
+        prompt:
+          'An older struggling reader has persistent word-reading and comprehension needs despite occasional short tutoring. Which change is most justified?',
+        options: [
+          'Increase protected daily instructional time for an explicit, coordinated program based on diagnostic evidence and monitor the response.',
+          'Increase independent grade-level reading time and collect a longer written comprehension response at the end of each week.',
+          'Separate word reading and comprehension into different months with no overlap.',
+          'Continue the same brief tutoring block and provide a larger self-study vocabulary list before the next progress check.',
+        ],
+        answer:
+          'Increase protected daily instructional time for an explicit, coordinated program based on diagnostic evidence and monitor the response.',
+        why: 'The multicomponent approach emphasizes sufficient, sustained instruction that addresses word and language skills together. Intensity and duration are tailored to need, not guaranteed outcomes.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+      {
+        id: 'd670-multi-written-data',
+        prompt:
+          'After a lesson, a student reads the new pattern accurately and explains the story orally but writes an unclear response lacking evidence. Which adaptation best uses the data?',
+        options: [
+          'Increase phonics and spelling instruction to develop additional automaticity, even though the learner reads the new pattern correctly.',
+          'Continue oral retelling as the primary measure of mastery and provide a prepared written response for the learner to copy.',
+          'Maintain cumulative word practice; model written evidence and organization, then check transfer.',
+          'Assign repeated oral readings and ask for the same written explanation again without modeling organization or evidence use.',
+        ],
+        answer: 'Maintain cumulative word practice; model written evidence and organization, then check transfer.',
+        why: 'The evidence identifies written expression as the remaining barrier. Responsive instruction preserves mastered skills while targeting the specific language and writing need.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-2-4',
+    title: 'Reading Comprehension Intervention',
+    notes: [
+      'Reading comprehension is the outcome of efficient word recognition working together with language comprehension. Accurate or fast oral reading alone does not establish understanding. Assess the component skills that may be limiting independent meaning-making.',
+      'The Simple View of Reading distinguishes decoding/word recognition from language comprehension. Strong word reading with weak understanding points toward investigating vocabulary, background knowledge, syntax and reasoning. Strong listening comprehension with weak independent word reading points toward assessing and teaching decoding; both components can be weak, and both may require instruction.',
+      'Scarborough’s Reading Rope connects the two broad strands: word recognition (phonological awareness, decoding and increasingly automatic recognition of familiar words) and language comprehension (background knowledge, vocabulary, language structures, verbal reasoning and literacy knowledge). The strands work together during skilled reading; instruction should respond to the strands still developing.',
+      'Diagnostic example: learner A reads inaccurately and slowly but explains a comparable passage heard aloud; prioritize word recognition, phonics/word analysis and fluent connected reading while supporting access to meaning. Learner B reads accurately and smoothly but struggles to explain unfamiliar words, sentence relations and text read aloud; investigate and explicitly teach language comprehension. Learner C has difficulties on both measures; combine word-level and language-level instruction. These observations guide assessment, not a diagnosis.',
+      'Language comprehension instruction: explicitly build relevant content knowledge; teach important word meanings and morphemes in context; unpack complex sentence structures and connectives; use reasoning, inference and oral discussion with textual evidence. Modeling and guided practice support transfer. Avoid assuming that repeated strategy names or more independent reading will automatically resolve underlying language barriers.',
+      'Worked example: in “Although the trail was muddy, the group continued because the shelter was close,” model how although introduces a contrast and because supplies a reason. Ask which condition might have stopped the group and why they continued. Students orally explain the relationship, then write a response using both details. Check a new sentence with the same connective relationships.',
+      'Comprehension strategies such as questioning, summarizing, monitoring and inference support meaning-making when explicitly taught with knowledge, vocabulary and language structures. Use them before, during and after text; model thinking, provide discussion and feedback, and then check independent transfer with a different text.',
+      'Connect reading and writing: ask text-dependent questions, model how to organize evidence and explain reasoning, guide oral rehearsal, then have learners write a response using target vocabulary and specific evidence. Assess word reading and language comprehension separately from handwriting or transcription barriers when needed.',
+      'Adapt the intervention using multiple measures: compare oral word-reading accuracy and effort, listening comprehension, vocabulary and language tasks, retelling and written evidence. Choose a clear instructional goal, teach it explicitly, monitor a fresh comparable text and decide whether to intensify, reteach, scaffold or release support.',
+      'Cross-reference Lesson 2.3: the multicomponent approach combines word recognition, higher-level language comprehension and writing rather than neglecting one because a learner is older. The instructional emphasis follows the evidence.',
+      'Companion video: Nancy Hennessy, Thinking About Comprehension. The supplied lesson emphasizes that comprehension is complex and involves interacting word-recognition and language skills, not one isolated strategy.',
+    ],
+    terms: {
+      'word recognition':
+        'Identifying printed words accurately and increasingly automatically through skillful decoding and recognition.',
+      'language comprehension':
+        'Understanding spoken or written language using vocabulary, knowledge, language structures and reasoning.',
+      'reading comprehension':
+        'Constructing meaning from written text through word recognition and language comprehension.',
+      'language structures':
+        'Syntax and other relationships in language that organize words, clauses and sentences into meaning.',
+      'verbal reasoning': 'Using language and knowledge to make connections, infer meanings and explain relationships.',
+      'comprehension monitoring': 'Noticing when meaning breaks down and applying a suitable repair strategy.',
+      'text-dependent question': 'A question requiring evidence or reasoning anchored in the text.',
+      'listening comprehension':
+        'Understanding language presented orally, without requiring the learner to decode print.',
+    },
+    reflection: [
+      'Compare the reading and listening evidence of two learners: one reads with frequent word errors but explains spoken text well; the other reads accurately but cannot explain sentence relationships or key vocabulary. Plan a targeted intervention for each and state how you will check transfer.',
+      'Choose a complex sentence from an upper-elementary text. Model its vocabulary, connectives or syntax, then ask a text-dependent question and build toward an independent written response.',
+      'Explain how to use separate word-reading and language-comprehension observations to decide whether a student needs a multicomponent intervention.',
+    ],
+    resources: [
+      {
+        label: 'Nancy Hennessy — Thinking About Comprehension',
+        url: 'https://www.youtube.com/watch?v=HAa04-q3M5M',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-comp-intervention-profile-language',
+        prompt:
+          'A fifth grader accurately reads an article at an appropriate pace, but cannot explain “evaporation” or why the author connects two events. Similar difficulty occurs when the article is read aloud. What should the interventionist investigate first?',
+        options: [
+          'The learner’s decoding of increasingly difficult multisyllabic words and their oral reading rate.',
+          'Investigate vocabulary, relevant background knowledge, sentence relationships and reasoning.',
+          'Whether additional timed rereadings of the article improve word-recognition automaticity.',
+          'Whether a graphic organizer can replace the need to teach the content of the article.',
+        ],
+        answer: 'Investigate vocabulary, relevant background knowledge, sentence relationships and reasoning.',
+        why: 'The listening and reading breakdowns despite strong word reading point toward investigating language comprehension. Explicitly teach the underlying meaning-related skills and monitor transfer.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-profile-word',
+        prompt:
+          'A fourth grader can explain a spoken science explanation with precise details. Reading a similar text, he substitutes vowel patterns, hesitates on longer words and loses track of ideas. Which plan addresses the likely barrier?',
+        options: [
+          'Teach the relevant phonics and word-analysis patterns, support connected reading and check text meaning.',
+          'Teach a summarization routine and require increasingly long independent written summaries before adjusting word instruction.',
+          'Use only teacher read-alouds and oral discussion, with no supported practice decoding the printed words.',
+          'Teach the science terms and background knowledge in depth, then delay reading practice until the next unit.',
+        ],
+        answer:
+          'Teach the relevant phonics and word-analysis patterns, support connected reading and check text meaning.',
+        why: 'Strong listening comprehension contrasts with effortful, inaccurate word reading. Explicit word instruction plus supported meaning-making targets the bottleneck while preserving access to grade-level ideas.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-profile-both',
+        prompt:
+          'A sixth grader struggles to read longer words and also misunderstands the same material when someone reads it aloud. Which plan best fits the combined evidence?',
+        options: [
+          'Continue grade-level listening activities and assign independent word study so the two areas can be addressed separately.',
+          'Emphasize decoding first and postpone language comprehension until the learner reaches the target reading rate.',
+          'Combine explicit decoding and morphology with vocabulary, language structures and comprehension in connected text.',
+          'Emphasize comprehension strategy worksheets and use oral presentation to remove every word-reading demand.',
+        ],
+        answer:
+          'Combine explicit decoding and morphology with vocabulary, language structures and comprehension in connected text.',
+        why: 'Both word recognition and language comprehension appear to require further assessment and intervention. A responsive multicomponent plan addresses both strands together.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-assess-contrast',
+        prompt:
+          'Which assessment combination best helps distinguish a word-recognition barrier from a language-comprehension barrier?',
+        options: [
+          'Two timed readings of the same rehearsed passage, followed by a student confidence rating.',
+          'An independent reading comprehension quiz and a handwriting sample scored with the same rubric.',
+          'An oral reading rate measure and a spelling list of only previously mastered words.',
+          'Word reading and independent comprehension measures, plus listening comprehension on comparable language.',
+        ],
+        answer:
+          'Word reading and independent comprehension measures, plus listening comprehension on comparable language.',
+        why: 'Compare direct evidence of word-reading skill and understanding when decoding demands are removed. A comparable oral-language task helps locate the source of difficulty; further targeted checks may be needed.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-syntax',
+        prompt:
+          'A learner reads “Although the pond was cold, the ducks remained” correctly but says the ducks left because the pond was cold. What teaching move is most targeted?',
+        options: [
+          'Model although as a contrast marker, compare the two clauses, and check a fresh example.',
+          'Practice decoding multisyllabic words from the pond passage before returning to the sentence.',
+          'Give a repeated-reading goal for the sentence and monitor how quickly the learner reads it.',
+          'Have the learner copy the sentence into a graphic organizer without explicitly addressing although.',
+        ],
+        answer: 'Model although as a contrast marker, compare the two clauses, and check a fresh example.',
+        why: 'The error concerns the relationship between clauses. Explain the connective’s meaning and contrast, then test a new sentence to determine whether the learner transfers the understanding.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-knowledge',
+        prompt:
+          'Students read each word in a paragraph about how a lever works but cannot explain how a small force can move a heavy load. The teacher discovers they have never seen a lever. What support is best before rereading?',
+        options: [
+          'Explain the unfamiliar multisyllabic spellings and reread those words until they are automatic.',
+          'Demonstrate a lever with a familiar object, teach key terms, then connect the explanation to the text.',
+          'Offer a generic main-idea organizer and ask learners to fill it in before introducing relevant information.',
+          'Give progressively longer silent reading periods and check whether the students infer the mechanism themselves.',
+        ],
+        answer:
+          'Demonstrate a lever with a familiar object, teach key terms, then connect the explanation to the text.',
+        why: 'Background and vocabulary knowledge make the explanation meaningful; a concrete demonstration followed by text-based explanation provides the knowledge needed to understand and apply the text.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-vocabulary',
+        prompt:
+          'A student accurately reads “The city must conserve water,” but explains that conserve means throw away. Which teacher script most directly supports meaning?',
+        options: [
+          '“Read conserve once more, listening for the stressed syllable. Then read the full sentence more smoothly.”',
+          '“Conserve is an important academic word. Copy its definition and write the word three times.”',
+          '“Conserve means save or use carefully. Why would protecting the water supply help the city?”',
+          '“Use the first letter and your prediction about the topic, then choose whichever meaning fits your prediction.”',
+        ],
+        answer: '“Conserve means save or use carefully. Why would protecting the water supply help the city?”',
+        why: 'An explicit student-friendly definition connected to the situation repairs the word-meaning error. Asking the student to explain the implication checks contextual application.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-inference',
+        prompt:
+          'In a story, a character puts a towel under a leaking window and moves books to a higher shelf. A reader lists both actions but cannot explain why the books were moved. What question best supports inference?',
+        options: [
+          '“What is the first event? State the beginning and ending events before we discuss their connections.”',
+          '“Which words contain syllables you can divide? Read them aloud and then retell every event.”',
+          '“What is the literal definition of window? Find a synonym and write it in the vocabulary notebook.”',
+          '“Think about the leaking window. What might happen to the books, and which details support that inference?”',
+        ],
+        answer:
+          '“Think about the leaking window. What might happen to the books, and which details support that inference?”',
+        why: 'The prompt links textual clues with relevant prior knowledge and asks for reasoning. This develops an evidence-grounded inference rather than an unsupported guess.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-strategies',
+        prompt:
+          'A teacher has taught students to summarize, visualize and ask questions, yet they still misunderstand dense social-studies texts with unfamiliar concepts. What should change?',
+        options: [
+          'Teach essential concepts and vocabulary, unpack complex sentences, and model strategies with that text.',
+          'Review a wider set of comprehension strategies using definitions, posters and weekly recall checks.',
+          'Assign additional generic strategy worksheets on short familiar passages before returning to social studies.',
+          'Require longer independent summaries of the same texts as the principal intervention for weak understanding.',
+        ],
+        answer:
+          'Teach essential concepts and vocabulary, unpack complex sentences, and model strategies with that text.',
+        why: 'Comprehension strategies are useful but cannot substitute for the background knowledge, vocabulary and language needed to understand the text. Integrate strategies with explicit language and content teaching.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-monitor',
+        prompt:
+          'While reading a new text, a learner realizes two sentences seem inconsistent. Which response demonstrates effective comprehension monitoring?',
+        options: [
+          'Finish the paragraph without stopping and depend on the teacher’s questions to clarify the meaning later.',
+          'Reread the relevant sentences, investigate the confusing word or relationship, and check the revised meaning.',
+          'Rehearse the paragraph repeatedly at a greater rate until the inconsistency is no longer noticeable.',
+          'Underline every unfamiliar term and look up all definitions without considering the conflicting meaning.',
+        ],
+        answer:
+          'Reread the relevant sentences, investigate the confusing word or relationship, and check the revised meaning.',
+        why: 'Monitoring requires noticing a breakdown, identifying a plausible cause and selecting a repair strategy. Rereading and clarifying the relevant language can restore a coherent interpretation.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-reading-writing',
+        prompt:
+          'Which task best shows that students understand a cause-and-effect explanation rather than simply recognize its words?',
+        options: [
+          'Read each causal connective aloud, spell it from dictation, and list several synonyms in isolation.',
+          'Copy a model paragraph that explains the cause and effect, then highlight every connective supplied by the teacher.',
+          'Write an explanation that connects the cause and effect, using details from the text in their own words.',
+          'Arrange familiar spelling words into alphabetical order, then read the passage to a partner for rate.',
+        ],
+        answer:
+          'Write an explanation that connects the cause and effect, using details from the text in their own words.',
+        why: 'Writing a new explanation with evidence checks meaning, the relationship between ideas and purposeful language use. The teacher can assess understanding and scaffold writing separately when needed.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-transfer',
+        prompt:
+          'After explicit instruction on because and although, which evidence best demonstrates independent transfer of the language-structure skill?',
+        options: [
+          'A student reads the taught examples aloud with appropriate expression after teacher modeling.',
+          'A student identifies every connective in the original annotated example using the teacher’s color code.',
+          'A student repeats the definitions of the two connectives and copies a modeled answer into the notebook.',
+          'A student explains clause relationships in an unfamiliar text and supports them with relevant details.',
+        ],
+        answer:
+          'A student explains clause relationships in an unfamiliar text and supports them with relevant details.',
+        why: 'New text without the original cues checks whether the learner can use sentence-structure knowledge to construct meaning rather than merely recall the teaching example.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-formative',
+        prompt:
+          'A student’s decoding accuracy improves across three comparable reading checks. Listening comprehension remains weak, especially with unfamiliar academic vocabulary. What next step is most data-responsive?',
+        options: [
+          'Maintain cumulative word practice and intensify explicit vocabulary and language-comprehension work.',
+          'End intervention because word-reading accuracy has improved and ask the student to read independently.',
+          'Increase decoding practice time at the expense of listening, discussion and meaning-related tasks.',
+          'Move entirely to timed fluency drills because the student’s improved accuracy predicts strong comprehension.',
+        ],
+        answer: 'Maintain cumulative word practice and intensify explicit vocabulary and language-comprehension work.',
+        why: 'Improved word recognition is progress, but the listening and vocabulary evidence identifies a remaining barrier. Maintain decoding gains and target the identified language need.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-selective-support',
+        prompt:
+          'A learner clearly explains a passage and points out evidence orally but has trouble organizing the explanation in writing. Which plan preserves comprehension expectations and addresses the observed need?',
+        options: [
+          'Return to foundational phonics until the learner independently writes complete paragraphs.',
+          'Model how to organize the oral explanation and text evidence into sentences; check an independent response.',
+          'Replace every written response with a teacher-completed organizer and mark comprehension as fully mastered.',
+          'Provide repeated timed reading of the passage and expect written organization to improve automatically.',
+        ],
+        answer:
+          'Model how to organize the oral explanation and text evidence into sentences; check an independent response.',
+        why: 'The evidence suggests a written-expression barrier rather than necessarily poor text comprehension. Oral rehearsal, explicit organization and independent written transfer support the reading-writing connection without lowering the comprehension goal.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-2-review',
+    title: 'Lesson 2: Comprehensive Literacy Intervention — Summary and Review',
+    notes: [
+      'Four connected instructional priorities: morphology strengthens analysis of meaningful word parts, fluent reading connects efficient word recognition with meaning, multicomponent instruction integrates word-level and higher-level literacy skills, and comprehension intervention addresses the learner’s specific word-recognition and language-comprehension needs.',
+      'Polysyllabic words have multiple syllables. Older students who struggle with reading, including students with dyslexia, may need explicit practice with syllable and spelling patterns, meaningful prefixes, roots and suffixes, and accurate blending of the whole word. Syllable boundaries and morpheme boundaries are not necessarily the same.',
+      'Worked transfer example: reconstructing has four spoken syllables (re-con-struct-ing) and meaningful parts re- (again), con- (together), struct (build), and -ing (ongoing action in this use). Teach pronunciation, meaningful structure and contextual meaning; read the word in connected text, then ask students to explain and use a related word independently.',
+      'The repeated timed-reading cycle includes instructional-level text, attainable goals, specific feedback, WCPM calculation, graphing, reflection and ongoing practice. Track accuracy, rate and prosody; use comprehension checks and unfamiliar comparable passages to evaluate growth beyond memorization.',
+      'Multicomponent planning connects word study, encoding, connected oral reading, vocabulary, comprehension and writing in a purposeful sequence. Use learner data to adjust which component receives extra attention, rather than giving every student identical intervention intensity.',
+      'Use listening comprehension alongside direct reading evidence to identify the probable barrier. Word-recognition difficulty requires explicit decoding and word-analysis practice with connected meaning; language-comprehension difficulty requires direct instruction in relevant vocabulary, knowledge, syntax and reasoning. A learner struggling with both needs coordinated support.',
+      'Bridge into Lesson 3: collect baseline evidence, choose a targeted objective, model and practice the skill, gather independent transfer evidence, review progress and adjust instruction. Comprehension and written response should measure the intended learning goal, not unrelated barriers.',
+    ],
+    terms: {
+      polysyllabic:
+        'Containing more than one syllable; effective instruction connects pronunciation, spelling and meaning rather than relying on guessing whole words.',
+      'intervention transfer':
+        'Applying a taught skill accurately and meaningfully to a fresh word, sentence or text without the original instructional cues.',
+    },
+    reflection: [
+      'Plan an intervention for a reader who struggles to decode a long science word and cannot explain it in context. Include syllable and morphological analysis, oral reading, contextual meaning, writing and an independent check.',
+      'Compare progress evidence for a student whose rate improves but comprehension stays weak with a student whose word accuracy remains weak. Describe different instructional adjustments.',
+      'Identify the data you would collect during a multicomponent lesson to decide whether a learner needs more modeling, guided practice or independent application.',
+    ],
+    questions: [
+      {
+        id: 'd670-intervention-review-polysyllabic',
+        prompt:
+          'A fifth grader reads reconstructing by guessing from the initial letters, then cannot explain the word in a passage about rebuilding a bridge. Which plan targets both difficulties?',
+        options: [
+          'Model syllable and morpheme analysis, blend the whole word, connect it to the bridge and practice a related word in a sentence.',
+          'Teach the bridge topic through illustrations and a read-aloud, then assess understanding without teaching the unfamiliar printed word.',
+          'Break the word into syllables and drill its pronunciation; teach the word meaning separately in the next vocabulary lesson.',
+          'Give a dictionary definition and ask the student to memorize the whole printed word before rereading the passage.',
+        ],
+        answer:
+          'Model syllable and morpheme analysis, blend the whole word, connect it to the bridge and practice a related word in a sentence.',
+        why: 'Syllabic and morphological analysis serve complementary purposes. Blending supports accurate word reading; meaningful parts and context support comprehension; a related word provides transfer evidence.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-accuracy-rate',
+        prompt:
+          'A learner initially reads 96 words in one minute with 8 errors; after practice, the learner attempts 110 words with 16 errors. Oral retelling becomes less accurate. Which interpretation is most useful?',
+        options: [
+          'The learner now reads 110 WCPM, so increase the rate target and continue the same instruction.',
+          'WCPM increased from 88 to 94, but accuracy and retelling declined; target accuracy and meaningful phrasing.',
+          'WCPM fell from 96 to 94, so replace fluency with vocabulary instruction before checking any other reading skills.',
+          'The increased number of errors proves that repeated oral reading cannot be useful for this learner.',
+        ],
+        answer:
+          'WCPM increased from 88 to 94, but accuracy and retelling declined; target accuracy and meaningful phrasing.',
+        why: 'Initial WCPM is 96 − 8 = 88; later WCPM is 110 − 16 = 94. Accuracy changes from 88/96 ≈ 91.7% to 94/110 ≈ 85.5%. The rate gain does not compensate for lower accuracy and comprehension; adjust feedback and goals.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-roots-transfer',
+        prompt:
+          'After studying the root spect (look), students read inspection accurately. Which independent task checks their ability to transfer both morphology and comprehension?',
+        options: [
+          'Match inspection to its modeled definition and then reread the sentence the teacher already demonstrated.',
+          'Read every practiced spect word from the list with correct pronunciation and record oral reading rate.',
+          'Analyze spectator in a new sentence and explain how its root and context support the meaning.',
+          'Copy the root definition and label spect in a diagram of familiar teacher-provided words.',
+        ],
+        answer: 'Analyze spectator in a new sentence and explain how its root and context support the meaning.',
+        why: 'A novel word and meaningful context test whether the learner can apply root knowledge to word reading and comprehension rather than repeat modeled material.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-integrated-profile',
+        prompt:
+          'A sixth grader struggles to read and spell longer words and cannot explain certain academic terms even when they are spoken. Which instructional decision fits both observations?',
+        options: [
+          'Focus on oral vocabulary and discussion; provide all text aloud until the learner independently develops decoding skills.',
+          'Complete a decoding program first and postpone comprehension and academic language until grade-level word reading is achieved.',
+          'Use repeated readings of a familiar passage so the student improves rate before any writing or vocabulary instruction.',
+          'Integrate decoding and spelling, fluency, explicit vocabulary, sentence comprehension and written application.',
+        ],
+        answer:
+          'Integrate decoding and spelling, fluency, explicit vocabulary, sentence comprehension and written application.',
+        why: 'The evidence suggests both word-level and language-level needs. Multicomponent instruction intentionally integrates both strands while adjusting emphasis to the student’s data.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-choose-goal',
+        prompt:
+          'A learner accurately reads an unfamiliar paragraph at a fluent pace, but reverses the cause and effect in a sentence containing because. What should be the next targeted objective?',
+        options: [
+          'Explain the causal relationship signaled by because and support it with details in a new sentence.',
+          'Read the original sentence repeatedly at an increased rate while avoiding explanation of its connective.',
+          'Segment every multisyllabic word from the paragraph into syllables and spell each word on a word list.',
+          'Complete independent main-idea worksheets with progressively longer texts before investigating the language error.',
+        ],
+        answer: 'Explain the causal relationship signaled by because and support it with details in a new sentence.',
+        why: 'The observed difficulty concerns sentence-level language comprehension. A targeted connective and reasoning objective with new text is more responsive than additional speed or decoding work.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-written-evidence',
+        prompt:
+          'After an intervention on transport and related words, a learner can state the root meaning and read the words fluently. Which evidence should the teacher collect before concluding the learner understands them in text?',
+        options: [
+          'The learner recites the teacher’s definition while a partner rereads the original example.',
+          'The learner explains a related word in a fresh passage and uses it accurately in writing.',
+          'The learner copies each word from a morphology wall and reads the completed list quickly.',
+          'The learner completes a matching activity with the exact examples used in guided instruction.',
+        ],
+        answer: 'The learner explains a related word in a fresh passage and uses it accurately in writing.',
+        why: 'Meaning in a fresh passage and accurate written use show that word analysis and fluent recognition contribute to text comprehension. Repetition of the original task alone cannot establish transfer.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-adaptive-plan',
+        prompt:
+          'A student progresses in decoding and spelling, but struggles to retell the passage and use new vocabulary in a sentence. Which adjustment best maintains integrated instruction?',
+        options: [
+          'Reduce connected reading and replace it with longer isolated phonics and dictation practice.',
+          'Move the learner to a comprehension-only intervention and discontinue cumulative word-reading instruction.',
+          'Maintain word practice; intensify vocabulary, text-based reasoning and supported writing.',
+          'Increase the difficulty of independent texts and monitor reading rate before giving new language instruction.',
+        ],
+        answer: 'Maintain word practice; intensify vocabulary, text-based reasoning and supported writing.',
+        why: 'Responsive multicomponent planning maintains strengthening word-recognition skills while increasing support where the evidence shows an ongoing gap: language comprehension and written application.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-measurement-plan',
+        prompt:
+          'Which collection of data is most useful for planning the next intervention lesson when both word recognition and comprehension are instructional goals?',
+        options: [
+          'A weekly grade-level reading score, an attendance record and the number of reading assignments completed.',
+          'Only a practiced-passage WCPM score and a spelling quiz covering words taught in the previous lesson.',
+          'Only a written summary, scored for handwriting, punctuation and sentence length after the teacher read the text aloud.',
+          'Fresh word-reading and spelling checks, oral reading accuracy/rate/phrasing, listening comprehension and a text-evidence response.',
+        ],
+        answer:
+          'Fresh word-reading and spelling checks, oral reading accuracy/rate/phrasing, listening comprehension and a text-evidence response.',
+        why: 'Multiple complementary measures identify whether word reading, fluency, language comprehension, or written expression is the limiting skill. Fresh independent evidence guides the next targeted teaching decisions.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+    ],
+  },
 ] as const
