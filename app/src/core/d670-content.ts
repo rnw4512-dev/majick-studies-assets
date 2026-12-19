@@ -4603,4 +4603,358 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-3-4',
+    title: 'Assessing Writing',
+    notes: [
+      'Writing assessment measures how students develop ideas, compose and improve their work, as well as the quality and effectiveness of the final text. Joan Sedita and Keys to Literacy emphasize multiple connected writing skills. Assess the process, product and purpose rather than judging only correctness or the final draft.',
+      'Process Writing Routine: Think (generate ideas, consider audience and purpose); Plan (organize ideas using outlines, maps or other supports); Write (draft and communicate ideas); Revise (improve content, organization, clarity, details, vocabulary and transitions; edit conventions and prepare to share as appropriate). Writing is recursive: writers may return to planning or drafting.',
+      'Formative assessment during writing includes brainstorming or planning conferences, checklist observations, review of organizers and outlines, feedback on drafts, peer discussion and comparison of revisions. Use the evidence to offer specific, actionable feedback and adjust instruction before final submission.',
+      'Summative writing assessment evaluates the finished text against aligned criteria and standards. Introduce a student-friendly rubric before writing; explain examples and performance levels, use it for self-assessment during drafting, and apply it consistently to independently produced work.',
+      'Rubrics serve different purposes by genre. Narrative criteria in this lesson: development of ideas (organization, detail, transitions), vocabulary (precise and descriptive language), conclusion (closure), and conventions (capitalization, punctuation and spelling). Informational/expository criteria: content (accurate task fulfillment and explanation), vocabulary (precise content terms), development (organization and transitions), conclusion (main idea synthesis), and style (clear, appropriate register). Select criteria that match the actual learning goal and assignment.',
+      'An original four-level scoring guide: 4 = consistently demonstrates the criterion and strengthens the intended purpose; 3 = generally demonstrates the criterion with minor lapses; 2 = demonstrates part of the criterion but needs targeted support; 1 = little relevant evidence of the criterion or errors impede its intended function. Anchor each level to visible, genre-specific evidence instead of relying on vague overall impressions.',
+      'Example narrative rubric anchors for development: 4 = logical story arc, well-chosen details and varied links among events; 3 = understandable event sequence with relevant detail and appropriate links; 2 = partial sequence or limited detail and weak links; 1 = disconnected events with little clarification. For vocabulary, evaluate precision and description; for conclusion, evaluate whether the ending resolves the narrative; for conventions, evaluate readability and the specified conventions.',
+      'Example informational rubric anchors for content: 4 = addresses every required element with accurate evidence and well-developed explanation; 3 = addresses the main requirements with mostly accurate explanation; 2 = partly addresses requirements with unclear or limited evidence; 1 = missing or inaccurate explanation. Use separate descriptors for precise domain vocabulary, logical development, synthesis in the conclusion and appropriate explanatory style.',
+      'Worked scoring example: a narrative earns development 3, vocabulary 2, conclusion 3 and conventions 4. Total = 12/16; the most useful next objective is richer, precise word choice, not additional punctuation drills. An informational text with content 3, vocabulary 2, development 3, conclusion 2, style 3 earns 13/20; examine both low-scoring criteria rather than interpreting different genre totals as interchangeable.',
+      'Assess purpose by asking whether the writing accomplishes the task for its audience. A narrative should communicate a coherent experience; informational writing should explain with accurate details and appropriate language. Use accommodations and supports aligned to the intended construct; separate composing and conventions when necessary to identify specific needs.',
+      'Use formative and summative evidence together: observe thinking and planning, review drafts, provide feedback, ask students to explain revisions, then independently score the final product. Compare similar writing samples over time using stable, explicit criteria to monitor growth.',
+    ],
+    terms: {
+      'process writing approach':
+        'A recursive approach in which writers think, plan, draft and revise to develop and communicate ideas.',
+      'writing product': 'The written artifact evaluated for the quality and effectiveness of the completed work.',
+      'writing purpose': 'The intended communication goal for a specific audience and task.',
+      'analytic writing rubric':
+        'A scoring guide with separately described criteria and performance levels, allowing a profile of strengths and needs.',
+      revision:
+        'Improving a draft’s ideas, organization, detail, clarity and language; distinct from editing surface errors.',
+      editing: 'Checking and correcting conventions such as capitalization, punctuation, spelling and grammar.',
+      'narrative writing':
+        'Writing that communicates a sequence of events or experience with an organized development and appropriate closure.',
+      'informational writing':
+        'Writing that explains or examines a topic through accurate, relevant information, organization and appropriate style.',
+    },
+    reflection: [
+      'Create a grade 4–6 writing objective and a four-level analytic rubric for two relevant criteria. Describe a student-friendly way to introduce it before drafting.',
+      'Imagine a learner with strong ideas and accurate conventions but weak organization. Identify what to collect during Think, Plan, Write and Revise and how to provide targeted feedback.',
+      'Score an independent writing sample using the narrative or informational criteria. Explain what evidence supports each score and identify the next instructional priority instead of relying only on the total.',
+    ],
+    resources: [
+      {
+        label: 'Keys to Literacy — writing instruction resources',
+        url: 'https://keystoliteracy.com/',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-assesswriting-think',
+        prompt:
+          'At the beginning of a personal narrative project, a student brainstorms possible experiences and explains why classmates might find each interesting. Which stage is the teacher observing?',
+        options: [
+          'Plan: arrange selected events in a graphic organizer with a clear sequence.',
+          'Think: generate ideas and consider audience and purpose.',
+          'Write: compose a first draft with relevant details and transitions.',
+          'Revise: make changes to the existing draft to improve clarity.',
+        ],
+        answer: 'Think: generate ideas and consider audience and purpose.',
+        why: 'The learner is generating ideas and considering the audience before organizing a draft. The Think stage helps choose a meaningful idea and purpose.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-plan',
+        prompt:
+          'A student has chosen a topic but lists supporting details in random order. Which formative assessment most directly targets the current stage?',
+        options: [
+          'Collect the student’s final paragraph and score spelling, punctuation and handwriting.',
+          'Ask the learner to complete a timed final writing task without prior organization.',
+          'Review an outline, discuss the sequence of ideas, and ask the learner to adjust the plan.',
+          'Give a vocabulary matching test on terms that might be used during drafting.',
+        ],
+        answer: 'Review an outline, discuss the sequence of ideas, and ask the learner to adjust the plan.',
+        why: 'A planning conference or outline review reveals whether details support and follow the intended main idea. Feedback at this stage can prevent disorganization in the draft.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-write',
+        prompt:
+          'During a first draft, a student stops after every sentence to correct small spelling mistakes and fails to develop the story. Which feedback best supports the drafting stage?',
+        options: [
+          '“Get your ideas and details on the page first; mark uncertain spellings to review during editing.”',
+          '“Correct every punctuation and spelling issue before you begin the next sentence, even if ideas are forgotten.”',
+          '“Return to brainstorming and choose a different experience whenever a word is difficult to spell.”',
+          '“Stop drafting; score the number of correctly spelled words as the entire writing assessment.”',
+        ],
+        answer: '“Get your ideas and details on the page first; mark uncertain spellings to review during editing.”',
+        why: 'Drafting prioritizes communicating ideas. Marking uncertainty preserves writing flow and allows focused editing later, while the teacher can still assess spelling as a separate need.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-revise',
+        prompt:
+          'A first draft says, “We went to the park. It was fun.” The writer adds specific events, shows the setting and reorders events so readers can follow the story. What has the student primarily done?',
+        options: [
+          'Edited conventions by correcting errors in capitalization and end punctuation.',
+          'Planned the piece before writing the first version of the story.',
+          'Completed a summative assessment by assigning rubric scores to the finished text.',
+          'Revised for development, organization and clarity.',
+        ],
+        answer: 'Revised for development, organization and clarity.',
+        why: 'Revision improves the substance and organization of a draft; editing addresses conventions. Adding detail and reorganizing events are clear evidence of revision.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-rubric-before',
+        prompt: 'Which teacher action makes a writing rubric most useful for learning throughout the assignment?',
+        options: [
+          'Reveal the rubric only after the final submission so students do not write to the criteria.',
+          'Share the criteria before drafting, model examples and have students self-check during revision.',
+          'Score early outlines using only a single overall number without explaining what the score means.',
+          'Use the same criteria and descriptors for every genre regardless of the task’s purpose.',
+        ],
+        answer: 'Share the criteria before drafting, model examples and have students self-check during revision.',
+        why: 'Sharing clear criteria early makes expectations transparent and provides a tool for self-monitoring and formative feedback.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-narrative-score',
+        prompt:
+          'A narrative rubric has four criteria scored 1–4. Development earns 3, vocabulary 2, conclusion 3 and conventions 4. Which interpretation is appropriate?',
+        options: [
+          'The score is 13/16; prioritize conventions because they received the highest score.',
+          'The score is 12/20; choose a general writing intervention without considering which criterion was lowest.',
+          'The score is 12/16; prioritize precise vocabulary and descriptive word choice.',
+          'The score is 11/16; the conclusion is the only criterion that should receive additional instruction.',
+        ],
+        answer: 'The score is 12/16; prioritize precise vocabulary and descriptive word choice.',
+        why: '3 + 2 + 3 + 4 = 12 of 16. Vocabulary is the lowest criterion, so target word choice while maintaining existing strengths. The rubric profile provides more actionable data than the total alone.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-narrative-closure',
+        prompt:
+          'A student’s narrative gives a coherent sequence of events and includes vivid detail, but ends in the middle of resolving the conflict. Which rubric criterion most directly reflects the remaining need?',
+        options: [
+          'Conclusion: whether the ending gives the story a sense of closure.',
+          'Vocabulary: whether descriptive words strengthen the narrative’s imagery.',
+          'Conventions: whether capitals, punctuation and spelling support readability.',
+          'Development: whether events and supporting detail are organized into a clear sequence.',
+        ],
+        answer: 'Conclusion: whether the ending gives the story a sense of closure.',
+        why: 'Although development and vocabulary are strengths, the unresolved ending is specifically a conclusion/closure concern. Give feedback on completing the narrative arc.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-informational-score',
+        prompt:
+          'An informational rubric scores content, vocabulary, development, conclusion and style (1–4 each). A student earns 4, 3, 2, 2 and 3. What do these scores suggest?',
+        options: [
+          'The total is 14/16, and the strongest need is factual accuracy because content is scored separately.',
+          'The total is 15/20, and the student should spend the next lesson practicing spelling only.',
+          'The total is 12/20, so style is the only criterion that needs more teaching.',
+          'The total is 14/20; support organization, transitions and a stronger concluding synthesis.',
+        ],
+        answer: 'The total is 14/20; support organization, transitions and a stronger concluding synthesis.',
+        why: '4 + 3 + 2 + 2 + 3 = 14 of 20. Development and conclusion are the lowest scores. These criteria, rather than the strong content score, should guide next instruction.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-purpose',
+        prompt:
+          'A fifth grader writes a lively first-person story in response to an assignment explaining why erosion occurs. The work is well organized but gives few scientific explanations. Which rubric judgment is strongest?',
+        options: [
+          'Give full credit for content because the writing has strong narrative organization and vivid descriptions.',
+          'Assess informational content separately; acknowledge organization and reteach explanatory writing.',
+          'Grade only conventions because the task should not discriminate between narrative and informational styles.',
+          'Use the narrative closure criterion as the only assessment of whether scientific understanding is demonstrated.',
+        ],
+        answer: 'Assess informational content separately; acknowledge organization and reteach explanatory writing.',
+        why: 'Writing quality depends on the intended purpose. Narrative strengths can be acknowledged, but the informational assignment requires accurate explanation and appropriate content.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-process-product',
+        prompt:
+          'Which assessment plan most completely evaluates a student’s writing development and final achievement?',
+        options: [
+          'Score a final typed essay with a conventions-focused rubric and ignore the planning and feedback process.',
+          'Record every drafting conference and observation but never assess the independent final written product.',
+          'Review planning, give draft and revision feedback, then score the independent final piece using aligned criteria.',
+          'Assess only two timed prompts at the start and end of the unit, without collecting evidence of planning or revision.',
+        ],
+        answer:
+          'Review planning, give draft and revision feedback, then score the independent final piece using aligned criteria.',
+        why: 'Process evidence identifies where a learner needs support; an aligned final product shows overall achievement. Combining both gives a richer picture than either alone.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-consistent',
+        prompt:
+          'Two teachers score the same informational response differently because “good organization” is the only rubric descriptor. Which change best improves consistency?',
+        options: [
+          'Describe observable features at each level, compare sample responses and calibrate scoring.',
+          'Allow each teacher to interpret the rubric privately so that different opinions are reflected in the grade.',
+          'Use only the total number of sentences rather than any description of organizational quality.',
+          'Combine all writing criteria into one overall score so differences between criteria are less visible.',
+        ],
+        answer: 'Describe observable features at each level, compare sample responses and calibrate scoring.',
+        why: 'Clear descriptors and shared anchor samples help teachers interpret criteria consistently. Sentence count or holistic impressions alone do not capture quality of organization.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+      {
+        id: 'd670-assesswriting-feedback',
+        prompt:
+          'A learner’s final explanatory writing has accurate ideas but mostly simple, repetitive transitions. Which response most directly supports ongoing improvement?',
+        options: [
+          'Mark all sentences incorrect because academic texts generally need a more complex style.',
+          'Ask the learner to rewrite the entire text before explaining why the transitions need improvement.',
+          'Give the learner a vocabulary list unrelated to the relationships between ideas in the explanation.',
+          'Model transitions that link ideas, guide one revision and check independent use in a new passage.',
+        ],
+        answer: 'Model transitions that link ideas, guide one revision and check independent use in a new passage.',
+        why: 'Targeted feedback and supported revision address the observed organizational/language need. A fresh independent use shows whether the student can transfer the strategy.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 3.4 writing assessment',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-3-review',
+    title: 'Lesson 3: Assessment Planning — Summary and Review',
+    notes: [
+      'Plan literacy assessments by aligning meaningful tasks to rigorous learning goals, gathering appropriate evidence and using it to improve instruction. Universal screeners identify possible risk, detailed diagnostics investigate the underlying need, repeated comparable CBMs monitor growth, and formative and summative measures answer different instructional questions.',
+      'Assess comprehension products (what was understood) and processes (how meaning was constructed). Include literal retrieval, evidence-based inference and deeper analysis; interpret performance through the interaction of reader, text and task.',
+      'Assess receptive vocabulary (words understood) and expressive vocabulary (words used accurately) in authentic oral, reading and writing situations. Use word maps, Frayer Models, exit responses, journals, and performance tasks to investigate depth of knowledge and independent transfer.',
+      'Assess writing process (Think, Plan, Write, Revise, including editing as appropriate), product (the final piece) and purpose (whether it communicates the intended goal to the audience). Use explicit, genre-aligned rubric criteria and performance descriptions, with actionable feedback before final submission.',
+      'Formative assessment gathers and uses evidence during learning to adjust teaching; summative assessment evaluates achievement against goals after instruction. A written task can serve either purpose depending on how the evidence is used.',
+      'Worked decision example: a student reads words accurately but retells only isolated details, chooses correct vocabulary definitions but misuses them in speech, and writes summaries that lack links between ideas. Investigate sentence relationships and expressive word use; model text-based reasoning, guide oral explanation and support written organization; assess new independent examples with explicit criteria.',
+      'Apply progress monitoring to the target skill with consistent comparable measures, graph or compare evidence against the goal, examine error patterns and decide when to intensify, retain, reteach or gradually release supports. Repeated readings and annotated organizers can provide instructional practice and assessment evidence; choose the tool based on the objective.',
+    ],
+    terms: {
+      'instructional decision-making':
+        'Using assessment evidence to choose or adapt teaching targets, pacing, supports, grouping and intervention intensity.',
+      'process–product–purpose':
+        'A writing-assessment perspective that evaluates the development of writing, the finished work and its effectiveness for its intended audience and goal.',
+    },
+    reflection: [
+      'Choose a student profile with one reading, vocabulary or writing gap. Select a screening or diagnostic measure if appropriate, a formative check, a progress-monitoring plan and an aligned summative task.',
+      'Explain why a strong receptive vocabulary score and weak expressive language performance require different next steps.',
+      'Plan an assessment that gathers evidence of comprehension and writing without letting unrelated transcription difficulty conceal what the student understands.',
+    ],
+    questions: [
+      {
+        id: 'd670-assessment-review-data-path',
+        prompt:
+          'A school screener flags a student for reading risk, and a follow-up task reveals difficulty reading vowel teams. Which sequence best uses that information?',
+        options: [
+          'Screen every week with the same broad tool until the score rises, then start instruction.',
+          'Teach the identified decoding target and monitor comparable independent word-reading checks.',
+          'Assign the same comprehension intervention to all students flagged by the screener.',
+          'Record the diagnostic result as the student’s summative reading grade.',
+        ],
+        answer: 'Teach the identified decoding target and monitor comparable independent word-reading checks.',
+        why: 'Screening signals risk; diagnostic evidence identifies a specific gap. Instruction targets that gap and progress monitoring checks independent response.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
+      {
+        id: 'd670-assessment-review-comp-process',
+        prompt:
+          'A student’s final summary accurately lists three facts but incorrectly explains their relationship. Which additional evidence is most helpful for planning instruction?',
+        options: [
+          'Have the student think aloud about how two related sentences connect and explain the linking language.',
+          'Ask the student to read the same fact list faster and grade the total words correct.',
+          'Give a second definition-matching quiz without asking about the relationship between ideas.',
+          'Score the summary by sentence count and capitalization to make the grade more consistent.',
+        ],
+        answer:
+          'Have the student think aloud about how two related sentences connect and explain the linking language.',
+        why: 'The final product reveals a relationship error, but a think-aloud about language and connections examines the process causing the misunderstanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
+      {
+        id: 'd670-assessment-review-vocab-growth',
+        prompt:
+          'A learner matches every target vocabulary definition, but in a written response several words are used inappropriately. Which assessment plan responds to the data?',
+        options: [
+          'Use all matching scores as final mastery evidence and move on to a new word list.',
+          'Reteach definitions by memorization before any contextual discussion.',
+          'Compare oral and written use of the words in new contexts and guide more precise application.',
+          'Increase the number of words on the matching quiz so that the student practices recognition more broadly.',
+        ],
+        answer: 'Compare oral and written use of the words in new contexts and guide more precise application.',
+        why: 'Matching demonstrates an aspect of receptive knowledge. Expressive tasks in meaningful new contexts reveal use and guide instruction targeting the observed gap.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
+      {
+        id: 'd670-assessment-review-writing-purpose',
+        prompt:
+          'A student’s informational writing has strong conventions but incomplete task explanation. Which assessment decision best aligns with the writing purpose?',
+        options: [
+          'Give the highest overall score because accurate conventions are the most visible feature of writing proficiency.',
+          'Score the work as a narrative because the student uses descriptive language with correct punctuation.',
+          'Evaluate only the length and number of paragraphs so that the scoring remains consistent.',
+          'Assess content explanation separately, provide targeted feedback and check the student’s next response.',
+        ],
+        answer:
+          'Assess content explanation separately, provide targeted feedback and check the student’s next response.',
+        why: 'The informational goal requires examining and explaining the topic. Separate criterion scores acknowledge conventions as a strength while targeting incomplete content explanation.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
+      {
+        id: 'd670-assessment-review-formative-summative',
+        prompt:
+          'A teacher asks for a text-based written response midway through a unit and again at the end. Which statement best distinguishes the assessment purposes?',
+        options: [
+          'Use midway responses to guide teaching and the final response to evaluate unit goals.',
+          'Both responses are summative because they are written and can be assigned a rubric score.',
+          'Both responses are diagnostic because every written answer identifies a specific reading disability.',
+          'The format determines purpose: a written response is formative and a multiple-choice test is summative.',
+        ],
+        answer: 'Use midway responses to guide teaching and the final response to evaluate unit goals.',
+        why: 'Purpose and the use of evidence define the assessment, not format. During learning, use evidence to adjust teaching; after instruction, evaluate achievement against the stated goal.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
+      {
+        id: 'd670-assessment-review-aligned-rubric',
+        prompt:
+          'The goal is to explain how a text’s evidence supports a claim. Which rubric approach best measures the goal?',
+        options: [
+          'Weight handwriting and spelling most heavily even though the target is evidence-based reasoning.',
+          'Use clear descriptors for evidence relevance and the explanation linking it to the claim.',
+          'Use one global grade based on the teacher’s impression of the student’s effort and response length.',
+          'Score the number of sentences as the primary indicator without examining meaning.',
+        ],
+        answer: 'Use clear descriptors for evidence relevance and the explanation linking it to the claim.',
+        why: 'The rubric should directly measure relevant evidence and reasoning. Clear descriptors improve transparency and reveal what needs further instruction.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
+      {
+        id: 'd670-assessment-review-multiple-evidence',
+        prompt:
+          'A student’s reading rate improves, but oral summaries and vocabulary explanations remain weak. What should the teacher conclude from the combined evidence?',
+        options: [
+          'The increased reading rate establishes overall reading comprehension mastery.',
+          'Stop monitoring word reading and use only vocabulary matching tasks instead.',
+          'Maintain fluency practice while targeting language comprehension and meaning-making skills.',
+          'Return to beginning phonics without checking the specific word-reading or language evidence.',
+        ],
+        answer: 'Maintain fluency practice while targeting language comprehension and meaning-making skills.',
+        why: 'A rate trend is one measure, not proof of comprehension. Maintain progress and investigate the remaining meaning-related needs using targeted assessment and responsive teaching.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
+      {
+        id: 'd670-assessment-review-next-step',
+        prompt:
+          'Which plan provides the strongest evidence for determining whether to continue, intensify or adjust a literacy intervention?',
+        options: [
+          'Review a single BOY screening result and use the original intervention plan for the whole school year.',
+          'Collect a different unaligned assignment each week and compare overall letter grades as if they were equivalent.',
+          'Count completed activities and assume participation demonstrates achievement without examining independent performance.',
+          'Set a clear goal, collect comparable independent measures, review trends/error patterns and adjust instruction.',
+        ],
+        answer:
+          'Set a clear goal, collect comparable independent measures, review trends/error patterns and adjust instruction.',
+        why: 'Progress monitoring links a goal to consistent evidence and instructional decisions. Trends and specific errors help the teacher adjust support rather than making decisions from one score or participation alone.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
+    ],
+  },
 ] as const

@@ -117,6 +117,23 @@ describe('shared course engine', () => {
     ).toBeLessThanOrEqual(4)
   })
 
+  it('maps writing assessment and the cumulative review to Section 2 Lesson 3', () => {
+    const lesson = d670Content.sections[1].lessons[2]
+    for (const [id, title, count] of [
+      ['d670-2-3-4', 'Assessing Writing', 12],
+      ['d670-2-3-review', 'Lesson 3: Assessment Planning — Summary and Review', 8],
+    ] as const) {
+      const topic = lesson.sublessons!.find(t => t.id === id)!
+      expect(topic.title).toBe(title)
+      const questions = d670Questions.filter(q => q.topicId === id)
+      expect(questions).toHaveLength(count)
+      expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
+      expect(
+        questions.filter(q => q.answer.length >= Math.max(...q.options.map(o => o.length))).length,
+      ).toBeLessThanOrEqual(Math.floor(count * 0.3))
+    }
+  })
+
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
     const state = fresh()
     state.progress.d670StudyV1 = {

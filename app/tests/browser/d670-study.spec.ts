@@ -85,6 +85,15 @@ for (const width of [390, 1366])
     await expect(page.getByRole('heading', { name: 'Assessing Vocabulary', exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Guided topic questions (14)' })).toBeEnabled()
 
+    for (const [value, title, count] of [
+      ['4', 'Assessing Writing', 12],
+      ['5', 'Lesson 3: Assessment Planning — Summary and Review', 8],
+    ] as const) {
+      await page.getByRole('combobox', { name: 'Topic', exact: true }).selectOption(value)
+      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Guided topic questions (' + count + ')' })).toBeEnabled()
+    }
+
     // The Trial Chamber follows the same course choice; D669 is still one choice away.
     await page.goto('/#/trials')
     await expect(page.getByRole('heading', { name: 'Vocabulary Intervention Rehearsal' })).toBeVisible()

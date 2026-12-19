@@ -71,6 +71,18 @@ describe('D670 game pack', () => {
     expect(p.pattern.filter(a => a.topic === id)).toHaveLength(2)
     expect(p.council.filter(d => d.topic === id)).toHaveLength(2)
   })
+  it('adds writing assessment and cumulative review decisions to the assessment games', () => {
+    for (const [id, count, activities] of [
+      ['d670-2-3-4', 12, 2],
+      ['d670-2-3-review', 8, 1],
+    ] as const) {
+      const decisions = p.diagnosis.filter(d => d.topic === id)
+      expect(decisions).toHaveLength(count)
+      expect(decisions.every(d => d.competency === '2068.3.2')).toBe(true)
+      expect(p.pattern.filter(a => a.topic === id)).toHaveLength(activities)
+      expect(p.council.filter(d => d.topic === id)).toHaveLength(activities)
+    }
+  })
   it('gives every council case evidence, an answer among its options and a reason for every option', () => {
     for (const d of p.council) {
       expect(d.evidence?.length).toBe(3)
