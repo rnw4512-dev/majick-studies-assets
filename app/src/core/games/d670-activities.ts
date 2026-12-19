@@ -465,6 +465,19 @@ export const d670Pattern: Activity[] = [
     [1, 3, 2, 0],
     'A clear target guides selection of assessment and criteria; evidence informs instructional decisions.',
   ),
+  make(
+    'mtss-data-cycle',
+    'd670-2-4-intro',
+    'Order the steps for responding to a vocabulary exit ticket.',
+    [
+      'Teach the targeted skill and check independent application',
+      'Analyze patterns across the class, groups and individuals',
+      'Collect responses aligned with the word-learning goal',
+      'Choose the level and focus of additional support',
+    ],
+    [2, 1, 3, 0],
+    'Collect relevant data, identify patterns, choose a responsive support and check whether students can independently apply the learning.',
+  ),
 ]
 
 // Pillars Chamber: the Three Lens Framework for selecting books.
@@ -1250,6 +1263,31 @@ export const d670Council: Decision[] = [
       'Does not address the specific language and writing gaps.',
       'Repeats already demonstrated receptive and literal skills.',
       'The intended goals concern meaning and explanation, not just conventions.',
+    ],
+  ),
+  c(
+    'mtss-vocabulary-response',
+    'd670-2-4-intro',
+    'Which plan best responds to the formative evidence while maintaining grade-level instruction?',
+    [
+      '18 of 24 learners use the target word accurately in context',
+      'Five learners share a confusion about its meaning',
+      'One learner has a different persistent word-use difficulty across several lessons',
+    ],
+    [
+      'Repeat the entire vocabulary unit for the whole class and place every learner in a permanent ability group.',
+      'Maintain core teaching, target the shared gap in a flexible group and investigate the individual learner’s persistent need.',
+      'Refer all six learners for intensive Tier 3 services using the most recent exit ticket as the only evidence.',
+      'Move on without adjusting instruction because most students have met the vocabulary target.',
+    ],
+    1,
+    'Different patterns call for different responses. Keep rigorous core instruction, address the shared misconception through targeted practice, and analyze the individual learner’s repeated data before selecting individualized support.',
+    'A majority meets the goal, a small group shares a gap, and one individual shows a distinct persistent need.',
+    [
+      'A classwide restart and permanent groups do not match the evidence.',
+      'Matches the shared and individual needs while maintaining core instruction.',
+      'A single exit ticket cannot establish a need for intensive intervention.',
+      'Leaves demonstrated needs unaddressed.',
     ],
   ),
 ]

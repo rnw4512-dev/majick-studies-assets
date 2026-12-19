@@ -74,7 +74,7 @@ describe('D670 game pack', () => {
   it('adds writing assessment and cumulative review decisions to the assessment games', () => {
     for (const [id, count, activities] of [
       ['d670-2-3-4', 12, 2],
-      ['d670-2-3-review', 8, 1],
+      ['d670-2-3-review', 11, 1],
     ] as const) {
       const decisions = p.diagnosis.filter(d => d.topic === id)
       expect(decisions).toHaveLength(count)
@@ -82,6 +82,14 @@ describe('D670 game pack', () => {
       expect(p.pattern.filter(a => a.topic === id)).toHaveLength(activities)
       expect(p.council.filter(d => d.topic === id)).toHaveLength(activities)
     }
+  })
+  it('adds MTSS and formative vocabulary decisions to the learning games', () => {
+    const id = 'd670-2-4-intro'
+    const decisions = p.diagnosis.filter(d => d.topic === id)
+    expect(decisions).toHaveLength(8)
+    expect(decisions.every(d => d.competency === '2068.3.2')).toBe(true)
+    expect(p.pattern.filter(a => a.topic === id)).toHaveLength(1)
+    expect(p.council.filter(d => d.topic === id)).toHaveLength(1)
   })
   it('gives every council case evidence, an answer among its options and a reason for every option', () => {
     for (const d of p.council) {
