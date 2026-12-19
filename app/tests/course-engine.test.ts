@@ -77,6 +77,16 @@ describe('shared course engine', () => {
     expect(new Set(d670Questions.map(q => q.id)).size).toBe(d670Questions.length)
   })
 
+  it('maps assessment-planning introduction to Section 2 Lesson 3', () => {
+    const lesson = d670Content.sections[1].lessons[2]
+    expect(lesson.title).toBe('Planning Assessments for Instructional Insights and Progress Monitoring')
+    const topic = lesson.sublessons![0]
+    expect(topic.id).toBe('d670-2-3-intro')
+    const questions = d670Questions.filter(q => q.topicId === topic.id)
+    expect(questions).toHaveLength(8)
+    expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
+  })
+
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
     const state = fresh()
     state.progress.d670StudyV1 = {

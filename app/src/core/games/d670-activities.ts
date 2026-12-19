@@ -354,6 +354,19 @@ export const d670Pattern: Activity[] = [
     [3, 1, 5, 4, 2, 0],
     'Prefixes mis-, re- and un- come before bases; suffixes -er, -ful and -ness follow bases. Alphabetical order within each group makes the sorting solution unambiguous.',
   ),
+  make(
+    'assessment-cycle',
+    'd670-2-3-intro',
+    'Arrange an assessment-informed literacy planning cycle.',
+    [
+      'Analyze the evidence and adjust instruction',
+      'Choose an observable literacy learning objective',
+      'Collect aligned evidence using consistent criteria',
+      'Select an assessment that directly measures the target skill',
+    ],
+    [1, 3, 2, 0],
+    'Define the goal before choosing the assessment. Gather evidence, interpret it against the goal, and adapt teaching.',
+  ),
 ]
 
 // Pillars Chamber: the Three Lens Framework for selecting books.
@@ -889,6 +902,31 @@ export const d670Council: Decision[] = [
       'Delays needed language-comprehension teaching.',
       'Provides language instruction but leaves word-reading needs unresolved.',
       'A single retell strategy does not address the multiple underlying needs.',
+    ],
+  ),
+  c(
+    'assessment-plan',
+    'd670-2-3-intro',
+    'Which next action uses the assessment evidence most effectively?',
+    [
+      'Universal screen suggests reading risk',
+      'Diagnostic task shows inaccurate vowel-team decoding with strong listening comprehension',
+      'Weekly comparable word-reading probes show little improvement',
+    ],
+    [
+      'Continue the same instruction until the next schoolwide screening.',
+      'Adjust explicit vowel-team decoding/encoding instruction, monitor comparable probes, and check connected reading.',
+      'Teach comprehension strategies only because the screening score was low.',
+      'Assign a lower overall reading grade based only on the screening result.',
+    ],
+    1,
+    'Diagnostic evidence identifies a skill need, and a near-flat monitoring trend indicates the plan needs review. Target the identified pattern and collect fresh evidence of response.',
+    'Specific word-reading gap and limited growth on comparable measures.',
+    [
+      'Delays adjustment despite evidence of limited response.',
+      'Uses the diagnostic gap to adjust instruction and tracks response.',
+      'Does not address the identified decoding gap.',
+      'Screening identifies risk rather than a final achievement grade.',
     ],
   ),
 ]

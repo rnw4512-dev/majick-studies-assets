@@ -3771,4 +3771,152 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-3-intro',
+    title: 'Introduction to Planning Assessments for Instructional Insights and Progress Monitoring',
+    notes: [
+      'Learning objective: plan literacy assessments that gather useful evidence for instructional decision-making in grades 4–6. Start with a rigorous, clearly observable learning goal; select a measure aligned to the goal; collect evidence; interpret it; and adjust instruction.',
+      'Universal screening is a brief assessment given broadly to identify students who may be at risk and need a closer look. A screening result signals possible risk; it does not by itself diagnose a specific disability or identify every instructional need.',
+      'Diagnostic assessment investigates particular skill strengths and gaps so instruction can target the underlying need. For example, a follow-up word-reading and spelling analysis can distinguish difficulty with vowel patterns from a language-comprehension barrier.',
+      'Formative assessment gathers evidence during instruction so teachers and learners can make timely adjustments. Examples include an oral explanation, a response to a text-dependent question, a word-analysis task or an exit ticket. The purpose and use of the evidence make it formative, not merely the assessment format.',
+      'Curriculum-based measures (CBMs) are brief, standardized measures of important curriculum skills. Repeated comparable measures can track a learner’s growth toward a goal. Use consistent directions and scoring rules, suitable alternate forms, a baseline and a goal; graph results and review patterns to decide whether current instruction needs adjustment.',
+      'Progress monitoring is the ongoing collection and interpretation of comparable evidence, not merely a single screening or a series of unrelated grades. Look at trends, accuracy and instructional context; use the evidence alongside other relevant measures.',
+      'Rubrics describe explicit criteria and performance levels aligned with the learning objective. An analytic rubric for a text-evidence response can evaluate understanding of the central idea, appropriate evidence, reasoning that connects evidence to the claim and written organization. Apply scoring consistently; avoid judging a separate skill unless it is part of the objective.',
+      'Worked example: a teacher wants a learner to identify a text’s central idea and support it with evidence. Screen broadly for reading risk, investigate any specific decoding or language gaps with diagnostic tasks, teach the targeted skill, use an exit response to adjust tomorrow’s lesson, and monitor comparable independent responses over time using the same aligned criteria.',
+      'Connection to Lesson 2: a fluency intervention may track WCPM alongside accuracy, phrasing and comprehension; an intervention on morphology may check independent analysis of a new word and meaningful written use. Choose measures that match the actual target rather than treating every literacy score as interchangeable.',
+    ],
+    terms: {
+      'universal screener':
+        'A brief measure administered broadly to identify possible risk and need for additional assessment or support.',
+      'diagnostic assessment':
+        'A targeted assessment used to identify specific skill strengths and needs for instructional planning.',
+      'formative assessment': 'Evidence gathered and used during learning to adjust instruction and support progress.',
+      'curriculum-based measure':
+        'A brief, standardized assessment of curriculum-related performance that can be used repeatedly to monitor progress.',
+      'progress monitoring':
+        'Ongoing collection and comparison of performance evidence against a baseline, goal and expected growth.',
+      'assessment alignment': 'Matching what is assessed to the intended learning objective and success criteria.',
+      rubric: 'A scoring guide with clear criteria and descriptions of performance levels.',
+    },
+    reflection: [
+      'Select a grade 4–6 comprehension objective. Describe an aligned formative task and specific criteria for interpreting the student response.',
+      'Explain the difference between a universal screening result, a diagnostic finding, and an ongoing CBM trend. How would each influence your next instructional decision?',
+      'Create a short rubric for a text-supported written explanation. Identify criteria that measure comprehension and criteria that measure written expression.',
+    ],
+    questions: [
+      {
+        id: 'd670-assess-intro-screening',
+        prompt:
+          'A school gives every fourth grader a brief fall reading measure to identify who may need further evaluation. What is the primary purpose of this assessment?',
+        options: [
+          'Diagnostic assessment to determine each learner’s exact reading disorder.',
+          'Universal screening for possible risk.',
+          'Formative assessment to revise the specific comprehension lesson taught that day.',
+          'Progress monitoring to calculate growth from repeated comparable scores.',
+        ],
+        answer: 'Universal screening for possible risk.',
+        why: 'Universal screeners are brief measures administered broadly to flag students who may require additional assessment or support. A single screening score is not a diagnosis or a growth trend.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-diagnostic',
+        prompt:
+          'A student scores below a screening benchmark. The interventionist now checks vowel patterns, syllable analysis, word meaning and listening comprehension. What is the purpose of these follow-up tasks?',
+        options: [
+          'Assign a final achievement grade for a completed literacy unit.',
+          'Screen all students again using the same broad risk measure.',
+          'Record progress toward an existing weekly intervention goal.',
+          'Identify specific skill needs through diagnostic assessment.',
+        ],
+        answer: 'Identify specific skill needs through diagnostic assessment.',
+        why: 'The follow-up compares specific components to locate the likely barrier. This evidence informs instruction rather than simply repeating a broad risk indicator.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-formative',
+        prompt:
+          'During a lesson on cause and effect, student exit responses identify causes but fail to explain their consequences. What makes the exit task formative?',
+        options: [
+          'The teacher uses the evidence to model causal reasoning again and adjust the next lesson.',
+          'It is administered after a lesson and is entered as a grade at the end of the term.',
+          'Every student answers the same prompt and receives a numeric score for the work.',
+          'The teacher uses the results to identify a possible disability without further assessment.',
+        ],
+        answer: 'The teacher uses the evidence to model causal reasoning again and adjust the next lesson.',
+        why: 'An assessment is formative when evidence is used during learning to improve instruction and student understanding. Here the observed reasoning gap informs tomorrow’s teaching.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-cbm',
+        prompt:
+          'An interventionist wants to determine whether a reader is improving over six weeks. Which plan provides the most interpretable progress-monitoring evidence?',
+        options: [
+          'Collect unrelated weekly reading assignments and compare their total points despite changing criteria.',
+          'Use one fall screening score and one student confidence rating at the end of intervention.',
+          'Use comparable brief probes with consistent administration and scoring, graph results against a goal.',
+          'Time the same memorized passage every week and infer general reading improvement from rate alone.',
+        ],
+        answer: 'Use comparable brief probes with consistent administration and scoring, graph results against a goal.',
+        why: 'Repeated comparable curriculum-based measures allow meaningful trend interpretation. Consistent administration and scoring reduce variation unrelated to growth; additional evidence can clarify the underlying cause.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-alignment',
+        prompt:
+          'The learning goal is to explain how a character’s actions affect the plot, using text evidence. Which assessment best matches the objective?',
+        options: [
+          'Read a list of the story’s multisyllabic words aloud and record correct pronunciations.',
+          'Match ten vocabulary words to definitions, then spell each word in isolation.',
+          'Write an explanation linking an action to an event and support it with details from the story.',
+          'Identify the story’s point of view and describe the setting without relating events to actions.',
+        ],
+        answer: 'Write an explanation linking an action to an event and support it with details from the story.',
+        why: 'The aligned task requires causal comprehension and textual evidence, which are the specified goal. The other tasks can measure useful literacy skills but do not directly assess the intended target.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-rubric',
+        prompt: 'Which criterion is most useful for scoring an evidence-based written comprehension response?',
+        options: [
+          'Relevant text details support a clear explanation of the central idea.',
+          'The response is long enough to fill the assigned page and includes attractive handwriting.',
+          'The student follows the directions and finishes before classmates without asking for help.',
+          'The score reflects the teacher’s overall impression without describing performance levels.',
+        ],
+        answer: 'Relevant text details support a clear explanation of the central idea.',
+        why: 'A specific aligned criterion identifies observable evidence of comprehension: an explanation supported with relevant details. Explicit performance descriptions help the teacher apply scoring consistently.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-trend',
+        prompt:
+          'A learner’s comparable weekly fluency scores are 61, 63, 62 and 63 WCPM. The planned goal line is steadily rising toward 75, and decoding errors remain frequent. What should the teacher do?',
+        options: [
+          'Assume the learner has mastered the skill because the most recent score is higher than the first.',
+          'Increase the target rate without considering accuracy or the pattern of comparable data.',
+          'Stop collecting data and wait for the next universal screening before changing instruction.',
+          'Review error patterns and intervention implementation, adjust targeted teaching, and continue monitoring.',
+        ],
+        answer:
+          'Review error patterns and intervention implementation, adjust targeted teaching, and continue monitoring.',
+        why: 'The near-flat trend and persistent decoding errors suggest the current plan merits review. Investigate skill needs and implementation, change instruction based on evidence and monitor the response.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-data-plan',
+        prompt:
+          'A teacher wants to plan instruction for a group with varied comprehension needs. Which assessment plan is best?',
+        options: [
+          'Assign a grade-level comprehension quiz at the end of the unit and use its total score as the sole literacy indicator.',
+          'Use screening to identify risk, investigate specific needs, and collect aligned formative and progress data.',
+          'Give the class the same diagnostic test each week even when the instructional goals and observed needs differ.',
+          'Use a universal screener as the only source of evidence and make all subsequent grouping decisions from that score.',
+        ],
+        answer:
+          'Use screening to identify risk, investigate specific needs, and collect aligned formative and progress data.',
+        why: 'Screening, diagnostics, formative assessment and progress monitoring answer different but complementary questions. Their coordinated use supports differentiated instruction and decisions about continued or intensified support.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+    ],
+  },
 ] as const
