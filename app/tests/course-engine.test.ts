@@ -105,6 +105,18 @@ describe('shared course engine', () => {
     expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
   })
 
+  it('maps vocabulary assessment to Section 2 Lesson 3', () => {
+    const lesson = d670Content.sections[1].lessons[2]
+    const topic = lesson.sublessons!.find(t => t.id === 'd670-2-3-3')!
+    expect(topic.title).toBe('Assessing Vocabulary')
+    const questions = d670Questions.filter(q => q.topicId === topic.id)
+    expect(questions).toHaveLength(14)
+    expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
+    expect(
+      questions.filter(q => q.answer.length >= Math.max(...q.options.map(o => o.length))).length,
+    ).toBeLessThanOrEqual(4)
+  })
+
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
     const state = fresh()
     state.progress.d670StudyV1 = {

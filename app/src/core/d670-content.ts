@@ -4367,4 +4367,240 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-3-3',
+    title: 'Assessing Vocabulary',
+    notes: [
+      'Vocabulary assessment measures more than definition recall. Word knowledge develops over time and includes understanding, meaningful use, relationships, morphology and transfer to reading, speaking and writing. It contributes to language comprehension and precise written expression.',
+      'Receptive vocabulary is the set of words a learner understands in listening or reading. Evidence can include selecting or explaining the appropriate meaning of a target word in context. Expressive vocabulary is the set of words a learner can use accurately in speech or writing. Evidence requires the learner to generate meaningful language using the target word.',
+      'Example: a student correctly selects the meaning of reluctant in a story but says “I reluctanted the door.” Receptive understanding is evident, while accurate expressive use still needs assessment and instruction. Model “I was reluctant to open the door,” guide a new oral sentence and check an independent written sentence in a fresh context.',
+      'Assess vocabulary in authentic contexts: explain how a word contributes to a sentence or text, use context clues with word-part analysis, compare meanings in different passages, discuss the word and apply it in writing. Check that the meaning fits the particular context rather than rewarding an isolated memorized definition.',
+      'Depth of word knowledge includes multiple meanings and nuances, semantic categories and relationships, morphemes (prefixes, suffixes and roots), and independent accurate application in unfamiliar contexts. For example, charge can refer to a price, an electrical property or an instruction/responsibility; use distinct sentences to check whether the learner can explain and apply the appropriate meaning.',
+      'Oral language provides important vocabulary evidence. During structured conversation, a think-aloud or individual conference, listen for precise and accurate word choice, clear explanations and connections between words and ideas. Compare oral and written use when writing mechanics might conceal vocabulary knowledge; maintain the intended learning target.',
+      'Frayer Model: definition, characteristics, examples and non-examples. For abundant, a learner might define “more than enough,” describe plentiful quantity, identify a garden full of ripe tomatoes as an example and an empty shelf as a non-example. Ask why the examples fit, discuss the response, correct a misconception and check transfer. The teacher’s use of the evidence to adapt instruction makes the activity formative.',
+      'Formative vocabulary assessment takes place during learning and informs immediate instruction. Examples: an exit sentence, oral discussion, quick write, semantic map or Frayer Model; use responses to identify misunderstandings and target feedback. Summative vocabulary assessment evaluates learning after instruction through a unit task, contextual quiz, written analysis or authentic performance task aligned to the goal.',
+      'Example of consistent vocabulary scoring: assess meaning accuracy, contextual fit and independent use, each on a 0–2 scale. 2 = clearly demonstrated; 1 = partially demonstrated or requiring a cue; 0 = absent or incorrect. A student scoring 2, 1 and 1 earns 4/6. Preserve the three criteria scores to identify the next need rather than treating the total as a diagnosis. Apply the same descriptors across comparable samples.',
+      'The Writing Rope connection is meaningful word choice and written expression: students choose accurate, precise language for a purpose, audience and subject. Do not confuse a vocabulary criterion with handwriting or spelling alone when the learning target is vocabulary knowledge.',
+      'Traditional matching and multiple-choice questions can measure aspects of receptive knowledge efficiently; they should not be the sole evidence. Combine contextual recognition with independent oral and written performance, semantic analysis, morphology and transfer across texts. Monitor growth across comparable tasks and use patterns to adjust teaching.',
+    ],
+    terms: {
+      'receptive vocabulary': 'Words a learner understands while listening or reading.',
+      'expressive vocabulary': 'Words a learner can independently use accurately in speaking or writing.',
+      'depth of word knowledge':
+        'Understanding meanings, nuances, word relationships, meaningful structure and appropriate use across contexts.',
+      'Frayer Model':
+        'Four-part semantic organizer exploring a word’s definition, characteristics, examples and non-examples.',
+      'semantic mapping':
+        'Visually organizing a word’s relationships to concepts, examples, categories or other words.',
+      'contextual vocabulary assessment':
+        'Evaluating word understanding and use within meaningful reading, speaking or writing situations.',
+      'vocabulary transfer':
+        'Accurate, independent use or interpretation of a learned word or word part in a new context.',
+    },
+    reflection: [
+      'A student recognizes the meaning of a target academic word but uses it incorrectly in writing. Plan a receptive check, oral and written expressive tasks, specific feedback, and an independent transfer check.',
+      'Choose a target word and complete its Frayer Model. Explain how students’ examples and non-examples would reveal a particular misconception and inform next-day instruction.',
+      'Design a vocabulary rubric aligned to meaning, contextual fit and independent use. Describe how you would compare samples over time without confusing vocabulary knowledge with unrelated writing mechanics.',
+    ],
+    questions: [
+      {
+        id: 'd670-assessvocab-receptive',
+        prompt:
+          'A learner reads “The trail was hazardous” and chooses “dangerous” from four explanations. Which ability has this task most directly assessed?',
+        options: [
+          'Expressive vocabulary through independent generation of a meaningful sentence.',
+          'Receptive vocabulary in a reading context.',
+          'Depth of word knowledge across unrelated text genres.',
+          'Written word choice and sentence organization.',
+        ],
+        answer: 'Receptive vocabulary in a reading context.',
+        why: 'Selecting an appropriate meaning demonstrates receptive understanding. It does not yet show that the learner can generate accurate speech or writing using hazardous or transfer the word to other contexts.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-expressive',
+        prompt:
+          'A student understands negotiate when listening to a discussion but avoids using it during independent writing. Which assessment best examines the remaining need?',
+        options: [
+          'Generate a sentence using negotiate and explain why the word fits the situation.',
+          'Ask the student to match negotiate with three related meanings in a vocabulary list.',
+          'Give a passage containing negotiate and have the student highlight each occurrence.',
+          'Ask the student to select the teacher’s definition of negotiate from several choices.',
+        ],
+        answer: 'Generate a sentence using negotiate and explain why the word fits the situation.',
+        why: 'Generating a meaningful sentence using the target word directly checks expressive use, and explaining contextual fit reveals how the learner understands its nuance.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-multiple-meanings',
+        prompt:
+          'Students define volume as the loudness of a sound. Which follow-up most directly assesses depth of word knowledge?',
+        options: [
+          'Ask them to repeat the definition three times before completing a matching quiz.',
+          'Have students underline volume in a passage and count how often the word appears.',
+          'Have them spell volume from dictation and identify the number of syllables.',
+          'Compare volume in a sentence about sound and one about container capacity.',
+        ],
+        answer: 'Compare volume in a sentence about sound and one about container capacity.',
+        why: 'The word volume has multiple meanings. Comparing distinct contexts assesses flexible understanding rather than only recall of one definition.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-semantic-nuance',
+        prompt:
+          'A learner uses furious and annoyed interchangeably. Which task would best assess and develop more precise word choice?',
+        options: [
+          'Have the student list both words in alphabetical order and tell how many letters each contains.',
+          'Ask the student to memorize the same definition for both words on a vocabulary card.',
+          'Compare their intensity in situations and justify which best describes a character’s reaction.',
+          'Use a timed word-reading measure for the two adjectives without discussing context.',
+        ],
+        answer: 'Compare their intensity in situations and justify which best describes a character’s reaction.',
+        why: 'Closely related words may differ in degree, tone or connotation. Comparing situations and explaining a choice assesses depth and precision of vocabulary use.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-morpheme-depth',
+        prompt:
+          'After a lesson on the root tract (pull or draw), which task best checks flexible morphological vocabulary knowledge?',
+        options: [
+          'Analyze attraction and retract in new contexts; explain the shared root and different whole-word meanings.',
+          'Match the root tract to the definition printed on the same flashcard used during guided practice.',
+          'Copy the spelling of attracting and retraction and underline any familiar letters without discussing meaning.',
+          'Read the teacher-modeled list of tract words aloud as quickly as possible.',
+        ],
+        answer:
+          'Analyze attraction and retract in new contexts; explain the shared root and different whole-word meanings.',
+        why: 'Analyzing related words in new contexts checks meaningful word structure and transfer. The reader considers the root’s contribution but verifies meaning using each context.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-context-clue',
+        prompt:
+          'A passage states, “Unlike the crowded hallway, the library was tranquil.” Which response gives the strongest evidence that a reader understands tranquil in context?',
+        options: [
+          'The learner identifies tranquil as an adjective and spells it correctly from memory.',
+          'The learner explains it means calm and identifies the contrast with the crowded hallway as a clue.',
+          'The learner reads tranquil fluently and counts the syllables in its pronunciation.',
+          'The learner copies tranquil from the passage and writes a dictionary entry without linking it to the sentence.',
+        ],
+        answer: 'The learner explains it means calm and identifies the contrast with the crowded hallway as a clue.',
+        why: 'The answer connects a student-friendly meaning to the contrast signal unlike. It demonstrates contextual receptive meaning and the reasoning used rather than mere decoding or copying.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-frayer',
+        prompt:
+          'A Frayer Model for abundant lists “not enough” as a characteristic and an empty shelf as an example. Which formative response is most informed by this evidence?',
+        options: [
+          'Score the sheet for neatness and move on because the learner completed all four boxes.',
+          'Record the vocabulary score as final and assign a broad comprehension test at the end of the unit.',
+          'Have the learner copy the correct definition three times without revisiting the examples and non-examples.',
+          'Contrast plentiful with scarce, revise the example/non-example, and check use in a new sentence.',
+        ],
+        answer: 'Contrast plentiful with scarce, revise the example/non-example, and check use in a new sentence.',
+        why: 'The entries reveal a reversed meaning. Contrast examples, offer corrective feedback and check independent transfer rather than merely counting completed boxes.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-oral-evidence',
+        prompt:
+          'During a discussion, a learner uses justify accurately in a spoken explanation but makes spelling errors in a written response. Which next assessment decision best isolates vocabulary use?',
+        options: [
+          'Count every spelling error as a word-meaning mistake when assigning the vocabulary score.',
+          'Discontinue oral assessment because the final written response is the only valid measure of vocabulary.',
+          'Assess accurate oral and written meaning separately from spelling when spelling is not the target.',
+          'Use a timed decoding probe as the sole evidence of expressive word knowledge.',
+        ],
+        answer: 'Assess accurate oral and written meaning separately from spelling when spelling is not the target.',
+        why: 'Oral language can reveal expressive vocabulary when transcription demands interfere with writing. Score vocabulary according to the intended meaning/use criterion and assess spelling separately when it is a learning goal.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-formative',
+        prompt:
+          'A teacher reads vocabulary quick writes and notices several students use conserve to mean consume. Which action best uses the quick writes formatively?',
+        options: [
+          'Contrast conserve and consume, guide examples, and check a fresh independent response.',
+          'Save the quick writes for a final unit grade and keep the remaining vocabulary instruction unchanged.',
+          'Reassess speed of reading each word without attending to the observed word-meaning misconception.',
+          'Assign a broader definition-matching quiz before providing any contextual feedback.',
+        ],
+        answer: 'Contrast conserve and consume, guide examples, and check a fresh independent response.',
+        why: 'Formative evidence is used to adapt instruction. The observed contrast error identifies the next teaching step; a fresh independent response checks whether learning transfers.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-summative',
+        prompt:
+          'After completing a vocabulary unit, a teacher has students read a new article, explain target words in context and write an evidence-based paragraph using them. How should this task be understood?',
+        options: [
+          'A diagnostic phonics inventory to locate particular sound–spelling deficits.',
+          'A summative vocabulary performance task if scored against the completed unit’s learning goals.',
+          'A universal screening measure administered broadly to flag possible word-reading risk.',
+          'A formative assessment solely because students write a paragraph during class.',
+        ],
+        answer: 'A summative vocabulary performance task if scored against the completed unit’s learning goals.',
+        why: 'Its purpose is to evaluate achievement after instruction. The authentic task combines contextual understanding and expressive use, and a rubric can evaluate the stated vocabulary outcomes.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-rubric',
+        prompt:
+          'A vocabulary rubric scores meaning accuracy, contextual fit and independent use from 0 to 2 each. A learner earns 2, 1 and 1. Which interpretation is correct?',
+        options: [
+          'The total is 2/6, so vocabulary meaning is completely absent and needs to be retaught first.',
+          'The total is 5/6, so only spelling should be assessed before moving to new words.',
+          'The total is 6/6 because the learner demonstrated the word’s general meaning.',
+          'The total is 4/6; meaning is stronger than contextual fit and independent use.',
+        ],
+        answer: 'The total is 4/6; meaning is stronger than contextual fit and independent use.',
+        why: '2 + 1 + 1 = 4 out of 6 possible points. Criterion-level evidence identifies the remaining priorities; a correct definition alone does not establish expressive transfer.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-matching-limits',
+        prompt:
+          'A student scores perfectly on a definition-matching quiz but repeatedly misuses the same words during science writing. What is the most defensible interpretation?',
+        options: [
+          'The student has mastered the words and should receive a higher writing score based on the matching result.',
+          'Matching measures expressive vocabulary, so the written errors must be caused by poor motivation.',
+          'Recognition is a strength, but the assessment has not established accurate independent word use.',
+          'The most useful next step is to repeat the same matching quiz until the student’s science writing changes.',
+        ],
+        answer: 'Recognition is a strength, but the assessment has not established accurate independent word use.',
+        why: 'A matching task efficiently checks an aspect of receptive knowledge but cannot establish accurate expressive use. Add meaningful oral and written performance tasks and targeted feedback.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-progress',
+        prompt:
+          'Which evidence best shows vocabulary development over several weeks rather than familiarity with a memorized word list?',
+        options: [
+          'Compare independent oral and written use of learned words across new texts using consistent criteria.',
+          'Compare scores on identical definition-matching items after the student memorizes the answer order.',
+          'Record the number of vocabulary cards copied each week without scoring word meaning or application.',
+          'Collect the longest written response each week and compare only total word count.',
+        ],
+        answer: 'Compare independent oral and written use of learned words across new texts using consistent criteria.',
+        why: 'Development is reflected by accurate, flexible and independent application in comparable new contexts. Consistent criteria make growth interpretable beyond memorization or response length.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+      {
+        id: 'd670-assessvocab-writing-rope',
+        prompt:
+          'A student writes “the machine did something” in a science explanation despite recognizing the term compress in reading. Which assessment and follow-up best targets word choice in writing?',
+        options: [
+          'Provide a spelling list and score handwriting carefully before considering scientific meaning.',
+          'Elicit a precise sentence with compress, discuss whether it expresses the idea, then check a fresh explanation.',
+          'Have the learner match compress to its dictionary definition and consider accurate matching sufficient evidence of writing craft.',
+          'Count the number of multisyllabic words in the paragraph without judging their meanings.',
+        ],
+        answer:
+          'Elicit a precise sentence with compress, discuss whether it expresses the idea, then check a fresh explanation.',
+        why: 'Precise academic word use supports meaningful writing craft and expression. The generated sentence and new written explanation assess whether the learner can independently apply the appropriate word to communicate an idea.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.3 vocabulary assessment concepts',
+      },
+    ],
+  },
 ] as const

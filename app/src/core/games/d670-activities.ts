@@ -405,6 +405,27 @@ export const d670Pattern: Activity[] = [
     [1, 3, 0, 2],
     'Collect process evidence, interpret it, respond with instruction and assess independent transfer.',
   ),
+  make(
+    'assessvocab-frayer',
+    'd670-2-3-3',
+    'For abundant, order the entries as definition, characteristic, example, and non-example.',
+    ['An empty shelf', 'More than enough', 'A garden full of ripe tomatoes', 'Plentiful quantity'],
+    [1, 3, 2, 0],
+    'A Frayer Model explores definition, characteristics, examples and non-examples. Explaining why each fits helps reveal depth of word knowledge.',
+  ),
+  make(
+    'assessvocab-transfer',
+    'd670-2-3-3',
+    'Order a vocabulary-assessment sequence from understanding to independent expressive transfer.',
+    [
+      'Independently write a precise sentence in a new context',
+      'Guide oral use of the target word and give feedback',
+      'Check understanding of the word in a reading passage',
+      'Review accuracy and contextual fit to plan new instruction',
+    ],
+    [2, 1, 0, 3],
+    'Check receptive understanding, guide expressive language, assess new independent use, then interpret the evidence for the next lesson.',
+  ),
 ]
 
 // Pillars Chamber: the Three Lens Framework for selecting books.
@@ -1065,6 +1086,56 @@ export const d670Council: Decision[] = [
       'A lower goal is not justified without investigation.',
       'Collects targeted evidence of variable demands and underlying skills.',
       'Rate does not measure the observed comprehension difficulty.',
+    ],
+  ),
+  c(
+    'assessvocab-expressive',
+    'd670-2-3-3',
+    'Which next assessment and teaching move fits the evidence?',
+    [
+      'Correctly selects the meaning of reluctant in the passage',
+      'Uses the word inaccurately when asked to create a sentence',
+      'Can explain the character’s hesitation orally using other words',
+    ],
+    [
+      'Retest matching definitions with the same choices.',
+      'Model accurate contextual use, guide an oral example, then assess a fresh independent written sentence.',
+      'Grade handwriting and spelling as the primary vocabulary criterion.',
+      'Move to a new vocabulary list because the learner recognized the definition.',
+    ],
+    1,
+    'Receptive knowledge is evident, but expressive use needs explicit support and an independent transfer check. The generated sentence reveals whether the meaning fits.',
+    'Recognizes the meaning but misuses the target word.',
+    [
+      'Repeats receptive evidence already available.',
+      'Targets the expressive gap and measures transfer.',
+      'Does not assess the observed meaning/use issue.',
+      'Recognizing a definition is not independent expressive mastery.',
+    ],
+  ),
+  c(
+    'assessvocab-frayer-evidence',
+    'd670-2-3-3',
+    'How should the interventionist respond to these Frayer Model entries for plentiful?',
+    [
+      'Definition: enough and more',
+      'Example: a shelf with one product remaining',
+      'Non-example: a basket full of fruit',
+    ],
+    [
+      'Ask students to memorize the definition because the definition box was correct.',
+      'Score the sheet for completeness and conclude mastery of the target word.',
+      'Contrast plentiful and scarce, have the learner explain corrected examples, and check a new contextual use.',
+      'Use only an oral reading rate probe before addressing the misconception.',
+    ],
+    2,
+    'Correct definition recall is not sufficient: the examples and non-examples reveal a misconception about quantity. Use contrast and meaningful application, then assess independent transfer.',
+    'The definition and examples contradict each other.',
+    [
+      'Does not resolve the contradiction.',
+      'Completeness is not accuracy or depth.',
+      'Uses formative evidence to reteach meaning and verify transfer.',
+      'Reading rate does not reveal the identified vocabulary misconception.',
     ],
   ),
 ]
