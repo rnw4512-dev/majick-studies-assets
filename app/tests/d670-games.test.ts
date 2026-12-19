@@ -24,7 +24,7 @@ describe('D670 game pack', () => {
     expect(p.diagnosis.every(d => d.options.includes(d.answer))).toBe(true)
   })
   it('routes each new intervention topic to the Oracle and adds practical game activities', () => {
-    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14, 'd670-2-2-review': 8 }
+    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14, 'd670-2-2-review': 14 }
     for (const [id, count] of Object.entries(counts)) {
       const decisions = p.diagnosis.filter(d => d.topic === id)
       expect(decisions).toHaveLength(count)
@@ -33,9 +33,27 @@ describe('D670 game pack', () => {
     }
     expect(p.forge.filter(a => a.topic === 'd670-2-2-1')).toHaveLength(3)
     expect(p.forge.filter(a => a.topic === 'd670-2-2-3')).toHaveLength(2)
+    expect(p.forge.filter(a => a.topic === 'd670-2-2-review')).toHaveLength(2)
+    expect(p.pattern.filter(a => a.topic === 'd670-2-2-review')).toHaveLength(2)
     expect(p.council.filter(d => d.topic === 'd670-2-2-2')).toHaveLength(2)
     expect(p.council.filter(d => d.topic === 'd670-2-2-3')).toHaveLength(1)
     expect(p.council.filter(d => d.topic === 'd670-2-2-4')).toHaveLength(3)
+  })
+  it('routes assessment-planning questions and decisions to D670 activities', () => {
+    const id = 'd670-2-3-intro'
+    const decisions = p.diagnosis.filter(d => d.topic === id)
+    expect(decisions).toHaveLength(8)
+    expect(decisions.every(d => d.competency === '2068.3.2')).toBe(true)
+    expect(p.pattern.filter(a => a.topic === id)).toHaveLength(1)
+    expect(p.council.filter(d => d.topic === id)).toHaveLength(1)
+  })
+  it('adds screening and diagnostic choices to assessment games', () => {
+    const id = 'd670-2-3-1'
+    const decisions = p.diagnosis.filter(d => d.topic === id)
+    expect(decisions).toHaveLength(12)
+    expect(decisions.every(d => d.competency === '2068.3.2')).toBe(true)
+    expect(p.pattern.filter(a => a.topic === id)).toHaveLength(1)
+    expect(p.council.filter(d => d.topic === id)).toHaveLength(2)
   })
   it('gives every council case evidence, an answer among its options and a reason for every option', () => {
     for (const d of p.council) {

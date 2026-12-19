@@ -3547,6 +3547,9 @@ export const d670Topics = [
       'The repeated timed-reading cycle includes instructional-level text, attainable goals, specific feedback, WCPM calculation, graphing, reflection and ongoing practice. Track accuracy, rate and prosody; use comprehension checks and unfamiliar comparable passages to evaluate growth beyond memorization.',
       'Multicomponent planning connects word study, encoding, connected oral reading, vocabulary, comprehension and writing in a purposeful sequence. Use learner data to adjust which component receives extra attention, rather than giving every student identical intervention intensity.',
       'Use listening comprehension alongside direct reading evidence to identify the probable barrier. Word-recognition difficulty requires explicit decoding and word-analysis practice with connected meaning; language-comprehension difficulty requires direct instruction in relevant vocabulary, knowledge, syntax and reasoning. A learner struggling with both needs coordinated support.',
+      'For explicit affix instruction, teach the spelling, sound, position and meaningful function of a few affixes, then practice with related words in connected text. In rewrite and misread, re- and mis- come before the base; in helpful and darkness, -ful and -ness come after the base. Use meaningful, established examples rather than assuming every affix can combine with every base.',
+      'Compound words consist of two or more meaningful bases, such as rain + coat. Model identifying the familiar bases, reading the whole word and checking its meaning in context.',
+      'Constructed-response rehearsal: To improve comprehension, I would explicitly teach morphology in a targeted small group. I would model how dis- (not or opposite), agree (share a view) and -ment (noun-forming ending) contribute to disagreement. Students would analyze another related word, use it in a sentence and explain its meaning in the passage. I would check a fresh word and written explanation independently to decide whether to reteach or advance.',
       'Bridge into Lesson 3: collect baseline evidence, choose a targeted objective, model and practice the skill, gather independent transfer evidence, review progress and adjust instruction. Comprehension and written response should measure the intended learning goal, not unrelated barriers.',
     ],
     terms: {
@@ -3676,6 +3679,451 @@ export const d670Topics = [
           'Fresh word-reading and spelling checks, oral reading accuracy/rate/phrasing, listening comprehension and a text-evidence response.',
         why: 'Multiple complementary measures identify whether word reading, fluency, language comprehension, or written expression is the limiting skill. Fresh independent evidence guides the next targeted teaching decisions.',
         source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-morph-benefits-transfer',
+        prompt:
+          'After a short intervention on meaningful word parts, which combination of fresh tasks best checks the direct benefits of morphology instruction?',
+        options: [
+          'Divide unfamiliar words into meaningful units, spell related forms and infer a word’s meaning within a sentence.',
+          'Write a longer sentence with subordinate clauses, increase handwriting speed and identify the author’s purpose.',
+          'Read a practiced passage faster, copy vocabulary definitions and recognize high-frequency words in isolation.',
+          'Identify the main character, organize paragraph ideas and name the grammatical subject of each sentence.',
+        ],
+        answer:
+          'Divide unfamiliar words into meaningful units, spell related forms and infer a word’s meaning within a sentence.',
+        why: 'Morphology develops knowledge of meaningful word structure, which can support decoding unfamiliar words, vocabulary, and spelling. It is not by itself a comprehensive strategy for complex sentence construction.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+      {
+        id: 'd670-intervention-review-compound-analysis',
+        prompt:
+          'A fourth grader can read rain and coat, but struggles with raincoat in a science text. Which teacher response best applies morphological analysis?',
+        options: [
+          '“Count the letters and divide the word into groups of three, then practice reading each group.”',
+          '“Cover coat. Read rain, then coat. Combine the two known base words: a coat that protects from rain.”',
+          '“Raincoat is a new sight word. Copy its definition and memorize its exact letters before continuing to read.”',
+          '“Read the rest of the sentence and use the picture to guess raincoat before looking at its parts.”',
+        ],
+        answer: '“Cover coat. Read rain, then coat. Combine the two known base words: a coat that protects from rain.”',
+        why: 'A compound joins two meaningful bases. Recognizing both familiar bases, pronouncing the whole word and connecting their meanings supports accurate reading and comprehension.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+      {
+        id: 'd670-intervention-review-affix-classify',
+        prompt:
+          'Students are studying rewrite, misread, helpful and darkness. Which word-part classification and teaching explanation are accurate?',
+        options: [
+          'Re- and -ful are prefixes; mis- and -ness are suffixes. They all change a word’s grammatical number.',
+          'Re- and mis- are roots; -ful and -ness are endings with no contribution to meaning.',
+          'Re- and mis- are prefixes; -ful and -ness are suffixes. Teach their forms, sounds, and meanings with examples.',
+          'Re- and -ness are prefixes; mis- and -ful are suffixes. A word part’s length determines its position.',
+        ],
+        answer:
+          'Re- and mis- are prefixes; -ful and -ness are suffixes. Teach their forms, sounds, and meanings with examples.',
+        why: 'Prefixes attach before a base or root; suffixes attach after it. Explicit instruction connects the affix’s written form, pronunciation, meaning and function in meaningful words.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+      {
+        id: 'd670-intervention-review-repeated-script',
+        prompt:
+          'During a timed reread, a student reads most words correctly but rushes through a question mark. Which feedback is most instructionally useful?',
+        options: [
+          '“You increased your rate, so move straight to a more difficult passage and try to read it even faster.”',
+          '“Your score improved. Reread the passage again before we discuss any reading errors or expressive changes.”',
+          '“You pronounced the words accurately. Copy the sentence with the question mark into your vocabulary journal.”',
+          '“You read the words accurately. Listen to how my voice conveys the question, then try that sentence again.”',
+        ],
+        answer:
+          '“You read the words accurately. Listen to how my voice conveys the question, then try that sentence again.”',
+        why: 'Constructive feedback should be specific to accuracy, pacing and expression. The observed need is prosody, so modeling the question’s meaning and rereading target it.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+      {
+        id: 'd670-intervention-review-intervention-meaning-script',
+        prompt:
+          'In a small-group lesson, students encounter disagreement in a text about a committee vote. Which model most directly uses morphology to support comprehension?',
+        options: [
+          '“Dis- suggests not or opposite, agree means share a view, and -ment forms a noun. What was their disagreement about?”',
+          '“Disagreement has several syllables. Read them one at a time and repeat the word until it becomes more automatic.”',
+          '“A disagreement is a conflict. Write the definition and answer a question about the word without returning to the text.”',
+          '“The characters are arguing. Use the illustration to guess the word and summarize the event before we analyze it.”',
+        ],
+        answer:
+          '“Dis- suggests not or opposite, agree means share a view, and -ment forms a noun. What was their disagreement about?”',
+        why: 'The model explicitly connects the meaningful prefix, base and suffix to the word’s whole meaning, then asks a text-dependent question. A guided example and a new independent use would extend transfer.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+      {
+        id: 'd670-intervention-review-integrated-check',
+        prompt:
+          'An interventionist needs to evaluate whether a 20-minute lesson truly connected word-level skill, fluency and comprehension. Which student experience best demonstrates integration?',
+        options: [
+          'Students decode and spell words from a list, read an unrelated passage for rate, then copy a separate writing prompt.',
+          'Students read and spell target words, reread a short text containing them, and discuss and write about its meaning.',
+          'Students discuss a challenging read-aloud, write a summary and take a spelling quiz on untaught words at the end.',
+          'Students practice oral reading of one familiar passage, graph their rate and complete a separate grammar-correction sheet.',
+        ],
+        answer:
+          'Students read and spell target words, reread a short text containing them, and discuss and write about its meaning.',
+        why: 'Integrated instruction links the target words and spelling patterns to meaningful connected reading, feedback and oral/written understanding. Simply placing unrelated activities in one lesson does not create a coordinated intervention.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-3-intro',
+    title: 'Introduction to Planning Assessments for Instructional Insights and Progress Monitoring',
+    notes: [
+      'Learning objective: plan literacy assessments that gather useful evidence for instructional decision-making in grades 4–6. Start with a rigorous, clearly observable learning goal; select a measure aligned to the goal; collect evidence; interpret it; and adjust instruction.',
+      'Universal screening is a brief assessment given broadly to identify students who may be at risk and need a closer look. A screening result signals possible risk; it does not by itself diagnose a specific disability or identify every instructional need.',
+      'Diagnostic assessment investigates particular skill strengths and gaps so instruction can target the underlying need. For example, a follow-up word-reading and spelling analysis can distinguish difficulty with vowel patterns from a language-comprehension barrier.',
+      'Formative assessment gathers evidence during instruction so teachers and learners can make timely adjustments. Examples include an oral explanation, a response to a text-dependent question, a word-analysis task or an exit ticket. The purpose and use of the evidence make it formative, not merely the assessment format.',
+      'Curriculum-based measures (CBMs) are brief, standardized measures of important curriculum skills. Repeated comparable measures can track a learner’s growth toward a goal. Use consistent directions and scoring rules, suitable alternate forms, a baseline and a goal; graph results and review patterns to decide whether current instruction needs adjustment.',
+      'Progress monitoring is the ongoing collection and interpretation of comparable evidence, not merely a single screening or a series of unrelated grades. Look at trends, accuracy and instructional context; use the evidence alongside other relevant measures.',
+      'Rubrics describe explicit criteria and performance levels aligned with the learning objective. An analytic rubric for a text-evidence response can evaluate understanding of the central idea, appropriate evidence, reasoning that connects evidence to the claim and written organization. Apply scoring consistently; avoid judging a separate skill unless it is part of the objective.',
+      'Worked example: a teacher wants a learner to identify a text’s central idea and support it with evidence. Screen broadly for reading risk, investigate any specific decoding or language gaps with diagnostic tasks, teach the targeted skill, use an exit response to adjust tomorrow’s lesson, and monitor comparable independent responses over time using the same aligned criteria.',
+      'Connection to Lesson 2: a fluency intervention may track WCPM alongside accuracy, phrasing and comprehension; an intervention on morphology may check independent analysis of a new word and meaningful written use. Choose measures that match the actual target rather than treating every literacy score as interchangeable.',
+    ],
+    terms: {
+      'universal screener':
+        'A brief measure administered broadly to identify possible risk and need for additional assessment or support.',
+      'diagnostic assessment':
+        'A targeted assessment used to identify specific skill strengths and needs for instructional planning.',
+      'formative assessment': 'Evidence gathered and used during learning to adjust instruction and support progress.',
+      'curriculum-based measure':
+        'A brief, standardized assessment of curriculum-related performance that can be used repeatedly to monitor progress.',
+      'progress monitoring':
+        'Ongoing collection and comparison of performance evidence against a baseline, goal and expected growth.',
+      'assessment alignment': 'Matching what is assessed to the intended learning objective and success criteria.',
+      rubric: 'A scoring guide with clear criteria and descriptions of performance levels.',
+    },
+    reflection: [
+      'Select a grade 4–6 comprehension objective. Describe an aligned formative task and specific criteria for interpreting the student response.',
+      'Explain the difference between a universal screening result, a diagnostic finding, and an ongoing CBM trend. How would each influence your next instructional decision?',
+      'Create a short rubric for a text-supported written explanation. Identify criteria that measure comprehension and criteria that measure written expression.',
+    ],
+    questions: [
+      {
+        id: 'd670-assess-intro-screening',
+        prompt:
+          'A school gives every fourth grader a brief fall reading measure to identify who may need further evaluation. What is the primary purpose of this assessment?',
+        options: [
+          'Diagnostic assessment to determine each learner’s exact reading disorder.',
+          'Universal screening for possible risk.',
+          'Formative assessment to revise the specific comprehension lesson taught that day.',
+          'Progress monitoring to calculate growth from repeated comparable scores.',
+        ],
+        answer: 'Universal screening for possible risk.',
+        why: 'Universal screeners are brief measures administered broadly to flag students who may require additional assessment or support. A single screening score is not a diagnosis or a growth trend.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-diagnostic',
+        prompt:
+          'A student scores below a screening benchmark. The interventionist now checks vowel patterns, syllable analysis, word meaning and listening comprehension. What is the purpose of these follow-up tasks?',
+        options: [
+          'Assign a final achievement grade for a completed literacy unit.',
+          'Screen all students again using the same broad risk measure.',
+          'Record progress toward an existing weekly intervention goal.',
+          'Identify specific skill needs through diagnostic assessment.',
+        ],
+        answer: 'Identify specific skill needs through diagnostic assessment.',
+        why: 'The follow-up compares specific components to locate the likely barrier. This evidence informs instruction rather than simply repeating a broad risk indicator.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-formative',
+        prompt:
+          'During a lesson on cause and effect, student exit responses identify causes but fail to explain their consequences. What makes the exit task formative?',
+        options: [
+          'The teacher uses the evidence to model causal reasoning again and adjust the next lesson.',
+          'It is administered after a lesson and is entered as a grade at the end of the term.',
+          'Every student answers the same prompt and receives a numeric score for the work.',
+          'The teacher uses the results to identify a possible disability without further assessment.',
+        ],
+        answer: 'The teacher uses the evidence to model causal reasoning again and adjust the next lesson.',
+        why: 'An assessment is formative when evidence is used during learning to improve instruction and student understanding. Here the observed reasoning gap informs tomorrow’s teaching.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-cbm',
+        prompt:
+          'An interventionist wants to determine whether a reader is improving over six weeks. Which plan provides the most interpretable progress-monitoring evidence?',
+        options: [
+          'Collect unrelated weekly reading assignments and compare their total points despite changing criteria.',
+          'Use one fall screening score and one student confidence rating at the end of intervention.',
+          'Use comparable brief probes with consistent administration and scoring, graph results against a goal.',
+          'Time the same memorized passage every week and infer general reading improvement from rate alone.',
+        ],
+        answer: 'Use comparable brief probes with consistent administration and scoring, graph results against a goal.',
+        why: 'Repeated comparable curriculum-based measures allow meaningful trend interpretation. Consistent administration and scoring reduce variation unrelated to growth; additional evidence can clarify the underlying cause.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-alignment',
+        prompt:
+          'The learning goal is to explain how a character’s actions affect the plot, using text evidence. Which assessment best matches the objective?',
+        options: [
+          'Read a list of the story’s multisyllabic words aloud and record correct pronunciations.',
+          'Match ten vocabulary words to definitions, then spell each word in isolation.',
+          'Write an explanation linking an action to an event and support it with details from the story.',
+          'Identify the story’s point of view and describe the setting without relating events to actions.',
+        ],
+        answer: 'Write an explanation linking an action to an event and support it with details from the story.',
+        why: 'The aligned task requires causal comprehension and textual evidence, which are the specified goal. The other tasks can measure useful literacy skills but do not directly assess the intended target.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-rubric',
+        prompt: 'Which criterion is most useful for scoring an evidence-based written comprehension response?',
+        options: [
+          'Relevant text details support a clear explanation of the central idea.',
+          'The response is long enough to fill the assigned page and includes attractive handwriting.',
+          'The student follows the directions and finishes before classmates without asking for help.',
+          'The score reflects the teacher’s overall impression without describing performance levels.',
+        ],
+        answer: 'Relevant text details support a clear explanation of the central idea.',
+        why: 'A specific aligned criterion identifies observable evidence of comprehension: an explanation supported with relevant details. Explicit performance descriptions help the teacher apply scoring consistently.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-trend',
+        prompt:
+          'A learner’s comparable weekly fluency scores are 61, 63, 62 and 63 WCPM. The planned goal line is steadily rising toward 75, and decoding errors remain frequent. What should the teacher do?',
+        options: [
+          'Assume the learner has mastered the skill because the most recent score is higher than the first.',
+          'Increase the target rate without considering accuracy or the pattern of comparable data.',
+          'Stop collecting data and wait for the next universal screening before changing instruction.',
+          'Review error patterns and intervention implementation, adjust targeted teaching, and continue monitoring.',
+        ],
+        answer:
+          'Review error patterns and intervention implementation, adjust targeted teaching, and continue monitoring.',
+        why: 'The near-flat trend and persistent decoding errors suggest the current plan merits review. Investigate skill needs and implementation, change instruction based on evidence and monitor the response.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+      {
+        id: 'd670-assess-intro-data-plan',
+        prompt:
+          'A teacher wants to plan instruction for a group with varied comprehension needs. Which assessment plan is best?',
+        options: [
+          'Assign a grade-level comprehension quiz at the end of the unit and use its total score as the sole literacy indicator.',
+          'Use screening to identify risk, investigate specific needs, and collect aligned formative and progress data.',
+          'Give the class the same diagnostic test each week even when the instructional goals and observed needs differ.',
+          'Use a universal screener as the only source of evidence and make all subsequent grouping decisions from that score.',
+        ],
+        answer:
+          'Use screening to identify risk, investigate specific needs, and collect aligned formative and progress data.',
+        why: 'Screening, diagnostics, formative assessment and progress monitoring answer different but complementary questions. Their coordinated use supports differentiated instruction and decisions about continued or intensified support.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 introduction',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-3-1',
+    title: 'Universal Screeners vs. Diagnostic Assessments',
+    notes: [
+      'Universal screening: brief, broad assessment administered to all students at regular intervals, often beginning, middle and end of year (BOY, MOY, EOY). Its purpose is to identify possible risk and reveal patterns across classrooms, grades or schools. A screening flag indicates the need for closer examination, not a specific diagnosis.',
+      'Diagnostic assessment: a more focused, detailed assessment of particular skills, selected in response to evidence of need. Its purpose is to locate precise strengths and gaps and select targeted instruction. Teachers can use diagnostic tools for students identified through screening or other compelling classroom evidence.',
+      'Upper-elementary screening remains important because foundational word-reading, decoding and oral reading fluency difficulties can persist even as grade-level text becomes more complex. Select grade-appropriate measures; word reading fluency (WRF) and oral reading fluency (ORF) provide useful evidence about word recognition and connected-text reading when included in the chosen tool.',
+      'Course examples of screening tools: DIBELS 8th Edition, Acadience Reading, and FAST Literacy. Broad achievement/growth information from MAP Growth Reading may be useful as supplementary screening evidence but should be paired with foundational skill measures when a word-reading concern is suspected. Use the actual instrument’s grade-specific administration and scoring guidance; the products and their measure sets are not interchangeable.',
+      'Diagnostic tool selection: a CORE Phonics Survey or comparable pattern inventory helps investigate sound–spelling and decoding gaps; PAST (Phonological Awareness Screening Test) or other detailed phonemic-awareness assessment can investigate persistent spoken-sound manipulation difficulties; real-word and pseudoword inventories help examine independent decoding; morphology tasks examine meaningful prefixes, suffixes and roots; oral-reading error analysis can identify patterns in missed or substituted words and phrasing. Select language-comprehension tasks when vocabulary, sentence understanding or listening comprehension indicate a need.',
+      'Example assessment pathway: BOY broad screener flags a sixth grader. Follow-up real and unfamiliar word decoding, spelling and oral-reading observations reveal vowel-team errors. Provide explicit targeted sound–spelling instruction, practice decoding and encoding, apply it in connected reading, then monitor comparable probes and comprehension. The screener signals risk; the diagnostic data determine the teaching priority.',
+      'Example contrasting pattern: a learner’s oral word reading is accurate but broad reading comprehension is below expectation. Investigate vocabulary, background knowledge, syntax, and oral-language comprehension rather than presuming phonics is the primary issue. A detailed profile guides targeted support.',
+      'Use group screening trends to examine classroom and schoolwide instructional strengths and needs. Do not assign every flagged learner identical intervention: follow-up evidence determines who needs particular supports, their intensity, and the progress measures.',
+    ],
+    terms: {
+      'BOY / MOY / EOY': 'Beginning-, middle- and end-of-year commonly scheduled universal screening windows.',
+      'word reading fluency (WRF)': 'Efficiency and accuracy of reading individual words on a suitable measure.',
+      'oral reading fluency (ORF)':
+        'Accuracy and rate of reading connected text aloud; phrasing also informs broader fluency interpretation.',
+      'pseudoword decoding':
+        'Reading pronounceable invented words to examine application of sound–spelling knowledge without reliance solely on familiar word recognition.',
+      'CORE Phonics Survey':
+        'An example of a focused phonics and decoding inventory that can help identify patterns needing instruction.',
+      PAST: 'Phonological Awareness Screening Test; useful for investigating spoken-sound awareness when foundational weaknesses are suspected.',
+      'error analysis':
+        'Examining patterns in incorrect responses, substitutions and hesitations to select instructional targets.',
+    },
+    reflection: [
+      'A grade-five student receives a screening risk flag. Identify two diagnostic assessments you might select, explain what each would reveal, and connect different potential results to instruction.',
+      'Describe how you would use a broad MAP Growth reading result alongside a foundational word-reading or fluency screener without treating a broad score as a diagnosis.',
+      'Compare BOY, MOY and EOY screening with targeted progress monitoring. Explain when additional diagnostic assessment is warranted and how to act on the evidence.',
+    ],
+    questions: [
+      {
+        id: 'd670-screen-diagnostic-screening-time',
+        prompt:
+          'A school wants to catch reading risk early in grades 4–6 and observe changes across the year. Which plan fits universal screening?',
+        options: [
+          'Administer a detailed phonics inventory only to students referred by families or classroom teachers.',
+          'Administer brief grade-appropriate measures to all students at BOY, MOY and EOY.',
+          'Assess only the lowest-performing students every week using their intervention passages.',
+          'Select a different diagnostic battery for every classroom and compare its gradewide raw scores.',
+        ],
+        answer: 'Administer brief grade-appropriate measures to all students at BOY, MOY and EOY.',
+        why: 'Universal screening is typically brief, broad and scheduled periodically for all students. It flags possible risk and helps examine broad patterns, while diagnostics and monitoring have other roles.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-group-trend',
+        prompt:
+          'Midyear screening shows that a much larger share of one grade has weak word-reading scores than in other grades. What is a justified school-level response?',
+        options: [
+          'Review classroom instructional patterns and follow up with skill-specific assessment where evidence indicates need.',
+          'Assign the same intensive decoding intervention to every student in that grade regardless of individual evidence.',
+          'Use a single screening score to identify the exact phonics deficit of every learner in the grade.',
+          'Conclude that the students’ families are responsible for the pattern without investigating teaching or assessment data.',
+        ],
+        answer:
+          'Review classroom instructional patterns and follow up with skill-specific assessment where evidence indicates need.',
+        why: 'Screening allows educators to detect broad trends and examine instruction. Individual diagnostic evidence is needed before identifying specific gaps and assigning targeted support.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-map-followup',
+        prompt:
+          'A fifth grader’s MAP Growth Reading score raises concern; classroom work also shows hesitation on unfamiliar printed words. Which assessment decision is most defensible?',
+        options: [
+          'Use the broad achievement score as a diagnosis of a specific decoding disability and select an intervention from it.',
+          'Repeat only the broad achievement measure several times before examining the observed word-reading difficulty.',
+          'Pair broad achievement evidence with a foundational word-reading or ORF measure and select further diagnostic tasks as needed.',
+          'Rely on the grade-level comprehension score alone because foundational screening is unnecessary after grade three.',
+        ],
+        answer:
+          'Pair broad achievement evidence with a foundational word-reading or ORF measure and select further diagnostic tasks as needed.',
+        why: 'Broad achievement data provide useful supplementary information, but they do not precisely pinpoint foundational skill deficits. A targeted measure and follow-up diagnostic assessment can clarify the observed concern.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-core-phonics',
+        prompt:
+          'A learner frequently reads train as ran, bright as bit and hope as hop. Which follow-up tool is best suited to locating the relevant sound–spelling patterns?',
+        options: [
+          'A written plot-summary rubric used to assess reasoning and evidence across the full grade-level unit.',
+          'An oral retell of a teacher-read passage combined with a broad reading-interest questionnaire.',
+          'A universal benchmark repeated for every student in the grade with no additional targeted word-level items.',
+          'A CORE Phonics Survey or other focused decoding and spelling-pattern inventory.',
+        ],
+        answer: 'A CORE Phonics Survey or other focused decoding and spelling-pattern inventory.',
+        why: 'The pattern of substitutions suggests the need to examine phonics and decoding in detail. A focused pattern inventory provides specific evidence for targeted word-reading and encoding instruction.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-past',
+        prompt:
+          'A sixth grader has weak decoding and cannot orally segment or manipulate phonemes in simple spoken words without print. Which diagnostic tool most directly investigates the observed foundational difficulty?',
+        options: [
+          'A PAST or another focused spoken phonemic-awareness measure.',
+          'An analytic rubric scoring text evidence, written reasoning and organization.',
+          'A broad reading-achievement screener measuring general comprehension and vocabulary.',
+          'A morphology inventory requiring recognition of Greek and Latin roots in print.',
+        ],
+        answer: 'A PAST or another focused spoken phonemic-awareness measure.',
+        why: 'The concern involves manipulation of spoken sounds. A phonemic-awareness measure helps investigate that foundation without requiring printed word reading.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-pseudowords',
+        prompt:
+          'A student accurately recognizes many familiar words but has trouble with untaught spelling patterns. What assessment best investigates whether the student can apply decoding rather than rely only on memorized words?',
+        options: [
+          'Ask the learner to read the same list of familiar high-frequency words repeatedly for a timed score.',
+          'Include real and pronounceable invented words containing target patterns, then compare error types.',
+          'Have the learner explain a previously taught vocabulary list and write the definitions in a notebook.',
+          'Use only a teacher-read passage and ask oral comprehension questions about the main idea.',
+        ],
+        answer: 'Include real and pronounceable invented words containing target patterns, then compare error types.',
+        why: 'Unfamiliar real words and pseudowords help assess application of sound–spelling patterns. Error patterns give more specific evidence than recognition of rehearsed words alone.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-morphology',
+        prompt:
+          'A learner reads simple words accurately but cannot analyze the meaning of preheated, reheat or heatproof. Which assessment most directly explores that need?',
+        options: [
+          'A one-minute connected-text reading measure scored for rate only, without any word-meaning assessment.',
+          'A phonemic-awareness task that asks the student to add and delete only the initial consonant in spoken words.',
+          'A morphology inventory requiring analysis of bases/affixes and explanation of unfamiliar related words in context.',
+          'A broad achievement benchmark used to place students into reading groups by a single overall score.',
+        ],
+        answer:
+          'A morphology inventory requiring analysis of bases/affixes and explanation of unfamiliar related words in context.',
+        why: 'The observed difficulty concerns meaningful word structure. Assessing bases, affixes and word meanings in context can locate the morphological gap and inform explicit instruction.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-orf-diagnostic',
+        prompt:
+          'A screening ORF score flags a student as at risk. The teacher notices that the student repeatedly omits unstressed syllables in longer words. Which follow-up is most informative?',
+        options: [
+          'Record the same rate score again and give the learner additional speed drills without considering the omitted syllables.',
+          'Use a listening-comprehension measure only, because the student already completed an oral reading assessment.',
+          'Assign a vocabulary-definition quiz selected from a grade-level textbook without checking the word-reading errors.',
+          'Analyze oral-reading errors and assess multisyllabic decoding, then link the pattern to instruction.',
+        ],
+        answer: 'Analyze oral-reading errors and assess multisyllabic decoding, then link the pattern to instruction.',
+        why: 'An ORF flag provides broad risk evidence; analyzing actual oral-reading substitutions and omissions and testing relevant decoding skills helps determine the specific intervention target.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-same-score',
+        prompt:
+          'Two students have identical low screening scores. One has frequent decoding errors; the other reads words accurately but struggles to explain spoken and written text. Which action uses assessment evidence appropriately?',
+        options: [
+          'Use diagnostic evidence to select different word-reading and language-comprehension supports.',
+          'Assign both students the same phonics intervention because a shared screening score establishes an identical skill gap.',
+          'Group both students for additional timed reading and stop assessing language until their scores match the benchmark.',
+          'Give both students the same independent comprehension workbook before examining their distinct strengths.',
+        ],
+        answer: 'Use diagnostic evidence to select different word-reading and language-comprehension supports.',
+        why: 'Similar screening scores can arise from different underlying needs. Diagnostic assessment helps differentiate instruction: one learner needs word recognition support while the other needs language-comprehension investigation and teaching.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-choose-screen',
+        prompt:
+          'The grade-five team wants a brief broad check of possible foundational word-recognition and connected-reading risk. Which assessment approach matches that goal?',
+        options: [
+          'Conduct full individualized diagnostic pattern inventories of every learner before selecting which students to screen.',
+          'Use a grade-appropriate universal reading screener with applicable word-reading or oral-reading fluency measures.',
+          'Use only a written comprehension essay scored for sentence length and spelling, without foundational-reading evidence.',
+          'Give one previously taught morphology word list to students already enrolled in a specific intervention.',
+        ],
+        answer:
+          'Use a grade-appropriate universal reading screener with applicable word-reading or oral-reading fluency measures.',
+        why: 'Screening should be efficient and broad, using relevant grade-appropriate measures. DIBELS, Acadience and FAST are course examples; exact measures depend on the instrument and grade.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-next-instruction',
+        prompt:
+          'A follow-up decoding inventory shows a learner reads consonant blends accurately but struggles specifically with vowel teams. What next teaching plan follows the diagnostic evidence?',
+        options: [
+          'Review the entire alphabetic sequence from letter names, with the same intensity for every mastered skill.',
+          'Assign independent complex text so the learner can discover vowel-team patterns without explicit modeling.',
+          'Teach the problematic vowel-team patterns explicitly, practice decoding and spelling, then check transfer.',
+          'Increase the student’s oral reading target rate while leaving the specific sound–spelling difficulties untreated.',
+        ],
+        answer:
+          'Teach the problematic vowel-team patterns explicitly, practice decoding and spelling, then check transfer.',
+        why: 'The diagnostic result identifies a specific gap amid known strengths. Explicit systematic practice should target that gap, retain cumulative review and assess fresh application.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
+      },
+      {
+        id: 'd670-screen-diagnostic-screen-vs-diagnose',
+        prompt:
+          'A teacher describes a brief BOY benchmark as proving that a student has dyslexia. What correction is most appropriate?',
+        options: [
+          'A broad score is sufficient to identify dyslexia if it falls below the screening benchmark in two grades.',
+          'Screening can replace diagnostic assessment if the instrument has an oral reading fluency measure.',
+          'The screening score cannot inform instruction until the student has completed the entire school year.',
+          'A risk flag warrants follow-up assessment; it does not establish a disability diagnosis or exact deficit.',
+        ],
+        answer:
+          'A risk flag warrants follow-up assessment; it does not establish a disability diagnosis or exact deficit.',
+        why: 'Universal screeners identify possible reading risk. Skill-specific assessment, relevant professional evaluation processes and broader evidence are needed to understand the individual learner’s needs; a single score is not a diagnosis.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 universal screening and diagnostic assessment',
       },
     ],
   },

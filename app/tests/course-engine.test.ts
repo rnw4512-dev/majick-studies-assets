@@ -54,7 +54,7 @@ describe('shared course engine', () => {
     const intervention = d670Content.sections[1].lessons.find(
       l => l.title === 'Comprehensive Literacy Intervention Techniques',
     )!
-    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14, 'd670-2-2-review': 8 }
+    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14, 'd670-2-2-review': 14 }
     for (const [id, count] of Object.entries(counts)) {
       const topic = intervention.sublessons!.find(t => t.id === id)!
       expect(topic).toBeTruthy()
@@ -75,6 +75,25 @@ describe('shared course engine', () => {
       'd670-2-2-review',
     ])
     expect(new Set(d670Questions.map(q => q.id)).size).toBe(d670Questions.length)
+  })
+
+  it('maps assessment-planning introduction to Section 2 Lesson 3', () => {
+    const lesson = d670Content.sections[1].lessons[2]
+    expect(lesson.title).toBe('Planning Assessments for Instructional Insights and Progress Monitoring')
+    const topic = lesson.sublessons![0]
+    expect(topic.id).toBe('d670-2-3-intro')
+    const questions = d670Questions.filter(q => q.topicId === topic.id)
+    expect(questions).toHaveLength(8)
+    expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
+  })
+
+  it('places universal screeners and diagnostic assessments in Lesson 3 with targeted practice', () => {
+    const lesson = d670Content.sections[1].lessons[2]
+    const topic = lesson.sublessons!.find(t => t.id === 'd670-2-3-1')!
+    expect(topic.title).toBe('Universal Screeners vs. Diagnostic Assessments')
+    const questions = d670Questions.filter(q => q.topicId === topic.id)
+    expect(questions).toHaveLength(12)
+    expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
   })
 
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
