@@ -380,6 +380,31 @@ export const d670Pattern: Activity[] = [
     [1, 2, 3, 0],
     'Screen to flag risk, review evidence, diagnose specific skill needs, and use findings to plan and monitor instruction.',
   ),
+  make(
+    'assesscomp-levels',
+    'd670-2-3-2',
+    'Arrange these comprehension tasks from literal to inferential to analytical.',
+    [
+      'Compare two authors’ reasoning and evaluate their evidence',
+      'Identify a fact explicitly stated in the text',
+      'Draw a conclusion about an unstated motive using text clues',
+    ],
+    [1, 2, 0],
+    'Literal retrieves stated information; inferential combines clues and knowledge; analytical evaluates or synthesizes ideas.',
+  ),
+  make(
+    'assesscomp-formative-cycle',
+    'd670-2-3-2',
+    'Order a formative assessment cycle after selecting the reading objective.',
+    [
+      'Model or reteach the identified comprehension need',
+      'Observe the learner explaining how text details connect',
+      'Use a fresh independent response to check the effect of the adjustment',
+      'Record the evidence and identify the likely barrier',
+    ],
+    [1, 3, 0, 2],
+    'Collect process evidence, interpret it, respond with instruction and assess independent transfer.',
+  ),
 ]
 
 // Pillars Chamber: the Three Lens Framework for selecting books.
@@ -990,6 +1015,56 @@ export const d670Council: Decision[] = [
       'Phonemic awareness alone does not examine the identified barrier.',
       'Additional timing does not assess underlying language comprehension.',
       'A broad score does not establish a shared underlying deficit.',
+    ],
+  ),
+  c(
+    'assesscomp-product-process',
+    'd670-2-3-2',
+    'What evidence would most directly identify why the learner’s comprehension product is weak?',
+    [
+      'Reads the text accurately',
+      'Final summary accurately lists details but misses relationships',
+      'The teacher has not observed the learner’s meaning-making',
+    ],
+    [
+      'Score the same summary again for length and mechanics.',
+      'Observe a think-aloud about key vocabulary, clause relationships and how the details connect.',
+      'Provide another fact recall quiz without checking the learner’s reasoning.',
+      'Repeat a timed oral reading and assume rate measures understanding.',
+    ],
+    1,
+    'The summary describes a product, but the cause is uncertain. Think-aloud and sentence-relationship evidence reveal the processes used to construct meaning and guide teaching.',
+    'Weak connection of details despite accurate word reading.',
+    [
+      'Does not identify the meaning-making barrier.',
+      'Elicits the underlying process.',
+      'Adds product evidence without clarifying the cause.',
+      'Rate alone does not reveal understanding.',
+    ],
+  ),
+  c(
+    'assesscomp-text-task',
+    'd670-2-3-2',
+    'Which assessment adjustment best fits the evidence?',
+    [
+      'Accurate retell of a familiar narrative',
+      'Difficulty analyzing unfamiliar informational text with technical vocabulary',
+      'Decoding is accurate; questions vary in complexity',
+    ],
+    [
+      'Use only familiar narrative summaries to determine comprehension.',
+      'Lower every reading goal based on the informational passage.',
+      'Use comparable tasks across text types; probe unfamiliar content knowledge, vocabulary and reasoning.',
+      'Retest oral reading speed only.',
+    ],
+    2,
+    'The reader, text and task interact. Examine language and knowledge demands alongside the level of understanding required; use a range of appropriate texts and tasks.',
+    'Different text and task demands, despite accurate reading.',
+    [
+      'One familiar genre does not measure broad comprehension.',
+      'A lower goal is not justified without investigation.',
+      'Collects targeted evidence of variable demands and underlying skills.',
+      'Rate does not measure the observed comprehension difficulty.',
     ],
   ),
 ]

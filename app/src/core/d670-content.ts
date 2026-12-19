@@ -4127,4 +4127,244 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-3-2',
+    title: 'Assessing Reading Comprehension',
+    notes: [
+      'Nancy Hennessy’s The Reading Comprehension Blueprint (2021) informs this lesson: assessment of comprehension should capture both the outcome of reading and the cognitive/language processes used to construct that outcome. Comprehension depends on interacting word recognition, vocabulary, sentence understanding, prior knowledge, integration of ideas and reasoning. A single correct/incorrect score rarely explains why a learner struggles.',
+      'Products of comprehension are what readers demonstrate they understood: an accurate retell, summary, explanation of a main idea or theme, supported inference, synthesis, or written analysis. Strong product tasks elicit a coherent representation of text, including central ideas, relevant details and reasoning rather than only unrelated facts.',
+      'Processes of comprehension are actions readers use to construct meaning: decoding, accessing meaning in context, interpreting syntax, connecting ideas across sentences, making inferences, activating prior knowledge and monitoring understanding. A think-aloud, oral explanation of contextual clues, sentence unpacking or guided observation can reveal the underlying process and help identify the cause of misunderstanding.',
+      'The format alone does not determine whether an assessment examines product or process. For example, a graphic organizer completed as a final summary may reveal a product; observation of the learner explaining how connections are made while constructing the organizer can reveal process. A final written explanation can also contain evidence of reasoning. Determine the evidence you seek.',
+      'Three levels of understanding: literal (explicit information in the text), inferential (draw a logical conclusion from textual clues and relevant knowledge), analytical (evaluate, compare, synthesize or critically examine ideas, themes, reasoning or author perspective). Good assessment includes more than factual recall. Inferences should be anchored in text, not guesses alone.',
+      'Worked example of three levels using an original short text: “The school garden had only one rain barrel. During dry weeks, students carried water from the building. The class voted to add a second barrel.” Literal: How many rain barrels did the school have? One. Inferential: Why did students probably want another barrel? To store more water and reduce carrying water during dry weeks, supported by their actions. Analytical: Evaluate the proposed solution using the evidence; discuss how storage may reduce the problem while noting a second barrel still depends on rainfall.',
+      'Reader–text–task interaction: the reader brings language, knowledge and experience; the text has content, structure, vocabulary and complexity; the task defines the reading purpose and evidence expected. Performance can vary across text types and purposes; avoid interpreting one passage or one genre as a complete measure of ability.',
+      'Use narrative and informational texts and authentic reading purposes. Consider knowledge demands and accessibility when comparing performance; ask questions that measure the intended level of understanding. Assess decoding and language demands separately when evidence suggests a barrier.',
+      'Formative assessment takes place during learning or is used to adjust ongoing learning: questioning, discussion, observation, think-alouds, quick writes and journals. Record specific evidence and respond (model, reteach, scaffold, regroup or release support). Summative assessment evaluates learning after instruction against intended objectives, for example a comprehension test, essay or analysis/synthesis performance task.',
+      'Worked observation: during a partner reading task, a teacher hears one learner list facts but not connect them to the central idea. Note the actual response, ask how the details relate, model the distinction, then check understanding in a fresh short text. Evidence is formative because the teacher uses it for instruction.',
+      'In a purposeful assessment system, plan both product and process evidence, assess multiple levels of understanding across appropriate texts, use formative evidence to adapt instruction, and evaluate independent achievement with aligned summative tasks and scoring criteria.',
+    ],
+    terms: {
+      'products of comprehension':
+        'Outcomes that show the reader’s constructed understanding of a text, such as a summary or supported inference.',
+      'processes of comprehension':
+        'Cognitive and language-based actions used to construct meaning, including word meaning, syntax, integration and monitoring.',
+      'literal comprehension': 'Understanding information explicitly stated in a text.',
+      'inferential comprehension':
+        'Drawing logical conclusions about unstated information using textual evidence and relevant knowledge.',
+      'analytical comprehension':
+        'Evaluating, synthesizing, comparing and critically examining ideas or relationships within or across texts.',
+      'reader–text–task interaction':
+        'Comprehension depends on the reader’s knowledge and language, text characteristics and the reading purpose or task.',
+      'summative assessment': 'Evaluation of learning after instruction against the intended objectives.',
+    },
+    reflection: [
+      'Choose a grade 4–6 text. Write one literal, one inferential and one analytical question; state the evidence that would demonstrate each level of understanding.',
+      'Design a product task and a process task for the same narrative or informational text. Explain which information each gives you and how you would use it to adjust instruction.',
+      'Plan a short observation or think-aloud to investigate why a student’s written summary is accurate in individual facts but misses connections among ideas.',
+    ],
+    questions: [
+      {
+        id: 'd670-assesscomp-product',
+        prompt:
+          'After reading a text about a community water project, which assessment most directly reveals the learner’s final understanding of connected ideas?',
+        options: [
+          'Ask the learner to explain aloud how they are using unfamiliar word clues while reading.',
+          'Observe the learner breaking a complex sentence into clauses and connecting it with the previous sentence on the page.',
+          'Ask the learner to summarize the project’s central idea, explain its solution and justify an inference with evidence.',
+          'Listen to the learner’s oral reading and note pauses when decoding unfamiliar words.',
+        ],
+        answer:
+          'Ask the learner to summarize the project’s central idea, explain its solution and justify an inference with evidence.',
+        why: 'The summary, explanation and supported inference demonstrate the final comprehension product. The others primarily examine the word-level and sense-making actions that contribute to understanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-process',
+        prompt:
+          'A learner’s summary includes disconnected facts but no overall idea. Which follow-up best investigates the process behind the misunderstanding?',
+        options: [
+          'Ask the learner to think aloud while connecting two key sentences and explaining unfamiliar language.',
+          'Give an additional end-of-unit fact-recall test and compare its total score with the summary.',
+          'Collect a second, longer final summary without observing how the student actually makes meaning during reading.',
+          'Ask another student to grade the first summary for length and punctuation.',
+        ],
+        answer: 'Ask the learner to think aloud while connecting two key sentences and explaining unfamiliar language.',
+        why: 'A think-aloud about sentence relationships and word meaning reveals how the student constructs understanding and where the process breaks down. That evidence guides targeted instruction.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-literal',
+        prompt:
+          'Text: “The class planted beans on Tuesday and watered them every morning.” Which question assesses literal comprehension?',
+        options: [
+          'Why might the class water the plants before lessons begin?',
+          'What does the routine suggest about the class’s responsibility for the plants?',
+          'How would their planting plan change if the school received no sunlight?',
+          'On which day did the class plant the beans?',
+        ],
+        answer: 'On which day did the class plant the beans?',
+        why: 'Tuesday is explicitly stated. Literal questions require retrieving directly stated information, whereas the alternatives require inference, analysis or application.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-inferential',
+        prompt:
+          'Text: “Leo checked the empty bird feeder, walked to the shed and returned with a small bag.” Which question requires a supported inference?',
+        options: [
+          'Where did Leo walk after checking the feeder?',
+          'What is likely in the bag, and what detail suggests that?',
+          'What did Leo check before walking to the shed?',
+          'What size was the bag that Leo returned with, according to the passage?',
+        ],
+        answer: 'What is likely in the bag, and what detail suggests that?',
+        why: 'The contents are not directly stated; the reader combines the empty feeder with relevant knowledge to infer birdseed or food and justify it using the text.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-analytical',
+        prompt:
+          'Two short articles discuss school gardens: one emphasizes fresh vegetables and science learning; the other describes cost and maintenance. Which question assesses analytical comprehension?',
+        options: [
+          'Compare the authors’ reasoning and evaluate which evidence supports a balanced decision about starting a garden.',
+          'List two benefits directly mentioned in the first article and one cost that is stated directly in the second article.',
+          'Name the school activity described by the authors and identify the title of each article.',
+          'Predict a student’s favorite vegetable based on information that neither author discusses.',
+        ],
+        answer:
+          'Compare the authors’ reasoning and evaluate which evidence supports a balanced decision about starting a garden.',
+        why: 'Comparing arguments, synthesizing benefits and limitations and evaluating evidence require analytical comprehension. The literal tasks retrieve explicit details; unsupported prediction is not text-grounded analysis.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-misconception',
+        prompt:
+          'A student correctly answers all questions asking who, where and when, but gives unsupported explanations about characters’ motives. What is the most responsive assessment extension?',
+        options: [
+          'Give more factual recall questions so the student can build a higher overall comprehension score.',
+          'Use a timed reading of the same text and infer that a faster rate will resolve the reasoning gap.',
+          'Ask for an inference about motivation, require supporting clues, and have the student explain the connection.',
+          'Score the student’s written answers for length and handwriting before checking whether the inference follows from the text.',
+        ],
+        answer:
+          'Ask for an inference about motivation, require supporting clues, and have the student explain the connection.',
+        why: 'Literal recall is a relative strength; inferential comprehension needs closer investigation. Requiring evidence and reasoning shows whether the student can connect text clues and knowledge.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-reader',
+        prompt:
+          'Two students read the same baseball article accurately, but the student unfamiliar with baseball terms misunderstands the author’s explanation. Which factor deserves investigation?',
+        options: [
+          'The task only, because both students were given the same article and reading purpose.',
+          'The text’s print size alone, because it influences how quickly each student can find words.',
+          'The final scoring rubric only, because accurate reading demonstrates that meaning is already understood.',
+          'The reader’s relevant background knowledge and vocabulary.',
+        ],
+        answer: 'The reader’s relevant background knowledge and vocabulary.',
+        why: 'Reader knowledge and language influence comprehension even when word reading is accurate. Investigate the unfamiliar concepts and vocabulary rather than assuming that performance on one text represents all comprehension.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-text',
+        prompt:
+          'A student understands a familiar narrative but struggles with a science article containing dense noun phrases, technical terms and cause-and-effect organization. What assessment decision is most appropriate?',
+        options: [
+          'Use only narrative retells to determine the student’s overall comprehension level.',
+          'Compare performance across text structures and vocabulary demands, then investigate the specific barriers.',
+          'Increase the number of questions on the science text without exploring language or structure.',
+          'Lower every reading goal because the student’s difficulty with one informational passage indicates a global deficit.',
+        ],
+        answer:
+          'Compare performance across text structures and vocabulary demands, then investigate the specific barriers.',
+        why: 'Text complexity, language and structure change comprehension demands. Comparing appropriate texts and probing particular features helps explain why performance differs.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-task',
+        prompt:
+          'A student reads a biography and successfully lists dates, but struggles when asked to evaluate how the author presents the subject’s decisions. Which explanation best illustrates the effect of task?',
+        options: [
+          'The purpose changed from retrieval to analysis even though the reader and text remained the same.',
+          'The student must have lost decoding accuracy because both questions involve reading the same printed words.',
+          'The biography became a different text type when the student reached the second question.',
+          'The second response proves the student has no relevant background knowledge, regardless of other assessment evidence.',
+        ],
+        answer: 'The purpose changed from retrieval to analysis even though the reader and text remained the same.',
+        why: 'The reader and text are held constant; the task’s goal and cognitive demand change. Assessment must consider the intended reading purpose and level of understanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-format',
+        prompt:
+          'A teacher collects a completed graphic organizer as evidence of a student’s summary. During a later lesson the teacher listens as the student explains how each detail was connected. Which distinction is most accurate?',
+        options: [
+          'Both are necessarily summative because they involve a written or visual student product.',
+          'Both are necessarily process assessments because a graphic organizer is used in class.',
+          'The first can show a comprehension product; the observed reasoning in the second can reveal comprehension process.',
+          'The first assesses vocabulary knowledge only, while the second conversation measures the student’s oral-reading fluency alone.',
+        ],
+        answer:
+          'The first can show a comprehension product; the observed reasoning in the second can reveal comprehension process.',
+        why: 'An assessment format does not determine its purpose. A completed representation can show what the reader understood, while observing explanation of connections helps reveal how the reader constructed understanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-formative-observation',
+        prompt:
+          'While students discuss an informational paragraph, the teacher notes that several confuse a supporting detail with the main idea. Which action turns those observations into formative evidence?',
+        options: [
+          'Record the observations only as final participation grades for the literacy unit.',
+          'Save the notes until the next universal screening window before changing any small-group instruction.',
+          'Use a longer end-of-unit comprehension test to rank students without reteaching the distinction.',
+          'Model how details support the main idea, guide those students, and check an independent response.',
+        ],
+        answer: 'Model how details support the main idea, guide those students, and check an independent response.',
+        why: 'Formative assessment is defined by use of evidence to adjust ongoing instruction. Specific observation identifies a need and informs modeling, guided practice and subsequent verification.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-summative',
+        prompt:
+          'At the end of a unit, students read an unfamiliar grade-appropriate text and write an analysis with supporting evidence. The teacher scores it with agreed criteria to evaluate achievement of the unit goal. What is its primary purpose?',
+        options: [
+          'Universal screening to identify broad reading risk across an entire school.',
+          'Summative evaluation of learning after instruction.',
+          'Diagnostic assessment of individual phonemes requiring specialized intervention.',
+          'Formative assessment solely because the work takes the form of a written response.',
+        ],
+        answer: 'Summative evaluation of learning after instruction.',
+        why: 'The task’s purpose is to evaluate achievement against a goal after instruction. A written response used to adjust ongoing teaching could be formative; its format alone does not determine purpose.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-balanced-assessment',
+        prompt: 'Which assessment plan best represents the complexity of reading comprehension?',
+        options: [
+          'Use a single factual recall quiz on one narrative and score correctness only.',
+          'Measure accuracy and rate on one passage, treating a fluent reading as proof of understanding.',
+          'Across suitable texts, collect a summary or evidence-based analysis and observe reasoning, sentence understanding and vocabulary use.',
+          'Ask students to respond to an analysis prompt after every lesson but never investigate how they reached their answers.',
+        ],
+        answer:
+          'Across suitable texts, collect a summary or evidence-based analysis and observe reasoning, sentence understanding and vocabulary use.',
+        why: 'Varied texts, authentic tasks and both products and processes provide a more complete picture. They enable teachers to identify underlying needs while evaluating meaningful understanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+      {
+        id: 'd670-assesscomp-written-transfer',
+        prompt:
+          'A learner accurately identifies the main idea orally but writes several copied details without linking them to that idea. Which next step best distinguishes comprehension from a written-expression need?',
+        options: [
+          'Use an oral explanation and a short guided sentence frame, then assess fresh independent written reasoning.',
+          'Assume weak comprehension solely from the written response and replace the text with an easier one.',
+          'Assign more vocabulary-definition copying to increase the length of the learner’s next answer.',
+          'Use only oral reading rate as the next measure and stop checking the learner’s reasoning.',
+        ],
+        answer:
+          'Use an oral explanation and a short guided sentence frame, then assess fresh independent written reasoning.',
+        why: 'Oral evidence suggests the learner may understand the main idea but need support expressing relationships in writing. Compare evidence, model organization, then check an independent written response aligned to the goal.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3.2 assessment concepts',
+      },
+    ],
+  },
 ] as const

@@ -55,6 +55,14 @@ describe('D670 game pack', () => {
     expect(p.pattern.filter(a => a.topic === id)).toHaveLength(1)
     expect(p.council.filter(d => d.topic === id)).toHaveLength(2)
   })
+  it('adds product/process and comprehension levels to assessment games', () => {
+    const id = 'd670-2-3-2'
+    const decisions = p.diagnosis.filter(d => d.topic === id)
+    expect(decisions).toHaveLength(14)
+    expect(decisions.every(d => d.competency === '2068.3.2')).toBe(true)
+    expect(p.pattern.filter(a => a.topic === id)).toHaveLength(2)
+    expect(p.council.filter(d => d.topic === id)).toHaveLength(2)
+  })
   it('gives every council case evidence, an answer among its options and a reason for every option', () => {
     for (const d of p.council) {
       expect(d.evidence?.length).toBe(3)
