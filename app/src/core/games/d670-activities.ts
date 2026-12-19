@@ -292,6 +292,31 @@ export const d670Pattern: Activity[] = [
     [2, 3, 1, 0],
     'Explicit modeling and guided word-level practice lead to meaningful connected reading and independent written transfer.',
   ),
+  make(
+    'comp-diagnostic-routine',
+    'd670-2-2-4',
+    'Order an intervention planning cycle that identifies a comprehension breakdown.',
+    [
+      'Teach the targeted word-recognition or language skills',
+      'Compare word-reading and listening-comprehension evidence',
+      'Check independent transfer and adjust intervention',
+      'Identify the component that needs additional assessment and instruction',
+    ],
+    [1, 3, 0, 2],
+    'Compare evidence, identify the likely barrier, provide explicit instruction and then measure transfer.',
+  ),
+  make(
+    'comp-language-to-writing',
+    'd670-2-2-4',
+    'Arrange a language-based comprehension and writing routine.',
+    [
+      'Write an independent text-evidence explanation',
+      'Model how a complex sentence or vocabulary word contributes to meaning',
+      'Guide an oral explanation using details from the text',
+    ],
+    [1, 2, 0],
+    'Model meaning-making, guide oral reasoning and then check written application.',
+  ),
 ]
 
 // Pillars Chamber: the Three Lens Framework for selecting books.
@@ -752,6 +777,81 @@ export const d670Council: Decision[] = [
       'Word study alone delays transfer to connected text.',
       'Integrates the learning target with connected reading and written meaning.',
       'The text may create a barrier without targeted instruction.',
+    ],
+  ),
+  c(
+    'comp-language-profile',
+    'd670-2-2-4',
+    'Which intervention is most responsive to this reader?',
+    [
+      'Reads a passage accurately and with appropriate phrasing',
+      'Cannot explain the unfamiliar academic terms when the text is read aloud',
+      'Misunderstands the contrast between clauses joined by although',
+    ],
+    [
+      'Increase decoding and timed reading practice while postponing comprehension work.',
+      'Explicitly teach vocabulary, background knowledge and clause relationships; guide text-based discussion and writing.',
+      'Provide a longer silent reading period followed by a written test.',
+      'Teach a generic summary frame without addressing the unfamiliar words or sentence relationships.',
+    ],
+    1,
+    'The evidence suggests a language-comprehension barrier. Directly teach vocabulary and syntax, and apply the learning to text meaning.',
+    'Accurate word reading; weak understanding even with oral presentation.',
+    [
+      'Targets a word-reading issue not demonstrated here.',
+      'Targets the observed language barriers and supports application.',
+      'Increases reading demands without teaching the missing language.',
+      'The strategy alone leaves the language barrier unresolved.',
+    ],
+  ),
+  c(
+    'comp-word-profile',
+    'd670-2-2-4',
+    'Which first intervention plan best fits this evidence?',
+    [
+      'Explains orally presented content with specific details',
+      'Substitutes longer unfamiliar written words and hesitates frequently',
+      'Independent reading comprehension is weaker than listening comprehension',
+    ],
+    [
+      'Teach only text annotation and summarization strategies.',
+      'Provide all material as audio and discontinue direct word-reading instruction.',
+      'Model and practice decoding and morphology with connected rereading and supported comprehension.',
+      'Focus on complex sentence structures and vocabulary before assessing word reading.',
+    ],
+    2,
+    'Understanding heard text is a strength; effortful word recognition limits independent reading. Target word reading and fluency while maintaining access to meaning.',
+    'Independent word reading is weak relative to listening comprehension.',
+    [
+      'Does not target the identified word-level barrier.',
+      'Supports access but leaves the word-reading need untreated.',
+      'Connects targeted word instruction to comprehension.',
+      'Language instruction alone does not address the observed decoding errors.',
+    ],
+  ),
+  c(
+    'comp-combined-profile',
+    'd670-2-2-4',
+    'Which plan accounts for both sources of difficulty?',
+    [
+      'Reads a passage slowly with many vowel-pattern and word-part errors',
+      'Also struggles to explain key vocabulary and causal relations when the passage is heard',
+      'Written retelling omits important events and explanations',
+    ],
+    [
+      'Develop a coordinated plan for decoding, word meaning, language structures, guided reading and written evidence.',
+      'Teach decoding alone until rate and accuracy reach grade-level goals, then introduce meaning.',
+      'Use comprehension and vocabulary work with all text read aloud, without explicit word-reading practice.',
+      'Teach retelling only; use the same rubric for every student regardless of the underlying evidence.',
+    ],
+    0,
+    'The learner needs further assessment and targeted support across both word recognition and language comprehension. Integrated instruction also makes writing a means of demonstrating understanding.',
+    'Weak word reading and weak listening comprehension.',
+    [
+      'Addresses both documented barriers together.',
+      'Delays needed language-comprehension teaching.',
+      'Provides language instruction but leaves word-reading needs unresolved.',
+      'A single retell strategy does not address the multiple underlying needs.',
     ],
   ),
 ]

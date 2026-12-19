@@ -50,11 +50,11 @@ describe('shared course engine', () => {
     expect(d670Questions.filter(q => /wgu/i.test(q.id))).toEqual([])
   })
 
-  it('includes all three intervention topics and their original practice in Section 2 Lesson 2', () => {
+  it('includes all four intervention topics and their original practice in Section 2 Lesson 2', () => {
     const intervention = d670Content.sections[1].lessons.find(
       l => l.title === 'Comprehensive Literacy Intervention Techniques',
     )!
-    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14 }
+    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14 }
     for (const [id, count] of Object.entries(counts)) {
       const topic = intervention.sublessons!.find(t => t.id === id)!
       expect(topic).toBeTruthy()
@@ -71,6 +71,7 @@ describe('shared course engine', () => {
       'd670-2-2-1',
       'd670-2-2-2',
       'd670-2-2-3',
+      'd670-2-2-4',
     ])
     expect(new Set(d670Questions.map(q => q.id)).size).toBe(d670Questions.length)
   })

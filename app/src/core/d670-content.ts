@@ -3057,7 +3057,7 @@ export const d670Topics = [
       'Use first reading for accurate decoding and feedback, then reread with attention to phrasing and expression. Teach relevant vocabulary such as hopeful (hope + -ful) or careless (care + -less), connect words to the text, and guide students to apply them in oral and written language.',
       'Teach a comprehension routine such as beginning–middle–end retelling, asking text-dependent questions about events, causes and character motivations. Have students explain their reasoning using details in a short written response. Review the phonics pattern, vocabulary and reading strategy together.',
       'Transfer example: for a learner mixing oi and oy, model the shared /oy/ diphthong and the common position patterns (oi often inside a word, oy often at the end). Guide decoding and spelling, read a short connected passage that contains target spellings, reread with feedback, discuss meaning and write a text-linked response. Check new words, not only rehearsed examples.',
-      'The Louisa Moats demonstration emphasizes sustained daily instruction for older readers with multiple needs, integrating word-level instruction (phonemic awareness, decoding, spelling, morphology) with higher-level comprehension and writing. The lesson describes extended blocks of approximately 90 minutes to two hours; choose intensity using student data and the intervention plan.',
+      'The Louisa Moats demonstration and companion transcript emphasize sustained daily instruction for older readers with multiple needs, integrating word-level instruction (phonemic awareness, decoding, spelling and morphology) with higher-level language, text comprehension and writing. Moats describes an adolescent intervention study in which learners receiving both strands progressed more than learners receiving only one; this is a reported study finding, not a guaranteed gain for every learner. The transcript advocates protected daily blocks of roughly 90 minutes to two hours for substantially struggling older readers. Adapt intensity to assessment evidence and the intervention plan.',
       'Use formative data from each component: phoneme manipulation, decoding/encoding, oral reading, vocabulary use, oral/ written comprehension. Review response patterns to decide whether to intensify, reteach, scaffold, or gradually release; do not treat a single score as evidence of mastery of every component.',
     ],
     terms: {
@@ -3283,6 +3283,257 @@ export const d670Topics = [
         answer: 'Maintain cumulative word practice; model written evidence and organization, then check transfer.',
         why: 'The evidence identifies written expression as the remaining barrier. Responsive instruction preserves mastered skills while targeting the specific language and writing need.',
         source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.3',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-2-4',
+    title: 'Reading Comprehension Intervention',
+    notes: [
+      'Reading comprehension is the outcome of efficient word recognition working together with language comprehension. Accurate or fast oral reading alone does not establish understanding. Assess the component skills that may be limiting independent meaning-making.',
+      'The Simple View of Reading distinguishes decoding/word recognition from language comprehension. Strong word reading with weak understanding points toward investigating vocabulary, background knowledge, syntax and reasoning. Strong listening comprehension with weak independent word reading points toward assessing and teaching decoding; both components can be weak, and both may require instruction.',
+      'Scarborough’s Reading Rope connects the two broad strands: word recognition (phonological awareness, decoding and increasingly automatic recognition of familiar words) and language comprehension (background knowledge, vocabulary, language structures, verbal reasoning and literacy knowledge). The strands work together during skilled reading; instruction should respond to the strands still developing.',
+      'Diagnostic example: learner A reads inaccurately and slowly but explains a comparable passage heard aloud; prioritize word recognition, phonics/word analysis and fluent connected reading while supporting access to meaning. Learner B reads accurately and smoothly but struggles to explain unfamiliar words, sentence relations and text read aloud; investigate and explicitly teach language comprehension. Learner C has difficulties on both measures; combine word-level and language-level instruction. These observations guide assessment, not a diagnosis.',
+      'Language comprehension instruction: explicitly build relevant content knowledge; teach important word meanings and morphemes in context; unpack complex sentence structures and connectives; use reasoning, inference and oral discussion with textual evidence. Modeling and guided practice support transfer. Avoid assuming that repeated strategy names or more independent reading will automatically resolve underlying language barriers.',
+      'Worked example: in “Although the trail was muddy, the group continued because the shelter was close,” model how although introduces a contrast and because supplies a reason. Ask which condition might have stopped the group and why they continued. Students orally explain the relationship, then write a response using both details. Check a new sentence with the same connective relationships.',
+      'Comprehension strategies such as questioning, summarizing, monitoring and inference support meaning-making when explicitly taught with knowledge, vocabulary and language structures. Use them before, during and after text; model thinking, provide discussion and feedback, and then check independent transfer with a different text.',
+      'Connect reading and writing: ask text-dependent questions, model how to organize evidence and explain reasoning, guide oral rehearsal, then have learners write a response using target vocabulary and specific evidence. Assess word reading and language comprehension separately from handwriting or transcription barriers when needed.',
+      'Adapt the intervention using multiple measures: compare oral word-reading accuracy and effort, listening comprehension, vocabulary and language tasks, retelling and written evidence. Choose a clear instructional goal, teach it explicitly, monitor a fresh comparable text and decide whether to intensify, reteach, scaffold or release support.',
+      'Cross-reference Lesson 2.3: the multicomponent approach combines word recognition, higher-level language comprehension and writing rather than neglecting one because a learner is older. The instructional emphasis follows the evidence.',
+      'Companion video: Nancy Hennessy, Thinking About Comprehension. The supplied lesson emphasizes that comprehension is complex and involves interacting word-recognition and language skills, not one isolated strategy.',
+    ],
+    terms: {
+      'word recognition':
+        'Identifying printed words accurately and increasingly automatically through skillful decoding and recognition.',
+      'language comprehension':
+        'Understanding spoken or written language using vocabulary, knowledge, language structures and reasoning.',
+      'reading comprehension':
+        'Constructing meaning from written text through word recognition and language comprehension.',
+      'language structures':
+        'Syntax and other relationships in language that organize words, clauses and sentences into meaning.',
+      'verbal reasoning': 'Using language and knowledge to make connections, infer meanings and explain relationships.',
+      'comprehension monitoring': 'Noticing when meaning breaks down and applying a suitable repair strategy.',
+      'text-dependent question': 'A question requiring evidence or reasoning anchored in the text.',
+      'listening comprehension':
+        'Understanding language presented orally, without requiring the learner to decode print.',
+    },
+    reflection: [
+      'Compare the reading and listening evidence of two learners: one reads with frequent word errors but explains spoken text well; the other reads accurately but cannot explain sentence relationships or key vocabulary. Plan a targeted intervention for each and state how you will check transfer.',
+      'Choose a complex sentence from an upper-elementary text. Model its vocabulary, connectives or syntax, then ask a text-dependent question and build toward an independent written response.',
+      'Explain how to use separate word-reading and language-comprehension observations to decide whether a student needs a multicomponent intervention.',
+    ],
+    resources: [
+      {
+        label: 'Nancy Hennessy — Thinking About Comprehension',
+        url: 'https://www.youtube.com/watch?v=HAa04-q3M5M',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-comp-intervention-profile-language',
+        prompt:
+          'A fifth grader accurately reads an article at an appropriate pace, but cannot explain “evaporation” or why the author connects two events. Similar difficulty occurs when the article is read aloud. What should the interventionist investigate first?',
+        options: [
+          'The learner’s decoding of increasingly difficult multisyllabic words and their oral reading rate.',
+          'Investigate vocabulary, relevant background knowledge, sentence relationships and reasoning.',
+          'Whether additional timed rereadings of the article improve word-recognition automaticity.',
+          'Whether a graphic organizer can replace the need to teach the content of the article.',
+        ],
+        answer: 'Investigate vocabulary, relevant background knowledge, sentence relationships and reasoning.',
+        why: 'The listening and reading breakdowns despite strong word reading point toward investigating language comprehension. Explicitly teach the underlying meaning-related skills and monitor transfer.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-profile-word',
+        prompt:
+          'A fourth grader can explain a spoken science explanation with precise details. Reading a similar text, he substitutes vowel patterns, hesitates on longer words and loses track of ideas. Which plan addresses the likely barrier?',
+        options: [
+          'Teach the relevant phonics and word-analysis patterns, support connected reading and check text meaning.',
+          'Teach a summarization routine and require increasingly long independent written summaries before adjusting word instruction.',
+          'Use only teacher read-alouds and oral discussion, with no supported practice decoding the printed words.',
+          'Teach the science terms and background knowledge in depth, then delay reading practice until the next unit.',
+        ],
+        answer:
+          'Teach the relevant phonics and word-analysis patterns, support connected reading and check text meaning.',
+        why: 'Strong listening comprehension contrasts with effortful, inaccurate word reading. Explicit word instruction plus supported meaning-making targets the bottleneck while preserving access to grade-level ideas.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-profile-both',
+        prompt:
+          'A sixth grader struggles to read longer words and also misunderstands the same material when someone reads it aloud. Which plan best fits the combined evidence?',
+        options: [
+          'Continue grade-level listening activities and assign independent word study so the two areas can be addressed separately.',
+          'Emphasize decoding first and postpone language comprehension until the learner reaches the target reading rate.',
+          'Combine explicit decoding and morphology with vocabulary, language structures and comprehension in connected text.',
+          'Emphasize comprehension strategy worksheets and use oral presentation to remove every word-reading demand.',
+        ],
+        answer:
+          'Combine explicit decoding and morphology with vocabulary, language structures and comprehension in connected text.',
+        why: 'Both word recognition and language comprehension appear to require further assessment and intervention. A responsive multicomponent plan addresses both strands together.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-assess-contrast',
+        prompt:
+          'Which assessment combination best helps distinguish a word-recognition barrier from a language-comprehension barrier?',
+        options: [
+          'Two timed readings of the same rehearsed passage, followed by a student confidence rating.',
+          'An independent reading comprehension quiz and a handwriting sample scored with the same rubric.',
+          'An oral reading rate measure and a spelling list of only previously mastered words.',
+          'Word reading and independent comprehension measures, plus listening comprehension on comparable language.',
+        ],
+        answer:
+          'Word reading and independent comprehension measures, plus listening comprehension on comparable language.',
+        why: 'Compare direct evidence of word-reading skill and understanding when decoding demands are removed. A comparable oral-language task helps locate the source of difficulty; further targeted checks may be needed.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-syntax',
+        prompt:
+          'A learner reads “Although the pond was cold, the ducks remained” correctly but says the ducks left because the pond was cold. What teaching move is most targeted?',
+        options: [
+          'Model although as a contrast marker, compare the two clauses, and check a fresh example.',
+          'Practice decoding multisyllabic words from the pond passage before returning to the sentence.',
+          'Give a repeated-reading goal for the sentence and monitor how quickly the learner reads it.',
+          'Have the learner copy the sentence into a graphic organizer without explicitly addressing although.',
+        ],
+        answer: 'Model although as a contrast marker, compare the two clauses, and check a fresh example.',
+        why: 'The error concerns the relationship between clauses. Explain the connective’s meaning and contrast, then test a new sentence to determine whether the learner transfers the understanding.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-knowledge',
+        prompt:
+          'Students read each word in a paragraph about how a lever works but cannot explain how a small force can move a heavy load. The teacher discovers they have never seen a lever. What support is best before rereading?',
+        options: [
+          'Explain the unfamiliar multisyllabic spellings and reread those words until they are automatic.',
+          'Demonstrate a lever with a familiar object, teach key terms, then connect the explanation to the text.',
+          'Offer a generic main-idea organizer and ask learners to fill it in before introducing relevant information.',
+          'Give progressively longer silent reading periods and check whether the students infer the mechanism themselves.',
+        ],
+        answer:
+          'Demonstrate a lever with a familiar object, teach key terms, then connect the explanation to the text.',
+        why: 'Background and vocabulary knowledge make the explanation meaningful; a concrete demonstration followed by text-based explanation provides the knowledge needed to understand and apply the text.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-vocabulary',
+        prompt:
+          'A student accurately reads “The city must conserve water,” but explains that conserve means throw away. Which teacher script most directly supports meaning?',
+        options: [
+          '“Read conserve once more, listening for the stressed syllable. Then read the full sentence more smoothly.”',
+          '“Conserve is an important academic word. Copy its definition and write the word three times.”',
+          '“Conserve means save or use carefully. Why would protecting the water supply help the city?”',
+          '“Use the first letter and your prediction about the topic, then choose whichever meaning fits your prediction.”',
+        ],
+        answer: '“Conserve means save or use carefully. Why would protecting the water supply help the city?”',
+        why: 'An explicit student-friendly definition connected to the situation repairs the word-meaning error. Asking the student to explain the implication checks contextual application.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-inference',
+        prompt:
+          'In a story, a character puts a towel under a leaking window and moves books to a higher shelf. A reader lists both actions but cannot explain why the books were moved. What question best supports inference?',
+        options: [
+          '“What is the first event? State the beginning and ending events before we discuss their connections.”',
+          '“Which words contain syllables you can divide? Read them aloud and then retell every event.”',
+          '“What is the literal definition of window? Find a synonym and write it in the vocabulary notebook.”',
+          '“Think about the leaking window. What might happen to the books, and which details support that inference?”',
+        ],
+        answer:
+          '“Think about the leaking window. What might happen to the books, and which details support that inference?”',
+        why: 'The prompt links textual clues with relevant prior knowledge and asks for reasoning. This develops an evidence-grounded inference rather than an unsupported guess.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-strategies',
+        prompt:
+          'A teacher has taught students to summarize, visualize and ask questions, yet they still misunderstand dense social-studies texts with unfamiliar concepts. What should change?',
+        options: [
+          'Teach essential concepts and vocabulary, unpack complex sentences, and model strategies with that text.',
+          'Review a wider set of comprehension strategies using definitions, posters and weekly recall checks.',
+          'Assign additional generic strategy worksheets on short familiar passages before returning to social studies.',
+          'Require longer independent summaries of the same texts as the principal intervention for weak understanding.',
+        ],
+        answer:
+          'Teach essential concepts and vocabulary, unpack complex sentences, and model strategies with that text.',
+        why: 'Comprehension strategies are useful but cannot substitute for the background knowledge, vocabulary and language needed to understand the text. Integrate strategies with explicit language and content teaching.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-monitor',
+        prompt:
+          'While reading a new text, a learner realizes two sentences seem inconsistent. Which response demonstrates effective comprehension monitoring?',
+        options: [
+          'Finish the paragraph without stopping and depend on the teacher’s questions to clarify the meaning later.',
+          'Reread the relevant sentences, investigate the confusing word or relationship, and check the revised meaning.',
+          'Rehearse the paragraph repeatedly at a greater rate until the inconsistency is no longer noticeable.',
+          'Underline every unfamiliar term and look up all definitions without considering the conflicting meaning.',
+        ],
+        answer:
+          'Reread the relevant sentences, investigate the confusing word or relationship, and check the revised meaning.',
+        why: 'Monitoring requires noticing a breakdown, identifying a plausible cause and selecting a repair strategy. Rereading and clarifying the relevant language can restore a coherent interpretation.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-reading-writing',
+        prompt:
+          'Which task best shows that students understand a cause-and-effect explanation rather than simply recognize its words?',
+        options: [
+          'Read each causal connective aloud, spell it from dictation, and list several synonyms in isolation.',
+          'Copy a model paragraph that explains the cause and effect, then highlight every connective supplied by the teacher.',
+          'Write an explanation that connects the cause and effect, using details from the text in their own words.',
+          'Arrange familiar spelling words into alphabetical order, then read the passage to a partner for rate.',
+        ],
+        answer:
+          'Write an explanation that connects the cause and effect, using details from the text in their own words.',
+        why: 'Writing a new explanation with evidence checks meaning, the relationship between ideas and purposeful language use. The teacher can assess understanding and scaffold writing separately when needed.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-transfer',
+        prompt:
+          'After explicit instruction on because and although, which evidence best demonstrates independent transfer of the language-structure skill?',
+        options: [
+          'A student reads the taught examples aloud with appropriate expression after teacher modeling.',
+          'A student identifies every connective in the original annotated example using the teacher’s color code.',
+          'A student repeats the definitions of the two connectives and copies a modeled answer into the notebook.',
+          'A student explains clause relationships in an unfamiliar text and supports them with relevant details.',
+        ],
+        answer:
+          'A student explains clause relationships in an unfamiliar text and supports them with relevant details.',
+        why: 'New text without the original cues checks whether the learner can use sentence-structure knowledge to construct meaning rather than merely recall the teaching example.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-formative',
+        prompt:
+          'A student’s decoding accuracy improves across three comparable reading checks. Listening comprehension remains weak, especially with unfamiliar academic vocabulary. What next step is most data-responsive?',
+        options: [
+          'Maintain cumulative word practice and intensify explicit vocabulary and language-comprehension work.',
+          'End intervention because word-reading accuracy has improved and ask the student to read independently.',
+          'Increase decoding practice time at the expense of listening, discussion and meaning-related tasks.',
+          'Move entirely to timed fluency drills because the student’s improved accuracy predicts strong comprehension.',
+        ],
+        answer: 'Maintain cumulative word practice and intensify explicit vocabulary and language-comprehension work.',
+        why: 'Improved word recognition is progress, but the listening and vocabulary evidence identifies a remaining barrier. Maintain decoding gains and target the identified language need.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
+      },
+      {
+        id: 'd670-comp-intervention-selective-support',
+        prompt:
+          'A learner clearly explains a passage and points out evidence orally but has trouble organizing the explanation in writing. Which plan preserves comprehension expectations and addresses the observed need?',
+        options: [
+          'Return to foundational phonics until the learner independently writes complete paragraphs.',
+          'Model how to organize the oral explanation and text evidence into sentences; check an independent response.',
+          'Replace every written response with a teacher-completed organizer and mark comprehension as fully mastered.',
+          'Provide repeated timed reading of the passage and expect written organization to improve automatically.',
+        ],
+        answer:
+          'Model how to organize the oral explanation and text evidence into sentences; check an independent response.',
+        why: 'The evidence suggests a written-expression barrier rather than necessarily poor text comprehension. Oral rehearsal, explicit organization and independent written transfer support the reading-writing connection without lowering the comprehension goal.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2.4',
       },
     ],
   },
