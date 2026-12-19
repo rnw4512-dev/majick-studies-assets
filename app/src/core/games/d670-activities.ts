@@ -367,6 +367,19 @@ export const d670Pattern: Activity[] = [
     [1, 3, 2, 0],
     'Define the goal before choosing the assessment. Gather evidence, interpret it against the goal, and adapt teaching.',
   ),
+  make(
+    'assessment-screen-to-diagnostic',
+    'd670-2-3-1',
+    'Arrange the evidence-based sequence after schoolwide screening.',
+    [
+      'Choose targeted instruction and monitor response',
+      'Administer the brief universal screener to all students',
+      'Identify risk and review classroom evidence',
+      'Select diagnostic tasks that probe the suspected skill gap',
+    ],
+    [1, 2, 3, 0],
+    'Screen to flag risk, review evidence, diagnose specific skill needs, and use findings to plan and monitor instruction.',
+  ),
 ]
 
 // Pillars Chamber: the Three Lens Framework for selecting books.
@@ -927,6 +940,56 @@ export const d670Council: Decision[] = [
       'Uses the diagnostic gap to adjust instruction and tracks response.',
       'Does not address the identified decoding gap.',
       'Screening identifies risk rather than a final achievement grade.',
+    ],
+  ),
+  c(
+    'screener-decode',
+    'd670-2-3-1',
+    'Which additional assessment should inform the intervention?',
+    [
+      'BOY screening identifies risk in word reading',
+      'Reads single-syllable familiar words, but guesses unfamiliar vowel-pattern words',
+      'Listening comprehension is a relative strength',
+    ],
+    [
+      'Repeat the same broad benchmark monthly without investigating errors.',
+      'Use a text-evidence essay rubric before any word-reading assessment.',
+      'Use a focused phonics inventory with unfamiliar real and pseudowords to identify sound–spelling needs.',
+      'Assign a grade-level comprehension intervention solely from the screening score.',
+    ],
+    2,
+    'The screener indicates risk; the observed decoding pattern calls for more detailed phonics/decoding assessment to select targeted instruction.',
+    'Unfamiliar printed-word errors with stronger listening comprehension.',
+    [
+      'Repeating broad risk scores does not pinpoint the gap.',
+      'The observed barrier involves decoding rather than only written comprehension.',
+      'Directly investigates the target sound–spelling skill.',
+      'A screening score alone cannot identify the exact need.',
+    ],
+  ),
+  c(
+    'screener-language',
+    'd670-2-3-1',
+    'Which diagnostic direction is best supported?',
+    [
+      'Broad reading screening indicates risk',
+      'Accurate oral word reading at a reasonable pace',
+      'Misunderstands academic vocabulary and complex sentences in listened-to text',
+    ],
+    [
+      'Investigate vocabulary, syntax and listening comprehension to locate language-comprehension needs.',
+      'Use an intensive phoneme-deletion battery as the only follow-up assessment.',
+      'Repeat timed oral reading until the broad screener score improves.',
+      'Use the broad score to assign the same phonics intervention as every other flagged reader.',
+    ],
+    0,
+    'A broad flag together with accurate word reading and difficulty understanding spoken language points toward investigating language comprehension. The diagnosis is instructional, not a disability determination.',
+    'Strong word reading contrasts with weak listening comprehension.',
+    [
+      'Targets the observed language difficulties.',
+      'Phonemic awareness alone does not examine the identified barrier.',
+      'Additional timing does not assess underlying language comprehension.',
+      'A broad score does not establish a shared underlying deficit.',
     ],
   ),
 ]

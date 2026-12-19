@@ -87,6 +87,15 @@ describe('shared course engine', () => {
     expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
   })
 
+  it('places universal screeners and diagnostic assessments in Lesson 3 with targeted practice', () => {
+    const lesson = d670Content.sections[1].lessons[2]
+    const topic = lesson.sublessons!.find(t => t.id === 'd670-2-3-1')!
+    expect(topic.title).toBe('Universal Screeners vs. Diagnostic Assessments')
+    const questions = d670Questions.filter(q => q.topicId === topic.id)
+    expect(questions).toHaveLength(12)
+    expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
+  })
+
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
     const state = fresh()
     state.progress.d670StudyV1 = {
