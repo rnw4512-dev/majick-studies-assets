@@ -50,6 +50,31 @@ describe('shared course engine', () => {
     expect(d670Questions.filter(q => /wgu/i.test(q.id))).toEqual([])
   })
 
+  it('includes all three intervention topics and their original practice in Section 2 Lesson 2', () => {
+    const intervention = d670Content.sections[1].lessons.find(
+      l => l.title === 'Comprehensive Literacy Intervention Techniques',
+    )!
+    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14 }
+    for (const [id, count] of Object.entries(counts)) {
+      const topic = intervention.sublessons!.find(t => t.id === id)!
+      expect(topic).toBeTruthy()
+      const questions = d670Questions.filter(q => q.topicId === id)
+      expect(questions).toHaveLength(count)
+      expect(
+        questions.every(q => q.section === 'Section 2' && q.options.includes(q.answer) && assessmentEligible(q)),
+      ).toBe(true)
+      expect(topic.keyIdeas?.length).toBeGreaterThan(5)
+      expect(topic.reflection?.length).toBeGreaterThan(0)
+    }
+    expect(d670Content.sections[1].lessons[1].sublessons!.map(t => t.id)).toEqual([
+      'd670-2-2-intro',
+      'd670-2-2-1',
+      'd670-2-2-2',
+      'd670-2-2-3',
+    ])
+    expect(new Set(d670Questions.map(q => q.id)).size).toBe(d670Questions.length)
+  })
+
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
     const state = fresh()
     state.progress.d670StudyV1 = {

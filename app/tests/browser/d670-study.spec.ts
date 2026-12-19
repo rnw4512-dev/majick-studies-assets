@@ -38,6 +38,7 @@ for (const width of [390, 1366])
     await expect(page.getByLabel('Study rewards')).toContainText('10 XP')
     await page.reload()
     await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('D670')
+    await page.getByRole('button', { name: 'End session', exact: true }).click()
     await page.getByRole('button', { name: 'Course home' }).click()
     await expect(
       page.getByText(
@@ -46,6 +47,18 @@ for (const width of [390, 1366])
           ' attempted · 1 currently correct',
       ),
     ).toBeVisible()
+
+    await page.getByRole('button', { name: 'Open section 2' }).click()
+    await page.getByRole('combobox', { name: 'Lesson', exact: true }).selectOption('1')
+    for (const [value, title, count] of [
+      ['1', 'Morphology-Related Strategies', 17],
+      ['2', 'Fluency Interventions', 14],
+      ['3', 'Multicomponent Literacy Intervention', 14],
+    ] as const) {
+      await page.getByRole('combobox', { name: 'Topic', exact: true }).selectOption(value)
+      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Guided topic questions (' + count + ')' })).toBeEnabled()
+    }
 
     // The Trial Chamber follows the same course choice; D669 is still one choice away.
     await page.goto('/#/trials')
