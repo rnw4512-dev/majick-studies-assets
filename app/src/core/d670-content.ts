@@ -3537,4 +3537,146 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-2-review',
+    title: 'Lesson 2: Comprehensive Literacy Intervention — Summary and Review',
+    notes: [
+      'Four connected instructional priorities: morphology strengthens analysis of meaningful word parts, fluent reading connects efficient word recognition with meaning, multicomponent instruction integrates word-level and higher-level literacy skills, and comprehension intervention addresses the learner’s specific word-recognition and language-comprehension needs.',
+      'Polysyllabic words have multiple syllables. Older students who struggle with reading, including students with dyslexia, may need explicit practice with syllable and spelling patterns, meaningful prefixes, roots and suffixes, and accurate blending of the whole word. Syllable boundaries and morpheme boundaries are not necessarily the same.',
+      'Worked transfer example: reconstructing has four spoken syllables (re-con-struct-ing) and meaningful parts re- (again), con- (together), struct (build), and -ing (ongoing action in this use). Teach pronunciation, meaningful structure and contextual meaning; read the word in connected text, then ask students to explain and use a related word independently.',
+      'The repeated timed-reading cycle includes instructional-level text, attainable goals, specific feedback, WCPM calculation, graphing, reflection and ongoing practice. Track accuracy, rate and prosody; use comprehension checks and unfamiliar comparable passages to evaluate growth beyond memorization.',
+      'Multicomponent planning connects word study, encoding, connected oral reading, vocabulary, comprehension and writing in a purposeful sequence. Use learner data to adjust which component receives extra attention, rather than giving every student identical intervention intensity.',
+      'Use listening comprehension alongside direct reading evidence to identify the probable barrier. Word-recognition difficulty requires explicit decoding and word-analysis practice with connected meaning; language-comprehension difficulty requires direct instruction in relevant vocabulary, knowledge, syntax and reasoning. A learner struggling with both needs coordinated support.',
+      'Bridge into Lesson 3: collect baseline evidence, choose a targeted objective, model and practice the skill, gather independent transfer evidence, review progress and adjust instruction. Comprehension and written response should measure the intended learning goal, not unrelated barriers.',
+    ],
+    terms: {
+      polysyllabic:
+        'Containing more than one syllable; effective instruction connects pronunciation, spelling and meaning rather than relying on guessing whole words.',
+      'intervention transfer':
+        'Applying a taught skill accurately and meaningfully to a fresh word, sentence or text without the original instructional cues.',
+    },
+    reflection: [
+      'Plan an intervention for a reader who struggles to decode a long science word and cannot explain it in context. Include syllable and morphological analysis, oral reading, contextual meaning, writing and an independent check.',
+      'Compare progress evidence for a student whose rate improves but comprehension stays weak with a student whose word accuracy remains weak. Describe different instructional adjustments.',
+      'Identify the data you would collect during a multicomponent lesson to decide whether a learner needs more modeling, guided practice or independent application.',
+    ],
+    questions: [
+      {
+        id: 'd670-intervention-review-polysyllabic',
+        prompt:
+          'A fifth grader reads reconstructing by guessing from the initial letters, then cannot explain the word in a passage about rebuilding a bridge. Which plan targets both difficulties?',
+        options: [
+          'Model syllable and morpheme analysis, blend the whole word, connect it to the bridge and practice a related word in a sentence.',
+          'Teach the bridge topic through illustrations and a read-aloud, then assess understanding without teaching the unfamiliar printed word.',
+          'Break the word into syllables and drill its pronunciation; teach the word meaning separately in the next vocabulary lesson.',
+          'Give a dictionary definition and ask the student to memorize the whole printed word before rereading the passage.',
+        ],
+        answer:
+          'Model syllable and morpheme analysis, blend the whole word, connect it to the bridge and practice a related word in a sentence.',
+        why: 'Syllabic and morphological analysis serve complementary purposes. Blending supports accurate word reading; meaningful parts and context support comprehension; a related word provides transfer evidence.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-accuracy-rate',
+        prompt:
+          'A learner initially reads 96 words in one minute with 8 errors; after practice, the learner attempts 110 words with 16 errors. Oral retelling becomes less accurate. Which interpretation is most useful?',
+        options: [
+          'The learner now reads 110 WCPM, so increase the rate target and continue the same instruction.',
+          'WCPM increased from 88 to 94, but accuracy and retelling declined; target accuracy and meaningful phrasing.',
+          'WCPM fell from 96 to 94, so replace fluency with vocabulary instruction before checking any other reading skills.',
+          'The increased number of errors proves that repeated oral reading cannot be useful for this learner.',
+        ],
+        answer:
+          'WCPM increased from 88 to 94, but accuracy and retelling declined; target accuracy and meaningful phrasing.',
+        why: 'Initial WCPM is 96 − 8 = 88; later WCPM is 110 − 16 = 94. Accuracy changes from 88/96 ≈ 91.7% to 94/110 ≈ 85.5%. The rate gain does not compensate for lower accuracy and comprehension; adjust feedback and goals.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-roots-transfer',
+        prompt:
+          'After studying the root spect (look), students read inspection accurately. Which independent task checks their ability to transfer both morphology and comprehension?',
+        options: [
+          'Match inspection to its modeled definition and then reread the sentence the teacher already demonstrated.',
+          'Read every practiced spect word from the list with correct pronunciation and record oral reading rate.',
+          'Analyze spectator in a new sentence and explain how its root and context support the meaning.',
+          'Copy the root definition and label spect in a diagram of familiar teacher-provided words.',
+        ],
+        answer: 'Analyze spectator in a new sentence and explain how its root and context support the meaning.',
+        why: 'A novel word and meaningful context test whether the learner can apply root knowledge to word reading and comprehension rather than repeat modeled material.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-integrated-profile',
+        prompt:
+          'A sixth grader struggles to read and spell longer words and cannot explain certain academic terms even when they are spoken. Which instructional decision fits both observations?',
+        options: [
+          'Focus on oral vocabulary and discussion; provide all text aloud until the learner independently develops decoding skills.',
+          'Complete a decoding program first and postpone comprehension and academic language until grade-level word reading is achieved.',
+          'Use repeated readings of a familiar passage so the student improves rate before any writing or vocabulary instruction.',
+          'Integrate decoding and spelling, fluency, explicit vocabulary, sentence comprehension and written application.',
+        ],
+        answer:
+          'Integrate decoding and spelling, fluency, explicit vocabulary, sentence comprehension and written application.',
+        why: 'The evidence suggests both word-level and language-level needs. Multicomponent instruction intentionally integrates both strands while adjusting emphasis to the student’s data.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-choose-goal',
+        prompt:
+          'A learner accurately reads an unfamiliar paragraph at a fluent pace, but reverses the cause and effect in a sentence containing because. What should be the next targeted objective?',
+        options: [
+          'Explain the causal relationship signaled by because and support it with details in a new sentence.',
+          'Read the original sentence repeatedly at an increased rate while avoiding explanation of its connective.',
+          'Segment every multisyllabic word from the paragraph into syllables and spell each word on a word list.',
+          'Complete independent main-idea worksheets with progressively longer texts before investigating the language error.',
+        ],
+        answer: 'Explain the causal relationship signaled by because and support it with details in a new sentence.',
+        why: 'The observed difficulty concerns sentence-level language comprehension. A targeted connective and reasoning objective with new text is more responsive than additional speed or decoding work.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-written-evidence',
+        prompt:
+          'After an intervention on transport and related words, a learner can state the root meaning and read the words fluently. Which evidence should the teacher collect before concluding the learner understands them in text?',
+        options: [
+          'The learner recites the teacher’s definition while a partner rereads the original example.',
+          'The learner explains a related word in a fresh passage and uses it accurately in writing.',
+          'The learner copies each word from a morphology wall and reads the completed list quickly.',
+          'The learner completes a matching activity with the exact examples used in guided instruction.',
+        ],
+        answer: 'The learner explains a related word in a fresh passage and uses it accurately in writing.',
+        why: 'Meaning in a fresh passage and accurate written use show that word analysis and fluent recognition contribute to text comprehension. Repetition of the original task alone cannot establish transfer.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-adaptive-plan',
+        prompt:
+          'A student progresses in decoding and spelling, but struggles to retell the passage and use new vocabulary in a sentence. Which adjustment best maintains integrated instruction?',
+        options: [
+          'Reduce connected reading and replace it with longer isolated phonics and dictation practice.',
+          'Move the learner to a comprehension-only intervention and discontinue cumulative word-reading instruction.',
+          'Maintain word practice; intensify vocabulary, text-based reasoning and supported writing.',
+          'Increase the difficulty of independent texts and monitor reading rate before giving new language instruction.',
+        ],
+        answer: 'Maintain word practice; intensify vocabulary, text-based reasoning and supported writing.',
+        why: 'Responsive multicomponent planning maintains strengthening word-recognition skills while increasing support where the evidence shows an ongoing gap: language comprehension and written application.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-measurement-plan',
+        prompt:
+          'Which collection of data is most useful for planning the next intervention lesson when both word recognition and comprehension are instructional goals?',
+        options: [
+          'A weekly grade-level reading score, an attendance record and the number of reading assignments completed.',
+          'Only a practiced-passage WCPM score and a spelling quiz covering words taught in the previous lesson.',
+          'Only a written summary, scored for handwriting, punctuation and sentence length after the teacher read the text aloud.',
+          'Fresh word-reading and spelling checks, oral reading accuracy/rate/phrasing, listening comprehension and a text-evidence response.',
+        ],
+        answer:
+          'Fresh word-reading and spelling checks, oral reading accuracy/rate/phrasing, listening comprehension and a text-evidence response.',
+        why: 'Multiple complementary measures identify whether word reading, fluency, language comprehension, or written expression is the limiting skill. Fresh independent evidence guides the next targeted teaching decisions.',
+        source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+    ],
+  },
 ] as const

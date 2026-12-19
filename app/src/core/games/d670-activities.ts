@@ -317,6 +317,19 @@ export const d670Pattern: Activity[] = [
     [1, 2, 0],
     'Model meaning-making, guide oral reasoning and then check written application.',
   ),
+  make(
+    'intervention-review-integrated',
+    'd670-2-2-review',
+    'Order a coordinated literacy intervention from evidence to independent transfer.',
+    [
+      'Monitor independent reading, written comprehension and adjust the plan',
+      'Model the target sound–spelling and morphological patterns',
+      'Gather baseline word-reading and language-comprehension evidence',
+      'Guide connected reading, word meaning and text-based discussion',
+    ],
+    [2, 1, 3, 0],
+    'Use diagnostic evidence, model a targeted word skill, connect it to fluent reading and meaning, then assess independent transfer and respond.',
+  ),
 ]
 
 // Pillars Chamber: the Three Lens Framework for selecting books.
