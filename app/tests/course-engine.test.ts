@@ -121,7 +121,7 @@ describe('shared course engine', () => {
     const lesson = d670Content.sections[1].lessons[2]
     for (const [id, title, count] of [
       ['d670-2-3-4', 'Assessing Writing', 12],
-      ['d670-2-3-review', 'Lesson 3: Assessment Planning — Summary and Review', 8],
+      ['d670-2-3-review', 'Lesson 3: Assessment Planning — Summary and Review', 11],
     ] as const) {
       const topic = lesson.sublessons!.find(t => t.id === id)!
       expect(topic.title).toBe(title)

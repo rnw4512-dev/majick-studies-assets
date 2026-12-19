@@ -4955,6 +4955,48 @@ export const d670Topics = [
         why: 'Progress monitoring links a goal to consistent evidence and instructional decisions. Trends and specific errors help the teacher adjust support rather than making decisions from one score or participation alone.',
         source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
       },
+      {
+        id: 'd670-assessment-review-student-self-check',
+        prompt:
+          'Before a fifth-grade narrative writing task, several students ask how they will know whether their ending is successful. What should the teacher do?',
+        options: [
+          'Wait until the final drafts are scored, then explain why each student received that particular grade.',
+          'Show rubric descriptors and model how to check whether an ending provides closure.',
+          'Give every student the same sample ending to reproduce so that the class meets the narrative standard.',
+          'Set a required number of words for the ending and award full credit to students who reach that number.',
+        ],
+        answer: 'Show rubric descriptors and model how to check whether an ending provides closure.',
+        why: 'Student-friendly criteria clarify the quality expected before students write. Modeling how to use them supports self-assessment, revision and more consistent feedback.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
+      {
+        id: 'd670-assessment-review-vocabulary-grouping',
+        prompt:
+          'After teaching the word contrast, a teacher reviews exit tickets. Some learners use it accurately, while others confuse it with compare. Which next step best uses these data?',
+        options: [
+          'Assign one final vocabulary grade for the whole unit and introduce the next set of words tomorrow.',
+          'Give every student the same extended practice copying definitions, regardless of the exit-ticket results.',
+          'Retest the entire class on the identical exit ticket without providing feedback or further instruction.',
+          'Target the confusion in a small group and check application in a fresh example.',
+        ],
+        answer: 'Target the confusion in a small group and check application in a fresh example.',
+        why: 'Formative vocabulary evidence identifies strengths and needs. Instruction should respond to the specific misconception, and a new application task checks whether learning transfers.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
+      {
+        id: 'd670-assessment-review-inference-criteria',
+        prompt:
+          'A sixth-grade lesson targets drawing inferences about a character’s motivation. Which success criterion would make the comprehension assessment most useful?',
+        options: [
+          'Explain a plausible motivation using relevant details from the passage.',
+          'Retell every event in chronological order with all of the names and locations included.',
+          'Read the entire passage aloud with an appropriate rate and accurate pronunciation.',
+          'Identify all unfamiliar vocabulary and record a complete dictionary definition for each word.',
+        ],
+        answer: 'Explain a plausible motivation using relevant details from the passage.',
+        why: 'The criterion directly measures the intended comprehension skill: inferring motivation and supporting the inference with textual evidence. Other literacy skills can be valuable but do not substitute for that evidence.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 3 summary',
+      },
     ],
   },
 ] as const

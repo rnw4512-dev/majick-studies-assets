@@ -87,7 +87,7 @@ for (const width of [390, 1366])
 
     for (const [value, title, count] of [
       ['4', 'Assessing Writing', 12],
-      ['5', 'Lesson 3: Assessment Planning — Summary and Review', 8],
+      ['5', 'Lesson 3: Assessment Planning — Summary and Review', 11],
     ] as const) {
       await page.getByRole('combobox', { name: 'Topic', exact: true }).selectOption(value)
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()

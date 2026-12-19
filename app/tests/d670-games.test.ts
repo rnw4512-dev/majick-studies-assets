@@ -74,7 +74,7 @@ describe('D670 game pack', () => {
   it('adds writing assessment and cumulative review decisions to the assessment games', () => {
     for (const [id, count, activities] of [
       ['d670-2-3-4', 12, 2],
-      ['d670-2-3-review', 8, 1],
+      ['d670-2-3-review', 11, 1],
     ] as const) {
       const decisions = p.diagnosis.filter(d => d.topic === id)
       expect(decisions).toHaveLength(count)
