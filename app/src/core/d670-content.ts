@@ -4169,7 +4169,7 @@ export const d670Topics = [
           'After reading a text about a community water project, which assessment most directly reveals the learner’s final understanding of connected ideas?',
         options: [
           'Ask the learner to explain aloud how they are using unfamiliar word clues while reading.',
-          'Observe the learner breaking a complex sentence into clauses and connecting it with the previous sentence.',
+          'Observe the learner breaking a complex sentence into clauses and connecting it with the previous sentence on the page.',
           'Ask the learner to summarize the project’s central idea, explain its solution and justify an inference with evidence.',
           'Listen to the learner’s oral reading and note pauses when decoding unfamiliar words.',
         ],
@@ -4185,7 +4185,7 @@ export const d670Topics = [
         options: [
           'Ask the learner to think aloud while connecting two key sentences and explaining unfamiliar language.',
           'Give an additional end-of-unit fact-recall test and compare its total score with the summary.',
-          'Collect a second final summary without observing how the student makes meaning during reading.',
+          'Collect a second, longer final summary without observing how the student actually makes meaning during reading.',
           'Ask another student to grade the first summary for length and punctuation.',
         ],
         answer: 'Ask the learner to think aloud while connecting two key sentences and explaining unfamiliar language.',
@@ -4214,7 +4214,7 @@ export const d670Topics = [
           'Where did Leo walk after checking the feeder?',
           'What is likely in the bag, and what detail suggests that?',
           'What did Leo check before walking to the shed?',
-          'What size was the bag described as in the passage?',
+          'What size was the bag that Leo returned with, according to the passage?',
         ],
         answer: 'What is likely in the bag, and what detail suggests that?',
         why: 'The contents are not directly stated; the reader combines the empty feeder with relevant knowledge to infer birdseed or food and justify it using the text.',
@@ -4226,7 +4226,7 @@ export const d670Topics = [
           'Two short articles discuss school gardens: one emphasizes fresh vegetables and science learning; the other describes cost and maintenance. Which question assesses analytical comprehension?',
         options: [
           'Compare the authors’ reasoning and evaluate which evidence supports a balanced decision about starting a garden.',
-          'List two benefits directly mentioned in the first article and one cost stated in the second.',
+          'List two benefits directly mentioned in the first article and one cost that is stated directly in the second article.',
           'Name the school activity described by the authors and identify the title of each article.',
           'Predict a student’s favorite vegetable based on information that neither author discusses.',
         ],
@@ -4301,7 +4301,7 @@ export const d670Topics = [
           'Both are necessarily summative because they involve a written or visual student product.',
           'Both are necessarily process assessments because a graphic organizer is used in class.',
           'The first can show a comprehension product; the observed reasoning in the second can reveal comprehension process.',
-          'The first assesses vocabulary only, while the second measures oral-reading fluency alone.',
+          'The first assesses vocabulary knowledge only, while the second conversation measures the student’s oral-reading fluency alone.',
         ],
         answer:
           'The first can show a comprehension product; the observed reasoning in the second can reveal comprehension process.',
@@ -4314,7 +4314,7 @@ export const d670Topics = [
           'While students discuss an informational paragraph, the teacher notes that several confuse a supporting detail with the main idea. Which action turns those observations into formative evidence?',
         options: [
           'Record the observations only as final participation grades for the literacy unit.',
-          'Save the notes until the next universal screening window before changing instruction.',
+          'Save the notes until the next universal screening window before changing any small-group instruction.',
           'Use a longer end-of-unit comprehension test to rank students without reteaching the distinction.',
           'Model how details support the main idea, guide those students, and check an independent response.',
         ],
