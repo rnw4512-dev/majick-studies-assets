@@ -14,7 +14,7 @@ export function termLabel(key: string): string {
 //   d670-1-*, d670-l1-*   Section 1, Lesson 1      d670-s1-l2-*   Section 1, Lesson 2
 //   d670-s1-l3-*          Section 1, Lesson 3      d670-s1-*      Section 1 review (summary, competency test)
 //   d670-s2-intro, d670-s2-l1-*, d670-2-1-*   Section 2, Lesson 1      d670-2-2-*   Section 2, Lesson 2
-//   d670-2-3-*          Section 2, Lesson 3
+//   d670-2-3-*          Section 2, Lesson 3      d670-2-4-*   Section 2, Lesson 4
 // Lessons listed in the catalog without supplied topics are not shown as empty pages.
 type Topic = (typeof d670Topics)[number]
 export function d670Place(id: string): { section: number; lesson: number | 'review' } {
@@ -26,6 +26,7 @@ export function d670Place(id: string): { section: number; lesson: number | 'revi
     return { section: 1, lesson: 0 }
   if (id.startsWith('d670-2-2-')) return { section: 1, lesson: 1 }
   if (id.startsWith('d670-2-3-')) return { section: 1, lesson: 2 }
+  if (id.startsWith('d670-2-4-')) return { section: 1, lesson: 3 }
   throw Error('No D670 lesson for topic ' + id)
 }
 

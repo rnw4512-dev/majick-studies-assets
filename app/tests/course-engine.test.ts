@@ -134,6 +134,19 @@ describe('shared course engine', () => {
     }
   })
 
+  it('maps formative vocabulary and MTSS planning to Section 2 Lesson 4', () => {
+    const lesson = d670Content.sections[1].lessons[3]
+    expect(lesson.title).toBe('Vocabulary Instruction and Formative Assessment Integration')
+    const topic = lesson.sublessons![0]
+    expect(topic.id).toBe('d670-2-4-intro')
+    const questions = d670Questions.filter(q => q.topicId === topic.id)
+    expect(questions).toHaveLength(8)
+    expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
+    expect(
+      questions.filter(q => q.answer.length >= Math.max(...q.options.map(o => o.length))).length,
+    ).toBeLessThanOrEqual(2)
+  })
+
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
     const state = fresh()
     state.progress.d670StudyV1 = {

@@ -4999,4 +4999,143 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-4-intro',
+    title: 'Introduction to Vocabulary Instruction and Formative Assessment Integration',
+    notes: [
+      'Learning objective: use ongoing evidence of literacy learning to make instructional decisions and identify the level and type of support students need within MTSS.',
+      'Analyze the same learning target across the class, flexible small groups and individual learners. A widespread misconception calls for refining core instruction; a shared skill gap can guide a temporary targeted group; a persistent individual gap warrants closer assessment and individualized support.',
+      'MTSS is a framework for layered support and instructional response, not a label for students. Tier 1 is high-quality core instruction for everyone; Tier 2 adds targeted supplemental instruction; Tier 3 provides intensive, individualized support. Decisions about intensity should use multiple relevant data points, progress trends and the effectiveness of instruction, not a single exit ticket.',
+      'Vocabulary knowledge enables reading comprehension, classroom discussion and precise writing across subject areas. General academic words transfer across disciplines; domain-specific words support understanding of particular topics.',
+      'Storytelling provides a meaningful context for explicit word teaching: introduce and explain important words, model them in a story, invite learners to use them in retelling and connect them to new situations.',
+      'Word maps help students organize semantic connections, definitions, characteristics, examples, nonexamples and relevant word parts. In informational reading, connect new terminology to concepts in the text rather than asking students to copy isolated definitions.',
+      'Use an oral explanation, contextual sentence, short written response or word map as a formative check. Examine the accuracy and depth of student word use, then decide whom to reteach, what to teach next and how to verify improvement independently.',
+    ],
+    terms: {
+      mtss: 'A coordinated system of core, targeted and intensive instruction driven by evidence of need and response',
+      flexibleGrouping:
+        'Temporary groups organized around a specific demonstrated learning need and updated as evidence changes',
+      formativeData: 'Evidence collected during learning to identify strengths, needs and next instructional steps',
+      wordMap: 'A visual organizer connecting a word with its meanings, related concepts and examples',
+      storytelling: 'Using connected narrative contexts and learner retelling to develop and apply word knowledge',
+    },
+    reflection: [
+      'Imagine a 24-student class in which 18 learners confuse two academic words. Explain a classwide response, how you would check its effectiveness and when you would consider supplemental support.',
+      'Practice saying a student-friendly explanation of a target word and a text-connected question that requires students to apply it independently.',
+    ],
+    questions: [
+      {
+        id: 'd670-mtss-intro-class',
+        prompt:
+          'Seventeen of 22 students confuse the words consequence and cause on an exit ticket. Which response should the teacher prioritize?',
+        options: [
+          'Reteach both concepts to the class with contrasting examples and collect new responses.',
+          'Refer each student who missed the question for intensive intervention before revisiting the lesson.',
+          'Create permanent ability groups based on this score and use a different curriculum for each group.',
+          'Continue to the next vocabulary target and repeat the same assessment at the end of the term.',
+        ],
+        answer: 'Reteach both concepts to the class with contrasting examples and collect new responses.',
+        why: 'A widespread misunderstanding suggests a need to adjust core instruction. A fresh check shows who still needs more targeted support.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4 introduction',
+      },
+      {
+        id: 'd670-mtss-intro-group',
+        prompt:
+          'Most learners can explain the word distribute in new contexts, but four repeatedly confuse it with collect. Which plan best responds?',
+        options: [
+          'Repeat the complete lesson for the whole class every day until the four learners demonstrate mastery.',
+          'Provide a flexible small group with contrasting contexts, practice and a follow-up check.',
+          'Move the four students directly into intensive intervention based only on their most recent response.',
+          'Assign the four students an independent dictionary-copying task while others read and discuss texts.',
+        ],
+        answer: 'Provide a flexible small group with contrasting contexts, practice and a follow-up check.',
+        why: 'A shared specific misconception calls for focused, flexible instruction while core learning continues. Follow-up evidence guides regrouping.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4 introduction',
+      },
+      {
+        id: 'd670-mtss-intro-individual',
+        prompt:
+          'One learner continues to struggle with word meaning despite effective core instruction and targeted supplemental practice. Several comparable checks show little growth. What is the best next step?',
+        options: [
+          'End supplemental services and assign the learner more independent grade-level reading for the next month.',
+          'Replace all literacy instruction with isolated vocabulary drills without investigating other language skills.',
+          'Review skill-gap evidence and intervention response to plan more individualized, intensive support.',
+          'Use the learner’s first exit-ticket score as the sole basis for an educational disability determination.',
+        ],
+        answer: 'Review skill-gap evidence and intervention response to plan more individualized, intensive support.',
+        why: 'Intensification should respond to persistent, documented need. Analyze relevant skills, implementation and growth trends before adjusting support.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4 introduction',
+      },
+      {
+        id: 'd670-mtss-intro-transfer',
+        prompt:
+          'A fourth-grade learner can define significant during ELA but overlooks its meaning in a social studies article. Which next instructional move develops useful word knowledge?',
+        options: [
+          'Teach additional dictionary definitions in isolation and test the learner on the same definition list.',
+          'Limit instruction to ELA because the learner has already demonstrated vocabulary recognition there.',
+          'Replace the challenging word with easier language in every future subject-area reading assignment.',
+          'Model the word across subjects and ask the learner to explain its meaning in a new passage.',
+        ],
+        answer: 'Model the word across subjects and ask the learner to explain its meaning in a new passage.',
+        why: 'Academic vocabulary supports comprehension and communication across subjects. Applying the word in a different context reveals transfer.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4 introduction',
+      },
+      {
+        id: 'd670-mtss-intro-story',
+        prompt:
+          'A teacher uses a short story to introduce the word reluctant. Which follow-up makes the storytelling activity an explicit vocabulary lesson?',
+        options: [
+          'Explain the word, revisit it in the story and have students use it in a retelling.',
+          'Read the story twice without discussion and assess whether students remembered every character’s name.',
+          'Have students copy the word and its spelling five times before listening to the story again.',
+          'Ask students to guess all difficult words independently and avoid confirming or modeling their meanings.',
+        ],
+        answer: 'Explain the word, revisit it in the story and have students use it in a retelling.',
+        why: 'Explicit explanation and meaningful oral application connect a new word with the story and provide observable evidence of understanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4 introduction',
+      },
+      {
+        id: 'd670-mtss-intro-map',
+        prompt:
+          'A class reads about renewable energy. Students can repeat a definition but cannot distinguish examples from nonexamples. Which activity best deepens understanding?',
+        options: [
+          'Have students transcribe longer definitions and arrange every science vocabulary word alphabetically.',
+          'Build a word map with characteristics, examples, nonexamples and a text-based explanation.',
+          'Have students time each other reading through the complete article and graph their oral reading rate.',
+          'Assess students on their ability to match the word to the exact textbook sentence they memorized.',
+        ],
+        answer: 'Build a word map with characteristics, examples, nonexamples and a text-based explanation.',
+        why: 'A semantic map links word meaning to related ideas and examples, revealing the depth of conceptual understanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4 introduction',
+      },
+      {
+        id: 'd670-mtss-intro-recheck',
+        prompt:
+          'After a targeted word map activity, students correctly complete the map with teacher prompting. What evidence would best support deciding whether the group needs more instruction?',
+        options: [
+          'Keep the guided map as the sole evidence because completion shows independent vocabulary mastery.',
+          'Count the group’s completed worksheets and compare participation totals with other groups in the class.',
+          'Ask students to explain and use the term independently in an unfamiliar text context.',
+          'Give students the identical completed map to memorize before administering a matching quiz.',
+        ],
+        answer: 'Ask students to explain and use the term independently in an unfamiliar text context.',
+        why: 'An independent transfer check distinguishes supported performance from lasting word knowledge and informs the next intervention decision.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4 introduction',
+      },
+      {
+        id: 'd670-mtss-intro-tiers',
+        prompt:
+          'A fifth grader receives supplemental Tier 2 vocabulary instruction. The student has strong oral reading and needs extra practice with academic word use. What happens to the regular literacy lesson?',
+        options: [
+          'The student skips core reading instruction so the supplemental group becomes the primary literacy curriculum.',
+          'The student is moved permanently to a lower-level reading program based on the vocabulary intervention placement.',
+          'The teacher removes the grade-level comprehension goal and evaluates the student only on the supplemental task.',
+          'The student continues grade-level core instruction with added targeted vocabulary practice.',
+        ],
+        answer: 'The student continues grade-level core instruction with added targeted vocabulary practice.',
+        why: 'Tier 2 supplements Tier 1 rather than replacing access to rigorous core instruction. Monitor the targeted skill and adjust support as needed.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4 introduction',
+      },
+    ],
+  },
 ] as const

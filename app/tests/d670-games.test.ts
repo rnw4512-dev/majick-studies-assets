@@ -83,6 +83,14 @@ describe('D670 game pack', () => {
       expect(p.council.filter(d => d.topic === id)).toHaveLength(activities)
     }
   })
+  it('adds MTSS and formative vocabulary decisions to the learning games', () => {
+    const id = 'd670-2-4-intro'
+    const decisions = p.diagnosis.filter(d => d.topic === id)
+    expect(decisions).toHaveLength(8)
+    expect(decisions.every(d => d.competency === '2068.3.2')).toBe(true)
+    expect(p.pattern.filter(a => a.topic === id)).toHaveLength(1)
+    expect(p.council.filter(d => d.topic === id)).toHaveLength(1)
+  })
   it('gives every council case evidence, an answer among its options and a reason for every option', () => {
     for (const d of p.council) {
       expect(d.evidence?.length).toBe(3)
