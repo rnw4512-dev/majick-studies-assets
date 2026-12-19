@@ -131,6 +131,22 @@ export const d670Forge: Activity[] = [
     [1, 2],
     'Care + -less describes acting without sufficient care. Connect the word to a character’s action in text.',
   ),
+  make(
+    'intervention-review-misreading',
+    'd670-2-2-review',
+    'Build a word meaning reading something incorrectly.',
+    ['read', 're', 'ing', 'mis', 'er'],
+    [3, 0, 2],
+    'Mis- comes before the base and contributes wrong or incorrect; -ing comes after read. Misreading means reading incorrectly.',
+  ),
+  make(
+    'intervention-review-unhelpful',
+    'd670-2-2-review',
+    'Build an adjective meaning not helpful.',
+    ['ful', 'help', 'un', 'less', 're'],
+    [2, 1, 0],
+    'Un- negates the base, and -ful forms an adjective: un + help + ful.',
+  ),
 ]
 
 // Pattern Sanctum: put the routines from the D670 notes in order.
@@ -329,6 +345,14 @@ export const d670Pattern: Activity[] = [
     ],
     [2, 1, 3, 0],
     'Use diagnostic evidence, model a targeted word skill, connect it to fluent reading and meaning, then assess independent transfer and respond.',
+  ),
+  make(
+    'intervention-review-affix-sort',
+    'd670-2-2-review',
+    'Sort prefixes first and suffixes second; within each group, arrange alphabetically by the letters of the affix.',
+    ['-ness', 're-', '-ful', 'mis-', '-er', 'un-'],
+    [3, 1, 5, 4, 2, 0],
+    'Prefixes mis-, re- and un- come before bases; suffixes -er, -ful and -ness follow bases. Alphabetical order within each group makes the sorting solution unambiguous.',
   ),
 ]
 

@@ -54,7 +54,7 @@ describe('shared course engine', () => {
     const intervention = d670Content.sections[1].lessons.find(
       l => l.title === 'Comprehensive Literacy Intervention Techniques',
     )!
-    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14, 'd670-2-2-review': 8 }
+    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14, 'd670-2-2-review': 14 }
     for (const [id, count] of Object.entries(counts)) {
       const topic = intervention.sublessons!.find(t => t.id === id)!
       expect(topic).toBeTruthy()

@@ -55,7 +55,7 @@ for (const width of [390, 1366])
       ['2', 'Fluency Interventions', 14],
       ['3', 'Multicomponent Literacy Intervention', 14],
       ['4', 'Reading Comprehension Intervention', 14],
-      ['5', 'Lesson 2: Comprehensive Literacy Intervention — Summary and Review', 8],
+      ['5', 'Lesson 2: Comprehensive Literacy Intervention — Summary and Review', 14],
     ] as const) {
       await page.getByRole('combobox', { name: 'Topic', exact: true }).selectOption(value)
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()

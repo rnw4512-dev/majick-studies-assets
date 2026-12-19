@@ -24,7 +24,7 @@ describe('D670 game pack', () => {
     expect(p.diagnosis.every(d => d.options.includes(d.answer))).toBe(true)
   })
   it('routes each new intervention topic to the Oracle and adds practical game activities', () => {
-    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14, 'd670-2-2-review': 8 }
+    const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14, 'd670-2-2-review': 14 }
     for (const [id, count] of Object.entries(counts)) {
       const decisions = p.diagnosis.filter(d => d.topic === id)
       expect(decisions).toHaveLength(count)
@@ -33,6 +33,8 @@ describe('D670 game pack', () => {
     }
     expect(p.forge.filter(a => a.topic === 'd670-2-2-1')).toHaveLength(3)
     expect(p.forge.filter(a => a.topic === 'd670-2-2-3')).toHaveLength(2)
+    expect(p.forge.filter(a => a.topic === 'd670-2-2-review')).toHaveLength(2)
+    expect(p.pattern.filter(a => a.topic === 'd670-2-2-review')).toHaveLength(2)
     expect(p.council.filter(d => d.topic === 'd670-2-2-2')).toHaveLength(2)
     expect(p.council.filter(d => d.topic === 'd670-2-2-3')).toHaveLength(1)
     expect(p.council.filter(d => d.topic === 'd670-2-2-4')).toHaveLength(3)

@@ -3547,6 +3547,9 @@ export const d670Topics = [
       'The repeated timed-reading cycle includes instructional-level text, attainable goals, specific feedback, WCPM calculation, graphing, reflection and ongoing practice. Track accuracy, rate and prosody; use comprehension checks and unfamiliar comparable passages to evaluate growth beyond memorization.',
       'Multicomponent planning connects word study, encoding, connected oral reading, vocabulary, comprehension and writing in a purposeful sequence. Use learner data to adjust which component receives extra attention, rather than giving every student identical intervention intensity.',
       'Use listening comprehension alongside direct reading evidence to identify the probable barrier. Word-recognition difficulty requires explicit decoding and word-analysis practice with connected meaning; language-comprehension difficulty requires direct instruction in relevant vocabulary, knowledge, syntax and reasoning. A learner struggling with both needs coordinated support.',
+      'For explicit affix instruction, teach the spelling, sound, position and meaningful function of a few affixes, then practice with related words in connected text. In rewrite and misread, re- and mis- come before the base; in helpful and darkness, -ful and -ness come after the base. Use meaningful, established examples rather than assuming every affix can combine with every base.',
+      'Compound words consist of two or more meaningful bases, such as rain + coat. Model identifying the familiar bases, reading the whole word and checking its meaning in context.',
+      'Constructed-response rehearsal: To improve comprehension, I would explicitly teach morphology in a targeted small group. I would model how dis- (not or opposite), agree (share a view) and -ment (noun-forming ending) contribute to disagreement. Students would analyze another related word, use it in a sentence and explain its meaning in the passage. I would check a fresh word and written explanation independently to decide whether to reteach or advance.',
       'Bridge into Lesson 3: collect baseline evidence, choose a targeted objective, model and practice the skill, gather independent transfer evidence, review progress and adjust instruction. Comprehension and written response should measure the intended learning goal, not unrelated barriers.',
     ],
     terms: {
@@ -3676,6 +3679,95 @@ export const d670Topics = [
           'Fresh word-reading and spelling checks, oral reading accuracy/rate/phrasing, listening comprehension and a text-evidence response.',
         why: 'Multiple complementary measures identify whether word reading, fluency, language comprehension, or written expression is the limiting skill. Fresh independent evidence guides the next targeted teaching decisions.',
         source: 'Aetheria original practice — concepts from D670 Section 2 Lesson 2 summary',
+      },
+      {
+        id: 'd670-intervention-review-morph-benefits-transfer',
+        prompt:
+          'After a short intervention on meaningful word parts, which combination of fresh tasks best checks the direct benefits of morphology instruction?',
+        options: [
+          'Divide unfamiliar words into meaningful units, spell related forms and infer a word’s meaning within a sentence.',
+          'Write a longer sentence with subordinate clauses, increase handwriting speed and identify the author’s purpose.',
+          'Read a practiced passage faster, copy vocabulary definitions and recognize high-frequency words in isolation.',
+          'Identify the main character, organize paragraph ideas and name the grammatical subject of each sentence.',
+        ],
+        answer:
+          'Divide unfamiliar words into meaningful units, spell related forms and infer a word’s meaning within a sentence.',
+        why: 'Morphology develops knowledge of meaningful word structure, which can support decoding unfamiliar words, vocabulary, and spelling. It is not by itself a comprehensive strategy for complex sentence construction.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+      {
+        id: 'd670-intervention-review-compound-analysis',
+        prompt:
+          'A fourth grader can read rain and coat, but struggles with raincoat in a science text. Which teacher response best applies morphological analysis?',
+        options: [
+          '“Count the letters and divide the word into groups of three, then practice reading each group.”',
+          '“Cover coat. Read rain, then coat. Combine the two known base words: a coat that protects from rain.”',
+          '“Raincoat is a new sight word. Copy its definition and memorize its exact letters before continuing to read.”',
+          '“Read the rest of the sentence and use the picture to guess raincoat before looking at its parts.”',
+        ],
+        answer: '“Cover coat. Read rain, then coat. Combine the two known base words: a coat that protects from rain.”',
+        why: 'A compound joins two meaningful bases. Recognizing both familiar bases, pronouncing the whole word and connecting their meanings supports accurate reading and comprehension.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+      {
+        id: 'd670-intervention-review-affix-classify',
+        prompt:
+          'Students are studying rewrite, misread, helpful and darkness. Which word-part classification and teaching explanation are accurate?',
+        options: [
+          'Re- and -ful are prefixes; mis- and -ness are suffixes. They all change a word’s grammatical number.',
+          'Re- and mis- are roots; -ful and -ness are endings with no contribution to meaning.',
+          'Re- and mis- are prefixes; -ful and -ness are suffixes. Teach their forms, sounds, and meanings with examples.',
+          'Re- and -ness are prefixes; mis- and -ful are suffixes. A word part’s length determines its position.',
+        ],
+        answer:
+          'Re- and mis- are prefixes; -ful and -ness are suffixes. Teach their forms, sounds, and meanings with examples.',
+        why: 'Prefixes attach before a base or root; suffixes attach after it. Explicit instruction connects the affix’s written form, pronunciation, meaning and function in meaningful words.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+      {
+        id: 'd670-intervention-review-repeated-script',
+        prompt:
+          'During a timed reread, a student reads most words correctly but rushes through a question mark. Which feedback is most instructionally useful?',
+        options: [
+          '“You increased your rate, so move straight to a more difficult passage and try to read it even faster.”',
+          '“Your score improved. Reread the passage again before we discuss any reading errors or expressive changes.”',
+          '“You pronounced the words accurately. Copy the sentence with the question mark into your vocabulary journal.”',
+          '“You read the words accurately. Listen to how my voice conveys the question, then try that sentence again.”',
+        ],
+        answer:
+          '“You read the words accurately. Listen to how my voice conveys the question, then try that sentence again.”',
+        why: 'Constructive feedback should be specific to accuracy, pacing and expression. The observed need is prosody, so modeling the question’s meaning and rereading target it.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+      {
+        id: 'd670-intervention-review-intervention-meaning-script',
+        prompt:
+          'In a small-group lesson, students encounter disagreement in a text about a committee vote. Which model most directly uses morphology to support comprehension?',
+        options: [
+          '“Dis- suggests not or opposite, agree means share a view, and -ment forms a noun. What was their disagreement about?”',
+          '“Disagreement has several syllables. Read them one at a time and repeat the word until it becomes more automatic.”',
+          '“A disagreement is a conflict. Write the definition and answer a question about the word without returning to the text.”',
+          '“The characters are arguing. Use the illustration to guess the word and summarize the event before we analyze it.”',
+        ],
+        answer:
+          '“Dis- suggests not or opposite, agree means share a view, and -ment forms a noun. What was their disagreement about?”',
+        why: 'The model explicitly connects the meaningful prefix, base and suffix to the word’s whole meaning, then asks a text-dependent question. A guided example and a new independent use would extend transfer.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
+      },
+      {
+        id: 'd670-intervention-review-integrated-check',
+        prompt:
+          'An interventionist needs to evaluate whether a 20-minute lesson truly connected word-level skill, fluency and comprehension. Which student experience best demonstrates integration?',
+        options: [
+          'Students decode and spell words from a list, read an unrelated passage for rate, then copy a separate writing prompt.',
+          'Students read and spell target words, reread a short text containing them, and discuss and write about its meaning.',
+          'Students discuss a challenging read-aloud, write a summary and take a spelling quiz on untaught words at the end.',
+          'Students practice oral reading of one familiar passage, graph their rate and complete a separate grammar-correction sheet.',
+        ],
+        answer:
+          'Students read and spell target words, reread a short text containing them, and discuss and write about its meaning.',
+        why: 'Integrated instruction links the target words and spelling patterns to meaningful connected reading, feedback and oral/written understanding. Simply placing unrelated activities in one lesson does not create a coordinated intervention.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 2 intervention concepts',
       },
     ],
   },
