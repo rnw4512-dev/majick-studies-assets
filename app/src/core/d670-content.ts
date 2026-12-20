@@ -5374,4 +5374,270 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-4-2',
+    title: 'Introduce Target Words and Provide Student-Friendly Definitions',
+    notes: [
+      'Introduce a new target word intentionally: say it naturally and have learners repeat it; show the spelling, read and write it; analyze relevant sound, syllable and meaningful word parts; explain its meaning in accessible language; model its use in a meaningful sentence; and invite learners to apply it.',
+      'Use everyday language that captures the word’s actual meaning in the selected context. First determine the sense and function intended in the text; then explain that sense clearly, with a meaningful example and, where useful, a contrasting nonexample. Avoid circular definitions or equally unfamiliar terms.',
+      'Repeated exposures should involve meaning and application across reading, listening, speaking and writing. A dictionary definition or word list can be a starting resource, but a learner needs opportunities to use academic vocabulary in different contexts.',
+      'Phonemes are individual speech sounds, syllables are spoken units organized around vowel sounds, and morphemes are the smallest meaning-bearing units. Unbreakable illustrates the distinctions: four spoken syllables (un-break-a-ble), three morphemes (un-, break, -able). Captions may imperfectly transcribe speech sounds; model sounds accurately in the actual pronunciation, not by counting letters.',
+      'Generative morphology helps learners analyze unfamiliar word families. Prediction can be analyzed as pre- (before), dict (say) and -ion (a noun-forming suffix); prediction means a statement about what may happen. Use word-part clues together with sentence meaning, because spelling and pronunciation can shift in related words.',
+      'Identify part of speech from the word’s role in a real sentence, not from an isolated label. For example, in “The flexible material bends,” flexible describes material (adjective), while bends expresses its action (verb). Knowing grammatical function helps students use the word in their own writing.',
+      'A standard Frayer Model includes definition, characteristics, examples and nonexamples. The supplied demonstration adapts a word map with form information, synonyms, opposites and concrete connections. Both support deeper understanding; select fields matched to the learning goal, including the PA-required vocabulary-map fields.',
+      'The explicit instruction demonstration integrates oral repetition, clapping, sound analysis, spelling, morphology, a student-friendly definition, contextual grammatical analysis, structured semantic mapping, questions, corrective feedback and partner application. Student-friendly explanations and visual or oral supports maintain access for diverse learners.',
+      'Use ongoing formative evidence: listen to student explanations and examples, observe the word map, and notice partial understanding. Acknowledge effort, ask a focused clarifying question, correct or model the precise concept, prompt a learner retry and check transfer independently. Do not mistake a copied definition or successful prompted answer for mastery.',
+      'The supplemental extending-vocabulary transcript demonstrates repeated engagement with an important text and a collaborative clue activity after the unit. Students contribute different clues (initial letter, syllables, final letter, definition), justify the word in context and can create their own clue sets. Build background knowledge, make the big ideas accessible, and revisit terms before, during and after reading as needed.',
+      'Flexible grouping can draw on varied language and reading strengths through purposeful heterogeneous collaboration; use targeted homogeneous grouping when the evidence indicates a common instructional gap. Give each learner an active role, temporary sentence stems or visual supports when needed, and an individual check to distinguish group success from individual learning.',
+    ],
+    terms: {
+      studentFriendlyDefinition:
+        'An accessible, precise explanation of the intended word meaning using familiar language',
+      generativeVocabulary:
+        'Building word knowledge by applying familiar meaningful parts and relationships to unfamiliar words',
+      partOfSpeech: 'A word’s grammatical function in a particular sentence',
+      frayerModel: 'A semantic organizer with definition, characteristics, examples and nonexamples',
+      clarifyingPrompt: 'A targeted question or clue that helps a learner examine and repair a misunderstanding',
+      vocabularyJigsaw:
+        'Collaborative word exploration in which learners contribute different clues, reason together and explain the word in context',
+    },
+    reflection: [
+      'Practice a PA word from start to finish: pronounce, segment sounds, clap syllables, explain morphemes, define in everyday language, read a meaningful sentence, identify grammatical function and guide a word map. Invite each learner to respond.',
+      'Write a student-friendly explanation for a useful academic word that has more than one sense. State which sentence meaning you are teaching and give an example and nonexample.',
+      'Plan a vocabulary jigsaw around a text students have already explored. Give each learner a purposeful clue, and add an independent oral or written transfer check after collaboration.',
+      'Explain how you would respond to a student who gives a related but inaccurate antonym. Rehearse a clarifying prompt and a follow-up task that checks whether understanding improves.',
+    ],
+    resources: [
+      {
+        label: 'Generative Vocabulary — Teaching Channel',
+        url: 'https://learn.teachingchannel.com/video/generative-vocabulary',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-tier2intro-friendly',
+        prompt:
+          'A teacher is introducing resilient to fifth graders. Which student-friendly definition is most precise and accessible?',
+        options: [
+          'Continuing to recover and adjust after something difficult happens.',
+          'Being completely unaffected by difficult events and never needing support.',
+          'Demonstrating psychological elasticity and adaptive capacity after adversity.',
+          'Being persistent at a task until every challenge has been permanently removed.',
+        ],
+        answer: 'Continuing to recover and adjust after something difficult happens.',
+        why: 'Resilient describes recovery or adaptation after difficulty. The explanation uses accessible language without implying that resilient people never struggle or need support.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-context',
+        prompt:
+          'Students encounter the verb establish in an article: “The neighbors established a community garden.” Which explanation fits this use?',
+        options: [
+          '“Establish means to prove a claim by using reliable evidence in a written argument.”',
+          '“Establish means to visit a place frequently enough that it becomes familiar.”',
+          '“Here, establish means to start or set up something that will continue.”',
+          '“Establish means to give an existing place a name without making any other changes.”',
+        ],
+        answer: '“Here, establish means to start or set up something that will continue.”',
+        why: 'Establish has several related senses. In this sentence it means to set up or bring something into existence. A student-friendly explanation should match the actual use.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-opening',
+        prompt:
+          'The teacher displays the word transform and wants to introduce its form and meaning explicitly. Which opening works best?',
+        options: [
+          '“Copy transform from the board three times, then find its definition by yourself.”',
+          '“Listen: transform. Say it with me. Let’s read it, write it, and explore its meaning.”',
+          '“Look at the unfamiliar word while I read the passage; you can infer its meaning later.”',
+          '“Try to pronounce transform on your own; I’ll tell you its definition after the quiz.”',
+        ],
+        answer: '“Listen: transform. Say it with me. Let’s read it, write it, and explore its meaning.”',
+        why: 'Model pronunciation and invite students to say, read and write the word. Connect its form to explicit meaning and context rather than relying on copying or guessing.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-units',
+        prompt:
+          'A student claps four syllables in unbreakable and thinks each syllable must be a morpheme. Which reply clarifies the distinction?',
+        options: [
+          '“Every syllable carries meaning, so count four separate meaningful parts on your map.”',
+          '“Morphemes and syllables differ only when a word contains a silent letter.”',
+          '“Let’s count letters instead because spelling units always correspond to meanings.”',
+          '“Four spoken beats, but three meaning parts: un-, break and -able.”',
+        ],
+        answer: '“Four spoken beats, but three meaning parts: un-, break and -able.”',
+        why: 'Unbreakable has four syllables (un-break-a-ble) and three morphemes (un-, break, -able). Sound units and meaning units serve different purposes.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-phonemes',
+        prompt:
+          'Which activity models phonemic segmentation rather than syllabification or morphology for the word reshape?',
+        options: [
+          'Say and tap each sound: /r/ /ee/ /sh/ /ay/ /p/.',
+          'Clap re-shape and count the two spoken beats in the word.',
+          'Explain re- as again and shape as the form of an object.',
+          'Identify the prefix and underline the base word in the spelling.',
+        ],
+        answer: 'Say and tap each sound: /r/ /ee/ /sh/ /ay/ /p/.',
+        why: 'Phonemes are individual speech sounds. Reshape has five phonemes in the modeled pronunciation; clapping syllables and analyzing meaning parts are different tasks.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-prediction',
+        prompt:
+          'During a lesson on prediction, a learner understands the prefix pre- but not the whole word. Which explanation supports generative word knowledge?',
+        options: [
+          '“Pre- means before, so guess every word beginning with those letters means the same thing.”',
+          '“Prediction has three spoken syllables, so each syllable must carry an independent meaning.”',
+          '“Pre- means before, dict relates to saying, and -ion forms a noun: telling what may happen.”',
+          '“Prediction and predict are unrelated words because one is pronounced differently at the end.”',
+        ],
+        answer: '“Pre- means before, dict relates to saying, and -ion forms a noun: telling what may happen.”',
+        why: 'Connect prefix, root and noun-forming ending to the whole word. Morphology supports decoding, meaning and transfer even when pronunciation shifts across word forms.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-generative',
+        prompt:
+          'A student learns that re- can mean again in rebuild. Which follow-up best demonstrates generative vocabulary knowledge?',
+        options: [
+          'Ask the student to recite the definition of rebuild from memory each day.',
+          'Ask the student to read rewrite in a new sentence and explain how re- contributes meaning.',
+          'Ask the student to copy rebuild and rewrite without discussing their meanings or similarities.',
+          'Ask the student to count all the letters in rebuild and compare the total with rewrite.',
+        ],
+        answer: 'Ask the student to read rewrite in a new sentence and explain how re- contributes meaning.',
+        why: 'Generative instruction helps learners use a meaningful word part to analyze a new word, then verify the inferred meaning in context.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-part-speech',
+        prompt:
+          'A student asks, “Is flexible a verb in ‘The flexible material bends’?” Which teacher reply uses the sentence to teach grammar and meaning?',
+        options: [
+          '“Flexible describes material: an adjective. Which word shows the action?”',
+          '“Flexible is a verb because bending is an action and they share a similar meaning.”',
+          '“Flexible must be a noun because it refers to an object the reader can imagine.”',
+          '“Part of speech is determined by the number of syllables, so clap the word first.”',
+        ],
+        answer: '“Flexible describes material: an adjective. Which word shows the action?”',
+        why: 'The adjective flexible describes the noun material; bends is the verb. Ask the learner to identify the function of each word in context.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-definition-precision',
+        prompt:
+          'A student defines fragile as “something tiny.” Which response best corrects the misconception and preserves participation?',
+        options: [
+          '“That is close enough for our word map; write tiny and continue to the next word.”',
+          '“Fragile means breakable. Copy the dictionary definition exactly and do not use examples yet.”',
+          '“Size can be a clue in some pictures, so let’s count how many letters fragile contains.”',
+          '“A large vase can be fragile too. It breaks easily. Can you give a new example?”',
+        ],
+        answer: '“A large vase can be fragile too. It breaks easily. Can you give a new example?”',
+        why: 'A large fragile object directly contrasts size with breakability. Explicitly clarify the meaning and prompt a new example to check understanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-frayer',
+        prompt:
+          'A teacher wants to assess deep knowledge of transparent using a standard Frayer Model. Which set of categories is most appropriate?',
+        options: [
+          'Number of letters, number of phonemes, alphabet position and handwriting accuracy.',
+          'Definition, characteristics, examples and nonexamples.',
+          'Title of the text, author, illustrator and number of pages in the passage.',
+          'Copied definition, spelling, pronunciation and number of times the word appears.',
+        ],
+        answer: 'Definition, characteristics, examples and nonexamples.',
+        why: 'The standard Frayer Model connects a word with its definition, attributes, examples and nonexamples. Synonyms, antonyms and illustrations are useful adaptations of a vocabulary map.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-antonym',
+        prompt:
+          'A student suggests powerful as an antonym for flexible. Which teacher response uses formative assessment to guide the learner?',
+        options: [
+          '“Flexible means able to bend or adapt. What would be the opposite?”',
+          '“Powerful is close enough because power and flexibility are both qualities of an object.”',
+          '“That answer is incorrect. Write rigid on the word map, and we won’t discuss it further.”',
+          '“Let’s skip antonyms and return to spelling flexible until you can recall every letter.”',
+        ],
+        answer: '“Flexible means able to bend or adapt. What would be the opposite?”',
+        why: 'The response identifies the relevant dimension of meaning, offers a clarifying prompt and requests a retry. Rigid or inflexible may be fitting opposites depending on context.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-retell',
+        prompt:
+          'The class has heard a definition of collaborate and can repeat it. Which next activity best extends vocabulary across language domains?',
+        options: [
+          'Read a passage silently that avoids collaborate and answer unrelated literal questions.',
+          'Write collaborate ten times and sort the completed worksheets by handwriting quality.',
+          'Read about a joint project, discuss how people collaborate and write an original example.',
+          'Listen to the same definition repeatedly and mark each successful exact repetition.',
+        ],
+        answer: 'Read about a joint project, discuss how people collaborate and write an original example.',
+        why: 'Reading, listening, speaking and writing about authentic use reinforce comprehension and expression. Repetition alone is less informative than meaningful application.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-jigsaw',
+        prompt:
+          'After reading a passage several times, students work together to identify a target word from separate clues about spelling, syllables and meaning. Which adaptation best supports learning and participation?',
+        options: [
+          'Give the definition clue to one confident student who names every word for the group.',
+          'Keep the groups permanent based on language proficiency and provide unrelated word lists.',
+          'Have groups race to guess the word before every learner has a chance to share a clue.',
+          'Assign each learner a clue; require all to contribute, then explain the word in context.',
+        ],
+        answer: 'Assign each learner a clue; require all to contribute, then explain the word in context.',
+        why: 'A collaborative jigsaw draws on varied strengths and encourages authentic language use. Connecting the solution to the text and checking each learner helps prevent guessing or unequal participation.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-scaffold',
+        prompt:
+          'A learner knows the meaning of contribute but struggles to form a complete sentence in English. Which high-leverage response maintains the vocabulary goal?',
+        options: [
+          'Model a sentence, offer a temporary stem and ask the learner to make an original example.',
+          'Replace contribute with a basic word in all future tasks so the learner never needs the academic term.',
+          'Ask the learner to listen silently while classmates complete every expressive vocabulary task.',
+          'Assess only the learner’s spelling accuracy instead of checking word meaning and application.',
+        ],
+        answer: 'Model a sentence, offer a temporary stem and ask the learner to make an original example.',
+        why: 'A sentence stem and explicit modeling scaffold productive language while maintaining the goal. Fade the prompt and check independent use as the learner gains confidence.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-evidence',
+        prompt:
+          'After guided practice, a student fills a word map accurately with teacher prompts. What is the strongest next formative check?',
+        options: [
+          'Record complete mastery because the map contains the correct definition and examples.',
+          'Ask for an independent explanation using the target word in a fresh sentence.',
+          'Provide the completed map again and have the student copy each entry verbatim.',
+          'Score the number of boxes completed without examining meaning or the level of support.',
+        ],
+        answer: 'Ask for an independent explanation using the target word in a fresh sentence.',
+        why: 'Supported performance does not automatically show independent mastery. A fresh contextual example reveals whether the learner can use the word without teacher prompting.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+      {
+        id: 'd670-tier2intro-before-after',
+        prompt:
+          'A teacher previews unfamiliar text, teaches two essential words before reading, and revisits other academic terms after discussion. Why is this plan sound?',
+        options: [
+          'All vocabulary should be postponed until the end so students never receive help before reading.',
+          'Explicit word instruction is only effective before the first reading, not during or after it.',
+          'Word teaching can occur before, during and after reading, based on access and learning needs.',
+          'After discussing the big ideas, definitions and word forms no longer contribute to understanding.',
+        ],
+        answer: 'Word teaching can occur before, during and after reading, based on access and learning needs.',
+        why: 'Choose timing strategically: preteach terms critical for immediate access, address terms in context, and revisit vocabulary after meaning-rich reading and discussion to deepen and transfer knowledge.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.2, supplied lesson and transcripts',
+      },
+    ],
+  },
 ] as const
