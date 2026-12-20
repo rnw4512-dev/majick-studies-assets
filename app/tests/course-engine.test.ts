@@ -195,11 +195,11 @@ describe('shared course engine', () => {
     expect(lesson.id).toBe('d670-s2-review')
     expect(lesson.sublessons![0].id).toBe('d670-s2-review')
     const questions = d670Questions.filter(q => q.topicId === 'd670-s2-review')
-    expect(questions).toHaveLength(10)
+    expect(questions).toHaveLength(17)
     expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
     expect(
       questions.filter(q => q.answer.length >= Math.max(...q.options.map(o => o.length))).length,
-    ).toBeLessThanOrEqual(3)
+    ).toBeLessThanOrEqual(5)
   })
 
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {

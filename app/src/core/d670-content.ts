@@ -6092,6 +6092,7 @@ export const d670Topics = [
     id: 'd670-s2-review',
     title: 'Section 2: Plans Literacy Instruction — Summary and Review',
     notes: [
+      'The Science of Reading Toolkit is a companion resource for structured literacy, differentiation, assessment and related instructional practices. Use its curated materials alongside the course, not in place of course instruction.',
       'Plan rigorous grade 4–6 literacy goals that connect reading comprehension, writing and vocabulary. Differentiate materials, processes, products and supports according to observed needs while maintaining access to appropriate academic content.',
       'Use assessment and individual profiles to distinguish word-recognition, language-comprehension and transcription difficulties. Explicitly teach the targeted skills, scaffold participation, and value multilingual learners’ existing linguistic knowledge. Adapt instruction for learners with dyslexia, dysgraphia, language comprehension needs and intellectual disabilities without assuming identical needs within a category.',
       'Structured, systematic, cumulative multisensory teaching, including Orton-Gillingham-informed strategies, can provide explicit practice and feedback for word reading and spelling. Choose evidence-based instruction matched to observed needs; do not infer learning styles or guarantee outcomes from a named approach.',
@@ -6109,6 +6110,16 @@ export const d670Topics = [
       'Develop a grade 4–6 text-driven lesson with an aligned goal, word- and language-comprehension supports, writing evidence and formative checks.',
       'Compare two student profiles with different underlying literacy needs. Select a specific intervention, progress measure and instructional response for each.',
       'Rehearse the PA vocabulary lesson and reflect on what each learner’s response would tell you about the next teaching step.',
+    ],
+    resources: [
+      {
+        label: 'Science of Reading Toolkit — companion resources (WGU Padlet)',
+        url: 'https://padlet.com/westerngovernorsuniversity/science-of-reading-toolkit-6pavcsvw58474oxc',
+      },
+      {
+        label: 'Science of Reading Toolkit — course access',
+        url: 'https://lrps.wgu.edu/provision/537589034',
+      },
     ],
     questions: [
       {
@@ -6252,6 +6263,108 @@ export const d670Topics = [
           'Strengthen core teaching, target the shared gap and investigate the individual’s intervention response.',
         why: 'MTSS responds to the distribution and persistence of needs. Use effective core instruction, flexible targeted support, diagnostic evidence and progress monitoring to determine intensity.',
         source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+      {
+        id: 'd670-s2review-reciprocal-response',
+        prompt:
+          'A class reads an article arguing that the neighborhood needs more green space. Which follow-up best demonstrates reading and writing reinforcing one another?',
+        options: [
+          'Ask students to rewrite the article’s first paragraph exactly and practice the spelling of its words.',
+          'Have students write an evidence-based response, reread the article to check their reasoning and revise.',
+          'Have students read the article silently, then compose an unrelated personal narrative for writing practice.',
+          'Require students to answer literal recall questions and then complete an isolated grammar worksheet.',
+        ],
+        answer:
+          'Have students write an evidence-based response, reread the article to check their reasoning and revise.',
+        why: 'Reading provides evidence and ideas for writing, and writing reveals how learners understand, connect and evaluate the source. Rereading and revision strengthen both processes.',
+        source: 'Aetheria original practice — D670 Section 2 competency review concepts',
+      },
+      {
+        id: 'd670-s2review-reciprocal-craft',
+        prompt:
+          'Students read two opinion pieces that use different opening strategies. Which task best helps them apply what they learned about authors’ craft?',
+        options: [
+          'Compare how the openings engage readers, then try one technique in an original opinion paragraph.',
+          'List all punctuation marks used in both pieces and tally the number of sentences in each opening.',
+          'Finish reading before beginning an unrelated writing assignment without referring to either author’s choices.',
+          'Memorize the opening sentence of each piece and reproduce those exact sentences in their own writing.',
+        ],
+        answer: 'Compare how the openings engage readers, then try one technique in an original opinion paragraph.',
+        why: 'Analyzing authors’ techniques makes writing choices visible. Applying a technique for a new audience and purpose reinforces understanding of how texts create meaning.',
+        source: 'Aetheria original practice — D670 Section 2 competency review concepts',
+      },
+      {
+        id: 'd670-s2review-explicit-model',
+        prompt:
+          'A fifth-grade teacher introduces determining the central idea of an informational paragraph. Which instructional move most clearly models the thinking process?',
+        options: [
+          'Provide a set of passages with multiple-choice central idea questions before discussing any strategies.',
+          'Announce the central idea of each paragraph and ask learners to record the answers on a worksheet.',
+          'Give students a list of strategy names and invite them to discover each strategy independently.',
+          'Think aloud about repeated ideas and supporting details, then guide learners through a second paragraph.',
+        ],
+        answer:
+          'Think aloud about repeated ideas and supporting details, then guide learners through a second paragraph.',
+        why: 'Explicit instruction makes the invisible reasoning process observable. Modeling a specific strategy and guiding another application prepares students for independent use.',
+        source: 'Aetheria original practice — D670 Section 2 competency review concepts',
+      },
+      {
+        id: 'd670-s2review-explicit-query',
+        prompt:
+          'Students are learning to answer an inferential question about why a character changes a decision. Which sequence best builds independence?',
+        options: [
+          'Model answers to every question while the students watch; collect identical notes afterward.',
+          'Assign all inference questions independently and provide the answer key after submitting the assignment.',
+          'Model one inference using a clue, guide a new inference with the class, then check individual reasoning.',
+          'Place every learner in an unstructured discussion group and grade whether their group finishes the worksheet.',
+        ],
+        answer:
+          'Model one inference using a clue, guide a new inference with the class, then check individual reasoning.',
+        why: 'The gradual-release routine is teacher modeling, guided practice with feedback, then independent application. Text evidence makes the inference defensible instead of a guess.',
+        source: 'Aetheria original practice — D670 Section 2 competency review concepts',
+      },
+      {
+        id: 'd670-s2review-universal-screen',
+        prompt:
+          'At the beginning of the year, a school gives every sixth grader a brief oral reading and word-reading measure. Twelve students score below the risk benchmark. What should the school infer?',
+        options: [
+          'These students may need follow-up assessment and support; the screener does not identify exact deficits.',
+          'The scores establish the precise underlying word-reading, vocabulary and language gaps for all twelve students.',
+          'The scores are sufficient as end-of-year grades even though the assessment was given before instruction.',
+          'Every flagged student has a confirmed disability and requires the same intensive reading intervention.',
+        ],
+        answer:
+          'These students may need follow-up assessment and support; the screener does not identify exact deficits.',
+        why: 'Universal screening efficiently flags possible risk across a population. Follow up with more focused data to identify specific needs and appropriate intervention.',
+        source: 'Aetheria original practice — D670 Section 2 competency review concepts',
+      },
+      {
+        id: 'd670-s2review-diagnostic-profile',
+        prompt:
+          'After a screener flags reading risk, a teacher compares an individual learner’s multisyllabic decoding, morphology, oral reading errors and listening comprehension. What makes this assessment diagnostic?',
+        options: [
+          'The teacher can rank the learner against classmates without examining particular skill patterns.',
+          'It provides a detailed skill profile that helps target explicit support.',
+          'It creates an overall grade for evaluating the effectiveness of the whole class at the end of a term.',
+          'It identifies general population-level risk without investigating the learner’s specific reading performance.',
+        ],
+        answer: 'It provides a detailed skill profile that helps target explicit support.',
+        why: 'Diagnostic tasks identify strengths, needs and the nature of a learner’s difficulty so teachers can select instruction that addresses the underlying skill gap.',
+        source: 'Aetheria original practice — D670 Section 2 competency review concepts',
+      },
+      {
+        id: 'd670-s2review-tier2-group',
+        prompt:
+          'After strong core vocabulary teaching and a classwide clarification, five students still misapply the same academic word in new sentences. Which supplemental plan is most appropriate?',
+        options: [
+          'Refer all five learners for individual intensive intervention based solely on the latest exit ticket.',
+          'Replace the students’ core literacy lessons with an independent vocabulary worksheet packet.',
+          'Repeat all core lessons for the entire class until every student’s vocabulary score becomes identical.',
+          'Provide explicit small-group reteaching, varied word use and an independent follow-up check.',
+        ],
+        answer: 'Provide explicit small-group reteaching, varied word use and an independent follow-up check.',
+        why: 'Tier 2 in MTSS adds targeted supplemental support, often delivered in a small group, for a documented shared need. Maintain Tier 1 core instruction and monitor response; Tier 2 vocabulary refers instead to broadly useful academic words.',
+        source: 'Aetheria original practice — D670 Section 2 competency review concepts',
       },
     ],
   },

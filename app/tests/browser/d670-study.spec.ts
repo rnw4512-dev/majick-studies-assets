@@ -129,7 +129,7 @@ for (const width of [390, 1366])
     await expect(
       page.getByRole('heading', { name: 'Section 2: Plans Literacy Instruction — Summary and Review', exact: true }),
     ).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Guided topic questions (10)' })).toBeEnabled()
+    await expect(page.getByRole('button', { name: 'Guided topic questions (17)' })).toBeEnabled()
 
     // The Trial Chamber follows the same course choice; D669 is still one choice away.
     await page.goto('/#/trials')
