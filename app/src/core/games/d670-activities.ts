@@ -147,6 +147,30 @@ export const d670Forge: Activity[] = [
     [2, 1, 0],
     'Un- negates the base, and -ful forms an adjective: un + help + ful.',
   ),
+  make(
+    'tier2intro-unbreakable',
+    'd670-2-4-2',
+    'Build an adjective meaning something cannot be broken.',
+    ['break', 're', 'able', 'un', 'ness'],
+    [3, 0, 2],
+    'Un- means not, break means snap or damage, and -able means can be. Three morphemes form unbreakable.',
+  ),
+  make(
+    'tier2intro-prediction',
+    'd670-2-4-2',
+    'Build a noun meaning a statement about what may happen in advance.',
+    ['dict', 'ion', 'pre', 're', 'ive'],
+    [2, 0, 1],
+    'Pre- means before, dict relates to saying, and -ion forms a noun: prediction.',
+  ),
+  make(
+    'tier2intro-rewrite',
+    'd670-2-4-2',
+    'Build a verb meaning write something again.',
+    ['write', 'un', 'er', 're', 'ing'],
+    [3, 0],
+    'Re- can mean again. Adding it to write gives rewrite.',
+  ),
 ]
 
 // Pattern Sanctum: put the routines from the D670 notes in order.
@@ -506,6 +530,33 @@ export const d670Pattern: Activity[] = [
     ],
     [3, 5, 1, 4, 0, 2],
     'Explain, Restate, Show, Engage, Discuss, Play combines direct teaching with active, repeated learning. The final three recur over time.',
+  ),
+  make(
+    'tier2intro-explicit-sequence',
+    'd670-2-4-2',
+    'Order an explicit vocabulary mini-lesson from initial introduction to independent transfer.',
+    [
+      'Guide a meaningful word map and peer examples',
+      'Say, read and write the target term with learners',
+      'Verify independent use in an unfamiliar context',
+      'Teach relevant sounds, syllables and meaningful parts',
+      'Explain the meaning and model its function in a sentence',
+    ],
+    [1, 3, 4, 0, 2],
+    'Connect pronunciation, spelling and word structure to accessible meaning, contextual use, guided application and independent evidence. Adapt the sequence as learner needs require.',
+  ),
+  make(
+    'tier2intro-corrective-cycle',
+    'd670-2-4-2',
+    'Order the formative feedback cycle after a learner offers an inaccurate example.',
+    [
+      'Ask the learner to apply the word independently to a fresh example',
+      'Listen to the response and identify the precise misconception',
+      'Acknowledge the attempt and provide a clarifying prompt or model',
+      'Invite a guided new response and check whether the misconception changes',
+    ],
+    [1, 2, 3, 0],
+    'Formative feedback uses actual evidence to guide a specific correction, followed by a retry and independent transfer check.',
   ),
 ]
 
@@ -1367,6 +1418,56 @@ export const d670Council: Decision[] = [
       'Overlooks evidence that the student cannot apply the word.',
       'Reinforces memorization without clarifying the misunderstanding.',
       'Pronunciation practice does not address the demonstrated word-meaning gap.',
+    ],
+  ),
+  c(
+    'tier2intro-word-map-repair',
+    'd670-2-4-2',
+    'What should the teacher say next during a PA-style word-map activity?',
+    [
+      'The target word is transport in a sentence about carrying supplies to a shelter',
+      'A learner can read the word and explain trans- as across',
+      'The learner suggests store as a synonym, confusing carrying with keeping in one place',
+    ],
+    [
+      '“Store is a reasonable choice. Write it down and move to the illustration box.”',
+      '“Let’s compare: transport means move from place to place; store means keep. Which word fits carrying supplies?”',
+      '“Transport is a verb. Rewrite the word three times and we’ll return to word meaning another day.”',
+      '“The synonym is carry. Everyone copy it onto your map, and then we’ll end the lesson.”',
+    ],
+    1,
+    'The teacher identifies the specific confusion, compares meaningful examples, and prompts the learner to reason from context. A subsequent independent sentence can show whether the correction transferred.',
+    'The learner reads accurately but misinterprets the movement concept.',
+    [
+      'Accepts the misconception rather than repairing it.',
+      'Contrasts the meanings and invites a contextual retry.',
+      'Addresses form, not the demonstrated semantic need.',
+      'Supplies a correct answer but does not reveal the learner’s revised understanding.',
+    ],
+  ),
+  c(
+    'tier2intro-jigsaw-evidence',
+    'd670-2-4-2',
+    'How can the teacher use formative evidence from collaborative vocabulary practice?',
+    [
+      'Each member of a group holds a different clue to a word',
+      'The group identifies each target word correctly after repeated text discussions',
+      'Two students relied on classmates to supply the contextual explanations',
+    ],
+    [
+      'Give everyone a mastery score based solely on the group’s correct responses.',
+      'Replace the collaboration with permanently homogeneous language groups for every activity.',
+      'Continue the collaborative task but require each student to explain and use a word independently.',
+      'Assign another group race using the same clues and use the finishing time to measure vocabulary knowledge.',
+    ],
+    2,
+    'Group work provides rich oral-language practice but can mask individual needs. Preserve productive collaboration and gather brief individual evidence of meaning and application to guide support.',
+    'Group solution accuracy is strong, but individual expressive evidence is incomplete.',
+    [
+      'Does not distinguish individual mastery from supported group performance.',
+      'Makes a permanent grouping decision without assessing individual needs.',
+      'Builds on collaboration and produces relevant evidence for responsive teaching.',
+      'Speed with familiar clues does not demonstrate independent contextual word use.',
     ],
   ),
 ]

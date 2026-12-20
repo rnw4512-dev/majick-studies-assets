@@ -107,6 +107,15 @@ for (const width of [390, 1366])
     await expect(page.getByRole('heading', { name: 'Choosing Tier 2 Vocabulary', exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Guided topic questions (14)' })).toBeEnabled()
 
+    await page.getByRole('combobox', { name: 'Topic', exact: true }).selectOption('2')
+    await expect(
+      page.getByRole('heading', {
+        name: 'Introduce Target Words and Provide Student-Friendly Definitions',
+        exact: true,
+      }),
+    ).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Guided topic questions (16)' })).toBeEnabled()
+
     // The Trial Chamber follows the same course choice; D669 is still one choice away.
     await page.goto('/#/trials')
     await expect(page.getByRole('heading', { name: 'Vocabulary Intervention Rehearsal' })).toBeVisible()
