@@ -34,7 +34,7 @@ export type Course = {
   tools: CourseTools
   /** Course-specific extras; screens show them only when present. */
   features: {
-    /** The classic realm games (Guardian Gauntlet, Hex Breaker, …) and the Oracle Lens in the Game Realm. */
+    /** The classic realm games (Guardian Gauntlet, Hex Breaker, …) in the Game Realm. */
     classicGames?: boolean
     /** OA readiness in the Learning Observatory and Exam Day in the Trial Chamber. */
     examDay?: boolean
@@ -82,7 +82,7 @@ export const courses: Course[] = [
     content: d670Content,
     study: d670Study,
     tools: createCourseTools(d670Content, d670Study),
-    features: {},
+    features: { classicGames: true },
     rehearsal: d670Rehearsal,
   },
 ]

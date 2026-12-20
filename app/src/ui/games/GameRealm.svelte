@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { gameKind } from '../../core/games/game-course'
   import CoursePicker from '../rooms/CoursePicker.svelte'
   import { courseChoice } from '../rooms/course-choice.svelte'
   import { emitRoomReaction } from '../magic/room-reactions'
@@ -7,7 +8,8 @@
   import GameBanner from './GameBanner.svelte'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
-  import { realmGames, type RealmId } from '../../core/games/realm-content'
+  import { realmGamesFor, type RealmId } from '../../core/games/realm-content'
+  import { gameCourse } from '../../core/games/game-course'
   import { gamesFrom, startRealmGame } from '../../core/games/session'
   import GameCard from './GameCard.svelte'
   import ConstellationBoard from './ConstellationBoard.svelte'
@@ -34,9 +36,11 @@
   // The course comes from the shared course choice (the same picker as the Study Hall and Trial Chamber).
   let courseId = $derived(courseChoice.id)
   let course = $derived(builtInCourses.get(courseId) ?? builtInCourses.get('D669')!)
-  // The chosen course's study record, and the course whose question bank the classic realm games use.
+  // The chosen course's study record. Each course has its own copy of the classic realm games;
+  // the open game's course decides its questions and where its answers are recorded.
   let studyCourse = $derived(courseById(courseId))
-  const classic = courses.find(c => c.features.classicGames)!
+  let classicGames = $derived(realmGamesFor(studyCourse.id))
+  const lensCourse = courses.find(c => c.lens)
   let mastery = $derived(workshopMastery(course, workspace.state.progress))
   let recommendation = $derived(nextWorkshop(course, workspace.state.progress))
   let workshop = $state<'forge' | 'pattern' | 'pillars' | 'rope' | 'diagnosis' | 'council' | null>(null)
@@ -54,7 +58,8 @@
     issue = $state(''),
     serial = $state(0)
   let games = $derived(gamesFrom(workspace.state))
-  let info = $derived(realmGames.find(g => g.id === selected))
+  let info = $derived(selected ? realmGamesFor(gameCourse(selected)).find(g => g.id === selected) : undefined)
+  let classic = $derived(courseById(selected ? gameCourse(selected) : studyCourse.id))
   async function open(id: RealmId, replay = false) {
     if (busy) return
     busy = true
@@ -67,7 +72,7 @@
         'games',
         Math.max(
           0,
-          realmGames.findIndex(g => g.id === id),
+          classicGames.findIndex(g => g.id === id),
         ) % 4,
       )
       selected = id
@@ -201,7 +206,8 @@
       </button>
     </div>
   {:else if selected && info}
-    {#key serial}{#if selected === 'memory-constellation' && games.rounds[selected]?.board}<ConstellationBoard
+    {#key serial}{#if gameKind(selected) === 'memory-constellation' && games.rounds[selected]?.board}<ConstellationBoard
+          game={selected}
           course={classic}
           {workspace}
           {store}
@@ -324,7 +330,7 @@
     {#if studyCourse.features.classicGames}
       <h2>Classic realm games</h2>
       <div class="realm-grid">
-        {#each realmGames as g}<article class="art-panel">
+        {#each classicGames as g}<article class="art-panel">
             <GameBanner game={g.id} label={g.title} thumbnail />
             <h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3>
             <p>{g.description}</p>
@@ -343,10 +349,12 @@
             </button>
           </article>{/each}
       </div>
-      <button class="portal" aria-expanded={oracle} onclick={() => (oracle = !oracle)}>
-        {oracle ? 'Hide' : 'Open'} Oracle Lens
-      </button>
-      {#if oracle && classic.lens}<OracleLens course={classic} {workspace} {store} {onWorkspace} {onCorrect} />{/if}
+      {#if studyCourse.lens}
+        <button class="portal" aria-expanded={oracle} onclick={() => (oracle = !oracle)}>
+          {oracle ? 'Hide' : 'Open'} Oracle Lens
+        </button>
+        {#if oracle && lensCourse}<OracleLens course={lensCourse} {workspace} {store} {onWorkspace} {onCorrect} />{/if}
+      {/if}
     {/if}
     {#if studyCourse.story}<p><a class="portal" href="#/study/story">The Whispering Library</a></p>{/if}
   {/if}

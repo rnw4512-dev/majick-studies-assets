@@ -1,7 +1,9 @@
-import { sections, type D669Question } from '../d669-content'
+import type { D669Question } from '../d669-content'
+import { courseParts, questionCourse } from './game-course'
 import { realmQuestions } from './realm-content'
 export const gameQuestionById = new Map(realmQuestions.map(q => [q.id, q]))
 export function lessonPosition(q: D669Question) {
+  const { sections } = courseParts(questionCourse(q.id)).content
   const si = sections.findIndex((_, i) => q.section === 'Section ' + (i + 1))
   if (si < 0) return undefined
   const s = sections[si]

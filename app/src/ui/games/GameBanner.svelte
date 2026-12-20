@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { gameKind } from '../../core/games/game-course'
   import { backdrop, icon } from './game-art'
   import { arcadeReady } from '../magic/scene-config'
   let {
@@ -42,7 +43,8 @@
       : undefined,
   )
   let sprites = $derived(
-    relics[complete ? 'complete' : game.startsWith('whispering-library-') ? 'whispering-library' : game] ?? [],
+    relics[complete ? 'complete' : game.startsWith('whispering-library-') ? 'whispering-library' : gameKind(game)] ??
+      [],
   )
 </script>
 

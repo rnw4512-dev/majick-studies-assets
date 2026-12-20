@@ -18,9 +18,11 @@ test('rooms follow the chosen course', async ({ page }) => {
 
   await page.goto('/#/games')
   await expect(page.getByRole('heading', { name: 'The Performance Trial' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Classic realm games' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Classic realm games' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Oracle Lens/ })).toHaveCount(0)
   await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D669')
   await expect(page.getByRole('heading', { name: 'Classic realm games' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Oracle Lens/ })).toBeVisible()
   await expect(page.getByRole('heading', { name: "The Scholar's Trial" })).toBeVisible()
 
   await page.goto('/#/study/story')

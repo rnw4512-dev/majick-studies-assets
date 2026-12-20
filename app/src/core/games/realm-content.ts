@@ -1,3 +1,6 @@
+import { gameKind, gameCourse, courseGameId, type GameCourse } from './game-course'
+import { d670Questions } from '../d670-course'
+import { d670InvestigationItems, d670ConceptSortItems } from './d670-realm'
 import { questions, assessmentEligible, type D669Question } from '../d669-content'
 import { vocabularyDecisions } from './d669-decisions'
 import { pillars } from './d669-matching'
@@ -45,8 +48,15 @@ export const realmB = [
   },
 ] as const
 export const realmGames = [...realmA, ...realmB] as const
-export type RealmId = (typeof realmGames)[number]['id']
-export const isClassification = (id: string) => id === 'memory-constellation' || id === 'section-sort'
+export type RealmKind = (typeof realmGames)[number]['id']
+/** A classic game in a course: D669 keeps the original ids, D670's copies are prefixed (see game-course.ts). */
+export type RealmId = RealmKind | `d670-${RealmKind}`
+/** The classic games as a course plays them. */
+export function realmGamesFor(course: GameCourse) {
+  return realmGames.map(g => ({ ...g, id: courseGameId(course, g.id) as RealmId }))
+}
+export const isClassification = (id: string) =>
+  gameKind(id) === 'memory-constellation' || gameKind(id) === 'section-sort'
 export const sectionChoices = ['Section 1', 'Section 2', 'Section 3', 'Section 4', 'Section 5']
 // Exact cases from current-site/game-realm.js, investigationCases.D669.
 const original = [
@@ -247,8 +257,8 @@ export const investigationItems = [
       decision: q.prompt,
     })),
 ]
-export const investigationById = new Map(investigationItems.map(q => [q.id, q]))
-export const academicBankIds = new Set(questions.map(q => q.id))
+export const investigationById = new Map([...investigationItems, ...d670InvestigationItems].map(q => [q.id, q]))
+export const academicBankIds = new Set([...questions, ...d670Questions].map(q => q.id))
 // Keep the original game ID for earned Seals, but use a separate academic-concept bank.
 export const conceptSortItems: D669Question[] = [
   ...vocabularyDecisions.map(q => ({
@@ -273,13 +283,22 @@ export const conceptSortItems: D669Question[] = [
     source: 'Original classroom concept practice',
   })),
 ]
-export const conceptSortIds = new Set(conceptSortItems.map(q => q.id))
-export const realmQuestions: D669Question[] = [...questions, ...investigationItems, ...conceptSortItems]
+export const conceptSortIds = new Set([...conceptSortItems, ...d670ConceptSortItems].map(q => q.id))
+export const realmQuestions: D669Question[] = [
+  ...questions,
+  ...investigationItems,
+  ...conceptSortItems,
+  ...d670Questions,
+  ...d670InvestigationItems,
+  ...d670ConceptSortItems,
+]
 export function realmPool(id: RealmId) {
-  if (id === 'scholar-investigation') return investigationItems.map(q => q.id)
-  if (id === 'section-sort') return conceptSortItems.map(q => q.id)
-  const eligible = questions.filter(q => assessmentEligible(q) && q.options.length <= 4)
-  if (id === 'guardian-gauntlet' || id === 'hex-breaker') {
+  const d670 = gameCourse(id) === 'D670'
+  if (gameKind(id) === 'scholar-investigation')
+    return (d670 ? d670InvestigationItems : investigationItems).map(q => q.id)
+  if (gameKind(id) === 'section-sort') return (d670 ? d670ConceptSortItems : conceptSortItems).map(q => q.id)
+  const eligible = (d670 ? d670Questions : questions).filter(q => assessmentEligible(q) && q.options.length <= 4)
+  if (gameKind(id) === 'guardian-gauntlet' || gameKind(id) === 'hex-breaker') {
     // Boss battles: the WGU-format challenge set (scenario stem, four plausible options), never easier items.
     const challenge = eligible.filter(q => q.format === 'wgu-scenario' && q.options.length === 4)
     if (challenge.length >= 12) return challenge.map(q => q.id)
@@ -287,16 +306,16 @@ export function realmPool(id: RealmId) {
   const applied = eligible.filter(q =>
     /\b(student|child|teacher|classroom|learner|reader|writer|instruction|lesson)\b/i.test(q.prompt),
   )
-  return (id === 'guardian-gauntlet' && applied.length >= 12 ? applied : eligible).map(q => q.id)
+  return (gameKind(id) === 'guardian-gauntlet' && applied.length >= 12 ? applied : eligible).map(q => q.id)
 }
 export const realmCount = (id: RealmId) =>
-  id === 'guardian-gauntlet'
+  gameKind(id) === 'guardian-gauntlet'
     ? 12
-    : id === 'hex-breaker'
+    : gameKind(id) === 'hex-breaker'
       ? 8
-      : id === 'memory-constellation'
+      : gameKind(id) === 'memory-constellation'
         ? 5
-        : id === 'section-sort'
+        : gameKind(id) === 'section-sort'
           ? 10
           : 5
 
