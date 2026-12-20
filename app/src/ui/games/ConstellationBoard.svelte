@@ -10,6 +10,7 @@
   import { gameQuestionById, lessonPosition, summarizeAnswers } from '../../core/games/analytics'
   import { gameGuardian } from '../../core/games/guardian'
   let {
+    game = 'memory-constellation',
     course,
     workspace,
     store,
@@ -18,6 +19,7 @@
     onReplay,
     onFinish,
   }: {
+    game?: string
     course: Course
     workspace: Workspace
     store: LocalWorkspaceStore
@@ -26,7 +28,7 @@
     onReplay: () => void
     onFinish: () => void
   } = $props()
-  let r = $derived(gamesFrom(workspace.state).rounds['memory-constellation'])
+  let r = $derived(gamesFrom(workspace.state).rounds[game])
   let b = $derived(r.board!)
   let clues = $derived(r.slots.map(s => gameQuestionById.get(s.id)!))
   let choices = $derived(r.slots[0].options ?? [])
@@ -93,7 +95,7 @@
       if (owned) focusStar('answer')
       return
     }
-    if (await change(s => selectMatchClue(s, id))) {
+    if (await change(s => selectMatchClue(s, id, game))) {
       await tick()
       if (owned && version === focusVersion && document.activeElement === origin) focusStar('answer')
     }
@@ -105,7 +107,7 @@
     const id = b.selected,
       correct = gameQuestionById.get(id)?.answer === choice
     flash = false
-    if (await change(s => matchStar(s, choice))) {
+    if (await change(s => matchStar(s, choice, game))) {
       await tick()
       flash = true
       const mayMove =
@@ -147,14 +149,10 @@
 </script>
 
 <article class="game-card constellation art-panel" bind:this={root}>
-  <GameBanner
-    game="memory-constellation"
-    complete={r.complete}
-    label={r.complete ? 'Constellation complete' : 'Memory Constellation'}
-  />
+  <GameBanner {game} complete={r.complete} label={r.complete ? 'Constellation complete' : 'Memory Constellation'} />
   <BossArena
     boss="astrologer"
-    rematch={bossRematch(workspace.state, 'memory-constellation')}
+    rematch={bossRematch(workspace.state, game)}
     {ward}
     {hearts}
     damage={r.complete ? 0 : starDamage}

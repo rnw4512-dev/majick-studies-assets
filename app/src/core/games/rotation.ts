@@ -1,5 +1,5 @@
-import { assessmentEligible, conceptEvidence, type D669Question } from '../d669-content'
-import { studyFrom } from '../d669-study'
+import { gameKind, gameCourse, courseParts } from './game-course'
+import { assessmentEligible, type D669Question } from '../d669-content'
 import type { WorkspaceState } from '../workspace'
 export type Exposure = { count: number; last: number }
 export type Rotation = { clock: number; seen: Record<string, Exposure>; lastBank: Record<string, string[]> }
@@ -17,6 +17,9 @@ function hash(s: string) {
   return h >>> 0
 }
 export function rotatedBank(state: WorkspaceState, rotation: Rotation, game: string, pool: string[], count: number) {
+  // Fresh questions are judged against the study history of the course this game belongs to.
+  const { content, study: engine } = courseParts(gameCourse(game))
+  const attempts = engine.studyFrom(state.progress).attempts
   const unique = new Map<string, D669Question>()
   for (const id of pool) {
     const q = byId.get(id)
@@ -24,13 +27,13 @@ export function rotatedBank(state: WorkspaceState, rotation: Rotation, game: str
   }
   if (
     !Number.isInteger(count) ||
-    count < (game === 'scholar-investigation' || game === 'section-sort' ? 2 : 5) ||
+    count < (gameKind(game) === 'scholar-investigation' || gameKind(game) === 'section-sort' ? 2 : 5) ||
     count > 50 ||
     unique.size < count
   )
     throw Error('Not enough distinct eligible questions for this game.')
   const historical = new Map<string, Exposure>()
-  for (const [i, a] of studyFrom(state.progress).attempts.entries()) {
+  for (const [i, a] of attempts.entries()) {
     const q = byId.get(a.question)
     if (!q) continue
     const key = promptKey(q),
@@ -64,7 +67,7 @@ export function rotatedBank(state: WorkspaceState, rotation: Rotation, game: str
       tie: hash(game + ':' + rotation.clock + ':' + q.id),
     }
   }
-  const concepts = conceptEvidence(studyFrom(state.progress).attempts)
+  const concepts = content.conceptEvidence(attempts)
   const transfer = (q: D669Question) => {
     const e = q.conceptId ? concepts.get(q.conceptId) : undefined
     return !!e && (e.missed > 0 || e.correct === 1)
@@ -92,7 +95,7 @@ export function rotatedBank(state: WorkspaceState, rotation: Rotation, game: str
     if (!next) throw Error('Not enough unique match pairs.')
     selected.push(next)
     sections.set(next.section, (sections.get(next.section) ?? 0) + 1)
-    if (game === 'memory-constellation')
+    if (gameKind(game) === 'memory-constellation')
       for (let i = candidates.length - 1; i >= 0; i--)
         if (matchKey(candidates[i]) === matchKey(next)) candidates.splice(i, 1)
   }

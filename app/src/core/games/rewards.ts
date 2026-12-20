@@ -24,6 +24,12 @@ export const GAME_IDS = [
   'section-sort',
   'scholar-investigation',
   'oracle-lens',
+  // D670's copies of the classic realm games earn their own Realm Seals.
+  'd670-guardian-gauntlet',
+  'd670-memory-constellation',
+  'd670-hex-breaker',
+  'd670-section-sort',
+  'd670-scholar-investigation',
 ] as const
 export type GameId = (typeof GAME_IDS)[number]
 export function isRewardGame(id: string): id is GameId {

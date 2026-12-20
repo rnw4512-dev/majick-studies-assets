@@ -1,3 +1,4 @@
+import { gameKind, courseParts, questionCourse } from './game-course'
 import { assessmentEligible, questions, currentOption } from '../d669-content'
 import {
   academicBankIds,
@@ -9,7 +10,6 @@ import {
   matchKey,
   type RealmId,
 } from './realm-content'
-import { updateStudy, recordStudyAnswer } from '../d669-study'
 import type { WorkspaceState, JsonObject } from '../workspace'
 import { gameQuestionById, summarizeAnswers, type GameAnswer } from './analytics'
 import { updateMending, MENDING_DELAY, type MendQueue } from './mending'
@@ -66,7 +66,7 @@ export function gameExpected(game: string, q: NonNullable<ReturnType<typeof curr
 }
 function expectedOptions(game: string, id: string, slots: Slot[]) {
   const q = gameQuestionById.get(id)!
-  return game === 'memory-constellation' ? slots.map(s => gameQuestionById.get(s.id)!.answer) : q.options
+  return gameKind(game) === 'memory-constellation' ? slots.map(s => gameQuestionById.get(s.id)!.answer) : q.options
 }
 function validRound(v: unknown, id: string): v is GameRound {
   if (
@@ -100,17 +100,17 @@ function validRound(v: unknown, id: string): v is GameRound {
       s =>
         record(s) &&
         known(s.id) &&
-        (id === 'scholar-investigation'
+        (gameKind(id) === 'scholar-investigation'
           ? investigationById.has(s.id)
-          : id === 'section-sort'
+          : gameKind(id) === 'section-sort'
             ? conceptSortIds.has(s.id)
             : academicBankIds.has(s.id)) &&
-        (id === 'hex-breaker'
+        (gameKind(id) === 'hex-breaker'
           ? typeof s.claim === 'string' &&
             gameQuestionById.get(s.id)!.options.includes(s.claim) &&
             (s.judgment === undefined || s.judgment === 'valid' || s.judgment === 'hexed')
           : s.claim === undefined && s.judgment === undefined) &&
-        (id === 'scholar-investigation'
+        (gameKind(id) === 'scholar-investigation'
           ? Array.isArray(s.inspected) &&
             s.inspected.length <= 3 &&
             new Set(s.inspected).size === s.inspected.length &&
@@ -134,7 +134,7 @@ function validRound(v: unknown, id: string): v is GameRound {
     )
   )
     return false
-  if (id === 'memory-constellation' && v.board !== undefined) return validMatchBoard(v, slots as Slot[])
+  if (gameKind(id) === 'memory-constellation' && v.board !== undefined) return validMatchBoard(v, slots as Slot[])
   if (
     !v.answers.every(
       (a, i) =>
@@ -148,13 +148,13 @@ function validRound(v: unknown, id: string): v is GameRound {
         typeof a.independent === 'boolean' &&
         typeof a.repair === 'boolean' &&
         a.repair === slots[i]?.repair &&
-        (id === 'hex-breaker'
+        (gameKind(id) === 'hex-breaker'
           ? typeof a.judgmentCorrect === 'boolean' &&
             ['valid', 'hexed'].includes(String(slots[i].judgment)) &&
             a.judgmentCorrect ===
               (slots[i].judgment === (slots[i].claim === gameQuestionById.get(a.id)!.answer ? 'valid' : 'hexed'))
           : a.judgmentCorrect === undefined) &&
-        (id !== 'scholar-investigation' || slots[i].inspected?.length === 3),
+        (gameKind(id) !== 'scholar-investigation' || slots[i].inspected?.length === 3),
     )
   )
     return false
@@ -270,7 +270,10 @@ function withCurrentOptions(saved: unknown): unknown {
   if (Array.isArray(r.answers))
     for (const a of r.answers)
       if (record(a))
-        a.choice = r.game === 'memory-constellation' ? ids.reduce((t, id) => map(id, t), a.choice) : map(a.id, a.choice)
+        a.choice =
+          gameKind(String(r.game)) === 'memory-constellation'
+            ? ids.reduce((t, id) => map(id, t), a.choice)
+            : map(a.id, a.choice)
   if (typeof r.removed === 'string') r.removed = map(r.assistId, r.removed)
   if (record(r.board) && record(r.board.last))
     r.board.last.choice = ids.reduce((t, id) => map(id, t), r.board.last.choice)
@@ -287,11 +290,11 @@ function makeSlot(game: string, id: string, repair: boolean, seed: number): Slot
   const q = gameQuestionById.get(id)!,
     options = shuffledOptions(q, seed),
     slot: Slot = { id, repair, options }
-  if (game === 'hex-breaker') {
+  if (gameKind(game) === 'hex-breaker') {
     const wrong = options.filter(o => o !== q.answer)
     slot.claim = seed % 3 === 0 ? q.answer : wrong[seed % wrong.length]
   }
-  if (game === 'scholar-investigation') slot.inspected = []
+  if (gameKind(game) === 'scholar-investigation') slot.inspected = []
   return slot
 }
 export const BOSS_FOR = {
@@ -301,10 +304,12 @@ export const BOSS_FOR = {
   'memory-constellation': 'astrologer',
   'section-sort': 'sorting-master',
 } as const
-export const isBossGame = (id: string): id is keyof typeof BOSS_FOR => Object.hasOwn(BOSS_FOR, id)
+export const isBossGame = (id: string) => Object.hasOwn(BOSS_FOR, gameKind(id))
+/** The boss a classic game's round is fought against, in any course. */
+export const bossFor = (id: string) => BOSS_FOR[gameKind(id) as keyof typeof BOSS_FOR]
 // Games whose question pool is the challenge set (rotated, ordered harder → hardest).
 const challengeGame = (id: string) =>
-  id === 'guardian-gauntlet' || id === 'hex-breaker' || id === 'scholar-investigation'
+  gameKind(id) === 'guardian-gauntlet' || gameKind(id) === 'hex-breaker' || gameKind(id) === 'scholar-investigation'
 export const bossRematch = (s: WorkspaceState, id: string) =>
   challengeGame(id) && !!s.rewards.receipts['game:seal:' + id]
 // Rematches retain the entire eligible challenge pool. Narrowing to difficulty 5
@@ -353,7 +358,7 @@ export function oracleMendingPending(s: WorkspaceState, mode: 'diagnosis' | 'cla
   return !!gamesFrom(s).mending['oracle:' + mode + ':' + id]
 }
 export function judgeHex(s: WorkspaceState, game: string, value: 'valid' | 'hexed') {
-  if (game !== 'hex-breaker' || !['valid', 'hexed'].includes(value)) return
+  if (gameKind(game) !== 'hex-breaker' || !['valid', 'hexed'].includes(value)) return
   edit(s, g => {
     const r = g.rounds[game],
       slot = r?.slots[r.index],
@@ -373,7 +378,7 @@ export function judgeHex(s: WorkspaceState, game: string, value: 'valid' | 'hexe
   })
 }
 export function inspectEvidence(s: WorkspaceState, game: string, index: number) {
-  if (game !== 'scholar-investigation' || !Number.isInteger(index) || index < 0 || index > 2) return
+  if (gameKind(game) !== 'scholar-investigation' || !Number.isInteger(index) || index < 0 || index > 2) return
   edit(s, g => {
     const r = g.rounds[game]
     if (r && !r.complete && r.answers.length === r.index) {
@@ -387,8 +392,8 @@ export function canAnswerGame(r: GameRound) {
   return (
     !r.board &&
     !!slot &&
-    (r.game !== 'hex-breaker' || slot.judgment === 'hexed') &&
-    (r.game !== 'scholar-investigation' || slot.inspected?.length === 3)
+    (gameKind(r.game) !== 'hex-breaker' || slot.judgment === 'hexed') &&
+    (gameKind(r.game) !== 'scholar-investigation' || slot.inspected?.length === 3)
   )
 }
 export function startRotatingGame(
@@ -413,7 +418,7 @@ export function startGame(
 ) {
   if (
     !validGame(game) ||
-    ids.length < (game === 'scholar-investigation' ? 2 : 5) ||
+    ids.length < (gameKind(game) === 'scholar-investigation' ? 2 : 5) ||
     ids.length > 50 ||
     new Set(ids).size !== ids.length ||
     ids.some(id => {
@@ -421,9 +426,9 @@ export function startGame(
       return (
         !q ||
         !assessmentEligible(q) ||
-        (game === 'scholar-investigation'
+        (gameKind(game) === 'scholar-investigation'
           ? !investigationById.has(id)
-          : game === 'section-sort'
+          : gameKind(game) === 'section-sort'
             ? !conceptSortIds.has(id)
             : !academicBankIds.has(id))
       )
@@ -435,7 +440,7 @@ export function startGame(
     if (new Set(ids.map(id => promptKey(gameQuestionById.get(id)!))).size !== ids.length)
       throw Error('Duplicate question prompts.')
     if (
-      game === 'memory-constellation' &&
+      gameKind(game) === 'memory-constellation' &&
       new Set(ids.map(id => matchKey(gameQuestionById.get(id)!))).size !== ids.length
     )
       throw Error('Duplicate match answers.')
@@ -476,7 +481,9 @@ export function startGame(
       due: {},
       complete: false,
       guided,
-      ...(game === 'memory-constellation' ? { board: { selected: null, linked: [], misses: [], last: null } } : {}),
+      ...(gameKind(game) === 'memory-constellation'
+        ? { board: { selected: null, linked: [], misses: [], last: null } }
+        : {}),
     }
   })
 }
@@ -533,7 +540,9 @@ export function currentGameQuestion(r: GameRound) {
 export function gameOptions(r: GameRound) {
   const slot = r.slots[r.index],
     options = slot?.options ?? currentGameQuestion(r)?.options ?? []
-  return r.game === 'hex-breaker' && slot?.judgment === 'hexed' ? options.filter(o => o !== slot.claim) : options
+  return gameKind(r.game) === 'hex-breaker' && slot?.judgment === 'hexed'
+    ? options.filter(o => o !== slot.claim)
+    : options
 }
 export function assistGame(state: WorkspaceState, game: string) {
   edit(state, g => {
@@ -553,7 +562,9 @@ export function assistGame(state: WorkspaceState, game: string) {
     r.assistId = q.id
     r.removed = q.keyClue?.trim()
       ? null
-      : (gameOptions(r).find(o => o !== q.answer && (game !== 'hex-breaker' || o !== r.slots[r.index].claim)) ?? null)
+      : (gameOptions(r).find(
+          o => o !== q.answer && (gameKind(game) !== 'hex-breaker' || o !== r.slots[r.index].claim),
+        ) ?? null)
   })
 }
 export function answerGame(state: WorkspaceState, game: string, choice: string) {
@@ -588,13 +599,18 @@ function recordGameDecision(
   r.moves++
   const slot = r.slots[r.index],
     judgmentCorrect =
-      r.game === 'hex-breaker' ? slot.judgment === (slot.claim === q.answer ? 'valid' : 'hexed') : undefined
+      gameKind(r.game) === 'hex-breaker' ? slot.judgment === (slot.claim === q.answer ? 'valid' : 'hexed') : undefined
   if (judgmentCorrect !== undefined) r.answers[r.answers.length - 1].judgmentCorrect = judgmentCorrect
   const gameCorrect = correct && judgmentCorrect !== false
   r.streak = gameCorrect ? r.streak + 1 : 0
   r.bestStreak = Math.max(r.bestStreak, r.streak)
-  if (academicBankIds.has(q.id) && !isClassification(r.game))
-    updateStudy(state, study => recordStudyAnswer(state, study, q, choice, independent ? 'independent' : 'guided'))
+  // A game answer is study evidence in the course its question belongs to.
+  if (academicBankIds.has(q.id) && !isClassification(r.game)) {
+    const { study: engine } = courseParts(questionCourse(q.id))
+    engine.updateStudy(state, study =>
+      engine.recordStudyAnswer(state, study, q, choice, independent ? 'independent' : 'guided'),
+    )
+  }
   if (isClassification(r.game)) return
   const spark = 'game:mending:' + q.id,
     hadSpark = !!state.rewards.receipts[spark]
@@ -656,17 +672,17 @@ function finishGame(state: WorkspaceState, g: GameState, r: GameRound) {
       }
   }
 }
-export function selectMatchClue(state: WorkspaceState, id: string) {
+export function selectMatchClue(state: WorkspaceState, id: string, game: string = 'memory-constellation') {
   edit(state, g => {
-    const r = g.rounds['memory-constellation'],
+    const r = g.rounds[game],
       b = r?.board
     if (!r || !b || r.complete || b.linked.includes(id) || !r.slots.some(s => s.id === id)) return
     b.selected = id
   })
 }
-export function matchStar(state: WorkspaceState, choice: string) {
+export function matchStar(state: WorkspaceState, choice: string, game: string = 'memory-constellation') {
   edit(state, g => {
-    const r = g.rounds['memory-constellation'],
+    const r = g.rounds[game],
       b = r?.board
     if (
       !r ||

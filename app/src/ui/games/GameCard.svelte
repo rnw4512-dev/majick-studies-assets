@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { gameKind } from '../../core/games/game-course'
   import type { Course } from '../../core/courses'
   import { tick, onMount } from 'svelte'
   import { icon, rewardIcon, rewardIcons } from './game-art'
@@ -22,7 +23,7 @@
     gameExpected,
     bossRematch,
     isBossGame,
-    BOSS_FOR,
+    bossFor,
   } from '../../core/games/session'
   import { investigationById, academicBankIds, isClassification } from '../../core/games/realm-content'
   import { gameGuardian } from '../../core/games/guardian'
@@ -252,7 +253,9 @@
           : scenes[Math.min(scenes.length - 1, Math.floor((number - 1) / 3))]}
       </p>
       <div class="question-heading">
-        <h2 tabindex="-1" bind:this={anchor}>{game === 'memory-constellation' ? q.keyClue || q.prompt : q.prompt}</h2>
+        <h2 tabindex="-1" bind:this={anchor}>
+          {gameKind(game) === 'memory-constellation' ? q.keyClue || q.prompt : q.prompt}
+        </h2>
         {#if guardian}<div class="companion" data-testid="game-guardian">
             {#if guardian.canon}<img
                 class:reaction={reaction > 0 && !!answer}
@@ -270,7 +273,7 @@
       </div>
       {#if gameCorrect && reaction > 0}<span class="card-poof" aria-hidden="true">✦</span>{/if}
       {#if isBossGame(game)}<BossArena
-          boss={BOSS_FOR[game]}
+          boss={bossFor(game)}
           rematch={bossRematch(workspace.state, game)}
           {ward}
           {hearts}
@@ -278,7 +281,7 @@
           answered={r.answers.length}
           lastCorrect={r.answers.at(-1)?.repair ? undefined : r.answers.at(-1)?.correct}
           {guardian}
-          conceptOptions={game === 'section-sort' ? options : []}
+          conceptOptions={gameKind(game) === 'section-sort' ? options : []}
         />
         <div class="ward-panel" class:ward-broken={ward === 0}>
           <div class="ward-info">
@@ -300,7 +303,7 @@
           Matching and sorting are practice only. No study attempts or academic XP are recorded.
         </small>{/if}
       {#if q && !academicBankIds.has(q.id)}<small>Practice — not an official WGU question</small>{/if}
-      {#if game === 'hex-breaker'}<div class="claim">
+      {#if gameKind(game) === 'hex-breaker'}<div class="claim">
           <strong>⬡ Claim: {slot?.claim}</strong>
           <div class="mechanic-controls">
             <button
@@ -335,10 +338,10 @@
             </button>{/each}
         </div>
         <small>Open all three evidence cards before choosing.</small>{/if}
-      {#if game !== 'hex-breaker' || slot?.judgment === 'hexed' || answer}<div
+      {#if gameKind(game) !== 'hex-breaker' || slot?.judgment === 'hexed' || answer}<div
           class="game-options"
           class:locked-options={!!investigation && !canAnswerGame(r) && !answer}
-          class:star-options={game === 'memory-constellation'}
+          class:star-options={gameKind(game) === 'memory-constellation'}
         >
           {#if investigation && !canAnswerGame(r) && !answer}<small class="locked-hint">
               Open all three evidence cards to unlock these answers.
@@ -351,15 +354,18 @@
               onclick={() => submit(option)}
             >
               <span aria-hidden="true">{String.fromCharCode(65 + i)}.</span>
-              {#if game === 'memory-constellation'}<span class="answer-star" aria-hidden="true">✧</span>{/if}
-              {optionLabel(option)}{#if answer && answer.choice === option && game === 'section-sort'}
+              {#if gameKind(game) === 'memory-constellation'}<span class="answer-star" aria-hidden="true">✧</span>{/if}
+              {optionLabel(option)}{#if answer && answer.choice === option && gameKind(game) === 'section-sort'}
                 <img class="reward-icon" src={icon(rewardIcons.pick)} alt="Your pick" />{/if}{#if option === r.removed}
                 · Removed by Assist{/if}{#if answer && option === expected}
                 ✓{/if}
             </button>
           {/each}
         </div>{/if}
-      {#if game === 'memory-constellation'}<div class="constellation-links" aria-label="Constellation progress">
+      {#if gameKind(game) === 'memory-constellation'}<div
+          class="constellation-links"
+          aria-label="Constellation progress"
+        >
           {#each r.slots as star, i}<span
               class:linked={r.answers[i]?.correct}
               class:missed={!!r.answers[i] && !r.answers[i].correct}
@@ -378,7 +384,7 @@
             {#if !answer.correct}<p class="miss"><b>Your answer</b> {answer.choice}</p>{/if}
             <p class="right-answer"><b>Correct answer</b> {optionLabel(expected)}</p>
           </div>
-          {#if game === 'hex-breaker'}{#if slot?.judgment === 'hexed' && gameCorrect}<p>
+          {#if gameKind(game) === 'hex-breaker'}{#if slot?.judgment === 'hexed' && gameCorrect}<p>
                 <img class="reward-icon" src={icon(rewardIcons.hex)} alt="" /> Hex shattered
               </p>{/if}
             <p>
@@ -399,7 +405,7 @@
                 {busy}
                 onSave={note =>
                   change(s => course.study.updateStudy(s, d => course.study.saveReasoning(d, q!.id, note)))}
-              />{/key}{/if}{#if game !== 'memory-constellation' && q.distractorRationales?.length === q.options.length}<details>
+              />{/key}{/if}{#if gameKind(game) !== 'memory-constellation' && q.distractorRationales?.length === q.options.length}<details>
               <summary>Review every answer choice</summary>
               <ul>
                 {#each q.options as option, i}<li>
@@ -468,7 +474,7 @@
     {:else if result}
       <h2 tabindex="-1" bind:this={anchor}>Round complete</h2>
       {#if isBossGame(game)}<BossArena
-          boss={BOSS_FOR[game]}
+          boss={bossFor(game)}
           rematch={bossRematch(workspace.state, game)}
           {ward}
           {hearts}
@@ -515,7 +521,7 @@
         {#if onNextChapter}<button class="portal" onclick={onNextChapter}>
             Next chapter →
           </button>{/if}{#if onReplay}<button class="portal" onclick={onReplay}>
-            {game === 'guardian-gauntlet' && ward > 0 ? 'Retry' : 'Replay'}
+            {gameKind(game) === 'guardian-gauntlet' && ward > 0 ? 'Retry' : 'Replay'}
           </button>{/if}<button class="portal" onclick={onFinish}>
           {realm ? 'Return to Game Realm' : 'Return to chapters'}
         </button>

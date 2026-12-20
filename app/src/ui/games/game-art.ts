@@ -1,4 +1,5 @@
 import { sceneUrl } from '../magic/scene-config'
+import { gameKind } from '../../core/games/game-course'
 export const backdrops = {
   forge: 'hex-breaker-workshop-v1',
   pattern: 'five-gate-hall-v1',
@@ -19,7 +20,8 @@ export const backdrops = {
   focus: 'focus-reading-room-v1',
 } as const
 export function backdrop(game: string, complete = false) {
-  const key = complete ? 'complete' : game.startsWith('whispering-library-') ? 'whispering-library' : game
+  const kind = gameKind(game)
+  const key = complete ? 'complete' : kind.startsWith('whispering-library-') ? 'whispering-library' : kind
   const name = backdrops[key as keyof typeof backdrops]
   return name
     ? { full: sceneUrl('games/' + name + '.webp'), compact: sceneUrl('games/' + name + '-820.webp') }
