@@ -224,22 +224,32 @@
   <div class="d669-glass">
     <h3>Interactive game practice</h3>
     <p>
-      Guided game results are kept separate from independent mastery. Recommendations prioritize missed activities, then
-      unseen content.
+      Recommendations prioritize independent mistakes, then earlier practice gaps and activities not yet attempted
+      independently.
     </p>
     {#if gameNext}<p>
         <strong>Recommended game:</strong>
-        {gameNext.title} — {gameNext.missed
-          ? gameNext.missed + ' activities to repair'
-          : gameNext.unseen + ' unseen activities'}.
-      </p>{:else}<p>All current workshop activities have a correct latest result.</p>{/if}
+        {gameNext.title} — {gameNext.reason}.
+      </p>{:else if gameReport.length}<p>
+        All current workshop activities have a correct latest independent result.
+      </p>{/if}
     <div class="d669-grid">
       {#each gameReport as g}<article class="section-card">
           <h4>{g.title}</h4>
-          <p>{g.correct}/{g.attempted} latest guided correct · {g.missed} to repair · {g.unseen} unseen</p>
-          <progress aria-label={g.title + ' practice coverage'} max={Math.max(1, g.total)} value={g.attempted}
+          <p>
+            {g.independentCorrect}/{g.independentAttempted} latest independent correct · {g.independentMissed} to repair
+          </p>
+          <progress
+            aria-label={g.title + ' independent coverage'}
+            max={Math.max(1, g.total)}
+            value={g.independentAttempted}
           ></progress>
-          <p>{g.accuracy === null ? 'Not yet practiced' : g.accuracy + '% guided accuracy'}</p>
+          <p>{g.independentAttempted}/{g.total} independent coverage · {g.guidedAttempted} guided activities</p>
+          <p>
+            {g.independentAccuracy === null
+              ? 'No independent evidence yet'
+              : g.independentAccuracy + '% latest independent accuracy'}
+          </p>
         </article>{/each}
     </div>
     <a class="portal" href="#/games">Open Game Realm <PortalArrow /></a>

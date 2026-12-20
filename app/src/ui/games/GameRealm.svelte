@@ -245,12 +245,11 @@
       <p>Guardian-powered practice · {Object.keys(games.mending).length} items awaiting mending</p>
     </header>
     {#if recommendation}<article class="art-panel">
-        <h3>Recommended guided quest</h3>
+        <h3>Recommended next quest</h3>
         <p>
-          {recommendation.title} · {recommendation.missed
-            ? recommendation.missed + ' activities to repair'
-            : recommendation.unseen + ' unseen activities'}
+          {recommendation.title} · {recommendation.reason}
         </p>
+        <p>Continue any saved round, then choose Independent challenge to demonstrate mastery.</p>
         <button class="portal" onclick={() => (workshop = recommendation!.id)}>Start recommended game</button>
       </article>{/if}
     <section class="featured-workshops" aria-label="New interactive learning games">
