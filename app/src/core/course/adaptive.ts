@@ -1,7 +1,7 @@
 // Course-neutral version of the former adaptive-learning.ts; the D669 binding keeps the old module name.
 import type { CourseContent, CourseQuestion } from './content'
 import type { Study, StudyEngine, AssessmentResult } from './study'
-import { assessmentEligible } from './content'
+import { assessmentEligible, belongsToLesson, belongsToTopic } from './content'
 
 export type Evidence = {
   correct: boolean
@@ -128,7 +128,111 @@ export function createAdaptive(content: CourseContent, engine: StudyEngine) {
           a.question.id.localeCompare(b.question.id),
       )
   }
-  return { adaptivePool, adaptiveEvidence, adaptiveMission, grimoireEntries }
+  // Personalized repair paths use validated latest independent/test answers, never a guided
+  // correction or a count of repeats as proof of a concept misconception.
+  const promptKey = (q: CourseQuestion) => q.prompt.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ')
+  function lessonLink(q: CourseQuestion) {
+    const section = content.sections.findIndex((_, i) => q.section === 'Section ' + (i + 1))
+    const lessons = content.sections[section]?.lessons ?? []
+    // Prefer explicit topic IDs over cross-linked review questions.
+    for (const explicit of [true, false]) {
+      for (const [lesson, l] of lessons.entries()) {
+        const topic =
+          l.sublessons?.findIndex(t => (explicit ? q.topicId === t.id || q.lessonId === t.id : belongsToTopic(q, t))) ??
+          -1
+        if (topic >= 0)
+          return {
+            section,
+            lesson,
+            topic,
+            title: l.sublessons![topic].title,
+            key: section + ':' + lesson + ':' + topic,
+          }
+      }
+    }
+    const lesson = lessons.findIndex(l => belongsToLesson(q, l))
+    return lesson < 0
+      ? undefined
+      : { section, lesson, topic: 0, title: lessons[lesson].title, key: section + ':' + lesson }
+  }
+  function repairMissions(study: Study, now = Date.now()) {
+    const history = adaptiveEvidence(study, now)
+    const exposed = new Set(
+      study.attempts.flatMap(a => {
+        const q = content.byId.get(a.question)
+        return q ? [promptKey(q)] : []
+      }),
+    )
+    const links = new Map(adaptivePool.map(q => [q.id, lessonLink(q)]))
+    const groupKey = (q: CourseQuestion) =>
+      q.conceptId ? 'concept:' + q.conceptId : links.get(q.id) ? 'topic:' + links.get(q.id)!.key : 'item:' + q.id
+    const groups = new Map<string, CourseQuestion[]>()
+    for (const q of adaptivePool) {
+      if (history.get(q.id)?.correct !== false) continue
+      const key = groupKey(q),
+        group = groups.get(key) ?? []
+      group.push(q)
+      groups.set(key, group)
+    }
+    return [...groups]
+      .map(([key, unresolved]) => {
+        const missed = [...unresolved].sort(
+          (a, b) =>
+            history.get(b.id)!.misses - history.get(a.id)!.misses || history.get(b.id)!.last - history.get(a.id)!.last,
+        )
+        const question = missed[0],
+          evidence = history.get(question.id)!,
+          link = links.get(question.id)
+        const seen = new Set(exposed)
+        const fresh = adaptivePool
+          .filter(q => {
+            // For untagged items only offer related lesson practice, not claimed concept transfer.
+            const related = question.conceptId
+              ? q.conceptId === question.conceptId
+              : !!link && links.get(q.id)?.key === link.key
+            const prompt = promptKey(q)
+            if (!related || seen.has(prompt)) return false
+            seen.add(prompt)
+            return true
+          })
+          .sort(
+            (a, b) => Math.abs((a.difficulty ?? 3) - 4) - Math.abs((b.difficulty ?? 3) - 4) || a.id.localeCompare(b.id),
+          )
+          .slice(0, 3)
+        const retrySeen = new Set<string>()
+        const retry = missed
+          .filter(q => {
+            const prompt = promptKey(q)
+            if (retrySeen.has(prompt)) return false
+            retrySeen.add(prompt)
+            return true
+          })
+          .slice(0, 3)
+        const index = question.options.indexOf(evidence.chosen)
+        return {
+          key,
+          title: question.conceptId ? question.conceptId.replaceAll('-', ' ') : (link?.title ?? 'Individual question'),
+          kind: question.conceptId ? ('concept' as const) : ('lesson' as const),
+          question,
+          chosen: evidence.chosen,
+          explanation: question.distractorRationales?.[index] ?? question.why,
+          rule: question.conceptRule,
+          link,
+          unresolved: missed.length,
+          repeated: missed.filter(q => history.get(q.id)!.misses >= 2).length,
+          fresh,
+          retry,
+        }
+      })
+      .sort(
+        (a, b) =>
+          b.repeated - a.repeated ||
+          b.unresolved - a.unresolved ||
+          Number(b.kind === 'concept') - Number(a.kind === 'concept') ||
+          a.key.localeCompare(b.key),
+      )
+  }
+  return { adaptivePool, adaptiveEvidence, adaptiveMission, grimoireEntries, repairMissions }
 }
 
 export type Adaptive = ReturnType<typeof createAdaptive>
