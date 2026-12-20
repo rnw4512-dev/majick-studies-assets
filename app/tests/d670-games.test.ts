@@ -23,6 +23,13 @@ describe('D670 game pack', () => {
     expect(p.diagnosis.map(d => d.id)).toEqual(ids)
     expect(p.diagnosis.every(d => d.options.includes(d.answer))).toBe(true)
   })
+  it('routes Section 1 competency review to the Oracle and Pattern activities', () => {
+    const id = 'd670-s1-review'
+    const decisions = p.diagnosis.filter(d => d.topic === id)
+    expect(decisions).toHaveLength(10)
+    expect(decisions.every(d => d.competency === '2068.3.1')).toBe(true)
+    expect(p.pattern.filter(a => a.topic === id)).toHaveLength(2)
+  })
   it('routes each new intervention topic to the Oracle and adds practical game activities', () => {
     const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14, 'd670-2-2-review': 14 }
     for (const [id, count] of Object.entries(counts)) {
@@ -107,6 +114,20 @@ describe('D670 game pack', () => {
     expect(p.forge.filter(a => a.topic === id)).toHaveLength(3)
     expect(p.pattern.filter(a => a.topic === id)).toHaveLength(2)
     expect(p.council.filter(d => d.topic === id)).toHaveLength(2)
+  })
+  it('adds extended vocabulary and cumulative review activities to the learning games', () => {
+    for (const [id, count, forge, pattern, council] of [
+      ['d670-2-4-4', 16, 2, 2, 2],
+      ['d670-2-4-review', 10, 0, 1, 1],
+      ['d670-s2-review', 17, 0, 1, 2],
+    ] as const) {
+      const decisions = p.diagnosis.filter(d => d.topic === id)
+      expect(decisions).toHaveLength(count)
+      expect(decisions.every(d => d.competency === '2068.3.2')).toBe(true)
+      expect(p.forge.filter(a => a.topic === id)).toHaveLength(forge)
+      expect(p.pattern.filter(a => a.topic === id)).toHaveLength(pattern)
+      expect(p.council.filter(d => d.topic === id)).toHaveLength(council)
+    }
   })
   it('gives every council case evidence, an answer among its options and a reason for every option', () => {
     for (const d of p.council) {

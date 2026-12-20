@@ -41,7 +41,20 @@ describe('shared course engine', () => {
       'Characteristics of Literacy Acquisition',
       'The Impact of Vocabulary on Reading Comprehension',
       'Planning for Instruction',
+      'Section 1 Review',
     ])
+  })
+
+  it('places the Section 1 competency review after the three lessons', () => {
+    const lesson = d670Content.sections[0].lessons.at(-1)!
+    expect(lesson.id).toBe('d670-s1-review')
+    expect(lesson.sublessons![0].id).toBe('d670-s1-review')
+    const questions = d670Questions.filter(q => q.topicId === 'd670-s1-review')
+    expect(questions).toHaveLength(10)
+    expect(questions.every(q => q.section === 'Section 1' && assessmentEligible(q))).toBe(true)
+    expect(
+      questions.filter(q => q.answer.length >= Math.max(...q.options.map(o => o.length))).length,
+    ).toBeLessThanOrEqual(3)
   })
 
   it('ships no WGU-supplied quiz or test items (Aetheria is public)', () => {
@@ -171,6 +184,35 @@ describe('shared course engine', () => {
     expect(
       questions.filter(q => q.answer.length >= Math.max(...q.options.map(o => o.length))).length,
     ).toBeLessThanOrEqual(4)
+  })
+
+  it('maps extended vocabulary practice and Lesson 4 review to their existing lesson', () => {
+    const lesson = d670Content.sections[1].lessons[3]
+    for (const [id, title, count] of [
+      ['d670-2-4-4', 'Extended Vocabulary Practice', 16],
+      ['d670-2-4-review', 'Lesson 4: Vocabulary Instruction and Formative Assessment — Summary and Review', 10],
+    ] as const) {
+      const topic = lesson.sublessons!.find(t => t.id === id)!
+      expect(topic.title).toBe(title)
+      const questions = d670Questions.filter(q => q.topicId === id)
+      expect(questions).toHaveLength(count)
+      expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
+      expect(
+        questions.filter(q => q.answer.length >= Math.max(...q.options.map(o => o.length))).length,
+      ).toBeLessThanOrEqual(Math.floor(count * 0.3))
+    }
+  })
+
+  it('places the Section 2 cumulative review after all four lessons', () => {
+    const lesson = d670Content.sections[1].lessons.at(-1)!
+    expect(lesson.id).toBe('d670-s2-review')
+    expect(lesson.sublessons![0].id).toBe('d670-s2-review')
+    const questions = d670Questions.filter(q => q.topicId === 'd670-s2-review')
+    expect(questions).toHaveLength(17)
+    expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
+    expect(
+      questions.filter(q => q.answer.length >= Math.max(...q.options.map(o => o.length))).length,
+    ).toBeLessThanOrEqual(5)
   })
 
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
