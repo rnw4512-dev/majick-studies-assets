@@ -2,6 +2,7 @@
   // Performance-assessment rehearsal for any course that has one (course.rehearsal).
   // Practice decisions, notes and self-checks never change XP, crystals, fragments or mastery.
   import '../study/d669.css'
+  import { tick } from 'svelte'
   import {
     newSession,
     readRecord,
@@ -47,6 +48,10 @@
   let referenceOverride = $state<boolean | null>(null)
   let showReference = $derived(referenceOverride ?? session?.mode === 'guided')
   let retry = $state(false)
+  // Optional presentation preference only: never changes the persisted session or its scoring.
+  let speakFirst = $state(false)
+  let choicesRevealed = $state(false)
+  let answerGroup: HTMLDivElement | undefined = $state()
 
   let wordKey = $derived(session?.word ?? selected)
   let word = $derived(rehearsal.words[wordKey])
@@ -57,6 +62,9 @@
   )
   let last = $derived(session?.attempts.at(-1))
   let feedback = $derived(last?.step === session?.step && !retry ? last : undefined)
+  let hideChoices = $derived(
+    session?.mode === 'rehearsal' && !session.complete && speakFirst && !choicesRevealed && !feedback,
+  )
   let summary = $derived(session ? sessionSummary(rehearsal, session) : null)
   let rubricNotes = $derived(course.study.studyFrom(workspace.state.progress).rubric ?? {})
   let activeStudent = $derived(session && !session.complete ? step?.student : undefined)
@@ -94,6 +102,7 @@
     if (await save(newSession(rehearsal, selected, mode))) {
       referenceOverride = null
       retry = false
+      choicesRevealed = false
     }
   }
   async function choose(choice: number) {
@@ -103,7 +112,18 @@
     if (session && (await save(nextStep(rehearsal, session)))) {
       retry = false
       referenceOverride = null
+      choicesRevealed = false
     }
+  }
+  function setSpeakFirst(enabled: boolean) {
+    speakFirst = enabled
+    choicesRevealed = false
+    referenceOverride = null
+  }
+  async function revealChoices() {
+    choicesRevealed = true
+    await tick()
+    answerGroup?.querySelector('button')?.focus()
   }
   function edit(field: 'map' | 'evidence', index: number, value: string) {
     if (!session) return
@@ -210,33 +230,66 @@
             <strong>{step.student}</strong>
             <p>{step.prompt}</p>
           </div>
-          <p class="say">
-            <strong>Your turn:</strong> Choose the response you would actually say to the learner. Read your choice aloud
-            before selecting it.
-          </p>
-          <div class="d669-answers scripted-answers" aria-label="Scripted teacher responses">
-            {#each order as i, position}
-              <button
-                class="portal scripted-choice"
-                class:answer-correct={feedback?.correct && i === feedback.choice}
-                class:answer-wrong={feedback && !feedback.correct && i === feedback.choice}
-                disabled={busy || !!feedback}
-                onclick={() => choose(i)}
-              >
-                <span class="choice-letter" aria-hidden="true">{String.fromCharCode(65 + position)}</span><span>
-                  {step.options[i]}
-                </span>
+          {#if session.mode === 'rehearsal'}
+            <label class="check speak-first">
+              <input
+                type="checkbox"
+                checked={speakFirst}
+                disabled={busy}
+                onchange={e => setSpeakFirst(e.currentTarget.checked)}
+              />
+              <span>Speak first — hide scripted responses until I am ready</span>
+            </label>
+          {/if}
+          {#if hideChoices}
+            <div class="speak-practice">
+              <p class="say">
+                <strong>Your turn:</strong> Say your own response aloud. In the real PA, give the learner time to respond
+                before moving on.
+              </p>
+              <p class="fine-script">
+                When you're ready, reveal the choices to compare. The app does not listen to or grade your speech.
+              </p>
+              <button class="portal primary" disabled={busy} onclick={revealChoices}>Reveal scripted responses</button>
+            </div>
+          {:else}
+            <p class="say">
+              <strong>Your turn:</strong>
+              {#if session.mode === 'rehearsal' && speakFirst}
+                Compare your spoken response with these choices. Select the one that best matches your teaching move.
+              {:else}
+                Choose the response you would actually say to the learner. Read your choice aloud before selecting it.
+              {/if}
+            </p>
+            <div
+              class="d669-answers scripted-answers"
+              role="group"
+              aria-label="Scripted teacher responses"
+              bind:this={answerGroup}
+            >
+              {#each order as i, position}
+                <button
+                  class="portal scripted-choice"
+                  class:answer-correct={feedback?.correct && i === feedback.choice}
+                  class:answer-wrong={feedback && !feedback.correct && i === feedback.choice}
+                  disabled={busy || !!feedback}
+                  onclick={() => choose(i)}
+                >
+                  <span class="choice-letter" aria-hidden="true">{String.fromCharCode(65 + position)}</span><span>
+                    {step.options[i]}
+                  </span>
+                </button>
+              {/each}
+            </div>
+            {#if !feedback}
+              <button class="portal" disabled={busy} onclick={() => (referenceOverride = !showReference)}>
+                {showReference ? 'Hide coaching' : 'Need a hint? Reveal coaching'}
               </button>
-            {/each}
-          </div>
-          {#if !feedback}
-            <button class="portal" disabled={busy} onclick={() => (referenceOverride = !showReference)}>
-              {showReference ? 'Hide coaching' : 'Need a hint? Reveal coaching'}
-            </button>
-            {#if showReference}<div class="coach">
-                <strong>Coach’s tip</strong>
-                <p>{step.model}</p>
-              </div>{/if}
+              {#if showReference}<div class="coach">
+                  <strong>Coach’s tip</strong>
+                  <p>{step.model}</p>
+                </div>{/if}
+            {/if}
           {/if}
           {#if feedback}
             <div class="d669-feedback" class:correct={feedback.correct} role="status">
@@ -264,38 +317,40 @@
       </article>
     </div>
 
-    <details class="d669-glass" open={session.complete}>
-      <summary>Complete teacher script and word reference</summary>
-      <div class="reference">
-        <div>
-          <strong>Phonemes ({word.count})</strong>
-          <p>{word.sounds}</p>
+    {#if !hideChoices}
+      <details class="d669-glass" open={session.complete}>
+        <summary>Complete teacher script and word reference</summary>
+        <div class="reference">
+          <div>
+            <strong>Phonemes ({word.count})</strong>
+            <p>{word.sounds}</p>
+          </div>
+          <div>
+            <strong>Syllables</strong>
+            <p>{word.syllables}</p>
+          </div>
+          <div>
+            <strong>Morphemes</strong>
+            <p>{word.morphemes}</p>
+          </div>
+          <div>
+            <strong>Sentence · verb</strong>
+            <p>{word.sentence}</p>
+          </div>
         </div>
-        <div>
-          <strong>Syllables</strong>
-          <p>{word.syllables}</p>
-        </div>
-        <div>
-          <strong>Morphemes</strong>
-          <p>{word.morphemes}</p>
-        </div>
-        <div>
-          <strong>Sentence · verb</strong>
-          <p>{word.sentence}</p>
-        </div>
-      </div>
-      <p class="fine">
-        Sound models reflect a common American English pronunciation; dialects may vary. Tap sounds, clap syllables, and
-        use written word parts for meaning.
-      </p>
-      <ol>
-        {#each steps as s}<li>
-            <strong>{s.title}</strong>
-            <p>{s.options[s.answer]}</p>
-            <p><strong>Follow-up:</strong> {s.repair}</p>
-          </li>{/each}
-      </ol>
-    </details>
+        <p class="fine">
+          Sound models reflect a common American English pronunciation; dialects may vary. Tap sounds, clap syllables,
+          and use written word parts for meaning.
+        </p>
+        <ol>
+          {#each steps as s}<li>
+              <strong>{s.title}</strong>
+              <p>{s.options[s.answer]}</p>
+              <p><strong>Follow-up:</strong> {s.repair}</p>
+            </li>{/each}
+        </ol>
+      </details>
+    {/if}
 
     <div class="d669-glass">
       <h3>Four-part word map</h3>
@@ -686,6 +741,21 @@
     padding: 0.65rem 0.8rem;
     background: #f6edda;
     border-left: 3px solid #977243;
+  }
+  .speak-first {
+    font-weight: 600;
+    color: #31243b;
+  }
+  .speak-practice {
+    border: 1px solid #66866b;
+    background: #e3eddb;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    margin: 0.65rem 0;
+  }
+  .speak-practice p {
+    margin: 0.35rem 0;
+    color: #31243b;
   }
   .fine-script {
     font-size: 0.9rem;
