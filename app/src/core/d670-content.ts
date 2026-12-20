@@ -5650,4 +5650,609 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-4-4',
+    title: 'Extended Vocabulary Practice',
+    notes: [
+      'Extended practice deepens and sustains word knowledge through repeated, purposeful opportunities to read, hear, discuss, write and apply words in unfamiliar contexts. Invite retrieval across days rather than giving students only repeated copies of definitions.',
+      'A vocabulary-focused four-square map can use definition, a meaningful sentence, synonyms and antonyms. Other versions use facts or characteristics, examples, nonexamples and illustrations. The traditional Frayer Model uses definition, characteristics, examples and nonexamples; choose fields that reveal the intended learning. The PA word map uses the required definition, synonym, antonym and illustration.',
+      'Four-square organizers make information visible and manageable for diverse learners. Model each field, use accessible language, pictures, concrete examples and temporary oral or sentence supports; then ask the learner to explain independently. Multimodal access is useful without assuming fixed individual learning styles.',
+      'A semantic map organizes connections among multiple concepts: central idea, branches, related ideas and meaningful links. For nonfiction, use evidence from the text to categorize ideas and explain relationships; a word map and semantic map serve complementary purposes.',
+      'Introduce semantic mapping through a familiar topic, modeling why ideas connect. Guide learners from a few key concepts toward adding details and text-supported relationships. With proficiency, use collaborative construction, compare reasoning and ask learners to independently explain important links.',
+      'The student-insights video describes how repeated oral and written applications, a four-square organizer, phoneme tapping, syllable clapping and morphological analysis helped a fifth-grade learner feel more confident. The learner gives examples of transferring vocabulary to science and other subjects and describes checking unfamiliar affixes using a classroom morphology wall.',
+      'Model use of a morphology wall or word-part reference: attempt analysis, check meanings of parts, combine them and verify the likely meaning in the sentence. Distinguish meaningful affixes from coincidentally similar letter sequences. Gradually fade external prompts.',
+      'Use word maps, discussions and authentic sentences as formative evidence of receptive and expressive knowledge. Identify the precise misconception, guide a revised example and collect independent transfer evidence later. Invite student reflection and confidence-building, while checking actual learning.',
+    ],
+    terms: {
+      fourSquareVocabularyMap:
+        'An organizer for exploring multiple aspects of one word, such as meaning, sentence, synonym and antonym',
+      semanticMapping: 'Visually organizing related concepts and labeling meaningful connections',
+      morphologyWall: 'A reference displaying meaningful word parts and examples to support strategic word analysis',
+      spacedRetrieval: 'Returning to a learning target after intervals to retrieve and apply it again',
+    },
+    reflection: [
+      'Create a four-square vocabulary map for one PA target word, then plan a new text-based question that checks independent use.',
+      'Design a semantic map of a familiar topic, then explain how you would scaffold a nonfiction map for students who are new to the strategy.',
+      'Plan an academic word’s repeated exposures across reading, writing, speaking and another subject; specify a delayed independent check.',
+    ],
+    questions: [
+      {
+        id: 'd670-extended-foursquare',
+        prompt:
+          'A class is learning sustain from a nonfiction article. Which four-square map best supports deep vocabulary learning?',
+        options: [
+          'Four copies of the same dictionary definition with different handwriting styles.',
+          'A student-friendly meaning, original sentence, related word and appropriate opposite.',
+          'Four unfamiliar content terms organized in alphabetical order with their spellings.',
+          'A list of syllable counts, letters, page numbers and the word’s position in the paragraph.',
+        ],
+        answer: 'A student-friendly meaning, original sentence, related word and appropriate opposite.',
+        why: 'An adapted four-square word map focuses on one word, connecting meaning, usage and semantic relationships. This supports more than superficial definition recall.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-frayer',
+        prompt: 'Which set of entries would best complete a standard Frayer Model for the concept habitat?',
+        options: [
+          'Definition, characteristics, examples and nonexamples.',
+          'Definition, spelling, syllable count and number of letters in the term.',
+          'First sentence, last sentence, author’s name and article heading.',
+          'Four separate habitat vocabulary words without any descriptions of relationships.',
+        ],
+        answer: 'Definition, characteristics, examples and nonexamples.',
+        why: 'The standard Frayer Model uses definition, characteristics, examples and nonexamples. Vocabulary-focused four-square adaptations can instead use sentences, synonyms, antonyms or illustrations.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-usage',
+        prompt:
+          'A learner finishes a word map for abundant with the sentence “The basket was abundant.” Which next step best strengthens expressive vocabulary?',
+        options: [
+          'Mark the sentence correct because it contains the target word with accurate spelling.',
+          'Provide a complete sentence for the learner to copy without discussing the meaning.',
+          'Ask the learner to pick abundant from a word list and count how many syllables it has.',
+          'Model “The basket held abundant fruit”; have the learner create a new precise sentence.',
+        ],
+        answer: 'Model “The basket held abundant fruit”; have the learner create a new precise sentence.',
+        why: 'The teacher models an authentic context where abundant describes a plentiful amount, then prompts the learner to revise and apply the meaning independently.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-nonexample',
+        prompt:
+          'A student labels a single drop of rain as an example of abundant rainfall. What should the teacher ask the student to do?',
+        options: [
+          'Copy the correct definition and remove all examples from the map for now.',
+          'Practice pronouncing abundant repeatedly before considering the example again.',
+          'Compare a single drop with heavy rain and explain which shows abundance.',
+          'Replace abundant with the word rain on the map so the student can finish quickly.',
+        ],
+        answer: 'Compare a single drop with heavy rain and explain which shows abundance.',
+        why: 'Contrast a nonexample and example to refine the meaning of plentiful. Ask for reasoning, not just correction of the map.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-accessible',
+        prompt:
+          'An emergent bilingual learner understands a picture showing a crowded city but cannot explain densely populated in a complete English sentence. How can a four-square organizer support learning?',
+        options: [
+          'Use a labeled image, an accessible definition and a temporary sentence stem.',
+          'Require a full technical definition before the learner can participate in group activities.',
+          'Remove all opportunities to explain meaning and assess the student on matching pictures only.',
+          'Provide a completed English map and score the learner on how quickly it is copied.',
+        ],
+        answer: 'Use a labeled image, an accessible definition and a temporary sentence stem.',
+        why: 'Visual and language scaffolds make the concept accessible while maintaining the goal of explaining it. Fade support as the student becomes more independent.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-map-distinction',
+        prompt:
+          'Students need to organize how evaporation, condensation and precipitation relate within the water cycle. Which tool best matches the target?',
+        options: [
+          'Separate four-square vocabulary maps with no connections between the terms.',
+          'A semantic map with labeled links showing how the processes relate.',
+          'A list of definitions in a glossary ordered strictly by term length.',
+          'A spelling inventory scoring syllables and consonant patterns for each process.',
+        ],
+        answer: 'A semantic map with labeled links showing how the processes relate.',
+        why: 'A semantic map organizes multiple related concepts and their connections. A four-square focuses on depth of understanding for an individual term; both tools can be complementary.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-new-map',
+        prompt:
+          'Students have never used semantic mapping. A teacher wants them to map types of natural resources later in the week. Which starting move is best?',
+        options: [
+          'Give them a complex map of natural resources and require them to reproduce every link independently.',
+          'Assign a map of unfamiliar terms as homework before explaining how concept links work.',
+          'Model a simple familiar map, explaining aloud why ideas connect and how links are labeled.',
+          'Display a finished map silently and score how many of its details students remember.',
+        ],
+        answer: 'Model a simple familiar map, explaining aloud why ideas connect and how links are labeled.',
+        why: 'Explicit modeling with familiar content reduces the conceptual burden of learning a new strategy. Guided practice can then transition to the academic text.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-scaffold-map',
+        prompt:
+          'Learners understand two main ideas about migration but struggle to connect supporting details from a challenging article. Which adjustment provides useful scaffolding?',
+        options: [
+          'Have students make a complete independent map from the article without any further guidance.',
+          'Replace the text with unrelated vocabulary worksheets until every definition is memorized.',
+          'Give the final completed map to every student to copy, then collect it as evidence of mastery.',
+          'Start with the main nodes, model a connection and gradually add evidence-based links together.',
+        ],
+        answer: 'Start with the main nodes, model a connection and gradually add evidence-based links together.',
+        why: 'Begin with a manageable structure and scaffold the addition of details and relationships as understanding grows. Gradually release responsibility for independent mapping.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-collaboration',
+        prompt:
+          'Students already know how to build semantic maps. Which activity best deepens their understanding of the relationships among ecosystems?',
+        options: [
+          'Have small groups compare text evidence, create a linked map and explain their reasoning.',
+          'Have the teacher create a completed map while students copy every connection in silence.',
+          'Assign unrelated individual vocabulary definitions without requiring any conceptual connections.',
+          'Assess each group only on the number of colorful symbols it places on the map.',
+        ],
+        answer: 'Have small groups compare text evidence, create a linked map and explain their reasoning.',
+        why: 'Proficient learners can collaborate to synthesize information, compare perspectives and justify links with textual evidence. Add an individual check to verify personal understanding.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-connections',
+        prompt:
+          'A semantic map links pollinators and flowering plants with the phrase “both live outdoors.” The text explains that pollinators move pollen between flowers. Which teacher move best improves comprehension?',
+        options: [
+          'Accept the link as sufficient because the two concepts appear together in the article.',
+          'Prompt students to label the specific relationship using evidence about pollen movement.',
+          'Ask learners to copy more scientific words into the diagram without explaining any links.',
+          'Score the map according to its visual neatness rather than whether the relationships are accurate.',
+        ],
+        answer: 'Prompt students to label the specific relationship using evidence about pollen movement.',
+        why: 'A semantic map becomes meaningful when the links describe how concepts actually relate. Evidence-based explanation strengthens conceptual vocabulary and comprehension.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-cross-subject',
+        prompt:
+          'A student learns compare in reading class. Which observation provides the clearest evidence of vocabulary transfer?',
+        options: [
+          'The student repeats the class definition without a prompt during the next vocabulary lesson.',
+          'The student reads compare accurately in the title of a new book without explaining its meaning.',
+          'The student copies the word and definition into a science notebook before beginning an experiment.',
+          'The student compares two science results and explains their similarities and differences.',
+        ],
+        answer: 'The student compares two science results and explains their similarities and differences.',
+        why: 'Transfer involves applying word knowledge accurately to a different setting or task. Recognition and copying alone do not show usable knowledge.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-morph-wall',
+        prompt:
+          'A learner meets reread in a new passage and is unsure about re-. Which response promotes strategic independence?',
+        options: [
+          '“Check re- on the morphology wall, combine the parts and test the meaning here.”',
+          '“Whenever you see a difficult word, ask me to give you the full definition before attempting it.”',
+          '“Use the wall to count letters in reread, then move on without checking what it means.”',
+          '“Every word beginning with re must mean again, so there is no need to read the sentence.”',
+        ],
+        answer: '“Check re- on the morphology wall, combine the parts and test the meaning here.”',
+        why: 'A morphology wall supports strategic analysis and verification. Learners combine known meaningful parts, then check the inferred meaning against context; a letter sequence is not always a prefix.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-movement',
+        prompt:
+          'A learner enjoys tapping phonemes and clapping syllables in long words but still confuses their meanings. Which instructional plan responds to the data?',
+        options: [
+          'Focus only on tapping phonemes because movement is the learner’s preferred way to learn.',
+          'Teach vocabulary exclusively with pictures because the sound routine has not established meaning.',
+          'Keep word-form practice and connect meaningful parts, examples and contextual explanations.',
+          'Replace the word-form routine with a weekly spelling test and assess meaning at the end of the unit.',
+        ],
+        answer: 'Keep word-form practice and connect meaningful parts, examples and contextual explanations.',
+        why: 'Multisensory routines help access word forms; morphology and meaningful contextual practice address the demonstrated semantic need. Use multiple modalities rather than assigning fixed learning-style categories.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-delayed',
+        prompt:
+          'A class can explain a target word immediately after the lesson, but several students forget its meaning the following week. Which practice best addresses long-term learning?',
+        options: [
+          'Teach the word once more, then remove it permanently from future reading and writing tasks.',
+          'Space retrieval and meaningful word use across days, then check application in new contexts.',
+          'Display an answer key beside every vocabulary task so students can avoid retrieving the meaning.',
+          'Increase the number of words introduced per lesson without revisiting recently taught words.',
+        ],
+        answer: 'Space retrieval and meaningful word use across days, then check application in new contexts.',
+        why: 'Spaced opportunities to retrieve and apply a word support retention and transfer. Recheck learning later rather than assuming immediate success will persist.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-map-feedback',
+        prompt:
+          'A student’s four-square map has an accurate definition but an inappropriate synonym and a copied sentence. What is the best instructional interpretation?',
+        options: [
+          'The definition demonstrates complete mastery; move the student to the next vocabulary list.',
+          'The map should be scored primarily on spelling and handwriting before evaluating its contents.',
+          'The student needs a new reading-level placement because one map contains a semantic error.',
+          'Some meaning is established; target semantic precision and check an original contextual sentence.',
+        ],
+        answer: 'Some meaning is established; target semantic precision and check an original contextual sentence.',
+        why: 'Different map fields reveal different aspects of word knowledge. The learner needs targeted support with related words and meaningful expressive use, not a wholesale reassignment.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+      {
+        id: 'd670-extended-confidence',
+        prompt:
+          'A fifth grader says repeated word practice makes unfamiliar academic texts feel more manageable. What should a teacher do to support continued growth?',
+        options: [
+          'Use the learner’s confidence as the sole measure and stop gathering evidence of independent word use.',
+          'Assign only familiar vocabulary so the learner never encounters an unfamiliar word in a new text.',
+          'Continue varied meaningful practice and self-checks; gather evidence of independent transfer.',
+          'Require every new word to be memorized before permitting the learner to read academic passages.',
+        ],
+        answer: 'Continue varied meaningful practice and self-checks; gather evidence of independent transfer.',
+        why: 'Students’ perceptions of confidence are useful alongside evidence of skill. Repeated active learning, strategic independence and transfer checks support continuing progress.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4.4 and student-insights captions; supplied lesson materials',
+      },
+    ],
+  },
+  {
+    id: 'd670-2-4-review',
+    title: 'Lesson 4: Vocabulary Instruction and Formative Assessment — Summary and Review',
+    notes: [
+      'Use formative evidence to respond precisely to whole-class, shared small-group and individualized learning needs. Maintain rigorous core instruction, supplement targeted support and use repeated evidence to determine intensity.',
+      'Select Tier 2 words for their importance in the chosen text, utility across subjects and potential for meaningful instruction. Clarify essential domain-specific vocabulary as needed.',
+      'Use the six-step vocabulary routine: Explain, Restate, Show, Engage, Discuss and Play. Storytelling and story writing can enrich engagement and practice; they need not be separate named steps. Ask purposeful contextual questions that invite active reasoning about word meaning.',
+      'Model pronunciation, spelling, meaningful word parts, accessible definitions and contextual grammar. Connect word maps to reading, discussion and independent writing. Revisit words across settings and time.',
+      'Word maps examine a single word in depth, while semantic maps show relationships among broader concepts. Choose the tool and scaffold that fit the learning goal; verify independent application rather than merely recording completed organizers.',
+      'During a vocabulary intervention, use explicit modeling, guided practice, respectful specific corrective feedback, and a new learner attempt. Explain how follow-up evidence informs continued practice or a change in support.',
+    ],
+    terms: {
+      vocabularyInterventionCycle:
+        'Explicitly model, guide meaningful application, check understanding, provide targeted feedback and verify transfer',
+    },
+    reflection: [
+      'Design a brief vocabulary intervention from a classroom passage and explain where you would gather formative evidence.',
+      'Use a fictional class profile to decide whether the teacher should strengthen core instruction, provide targeted small-group support or investigate individualized needs.',
+    ],
+    questions: [
+      {
+        id: 'd670-vocabreview-marzano-adaptation',
+        prompt:
+          'A teacher has students invent a short scene using the week’s academic words. How does this activity fit Marzano’s vocabulary routine?',
+        options: [
+          'It is a useful Engage or Play application, not a separate required step.',
+          'It replaces the initial explanation because students determine all meanings from their scene.',
+          'It is the seventh mandatory step that must occur after every six-step vocabulary lesson.',
+          'It satisfies the Show step only when students copy a definition instead of producing a scene.',
+        ],
+        answer: 'It is a useful Engage or Play application, not a separate required step.',
+        why: 'Writing or dramatizing a story can enrich word knowledge and reinforce vocabulary. The named steps remain Explain, Restate, Show, Engage, Discuss and Play.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4 summary and review concepts; supplied lesson materials',
+      },
+      {
+        id: 'd670-vocabreview-story-question',
+        prompt:
+          'A story character hesitates before crossing a narrow bridge. Which question most actively develops the meaning of hesitate?',
+        options: [
+          '“How many times does the word hesitate appear in the paragraph?”',
+          '“Why did the character hesitate, and when might you hesitate before doing something?”',
+          '“What is the seventh letter of the word hesitate? Write each letter again.”',
+          '“Can you repeat the sentence exactly as it appeared on the first page of the story?”',
+        ],
+        answer: '“Why did the character hesitate, and when might you hesitate before doing something?”',
+        why: 'A purposeful question connects the word to character motivation, context and a new personal or hypothetical example. This deepens comprehension and active meaning-making.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4 summary and review concepts; supplied lesson materials',
+      },
+      {
+        id: 'd670-vocabreview-rich-map',
+        prompt:
+          'Students read about reclaiming abandoned land after learning reclaim. Which follow-up most directly connects a word map to comprehension?',
+        options: [
+          'Have students decorate a map with pictures unrelated to the article and count the images.',
+          'Ask students to copy four dictionary definitions without examining which sense the article uses.',
+          'Have students build a map, then explain how reclaim helps express the article’s central idea.',
+          'Ask students to complete the map after the unit only, without using it during the reading lesson.',
+        ],
+        answer: 'Have students build a map, then explain how reclaim helps express the article’s central idea.',
+        why: 'The word map supports deeper meaning when learners use its connections to explain important ideas in the actual text.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4 summary and review concepts; supplied lesson materials',
+      },
+      {
+        id: 'd670-vocabreview-whole-class',
+        prompt:
+          'A vocabulary lesson ends with 20 of 25 students incorrectly using the word consequence in their written responses. Which next step matches the evidence?',
+        options: [
+          'Separate all 20 learners into permanent remedial groups based on the single vocabulary exit ticket.',
+          'Continue the planned unit without adjustment and address the misconception only when testing concludes.',
+          'Refer the students for a disability evaluation before examining the quality of the initial instruction.',
+          'Reteach the meaning and contrast it with cause for the class, then reassess.',
+        ],
+        answer: 'Reteach the meaning and contrast it with cause for the class, then reassess.',
+        why: 'Widespread error calls for strengthening Tier 1 instruction. A fresh aligned check identifies individual or group needs after the revision.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4 summary and review concepts; supplied lesson materials',
+      },
+      {
+        id: 'd670-vocabreview-targeting',
+        prompt:
+          'Most students accurately use the word evidence, but a few confuse it with personal opinion across several checks. Which plan best responds?',
+        options: [
+          'Guide a flexible small group in distinguishing evidence from opinion and recheck individual use.',
+          'Reteach the complete vocabulary unit to every student, including those who apply the word accurately.',
+          'Move the students to intensive individualized intervention solely because one word remains difficult.',
+          'Give the group more independent copying assignments without discussing meaning or formative results.',
+        ],
+        answer: 'Guide a flexible small group in distinguishing evidence from opinion and recheck individual use.',
+        why: 'A shared specific misconception can be addressed in a focused small group with feedback and subsequent independent evidence, while maintaining core instruction.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4 summary and review concepts; supplied lesson materials',
+      },
+      {
+        id: 'd670-vocabreview-transfer-story',
+        prompt:
+          'After learners correctly explain conflict in a story, the teacher asks them to describe a conflict in a historical account. What is the main instructional purpose?',
+        options: [
+          'Determine whether students can match every word in the story to the same dictionary definition.',
+          'Check whether learners can transfer the concept to another meaningful academic context.',
+          'Evaluate the students’ handwriting using a rubric unrelated to the target vocabulary concept.',
+          'Determine whether every learner remembers the original story’s exact sequence of events.',
+        ],
+        answer: 'Check whether learners can transfer the concept to another meaningful academic context.',
+        why: 'A new setting tests whether word knowledge is flexible and useful across content areas, rather than tied only to an original story.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4 summary and review concepts; supplied lesson materials',
+      },
+      {
+        id: 'd670-vocabreview-word-selection',
+        prompt:
+          'A text on local government contains elected, council, and evaluate. The main task asks students to judge a proposal. Which word-selection decision best fits a Tier 2 goal?',
+        options: [
+          'Focus only on council because a word specific to the text is always the best general academic term.',
+          'Select elected because the longest topic-specific explanation should receive all instructional time.',
+          'Prioritize evaluate for the task and cross-subject use; clarify necessary government terminology.',
+          'Avoid vocabulary instruction because students can answer the proposal question using word recognition alone.',
+        ],
+        answer: 'Prioritize evaluate for the task and cross-subject use; clarify necessary government terminology.',
+        why: 'Evaluate is a high-utility academic word aligned with judging a proposal. Important content-specific terms can also be clarified to support text access.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4 summary and review concepts; supplied lesson materials',
+      },
+      {
+        id: 'd670-vocabreview-reteach',
+        prompt:
+          'A vocabulary game reveals that one learner can recognize the word transparent but uses it incorrectly in a new sentence. Which feedback is most productive?',
+        options: [
+          'Increase the learner’s game score based on recognition accuracy and ignore the inaccurate sentence.',
+          'Ask the learner to recite the definition repeatedly without giving a meaningful example or contrast.',
+          'Replace the target with a more familiar word so the learner is not asked to apply transparent.',
+          'Contrast an example and nonexample, guide a new sentence and then request independent use.',
+        ],
+        answer: 'Contrast an example and nonexample, guide a new sentence and then request independent use.',
+        why: 'Recognition does not guarantee expression. Scaffold the specific confusion, prompt a retry and verify independent application.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4 summary and review concepts; supplied lesson materials',
+      },
+      {
+        id: 'd670-vocabreview-support-level',
+        prompt:
+          'A learner shows persistent difficulty applying academic words despite effective core instruction and supplemental targeted lessons. Which evidence should guide intensification?',
+        options: [
+          'Comparable independent progress measures, error patterns and intervention-response data.',
+          'A single formative score recorded during the first explanation of a new and unfamiliar term.',
+          'The learner’s relative ranking against classmates without examining the targeted skill or instruction.',
+          'How much of the classwork the learner completed, regardless of the accuracy of word application.',
+        ],
+        answer: 'Comparable independent progress measures, error patterns and intervention-response data.',
+        why: 'A more intensive plan requires documented response and careful analysis of relevant skill evidence, not one score or completion alone.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4 summary and review concepts; supplied lesson materials',
+      },
+      {
+        id: 'd670-vocabreview-comprehensive',
+        prompt: 'Which plan best combines the vocabulary-instruction and formative-assessment principles of Lesson 4?',
+        options: [
+          'Introduce a long word list and grade only a matching quiz at the end of the month.',
+          'Teach useful terms explicitly, revisit them in texts and word maps, and adjust using evidence.',
+          'Teach only technical terms and replace all independent writing with teacher-guided copying activities.',
+          'Ask students to guess unfamiliar words during reading and evaluate only fluency rate afterward.',
+        ],
+        answer: 'Teach useful terms explicitly, revisit them in texts and word maps, and adjust using evidence.',
+        why: 'Effective integrated instruction selects meaningful target words, teaches and revisits them actively, gathers evidence of use and responds to the identified needs.',
+        source:
+          'Aetheria original practice — D670 Section 2 Lesson 4 summary and review concepts; supplied lesson materials',
+      },
+    ],
+  },
+  {
+    id: 'd670-s2-review',
+    title: 'Section 2: Plans Literacy Instruction — Summary and Review',
+    notes: [
+      'Plan rigorous grade 4–6 literacy goals that connect reading comprehension, writing and vocabulary. Differentiate materials, processes, products and supports according to observed needs while maintaining access to appropriate academic content.',
+      'Use assessment and individual profiles to distinguish word-recognition, language-comprehension and transcription difficulties. Explicitly teach the targeted skills, scaffold participation, and value multilingual learners’ existing linguistic knowledge. Adapt instruction for learners with dyslexia, dysgraphia, language comprehension needs and intellectual disabilities without assuming identical needs within a category.',
+      'Structured, systematic, cumulative multisensory teaching, including Orton-Gillingham-informed strategies, can provide explicit practice and feedback for word reading and spelling. Choose evidence-based instruction matched to observed needs; do not infer learning styles or guarantee outcomes from a named approach.',
+      'Combine explicit morphology and multisyllabic word analysis, accurate fluent reading with feedback, supported comprehension and writing as needed. Use multicomponent instruction when the profile indicates gaps across domains.',
+      'Screen all learners to identify risk. Use diagnostic assessment to identify specific needs; use formative evidence and comparable progress measures to adjust instruction; assess achievement through aligned summative tasks. Introduce transparent criteria and evaluate the reading, vocabulary or writing skill actually targeted.',
+      'Vocabulary assessment should examine receptive and expressive knowledge, depth and transfer. Writing assessment should include planning, drafting and revision evidence as well as the final product; use clear criteria aligned to purpose.',
+      'Within MTSS, maintain effective core instruction, add flexible targeted support when warranted, and use diagnostic and intervention-response evidence to personalize intensive support. Do not assign a tier or determine a disability from one exit ticket.',
+      'PA connection: connect an observable comprehension and writing objective to the selected text; choose useful vocabulary; explicitly model, guide and scaffold; invite each learner’s meaningful response; provide corrective feedback and an independent check. Use evidence to plan the next instructional move.',
+    ],
+    terms: {
+      responsiveLiteracyPlanning:
+        'Designing and adjusting explicit literacy instruction in response to aligned evidence and individual learning needs',
+    },
+    reflection: [
+      'Develop a grade 4–6 text-driven lesson with an aligned goal, word- and language-comprehension supports, writing evidence and formative checks.',
+      'Compare two student profiles with different underlying literacy needs. Select a specific intervention, progress measure and instructional response for each.',
+      'Rehearse the PA vocabulary lesson and reflect on what each learner’s response would tell you about the next teaching step.',
+    ],
+    questions: [
+      {
+        id: 'd670-s2review-dyslexia',
+        prompt:
+          'A fifth grader understands a science video and explains its ideas orally, but struggles to decode longer words in the companion article. Which plan best addresses the barrier?',
+        options: [
+          'Use grade-level supported comprehension alongside explicit multisyllabic decoding and word-part instruction.',
+          'Teach only general comprehension strategies because the learner can discuss the content accurately.',
+          'Replace all grade-level topics with beginning texts until the student reaches the class reading rate.',
+          'Assign an independent reading program that relies on guessing unfamiliar words from pictures.',
+        ],
+        answer:
+          'Use grade-level supported comprehension alongside explicit multisyllabic decoding and word-part instruction.',
+        why: 'Strong oral comprehension with weak word reading suggests targeted word-recognition support while preserving access to grade-level content and rich language.',
+        source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+      {
+        id: 'd670-s2review-dysgraphia',
+        prompt:
+          'A student gives detailed oral explanations but writes very slowly and cannot finish a text-evidence response. What is the best planning decision?',
+        options: [
+          'Assess only writing speed and remove the comprehension goal until handwriting improves.',
+          'Assess comprehension accessibly and explicitly support transcription separately.',
+          'Grade the response only on handwriting because that is the most visible part of written literacy.',
+          'Assign a longer handwritten response to increase stamina without adapting instruction.',
+        ],
+        answer: 'Assess comprehension accessibly and explicitly support transcription separately.',
+        why: 'Separate the comprehension target from transcription demands when appropriate; provide access accommodations and explicit writing-skill instruction matched to the individual need.',
+        source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+      {
+        id: 'd670-s2review-bilingual',
+        prompt:
+          'A multilingual learner explains a concept accurately in a home language but struggles to express it in academic English. Which plan best honors the learner’s strengths?',
+        options: [
+          'Move the learner away from complex content until English vocabulary matches that of classmates.',
+          'Ignore oral language strengths and use only written English work as evidence of comprehension.',
+          'Connect home-language knowledge to English terms, model language and provide supported discussion.',
+          'Require the learner to memorize academic terms alone before participating in classroom discussion.',
+        ],
+        answer: 'Connect home-language knowledge to English terms, model language and provide supported discussion.',
+        why: 'Use existing linguistic and conceptual knowledge as assets. Explicit English vocabulary, visuals, language scaffolds and meaningful collaboration maintain access to rigorous content.',
+        source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+      {
+        id: 'd670-s2review-dld',
+        prompt:
+          'A reader recognizes almost every printed word but struggles to understand sentences and explain implied relationships. Which intervention priority matches this profile?',
+        options: [
+          'Focus on increasing oral reading speed as the sole intervention because words are recognized.',
+          'Return to beginning letter-sound instruction without evaluating the demonstrated language difficulty.',
+          'Assign more silent reading without explicit instruction in language or contextual comprehension.',
+          'Target vocabulary, sentence structure and language comprehension with explicit guided application.',
+        ],
+        answer: 'Target vocabulary, sentence structure and language comprehension with explicit guided application.',
+        why: 'Accurate word recognition does not ensure comprehension; address the observed language comprehension needs and assess response, without assuming a diagnosis from one profile.',
+        source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+      {
+        id: 'd670-s2review-intensive',
+        prompt:
+          'A learner can identify individual speech sounds but repeatedly loses the sequence when blending unfamiliar words. Which adjustment is most appropriate?',
+        options: [
+          'Model blending systematically, use supported practice and provide cumulative review.',
+          'Teach more advanced text structure and skip direct practice with the demonstrated sound-blending difficulty.',
+          'Provide independent word lists without feedback so the student learns to self-correct eventually.',
+          'Reteach a single concept one time and discontinue repetition to keep pace with classroom instruction.',
+        ],
+        answer: 'Model blending systematically, use supported practice and provide cumulative review.',
+        why: 'Explicit, systematic instruction and repeated scaffolded practice target a demonstrated foundational gap. Adjust intensity and pacing based on progress.',
+        source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+      {
+        id: 'd670-s2review-fluency',
+        prompt:
+          'An intervention learner’s words-correct-per-minute score rises but oral reading remains monotone and comprehension answers are weak. What should the teacher do next?',
+        options: [
+          'Increase time pressure and ignore phrasing or understanding because rate is improving.',
+          'Check accuracy, phrasing and meaning; model expressive reading and provide feedback.',
+          'Remove fluency practice entirely because speed has no relationship to comprehension.',
+          'Use only spelling tests to decide whether the student has mastered fluent reading.',
+        ],
+        answer: 'Check accuracy, phrasing and meaning; model expressive reading and provide feedback.',
+        why: 'Fluency includes accuracy, automaticity/rate and prosody; check comprehension and target remaining difficulties, rather than treating rate alone as mastery.',
+        source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+      {
+        id: 'd670-s2review-multi',
+        prompt:
+          'A student struggles with multisyllabic reading, spelling patterns, passage fluency and written summaries. Which intervention plan is strongest?',
+        options: [
+          'Choose only repeated timed reading and defer word analysis and writing until speed improves.',
+          'Teach only vocabulary definitions because comprehension can improve without addressing word recognition.',
+          'Combine explicit decoding and encoding, fluency practice, meaning-making and writing, guided by data.',
+          'Provide long independent texts to build endurance and rely on final scores to measure progress.',
+        ],
+        answer: 'Combine explicit decoding and encoding, fluency practice, meaning-making and writing, guided by data.',
+        why: 'Multicomponent intervention integrates the specific foundational and language/writing needs shown by the learner. Use systematic instruction and monitor the relevant skills.',
+        source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+      {
+        id: 'd670-s2review-assess',
+        prompt:
+          'A universal screener flags risk, and diagnostic tasks identify weak morphology. Which assessment plan best supports instruction and progress monitoring?',
+        options: [
+          'Use the original screener score as a final grade and deliver the same intervention to all flagged students.',
+          'Teach new morphology terms and wait until the end of the year to collect another comparable measure.',
+          'Use unrelated weekly assignments to compare letter grades without checking the targeted morphology skill.',
+          'Teach the documented gap and use comparable independent measures to monitor growth and adjust.',
+        ],
+        answer: 'Teach the documented gap and use comparable independent measures to monitor growth and adjust.',
+        why: 'Screening identifies risk, diagnosis pinpoints needs and repeated aligned evidence informs intervention response. Keep summative evaluation distinct from ongoing formative decisions.',
+        source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+      {
+        id: 'd670-s2review-writing-rubric',
+        prompt:
+          'A grade 5 task targets explaining how text evidence supports a central idea. Which rubric design best captures this learning objective?',
+        options: [
+          'Use criteria for central idea, evidence and reasoning; check drafts formatively.',
+          'Award most points for handwriting and paragraph length without checking the relevance of evidence.',
+          'Give one general impression score at the end of the task and avoid sharing criteria beforehand.',
+          'Evaluate the final response only for spelling because conventions are easier to score consistently.',
+        ],
+        answer: 'Use criteria for central idea, evidence and reasoning; check drafts formatively.',
+        why: 'An aligned analytic rubric gives clear expectations and specific feedback. Formative checks during planning and drafting support growth; final scoring evaluates achievement.',
+        source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+      {
+        id: 'd670-s2review-mtss',
+        prompt:
+          'In a grade 6 vocabulary lesson, most students need clearer examples, four still share a misconception after reteaching, and one demonstrates a persistent different skill gap. Which plan is most responsive?',
+        options: [
+          'Assign one intervention for the entire class and discontinue grade-level teaching during the unit.',
+          'Strengthen core teaching, target the shared gap and investigate the individual’s intervention response.',
+          'Move everyone who misses an exit ticket into Tier 3, regardless of the pattern of errors.',
+          'Use only a final unit grade because formative vocabulary tasks do not provide instructional information.',
+        ],
+        answer:
+          'Strengthen core teaching, target the shared gap and investigate the individual’s intervention response.',
+        why: 'MTSS responds to the distribution and persistence of needs. Use effective core instruction, flexible targeted support, diagnostic evidence and progress monitoring to determine intensity.',
+        source: 'Aetheria original practice — D670 Section 2 Section 2 summary; supplied lesson materials',
+      },
+    ],
+  },
 ] as const
