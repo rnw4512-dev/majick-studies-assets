@@ -147,6 +147,19 @@ describe('shared course engine', () => {
     ).toBeLessThanOrEqual(2)
   })
 
+  it('maps Tier 2 vocabulary selection and the six-step routine to Section 2 Lesson 4', () => {
+    const lesson = d670Content.sections[1].lessons[3]
+    const topic = lesson.sublessons!.find(t => t.id === 'd670-2-4-1')!
+    expect(topic.title).toBe('Choosing Tier 2 Vocabulary')
+    expect(lesson.sublessons![1].id).toBe(topic.id)
+    const questions = d670Questions.filter(q => q.topicId === topic.id)
+    expect(questions).toHaveLength(14)
+    expect(questions.every(q => q.section === 'Section 2' && assessmentEligible(q))).toBe(true)
+    expect(
+      questions.filter(q => q.answer.length >= Math.max(...q.options.map(o => o.length))).length,
+    ).toBeLessThanOrEqual(4)
+  })
+
   it('reads earlier D670 saves ({attempts, rubric}) and keeps the rubric notes', () => {
     const state = fresh()
     state.progress.d670StudyV1 = {
