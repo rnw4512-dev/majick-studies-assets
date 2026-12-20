@@ -117,6 +117,7 @@ describe('D670 game pack', () => {
   })
   it('adds extended vocabulary and cumulative review activities to the learning games', () => {
     for (const [id, count, forge, pattern, council] of [
+      ['d670-2-4-3', 14, 0, 1, 2],
       ['d670-2-4-4', 16, 2, 2, 2],
       ['d670-2-4-review', 10, 0, 1, 1],
       ['d670-s2-review', 17, 0, 1, 2],

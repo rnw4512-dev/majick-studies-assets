@@ -5821,6 +5821,236 @@ export const d670Topics = [
     ],
   },
   {
+    id: 'd670-2-4-3',
+    title: 'Teach Words in Context',
+    notes: [
+      'Teaching words in context means students meet new words inside meaningful language, such as a story, article or conversation, instead of only on a list. Context shows how a word is actually used, which helps students understand its shades of meaning and remember it.',
+      'A story is a strong context for vocabulary: the plot, characters and feelings give each word a situation students can recall. Choose a few words the story depends on and that students will meet again, usually Tier 2 words, and keep explanations of rare one-off words brief.',
+      'Context clues include a definition or explanation nearby, a synonym, a contrast (signaled by but, however or unlike), examples, and the general sense of the passage. Teach students to reread, look for clues, make a first guess, test it in the sentence and confirm it.',
+      'Context does not always give enough information. When the clues are weak or misleading, the teacher explains the meaning directly with a student-friendly definition and a clearer example. Context and explicit instruction work together.',
+      'Engaging questions make students use the word, not just repeat it: ask why a character’s action fits the word, whether a new situation would be an example, or when students have felt that way themselves. Questions that need a reason deepen understanding more than yes/no questions.',
+      'Before reading a challenging text, such as a historical speech, preview a small number of essential words so students can focus on the ideas. Return to the words during and after reading so the meaning grows from the text.',
+      'Retention needs more than one context. After the story, show the word in other situations and have students use it in their own sentences, speech and writing. Watch for narrow understanding, such as using a word only about the story’s character.',
+      'Support multilingual learners and others with pictures, gestures, acting out and home-language connections, so the story context stays accessible.',
+    ],
+    terms: {
+      teachingInContext:
+        'Introducing and practising new words inside meaningful text or talk rather than in isolated lists',
+      contextClue: 'Information in the surrounding words or sentences that helps a reader work out a word’s meaning',
+      contrastClue:
+        'A context clue that shows a word’s meaning by its opposite, often signaled by but, however or unlike',
+      readAloud:
+        'A teacher reading a text aloud so students can meet rich vocabulary they could not yet read on their own',
+    },
+    reflection: [
+      'Pick a picture book you could use in your PA lesson. Choose two words the story depends on and write one engaging question for each that asks students to explain their thinking.',
+      'Find a sentence where context clues are weak. Write the student-friendly explanation and the clearer example you would give.',
+      'Plan how a word from a story will reappear in two other contexts and in students’ own writing during the week.',
+    ],
+    resources: [
+      {
+        label: 'Extending Understanding: Vocabulary Development — Teaching Channel',
+        url: 'https://learn.teachingchannel.com/video/middle-school-vocabulary-development',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-words-context-clues',
+        prompt:
+          'A teacher reads a story in which a character “trudged” home through deep snow. Which question best helps students build the word’s meaning from context?',
+        options: [
+          '“Can anyone spell trudged without looking back at the page?”',
+          '“What in the sentence tells you how the character was walking, and why?”',
+          '“How many syllables do you hear when I say trudged slowly?”',
+          '“Who can find trudged in the glossary at the back of the book and read its definition aloud?”',
+        ],
+        answer: '“What in the sentence tells you how the character was walking, and why?”',
+        why: 'The question sends students back to the sentence (deep snow, heading home) to reason about how someone would walk. Spelling, syllables or a glossary lookup skip the context the story provides.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-memory',
+        prompt:
+          'Why does teaching words through a story often help students remember them longer than studying a word list?',
+        options: [
+          'Stories always define each new word directly in the sentence where it first appears.',
+          'Word lists cannot include academic words, so stories are the main source of them.',
+          'The story links each word to events, characters and feelings students can recall.',
+          'Exposure in a story is enough on its own, so explicit word instruction can be skipped.',
+        ],
+        answer: 'The story links each word to events, characters and feelings students can recall.',
+        why: 'A story gives each word a memorable situation to hang on. Stories do not always define words, and context works best alongside explicit teaching, not instead of it.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-choose',
+        prompt:
+          'Before a read-aloud, a teacher chooses which words to teach. Which word deserves the most instructional time?',
+        options: [
+          'A rare word that appears once in a caption and nowhere else in the unit',
+          'A useful Tier 2 word the plot depends on, such as reluctant',
+          'A familiar everyday word like happy that students already use',
+          'Every unfamiliar word on the page, taught in the order it appears',
+        ],
+        answer: 'A useful Tier 2 word the plot depends on, such as reluctant',
+        why: 'Prioritize words that matter for understanding the story and that students will meet again across subjects. Rare one-off words can be explained briefly; known words need no lesson.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-cluetype',
+        prompt:
+          '“The bridge was precarious—one strong gust could send it crashing into the river.” Which kind of context clue explains precarious?',
+        options: [
+          'A synonym placed directly before the word',
+          'An antonym signaled by but or however',
+          'An example or explanation that follows the dash',
+          'A definition given in a footnote at the bottom of the page',
+        ],
+        answer: 'An example or explanation that follows the dash',
+        why: 'The words after the dash describe what could happen, which shows that precarious means unsafe or likely to fall. There is no synonym, contrast word or footnote.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-weak',
+        prompt:
+          'A student decides that ominous means “colorful” after reading “ominous clouds gathered.” What should the teacher conclude?',
+        options: [
+          'Context clues never work, so students should stop using them and look up every unfamiliar word in a dictionary instead.',
+          'The student’s guess fits the sentence, so no correction is needed.',
+          'The sentence gives weak clues, so explain the meaning and show a richer example.',
+          'The student needs more phonics practice before trying vocabulary work.',
+        ],
+        answer: 'The sentence gives weak clues, so explain the meaning and show a richer example.',
+        why: 'Some sentences do not contain enough information to work out a meaning. The teacher fills the gap with a clear explanation and a better example, while still teaching students to use clues where they exist.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-question',
+        prompt:
+          'In a story, a girl shares her lunch with a classmate. Which question about generous best deepens understanding?',
+        options: [
+          '“Would giving away something you no longer want count as generous? Why or why not?”',
+          '“What letter does generous begin with, and what sound does it make?”',
+          '“Is generous listed as a noun or an adjective in the dictionary?”',
+          '“Can you copy the sentence with generous into your notebook and underline the word twice?”',
+        ],
+        answer: '“Would giving away something you no longer want count as generous? Why or why not?”',
+        why: 'An engaging question makes students apply the meaning to a borderline case and explain their thinking. Letter sounds, labels and copying do not test meaning.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-transfer',
+        prompt:
+          'After students learn reluctant from a story about a puppy at the vet, what is the best next step for retention?',
+        options: [
+          'Reread the same sentence about the puppy several more times',
+          'Move on, because one clear example is enough for a Tier 2 word',
+          'Test the spelling of reluctant on Friday’s quiz with the week’s other words',
+          'Show reluctant in new situations, like a student unwilling to speak in class',
+        ],
+        answer: 'Show reluctant in new situations, like a student unwilling to speak in class',
+        why: 'Meeting the word in other contexts helps students separate its meaning from the one story. Repeating one sentence or testing spelling does not extend understanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-preview',
+        prompt:
+          'Before students read a historical speech, the teacher previews a few words they will meet in it. What is the main purpose?',
+        options: [
+          'Remove meaning barriers so students can focus on the speech’s ideas',
+          'Replace reading the speech with a vocabulary worksheet on the same words',
+          'Make sure students memorize the speech word for word',
+          'Find out which students already know every word before the lesson begins',
+        ],
+        answer: 'Remove meaning barriers so students can focus on the speech’s ideas',
+        why: 'Previewing a small set of essential words lets students spend their effort on the speech’s meaning instead of stalling on unfamiliar language. The speech is still read.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-evidence',
+        prompt: 'Which task gives the strongest evidence that a student can use a new word from a story?',
+        options: [
+          'Matching the word to its definition from a list of five',
+          'Writing an original sentence about their own life that uses the word correctly',
+          'Finding the word again in the story and reading that sentence aloud',
+          'Copying the teacher’s model sentence and changing only the character’s name',
+        ],
+        answer: 'Writing an original sentence about their own life that uses the word correctly',
+        why: 'Using the word correctly in a new, personal context shows the student understands it. Matching, rereading and lightly edited copying show recognition at most.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-el',
+        prompt:
+          'An emergent bilingual student follows the story but does not know the word harvest. Which support keeps the context-based approach?',
+        options: [
+          'Skip the word, since the student understood the story without it',
+          'Give the student a separate list of farm words to memorize instead',
+          'Point to the harvest picture, act it out and link it to a home-language word',
+          'Ask the student to wait until the class finishes, then look the word up alone',
+        ],
+        answer: 'Point to the harvest picture, act it out and link it to a home-language word',
+        why: 'Pictures, gestures and home-language connections make the story context accessible. Skipping the word, replacing the story or delaying help removes the context.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-pause',
+        prompt:
+          'During a read-aloud, the teacher pauses at the word bewildered. Which move best uses the story’s context?',
+        options: [
+          'Read on quickly so the story’s pacing isn’t interrupted for any reason',
+          'Write bewildered on the board and have students copy it',
+          'Reread the sentence and ask how the character’s actions show the feeling',
+          'Tell students to raise a hand later if they still remember the word at the end',
+        ],
+        answer: 'Reread the sentence and ask how the character’s actions show the feeling',
+        why: 'Rereading and connecting the word to what the character does builds meaning in the moment. Skipping, copying or deferring the word wastes the context.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-narrow',
+        prompt:
+          'After a story-based lesson, several students use stubborn only to describe animals, as in the story. What does this suggest?',
+        options: [
+          'They have fully mastered the word and need no further practice',
+          'They tied the word to one context and need examples in other situations',
+          'The story was too easy, so they should read a harder text next time',
+          'They need to memorize the dictionary definition word for word before using it again',
+        ],
+        answer: 'They tied the word to one context and need examples in other situations',
+        why: 'Students who use a word only in the story’s situation have a narrow understanding. Examples with people and ideas widen it; memorizing a definition does not.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-sequence',
+        prompt: 'Which sequence fits a story-based vocabulary lesson?',
+        options: [
+          'Memorize the definition, read the story silently, then move on',
+          'Use the word in writing first, then find it in a story the class will read next month',
+          'Test the word, read the story, then skip discussion to save time',
+          'Meet the word in the story, talk about its meaning, then use it in new contexts',
+        ],
+        answer: 'Meet the word in the story, talk about its meaning, then use it in new contexts',
+        why: 'Context first, then discussion to clarify meaning, then application in new situations. The other orders separate the word from the story or skip the talk that builds understanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+      {
+        id: 'd670-words-context-pa',
+        prompt:
+          'In a PA lesson plan built around a picture book, how should vocabulary instruction connect to the text?',
+        options: [
+          'Teach a separate word list unrelated to the book before the lesson',
+          'Teach words the book uses, revisit them while reading and apply them afterwards',
+          'Mention the words once at the start and do not return to them',
+          'Wait until after the assessment to explain the words that caused difficulty',
+        ],
+        answer: 'Teach words the book uses, revisit them while reading and apply them afterwards',
+        why: 'The words should come from the book, be revisited during reading and be used in the follow-up task, so vocabulary, comprehension and writing support each other.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.3, supplied lesson and video',
+      },
+    ],
+  },
+  {
     id: 'd670-2-4-4',
     title: 'Extended Vocabulary Practice',
     notes: [

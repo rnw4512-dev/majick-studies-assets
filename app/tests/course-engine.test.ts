@@ -189,6 +189,7 @@ describe('shared course engine', () => {
   it('maps extended vocabulary practice and Lesson 4 review to their existing lesson', () => {
     const lesson = d670Content.sections[1].lessons[3]
     for (const [id, title, count] of [
+      ['d670-2-4-3', 'Teach Words in Context', 14],
       ['d670-2-4-4', 'Extended Vocabulary Practice', 16],
       ['d670-2-4-review', 'Lesson 4: Vocabulary Instruction and Formative Assessment — Summary and Review', 10],
     ] as const) {
