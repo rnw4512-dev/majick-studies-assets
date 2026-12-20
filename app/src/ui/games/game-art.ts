@@ -16,6 +16,7 @@ export const backdrops = {
   complete: 'seal-celebration-circle-v1',
   'exam-day': 'exam-day-council-v1',
   hatch: 'guardian-hatching-dome-v1',
+  focus: 'focus-reading-room-v1',
 } as const
 export function backdrop(game: string, complete = false) {
   const key = complete ? 'complete' : game.startsWith('whispering-library-') ? 'whispering-library' : game
@@ -33,6 +34,13 @@ export const rewardIcons = {
   hex: 'puzzle-ring-lock',
   pick: 'chess-pawn',
 } as const
+/**
+ * A scene image as a CSS url(). A relative path inside CSS resolves against the stylesheet's folder
+ * (/assets/), not the page, so the path is made absolute from the page's address first.
+ */
+export function cssImage(path: string | undefined): string {
+  return path ? 'url("' + new URL(path, document.baseURI).href + '")' : 'none'
+}
 export function icon(file: string) {
   return sceneUrl('arcade/' + file + '.webp')
 }
