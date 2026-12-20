@@ -1,5 +1,6 @@
 import type { CourseActivities } from './course-activities'
 import type { WorkspaceState } from '../workspace'
+import { object } from '../sanctuary'
 export const workshopIds = ['forge', 'pattern', 'pillars', 'rope', 'diagnosis', 'council'] as const
 export type WorkshopId = (typeof workshopIds)[number]
 export const workshopTitles: Record<WorkshopId, string> = {
@@ -31,6 +32,16 @@ export function workshopMastery(pack: CourseActivities, progress: WorkspaceState
           latestIndependent.set(h.id, h.correct)
         } else if (h.independent === false) guided.add(h.id)
       }
+  // History is bounded; retain independent mastery from the durable latest-outcome map even
+  // after an old independent attempt has rolled out of the practice history.
+  for (const [key, value] of Object.entries(object(progress.workshopIndependentV1))) {
+    if (!key.startsWith('workshop:')) continue
+    const id = key.slice('workshop:'.length),
+      saved = object(value)
+    if (!id || typeof saved.correct !== 'boolean') continue
+    latestIndependent.set(id, saved.correct)
+    if (!latest.has(id)) latest.set(id, saved.correct)
+  }
   return workshopIds.map(id => {
     const source = pack[id]
     const ids = [
@@ -43,13 +54,17 @@ export function workshopMastery(pack: CourseActivities, progress: WorkspaceState
     const independentAttempted = ids.filter(i => latestIndependent.has(i)).length
     const independentCorrect = ids.filter(i => latestIndependent.get(i) === true).length
     const firstCorrect = ids.filter(i => firstIndependent.get(i) === true).length
+    const firstRecorded = ids.filter(i => firstIndependent.has(i)).length
+    const unverifiedMissed = ids.filter(i => !latestIndependent.has(i) && latest.get(i) === false).length
     const repaired = ids.filter(i => firstIndependent.get(i) === false && latestIndependent.get(i) === true).length
     const guidedAttempted = ids.filter(i => guided.has(i)).length
     return {
       independentAttempted,
       independentCorrect,
       independentMissed: independentAttempted - independentCorrect,
-      firstTryAccuracy: independentAttempted ? Math.round((firstCorrect / independentAttempted) * 100) : null,
+      independentUnseen: total - independentAttempted,
+      unverifiedMissed,
+      firstTryAccuracy: firstRecorded ? Math.round((firstCorrect / firstRecorded) * 100) : null,
       independentAccuracy: independentAttempted ? Math.round((independentCorrect / independentAttempted) * 100) : null,
       repaired,
       guidedAttempted,
@@ -66,11 +81,20 @@ export function workshopMastery(pack: CourseActivities, progress: WorkspaceState
   })
 }
 export function nextWorkshop(pack: CourseActivities, progress: WorkspaceState['progress']) {
-  const rows = workshopMastery(pack, progress)
-  return rows
-    .filter(r => r.missed > 0 || r.unseen > 0)
+  const row = workshopMastery(pack, progress)
+    .filter(r => r.independentMissed > 0 || r.independentUnseen > 0)
     .sort(
       (a, b) =>
-        Number(b.missed > 0) - Number(a.missed > 0) || (a.accuracy ?? 0) - (b.accuracy ?? 0) || a.coverage - b.coverage,
+        Number(b.independentMissed > 0) - Number(a.independentMissed > 0) ||
+        Number(b.unverifiedMissed > 0) - Number(a.unverifiedMissed > 0) ||
+        (a.independentAccuracy ?? 0) - (b.independentAccuracy ?? 0) ||
+        a.independentAttempted / Math.max(1, a.total) - b.independentAttempted / Math.max(1, b.total),
     )[0]
+  if (!row) return undefined
+  const reason = row.independentMissed
+    ? `${row.independentMissed} independent ${row.independentMissed === 1 ? 'mistake' : 'mistakes'} to repair`
+    : row.unverifiedMissed
+      ? `${row.unverifiedMissed} ${row.unverifiedMissed === 1 ? 'activity needs' : 'activities need'} more practice before independent mastery`
+      : `${row.independentUnseen} ${row.independentUnseen === 1 ? 'activity' : 'activities'} not yet attempted independently`
+  return { ...row, reason }
 }
