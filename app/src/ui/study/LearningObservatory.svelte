@@ -224,7 +224,7 @@
   <div class="d669-glass">
     <h3>Interactive game practice</h3>
     <p>
-      Guided game results are separate from independent OA mastery. Recommendations prioritize missed activities, then
+      Guided game results are kept separate from independent mastery. Recommendations prioritize missed activities, then
       unseen content.
     </p>
     {#if gameNext}<p>
@@ -244,34 +244,38 @@
     </div>
     <a class="portal" href="#/games">Open Game Realm <PortalArrow /></a>
   </div>
-  <div class="d669-glass">
-    <h3>Story adventure</h3>
-    <p>Restore nine pages per chapter in guided course practice.</p>
-    <a class="portal" href="#/study/story">Enter the Whispering Library <PortalArrow /></a>
-  </div>
-  <div class="d669-glass">
-    <h3>Oracle Lens investigations</h3>
-    <p>Rehearse classroom decisions in a guided investigation without overwriting your saved test.</p>
-    <a class="portal" href="#/games">Enter Oracle Lens <PortalArrow /></a>
-  </div>
-  <div class="d669-glass">
-    <h3>Whole-course assessment history</h3>
-    {#if !history.length}<p>No completed whole-course assessment recorded yet.</p>{:else}
-      <p>Recorded practice scores, oldest to newest. Earlier sessions without a saved result are not reconstructed.</p>
-      <div class="score-chart" aria-label="Recent assessment scores">
-        {#each history.slice(-10) as result, i}<div>
-            <span>{result.score}/{result.ids.length}</span>
-            <div class="score-track"><div style:width={(result.score / result.ids.length) * 100 + '%'}></div></div>
-            <small>Test {Math.max(0, history.length - 10) + i + 1}</small>
-          </div>{/each}
-      </div>
-      <details open>
-        <summary>Latest assessment by section</summary>{#each history[history.length - 1].sectionScores as score, i}<p>
-            Section {i + 1}: {score.correct}/{score.total} correct
-          </p>{/each}
-      </details>
-    {/if}
-  </div>
+  {#if course.story}<div class="d669-glass">
+      <h3>Story adventure</h3>
+      <p>Restore nine pages per chapter in guided course practice.</p>
+      <a class="portal" href="#/study/story">Enter the Whispering Library <PortalArrow /></a>
+    </div>{/if}
+  {#if course.lens}<div class="d669-glass">
+      <h3>Oracle Lens investigations</h3>
+      <p>Rehearse classroom decisions in a guided investigation without overwriting your saved test.</p>
+      <a class="portal" href="#/games">Enter Oracle Lens <PortalArrow /></a>
+    </div>{/if}
+  {#if course.content.blueprint}<div class="d669-glass">
+      <h3>Whole-course assessment history</h3>
+      {#if !history.length}<p>No completed whole-course assessment recorded yet.</p>{:else}
+        <p>
+          Recorded practice scores, oldest to newest. Earlier sessions without a saved result are not reconstructed.
+        </p>
+        <div class="score-chart" aria-label="Recent assessment scores">
+          {#each history.slice(-10) as result, i}<div>
+              <span>{result.score}/{result.ids.length}</span>
+              <div class="score-track"><div style:width={(result.score / result.ids.length) * 100 + '%'}></div></div>
+              <small>Test {Math.max(0, history.length - 10) + i + 1}</small>
+            </div>{/each}
+        </div>
+        <details open>
+          <summary>
+            Latest assessment by section
+          </summary>{#each history[history.length - 1].sectionScores as score, i}<p>
+              Section {i + 1}: {score.correct}/{score.total} correct
+            </p>{/each}
+        </details>
+      {/if}
+    </div>{/if}
 </section>
 
 <style>
