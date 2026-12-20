@@ -35,6 +35,8 @@ export type Rehearsal = {
   course: string
   /** workspace.state.progress key for this course's rehearsal record. */
   key: string
+  /** Optional focused tracks with their own independent practice records. */
+  practiceTracks?: readonly Rehearsal[]
   title: string
   intro: string
   scenario: string
