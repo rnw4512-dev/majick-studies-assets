@@ -2,6 +2,7 @@
   // Focus Tools (3B). Uses the app's single workspace store, like every other room. A visit never writes;
   // only "Save focus settings" changes the save, and only state.extensions.focusV1.
   import { untrack } from 'svelte'
+  import { backdrop, cssImage } from '../games/game-art'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
   import type { Workspace } from '../../core/workspace'
   import {
@@ -21,6 +22,8 @@
     store,
     onWorkspace,
   }: { workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } = $props()
+  // The cozy reading room (art #15) sits behind the timer and plan.
+  const art = backdrop('focus')!
   let settings = $state<FocusSettings>(untrack(() => readFocus(workspace.state)))
   let clock = $state(makeClock(untrack(() => readFocus(workspace.state)))),
     busy = $state(false),
@@ -83,7 +86,12 @@
   }
 </script>
 
-<section class="focus-tools" aria-label="Focus Tools">
+<section
+  class="focus-tools"
+  aria-label="Focus Tools"
+  style:--focus-art={cssImage(art.full)}
+  style:--focus-art-compact={cssImage(art.compact)}
+>
   <header>
     <small>MOONLIT COLLEGIUM · SCHOLAR SUPPORT</small>
     <h2>Focus Tools</h2>
@@ -215,11 +223,22 @@
     display: grid;
     gap: 0.8rem;
     color: #f5e7d2;
-    background: #21162fee;
+    background:
+      linear-gradient(#21162f8c, #21162fe6 18rem, #21162ff2),
+      var(--focus-art) center top / cover no-repeat,
+      #21162f;
     border: 1px solid #b99a64;
     border-radius: 16px;
     padding: clamp(0.65rem, 2vw, 1rem);
     min-width: 0;
+  }
+  @media (max-width: 820px) {
+    .focus-tools {
+      background:
+        linear-gradient(#21162f8c, #21162fe6 14rem, #21162ff2),
+        var(--focus-art-compact) center top / cover no-repeat,
+        #21162f;
+    }
   }
   .focus-tools h2,
   .focus-tools h3,

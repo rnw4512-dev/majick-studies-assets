@@ -3,7 +3,7 @@
   import { courseChoice } from '../rooms/course-choice.svelte'
   import { emitRoomReaction } from '../magic/room-reactions'
   import { tick } from 'svelte'
-  import { icon, rewardIcons, backdrop } from './game-art'
+  import { icon, rewardIcons, backdrop, cssImage } from './game-art'
   import GameBanner from './GameBanner.svelte'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
@@ -142,7 +142,7 @@
   {#if workshop}<div
       class="workshop-atmosphere"
       aria-hidden="true"
-      style:--workshop-art={'url("' + backdrop(workshop)?.full + '")'}
+      style:--workshop-art={cssImage(backdrop(workshop)?.full)}
     >
       <img src={icon(workshopSprites[workshop])} alt="" /><img src={icon('puzzle-star-tokens')} alt="" />
     </div>{/if}
