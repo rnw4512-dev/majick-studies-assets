@@ -41,7 +41,20 @@ describe('shared course engine', () => {
       'Characteristics of Literacy Acquisition',
       'The Impact of Vocabulary on Reading Comprehension',
       'Planning for Instruction',
+      'Section 1 Review',
     ])
+  })
+
+  it('places the Section 1 competency review after the three lessons', () => {
+    const lesson = d670Content.sections[0].lessons.at(-1)!
+    expect(lesson.id).toBe('d670-s1-review')
+    expect(lesson.sublessons![0].id).toBe('d670-s1-review')
+    const questions = d670Questions.filter(q => q.topicId === 'd670-s1-review')
+    expect(questions).toHaveLength(10)
+    expect(questions.every(q => q.section === 'Section 1' && assessmentEligible(q))).toBe(true)
+    expect(
+      questions.filter(q => q.answer.length >= Math.max(...q.options.map(o => o.length))).length,
+    ).toBeLessThanOrEqual(3)
   })
 
   it('ships no WGU-supplied quiz or test items (Aetheria is public)', () => {

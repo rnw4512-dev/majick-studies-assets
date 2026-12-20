@@ -626,6 +626,32 @@ export const d670Pattern: Activity[] = [
     [3, 1, 2, 0],
     'Screening identifies risk. Diagnostics guide targeted instruction, and comparable progress monitoring informs adjustments.',
   ),
+  make(
+    's1review-text-driven',
+    'd670-s1-review',
+    'Arrange the planning and teaching steps for a text-driven comprehension lesson.',
+    [
+      'Collect written text-evidence responses and adjust instruction',
+      'Select an appropriate text and clear comprehension objective',
+      'Model a text-aligned strategy and guide student practice',
+      'Identify essential vocabulary and background knowledge',
+    ],
+    [1, 3, 2, 0],
+    'A well-selected text and goal guide preparation, explicit comprehension teaching, and aligned assessment through writing.',
+  ),
+  make(
+    's1review-reciprocal',
+    'd670-s1-review',
+    'Order a reading-to-writing routine that strengthens both skills.',
+    [
+      'Draft an explanation using the evidence and target vocabulary',
+      'Read the text for a clear purpose and notice important ideas',
+      'Reread relevant evidence and revise the draft for meaning',
+      'Discuss and organize the main idea and supporting evidence',
+    ],
+    [1, 3, 0, 2],
+    'Reading supports evidence and ideas for writing. Drafting and rereading deepen understanding and support revision.',
+  ),
 ]
 
 // Pillars Chamber: the Three Lens Framework for selecting books.

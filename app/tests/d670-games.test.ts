@@ -23,6 +23,13 @@ describe('D670 game pack', () => {
     expect(p.diagnosis.map(d => d.id)).toEqual(ids)
     expect(p.diagnosis.every(d => d.options.includes(d.answer))).toBe(true)
   })
+  it('routes Section 1 competency review to the Oracle and Pattern activities', () => {
+    const id = 'd670-s1-review'
+    const decisions = p.diagnosis.filter(d => d.topic === id)
+    expect(decisions).toHaveLength(10)
+    expect(decisions.every(d => d.competency === '2068.3.1')).toBe(true)
+    expect(p.pattern.filter(a => a.topic === id)).toHaveLength(2)
+  })
   it('routes each new intervention topic to the Oracle and adds practical game activities', () => {
     const counts = { 'd670-2-2-1': 17, 'd670-2-2-2': 14, 'd670-2-2-3': 14, 'd670-2-2-4': 14, 'd670-2-2-review': 14 }
     for (const [id, count] of Object.entries(counts)) {

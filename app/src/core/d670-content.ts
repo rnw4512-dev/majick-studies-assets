@@ -1473,6 +1473,176 @@ export const d670Topics = [
     ],
   },
   {
+    id: 'd670-s1-review',
+    title: 'Section 1: Literacy Acquisition — Summary and Review',
+    notes: [
+      'Literacy acquisition integrates word recognition, oral language, comprehension, vocabulary and written expression. Phonemic awareness develops awareness of speech sounds; phonics connects those sounds with printed patterns to support decoding and encoding.',
+      'Explicitly teach useful words in meaningful text contexts; connect pronunciation, word parts, accessible meanings, visuals, examples and writing. Use contextual clues as evidence of meaning, not as a replacement for accurate decoding.',
+      'Base text-driven comprehension planning on evidence-supported strategies and the instructional target. Model the thinking process, guide practice with feedback and provide opportunities for independent application.',
+      'Use purposeful talk such as summarizing, questioning and explaining text evidence. Small-group oral synthesis supports comprehension and language use; individual responses clarify each learner’s understanding.',
+      'Select texts through reader, evaluative and instructional lenses. Prepare background knowledge and vocabulary, identify text and language structure, align reading strategies and ask for written evidence of comprehension.',
+      'Reading and writing reinforce one another. Learners examine how authors convey meaning, analyze and respond to texts, and return to sources during planning and revision. Interleave vocabulary and comprehension with purposeful written expression.',
+      'Gather aligned formative evidence of word meaning, comprehension and written expression. Provide targeted feedback and adjust instruction, preserving rigorous learning goals and access for diverse learners.',
+    ],
+    terms: {
+      reciprocalLiteracy: 'Reading and writing mutually strengthen language, comprehension, reasoning and expression',
+      evidenceBasedComprehension:
+        'Research-supported instruction that explicitly guides students to construct meaning from text',
+      textDrivenInstruction:
+        'Planning instruction, questions, vocabulary and responses around a selected meaningful text',
+    },
+    reflection: [
+      'Select a brief grade 4–6 text with the Three Lens Framework, identify its structure and useful academic words, and design a comprehension goal connected to writing.',
+      'Rehearse how you would model a text-dependent strategy, guide a small-group oral response and collect an independent written explanation. Describe how vocabulary teaching supports each step.',
+      'Explain how a foundational word-reading or spelling activity can connect to meaningful text comprehension and writing without replacing language-comprehension instruction.',
+    ],
+    questions: [
+      {
+        id: 'd670-s1review-sound-print',
+        prompt:
+          'A teacher wants learners to understand how the sounds of an unfamiliar word support both reading and spelling. Which activity best connects foundational literacy with vocabulary and writing?',
+        options: [
+          'Have learners memorize a list of spelling rules before encountering any of the words in a text.',
+          'Guide oral sound segmentation, map sounds to spellings, then read and write the word in context.',
+          'Teach learners to name each printed letter and assume each letter always represents one phoneme.',
+          'Provide independent grammar worksheets that use unfamiliar words without explaining their sound patterns or meanings.',
+        ],
+        answer: 'Guide oral sound segmentation, map sounds to spellings, then read and write the word in context.',
+        why: 'Phonemic awareness involves hearing and manipulating speech sounds; phonics connects those sounds to print. Integrating decoding and encoding with meaningful use supports vocabulary and writing.',
+        source: 'Aetheria original practice — D670 Section 1 competency review concepts',
+      },
+      {
+        id: 'd670-s1review-meaningful-use',
+        prompt:
+          'A grade 4 class learns the word influence while reading about community decisions. Which writing task most effectively extends the word learning?',
+        options: [
+          'Write a short explanation of how someone influenced a decision, using evidence from the text.',
+          'Copy influence onto a vocabulary sheet and submit a written response on a completely unrelated topic.',
+          'Memorize the word’s spelling, then complete a grammar worksheet without using its meaning.',
+          'Read additional passages containing influence without discussing or using the word in a new response.',
+        ],
+        answer: 'Write a short explanation of how someone influenced a decision, using evidence from the text.',
+        why: 'Authentic application in a source-based written explanation strengthens expressive vocabulary and reinforces reading comprehension.',
+        source: 'Aetheria original practice — D670 Section 1 competency review concepts',
+      },
+      {
+        id: 'd670-s1review-evidence-plan',
+        prompt:
+          'Before a nonfiction lesson, the teacher realizes students struggle to identify the main idea and link supporting details. Which planning decision best targets the need?',
+        options: [
+          'Use whichever comprehension activity the teacher personally enjoys, without examining the learning objective.',
+          'Assign a fixed set of comprehension questions that cannot be adapted after reviewing student responses.',
+          'Choose a relevant evidence-based strategy, model it with the passage and collect aligned responses.',
+          'Include a selection of visually engaging materials chosen without regard to the topic or literacy goal.',
+        ],
+        answer: 'Choose a relevant evidence-based strategy, model it with the passage and collect aligned responses.',
+        why: 'Evidence-based practice connects research-supported instruction with the specific text, learning goal and learner evidence. Model the strategy, guide application and adjust in response to evidence.',
+        source: 'Aetheria original practice — D670 Section 1 competency review concepts',
+      },
+      {
+        id: 'd670-s1review-oral-synthesis',
+        prompt:
+          'A small group has read an article about a town’s water shortage. Which discussion most directly strengthens comprehension through summarizing?',
+        options: [
+          'Ask students to take turns reading every sentence aloud without explaining connections among ideas.',
+          'Have students each copy one fact and combine all the copied sentences into a group list.',
+          'Have students memorize the first and final sentences and repeat them whenever the group meets.',
+          'Ask students to agree on a central idea and synthesize key details orally, then justify their summary.',
+        ],
+        answer:
+          'Ask students to agree on a central idea and synthesize key details orally, then justify their summary.',
+        why: 'Summarizing requires identifying the important ideas, combining supporting information and expressing it concisely. Oral collaboration can make reasoning visible; individual follow-up verifies understanding.',
+        source: 'Aetheria original practice — D670 Section 1 competency review concepts',
+      },
+      {
+        id: 'd670-s1review-interleave',
+        prompt:
+          'Students are reading how plants disperse their seeds. Which plan integrates vocabulary, comprehension and writing most closely?',
+        options: [
+          'Model disperse in the passage, examine word clues and use it in an evidence-based explanation.',
+          'Teach disperse from a dictionary one day, then assign unrelated reading and writing tasks the next.',
+          'Ask students to complete a spelling quiz before introducing comprehension goals or contextual examples.',
+          'Teach the passage only as a science lesson and postpone all language and writing practice until a separate unit.',
+        ],
+        answer: 'Model disperse in the passage, examine word clues and use it in an evidence-based explanation.',
+        why: 'Interleaving connects vocabulary meaning directly to reading the selected text and using written language to demonstrate understanding.',
+        source: 'Aetheria original practice — D670 Section 1 competency review concepts',
+      },
+      {
+        id: 'd670-s1review-context-visuals',
+        prompt:
+          'A student knows the everyday meaning of current but encounters “ocean currents” in a science text. What is the best instructional response?',
+        options: [
+          'Ask the student to spell current until every letter is correct, without considering its contextual sense.',
+          'Show a water-flow diagram, connect it to the sentence and ask the learner to explain the meaning.',
+          'Replace current with a familiar word in all texts so the learner never encounters the more complex meaning.',
+          'Teach all dictionary senses of current in isolation and then have the student memorize the complete entry.',
+        ],
+        answer: 'Show a water-flow diagram, connect it to the sentence and ask the learner to explain the meaning.',
+        why: 'A visual and sentence context clarify the relevant meaning of an unfamiliar sense. An explicit explanation and student application help confirm understanding, not just recognition.',
+        source: 'Aetheria original practice — D670 Section 1 competency review concepts',
+      },
+      {
+        id: 'd670-s1review-three-lens',
+        prompt:
+          'A teacher considers an age-appropriate story about community traditions. Which selection process best supports a text-driven literacy lesson?',
+        options: [
+          'Choose the shortest story based on page count and omit considerations of author representation or instructional purpose.',
+          'Select the story only because it includes many difficult words, regardless of accuracy or student relevance.',
+          'Examine reader appeal, cultural accuracy and quality, and fit with the instructional goal.',
+          'Select a text solely by its genre without considering the language, students or complementary texts.',
+        ],
+        answer: 'Examine reader appeal, cultural accuracy and quality, and fit with the instructional goal.',
+        why: 'The Three Lens Framework considers reader experience, evaluative quality and representation, and instructional alignment together.',
+        source: 'Aetheria original practice — D670 Section 1 competency review concepts',
+      },
+      {
+        id: 'd670-s1review-structure',
+        prompt:
+          'An article contrasts two ways to conserve energy. Students are struggling to synthesize the similarities and differences. Which scaffold most directly supports this text structure?',
+        options: [
+          'Use a timeline to sequence historical events that occurred before the article was published.',
+          'Have learners list unfamiliar words alphabetically without relating them to the two approaches.',
+          'Assign a cause-and-effect diagram that requires students to infer causes that the article does not discuss.',
+          'Model a comparison organizer, find textual details for both approaches and guide a written comparison.',
+        ],
+        answer:
+          'Model a comparison organizer, find textual details for both approaches and guide a written comparison.',
+        why: 'The structure-aligned organizer helps learners represent similarities and differences, then use the evidence in a written comparison.',
+        source: 'Aetheria original practice — D670 Section 1 competency review concepts',
+      },
+      {
+        id: 'd670-s1review-writing-process',
+        prompt:
+          'After students draft a source-based explanation, a teacher notices they list facts but fail to connect them to their claim. Which writing instruction responds to the needs?',
+        options: [
+          'Model revising the explanation by linking evidence to the claim, then guide students to revise their drafts.',
+          'Focus entirely on correcting capitalization and handwriting before examining the explanation’s meaning.',
+          'Ask students to publish the first draft immediately because they have already completed the Write stage.',
+          'Require a second unrelated topic so students can practice composing another first draft without feedback.',
+        ],
+        answer:
+          'Model revising the explanation by linking evidence to the claim, then guide students to revise their drafts.',
+        why: 'Revision strengthens the meaning, organization and reasoning of a draft. The writing process is recursive; students can revisit the source or plan to improve their written comprehension evidence.',
+        source: 'Aetheria original practice — D670 Section 1 competency review concepts',
+      },
+      {
+        id: 'd670-s1review-instruction-evidence',
+        prompt:
+          'After a modeled context-clue activity, students correctly choose a definition but cannot explain why it fits the passage. What should the teacher do next?',
+        options: [
+          'Record full mastery based on the selected answer and begin the next unrelated vocabulary topic.',
+          'Model how to cite a clue, guide students to explain a new example and check independent reasoning.',
+          'Provide an answer key for learners to copy without having them reconsider their interpretations.',
+          'Increase the number of multiple-choice items but continue scoring only the selected definitions.',
+        ],
+        answer: 'Model how to cite a clue, guide students to explain a new example and check independent reasoning.',
+        why: 'The formative evidence reveals correct recognition without evidence-based reasoning. Specific modeling, guided practice and a new independent explanation target the gap.',
+        source: 'Aetheria original practice — D670 Section 1 competency review concepts',
+      },
+    ],
+  },
+  {
     id: 'd670-s2-intro',
     title: 'Section 2 Introduction: Plans Literacy Instruction',
     notes: [

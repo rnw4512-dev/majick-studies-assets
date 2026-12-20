@@ -29,6 +29,12 @@ for (const width of [390, 1366])
     await expect(page.getByText('The Star Scholar explains:')).toBeVisible()
     await page.getByRole('button', { name: 'End session' }).click()
 
+    await page.getByRole('combobox', { name: 'Lesson', exact: true }).selectOption({ label: 'Section 1 Review' })
+    await expect(
+      page.getByRole('heading', { name: 'Section 1: Literacy Acquisition — Summary and Review', exact: true }),
+    ).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Guided topic questions (10)' })).toBeEnabled()
+
     // Independent practice is saved as evidence, earns rewards and survives a reload.
     await page.getByRole('button', { name: 'Course home' }).click()
     await page.getByRole('button', { name: 'Independent section 1' }).click()
