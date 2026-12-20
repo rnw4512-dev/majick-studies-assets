@@ -478,6 +478,35 @@ export const d670Pattern: Activity[] = [
     [2, 1, 3, 0],
     'Collect relevant data, identify patterns, choose a responsive support and check whether students can independently apply the learning.',
   ),
+  make(
+    'tier2select-planning',
+    'd670-2-4-1',
+    'Order the planning and teaching steps for a new academic word.',
+    [
+      'Plan examples, visuals and meaningful uses for the word',
+      'Preview the text and identify words important to comprehension',
+      'Check independent use and adjust teaching',
+      'Evaluate cross-subject utility and the learners’ current needs',
+      'Model meaning and guide repeated contextual practice',
+    ],
+    [1, 3, 0, 4, 2],
+    'Text importance, utility and instructional potential guide word selection. Explicit teaching and meaningful practice precede the independent check and instructional adjustment.',
+  ),
+  make(
+    'tier2select-marzano',
+    'd670-2-4-1',
+    'Put Marzano’s six vocabulary steps in their usual instructional order.',
+    [
+      'Discuss: compare and refine word understanding together',
+      'Show: create a picture or symbol that represents meaning',
+      'Play: review words through a meaningful game',
+      'Explain: introduce a student-friendly meaning and example',
+      'Engage: deepen knowledge with meaningful learning activities',
+      'Restate: explain the meaning in your own words',
+    ],
+    [3, 5, 1, 4, 0, 2],
+    'Explain, Restate, Show, Engage, Discuss, Play combines direct teaching with active, repeated learning. The final three recur over time.',
+  ),
 ]
 
 // Pillars Chamber: the Three Lens Framework for selecting books.
@@ -1288,6 +1317,56 @@ export const d670Council: Decision[] = [
       'Matches the shared and individual needs while maintaining core instruction.',
       'A single exit ticket cannot establish a need for intensive intervention.',
       'Leaves demonstrated needs unaddressed.',
+    ],
+  ),
+  c(
+    'tier2select-text-utility',
+    'd670-2-4-1',
+    'Which choice best prioritizes a useful academic word for a reading lesson about protecting wetlands?',
+    [
+      'The main idea depends on understanding the effect of protecting habitats',
+      'Students know the everyday word water but not the word preserve',
+      'Preserve occurs in science and social studies; wetland is a content-specific term',
+    ],
+    [
+      'Select wetland as the only vocabulary target and assume the students understand preserve from context.',
+      'Teach water explicitly because it occurs often in the article and is easier to illustrate.',
+      'Prioritize preserve for cross-subject use and clarify wetland to support the content.',
+      'Select only the longest unfamiliar words and ask learners to memorize their definitions.',
+    ],
+    2,
+    'Preserve supports the central idea and offers broad academic utility. Wetland may also be essential for the specific content, so clarify rather than ignore it.',
+    'The strongest general academic target is both important to the passage and useful in new contexts.',
+    [
+      'Neglects an unfamiliar high-utility word central to the text.',
+      'Spends explicit teaching time on a word students already know.',
+      'Connects comprehension, cross-context utility and content access.',
+      'Word length and memorization do not establish instructional priority.',
+    ],
+  ),
+  c(
+    'tier2select-formative-response',
+    'd670-2-4-1',
+    'Which teacher response best deepens vocabulary learning after a guided word map?',
+    [
+      'A sixth grader can repeat the definition of investigate',
+      'The student’s illustration depicts reading a book without seeking information or evidence',
+      'The student cannot explain the word in a new social studies task',
+    ],
+    [
+      'Contrast investigating a question with simply reading words, guide a new example and request independent use.',
+      'Give full mastery credit for the correct oral definition and move the student to the next weekly word.',
+      'Have the student repeatedly copy the current word map and test the exact definition again.',
+      'Return to pronunciation practice only and defer the word-use task until the end of the unit.',
+    ],
+    0,
+    'A memorized definition does not demonstrate deep knowledge. Correct the example, connect the word to a meaningful investigation, guide a retry and check independent transfer.',
+    'Correct receptive recall contrasts with weak representation and application.',
+    [
+      'Addresses the specific meaning gap and checks whether understanding transfers.',
+      'Overlooks evidence that the student cannot apply the word.',
+      'Reinforces memorization without clarifying the misunderstanding.',
+      'Pronunciation practice does not address the demonstrated word-meaning gap.',
     ],
   ),
 ]

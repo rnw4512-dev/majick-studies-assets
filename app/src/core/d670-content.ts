@@ -5138,4 +5138,240 @@ export const d670Topics = [
       },
     ],
   },
+  {
+    id: 'd670-2-4-1',
+    title: 'Choosing Tier 2 Vocabulary',
+    notes: [
+      'Prioritize general academic words that unlock important ideas in a text and are useful in multiple subjects. Tier 2 vocabulary supports meaning-making, written explanations, academic discussions and following task directions; it goes beyond ordinary conversation.',
+      'Use three selection questions: Is the word essential to comprehension or the lesson target? Will students encounter or use it across contexts? Does it offer rich opportunities for explanation, examples, contrast, visuals, word-part analysis or active application? Preview the chosen text before selecting words.',
+      'Vocabulary tiers describe how words function for a particular learner and context. Everyday words are generally Tier 1, high-utility academic words Tier 2 and specialized terms Tier 3. An essential discipline-specific word still deserves teaching; a term such as hypothesis is often science-specific but may also occur in wider academic reasoning. Do not rely on rigid labels when choosing useful instruction.',
+      'Marzano’s six-step routine: Explain — teacher gives an accessible description or example; Restate — learners explain in their own words; Show — learners create a visual or symbol; Engage — deepen knowledge with activities; Discuss — exchange and refine ideas with peers; Play — revisit words through purposeful games.',
+      'The first three steps establish initial knowledge; ongoing activities, conversation and games expand and reinforce it. The steps are a flexible instructional routine rather than a requirement to complete all six in one sitting. Focus on a manageable number of essential words and revisit them over time.',
+      'The supplied teacher-insights video emphasizes direct introduction of pronunciation and meaning, use in authentic contexts, frequent exposures in oral language and writing, and rich activities with synonyms, antonyms, morphology and original sentences.',
+      'Use multisensory supports as appropriate: tap phonemes, clap syllables, represent concepts visually, and use signs or gestures to support understanding. A sign or gesture can be a valuable accessibility scaffold, not a separate named Marzano step. Distinguish speech-sound analysis, syllable division and meaningful word parts.',
+      'For English learners and students with exceptionalities, offer student-friendly language, oral rehearsal, visuals, structured sentence support and explicit modeling. Maintain rigorous goals, monitor evidence and fade support toward independent use.',
+      'Check understanding throughout with oral explanations, observation, word-map entries and short written responses. Correct the specific misunderstanding, require a learner retry, and use fresh independent contexts to decide whether to extend, reteach or provide targeted support.',
+      'PA connection: introduce the chosen target word with a clear purpose; model pronunciation and meaningful word parts; connect a text or sentence to a student-friendly explanation; guide a visual word map, examples and nonexamples; invite each student to speak or write; use specific feedback and verify independent transfer.',
+    ],
+    terms: {
+      wordUtility: 'How widely a word can be understood and used across texts, subjects and academic tasks',
+      instructionalPotential:
+        'The opportunities a word offers for developing meaning through examples, connections, morphology, visuals and use',
+      marzanoSixSteps:
+        'Explain, restate, show, engage, discuss, play — a vocabulary routine for initial learning and ongoing deepening',
+      wordTransfer: 'Applying word knowledge accurately to a new context or academic task',
+      contextualVocabularyInstruction:
+        'Explicit word teaching linked to authentic sentence, text, discussion and writing contexts',
+      correctiveFeedback: 'Specific feedback that clarifies a misconception and guides a new learner attempt',
+    },
+    reflection: [
+      'Preview an original grade 4–6 informational text and select three words. Explain text importance, utility and instructional potential for each; identify any important topic-specific term that also needs support.',
+      'Design a six-step mini-sequence for one academic word. Identify at least two opportunities for formative evidence, and explain how you would respond if students could repeat a definition but not use it.',
+      'Rehearse introducing one approved PA word using a student-friendly explanation, meaningful word parts, a contextual example and a learner response. Plan a visual support and a fresh independent check.',
+    ],
+    resources: [
+      {
+        label: 'Tier Two Vocabulary Instruction (4:01) — SBCUSD (2015)',
+        url: 'https://www.youtube.com/watch?v=p9DPKgBrJQE',
+      },
+    ],
+    questions: [
+      {
+        id: 'd670-tier2select-utility',
+        prompt:
+          'A fifth-grade text about city gardens uses the words soil, chlorophyll, beneficial and trowel. To choose one high-utility academic word for explicit instruction, which is the strongest choice?',
+        options: [
+          'Soil, because it names a material familiar to many learners.',
+          'Chlorophyll, because it is central to the science content.',
+          'Beneficial, because it describes positive effects across subjects.',
+          'Trowel, because its meaning is easy to represent with a labeled picture.',
+        ],
+        answer: 'Beneficial, because it describes positive effects across subjects.',
+        why: 'Beneficial is a broadly useful academic adjective that can describe positive effects in science, social studies and everyday reasoning. Chlorophyll may be necessary content vocabulary, but is more discipline-specific.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-importance',
+        prompt:
+          'A teacher plans an informational reading lesson about reducing waste. The text uses minimize to explain the central idea. Students do not know this word. Why prioritize it?',
+        options: [
+          'It clarifies a central idea and can transfer to other academic contexts.',
+          'It is the longest word in the paragraph, making it the best decoding target.',
+          'It can be replaced by a familiar synonym in all future reading and writing.',
+          'It occurs in the vocabulary list, regardless of its role in the passage.',
+        ],
+        answer: 'It clarifies a central idea and can transfer to other academic contexts.',
+        why: 'Selecting words combines comprehension importance and usefulness beyond the current text. Length and placement in a word list do not establish instructional priority.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-utility-context',
+        prompt:
+          'Two possible words are estimate and compost. Both matter to the text, but the teacher has time for only one general academic word. Which reasoning is strongest?',
+        options: [
+          'Choose compost because a topic-specific noun is always the strongest choice.',
+          'Choose compost because pictures alone can establish its meaning across subjects.',
+          'Choose estimate only if the class is currently working on arithmetic calculations.',
+          'Choose estimate for its use across math, science and reading.',
+        ],
+        answer: 'Choose estimate for its use across math, science and reading.',
+        why: 'Estimate is a general academic term used to make approximations across many contexts. Compost can still be explicitly supported as important domain vocabulary.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-potential',
+        prompt:
+          'Students are reading an article about conservation. Which word-selection plan best considers instructional potential alongside text importance and cross-subject usefulness?',
+        options: [
+          'Select the first unfamiliar word and assign its definition as independent homework.',
+          'Choose preserve for visual examples, contrasts and sentence practice.',
+          'Select the word with the most syllables and concentrate only on fluent pronunciation.',
+          'Choose a familiar synonym and omit the more complex academic word from discussion.',
+        ],
+        answer: 'Choose preserve for visual examples, contrasts and sentence practice.',
+        why: 'Preserve can be taught deeply through contrasts, visuals and application in several topics. Instructional potential concerns the richness of meaningful teaching opportunities.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-hypothesis-context',
+        prompt:
+          'A science text contains hypothesis while a reading discussion asks students to justify their interpretation. Which explanation best distinguishes word selection?',
+        options: [
+          'Hypothesis is often a science term; justify is a broadly useful academic word.',
+          'Both words must be placed in the same vocabulary tier because they appear together.',
+          'Justify is a basic everyday word and hypothesis is always general academic vocabulary.',
+          'Neither word should be taught because a text can be understood through fluency alone.',
+        ],
+        answer: 'Hypothesis is often a science term; justify is a broadly useful academic word.',
+        why: 'Word tiers are contextual, not permanent labels. Hypothesis is often disciplinary in school science, but can be useful beyond it. Justify is widely useful across academic tasks. Teach any important term when it unlocks meaning.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-explain',
+        prompt:
+          'A teacher introduces the word interpret. Students have not encountered it before. Which opening best reflects the first step of Marzano’s vocabulary routine?',
+        options: [
+          '“Find interpret in a dictionary and copy the definition before we talk.”',
+          '“Interpret means explain what something means. Watch me interpret this chart.”',
+          '“Create a picture of interpret without a definition or example from me.”',
+          '“Play a word game to guess interpret before we establish its meaning.”',
+        ],
+        answer: '“Interpret means explain what something means. Watch me interpret this chart.”',
+        why: 'The teacher first provides an accessible explanation and example. Subsequent steps let students restate, represent, explore, discuss and practice.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-restate',
+        prompt:
+          'After a student-friendly explanation of evaluate, the teacher asks learners to explain the meaning without repeating the teacher’s exact words. Which step is emphasized?',
+        options: [
+          'Show: create a visual or symbolic representation of what evaluate means.',
+          'Engage: enrich existing word knowledge by connecting related terms.',
+          'Restate: express the meaning in one’s own language.',
+          'Discuss: exchange interpretations and compare vocabulary understanding with peers.',
+        ],
+        answer: 'Restate: express the meaning in one’s own language.',
+        why: 'Restating moves students beyond copying a definition and reveals how they have understood it. It also supports expressive vocabulary.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-show',
+        prompt:
+          'A student understands expand when hearing the teacher explain it, but struggles to recall it independently. Which activity emphasizes the Show step?',
+        options: [
+          'Write an extended dictionary description of expand and memorize each phrase.',
+          'Discuss the meaning with three classmates using a conversation protocol.',
+          'Investigate related words such as expansion and expandable and compare them.',
+          'Draw a balloon before and after it expands, then explain the picture.',
+        ],
+        answer: 'Draw a balloon before and after it expands, then explain the picture.',
+        why: 'A visual or symbolic representation links abstract word meaning to a concrete image. Explaining the representation provides another opportunity to express understanding.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-engage',
+        prompt:
+          'During vocabulary study of adapt, students compare adapt, adaptation and adaptable, then add their new discoveries to a word notebook. Which step is central?',
+        options: [
+          'Engage: extend and refine word knowledge through meaningful activities.',
+          'Explain: introduce a new word with an accessible teacher-provided definition.',
+          'Restate: recall the meaning in personal language without adding new connections.',
+          'Play: use a vocabulary game to revisit words during a later review session.',
+        ],
+        answer: 'Engage: extend and refine word knowledge through meaningful activities.',
+        why: 'The activity adds morphological and semantic connections to prior knowledge and is the Engage step. Several steps can overlap, but refining the recorded meaning is central here.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-discuss',
+        prompt:
+          'During the vocabulary routine, pairs compare their examples of the word significant and revise an example after hearing a partner’s reasoning. Which component is most directly highlighted?',
+        options: [
+          'Show, because a visual example represents the meaning of a new word.',
+          'Discuss, because learners exchange and refine their understanding.',
+          'Explain, because the teacher provides the initial description of the term.',
+          'Restate, because learners independently paraphrase the initial description.',
+        ],
+        answer: 'Discuss, because learners exchange and refine their understanding.',
+        why: 'Peer discussion lets students articulate, compare and deepen their understanding of a word. It can reveal misconceived examples that need clarification.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-play',
+        prompt:
+          'Students learned contrast earlier in the week. Which activity uses the Play component while preserving a meaningful vocabulary goal?',
+        options: [
+          'Race to spell contrast correctly without having to interpret or use its meaning.',
+          'Copy definitions from a study sheet and award points for the neatest handwriting.',
+          'Play a card game that requires explaining whether two examples contrast and why.',
+          'Listen while the teacher reads a game’s answers and mark completed rounds.',
+        ],
+        answer: 'Play a card game that requires explaining whether two examples contrast and why.',
+        why: 'Purposeful games repeatedly retrieve and apply word meanings. A vocabulary game should reinforce the learning target rather than reward speed or completion alone.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-scaffold',
+        prompt:
+          'An emergent bilingual learner can identify a picture showing a process but cannot yet explain the academic word transform in English. What response supports participation without lowering the learning goal?',
+        options: [
+          'Ask the learner to memorize the English definition independently before participating in the group.',
+          'Replace transform with a familiar word in the learner’s assignments and skip the explanation target.',
+          'Use a vocabulary test that requires only picture matching because producing a sentence may be difficult.',
+          'Model a sentence, offer a visual and oral rehearsal, then invite an independent explanation.',
+        ],
+        answer: 'Model a sentence, offer a visual and oral rehearsal, then invite an independent explanation.',
+        why: 'Explicit modeling and temporary language scaffolds maintain the academic goal while making access possible. An independent explanation reveals developing expressive knowledge.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-feedback',
+        prompt:
+          'After a teacher models the word infer, a student says, “I can infer the answer by choosing whichever one I like.” Which teacher response is most useful?',
+        options: [
+          '“An inference uses clues and what you know. Let’s find a clue, then try again.”',
+          '“An inference is a conclusion about a text. Copy that definition on your word map and continue.”',
+          '“That is a reasonable guess. Keep your response and listen while others explain their examples.”',
+          '“Infer and summarize are important words. Read the whole passage again without further discussion.”',
+        ],
+        answer: '“An inference uses clues and what you know. Let’s find a clue, then try again.”',
+        why: 'Acknowledge the attempt, correct the specific misconception, model or guide a retry and check the learner’s understanding. Inference depends on evidence rather than arbitrary guessing.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+      {
+        id: 'd670-tier2select-transfer',
+        prompt:
+          'A learner correctly repeats the definition of justify after instruction. Which follow-up provides the strongest evidence that the word can transfer to another academic task?',
+        options: [
+          'Ask the student to repeat the exact definition on another oral vocabulary check.',
+          'Ask the student to justify a math solution using evidence and explain the word’s meaning.',
+          'Ask the student to underline justify in several sentences without explaining the context.',
+          'Ask the student to copy the word into a glossary and check spelling for accuracy.',
+        ],
+        answer: 'Ask the student to justify a math solution using evidence and explain the word’s meaning.',
+        why: 'A new context that requires authentic application and explanation checks the depth of knowledge and transfer across subjects. Repetition and recognition alone provide more limited evidence.',
+        source: 'Aetheria original practice — D670 Section 2 Lesson 4.1, supplied lesson and video captions',
+      },
+    ],
+  },
 ] as const
