@@ -10,7 +10,7 @@ const practice = (
   rehearse: string,
 ): TileTransfer => ({ prompt, options, answer: options[answer], feedback, rehearse })
 
-const transfers: Record<string, TileTransfer> = {
+export const transfers: Record<string, TileTransfer> = {
   construct: practice(
     'A learner knows that construct can mean build a tower. Which new sentence shows that the learner can transfer the meaning to academic writing?',
     [
@@ -44,7 +44,7 @@ const transfers: Record<string, TileTransfer> = {
   disrupt: practice(
     'A student reads, “Construction disrupted the morning announcements.” Which meaning is supported by the context?',
     [
-      'The builders permanently destroyed every announcement.',
+      'The builders permanently destroyed every announcement before it could be read.',
       'The builders created a complete new announcement system.',
       'The noise interrupted the usual flow of the announcements.',
     ],
@@ -60,7 +60,7 @@ const transfers: Record<string, TileTransfer> = {
     'A class reads about a fictional device designed to self-destruct. What should the teacher do to connect destruct with construct?',
     [
       'Explain that both share struct, but de- reverses or removes what was built; compare building something with breaking it down.',
-      'Explain that both words mean exactly the same thing because they share the root struct.',
+      'Explain that both words mean exactly the same thing because they share the root struct, so either word can replace the other in the article about the device.',
       'Teach the words as unrelated because destruct and construct start with different letters.',
     ],
     0,
@@ -74,7 +74,7 @@ const transfers: Record<string, TileTransfer> = {
   dehydrate: practice(
     'After a lesson about desert travel, a student writes, “The water bottle dehydrated the hiker.” Which response best corrects the meaning?',
     [
-      '“Dehydrate means become hotter. Draw a picture of the warm water bottle.”',
+      '“Dehydrate means become hotter, like the hiker in the desert sun. Draw a picture of the warm water bottle and label it with your sentence so the meaning is clear.”',
       '“De- can mean remove and hydr means water. Drinking adds water; losing too much water dehydrates the hiker. Revise your sentence to show the difference.”',
       '“You spelled the word correctly, so your sentence shows understanding.”',
     ],
@@ -89,7 +89,7 @@ const transfers: Record<string, TileTransfer> = {
   transportation: practice(
     'Which sentence shows the difference between the verb transport and the noun transportation?',
     [
-      'Transportation the boxes to the warehouse before noon.',
+      'Transportation the boxes to the warehouse before noon so the store can open on time.',
       'The trucks are transportation the books to school.',
       'The city uses buses for transportation; the buses transport people.',
     ],
@@ -105,7 +105,7 @@ const transfers: Record<string, TileTransfer> = {
     'A student can define construct but says, “The workers will construction the bridge.” What correction preserves the learner’s meaning?',
     [
       '“Use construct for the action: The workers will construct the bridge. Construction is a noun: Construction begins Monday.”',
-      '“Use construction as the action, because longer words are more precise.”',
+      '“Keep construction as the action word in your sentence, because longer words are usually more precise and sound more academic than shorter ones.”',
       '“Use construct and construction interchangeably; they share a root.”',
     ],
     0,
@@ -119,7 +119,7 @@ const transfers: Record<string, TileTransfer> = {
   disruptive: practice(
     'In the phrase “a disruptive sound,” what does adding -ive to disrupt contribute?',
     [
-      'It makes the word mean the process of being interrupted.',
+      'It makes the word mean the process of being interrupted by a sound.',
       'It makes the word describe something that tends to interrupt.',
       'It makes the word mean a person who always builds things.',
     ],
@@ -150,7 +150,7 @@ const transfers: Record<string, TileTransfer> = {
     'A learner says, “We export goods when they come into our country.” Which response best uses morphology to repair that misconception?',
     [
       '“Ex- means out and port means carry. When goods leave, we export them. Point to the direction of an arrow for export and make your own example.”',
-      '“Export and import have the same meaning because both contain port.”',
+      '“Export and import have the same meaning because both contain port, so it doesn’t matter which direction the goods travel. Use whichever word sounds better to you.”',
       '“Try repeating export five times before we discuss what it means.”',
     ],
     0,
@@ -166,7 +166,7 @@ const transfers: Record<string, TileTransfer> = {
     [
       '“-ful means not, so helpful means someone who does not help.”',
       '“Help is the base. -ful makes an adjective meaning characterized by help. A helpful clue is a clue that provides help.”',
-      '“-ful makes a verb, so we use helpful for the action of helping.”',
+      '“-ful makes a verb, so we use helpful for the action of helping: I helpful my sister. Practise using it as an action word in three sentences of your own.”',
     ],
     1,
     [
@@ -195,7 +195,7 @@ const transfers: Record<string, TileTransfer> = {
     'The text describes a scientist who forgets to label samples and mixes them up. Which follow-up connects word meaning to comprehension?',
     [
       '“Care + -less suggests without enough care. Which detail shows the scientist was careless? Explain the consequence in a sentence.”',
-      '“Careless means a person who cares a lot. Find the scientist’s name.”',
+      '“Careless means a person who cares a lot about their work, like this scientist. Find the scientist’s name in the text and write it next to the word careless.”',
       '“Careless means the same thing as harmless. Copy both definitions.”',
     ],
     0,
@@ -209,7 +209,7 @@ const transfers: Record<string, TileTransfer> = {
   'intervention-review-misreading': practice(
     'A learner asks whether misreading and rereading mean the same thing. Which explanation clarifies the contrast?',
     [
-      '“Both mean reading again because both have the base read.”',
+      '“Both mean reading again because both have the base read, so you can use misreading and rereading interchangeably.”',
       '“Mis- means incorrectly, while re- can mean again. You might reread a sentence to fix a misreading.”',
       '“Misreading is a noun for a good reader; rereading means a reader who is struggling.”',
     ],
@@ -225,7 +225,7 @@ const transfers: Record<string, TileTransfer> = {
     'A student’s word map lists unhelpful as a synonym of helpful. Which response is the best next instructional step?',
     [
       '“Keep both words as synonyms; the common base proves the meanings match.”',
-      '“Memorize unhelpful separately because prefixes cannot help you understand words.”',
+      '“Memorize unhelpful as a separate word with its own definition, because prefixes can’t really help you understand words you haven’t seen before.”',
       '“Un- changes helpful to not helpful. Compare a clue that helps you solve a problem with one that does not; label each and explain.”',
     ],
     2,
@@ -241,7 +241,7 @@ const transfers: Record<string, TileTransfer> = {
     [
       'Un- means not, bend is the base, and -able means able to be: not able to be bent.',
       'Un- means again, so unbendable means something bent twice.',
-      'Only the last part determines the meaning, so it means capable of breaking.',
+      'Only the last part of the word determines its meaning, so unbendable means capable of breaking.',
     ],
     0,
     [
@@ -256,7 +256,7 @@ const transfers: Record<string, TileTransfer> = {
     [
       '“A prediction is any fact, including something that already happened.”',
       '“Pre- means before and dict relates to saying. A prediction tells what may happen before we know the outcome. Use clues from this story to make one.”',
-      '“Prediction has several syllables; practice saying it until the meaning is clear.”',
+      '“Prediction has several syllables. Clap them with me, then practise saying the word slowly until the meaning becomes clear to you from the sounds alone.”',
     ],
     1,
     [
@@ -270,7 +270,7 @@ const transfers: Record<string, TileTransfer> = {
     'During a writing conference, a student says, “Rewrite means erase something and never write again.” Which explanation is most useful?',
     [
       '“Rewrite means remove the writing entirely. You are finished after erasing.”',
-      '“Rewrite means only make the handwriting neater; meaning should never change.”',
+      '“Rewrite means only make the handwriting neater and easier to read; the words and meaning of your sentence should never change.”',
       '“Re- can mean again. Rewrite means write it again; let’s change your sentence to make your evidence clearer.”',
     ],
     2,
@@ -286,7 +286,7 @@ const transfers: Record<string, TileTransfer> = {
     [
       'Historians build an account again by putting together pieces of evidence about the past.',
       'Historians destroy old letters before learning what happened.',
-      'Historians put the photographs in a suitcase and carry them away.',
+      'Historians put the old letters and photographs in a suitcase and carry them away to a museum.',
     ],
     0,
     [
@@ -301,7 +301,7 @@ const transfers: Record<string, TileTransfer> = {
     [
       '“Read the two words aloud. If they sound similar, they mean the same thing.”',
       '“What does un- add in both words? Explain how unsuccessful differs from successful, then check the biography’s sentence.”',
-      '“Use unhelpful as a definition of unsuccessful because they have the same prefix.”',
+      '“Use unhelpful as the definition of unsuccessful, because the two words have the same prefix and so they must mean the same thing in the biography.”',
     ],
     1,
     [
