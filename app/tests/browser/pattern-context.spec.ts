@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test'
+
+for (const width of [390, 1366]) {
+  test('Pattern Sanctum connects order to classroom application at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/#/games')
+    await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D670')
+    await page.getByRole('button', { name: 'Play Pattern Sanctum', exact: true }).click()
+    await expect(page.getByText(/writing a paragraph explaining how the character perseveres/)).toBeVisible()
+    for (const stage of ['Think', 'Plan', 'Write', 'Revise'])
+      await page.getByRole('button', { name: stage, exact: true }).click()
+    await page.getByRole('button', { name: 'Check arrangement' }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'Correct' })).toBeVisible()
+    await expect(page.getByText(/audience and ideas from the text/)).toBeVisible()
+    await page.getByRole('button', { name: 'Next activity', exact: true }).click()
+    await expect(page.getByText(/communities rebuild after a storm/)).toBeVisible()
+    await page.getByRole('button', { name: /Show a photo of a damaged bridge/ }).click()
+    await expect(page.getByRole('button', { name: /Remove Show a photo of a damaged bridge/ })).toBeVisible()
+    await page.reload()
+    await page.getByRole('button', { name: 'Play Pattern Sanctum', exact: true }).click()
+    await expect(page.getByRole('button', { name: /Remove Show a photo of a damaged bridge/ })).toBeVisible()
+    await page.getByRole('button', { name: /Pause at a key paragraph/ }).click()
+    await page.getByRole('button', { name: /Ask students to write how the community rebuilt/ }).click()
+    await page.getByRole('button', { name: 'Check arrangement' }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'Correct' })).toBeVisible()
+    await expect(page.getByText(/text-evidence response shows what students understand/)).toBeVisible()
+    const workshop = page.locator('article.workshop')
+    expect(await workshop.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
+  })
+}
