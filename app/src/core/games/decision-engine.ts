@@ -1,4 +1,22 @@
 import { weightedQuotas } from '../assessment-blueprint'
+// A second encounter inside the original decision case, after instructional feedback.
+export type DecisionApplication = {
+  situation: string
+  options: string[]
+  answer: string
+  rationales: string[]
+}
+export function validApplication(a: DecisionApplication) {
+  return (
+    !!a.situation &&
+    a.options.length >= 2 &&
+    new Set(a.options).size === a.options.length &&
+    a.options.every(Boolean) &&
+    a.options.includes(a.answer) &&
+    a.rationales.length === a.options.length &&
+    a.rationales.every(Boolean)
+  )
+}
 export type Decision = {
   id: string
   course: string
@@ -11,6 +29,7 @@ export type Decision = {
   evidence?: string[]
   keyClue?: string
   distractorRationales?: string[]
+  application?: DecisionApplication
 }
 export function validDecision(q: Decision) {
   return (
@@ -21,7 +40,8 @@ export function validDecision(q: Decision) {
     !!q.why &&
     q.options.length >= 2 &&
     new Set(q.options).size === q.options.length &&
-    q.options.includes(q.answer)
+    q.options.includes(q.answer) &&
+    (!q.application || validApplication(q.application))
   )
 }
 export function gradeDecision(q: Decision, choice: string) {

@@ -4,6 +4,8 @@ import { checkActivity } from '../src/core/games/activity-engine'
 import { d670Topics } from '../src/core/d670-content'
 import { workshopMastery } from '../src/core/games/workshop-mastery'
 import { newWorkspace } from '../src/core/workspace'
+import { validApplication, validDecision } from '../src/core/games/decision-engine'
+import { councilApplications } from '../src/core/games/d670-council-applications'
 // D670 Game Realm pack (owner request 2026-12-16): built from D670 study content only.
 describe('D670 game pack', () => {
   const p = builtInCourses.get('D670')!
@@ -136,6 +138,18 @@ describe('D670 game pack', () => {
       expect(d.options).toContain(d.answer)
       expect(d.distractorRationales?.length).toBe(d.options.length)
     }
+  })
+  it('enriches existing Council cases with original, valid classroom follow-ups without creating extra scored cases', () => {
+    const enriched = p.council.filter(d => d.application)
+    expect(enriched).toHaveLength(Object.keys(councilApplications).length)
+    expect(enriched.length).toBeGreaterThanOrEqual(15)
+    expect(enriched.every(d => validDecision(d) && validApplication(d.application!))).toBe(true)
+    expect(new Set(enriched.map(d => d.application!.options.indexOf(d.application!.answer))).size).toBe(4)
+    expect(p.council.find(d => d.id === 'd670-council-construct-meaning')?.application?.situation).toContain(
+      'construct',
+    )
+    expect(p.diagnosis.every(d => !d.application)).toBe(true)
+    expect(builtInCourses.get('D669')!.council.every(d => !d.application)).toBe(true)
   })
   it('covers every lens and every Writing Rope strand', () => {
     for (const pack of [p.pillars, p.rope])
