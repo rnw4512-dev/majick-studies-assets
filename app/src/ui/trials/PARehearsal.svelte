@@ -19,6 +19,8 @@
   import type { Course } from '../../core/courses'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
+  import LessonArchitect from './LessonArchitect.svelte'
+  import { readPlan, planSummary } from '../../core/lesson-architect'
 
   let {
     course,
@@ -26,20 +28,36 @@
     workspace,
     store,
     onWorkspace,
+    startTrack,
   }: {
     course: Course
     rehearsal: Rehearsal
     workspace: Workspace
     store: LocalWorkspaceStore
     onWorkspace: (w: Workspace) => void
+    /** 'architect' opens the lesson plan workshop track (#/trials/architect). */
+    startTrack?: 'architect'
   } = $props()
+
+  // The lesson plan workshop (PA Part A) is a practice track on this page, with its own saved plan.
+  const ARCHITECT = 'lesson-architect'
+  function savedPlan(progress: WorkspaceState['progress']) {
+    const r = course.architect ? readPlan(course.architect, progress) : undefined
+    return r?.status === 'saved' ? r.plan : undefined
+  }
 
   let tracks = $derived([primaryRehearsal, ...(primaryRehearsal.practiceTracks ?? [])])
   // Open the most recently saved track after a reload. The tracks never overwrite each other's sessions.
   let trackKey = $state(
     untrack(() => {
-      const last = tracks
-        .map(track => ({ key: track.key, at: readRecord(track, workspace.state.progress).current?.updatedAt }))
+      if (startTrack === 'architect' && course.architect) return ARCHITECT
+      const last = [
+        ...tracks.map(track => ({
+          key: track.key,
+          at: readRecord(track, workspace.state.progress).current?.updatedAt,
+        })),
+        { key: ARCHITECT, at: savedPlan(workspace.state.progress)?.updatedAt },
+      ]
         .filter(track => track.at && Number.isFinite(Date.parse(track.at)))
         .sort((a, b) => Date.parse(b.at!) - Date.parse(a.at!))[0]
       return last?.key ?? primaryRehearsal.key
@@ -118,6 +136,11 @@
   const save = (next: RehearsalSession) =>
     commit(state => saveSession(rehearsal, state, { ...next, updatedAt: new Date().toISOString() }))
 
+  let onArchitect = $derived(trackKey === ARCHITECT && !!course.architect)
+  let plan = $derived(savedPlan(workspace.state.progress))
+  function selectArchitect() {
+    if (!busy) trackKey = ARCHITECT
+  }
   function selectTrack(track: Rehearsal) {
     if (busy || track.key === trackKey) return
     trackKey = track.key
@@ -184,7 +207,7 @@
     <a class="portal" href="#/study">Study Hall</a>
   </header>
 
-  {#if tracks.length > 1}
+  {#if tracks.length > 1 || course.architect}
     <nav class="d669-glass track-picker" aria-label="Rehearsal practice tracks">
       {#each tracks as track (track.key)}
         {@const saved = readRecord(track, workspace.state.progress).current}
@@ -200,343 +223,361 @@
           </small>
         </button>
       {/each}
+      {#if course.architect}
+        <button class="portal track-choice" aria-pressed={onArchitect} disabled={busy} onclick={selectArchitect}>
+          <strong>Lesson plan workshop (Part A)</strong>
+          <small>
+            {plan
+              ? planSummary(course.architect, plan).complete + '/' + course.architect.steps.length + ' sections drafted'
+              : 'Not started'}
+          </small>
+        </button>
+      {/if}
     </nav>
   {/if}
 
-  <div class="d669-glass scenario">
-    <h3>Scenario brief</h3>
-    <p>{rehearsal.scenario}</p>
-    <div class="students">
-      {#each rehearsal.students as student}
-        <div class="student">
-          <span aria-hidden="true" class="initial" class:active={activeStudent === student.name}>
-            {student.name
-              .split(' ')
-              .map(n => n[0])
-              .join('')}
-          </span>
-          <span><strong>{student.name}</strong><small>{student.age}</small></span>
-        </div>
-      {/each}
-    </div>
-    <p class="fine">{rehearsal.learnerNote}</p>
-  </div>
-
-  <div class="d669-glass">
-    <div class="d669-controls">
-      <label>
-        Practice word
-        <select bind:value={selected} disabled={busy}>
-          {#each wordKeys as w}<option value={w}>{w}</option>{/each}
-        </select>
-      </label>
-      <label>
-        Practice mode
-        <select bind:value={mode} disabled={busy}>
-          <option value="guided">Guided — coaching visible</option>
-          <option value="rehearsal">Rehearsal — choose before feedback</option>
-        </select>
-      </label>
-    </div>
-    {#if !session || session.complete}
-      <button class="portal primary" disabled={busy} onclick={start}>Start new rehearsal</button>
-    {:else}
-      <details>
-        <summary>Start a different rehearsal (replaces unfinished run)</summary>
-        <button class="portal" disabled={busy} onclick={start}>Start new rehearsal</button>
-      </details>
-      <p class="fine">Saved run: <strong>{session.word}</strong> · {session.mode}. Continue below.</p>
-    {/if}
-    {#if error}<p role="alert">{error}</p>{/if}
-  </div>
-
-  {#if session && summary}
-    <div class="d669-reading-room">
-      <RoomScene room="trials" portrait />
-      <article class="d669-paper rehearsal" aria-label="Simulated student practice">
-        <div class="progress-row">
-          <strong>{session.word.toUpperCase()} · {session.mode === 'guided' ? 'Guided practice' : 'Rehearsal'}</strong>
-          <span>{summary.corrected}/{summary.total} steps practiced</span>
-        </div>
-        <progress max={summary.total} value={summary.corrected} aria-label="Rehearsal progress"></progress>
-        <ol class="runes" aria-label="Trial steps">
-          {#each runes as rune, i}<li class={rune} title={'Step ' + (i + 1) + ': ' + runeLabel[rune]}>
-              <span class="sr-only">Step {i + 1}: {runeLabel[rune]}</span>
-            </li>{/each}
-        </ol>
-        {#if session.complete}
-          <h3>Trial complete</h3>
-          <p>
-            <strong>{summary.firstCorrect}/{summary.total}</strong> first-try decisions · {summary.corrected} corrected steps
-            · {summary.checked}/{rehearsal.checklist.length} self-checked teaching actions.
-          </p>
-          <p>
-            Review the checklist, learner evidence{rehearsal.mapFields.length ? ', and your word map' : ''} below.
-            {wordKeys.length > 1
-              ? 'Rehearse missed moves with a different word next time.'
-              : 'Rehearse missed moves aloud without reading a script.'}
-            This is practice feedback, not a WGU rubric score.
-          </p>
-          {#if firstMisses.length}
-            <h4>Teaching moves to rehearse again</h4>
-            <ul>
-              {#each firstMisses as miss}
-                <li>
-                  <strong>{miss.item.title}</strong>
-                  <p>{miss.item.choiceFeedback?.[miss.attempt.choice] ?? miss.item.rationale}</p>
-                  <p><strong>Try aloud:</strong> {miss.item.repair}</p>
-                </li>
-              {/each}
-            </ul>
-          {/if}
-        {:else if step}
-          <p class="eyebrow">Step {session.step + 1} of {steps.length}</p>
-          <h3>{step.title}</h3>
-          <div class="student-voice">
-            <strong>{step.student}</strong>
-            <p>{step.prompt}</p>
+  {#if onArchitect && course.architect}
+    <LessonArchitect architect={course.architect} {workspace} {store} {onWorkspace} embedded />
+  {:else}
+    <div class="d669-glass scenario">
+      <h3>Scenario brief</h3>
+      <p>{rehearsal.scenario}</p>
+      <div class="students">
+        {#each rehearsal.students as student}
+          <div class="student">
+            <span aria-hidden="true" class="initial" class:active={activeStudent === student.name}>
+              {student.name
+                .split(' ')
+                .map(n => n[0])
+                .join('')}
+            </span>
+            <span><strong>{student.name}</strong><small>{student.age}</small></span>
           </div>
-          {#if session.mode === 'rehearsal'}
-            <label class="check speak-first">
-              <input
-                type="checkbox"
-                checked={speakFirst}
-                disabled={busy}
-                onchange={e => setSpeakFirst(e.currentTarget.checked)}
-              />
-              <span>Speak first — hide scripted responses until I am ready</span>
-            </label>
-          {/if}
-          {#if hideChoices}
-            <div class="speak-practice">
-              <p class="say">
-                <strong>Your turn:</strong> Say your own response aloud. In the real PA, give the learner time to respond
-                before moving on.
-              </p>
-              <p class="fine-script">
-                When you're ready, reveal the choices to compare. The app does not listen to or grade your speech.
-              </p>
-              <button class="portal primary" disabled={busy} onclick={revealChoices}>Reveal scripted responses</button>
-            </div>
-          {:else}
-            <p class="say">
-              <strong>Your turn:</strong>
-              {#if session.mode === 'rehearsal' && speakFirst}
-                Compare your spoken response with these choices. Select the one that best matches your teaching move.
-              {:else}
-                Choose the response you would actually say to the learner. Read your choice aloud before selecting it.
-              {/if}
+        {/each}
+      </div>
+      <p class="fine">{rehearsal.learnerNote}</p>
+    </div>
+
+    <div class="d669-glass">
+      <div class="d669-controls">
+        <label>
+          Practice word
+          <select bind:value={selected} disabled={busy}>
+            {#each wordKeys as w}<option value={w}>{w}</option>{/each}
+          </select>
+        </label>
+        <label>
+          Practice mode
+          <select bind:value={mode} disabled={busy}>
+            <option value="guided">Guided — coaching visible</option>
+            <option value="rehearsal">Rehearsal — choose before feedback</option>
+          </select>
+        </label>
+      </div>
+      {#if !session || session.complete}
+        <button class="portal primary" disabled={busy} onclick={start}>Start new rehearsal</button>
+      {:else}
+        <details>
+          <summary>Start a different rehearsal (replaces unfinished run)</summary>
+          <button class="portal" disabled={busy} onclick={start}>Start new rehearsal</button>
+        </details>
+        <p class="fine">Saved run: <strong>{session.word}</strong> · {session.mode}. Continue below.</p>
+      {/if}
+      {#if error}<p role="alert">{error}</p>{/if}
+    </div>
+
+    {#if session && summary}
+      <div class="d669-reading-room">
+        <RoomScene room="trials" portrait />
+        <article class="d669-paper rehearsal" aria-label="Simulated student practice">
+          <div class="progress-row">
+            <strong>
+              {session.word.toUpperCase()} · {session.mode === 'guided' ? 'Guided practice' : 'Rehearsal'}
+            </strong>
+            <span>{summary.corrected}/{summary.total} steps practiced</span>
+          </div>
+          <progress max={summary.total} value={summary.corrected} aria-label="Rehearsal progress"></progress>
+          <ol class="runes" aria-label="Trial steps">
+            {#each runes as rune, i}<li class={rune} title={'Step ' + (i + 1) + ': ' + runeLabel[rune]}>
+                <span class="sr-only">Step {i + 1}: {runeLabel[rune]}</span>
+              </li>{/each}
+          </ol>
+          {#if session.complete}
+            <h3>Trial complete</h3>
+            <p>
+              <strong>{summary.firstCorrect}/{summary.total}</strong> first-try decisions · {summary.corrected} corrected
+              steps · {summary.checked}/{rehearsal.checklist.length} self-checked teaching actions.
             </p>
-            <div
-              class="d669-answers scripted-answers"
-              role="group"
-              aria-label="Scripted teacher responses"
-              bind:this={answerGroup}
-            >
-              {#each order as i, position}
-                <button
-                  class="portal scripted-choice"
-                  class:answer-correct={feedback?.correct && i === feedback.choice}
-                  class:answer-wrong={feedback && !feedback.correct && i === feedback.choice}
-                  disabled={busy || !!feedback}
-                  onclick={() => choose(i)}
-                >
-                  <span class="choice-letter" aria-hidden="true">{String.fromCharCode(65 + position)}</span><span>
-                    {step.options[i]}
-                  </span>
+            <p>
+              Review the checklist, learner evidence{rehearsal.mapFields.length ? ', and your word map' : ''} below.
+              {wordKeys.length > 1
+                ? 'Rehearse missed moves with a different word next time.'
+                : 'Rehearse missed moves aloud without reading a script.'}
+              This is practice feedback, not a WGU rubric score.
+            </p>
+            {#if firstMisses.length}
+              <h4>Teaching moves to rehearse again</h4>
+              <ul>
+                {#each firstMisses as miss}
+                  <li>
+                    <strong>{miss.item.title}</strong>
+                    <p>{miss.item.choiceFeedback?.[miss.attempt.choice] ?? miss.item.rationale}</p>
+                    <p><strong>Try aloud:</strong> {miss.item.repair}</p>
+                  </li>
+                {/each}
+              </ul>
+            {/if}
+          {:else if step}
+            <p class="eyebrow">Step {session.step + 1} of {steps.length}</p>
+            <h3>{step.title}</h3>
+            <div class="student-voice">
+              <strong>{step.student}</strong>
+              <p>{step.prompt}</p>
+            </div>
+            {#if session.mode === 'rehearsal'}
+              <label class="check speak-first">
+                <input
+                  type="checkbox"
+                  checked={speakFirst}
+                  disabled={busy}
+                  onchange={e => setSpeakFirst(e.currentTarget.checked)}
+                />
+                <span>Speak first — hide scripted responses until I am ready</span>
+              </label>
+            {/if}
+            {#if hideChoices}
+              <div class="speak-practice">
+                <p class="say">
+                  <strong>Your turn:</strong> Say your own response aloud. In the real PA, give the learner time to respond
+                  before moving on.
+                </p>
+                <p class="fine-script">
+                  When you're ready, reveal the choices to compare. The app does not listen to or grade your speech.
+                </p>
+                <button class="portal primary" disabled={busy} onclick={revealChoices}>
+                  Reveal scripted responses
                 </button>
-              {/each}
-            </div>
-            {#if !feedback}
-              <button class="portal" disabled={busy} onclick={() => (referenceOverride = !showReference)}>
-                {showReference ? 'Hide coaching' : 'Need a hint? Reveal coaching'}
-              </button>
-              {#if showReference}<div class="coach">
-                  <strong>Coach’s tip</strong>
-                  <p>{step.model}</p>
-                </div>{/if}
-            {/if}
-          {/if}
-          {#if feedback}
-            <div class="d669-feedback" class:correct={feedback.correct} role="status">
-              <strong>{feedback.correct ? 'Effective teaching move' : 'Try a different approach'}</strong>
-              <p>{step.choiceFeedback?.[feedback.choice] ?? step.rationale}</p>
-              {#if !feedback.correct}<p><strong>A stronger response to rehearse:</strong></p>
-                <p class="spoken-model">{step.options[step.answer]}</p>{/if}
-              <p><strong>Follow-up script:</strong> {step.repair}</p>
-              <p class="fine-script">
-                Read the response and follow-up out loud. On the real PA, allow the student time to answer before
-                continuing.
-              </p>
-            </div>
-            {#if feedback.correct}
-              <button class="portal primary" disabled={busy} onclick={advance}>
-                {session.step === steps.length - 1 ? 'Complete rehearsal' : 'Next student response'} →
-              </button>
+              </div>
             {:else}
-              <button class="portal" disabled={busy} onclick={() => (retry = true)}>
-                Practice the correction and retry
-              </button>
+              <p class="say">
+                <strong>Your turn:</strong>
+                {#if session.mode === 'rehearsal' && speakFirst}
+                  Compare your spoken response with these choices. Select the one that best matches your teaching move.
+                {:else}
+                  Choose the response you would actually say to the learner. Read your choice aloud before selecting it.
+                {/if}
+              </p>
+              <div
+                class="d669-answers scripted-answers"
+                role="group"
+                aria-label="Scripted teacher responses"
+                bind:this={answerGroup}
+              >
+                {#each order as i, position}
+                  <button
+                    class="portal scripted-choice"
+                    class:answer-correct={feedback?.correct && i === feedback.choice}
+                    class:answer-wrong={feedback && !feedback.correct && i === feedback.choice}
+                    disabled={busy || !!feedback}
+                    onclick={() => choose(i)}
+                  >
+                    <span class="choice-letter" aria-hidden="true">{String.fromCharCode(65 + position)}</span><span>
+                      {step.options[i]}
+                    </span>
+                  </button>
+                {/each}
+              </div>
+              {#if !feedback}
+                <button class="portal" disabled={busy} onclick={() => (referenceOverride = !showReference)}>
+                  {showReference ? 'Hide coaching' : 'Need a hint? Reveal coaching'}
+                </button>
+                {#if showReference}<div class="coach">
+                    <strong>Coach’s tip</strong>
+                    <p>{step.model}</p>
+                  </div>{/if}
+              {/if}
+            {/if}
+            {#if feedback}
+              <div class="d669-feedback" class:correct={feedback.correct} role="status">
+                <strong>{feedback.correct ? 'Effective teaching move' : 'Try a different approach'}</strong>
+                <p>{step.choiceFeedback?.[feedback.choice] ?? step.rationale}</p>
+                {#if !feedback.correct}<p><strong>A stronger response to rehearse:</strong></p>
+                  <p class="spoken-model">{step.options[step.answer]}</p>{/if}
+                <p><strong>Follow-up script:</strong> {step.repair}</p>
+                <p class="fine-script">
+                  Read the response and follow-up out loud. On the real PA, allow the student time to answer before
+                  continuing.
+                </p>
+              </div>
+              {#if feedback.correct}
+                <button class="portal primary" disabled={busy} onclick={advance}>
+                  {session.step === steps.length - 1 ? 'Complete rehearsal' : 'Next student response'} →
+                </button>
+              {:else}
+                <button class="portal" disabled={busy} onclick={() => (retry = true)}>
+                  Practice the correction and retry
+                </button>
+              {/if}
             {/if}
           {/if}
-        {/if}
-      </article>
-    </div>
+        </article>
+      </div>
 
-    {#if !hideChoices}
-      <details class="d669-glass" open={session.complete}>
-        <summary>Complete teacher script and word reference</summary>
-        <div class="reference">
-          <div>
-            <strong>Phonemes ({word.count})</strong>
-            <p>{word.sounds}</p>
+      {#if !hideChoices}
+        <details class="d669-glass" open={session.complete}>
+          <summary>Complete teacher script and word reference</summary>
+          <div class="reference">
+            <div>
+              <strong>Phonemes ({word.count})</strong>
+              <p>{word.sounds}</p>
+            </div>
+            <div>
+              <strong>Syllables</strong>
+              <p>{word.syllables}</p>
+            </div>
+            <div>
+              <strong>Morphemes</strong>
+              <p>{word.morphemes}</p>
+            </div>
+            <div>
+              <strong>Sentence · verb</strong>
+              <p>{word.sentence}</p>
+            </div>
           </div>
-          <div>
-            <strong>Syllables</strong>
-            <p>{word.syllables}</p>
-          </div>
-          <div>
-            <strong>Morphemes</strong>
-            <p>{word.morphemes}</p>
-          </div>
-          <div>
-            <strong>Sentence · verb</strong>
-            <p>{word.sentence}</p>
+          <p class="fine">
+            Sound models reflect a common American English pronunciation; dialects may vary. Tap sounds, clap syllables,
+            and use written word parts for meaning.
+          </p>
+          <ol>
+            {#each steps as s}<li>
+                <strong>{s.title}</strong>
+                <p>{s.options[s.answer]}</p>
+                <p><strong>Follow-up:</strong> {s.repair}</p>
+              </li>{/each}
+          </ol>
+        </details>
+      {/if}
+
+      {#if rehearsal.mapFields.length}
+        <div class="d669-glass">
+          <h3>Four-part word map</h3>
+          <p>
+            Fill in each box yourself. Give the students time to write/draw, then ask them to describe or read their
+            responses aloud.
+          </p>
+          <div class="map-grid">
+            {#each rehearsal.mapFields as field, i}
+              <label>
+                {field}
+                <textarea
+                  value={session.map[i] ?? ''}
+                  disabled={busy}
+                  onchange={e => edit('map', i, e.currentTarget.value)}
+                  placeholder={field === 'Illustration' ? 'Describe what you would draw…' : 'Write your own example…'}
+                ></textarea>
+                {#if session.mode === 'guided' || session.complete}<small>Model: {mapExample(i)}</small>{/if}
+              </label>
+            {/each}
           </div>
         </div>
-        <p class="fine">
-          Sound models reflect a common American English pronunciation; dialects may vary. Tap sounds, clap syllables,
-          and use written word parts for meaning.
-        </p>
-        <ol>
-          {#each steps as s}<li>
-              <strong>{s.title}</strong>
-              <p>{s.options[s.answer]}</p>
-              <p><strong>Follow-up:</strong> {s.repair}</p>
-            </li>{/each}
-        </ol>
-      </details>
-    {/if}
-
-    {#if rehearsal.mapFields.length}
+      {/if}
       <div class="d669-glass">
-        <h3>Four-part word map</h3>
+        <h3>Individual learner evidence</h3>
         <p>
-          Fill in each box yourself. Give the students time to write/draw, then ask them to describe or read their
-          responses aloud.
+          Record what each learner demonstrated, any gap, the feedback you gave and the result of their retry. These are
+          your rehearsal notes.
         </p>
-        <div class="map-grid">
-          {#each rehearsal.mapFields as field, i}
-            <label>
-              {field}
-              <textarea
-                value={session.map[i] ?? ''}
-                disabled={busy}
-                onchange={e => edit('map', i, e.currentTarget.value)}
-                placeholder={field === 'Illustration' ? 'Describe what you would draw…' : 'Write your own example…'}
-              ></textarea>
-              {#if session.mode === 'guided' || session.complete}<small>Model: {mapExample(i)}</small>{/if}
-            </label>
-          {/each}
-        </div>
+        {#each rehearsal.students as student, i}
+          <label class="evidence">
+            {student.name}
+            <textarea
+              value={session.evidence[i] ?? ''}
+              disabled={busy}
+              onchange={e => edit('evidence', i, e.currentTarget.value)}
+              placeholder="Observed evidence → correction → retry"></textarea>
+          </label>
+        {/each}
+      </div>
+
+      <div class="d669-glass">
+        <h3>Teaching checklist <span class="fine">{summary.checked}/{rehearsal.checklist.length}</span></h3>
+        <p>Self-check only the actions you actually rehearsed aloud. Your rubric notes below stay separate.</p>
+        {#each rehearsal.checklist as criterion, i}
+          <label class="check">
+            <input
+              type="checkbox"
+              checked={session.checklist[i]}
+              disabled={busy}
+              onchange={e => check(i, e.currentTarget.checked)}
+            /><span>{criterion}</span>
+          </label>
+        {/each}
+        <label class="evidence">
+          Reflection: What went well, what gap did you identify, and what would you change?
+          <textarea
+            value={session.notes}
+            disabled={busy}
+            onchange={e => session && void save({ ...session, notes: e.currentTarget.value })}
+            placeholder="Use specific evidence from the rehearsal…"></textarea>
+        </label>
+        <p class="fine">
+          Changes save on leaving each field. Practice decisions and self-checks do not alter OA mastery or grant XP,
+          crystals or egg fragments.
+        </p>
       </div>
     {/if}
-    <div class="d669-glass">
-      <h3>Individual learner evidence</h3>
-      <p>
-        Record what each learner demonstrated, any gap, the feedback you gave and the result of their retry. These are
-        your rehearsal notes.
-      </p>
-      {#each rehearsal.students as student, i}
-        <label class="evidence">
-          {student.name}
-          <textarea
-            value={session.evidence[i] ?? ''}
-            disabled={busy}
-            onchange={e => edit('evidence', i, e.currentTarget.value)}
-            placeholder="Observed evidence → correction → retry"></textarea>
-        </label>
-      {/each}
-    </div>
 
-    <div class="d669-glass">
-      <h3>Teaching checklist <span class="fine">{summary.checked}/{rehearsal.checklist.length}</span></h3>
-      <p>Self-check only the actions you actually rehearsed aloud. Your rubric notes below stay separate.</p>
-      {#each rehearsal.checklist as criterion, i}
-        <label class="check">
-          <input
-            type="checkbox"
-            checked={session.checklist[i]}
-            disabled={busy}
-            onchange={e => check(i, e.currentTarget.checked)}
-          /><span>{criterion}</span>
-        </label>
+    <details class="d669-glass">
+      <summary>Rubric notes for your {course.id} task</summary>
+      {#each rehearsal.rubric.parts as part}
+        <h3>Part {part.id}: {part.title}</h3>
+        {#each part.criteria as id}
+          <label class="evidence">
+            {id}<textarea disabled={busy} value={rubricNotes[id] ?? ''} onchange={e => note(id, e.currentTarget.value)}
+            ></textarea>
+          </label>
+        {/each}
       {/each}
-      <label class="evidence">
-        Reflection: What went well, what gap did you identify, and what would you change?
-        <textarea
-          value={session.notes}
-          disabled={busy}
-          onchange={e => session && void save({ ...session, notes: e.currentTarget.value })}
-          placeholder="Use specific evidence from the rehearsal…"></textarea>
-      </label>
-      <p class="fine">
-        Changes save on leaving each field. Practice decisions and self-checks do not alter OA mastery or grant XP,
-        crystals or egg fragments.
-      </p>
-    </div>
-  {/if}
-
-  <details class="d669-glass">
-    <summary>Rubric notes for your {course.id} task</summary>
-    {#each rehearsal.rubric.parts as part}
-      <h3>Part {part.id}: {part.title}</h3>
-      {#each part.criteria as id}
+      <h3>Shared criteria</h3>
+      {#each rehearsal.rubric.shared as id}
         <label class="evidence">
           {id}<textarea disabled={busy} value={rubricNotes[id] ?? ''} onchange={e => note(id, e.currentTarget.value)}
           ></textarea>
         </label>
       {/each}
-    {/each}
-    <h3>Shared criteria</h3>
-    {#each rehearsal.rubric.shared as id}
-      <label class="evidence">
-        {id}<textarea disabled={busy} value={rubricNotes[id] ?? ''} onchange={e => note(id, e.currentTarget.value)}
-        ></textarea>
-      </label>
-    {/each}
-    <p class="fine">Notes save when you leave the box. These are preparation notes, not official rubric scores.</p>
-  </details>
+      <p class="fine">Notes save when you leave the box. These are preparation notes, not official rubric scores.</p>
+    </details>
 
-  <details class="d669-glass">
-    <summary>Comprehension strategies from the scenario materials</summary>
-    <dl>
-      {#each rehearsal.strategies as [name, desc]}<dt>{name}</dt>
-        <dd>{desc}</dd>{/each}
-    </dl>
-  </details>
-  <details class="d669-glass">
-    <summary>Lesson materials and readiness</summary>
-    <ul>
-      {#each rehearsal.materials as item}<li>{item}</li>{/each}
-    </ul>
-  </details>
-  <details class="d669-glass">
-    <summary>Completed rehearsals ({record.history.length})</summary>
-    {#if !record.history.length}
-      <p>Your completed runs will appear here.</p>
-    {:else}
+    <details class="d669-glass">
+      <summary>Comprehension strategies from the scenario materials</summary>
+      <dl>
+        {#each rehearsal.strategies as [name, desc]}<dt>{name}</dt>
+          <dd>{desc}</dd>{/each}
+      </dl>
+    </details>
+    <details class="d669-glass">
+      <summary>Lesson materials and readiness</summary>
       <ul>
-        {#each [...record.history].reverse() as run}
-          {@const s = sessionSummary(rehearsal, run)}
-          <li>
-            {new Date(run.updatedAt).toLocaleDateString()} · {run.word} · {run.mode} · {s.firstCorrect}/{s.total} first-try
-            decisions
-          </li>
-        {/each}
+        {#each rehearsal.materials as item}<li>{item}</li>{/each}
       </ul>
-    {/if}
-  </details>
+    </details>
+    <details class="d669-glass">
+      <summary>Completed rehearsals ({record.history.length})</summary>
+      {#if !record.history.length}
+        <p>Your completed runs will appear here.</p>
+      {:else}
+        <ul>
+          {#each [...record.history].reverse() as run}
+            {@const s = sessionSummary(rehearsal, run)}
+            <li>
+              {new Date(run.updatedAt).toLocaleDateString()} · {run.word} · {run.mode} · {s.firstCorrect}/{s.total} first-try
+              decisions
+            </li>
+          {/each}
+        </ul>
+      {/if}
+    </details>
+  {/if}
 </section>
 
 <style>

@@ -3,7 +3,6 @@
   // courses with a performance assessment get its rehearsal (also reachable at #/trials/pa).
   import ExamDay from '../study/ExamDay.svelte'
   import PARehearsal from '../trials/PARehearsal.svelte'
-  import LessonArchitect from '../trials/LessonArchitect.svelte'
   import CoursePicker from './CoursePicker.svelte'
   import PortalArrow from '../PortalArrow.svelte'
   import { courses, courseById } from '../../core/courses'
@@ -23,19 +22,23 @@
       if (withArchitect) chooseCourse(withArchitect.id)
     }
   })
-  let showRehearsal = $derived(!!course.rehearsal && (route.view === 'pa' || !course.features.examDay))
+  let showRehearsal = $derived(
+    !!course.rehearsal && (route.view === 'pa' || route.view === 'architect' || !course.features.examDay),
+  )
 </script>
 
 <CoursePicker />
-{#if route.view === 'architect' && course.architect}
-  {#key course.id}
-    <LessonArchitect architect={course.architect} {workspace} {store} {onWorkspace} />
-  {/key}
-{:else if showRehearsal && course.rehearsal}
-  {#if course.architect}<a class="portal" href="#/trials/architect">Open Lesson Architect <PortalArrow /></a>{/if}
+{#if showRehearsal && course.rehearsal}
   {#if course.features.examDay}<a class="portal" href="#/trials">Back to Exam Day</a>{/if}
   {#key course.id}
-    <PARehearsal {course} rehearsal={course.rehearsal} {workspace} {store} {onWorkspace} />
+    <PARehearsal
+      {course}
+      rehearsal={course.rehearsal}
+      {workspace}
+      {store}
+      {onWorkspace}
+      startTrack={route.view === 'architect' ? 'architect' : undefined}
+    />
   {/key}
 {:else if course.features.examDay}
   {#if course.rehearsal}<a class="portal" href="#/trials/pa">{course.id} PA rehearsal <PortalArrow /></a>{/if}

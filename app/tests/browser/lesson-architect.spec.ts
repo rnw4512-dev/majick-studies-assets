@@ -12,7 +12,7 @@ for (const width of [390, 1366]) {
     await page.getByLabel('Practice mode').selectOption('rehearsal')
     await page.getByRole('button', { name: 'Start new rehearsal' }).click()
     await expect(page.getByText('Step 1 of 11')).toBeVisible()
-    await page.getByRole('link', { name: /Open Lesson Architect/ }).click()
+    await page.getByRole('button', { name: /Lesson plan workshop/ }).click()
     const arch = page.getByRole('region', { name: 'Lesson Architect practice' })
     await expect(arch.getByRole('heading', { name: workshop.title })).toBeVisible()
     await expect(arch.getByText(workshop.passage.paragraphs[0], { exact: false })).toBeVisible()
@@ -35,9 +35,9 @@ for (const width of [390, 1366]) {
     await arch.getByRole('button', { name: 'Save and continue' }).click()
     await expect(arch.getByRole('heading', { name: workshop.steps[1].title })).toBeVisible()
     await expect(arch.getByText('1/8 sections drafted')).toBeVisible()
-    await arch.getByRole('link', { name: 'Vocabulary rehearsal' }).click()
+    await page.getByRole('button', { name: /Full vocabulary rehearsal/ }).click()
     await expect(page.getByText('Step 1 of 11')).toBeVisible()
-    await page.getByRole('link', { name: /Open Lesson Architect/ }).click()
+    await page.getByRole('button', { name: /Lesson plan workshop/ }).click()
     await expect(arch.getByRole('heading', { name: workshop.steps[1].title })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     if (width === 1366) {
@@ -63,6 +63,12 @@ for (const width of [390, 1366]) {
       await page.reload()
       await expect(preview).toHaveValue(/Revised based on reader, evaluative and instructional lenses/)
     }
+    // The old address opens the same page with the workshop track chosen; there is no separate page.
+    await page.goto('/#/trials/architect')
+    await expect(page.getByRole('heading', { name: 'Vocabulary Intervention Rehearsal' })).toBeVisible()
+    await expect(page.getByRole('button', { name: /Lesson plan workshop/ })).toHaveAttribute('aria-pressed', 'true')
+    await expect(arch.getByRole('heading', { name: workshop.title })).toBeVisible()
+    await expect(page.getByRole('link', { name: /Open Lesson Architect/ })).toHaveCount(0)
     await expect(page.getByLabel('Study rewards')).toContainText('0 XP')
     expect(errors).toEqual([])
   })

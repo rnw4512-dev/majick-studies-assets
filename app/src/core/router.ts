@@ -32,7 +32,7 @@ type SubPage = Route & { title: string; summary?: string }
 export const subPages: Record<string, SubPage> = {
   '#/study/story': { room: 'study', view: 'story', title: 'The Whispering Library' },
   '#/trials/pa': { room: 'trials', view: 'pa', title: 'Performance Assessment Rehearsal' },
-  '#/trials/architect': { room: 'trials', view: 'architect', title: 'Lesson Architect' },
+  '#/trials/architect': { room: 'trials', view: 'architect', title: 'Performance Assessment Rehearsal' },
   '#/archive': {
     room: 'home',
     view: 'archive',
