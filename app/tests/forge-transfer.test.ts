@@ -80,7 +80,12 @@ describe('D670 Forge word-meaning transfer', () => {
       transferChoice: transfer.answer,
       transferChecked: true,
     })
-    for (const bad of [{ checked: false }, { transferId: pack[1].id }, { transferChoice: 'not an option' }]) {
+    const bads: Record<string, string | boolean>[] = [
+      { checked: false },
+      { transferId: pack[1].id },
+      { transferChoice: 'not an option' },
+    ]
+    for (const bad of bads) {
       saveRound(state, key, {
         ...base,
         transferId: activity.id,
