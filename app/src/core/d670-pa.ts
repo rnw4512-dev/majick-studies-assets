@@ -1,5 +1,6 @@
 // Original rehearsal based on the supplied D670/D675 scenario materials; not official scoring.
 import { d670 } from './course-catalog'
+import { createD670ResponseLab } from './d670-response-lab'
 import {
   newSession,
   readRecord,
@@ -514,7 +515,7 @@ export function paOptionOrder(word: PAWord, step: number): number[] {
   ]
   return orders[(step * 5 + Math.floor(step / 3) + wordKeys.indexOf(word) * 3) % orders.length]!
 }
-export const d670Rehearsal: Rehearsal = {
+const fullRehearsal: Rehearsal = {
   course: 'D670',
   key: 'd670PAPracticeV1',
   title: 'Vocabulary Intervention Rehearsal',
@@ -539,6 +540,11 @@ export const d670Rehearsal: Rehearsal = {
     'Part A: text-driven grades 4–6 reading comprehension lesson plan; Part B: vocabulary intervention simulation; Part C: reflection. Use your WGU task for exact rubric requirements.',
   ],
   rubric: { parts: d670.assessment.parts, shared: d670.assessment.sharedCriteria },
+}
+
+export const d670Rehearsal: Rehearsal = {
+  ...fullRehearsal,
+  practiceTracks: [createD670ResponseLab(fullRehearsal)],
 }
 
 // Earlier names, kept for existing callers and tests.

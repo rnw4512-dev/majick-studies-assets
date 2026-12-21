@@ -2,7 +2,7 @@
   // Performance-assessment rehearsal for any course that has one (course.rehearsal).
   // Practice decisions, notes and self-checks never change XP, crystals, fragments or mastery.
   import '../study/d669.css'
-  import { tick } from 'svelte'
+  import { tick, untrack } from 'svelte'
   import {
     newSession,
     readRecord,
@@ -22,7 +22,7 @@
 
   let {
     course,
-    rehearsal,
+    rehearsal: primaryRehearsal,
     workspace,
     store,
     onWorkspace,
@@ -34,6 +34,18 @@
     onWorkspace: (w: Workspace) => void
   } = $props()
 
+  let tracks = $derived([primaryRehearsal, ...(primaryRehearsal.practiceTracks ?? [])])
+  // Open the most recently saved track after a reload. The tracks never overwrite each other's sessions.
+  let trackKey = $state(
+    untrack(() => {
+      const last = tracks
+        .map(track => ({ key: track.key, at: readRecord(track, workspace.state.progress).current?.updatedAt }))
+        .filter(track => track.at && Number.isFinite(Date.parse(track.at)))
+        .sort((a, b) => Date.parse(b.at!) - Date.parse(a.at!))[0]
+      return last?.key ?? primaryRehearsal.key
+    }),
+  )
+  let rehearsal = $derived(tracks.find(track => track.key === trackKey) ?? primaryRehearsal)
   const wordKeys = $derived(Object.keys(rehearsal.words))
   let record = $derived(readRecord(rehearsal, workspace.state.progress))
   let session = $derived(record.current)
@@ -41,7 +53,7 @@
   $effect.pre(() => {
     if (!selected) selected = Object.keys(rehearsal.words)[0]
   })
-  let mode = $state<RehearsalMode>('guided')
+  let mode = $state<RehearsalMode>(untrack(() => (trackKey === primaryRehearsal.key ? 'guided' : 'rehearsal')))
   let busy = $state(false)
   let error = $state('')
   // Coaching shows by default in guided mode; the scholar can hide or reveal it.
@@ -66,6 +78,14 @@
     session?.mode === 'rehearsal' && !session.complete && speakFirst && !choicesRevealed && !feedback,
   )
   let summary = $derived(session ? sessionSummary(rehearsal, session) : null)
+  let firstMisses = $derived(
+    session?.complete
+      ? steps.flatMap((item, i) => {
+          const attempt = session?.attempts.find(a => a.step === i)
+          return attempt && !attempt.correct ? [{ item, attempt }] : []
+        })
+      : [],
+  )
   let rubricNotes = $derived(course.study.studyFrom(workspace.state.progress).rubric ?? {})
   let activeStudent = $derived(session && !session.complete ? step?.student : undefined)
   // One rune per teaching step: gold when right the first time, silver when corrected, lit when current.
@@ -97,6 +117,18 @@
   }
   const save = (next: RehearsalSession) =>
     commit(state => saveSession(rehearsal, state, { ...next, updatedAt: new Date().toISOString() }))
+
+  function selectTrack(track: Rehearsal) {
+    if (busy || track.key === trackKey) return
+    trackKey = track.key
+    selected = Object.keys(track.words)[0]
+    mode = track.key === primaryRehearsal.key ? 'guided' : 'rehearsal'
+    referenceOverride = null
+    retry = false
+    speakFirst = false
+    choicesRevealed = false
+    error = ''
+  }
 
   async function start() {
     if (await save(newSession(rehearsal, selected, mode))) {
@@ -151,6 +183,25 @@
     </div>
     <a class="portal" href="#/study">Study Hall</a>
   </header>
+
+  {#if tracks.length > 1}
+    <nav class="d669-glass track-picker" aria-label="Rehearsal practice tracks">
+      {#each tracks as track (track.key)}
+        {@const saved = readRecord(track, workspace.state.progress).current}
+        <button
+          class="portal track-choice"
+          aria-pressed={track.key === trackKey}
+          disabled={busy}
+          onclick={() => selectTrack(track)}
+        >
+          <strong>{track.key === primaryRehearsal.key ? 'Full vocabulary rehearsal' : track.title}</strong>
+          <small>
+            {saved ? (saved.complete ? 'Completed run saved' : 'Saved · step ' + (saved.step + 1)) : 'Not started'}
+          </small>
+        </button>
+      {/each}
+    </nav>
+  {/if}
 
   <div class="d669-glass scenario">
     <h3>Scenario brief</h3>
@@ -220,9 +271,24 @@
             · {summary.checked}/{rehearsal.checklist.length} self-checked teaching actions.
           </p>
           <p>
-            Review the checklist, learner evidence, and your word map below. Rehearse missed moves with a different word
-            next time. This is practice feedback, not a WGU rubric score.
+            Review the checklist, learner evidence{rehearsal.mapFields.length ? ', and your word map' : ''} below.
+            {wordKeys.length > 1
+              ? 'Rehearse missed moves with a different word next time.'
+              : 'Rehearse missed moves aloud without reading a script.'}
+            This is practice feedback, not a WGU rubric score.
           </p>
+          {#if firstMisses.length}
+            <h4>Teaching moves to rehearse again</h4>
+            <ul>
+              {#each firstMisses as miss}
+                <li>
+                  <strong>{miss.item.title}</strong>
+                  <p>{miss.item.choiceFeedback?.[miss.attempt.choice] ?? miss.item.rationale}</p>
+                  <p><strong>Try aloud:</strong> {miss.item.repair}</p>
+                </li>
+              {/each}
+            </ul>
+          {/if}
         {:else if step}
           <p class="eyebrow">Step {session.step + 1} of {steps.length}</p>
           <h3>{step.title}</h3>
@@ -352,28 +418,29 @@
       </details>
     {/if}
 
-    <div class="d669-glass">
-      <h3>Four-part word map</h3>
-      <p>
-        Fill in each box yourself. Give the students time to write/draw, then ask them to describe or read their
-        responses aloud.
-      </p>
-      <div class="map-grid">
-        {#each rehearsal.mapFields as field, i}
-          <label>
-            {field}
-            <textarea
-              value={session.map[i] ?? ''}
-              disabled={busy}
-              onchange={e => edit('map', i, e.currentTarget.value)}
-              placeholder={field === 'Illustration' ? 'Describe what you would draw…' : 'Write your own example…'}
-            ></textarea>
-            {#if session.mode === 'guided' || session.complete}<small>Model: {mapExample(i)}</small>{/if}
-          </label>
-        {/each}
+    {#if rehearsal.mapFields.length}
+      <div class="d669-glass">
+        <h3>Four-part word map</h3>
+        <p>
+          Fill in each box yourself. Give the students time to write/draw, then ask them to describe or read their
+          responses aloud.
+        </p>
+        <div class="map-grid">
+          {#each rehearsal.mapFields as field, i}
+            <label>
+              {field}
+              <textarea
+                value={session.map[i] ?? ''}
+                disabled={busy}
+                onchange={e => edit('map', i, e.currentTarget.value)}
+                placeholder={field === 'Illustration' ? 'Describe what you would draw…' : 'Write your own example…'}
+              ></textarea>
+              {#if session.mode === 'guided' || session.complete}<small>Model: {mapExample(i)}</small>{/if}
+            </label>
+          {/each}
+        </div>
       </div>
-    </div>
-
+    {/if}
     <div class="d669-glass">
       <h3>Individual learner evidence</h3>
       <p>
@@ -503,6 +570,27 @@
   }
   .pa-head .eyebrow {
     color: #eebf84;
+  }
+  .track-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .track-choice {
+    flex: 1 1 13rem;
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+  }
+  .track-choice[aria-pressed='true'] {
+    background: #234f40;
+    border-color: #94ead0;
+    color: #fff;
+  }
+  .track-choice small {
+    font-weight: 400;
   }
   .students {
     display: grid;
