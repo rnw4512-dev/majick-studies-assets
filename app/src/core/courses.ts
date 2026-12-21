@@ -20,6 +20,8 @@ import { d669Exam } from './d669-exam'
 import { d669Readiness } from './oa-readiness'
 import { d669Oracle } from './scholars-oracle'
 import { d669MemoryVault } from './memory-vault'
+import { d670Architect } from './d670-architect'
+import type { LessonArchitect } from './lesson-architect'
 
 export type Course = {
   id: CourseId
@@ -47,6 +49,8 @@ export type Course = {
   lens?: typeof d669Lens
   /** Concept comparison cards for the Grimoire. */
   comparisons?: readonly Comparison[]
+  /** Text-driven instructional planning workshop in the Trial Chamber. */
+  architect?: LessonArchitect
   /** Performance-assessment rehearsal in the Trial Chamber (#/trials/pa). */
   rehearsal?: Rehearsal
 }
@@ -79,6 +83,7 @@ export const courses: Course[] = [
     title: 'Elementary Literacy Methods',
     label: 'D670 · Elementary Literacy Methods',
     assessment: 'PA',
+    architect: d670Architect,
     content: d670Content,
     study: d670Study,
     tools: createCourseTools(d670Content, d670Study),
