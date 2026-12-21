@@ -1,4 +1,5 @@
 import { courseRegistry } from './course-activities'
+import { withD670ForgeTransfer } from './d670-forge-transfer'
 import { forgeActivities, patternActivities } from './d669-manipulatives'
 import { pillars, rope } from './d669-matching'
 import { oracleDecisions, councilDecisions } from './d669-decisions'
@@ -25,7 +26,7 @@ export const builtInCourses = courseRegistry([
   {
     id: 'D670',
     title: 'Elementary Literacy Methods',
-    forge: d670Forge,
+    forge: d670Forge.map(withD670ForgeTransfer),
     pattern: d670Pattern,
     pillars: d670Lenses,
     rope: d670WritingRope,
