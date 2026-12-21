@@ -447,7 +447,9 @@ export function startGame(
     const rotation = g.rotation ?? (g.rotation = emptyRotation())
     reserveBank(rotation, game, ids)
     const slots: Slot[] = ids.map((id, i) => makeSlot(game, id, false, rotation.clock + i))
-    if (isClassification(game)) {
+    // Constellation needs one shared answer board. D670 concept sorting instead keeps
+    // the per-question shuffle from makeSlot so a recurring concept family has no fixed positions.
+    if (isClassification(game) && game !== 'd670-section-sort') {
       for (const slot of slots) {
         const q = gameQuestionById.get(slot.id)!
         const choices = expectedOptions(game, slot.id, slots)
