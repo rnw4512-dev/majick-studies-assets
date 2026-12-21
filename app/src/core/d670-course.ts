@@ -2,6 +2,7 @@
 // catalog, in the same shape as D669 so both courses share the study screens and selectors.
 import { d670 } from './course-catalog'
 import { d670Topics } from './d670-content'
+import { d670ConceptMetadata } from './d670-concepts'
 import { createCourseContent, type CourseQuestion, type Lesson, type Section } from './course/content'
 import { createStudyEngine } from './course/study'
 
@@ -73,6 +74,7 @@ export const d670Questions: CourseQuestion[] = d670Topics.flatMap(topic =>
     options: [...q.options],
     answer: q.answer,
     why: q.why,
+    ...d670ConceptMetadata.get(q.id),
   })),
 )
 

@@ -4,6 +4,7 @@ import { d669Content } from './d669-content'
 import { d669Study } from './d669-study'
 import { d670Content, d670Study } from './d670-course'
 import { d670Rehearsal } from './d670-pa'
+import { d670Comparisons } from './d670-concepts'
 import { d669Resources, type CourseResources } from './d669-resources'
 export type { CourseResources }
 import * as d669Story from './d669-story'
@@ -84,6 +85,7 @@ export const courses: Course[] = [
     tools: createCourseTools(d670Content, d670Study),
     features: { classicGames: true },
     rehearsal: d670Rehearsal,
+    comparisons: d670Comparisons,
   },
 ]
 

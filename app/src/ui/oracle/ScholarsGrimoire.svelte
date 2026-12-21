@@ -24,14 +24,17 @@
     issue = $state('')
   let filter = $state<'unresolved' | 'all' | 'pinned'>('unresolved'),
     revealed = $state<string[]>([])
-  let locked = $derived(S.examInProgress(S.studyFrom(workspace.state.progress)))
+  let study = $derived(S.studyFrom(workspace.state.progress))
+  let locked = $derived(S.examInProgress(study))
+  let unfinished = $derived(!!study.session && study.session.index < study.session.ids.length)
+  let draftChanged = $derived(JSON.stringify($state.snapshot(draft)) !== JSON.stringify(readGrimoire(workspace.state)))
   let entries = $derived(T.adaptive.grimoireEntries(S.studyFrom(workspace.state.progress), Date.now()))
   let cards = $derived(
     filter === 'pinned'
       ? T.adaptive.adaptivePool.filter(q => draft.pins.includes(q.id))
       : entries.filter(e => filter === 'all' || !e.evidence.correct).map(e => e.question),
   )
-  let tab = $state<'mistakes' | 'glossary' | 'comparisons' | 'print' | 'memory'>('mistakes'),
+  let tab = $state<'mistakes' | 'repair' | 'glossary' | 'comparisons' | 'print' | 'memory'>('mistakes'),
     search = $state(''),
     section = $state('all'),
     termIndex = $state(0),
@@ -57,6 +60,10 @@
       due: number
     } | null>(null),
     reviewIssue = $state('')
+  let repairMissions = $derived(T.adaptive.repairMissions(study, now))
+  let selectedRepair = $state('')
+  let repairMission = $derived(repairMissions.find(m => m.key === selectedRepair) ?? repairMissions[0])
+  let repairIssue = $state('')
   let vault = $derived(V.memoryVault(workspace.state, now)),
     dueCard = $derived(vault.due[0])
   let reviewHeading = $state<HTMLElement>()
@@ -114,10 +121,47 @@
     section = 'all'
     termIndex = 0
     termOpen = false
+    repairIssue = ''
   }
   function moveTerm(delta: number) {
     if (terms.length) termIndex = (termIndex + delta + terms.length) % terms.length
     termOpen = false
+  }
+  async function launchRepair(action: 'lesson' | 'fresh' | 'retry') {
+    if (busy || unfinished || draftChanged || !repairMission) return
+    const key = repairMission.key
+    busy = true
+    repairIssue = ''
+    try {
+      onWorkspace(
+        await store.update(workspace.localRevision, state => {
+          S.updateStudy(state, d => {
+            if (d.session && d.session.index < d.session.ids.length)
+              throw Error('A study session is already in progress.')
+            const mission = T.adaptive.repairMissions(d, Date.now()).find(m => m.key === key)
+            if (!mission) throw Error('Repair mission changed.')
+            if (action === 'lesson') {
+              if (!mission.link) throw Error('No linked lesson.')
+              const { section, lesson, topic } = mission.link
+              S.selectLesson(d, section, lesson, topic)
+              d.session = null
+            } else {
+              const bank = action === 'fresh' ? mission.fresh : mission.retry
+              if (!bank.length) throw Error('No practice items available.')
+              S.startStudy(d, 'independent', bank, 'mixed')
+            }
+          })
+        }),
+      )
+      window.location.hash = action === 'lesson' ? '#/learn' : '#/study'
+    } catch {
+      repairIssue =
+        'Could not open this mission. Your previous checkpoint is protected; review the latest progress and retry.'
+      const latest = await store.read().catch(() => null)
+      if (latest) onWorkspace(latest)
+    } finally {
+      busy = false
+    }
   }
   function printSheet() {
     window.print()
@@ -160,20 +204,22 @@
     </p>
     <a class="portal" href="#/study">Resume your rehearsal</a>{:else}
     <nav class="tabs" aria-label="Grimoire sections">
-      {#each ['mistakes', 'glossary', 'comparisons', 'print', 'memory'] as t}<button
+      {#each ['mistakes', 'repair', 'glossary', 'comparisons', 'print', 'memory'] as t}<button
           class="portal"
           aria-pressed={tab === t}
           onclick={() => switchTab(t as typeof tab)}
         >
           {t === 'mistakes'
             ? 'Mistakes & notes'
-            : t === 'glossary'
-              ? 'Enchanted Lexicon'
-              : t === 'comparisons'
-                ? 'Compare concepts'
-                : t === 'memory'
-                  ? 'Memory Vault'
-                  : 'Study sheets'}
+            : t === 'repair'
+              ? 'Repair missions'
+              : t === 'glossary'
+                ? 'Enchanted Lexicon'
+                : t === 'comparisons'
+                  ? 'Compare concepts'
+                  : t === 'memory'
+                    ? 'Memory Vault'
+                    : 'Study sheets'}
         </button>{/each}
     </nav>
     {#if tab === 'mistakes'}
@@ -220,6 +266,82 @@
             <p>{q.why}</p>{/if}
         </article>
       {:else}<p>No cards in this view yet. Independent practice will populate your mistake history.</p>{/each}
+    {:else if tab === 'repair'}
+      <section aria-label="Personalized repair missions">
+        <h3>Learn, then apply</h3>
+        <p>
+          These priorities come from your latest independent or test responses. A wrong answer is a clue to review, not
+          a diagnosis of what you think.
+        </p>
+        {#if unfinished}
+          <p role="status">Finish your saved study session before starting a repair mission.</p>
+          <a class="portal" href="#/study">Resume saved session</a>
+        {/if}
+        {#if repairIssue}<p role="alert">{repairIssue}</p>{/if}
+        {#if repairMission}
+          <label>
+            Choose a repair focus
+            <select value={repairMission.key} onchange={e => (selectedRepair = e.currentTarget.value)}>
+              {#each repairMissions as m}<option value={m.key}>{m.title} ({m.unresolved})</option>{/each}
+            </select>
+          </label>
+          <article>
+            <small>
+              {repairMission.kind === 'concept' ? 'Concept focus' : 'Lesson review'} · {repairMission.unresolved} unresolved
+              {repairMission.unresolved === 1 ? 'question' : 'questions'}
+            </small>
+            <h3>{repairMission.title}</h3>
+            {#if repairMission.repeated}<p>{repairMission.repeated} with repeated independent misses.</p>{/if}
+            <p><strong>Your priority example:</strong> {repairMission.question.prompt}</p>
+            <p><strong>You chose:</strong> {repairMission.chosen}</p>
+            <p><strong>Feedback:</strong> {repairMission.explanation}</p>
+            <p><strong>Correct response:</strong> {repairMission.question.answer}</p>
+            {#if repairMission.rule}<p><strong>Apply this principle:</strong> {repairMission.rule}</p>{/if}
+            {#if repairMission.link}<button
+                class="portal"
+                disabled={busy || unfinished || draftChanged}
+                onclick={() => launchRepair('lesson')}
+              >
+                Review linked lesson: {repairMission.link.title}
+              </button>{/if}
+            <div class="repair-actions">
+              {#if repairMission.fresh.length}
+                <p>
+                  {repairMission.kind === 'concept'
+                    ? 'New questions test the same tagged principle.'
+                    : 'New questions review this related topic; they may test a different skill.'} Questions already seen
+                  in recorded practice are excluded.
+                </p>
+                <button
+                  class="portal"
+                  disabled={busy || unfinished || draftChanged}
+                  onclick={() => launchRepair('fresh')}
+                >
+                  Try new {repairMission.kind === 'concept' ? 'scenarios' : 'lesson questions'} ({repairMission.fresh
+                    .length})
+                </button>
+              {:else}<p>No unseen linked questions remain. Retry your missed items for recall practice.</p>{/if}
+              <button
+                class="portal"
+                disabled={busy || unfinished || draftChanged}
+                onclick={() => launchRepair('retry')}
+              >
+                Retry original mistakes ({repairMission.retry.length})
+              </button>
+            </div>
+            {#if draftChanged}<p>Save your Grimoire notes and pins before leaving this room.</p>
+              <button class="portal" disabled={busy} onclick={save}>Save Grimoire</button>{/if}
+            {#if notice}<p role="status">{notice}</p>{/if}{#if issue}<p role="alert">{issue}</p>{/if}
+          </article>
+          <p>Reading feedback does not change mastery or rewards. Only recorded practice provides new evidence.</p>
+        {:else}
+          <p>
+            No unresolved independent mistakes found yet. Complete an independent practice session to build a personal
+            repair path.
+          </p>
+          <a class="portal" href="#/study">Open independent practice</a>
+        {/if}
+      </section>
     {:else if tab === 'memory'}
       <section class="memory-vault" aria-label="Memory Vault">
         <h3>Memory Vault · Daily retrieval</h3>
@@ -383,6 +505,11 @@
   .grimoire h2,
   .grimoire small {
     color: #ffe1a2;
+  }
+  .repair-actions {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
   }
   .grimoire article {
     background: #302040;
