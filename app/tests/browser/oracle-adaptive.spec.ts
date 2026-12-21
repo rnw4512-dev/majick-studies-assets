@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { d670Topics } from '../../src/core/d670-content'
+import { d670Questions } from '../../src/core/d670-course'
 import { d670ConceptMetadata } from '../../src/core/d670-concepts'
 
-const bank = d670Topics.flatMap(topic => topic.questions)
+const bank = d670Questions
 for (const width of [390, 1366]) {
   test('Learning Oracle gives misconception feedback and adaptive replay at ' + width, async ({ page }) => {
     test.setTimeout(90000)
