@@ -50,7 +50,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
         'Connects the known physical meaning to an abstract use and asks the learner to apply the meaning.',
       ],
       [
-        '“Construct is a building word. Draw a house to help you remember it.”',
+        '“Construct is a building word, like when workers construct a house. Draw a house with its walls and roof, and label it construct to help you remember the meaning.”',
         'Restricts the word to one familiar context and leaves the abstract meaning unresolved.',
       ],
       [
@@ -82,7 +82,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
         'Memorizing wording does not resolve the unclear meaning.',
       ],
       [
-        'Ask students to locate construct on each page of the passage.',
+        'Ask students to locate construct on each page of the passage, highlight every appearance and count how many times the author uses it.',
         'Locating the printed form is not evidence of understanding.',
       ],
       [
@@ -115,7 +115,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
         'Assesses expressive vocabulary in context while providing a route from oral rehearsal to writing.',
       ],
       [
-        'Give a timed test of how quickly she reads construct.',
+        'Give a timed test of how quickly she reads construct and the other target words aloud, and record her speed on a progress chart.',
         'Reading speed does not address the inaccurate use of a known word.',
       ],
       ['Score the sentence only for punctuation and capitalization.', 'Conventions do not measure accurate word use.'],
@@ -140,7 +140,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
         'Whole-class reteaching is less warranted when a small group shares the specific gap.',
       ],
       [
-        'Immediately assign each of the four to intensive individualized intervention.',
+        'Immediately assign each of the four students to intensive individualized intervention, based on this one formative check.',
         'One formative check does not establish a need for the most intensive tier.',
       ],
       [
@@ -176,7 +176,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
         'Retell difficulty during self-reading can arise from effortful decoding; this misses that barrier.',
       ],
       [
-        'Use only listening activities and discontinue independent word-reading practice.',
+        'Use only listening activities with read-aloud content, and discontinue his independent word-reading practice until his retell improves.',
         'Supported access is useful but does not remediate the word-recognition gap.',
       ],
       [
@@ -199,7 +199,10 @@ export const d670ApplicationCases: InvestigationCase[] = [
     ],
     'What should the teacher target first while gathering further language evidence?',
     [
-      ['Increase timed word reading to raise the reading rate.', 'Accuracy and pace are not the observed barriers.'],
+      [
+        'Increase timed word reading each day to raise his reading rate, then recheck in two weeks whether his understanding of complex sentences improves once he reads faster.',
+        'Accuracy and pace are not the observed barriers.',
+      ],
       [
         'Systematically teach vocabulary, connectives and sentence relationships using oral and written examples; coordinate further language assessment as appropriate.',
         'Targets language comprehension and avoids diagnosing from a classroom observation alone.',
@@ -241,7 +244,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
         'Targets the observed gap with systematic instruction, scaffolding and cumulative practice.',
       ],
       [
-        'Teach blending once, then move on whether or not she can apply it.',
+        'Teach blending once in a clear, well-modeled whole-group lesson, then move on to the next skill whether or not she can apply it.',
         'Does not account for the need for repetition and retention.',
       ],
     ],
@@ -261,7 +264,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
     'Which response supports English development while valuing existing knowledge?',
     [
       [
-        'Lower the comprehension objective until she speaks English fluently.',
+        'Lower the comprehension objective for her, and return to the grade-level science goal once she speaks English fluently in class discussion.',
         'Language proficiency should not automatically lower the conceptual goal.',
       ],
       ['Require independent English-only explanations without supports.', 'Removes helpful access and oral rehearsal.'],
@@ -302,7 +305,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
         'Delays identification of the needs flagged by screening.',
       ],
       [
-        'Give every student intensive intervention without further evidence.',
+        'Give every flagged student the same intensive intervention right away, without gathering any further evidence about their needs.',
         'Ignores the need for targeted, data-informed decisions.',
       ],
     ],
@@ -327,7 +330,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
         'Models prosody, guides practice and checks comprehension rather than speed alone.',
       ],
       [
-        '“Read a different passage every time to prevent memorization.”',
+        '“Read a different passage every time we practise, so you don’t memorize the words. New text each day shows how fluent you really are.”',
         'Removes the supported repeated practice in this intervention.',
       ],
       ['“Copy the passage silently three times.”', 'Copying is not focused oral fluency practice.'],
@@ -349,7 +352,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
     [
       ['Reduce the writing goal to copying only single words.', 'Removes access to the composition goal.'],
       [
-        'Teach organization only because the written answer is short.',
+        'Teach paragraph organization only, because her written answer is short, and have her practise a topic sentence and three details every day.',
         'The oral explanation suggests that organization may not be the primary barrier.',
       ],
       [
@@ -377,7 +380,7 @@ export const d670ApplicationCases: InvestigationCase[] = [
     'Which teacher script provides explicit instruction before independent practice?',
     [
       [
-        '“Read to the end and answer the inference worksheet by yourselves.”',
+        '“Read to the end of the story on your own, then answer the inference worksheet by yourselves. Use any clues you notice, and we’ll check the answers together tomorrow.”',
         'Requests independent performance before teaching the reasoning process.',
       ],
       ['“The character is brave. Copy that answer exactly.”', 'Supplies the outcome without modeling how to infer it.'],
