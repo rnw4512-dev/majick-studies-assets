@@ -18,10 +18,11 @@ export type RoomId = (typeof rooms)[number]['id']
 
 /**
  * room: a room's own page with its painting.
- * story / pa: a focused page inside a room (compact heading, no painting).
+ * story / pa / architect: a focused page inside a room (compact heading, no painting).
  * archive / storage-check / backup-preview / import-preview: utility pages outside the rooms.
  */
-export type View = 'room' | 'story' | 'pa' | 'archive' | 'storage-check' | 'backup-preview' | 'import-preview'
+export type View =
+  'room' | 'story' | 'pa' | 'architect' | 'archive' | 'storage-check' | 'backup-preview' | 'import-preview'
 
 export type Route = { room: RoomId; view: View }
 
@@ -31,6 +32,7 @@ type SubPage = Route & { title: string; summary?: string }
 export const subPages: Record<string, SubPage> = {
   '#/study/story': { room: 'study', view: 'story', title: 'The Whispering Library' },
   '#/trials/pa': { room: 'trials', view: 'pa', title: 'Performance Assessment Rehearsal' },
+  '#/trials/architect': { room: 'trials', view: 'architect', title: 'Lesson Architect' },
   '#/archive': {
     room: 'home',
     view: 'archive',
@@ -79,12 +81,12 @@ export function sameRoute(a: Route, b: Route): boolean {
 
 /** Utility pages sit outside the rooms: no room painting, no active room in the navigation. */
 export function isUtility(route: Route): boolean {
-  return route.view !== 'room' && route.view !== 'story' && route.view !== 'pa'
+  return route.view !== 'room' && route.view !== 'story' && route.view !== 'pa' && route.view !== 'architect'
 }
 
 /** Focused pages inside a room use a compact heading instead of the room painting. */
 export function isFocused(route: Route): boolean {
-  return route.view === 'story' || route.view === 'pa'
+  return route.view === 'story' || route.view === 'pa' || route.view === 'architect'
 }
 
 export function subPageFor(route: Route): SubPage | undefined {
