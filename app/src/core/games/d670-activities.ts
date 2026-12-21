@@ -4,6 +4,7 @@
 import type { Activity } from './activity-engine'
 import type { MatchPack } from './matching-engine'
 import type { Decision } from './decision-engine'
+import { councilApplications } from './d670-council-applications'
 import { d670Topics } from '../d670-content'
 import { d670Place } from '../d670-course'
 
@@ -850,6 +851,7 @@ const c = (
   why,
   keyClue,
   distractorRationales,
+  application: councilApplications[id],
 })
 export const d670Council: Decision[] = [
   c(
@@ -1778,5 +1780,8 @@ export const d670Cards = {
     mechanic: 'Weave strands',
   },
   diagnosis: { desc: 'Interpret classroom clues to choose the best literacy move.', mechanic: 'Investigate' },
-  council: { desc: 'Reveal student evidence and plan a vocabulary intervention.', mechanic: 'Evidence decisions' },
+  council: {
+    desc: 'Reveal student evidence, plan an intervention, and rehearse how to respond to learners.',
+    mechanic: 'Evidence decisions',
+  },
 }

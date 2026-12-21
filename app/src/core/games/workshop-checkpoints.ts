@@ -101,6 +101,11 @@ export function decisionCheckpoint(s: WorkspaceState, key: string, bank: Decisio
         ]
       : []
   const choice = typeof raw.choice === 'string' && q?.options.includes(raw.choice) ? raw.choice : ''
+  const checked = raw.checked === true && !!choice && opened.length === (q?.evidence?.length ?? 0)
+  const applicationChoice =
+    checked && typeof raw.applicationChoice === 'string' && q?.application?.options.includes(raw.applicationChoice)
+      ? raw.applicationChoice
+      : ''
   const score =
     typeof raw.score === 'number' && Number.isInteger(raw.score) && raw.score >= 0 && raw.score <= ordered.length
       ? raw.score
@@ -110,7 +115,9 @@ export function decisionCheckpoint(s: WorkspaceState, key: string, bank: Decisio
     cursor,
     opened,
     choice,
-    checked: raw.checked === true && !!choice && opened.length === (q?.evidence?.length ?? 0),
+    checked,
+    applicationChoice,
+    applicationChecked: checked && !!applicationChoice && raw.applicationChecked === true,
     score,
     independent: raw.independent === true,
   }

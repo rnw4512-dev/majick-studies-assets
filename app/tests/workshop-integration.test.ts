@@ -61,3 +61,64 @@ describe('Workshop persistence and shared rewards', () => {
     expect(s.rewards.xp).toBe(300)
   })
 })
+
+describe('Council teaching follow-up checkpoints', () => {
+  const bank = [
+    {
+      id: 'old-case',
+      options: ['teach', 'test'],
+      answer: 'teach',
+      evidence: ['clue'],
+      application: {
+        situation: 'A learner explains the word but cannot apply it.',
+        options: ['give feedback', 'move on'],
+        answer: 'give feedback',
+        rationales: ['Supports transfer.', 'Misses the gap.'],
+      },
+    },
+    { id: 'next-case', options: ['a', 'b'], answer: 'a' },
+  ] as Decision[]
+  it('restores legacy submitted cases without reopening the primary decision or giving another reward', () => {
+    const s = fresh()
+    recordWorkshop(s, 'old-case', true, true, now)
+    const rewardBefore = JSON.stringify(s.rewards)
+    saveRound(s, 'decision:old-case', {
+      order: ['old-case', 'next-case'],
+      cursor: 0,
+      opened: [0],
+      choice: 'teach',
+      checked: true,
+      score: 1,
+      independent: true,
+    })
+    const legacy = decisionCheckpoint(s, 'decision:old-case', bank, bank)
+    expect(legacy).toMatchObject({ checked: true, score: 1, applicationChoice: '', applicationChecked: false })
+    const raw = readRound(s, 'decision:old-case')
+    saveRound(s, 'decision:old-case', { ...raw, applicationChoice: 'move on', applicationChecked: true })
+    const restored = decisionCheckpoint(JSON.parse(JSON.stringify(s)), 'decision:old-case', bank, bank)
+    expect(restored).toMatchObject({ checked: true, score: 1, applicationChoice: 'move on', applicationChecked: true })
+    expect(JSON.stringify(s.rewards)).toBe(rewardBefore)
+    expect(s.progress.manipulativePracticeV1).toHaveLength(1)
+  })
+  it('rejects follow-up results before submitting the primary decision or on an unrelated case', () => {
+    const s = fresh()
+    const base = { order: ['old-case', 'next-case'], cursor: 0, opened: [0], choice: 'teach', checked: false, score: 0 }
+    saveRound(s, 'decision:old-case', { ...base, applicationChoice: 'give feedback', applicationChecked: true })
+    expect(decisionCheckpoint(s, 'decision:old-case', bank, bank)).toMatchObject({
+      applicationChoice: '',
+      applicationChecked: false,
+    })
+    saveRound(s, 'decision:old-case', {
+      ...base,
+      cursor: 1,
+      choice: 'a',
+      checked: true,
+      applicationChoice: 'give feedback',
+      applicationChecked: true,
+    })
+    expect(decisionCheckpoint(s, 'decision:old-case', bank, bank)).toMatchObject({
+      applicationChoice: '',
+      applicationChecked: false,
+    })
+  })
+})

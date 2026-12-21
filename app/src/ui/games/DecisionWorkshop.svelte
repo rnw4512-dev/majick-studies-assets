@@ -54,6 +54,8 @@
     opened = $state<number[]>(initial.opened),
     choice = $state(initial.choice),
     checked = $state(initial.checked),
+    applicationChoice = $state(initial.applicationChoice),
+    applicationChecked = $state(initial.applicationChecked),
     busy = $state(false),
     score = $state(initial.score),
     issue = $state(''),
@@ -69,6 +71,8 @@
     nextScore = score,
     mode = independent,
     nextOrder = ordered,
+    nextApplicationChoice = nextCursor === cursor && nextChecked ? applicationChoice : '',
+    nextApplicationChecked = nextCursor === cursor && nextChecked ? applicationChecked : false,
   ) {
     if (busy) return
     busy = true
@@ -84,6 +88,8 @@
             checked: nextChecked,
             score: nextScore,
             independent: mode,
+            applicationChoice: nextApplicationChoice,
+            applicationChecked: nextApplicationChecked,
           }),
         ),
       )
@@ -94,6 +100,8 @@
       score = nextScore
       independent = mode
       ordered = nextOrder
+      applicationChoice = nextApplicationChoice
+      applicationChecked = nextApplicationChecked
     } catch {
       issue = 'Save failed. Previous checkpoint protected.'
       const latest = await store.read().catch(() => null)
@@ -137,7 +145,12 @@
       busy = false
     }
   }
+  function chooseApplication(option: string, check = false) {
+    if (!checked || applicationChecked || !q?.application?.options.includes(option)) return
+    void persist([...opened], choice, cursor, checked, score, independent, ordered, option, check)
+  }
   function next() {
+    if (!checked || (q?.application && !applicationChecked)) return
     void persist([], '', cursor + 1, false)
   }
 </script>
@@ -192,14 +205,58 @@
               </p>{/each}
           </details>{/if}
       </div>
-      <button class="portal" disabled={busy} onclick={next}>Next case</button>{:else}<button
-        class="portal"
-        disabled={!ready || !choice || busy}
-        onclick={submit}
-      >
+      {#if q.application}
+        {@const application = q.application}
+        <section class="application" aria-label="Apply the decision">
+          <h4>Apply the decision</h4>
+          <p>{application.situation}</p>
+          <p>Choose what you would say or do next in this classroom.</p>
+          <div class="options">
+            {#each application.options as option}
+              <button
+                class="portal"
+                aria-pressed={applicationChoice === option}
+                disabled={busy || applicationChecked}
+                onclick={() => chooseApplication(option)}
+              >
+                {option}{#if applicationChecked && application.answer === option}
+                  ✓{/if}
+              </button>
+            {/each}
+          </div>
+          {#if applicationChecked}
+            <div class="feedback" role="status">
+              <strong>
+                {applicationChoice === application.answer ? '✓ Strong application' : '✗ Refine your teaching response'}
+              </strong>
+              <p>{application.rationales[application.options.indexOf(applicationChoice)]}</p>
+              <p><strong>Model response:</strong> {application.answer}</p>
+              {#if applicationChoice !== application.answer}
+                <p>{application.rationales[application.options.indexOf(application.answer)]}</p>
+              {/if}
+              <p>Rehearse the model response aloud in your own words before moving on.</p>
+            </div>
+          {:else}
+            <button
+              class="portal"
+              disabled={busy || !applicationChoice}
+              onclick={() => chooseApplication(applicationChoice, true)}
+            >
+              Check teaching response
+            </button>
+          {/if}
+          <small>
+            Coached application practice is saved with the case; it does not earn a second reward or change the
+            independent score.
+          </small>
+        </section>
+      {/if}
+      <button class="portal" disabled={busy || (!!q.application && !applicationChecked)} onclick={next}>
+        Next case
+      </button>{:else}<button class="portal" disabled={!ready || !choice || busy} onclick={submit}>
         {busy ? 'Saving…' : 'Submit decision'}
       </button>{/if}
-  {:else}<p role="status">Round complete: {score}/{ordered.length} correct.</p>
+  {:else}<p role="status">Round complete: {score}/{ordered.length} primary decisions correct.</p>
     <button
       class="portal"
       disabled={busy}
@@ -243,6 +300,13 @@
   }
   .decision button[aria-pressed='true'] {
     outline: 3px solid #e5c878;
+  }
+  .application {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid #b399cd;
+    border-radius: 8px;
   }
   .feedback {
     background: #f8eedc;
