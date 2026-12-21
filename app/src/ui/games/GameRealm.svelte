@@ -159,6 +159,7 @@
         {onWorkspace}
         {onCorrect}
         bank={workshop === 'diagnosis' ? course.diagnosis : course.council}
+        oracle={workshop === 'diagnosis'}
         title={workshop === 'diagnosis' ? 'The Learning Oracle' : 'The Intervention Council'}
       />{/key}
     <div class="session-actions">

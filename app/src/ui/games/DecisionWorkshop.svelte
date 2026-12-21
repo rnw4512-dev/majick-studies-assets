@@ -6,6 +6,7 @@
   import WorkshopRewards from './WorkshopRewards.svelte'
   import WorkshopCompanion from './WorkshopCompanion.svelte'
   import { gradeDecision, adaptiveDecisions, type Decision } from '../../core/games/decision-engine'
+  import { oracleRound, oracleOptions } from '../../core/games/oracle-round'
   import type { Workspace } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
   let reward = $state<WorkshopReward | null>(null)
@@ -13,6 +14,7 @@
     course,
     bank,
     title,
+    oracle = false,
     workspace,
     store,
     onWorkspace,
@@ -21,6 +23,7 @@
     course: Course
     bank: Decision[]
     title: string
+    oracle?: boolean
     workspace: Workspace
     store: LocalWorkspaceStore
     onWorkspace: (w: Workspace) => void
@@ -43,11 +46,14 @@
       ...workshop,
     ]
   }
+  function round(w: Workspace) {
+    return oracle
+      ? oracleRound(bank, course.content.byId, course.study.studyFrom(w.state.progress).attempts, w.state.progress)
+      : adaptiveDecisions(bank, history(w), 10)
+  }
   const key = untrack(() => 'decision:' + bank[0]?.id)
   // Restore once per mounted workshop; subsequent saves must not reset an active round.
-  const initial = untrack(() =>
-    decisionCheckpoint(workspace.state, key, bank, adaptiveDecisions(bank, history(workspace), 10)),
-  )
+  const initial = untrack(() => decisionCheckpoint(workspace.state, key, bank, round(workspace)))
   let independent = $state(initial.independent),
     ordered = $state<Decision[]>(initial.ordered)
   let cursor = $state(initial.cursor),
@@ -61,6 +67,13 @@
   let q = $derived(ordered[cursor])
   let ready = $derived(!!q && opened.length === (q.evidence?.length ?? 0))
   let correct = $derived(!!q && gradeDecision(q, choice))
+  let metadata = $derived(oracle && q ? course.content.byId.get(q.id) : undefined)
+  let options = $derived(q ? (oracle ? oracleOptions(q, ordered) : q.options) : [])
+  let misconception = $derived(
+    metadata?.distractorRationales?.[metadata.options.indexOf(choice)] ??
+      q?.distractorRationales?.[q.options.indexOf(choice)],
+  )
+
   async function persist(
     nextOpened: number[],
     nextChoice: string,
@@ -157,6 +170,10 @@
         ? 'Independent challenge'
         : 'Guided practice'}
     </p>
+    {#if oracle}<small>
+        Each new round mixes related repair practice, review and new questions. Guided answers support learning;
+        independent answers supply mastery evidence.
+      </small>{/if}
     <h4>{q.prompt}</h4>
     {#if q.evidence?.length}<p>Open each evidence scroll before deciding.</p>
       <div class="scrolls">
@@ -170,7 +187,7 @@
           </button>{/each}
       </div>{/if}
     <div class="options">
-      {#each q.options as option}<button
+      {#each options as option}<button
           class="portal"
           aria-pressed={choice === option}
           disabled={!ready || checked || busy}
@@ -182,7 +199,13 @@
     </div>
     {#if checked}<div class="feedback" role="status">
         <strong>{correct ? '✓ Correct' : '✗ Review this decision'}</strong>
+        {#if oracle && !correct && misconception}
+          <p><strong>Why your choice needs review:</strong> {misconception}</p>
+        {/if}
         <p><strong>Recommended response:</strong> {q.answer}</p>
+        {#if oracle && metadata?.conceptRule}
+          <p><strong>Apply this principle:</strong> {metadata.conceptRule}</p>
+        {/if}
         <p>{q.why}</p>
         {#if q.keyClue}<p>
             Key evidence: {q.keyClue}
@@ -203,7 +226,7 @@
     <button
       class="portal"
       disabled={busy}
-      onclick={() => void persist([], '', 0, false, 0, independent, adaptiveDecisions(bank, history(workspace), 10))}
+      onclick={() => void persist([], '', 0, false, 0, independent, round(workspace))}
     >
       Replay
     </button>{/if}
