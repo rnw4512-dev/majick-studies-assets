@@ -4,7 +4,7 @@
   import { recordWorkshop, type WorkshopReward } from '../../core/games/workshop-rewards'
   import WorkshopRewards from './WorkshopRewards.svelte'
   import WorkshopCompanion from './WorkshopCompanion.svelte'
-  import { gradeMatch, matchingRound, type MatchPack } from '../../core/games/matching-engine'
+  import { gradeMatch, matchingRound, matchingDisplayOrder, type MatchPack } from '../../core/games/matching-engine'
   import type { Workspace } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
   let reward = $state<WorkshopReward | null>(null)
@@ -25,6 +25,7 @@
   const initial = untrack(() => matchingCheckpoint(workspace.state, pack))
   let items = $state(initial.items)
   let independent = $state(initial.independent)
+  let displayItems = $derived(matchingDisplayOrder(pack, items))
   let lastResult = $state<boolean | null>(null)
   let selected = $state(''),
     answers = $state<Record<string, string>>(initial.answers),
@@ -192,7 +193,7 @@
   <div class="board">
     <div>
       <h4>Scenario cards</h4>
-      {#each items as item}<button
+      {#each displayItems as item}<button
           class="portal"
           aria-pressed={selected === item.id}
           draggable={!busy && !Object.hasOwn(answers, item.id)}
@@ -227,11 +228,25 @@
   </div>
   {#if issue}<p role="alert">{issue}</p>{/if}
   <div aria-live="polite">
-    {#each items.filter(i => Object.hasOwn(answers, i.id)) as item}<p>
-        <strong>{gradeMatch(pack, item.id, answers[item.id]) ? '✓' : '✗'} {item.label}</strong> — Correct concept: {pack.targets.find(
-          t => t.id === item.target,
-        )?.label}. {item.why}
-      </p>{/each}
+    {#each displayItems.filter(i => Object.hasOwn(answers, i.id)) as item}
+      {@const chosen = pack.targets.find(t => t.id === answers[item.id])}
+      {@const expected = pack.targets.find(t => t.id === item.target)}
+      <section class="match-feedback">
+        <p>
+          <strong>{gradeMatch(pack, item.id, answers[item.id]) ? '✓' : '✗'} {item.label}</strong> — Correct concept: {expected?.label}.
+          {item.why}
+        </p>
+        {#if chosen && chosen.id !== expected?.id}
+          <p>
+            <strong>You selected:</strong>
+            {chosen.label}.{#if chosen.description}
+              {chosen.description}{/if}
+          </p>
+          {#if expected?.description}<p><strong>Key distinction:</strong> {expected.description}</p>{/if}
+        {/if}
+        {#if item.application}<p><strong>Apply it in the classroom:</strong> {item.application}</p>{/if}
+      </section>
+    {/each}
   </div>
   {#if done}<button class="portal" disabled={busy} onclick={replay}>Replay round</button>{/if}
   <small>
@@ -265,6 +280,10 @@
   }
   .board button[aria-pressed='true'] {
     outline: 3px solid #e5c878;
+  }
+  .match-feedback {
+    border-top: 1px solid #b399cd;
+    padding: 0.4rem 0;
   }
   .matching p {
     margin: 0.5rem 0;

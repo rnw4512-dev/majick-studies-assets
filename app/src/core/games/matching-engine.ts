@@ -1,9 +1,9 @@
-export type MatchItem = { id: string; label: string; target: string; why: string }
+export type MatchItem = { id: string; label: string; target: string; why: string; application?: string }
 export type MatchPack = {
   id: string
   course: string
   title: string
-  targets: { id: string; label: string; group?: string }[]
+  targets: { id: string; label: string; group?: string; description?: string }[]
   items: MatchItem[]
 }
 export function validPack(p: MatchPack) {
@@ -44,4 +44,25 @@ export function matchingRound(p: MatchPack, history: readonly { id: string; corr
         })[0] ?? [],
   )
   return items
+}
+
+// The selected board remains unchanged, but cards are not displayed in the same order as
+// their concept gates. Canonical IDs make the displayed order stable on reload, even for
+// checkpoints stored before this display improvement.
+export function matchingDisplayOrder(p: MatchPack, items: readonly MatchItem[]) {
+  const cards = [...items].sort((a, b) => a.id.localeCompare(b.id))
+  const seed = p.id + ':' + cards.map(i => i.id).join('|')
+  let hash = 2166136261
+  for (let i = 0; i < seed.length; i++) hash = Math.imul(hash ^ seed.charCodeAt(i), 16777619)
+  for (let i = cards.length - 1; i > 0; i--) {
+    hash = Math.imul(hash ^ (hash >>> 16), 16777619)
+    const j = (hash >>> 0) % (i + 1)
+    ;[cards[i], cards[j]] = [cards[j], cards[i]]
+  }
+  const gates = [...new Set(p.targets.map(t => t.group ?? ''))].flatMap(group =>
+    p.targets.filter(t => (t.group ?? '') === group),
+  )
+  if (cards.length > 1 && cards.length === gates.length && cards.every((card, i) => card.target === gates[i].id))
+    cards.push(cards.shift()!)
+  return cards
 }
