@@ -23,8 +23,10 @@
     workspace,
     store,
     onWorkspace,
+    embedded = false,
   }: {
     architect: LessonArchitect
+    embedded?: boolean
     workspace: Workspace
     store: LocalWorkspaceStore
     onWorkspace: (w: Workspace) => void
@@ -122,7 +124,7 @@
       <div class="d669-title">
         <h2>{architect.title}</h2>
       </div>
-      <a class="portal" href="#/trials/pa">Vocabulary rehearsal</a>
+      {#if !embedded}<a class="portal" href="#/trials/pa">Vocabulary rehearsal</a>{/if}
     </div>
     <p>
       {architect.grade}. Make text-driven teaching decisions, then write each section of your own practice lesson plan.
