@@ -59,6 +59,10 @@
   let slot = $derived(r?.slots[r.index])
   let investigation = $derived(q && investigationById.get(q.id))
   let classification = $derived(isClassification(game))
+  let classroomPractice = $derived(course.id === 'D670' && (!!investigation || gameKind(game) === 'section-sort'))
+  let selectedRationale = $derived(
+    q && answer && !answer.correct ? q.distractorRationales?.[q.options.indexOf(answer.choice)] : undefined,
+  )
   function optionLabel(value: string) {
     return value
   }
@@ -254,7 +258,11 @@
       </p>
       <div class="question-heading">
         <h2 tabindex="-1" bind:this={anchor}>
-          {gameKind(game) === 'memory-constellation' ? q.keyClue || q.prompt : q.prompt}
+          {classroomPractice && investigation
+            ? 'Classroom case ' + number
+            : gameKind(game) === 'memory-constellation'
+              ? q.keyClue || q.prompt
+              : q.prompt}
         </h2>
         {#if guardian}<div class="companion" data-testid="game-guardian">
             {#if guardian.canon}<img
@@ -302,7 +310,6 @@
       {#if classification}<small>
           Matching and sorting are practice only. No study attempts or academic XP are recorded.
         </small>{/if}
-      {#if q && !academicBankIds.has(q.id)}<small>Practice — not an official WGU question</small>{/if}
       {#if gameKind(game) === 'hex-breaker'}<div class="claim">
           <strong>⬡ Claim: {slot?.claim}</strong>
           <div class="mechanic-controls">
@@ -395,7 +402,11 @@
             </p>
             <p>Final answer: {answer.correct ? 'Correct' : 'Incorrect'}.</p>{/if}
           <p>{q.why}</p>
-          {#if q.conceptRule && !classification}<p>
+          {#if classroomPractice && selectedRationale}<p>
+              <strong>Why your choice does not fit:</strong>
+              {selectedRationale}
+            </p>{/if}
+          {#if q.conceptRule && (!classification || classroomPractice)}<p>
               <strong>Apply this rule to a new situation:</strong>
               {q.conceptRule}
             </p>{/if}{#if !classification && q.conceptId && academicBankIds.has(q.id)}{#key q.id}<ReasoningReflection
