@@ -74,11 +74,21 @@ export function tileCheckpoint(s: WorkspaceState, key: string, bank: Activity[],
           ),
         ]
       : []
+  const checked = raw.checked === true && placed.length === a?.solution.length
+  const transferChoice =
+    checked &&
+    raw.transferId === a?.id &&
+    typeof raw.transferChoice === 'string' &&
+    a?.transfer?.options.includes(raw.transferChoice)
+      ? raw.transferChoice
+      : ''
   return {
     ordered,
     cursor,
     placed,
-    checked: raw.checked === true && placed.length === a?.solution.length,
+    checked,
+    transferChoice,
+    transferChecked: !!transferChoice && raw.transferChecked === true,
     independent: raw.independent === true,
   }
 }

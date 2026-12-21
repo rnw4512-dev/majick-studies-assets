@@ -5,6 +5,7 @@
   import WorkshopRewards from './WorkshopRewards.svelte'
   import WorkshopCompanion from './WorkshopCompanion.svelte'
   import { checkActivity, place, type Activity, prioritizeActivities } from '../../core/games/activity-engine'
+  import { tileTransferHistory, recordTileTransfer } from '../../core/games/tile-transfer-progress'
   import type { Workspace } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
   let reward = $state<WorkshopReward | null>(null)
@@ -37,49 +38,64 @@
         )
       : []
   }
+  function activityOrder(w: Workspace) {
+    return prioritizeActivities(activities, history(w), tileTransferHistory(w.state.progress, activities))
+  }
   const key = untrack(() => 'tile:' + activities[0]?.id)
   // Restore once per mounted workshop; subsequent saves must not reset an active round.
-  const initial = untrack(() =>
-    tileCheckpoint(workspace.state, key, activities, prioritizeActivities(activities, history(workspace))),
-  )
+  const initial = untrack(() => tileCheckpoint(workspace.state, key, activities, activityOrder(workspace)))
   let independent = $state(initial.independent),
     ordered = $state<Activity[]>(initial.ordered)
   let cursor = $state(initial.cursor),
     placed = $state<string[]>(initial.placed),
     checked = $state(initial.checked),
+    transferChoice = $state(initial.transferChoice),
+    transferChecked = $state(initial.transferChecked),
     busy = $state(false),
     issue = $state(''),
     dragged = $state(''),
     panel = $state<HTMLElement>()
   let a = $derived(ordered[cursor])
   let correct = $derived(!!a && checkActivity(a, placed))
+  let meaningHistory = $derived(tileTransferHistory(workspace.state.progress, activities))
+  let meaningTotal = $derived(activities.filter(item => item.transfer).length)
+  let meaningCorrect = $derived([...meaningHistory.values()].filter(Boolean).length)
   async function persist(
     nextPlaced: string[],
     nextCursor = cursor,
     nextChecked = checked,
     mode = independent,
     nextOrder = ordered,
+    nextTransferChoice = nextCursor === cursor && nextChecked ? transferChoice : '',
+    nextTransferChecked = nextCursor === cursor && nextChecked ? transferChecked : false,
+    assessTransfer = false,
   ) {
     if (busy) return
     busy = true
     issue = ''
     try {
       onWorkspace(
-        await store.update(workspace.localRevision, s =>
+        await store.update(workspace.localRevision, s => {
+          if (assessTransfer && a) recordTileTransfer(s, a, nextTransferChoice)
           saveRound(s, key, {
             order: nextOrder.map(x => x.id),
             cursor: nextCursor,
             placed: nextPlaced,
             checked: nextChecked,
             independent: mode,
-          }),
-        ),
+            transferId: nextOrder[nextCursor]?.id ?? '',
+            transferChoice: nextTransferChoice,
+            transferChecked: nextTransferChecked,
+          })
+        }),
       )
       placed = nextPlaced
       cursor = nextCursor
       checked = nextChecked
       independent = mode
       ordered = nextOrder
+      transferChoice = nextTransferChoice
+      transferChecked = nextTransferChecked
     } catch {
       issue = 'Save failed. Previous checkpoint protected.'
       const latest = await store.read().catch(() => null)
@@ -122,12 +138,17 @@
       busy = false
     }
   }
+  function chooseTransfer(option: string, assess = false) {
+    if (!checked || transferChecked || !a?.transfer?.options.includes(option)) return
+    void persist([...placed], cursor, checked, independent, ordered, option, assess, assess)
+  }
   function next() {
+    if (!checked || (a?.transfer && !transferChecked)) return
     if (cursor + 1 < ordered.length) {
       void persist([], cursor + 1, false)
       return
     }
-    void persist([], 0, false, independent, prioritizeActivities(activities, history(workspace)))
+    void persist([], 0, false, independent, activityOrder(workspace))
   }
 </script>
 
@@ -159,6 +180,11 @@
         disabled={busy || checked}
       /> Independent challenge — earn XP and fragment progress
     </label><WorkshopRewards {workspace} {reward} /><WorkshopCompanion {workspace} result={checked ? correct : null} />
+    {#if meaningTotal}
+      <p class="meaning-progress" aria-label="Meaning practice progress">
+        Meaning checks: {meaningHistory.size}/{meaningTotal} practiced · {meaningCorrect} latest correct
+      </p>
+    {/if}
     <h4>{a.prompt}</h4>
     <p>Drag tiles into the circle or select them. Use the arrow buttons to rearrange; remove a tile to try another.</p>
     <div
@@ -216,11 +242,52 @@
         <p>{a.why}</p>
         <p>Solution: {a.solution.map(id => a.tiles.find(t => t.id === id)?.label).join(' + ')}</p>
       </div>
-      <button class="portal" disabled={busy} onclick={next}>Next activity</button>{:else}<button
-        class="portal"
-        disabled={busy || placed.length !== a.solution.length}
-        onclick={submit}
-      >
+      {#if a.transfer}
+        {@const transfer = a.transfer}
+        <section class="meaning" aria-label="Apply the word">
+          <h4>Apply the word</h4>
+          <p>{transfer.prompt}</p>
+          <div class="meaning-options">
+            {#each transfer.options as option}
+              <button
+                class="portal"
+                aria-pressed={transferChoice === option}
+                disabled={busy || transferChecked}
+                onclick={() => chooseTransfer(option)}
+              >
+                {option}{#if transferChecked && option === transfer.answer}
+                  ✓{/if}
+              </button>
+            {/each}
+          </div>
+          {#if transferChecked}
+            <div class="feedback" role="status">
+              <strong>{transferChoice === transfer.answer ? '✓ Meaning applied' : '✗ Revisit the meaning'}</strong>
+              <p>{transfer.feedback[transfer.options.indexOf(transferChoice)]}</p>
+              {#if transferChoice !== transfer.answer}
+                <p><strong>Best response:</strong> {transfer.answer}</p>
+                <p>{transfer.feedback[transfer.options.indexOf(transfer.answer)]}</p>
+              {/if}
+              <p><strong>Rehearse as the teacher:</strong> {transfer.rehearse}</p>
+            </div>
+          {:else}
+            <button
+              class="portal"
+              disabled={busy || !transferChoice}
+              onclick={() => chooseTransfer(transferChoice, true)}
+            >
+              Check meaning
+            </button>
+          {/if}
+          <small>
+            Meaning practice follows the word-building feedback. Your results are saved separately and do not award
+            extra XP or change independent mastery.
+          </small>
+        </section>
+      {/if}
+      <button class="portal" disabled={busy || (!!a.transfer && !transferChecked)} onclick={next}>
+        Next activity
+      </button>{:else}<button class="portal" disabled={busy || placed.length !== a.solution.length} onclick={submit}>
         {busy ? 'Saving…' : 'Check arrangement'}
       </button>{/if}
     <small>
@@ -277,6 +344,27 @@
     background: #49305e;
     border: 1px solid #b399cd;
     border-radius: 4px;
+  }
+  .meaning-progress {
+    color: #f6dfae;
+  }
+  .meaning {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid #b399cd;
+    border-radius: 8px;
+  }
+  .meaning-options {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .meaning button {
+    text-align: left;
+    white-space: normal;
+  }
+  .meaning button[aria-pressed='true'] {
+    outline: 3px solid #e5c878;
   }
   .feedback {
     background: #f8eedc;
