@@ -675,64 +675,103 @@ export const d670Lenses: MatchPack = {
   course: 'D670',
   title: 'The Three Lenses Chamber',
   targets: [
-    { id: 'reader', label: 'Reader Lens' },
-    { id: 'evaluative', label: 'Evaluative Lens' },
-    { id: 'instructional', label: 'Instructional Lens' },
+    {
+      id: 'reader',
+      label: 'Reader Lens',
+      description: 'Considers the intended readers’ interests, accessibility, age, reading experience and engagement.',
+    },
+    {
+      id: 'evaluative',
+      label: 'Evaluative Lens',
+      description:
+        'Examines the text’s quality, accuracy, authenticity, representation and literary or informational merit.',
+    },
+    {
+      id: 'instructional',
+      label: 'Instructional Lens',
+      description:
+        'Considers how a text supports learning goals, curriculum, vocabulary, comprehension and other teaching opportunities.',
+    },
   ],
   items: [
     {
       id: 'r1',
       label: 'The illustrations and story draw young readers in.',
       target: 'reader',
-      why: 'Visual appeal and story engagement belong to the Reader Lens.',
+      why: 'Visual appeal and the story’s capacity to engage these particular readers matter through the Reader Lens.',
+      application:
+        'In a PA text-selection justification, explain which specific features will interest the students and make the text accessible.',
     },
     {
       id: 'r2',
-      label: 'The text design and layout invite students to keep reading.',
+      label:
+        'A fifth-grade group can navigate the short paragraphs, clear captions and headings in an article about community gardens.',
       target: 'reader',
-      why: 'Text design and the reader’s experience belong to the Reader Lens.',
+      why: 'The layout and features are considered for accessibility and the readers’ experience, not merely the quality of the author’s writing.',
+      application:
+        'Explain how captions and headings allow your learners to access key ideas without lowering the text’s comprehension goal.',
     },
     {
       id: 'r3',
-      label: 'The language and story structure suit how these students read.',
+      label:
+        'Students can follow the story’s familiar setting and dialogue, but may need support with a few unfamiliar words.',
       target: 'reader',
-      why: 'Story, structure and language as the reader experiences them belong to the Reader Lens.',
+      why: 'The language, structure and relationship to students’ experience determine how suitable and engaging the text is for these readers.',
+      application:
+        'Identify the language demands and plan appropriate supports, such as a preview of vocabulary or background knowledge.',
     },
     {
       id: 'e1',
-      label: 'The story represents a community’s traditions authentically.',
+      label:
+        'An illustrated story accurately depicts a community’s celebration without stereotypes or misleading details.',
       target: 'evaluative',
-      why: 'Cultural authenticity and representation are evaluative criteria.',
+      why: 'Authenticity and respectful representation are features of the text’s quality.',
+      application:
+        'Check whether the author’s depiction is accurate and inclusive before selecting a text for a diverse classroom.',
     },
     {
       id: 'e2',
-      label: 'The writing quality and genre conventions are strong.',
+      label:
+        'A nonfiction article about bridges gives accurate information, reliable illustrations and a clear, well-developed explanation.',
       target: 'evaluative',
-      why: 'Quality of writing and genre are judged through the Evaluative Lens.',
+      why: 'This judgment concerns the accuracy, informational quality and craft of the text itself, rather than one lesson’s objective.',
+      application:
+        'Review quality and factual accuracy before deciding whether a nonfiction passage belongs in your lesson.',
     },
     {
       id: 'e3',
-      label: 'The book offers diverse themes, languages and stories.',
+      label:
+        'A teacher checks whether a classroom book presents diverse perspectives and respects the languages and cultures it portrays.',
       target: 'evaluative',
-      why: 'Diversity of themes, languages and stories is an evaluative criterion.',
+      why: 'Evaluative selection considers the quality and authenticity of diverse representation.',
+      application:
+        'Explain how your text represents its characters and communities respectfully, rather than simply counting diverse characters.',
     },
     {
       id: 'i1',
-      label: 'The book fits the unit’s curriculum goals.',
+      label:
+        'A bridge-building article includes construct and supports an objective requiring students to explain how parts work together.',
       target: 'instructional',
-      why: 'Curriculum fit is an instructional consideration.',
+      why: 'The decision connects the text to a specific vocabulary and comprehension learning objective.',
+      application:
+        'Name your grade-level objective and identify a particular word, passage or writing task that supports it.',
     },
     {
       id: 'i2',
-      label: 'It pairs with an article to widen students’ perspectives.',
+      label:
+        'A teacher pairs a narrative about rebuilding a town with an informational text to compare how authors communicate recovery.',
       target: 'instructional',
-      why: 'Complementary texts that expand perspectives are instructional choices.',
+      why: 'Complementary texts create opportunities to teach comparison and broaden understanding of the curriculum.',
+      application: 'Plan a text-dependent question requiring students to compare evidence from the two texts.',
     },
     {
       id: 'i3',
-      label: 'It supports this week’s science objective.',
+      label:
+        'An animal-habitats article lets students use cause-and-effect evidence to explain how an ecosystem changes.',
       target: 'instructional',
-      why: 'Subject-area fit belongs to the Instructional Lens.',
+      why: 'The text offers a clear opportunity to teach a science-aligned comprehension goal.',
+      application:
+        'Choose a specific cause-and-effect passage, model the relationship, and have students write an evidence-based explanation.',
     },
   ],
 }
@@ -743,72 +782,122 @@ export const d670WritingRope: MatchPack = {
   course: 'D670',
   title: 'The Writing Rope Weaver',
   targets: [
-    { id: 'ct', label: 'Critical thinking' },
-    { id: 'sy', label: 'Syntax' },
-    { id: 'ts', label: 'Text structure' },
-    { id: 'wc', label: 'Writing craft' },
-    { id: 'tr', label: 'Transcription' },
+    {
+      id: 'ct',
+      label: 'Critical thinking',
+      description: 'Develops ideas, reasoning, purpose, planning, drafting and revising through the writing process.',
+    },
+    {
+      id: 'sy',
+      label: 'Syntax',
+      description:
+        'Builds grammatical and meaningful sentence structures, including sentence combining, elaboration and punctuation within sentences.',
+    },
+    {
+      id: 'ts',
+      label: 'Text structure',
+      description:
+        'Organizes ideas across sentences, paragraphs and genres using structures such as description, comparison or cause and effect.',
+    },
+    {
+      id: 'wc',
+      label: 'Writing craft',
+      description:
+        'Develops purposeful word choice, voice, figurative language and other techniques that engage and inform a reader.',
+    },
+    {
+      id: 'tr',
+      label: 'Transcription',
+      description: 'Develops efficient production of written symbols through handwriting, spelling and keyboarding.',
+    },
   ],
   items: [
     {
       id: 'ct1',
-      label: 'Students brainstorm ideas and gather information before writing.',
+      label:
+        'Before writing about a character’s perseverance, students brainstorm a claim, collect text evidence and consider their audience.',
       target: 'ct',
-      why: 'Generating ideas and gathering information through the Process Writing Routine is critical thinking.',
+      why: 'Generating ideas, reasoning about evidence and planning the message are critical-thinking processes within the Writing Rope.',
+      application:
+        'Model how you decide which detail best supports your claim, then guide students to gather and plan their own evidence.',
     },
     {
       id: 'ct2',
-      label: 'Students return to earlier stages to strengthen their ideas.',
+      label:
+        'A learner rereads a source, notices an unsupported claim, and returns to the organizer to rethink the explanation.',
       target: 'ct',
-      why: 'The recursive Process Writing Routine belongs to the critical thinking strand.',
+      why: 'The writer is evaluating meaning and reasoning and revisiting the writing process, not simply correcting a convention.',
+      application:
+        'Confer: “Which evidence really supports this point? How could you revise your plan to make that relationship clear?”',
     },
     {
       id: 'sy1',
-      label: 'Students combine two short sentences into one complex sentence.',
+      label:
+        'Students combine “The bridge was damaged” and “The community rebuilt it” using although to communicate contrast.',
       target: 'sy',
-      why: 'Sentence combining and elaboration build syntax.',
+      why: 'Combining clauses to express a relationship builds syntax; the connective changes how ideas relate within a sentence.',
+      application:
+        'Model: “Although the bridge was damaged, the community rebuilt it.” Ask students to combine another pair with a meaningful connective.',
     },
     {
       id: 'sy2',
-      label: 'Students use punctuation to show how a sentence’s parts relate.',
+      label:
+        'A learner revises a confusing sentence by adding a comma and changing the clause order so the meaning is clear.',
       target: 'sy',
-      why: 'Grammar and punctuation within sentences are syntax.',
+      why: 'Syntax concerns the arrangement and relationships of words, phrases and clauses within sentences; punctuation can clarify those relationships.',
+      application:
+        'Read both versions aloud and discuss how the revised sentence structure changes the reader’s understanding.',
     },
     {
       id: 'ts1',
-      label: 'Students organize a paragraph with a topic sentence, details and conclusion.',
+      label:
+        'Students organize an informational paragraph with a main idea, relevant supporting details and a concluding statement.',
       target: 'ts',
-      why: 'Paragraph organization is text structure.',
+      why: 'The teacher is helping students structure meaning across the paragraph, not merely combine individual clauses.',
+      application: 'Use a paragraph organizer and ask students to explain how each detail supports the main idea.',
     },
     {
       id: 'ts2',
-      label: 'Students use a cause-and-effect frame to organize an explanation.',
+      label:
+        'After reading an article about flooding, a class organizes causes and effects in a diagram before drafting an explanation.',
       target: 'ts',
-      why: 'Informational structures such as cause and effect are text structure.',
+      why: 'Cause and effect organizes relationships across a text or paragraph, a text-structure skill.',
+      application:
+        'Model the cause-and-effect organizer from the article, then use it to plan a written explanation with details.',
     },
     {
       id: 'wc1',
-      label: 'Students choose precise, vivid words to strengthen a description.',
+      label:
+        'A student revises “They made a bridge” to “They constructed a sturdy bridge” to express the idea more precisely.',
       target: 'wc',
-      why: 'Word choice is part of writing craft.',
+      why: 'Purposeful vocabulary and descriptive word choice strengthen writing craft.',
+      application:
+        'Compare the two versions and ask what construct communicates that made does not; have students revise another vague sentence.',
     },
     {
       id: 'wc2',
-      label: 'Students add a simile to make an image more vivid.',
+      label: 'A writer adds “The snow glittered like tiny stars” to help the reader visualize a winter scene.',
       target: 'wc',
-      why: 'Literary devices are part of writing craft.',
+      why: 'The simile is a deliberate authorial craft move that creates a vivid image.',
+      application:
+        'Read a mentor-text simile, discuss its effect, and invite students to create their own purposeful comparison.',
     },
     {
       id: 'tr1',
-      label: 'Students practice legible handwriting and correct spelling.',
+      label:
+        'A student who explains ideas orally struggles to record them fluently because spelling and letter formation require effort.',
       target: 'tr',
-      why: 'Handwriting and spelling are transcription.',
+      why: 'Spelling and handwriting are transcription skills. Reducing their cognitive demands allows more attention to meaning and composition.',
+      application:
+        'Provide explicit spelling and handwriting practice while preserving the student’s opportunity to express complex ideas.',
     },
     {
       id: 'tr2',
-      label: 'Students build accurate keyboarding while drafting.',
+      label: 'A learner practices accurate keyboarding so typing does not interrupt the flow of ideas during drafting.',
       target: 'tr',
-      why: 'Keyboarding is a transcription skill.',
+      why: 'Keying written symbols accurately and efficiently supports transcription; idea generation and organization remain separate needs.',
+      application:
+        'Teach keyboarding explicitly and gather separate evidence of the quality of the learner’s written ideas.',
     },
   ],
 }
