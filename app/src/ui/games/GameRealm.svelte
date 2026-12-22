@@ -11,6 +11,7 @@
   import { realmGamesFor, type RealmId } from '../../core/games/realm-content'
   import { gameCourse } from '../../core/games/game-course'
   import { gamesFrom, startRealmGame } from '../../core/games/session'
+  import { classicReport } from '../../core/games/classic-progress'
   import GameCard from './GameCard.svelte'
   import ConstellationBoard from './ConstellationBoard.svelte'
   import DecisionWorkshop from './DecisionWorkshop.svelte'
@@ -58,15 +59,17 @@
     issue = $state(''),
     serial = $state(0)
   let games = $derived(gamesFrom(workspace.state))
+  let classicProgress = $derived(courseId === 'D670' ? classicReport(games.practice, 'D670') : undefined)
+  let classicNext = $derived(classicProgress?.recommendation)
   let info = $derived(selected ? realmGamesFor(gameCourse(selected)).find(g => g.id === selected) : undefined)
   let classic = $derived(courseById(selected ? gameCourse(selected) : studyCourse.id))
-  async function open(id: RealmId, replay = false) {
+  async function open(id: RealmId, replay = false, focus?: string) {
     if (busy) return
     busy = true
     issue = ''
     try {
       const old = games.rounds[id]
-      if (!old || replay) onWorkspace(await store.update(workspace.localRevision, s => startRealmGame(s, id)))
+      if (!old || replay) onWorkspace(await store.update(workspace.localRevision, s => startRealmGame(s, id, focus)))
       emitRoomReaction(
         'portal',
         'games',
@@ -329,8 +332,40 @@
     </section>
     {#if studyCourse.features.classicGames}
       <h2>Classic realm games</h2>
+      {#if classicProgress}
+        <div class="art-panel classic-progress" aria-label="Persistent classic game progress">
+          <h3>Classic game practice</h3>
+          <p>
+            {classicProgress.demonstrated} concepts demonstrated across distinct scenarios · {classicProgress.retained} with
+            delayed transfer · {classicProgress.missed} concept or topic gaps to revisit.
+          </p>
+          {#if classicNext}
+            <p><strong>Recommended focus:</strong> {classicNext.title} — {classicNext.reason}.</p>
+            <button
+              class="portal"
+              disabled={busy}
+              onclick={() => {
+                const g = classicNext!
+                void open(g.game, !!games.rounds[g.game]?.complete, g.concept)
+              }}
+            >
+              {games.rounds[classicNext.game] && !games.rounds[classicNext.game].complete
+                ? 'Resume recommended game'
+                : 'Practice recommended focus'}
+            </button>
+          {:else}
+            <p>
+              Play a classic round independently to build evidence. A best score alone does not establish concept
+              understanding.
+            </p>
+          {/if}
+          <a class="portal" href="#/observatory">View concept evidence in the Observatory</a>
+        </div>
+      {/if}
       <div class="realm-grid">
-        {#each classicGames as g}<article class="art-panel">
+        {#each classicGames as g}
+          {@const progress = classicProgress?.games.find(r => r.id === g.id)}
+          <article class="art-panel">
             <GameBanner game={g.id} label={g.title} thumbnail />
             <h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3>
             <p>{g.description}</p>
@@ -339,6 +374,18 @@
               {workspace.state.rewards.receipts['game:seal:' + g.id] ? '✓ Realm Seal earned' : 'Realm Seal available'} · {games
                 .bests[g.id]?.score ?? 0}% best
             </p>
+            {#if progress}
+              <p>
+                {progress.independent}/{progress.total} independent items · {progress.correct} latest correct · {progress.missed}
+                to repair · {progress.recheck} to recheck
+              </p>
+              <progress
+                aria-label={g.title + ' saved independent coverage'}
+                max={Math.max(1, progress.total)}
+                value={progress.independent}
+              ></progress>
+              {#if progress.guidedOnly}<small>{progress.guidedOnly} guided-only items</small>{/if}
+            {/if}
             <button
               class="portal"
               disabled={busy}
@@ -530,5 +577,18 @@
   }
   .end-session:disabled {
     opacity: 0.5;
+  }
+  .classic-progress {
+    margin-bottom: 1rem;
+  }
+  .classic-progress p {
+    margin: 0.5rem 0;
+  }
+  .classic-progress .portal {
+    margin: 0.25rem 0.5rem 0.25rem 0;
+  }
+  .realm-grid progress {
+    width: 100%;
+    accent-color: #d6b574;
   }
 </style>
