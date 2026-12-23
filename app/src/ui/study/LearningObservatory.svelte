@@ -4,6 +4,8 @@
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
   import { builtInCourses } from '../../core/games/builtin-courses'
   import { workshopMastery, nextWorkshop } from '../../core/games/workshop-mastery'
+  import { classicReport } from '../../core/games/classic-progress'
+  import { gamesFrom } from '../../core/games/session'
   import PortalArrow from '../PortalArrow.svelte'
   import './d669.css'
   let {
@@ -20,6 +22,7 @@
   let pack = $derived(builtInCourses.get(course.id))
   let gameReport = $derived(pack ? workshopMastery(pack, workspace.state.progress) : [])
   let gameNext = $derived(pack ? nextWorkshop(pack, workspace.state.progress) : undefined)
+  let classic = $derived(course.id === 'D670' ? classicReport(gamesFrom(workspace.state).practice, 'D670') : undefined)
   let study = $derived(S.studyFrom(workspace.state.progress))
   let report = $derived(T.observatory.readiness(study))
   let history = $derived(T.observatory.assessmentHistory(study))
@@ -254,6 +257,62 @@
     </div>
     <a class="portal" href="#/games">Open Game Realm <PortalArrow /></a>
   </div>
+  {#if classic}
+    <div class="d669-glass" aria-label="Classic game concept evidence">
+      <h3>Classic game concept evidence</h3>
+      <p>
+        {classic.demonstrated} concepts demonstrated across distinct independent scenarios · {classic.retained} with delayed
+        transfer · {classic.missed} concept or topic gaps to revisit.
+      </p>
+      <p>
+        This is game practice evidence, not a PA result or academic readiness score. Two distinct independently correct
+        prompts and no unresolved misses or repairs demonstrate a concept. Delayed transfer also requires a newly
+        answered independent prompt at least 72 hours after an earlier dated success. Older saved answers without dates
+        cannot demonstrate retention. Untagged questions are grouped by lesson topic, not treated as individual concept
+        mastery.
+      </p>
+      {#if classic.recommendation}<p>
+          <strong>Recommended focus:</strong>
+          {classic.recommendation.title} — {classic.recommendation.reason}.
+        </p>{/if}
+      <a class="portal" href="#/games">Practice in Game Realm <PortalArrow /></a>
+      <details>
+        <summary>Classic game coverage</summary>
+        <div class="d669-grid">
+          {#each classic.games as g}
+            <article class="section-card">
+              <h4>{g.title}</h4>
+              <p>
+                {g.independent}/{g.total} independent items · {g.correct} latest correct · {g.missed} to repair · {g.recheck}
+                to recheck · {g.guidedOnly} guided only
+              </p>
+              <progress
+                aria-label={g.title + ' saved independent coverage'}
+                max={Math.max(1, g.total)}
+                value={g.independent}
+              ></progress>
+            </article>
+          {/each}
+        </div>
+      </details>
+      <details open>
+        <summary>Concepts and lesson topics with practice evidence</summary>
+        {#if !classic.concepts.some(c => c.attempted)}<p>
+            No recorded classic game answers yet. Start an independent round.
+          </p>{/if}
+        {#each classic.concepts.filter(c => c.attempted) as c}
+          <article class="section-card">
+            <h4>{c.title}</h4>
+            <p>{c.kind === 'topic' ? 'Lesson topic · ' : 'Concept · '}{c.status}</p>
+            <p>
+              {c.correct} distinct latest correct · {c.missed} missed · {c.recheck} recheck · {c.guidedOnly} guided only
+            </p>
+            {#if c.issue?.reason}<p><strong>Review:</strong> {c.issue.reason}</p>{/if}
+          </article>
+        {/each}
+      </details>
+    </div>
+  {/if}
   {#if course.story}<div class="d669-glass">
       <h3>Story adventure</h3>
       <p>Restore nine pages per chapter in guided course practice.</p>

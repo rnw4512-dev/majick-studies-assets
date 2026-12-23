@@ -15,6 +15,15 @@ import { gameQuestionById, summarizeAnswers, type GameAnswer } from './analytics
 import { updateMending, MENDING_DELAY, type MendQueue } from './mending'
 import { grantSeal, grantLegacyChapterFragment, unlockLore, gameCollection } from './rewards'
 import { emptyRotation, rotatedBank, reserveBank, promptKey, shuffledOptions, type Rotation } from './rotation'
+import {
+  readClassicPractice,
+  recoverClassicPractice,
+  recordClassicPractice,
+  newClassicPractice,
+  focusClassicBank,
+  isClassicGame,
+  type ClassicPractice,
+} from './classic-progress'
 export type RoundGrants = { seal: boolean; fragment: boolean; lore: number; sparks: number }
 type Slot = {
   id: string
@@ -55,6 +64,7 @@ export type GameState = {
   mending: MendQueue
   bests: Record<string, Best>
   rotation?: Rotation
+  practice?: ClassicPractice
 }
 const KEY = 'sharedGamesV1'
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -246,6 +256,10 @@ export function gamesFrom(state: WorkspaceState): GameState {
     Object.entries(r.lastBank).every(([id, b]) => validGame(id) && Array.isArray(b) && b.every(known))
   )
     out.rotation = r as unknown as Rotation
+  // Lazily recover only the answers still present in a pre-ledger save. The
+  // next ordinary game transaction persists them before a round can be replaced.
+  const practice = readClassicPractice(raw.practice) ?? recoverClassicPractice(out.rounds)
+  if (practice) out.practice = practice
   return out
 }
 // Former option wordings (see currentOption) inside a saved round read as the current wording, so a reworded
@@ -323,7 +337,15 @@ export function endRealmGame(s: WorkspaceState, game: string) {
     delete g.rounds[game]
   })
 }
-export function startRealmGame(s: WorkspaceState, id: RealmId) {
+export function startRealmGame(s: WorkspaceState, id: RealmId, focus?: string) {
+  if (focus && isClassicGame(id)) {
+    const g = gamesFrom(s),
+      pool = realmPool(id),
+      count = realmCount(id)
+    const rotated = rotatedBank(s, g.rotation ?? emptyRotation(), id, pool, count)
+    startGame(s, id, focusClassicBank(g.practice, id, pool, rotated, count, focus), false, false, pool)
+    return
+  }
   if (challengeGame(id)) {
     // Boss battles rotate through the WGU-format challenge set, ordered harder → hardest.
     // After the Realm Seal, keep rotating through every eligible challenge item.
@@ -604,6 +626,16 @@ function recordGameDecision(
       gameKind(r.game) === 'hex-breaker' ? slot.judgment === (slot.claim === q.answer ? 'valid' : 'hexed') : undefined
   if (judgmentCorrect !== undefined) r.answers[r.answers.length - 1].judgmentCorrect = judgmentCorrect
   const gameCorrect = correct && judgmentCorrect !== false
+  if (isClassicGame(r.game))
+    recordClassicPractice(
+      (g.practice ??= newClassicPractice()),
+      r.game,
+      q.id,
+      independent,
+      gameCorrect ? (repair ? 'repair' : 'correct') : 'miss',
+      choice,
+      Date.now(),
+    )
   r.streak = gameCorrect ? r.streak + 1 : 0
   r.bestStreak = Math.max(r.bestStreak, r.streak)
   // A game answer is study evidence in the course its question belongs to.
@@ -700,6 +732,18 @@ export function matchStar(state: WorkspaceState, choice: string, game: string = 
       q = gameQuestionById.get(id)!,
       correct = q.answer === choice
     b.last = { clue: id, choice, correct }
+    // A wrong star is independent evidence immediately, even if the round is
+    // abandoned before the learner links it. Linking after a miss is a repair.
+    if (isClassicGame(game))
+      recordClassicPractice(
+        (g.practice ??= newClassicPractice()),
+        game,
+        id,
+        !r.guided,
+        correct ? (b.misses.includes(id) ? 'repair' : 'correct') : 'miss',
+        choice,
+        Date.now(),
+      )
     r.moves++
     if (!correct) {
       if (!b.misses.includes(id)) b.misses.push(id)
