@@ -5,6 +5,8 @@ import {
   investigationById,
   realmPool,
   realmCount,
+  realmLessonBank,
+  canPlayRealmLesson,
   isClassification,
   conceptSortIds,
   matchKey,
@@ -42,6 +44,8 @@ export type MatchBoard = {
 export type GameRound = {
   board?: MatchBoard
   game: string
+  /** Only new lesson-scoped D670 rounds carry this optional launch preference. */
+  lessonId?: string
   slots: Slot[]
   index: number
   answers: GameAnswer[]
@@ -337,7 +341,25 @@ export function endRealmGame(s: WorkspaceState, game: string) {
     delete g.rounds[game]
   })
 }
-export function startRealmGame(s: WorkspaceState, id: RealmId, focus?: string) {
+export function startRealmGame(s: WorkspaceState, id: RealmId, focus?: string, lessonId?: string) {
+  // Scope is a launch-time filter, not a new saved game or record. D669 never
+  // enters this path. Existing unfinished rounds still resume unchanged.
+  if (lessonId && isClassicGame(id)) {
+    const bank = realmLessonBank(id, lessonId)
+    if (!bank || !canPlayRealmLesson(id, lessonId)) throw Error('Not enough distinct practice items in this lesson.')
+    const count = realmCount(id)
+    const g = gamesFrom(s)
+    const ids = rotatedBank(s, g.rotation ?? emptyRotation(), id, bank.ids, count)
+    const selected = focus
+      ? focusClassicBank(g.practice, id, bank.ids, ids, count, focus)
+      : challengeGame(id)
+        ? [...ids].sort(
+            (a, b) => (gameQuestionById.get(a)?.difficulty ?? 3) - (gameQuestionById.get(b)?.difficulty ?? 3),
+          )
+        : ids
+    startGame(s, id, selected, false, false, bank.ids, lessonId)
+    return
+  }
   if (focus && isClassicGame(id)) {
     const g = gamesFrom(s),
       pool = realmPool(id),
@@ -437,6 +459,7 @@ export function startGame(
   lightning = false,
   guided = false,
   repairPool = ids,
+  lessonId?: string,
 ) {
   if (
     !validGame(game) ||
@@ -492,6 +515,7 @@ export function startGame(
     for (const id of carry) slots.push(makeSlot(game, id, true, rotation.clock + slots.length))
     g.rounds[game] = {
       game,
+      ...(lessonId && isClassicGame(game) ? { lessonId } : {}),
       slots,
       index: 0,
       answers: [],
