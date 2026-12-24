@@ -29,7 +29,7 @@
   let anchors = $derived(anchorLayout(room, cover, viewport, exclusion, small, spriteCount))
   let reactionAnchor = $derived(
     reaction?.kind === 'portal'
-      ? anchors.filter(a => a.anchor.kind === 'portal-swirl')[reaction.portal ?? 0]
+      ? (list => list[reaction.portal ?? 0] ?? list[0])(anchors.filter(a => a.anchor.kind === 'portal-swirl'))
       : reaction?.kind === 'trial'
         ? (anchors.find(a => a.anchor.label === 'floor rune circle (large)' && a.safe) ??
           anchors.find(a => a.anchor.label.startsWith('floor rune circle') && a.safe))

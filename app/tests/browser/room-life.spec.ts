@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import { rooms } from '../../src/core/router'
 import { roomLife } from '../../src/ui/magic/particles'
 import { setMotion } from './motion-helper'
+const key = (id: string) => (['study', 'learn', 'games'].includes(id) ? id + '-v2' : id)
 for (const width of [390, 1366])
   test('Room Life v2 visual review ' + width, async ({ page }, info) => {
     test.setTimeout(120000)
@@ -19,7 +20,7 @@ for (const width of [390, 1366])
         )
         .toBe(true)
       await expect.poll(() => layer.locator('.calibrated-anchor').count()).toBeGreaterThan(0)
-      const n = roomLife[room.id].floaters.reduce((sum, f) => sum + (width <= 700 ? f.phone : f.count), 0)
+      const n = roomLife[key(room.id)].floaters.reduce((sum, f) => sum + (width <= 700 ? f.phone : f.count), 0)
       expect(await layer.locator('.room-floater').count()).toBeLessThanOrEqual(n)
       // Budgets: the anchor/floater layer, and separately the room cast (flames, books, quills, helpers, weather), which runs only compositor-friendly transform/opacity animations.
       expect(

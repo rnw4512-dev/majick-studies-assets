@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed; owner and Claude review required",
+  "coordinates": "Normalized painting coordinates, mapped through real object-fit:cover geometry; not viewport percentages",
+  "avatar": {
+    "canvas": [420, 920],
+    "crop": [20, 76, 380, 700],
+    "contactCanvasY": 762,
+    "standingHeightInPainting": 0.59,
+    "maxStageHeightRatio": 0.77
+  },
+  "rooms": {
+    "study": {
+      "name": "Scholar’s Study Hall",
+      "file": "study-hall-v2.webp",
+      "compact": "study-hall-v2-820.webp",
+      "focal": "74% 100%",
+      "mobileFocal": "74% 100%",
+      "foot": [0.77, 0.92],
+      "floorArea": [0.63, 0.65, 0.88, 0.98],
+      "light": {"warm": "#ffc276", "cool": "#a8c9ff", "brightness": 0.88, "saturation": 0.91},
+      "floaters": [
+        {"file": "grimoire", "xy": [0.37, 0.27], "height": 0.17, "motion": "drift", "depth": "mid"},
+        {"file": "quill", "xy": [0.54, 0.40], "height": 0.16, "motion": "quill", "depth": "mid"},
+        {"file": "lantern", "xy": [0.93, 0.22], "height": 0.17, "motion": "flicker", "depth": "mid"}
+      ],
+      "foreground": {"file": "ivy-planter", "xy": [0.985, 1.04], "height": 0.32, "motion": "sway"}
+    },
+    "learn": {
+      "name": "Learning Lab",
+      "file": "learning-lab-v2.webp",
+      "compact": "learning-lab-v2-820.webp",
+      "focal": "74% 100%",
+      "mobileFocal": "74% 100%",
+      "foot": [0.77, 0.92],
+      "floorArea": [0.60, 0.63, 0.88, 0.98],
+      "light": {"warm": "#ffc276", "cool": "#abc6ff", "brightness": 0.88, "saturation": 0.91},
+      "floaters": [
+        {"file": "grimoire", "xy": [0.40, 0.28], "height": 0.17, "motion": "drift", "depth": "mid"},
+        {"file": "quill", "xy": [0.48, 0.43], "height": 0.13, "motion": "quill", "depth": "mid"},
+        {"file": "lantern", "xy": [0.93, 0.29], "height": 0.14, "motion": "flicker", "depth": "mid"}
+      ],
+      "foreground": {"file": "ivy-planter", "xy": [0.985, 1.04], "height": 0.32, "motion": "sway"}
+    },
+    "games": {
+      "name": "Enchanted Game Realm",
+      "file": "game-realm-v2.webp",
+      "compact": "game-realm-v2-820.webp",
+      "focal": "74% 100%",
+      "mobileFocal": "74% 100%",
+      "foot": [0.77, 0.92],
+      "floorArea": [0.60, 0.65, 0.89, 0.98],
+      "light": {"warm": "#ffcc91", "cool": "#c8a0ff", "brightness": 0.90, "saturation": 0.96},
+      "floaters": [
+        {"file": "astrolabe", "xy": [0.38, 0.25], "height": 0.19, "motion": "orbit", "depth": "mid"},
+        {"file": "potion", "xy": [0.51, 0.34], "height": 0.16, "motion": "drift", "depth": "mid"},
+        {"file": "lantern", "xy": [0.93, 0.20], "height": 0.14, "motion": "flicker", "depth": "mid"}
+      ],
+      "foreground": {"file": "ivy-planter", "xy": [0.985, 1.04], "height": 0.32, "motion": "sway"}
+    }
+  },
+  "stockAsset": {"file": "props/celestial-map-durer-1515.webp", "placement": "optional framed print for a future observatory or journal wall; do not use as floor art", "license": "Public Domain / The Met Open Access CC0", "source": "https://www.metmuseum.org/art/collection/search/358366"}
+}

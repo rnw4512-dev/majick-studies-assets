@@ -4,16 +4,18 @@ import { roomAnchors } from '../../src/ui/magic/anchor-layout'
 import { rooms } from '../../src/core/router'
 const art: Record<string, string> = {
   home: 'fairy-hatch-forest',
-  study: 'learn-classroom-v2',
-  learn: 'ancient-study-library-v1',
+  study: 'depth-v2/study-hall-v2',
+  learn: 'depth-v2/learning-lab-v2',
   observatory: 'game-observatory-v1',
   sanctuary: 'celestial-sanctuary-v1',
-  games: 'enchanted-game-realm-v1',
+  games: 'depth-v2/game-realm-v2',
   atelier: 'enchanted-atelier-v1',
   journal: 'scholars-journal-v1',
   council: 'council-chamber-v1',
   trials: 'trial-chamber-v1',
 }
+// The depth-v2 rooms (Dec 24) carry their own calibration.
+const key = (id: string) => (['study', 'learn', 'games'].includes(id) ? id + '-v2' : id)
 for (const width of [390, 820, 1366, 1918]) {
   test('living room navigation, art, budget and motion ' + width, async ({ page }) => {
     test.setTimeout(120000)
@@ -60,7 +62,7 @@ for (const width of [390, 820, 1366, 1918]) {
             .poll(() => sprite.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
             .toBe(true)
         const calibrated = layer.locator('.calibrated-anchor')
-        await expect(calibrated).toHaveCount(roomAnchors[room.id].anchors.length)
+        await expect(calibrated).toHaveCount(roomAnchors[key(room.id)].anchors.length)
         const error = await calibrated.evaluateAll(els => {
           const image = document.querySelector<HTMLImageElement>('.scene-portrait picture img')!
           const b = image.getBoundingClientRect()
@@ -132,7 +134,7 @@ test('room reactions do not overwrite one another and pending trials play once',
   await page.goto('/#/games')
   await setMotion(page, 'on')
   const layer = page.locator('.ambient-scene')
-  await expect(layer.locator('.calibrated-anchor')).toHaveCount(15)
+  await expect(layer.locator('.calibrated-anchor')).toHaveCount(roomAnchors['games-v2'].anchors.length)
   await page.evaluate(() => {
     for (const detail of [
       { kind: 'victory', room: 'games' },

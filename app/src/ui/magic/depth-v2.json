@@ -1,0 +1,743 @@
+{
+  "schemaVersion": 1,
+  "calibratedBy": "Claude, 2026-12-24, from 5%-grid overlays of each depth-v2 painting at full size (1672x941)",
+  "units": "x,y,w,h are percent of the painting's own width/height before cover cropping, like room-anchors.json and room-cast.json. Decor y is the object's base (where it rests); h is its height as percent of painting height.",
+  "rooms": {
+    "study": {
+      "painting": "depth-v2/study-hall-v2.webp",
+      "floor": {
+        "foot": [
+          77,
+          92
+        ],
+        "area": [
+          63,
+          65,
+          88,
+          98
+        ],
+        "standing": 59
+      },
+      "light": {
+        "warm": "#ffc276",
+        "cool": "#a8c9ff"
+      },
+      "anchors": [
+        {
+          "x": 39.2,
+          "y": 25.5,
+          "kind": "glow-pulse",
+          "label": "hanging potion orb",
+          "color": "blue",
+          "sway": true
+        },
+        {
+          "x": 42.6,
+          "y": 22.5,
+          "kind": "glow-pulse",
+          "label": "hanging potion orb",
+          "color": "purple",
+          "sway": true
+        },
+        {
+          "x": 46.4,
+          "y": 27.5,
+          "kind": "glow-pulse",
+          "label": "hanging potion orb",
+          "color": "green",
+          "sway": true
+        },
+        {
+          "x": 38.4,
+          "y": 8,
+          "kind": "ring-spin",
+          "label": "hanging armillary",
+          "color": "warm",
+          "area": [
+            32,
+            1,
+            44,
+            16
+          ],
+          "speed": "slow"
+        },
+        {
+          "x": 4.5,
+          "y": 38,
+          "kind": "ring-spin",
+          "label": "armillary",
+          "color": "warm",
+          "area": [
+            0,
+            29,
+            9,
+            47
+          ],
+          "speed": "slow"
+        },
+        {
+          "x": 12.4,
+          "y": 66,
+          "kind": "glow-pulse",
+          "label": "crystal ball",
+          "color": "violet"
+        },
+        {
+          "x": 35,
+          "y": 43,
+          "kind": "glow-pulse",
+          "label": "crystal ball",
+          "color": "violet"
+        },
+        {
+          "x": 38.8,
+          "y": 54,
+          "kind": "glow-pulse",
+          "label": "crystal ball",
+          "color": "violet"
+        },
+        {
+          "x": 42.2,
+          "y": 54,
+          "kind": "glow-pulse",
+          "label": "crystal ball",
+          "color": "violet"
+        },
+        {
+          "x": 80.2,
+          "y": 20.5,
+          "kind": "glow-pulse",
+          "label": "moon",
+          "color": "blue"
+        },
+        {
+          "x": 51.5,
+          "y": 16.5,
+          "kind": "twinkle",
+          "label": "hanging star",
+          "color": "warm"
+        },
+        {
+          "x": 54,
+          "y": 11,
+          "kind": "twinkle",
+          "label": "hanging star",
+          "color": "warm"
+        },
+        {
+          "x": 46.4,
+          "y": 20.5,
+          "kind": "twinkle",
+          "label": "hanging star",
+          "color": "warm"
+        }
+      ],
+      "life": {
+        "floaters": [
+          {
+            "kind": "orb",
+            "area": [
+              36,
+              18,
+              48,
+              30
+            ],
+            "count": 2,
+            "phone": 1
+          },
+          {
+            "kind": "dust",
+            "area": [
+              58,
+              55,
+              95,
+              80
+            ],
+            "count": 3,
+            "phone": 1
+          }
+        ],
+        "props": []
+      },
+      "cast": [
+        {
+          "actor": "weather",
+          "x": 56,
+          "y": 12,
+          "w": 6,
+          "h": 30,
+          "phone": false
+        },
+        {
+          "actor": "weather",
+          "x": 71.5,
+          "y": 9,
+          "w": 11.5,
+          "h": 34,
+          "phone": false
+        },
+        {
+          "actor": "weather",
+          "x": 88.5,
+          "y": 8,
+          "w": 6.5,
+          "h": 35,
+          "phone": false
+        },
+        {
+          "actor": "flame",
+          "x": 7.3,
+          "y": 61.6,
+          "w": 2.4
+        },
+        {
+          "actor": "flame",
+          "x": 28.2,
+          "y": 51.6,
+          "w": 1.5,
+          "phone": false
+        },
+        {
+          "actor": "flame",
+          "x": 52.2,
+          "y": 51,
+          "w": 1.5,
+          "phone": false
+        },
+        {
+          "actor": "glow",
+          "x": 12.4,
+          "y": 66,
+          "w": 4
+        },
+        {
+          "actor": "helper",
+          "art": "lumen-fairy-b",
+          "x": 22,
+          "y": 18,
+          "to": [
+            44,
+            30
+          ],
+          "w": 10,
+          "fly": true
+        },
+        {
+          "actor": "glow",
+          "x": 80.2,
+          "y": 20.5,
+          "w": 4
+        }
+      ],
+      "decor": [
+        {
+          "file": "celestial-map-durer-1515",
+          "x": 19.5,
+          "y": 37.5,
+          "h": 20,
+          "motion": "still",
+          "frame": true,
+          "label": "The Celestial Map – Northern Hemisphere, Albrecht Dürer, 1515 (public domain, The Met)"
+        },
+        {
+          "file": "grimoire",
+          "x": 31.5,
+          "y": 38,
+          "h": 8,
+          "motion": "hover",
+          "label": "open grimoire hovering over the master's desk"
+        },
+        {
+          "file": "quill",
+          "x": 16.5,
+          "y": 77.5,
+          "h": 8,
+          "motion": "write",
+          "label": "quill writing on the scroll"
+        },
+        {
+          "file": "potion",
+          "x": 91.5,
+          "y": 46.5,
+          "h": 7,
+          "motion": "glow",
+          "label": "potion on the window sill"
+        },
+        {
+          "file": "ivy-planter",
+          "x": 98,
+          "y": 103,
+          "h": 30,
+          "motion": "sway",
+          "front": true,
+          "phone": false,
+          "label": "ivy planter at the room's edge"
+        }
+      ]
+    },
+    "learn": {
+      "painting": "depth-v2/learning-lab-v2.webp",
+      "floor": {
+        "foot": [
+          77,
+          92
+        ],
+        "area": [
+          60,
+          63,
+          88,
+          98
+        ],
+        "standing": 59
+      },
+      "light": {
+        "warm": "#ffc276",
+        "cool": "#abc6ff"
+      },
+      "anchors": [
+        {
+          "x": 44.2,
+          "y": 11.5,
+          "kind": "glow-pulse",
+          "label": "hanging potion orb",
+          "color": "purple",
+          "sway": true
+        },
+        {
+          "x": 46,
+          "y": 22.5,
+          "kind": "glow-pulse",
+          "label": "hanging potion orb",
+          "color": "teal",
+          "sway": true
+        },
+        {
+          "x": 51.3,
+          "y": 20,
+          "kind": "glow-pulse",
+          "label": "hanging potion orb",
+          "color": "purple",
+          "sway": true
+        },
+        {
+          "x": 54,
+          "y": 14.5,
+          "kind": "glow-pulse",
+          "label": "hanging lamp",
+          "color": "warm",
+          "sway": true
+        },
+        {
+          "x": 68,
+          "y": 13,
+          "kind": "glow-pulse",
+          "label": "hanging lamp",
+          "color": "warm",
+          "sway": true
+        },
+        {
+          "x": 53,
+          "y": 5,
+          "kind": "ring-spin",
+          "label": "chandelier ring",
+          "color": "warm",
+          "area": [
+            46,
+            0,
+            61,
+            11
+          ],
+          "speed": "slow"
+        },
+        {
+          "x": 88.3,
+          "y": 40,
+          "kind": "ring-spin",
+          "label": "armillary",
+          "color": "warm",
+          "area": [
+            85,
+            35,
+            92,
+            46
+          ],
+          "speed": "slow"
+        },
+        {
+          "x": 7,
+          "y": 67,
+          "kind": "twinkle",
+          "label": "crystals",
+          "color": "violet"
+        },
+        {
+          "x": 62.6,
+          "y": 22,
+          "kind": "glow-pulse",
+          "label": "moon",
+          "color": "blue"
+        },
+        {
+          "x": 32.5,
+          "y": 42.5,
+          "kind": "glow-pulse",
+          "label": "desk lamp",
+          "color": "warm"
+        },
+        {
+          "x": 44,
+          "y": 44.5,
+          "kind": "glow-pulse",
+          "label": "desk lamp",
+          "color": "warm"
+        }
+      ],
+      "life": {
+        "floaters": [
+          {
+            "kind": "dust",
+            "area": [
+              55,
+              50,
+              90,
+              75
+            ],
+            "count": 4,
+            "phone": 2
+          },
+          {
+            "kind": "page",
+            "area": [
+              22,
+              10,
+              40,
+              35
+            ],
+            "count": 1,
+            "phone": 1
+          }
+        ],
+        "props": []
+      },
+      "cast": [
+        {
+          "actor": "weather",
+          "x": 50,
+          "y": 15,
+          "w": 5,
+          "h": 14,
+          "phone": false
+        },
+        {
+          "actor": "weather",
+          "x": 56.5,
+          "y": 12,
+          "w": 9,
+          "h": 15,
+          "phone": false
+        },
+        {
+          "actor": "weather",
+          "x": 68,
+          "y": 15,
+          "w": 5,
+          "h": 13,
+          "phone": false
+        },
+        {
+          "actor": "flame",
+          "x": 14.4,
+          "y": 54.3,
+          "w": 2.4
+        },
+        {
+          "actor": "flame",
+          "x": 34.6,
+          "y": 48.5,
+          "w": 1.2,
+          "phone": false
+        },
+        {
+          "actor": "flame",
+          "x": 92.5,
+          "y": 40,
+          "w": 1.5,
+          "phone": false
+        },
+        {
+          "actor": "fireflies",
+          "x": 50,
+          "y": 28,
+          "w": 24,
+          "h": 20,
+          "n": 10,
+          "phoneN": 5
+        },
+        {
+          "actor": "helper",
+          "art": "lumen-fairy-b",
+          "x": 24,
+          "y": 30,
+          "to": [
+            40,
+            36
+          ],
+          "w": 10,
+          "fly": true
+        }
+      ],
+      "decor": [
+        {
+          "file": "astrolabe",
+          "x": 47,
+          "y": 40,
+          "h": 13,
+          "motion": "turn",
+          "label": "astrolabe turning in front of the garden arches"
+        },
+        {
+          "file": "potion",
+          "x": 35.5,
+          "y": 70,
+          "h": 8,
+          "motion": "glow",
+          "label": "potion on the front desk"
+        }
+      ]
+    },
+    "games": {
+      "painting": "depth-v2/game-realm-v2.webp",
+      "floor": {
+        "foot": [
+          77,
+          92
+        ],
+        "area": [
+          60,
+          65,
+          89,
+          98
+        ],
+        "standing": 59
+      },
+      "light": {
+        "warm": "#ffcc91",
+        "cool": "#c8a0ff"
+      },
+      "anchors": [
+        {
+          "x": 85,
+          "y": 26,
+          "kind": "portal-swirl",
+          "label": "portal",
+          "color": "violet",
+          "area": [
+            75,
+            8,
+            95,
+            45
+          ],
+          "fx": "portal"
+        },
+        {
+          "x": 54.5,
+          "y": 12,
+          "kind": "glow-pulse",
+          "label": "chandelier crystal",
+          "color": "violet"
+        },
+        {
+          "x": 54,
+          "y": 9,
+          "kind": "ring-spin",
+          "label": "armillary + crystal",
+          "color": "warm",
+          "area": [
+            45,
+            2,
+            63,
+            20
+          ],
+          "speed": "slow"
+        },
+        {
+          "x": 43.4,
+          "y": 12,
+          "kind": "twinkle",
+          "label": "floating crystal",
+          "color": "violet"
+        },
+        {
+          "x": 76.8,
+          "y": 8,
+          "kind": "twinkle",
+          "label": "floating crystal",
+          "color": "violet"
+        },
+        {
+          "x": 28,
+          "y": 42,
+          "kind": "twinkle",
+          "label": "floating crystal",
+          "color": "violet"
+        },
+        {
+          "x": 79.5,
+          "y": 34,
+          "kind": "twinkle",
+          "label": "floating crystal",
+          "color": "violet"
+        },
+        {
+          "x": 11.5,
+          "y": 50,
+          "kind": "twinkle",
+          "label": "floating crystal",
+          "color": "violet"
+        },
+        {
+          "x": 16,
+          "y": 67,
+          "kind": "twinkle",
+          "label": "floating crystal",
+          "color": "violet"
+        },
+        {
+          "x": 5.7,
+          "y": 53,
+          "kind": "flicker",
+          "label": "lantern",
+          "color": "warm"
+        },
+        {
+          "x": 12,
+          "y": 10,
+          "kind": "flicker",
+          "label": "lantern",
+          "color": "warm"
+        },
+        {
+          "x": 35,
+          "y": 9,
+          "kind": "glow-pulse",
+          "label": "moon",
+          "color": "blue"
+        },
+        {
+          "x": 73,
+          "y": 56,
+          "kind": "glow-pulse",
+          "label": "floor star rune",
+          "color": "violet",
+          "area": [
+            56,
+            49,
+            91,
+            64
+          ],
+          "pulse": true
+        }
+      ],
+      "life": {
+        "floaters": [
+          {
+            "kind": "sprite",
+            "area": [
+              12,
+              30,
+              38,
+              50
+            ],
+            "count": 1,
+            "phone": 1,
+            "file": "chess-knight"
+          },
+          {
+            "kind": "sprite",
+            "area": [
+              12,
+              30,
+              38,
+              50
+            ],
+            "count": 1,
+            "phone": 0,
+            "file": "chess-queen"
+          },
+          {
+            "kind": "sprite",
+            "area": [
+              12,
+              30,
+              38,
+              50
+            ],
+            "count": 1,
+            "phone": 0,
+            "file": "chess-rook"
+          }
+        ],
+        "props": []
+      },
+      "cast": [
+        {
+          "actor": "weather",
+          "x": 29,
+          "y": 4,
+          "w": 10,
+          "h": 30,
+          "phone": false
+        },
+        {
+          "actor": "weather",
+          "x": 45,
+          "y": 15,
+          "w": 3.8,
+          "h": 22,
+          "phone": false
+        },
+        {
+          "actor": "flame",
+          "x": 5.7,
+          "y": 57,
+          "w": 2.4
+        },
+        {
+          "actor": "flame",
+          "x": 27.2,
+          "y": 30.2,
+          "w": 1.4,
+          "phone": false
+        },
+        {
+          "actor": "glow",
+          "x": 54.5,
+          "y": 12,
+          "w": 5
+        },
+        {
+          "actor": "helper",
+          "art": "lumen-fairy-b",
+          "x": 20,
+          "y": 30,
+          "to": [
+            40,
+            34
+          ],
+          "w": 9,
+          "fly": true
+        }
+      ],
+      "decor": [
+        {
+          "file": "potion",
+          "x": 34,
+          "y": 63.5,
+          "h": 9,
+          "motion": "glow",
+          "label": "potion on the game table"
+        }
+      ]
+    }
+  }
+}

@@ -16,7 +16,7 @@ it('uses room-native particles within bounded budgets and valid areas', () => {
       if (f.kind === 'sprite') {
         expect(existsSync(path('arcade/' + f.file + '.webp'))).toBe(true)
         if (room !== 'journal') expect(f.file).not.toMatch(/^(feather|candle)-/)
-        if (room !== 'games') expect(f.file).not.toMatch(/^chess-/)
+        if (room !== 'games' && room !== 'games-v2') expect(f.file).not.toMatch(/^chess-/)
       }
       if (f.kind === 'bubble') expect(existsSync(path('life/' + f.file + '.webp'))).toBe(true)
     }

@@ -8,8 +8,11 @@
   import type { RoomReaction } from './room-reactions'
   import type { Exclusion } from './anchor-layout'
   import AmbientScene from './AmbientScene.svelte'
-  import { sceneFor, sceneUrl, type SceneId } from './scene-config'
+  import { sceneFor, sceneUrl, isDepthRoom, type SceneId } from './scene-config'
   import RoomAvatar from '../avatar/RoomAvatar.svelte'
+  import DepthDecor from './DepthDecor.svelte'
+  import depth from './depth-v2.json' with { type: 'json' }
+  import { groundAvatar, type Floor } from '../avatar/ground'
   import type { AvatarLook } from '../../core/avatar'
   let {
     room,
@@ -40,6 +43,13 @@
   let viewport = $state({ width: 0, height: 0 })
   let exclusion = $state<Exclusion | null>(null)
   let small = $state(false)
+  let deep = $derived(isDepthRoom(room))
+  const depthRooms = depth.rooms as Record<string, { floor: Floor; light: { warm: string; cool: string } }>
+  // In a depth-v2 room she stands on the painted floor; if no clear floor fits (very small stages), she keeps the
+  // earlier stage position rather than being clipped.
+  let ground = $derived(
+    deep && portrait ? groundAvatar(cover, viewport, exclusion, depthRooms[room].floor, depthRooms[room].light) : null,
+  )
   function measure() {
     if (!portrait || !image) return
     cover = coverRect(
@@ -107,7 +117,9 @@
       guardian={room === 'sanctuary' && guardians.length ? undefined : guardian}
     />{/if}
   {#if portrait && room === 'sanctuary'}<FurnitureLayer pieces={furniture} {cover} onMove={onFurnitureMove} />{/if}
-  {#if portrait && scholar}<RoomAvatar look={scholar} {cheer} />{/if}
+  {#if portrait && deep}<DepthDecor {room} {cover} {viewport} {exclusion} {small} />{/if}
+  {#if portrait && scholar}<RoomAvatar look={scholar} {cheer} {ground} />{/if}
+  {#if portrait && deep}<DepthDecor {room} {cover} {viewport} {exclusion} {small} front />{/if}
   {#if portrait && room === 'sanctuary' && guardians.length}<GuardianHabitat
       {guardians}
       {toys}

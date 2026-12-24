@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed",
+  "created": "2026-12-24",
+  "files": [
+    {
+      "file": "game-realm-v2-820.webp",
+      "size": [
+        820,
+        461
+      ],
+      "bytes": 148172,
+      "sha256": "7b62fe6adc1e245d2c7f164b2ed1035652371ab492a3d1228d883afb5d6a0c1d",
+      "source": "Original AI-generated room painting, owner-app artwork used as visual continuity reference",
+      "transparent": false
+    },
+    {
+      "file": "game-realm-v2.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "bytes": 441504,
+      "sha256": "3ac55ca9eea58971cf60b7d385a3edc34bb4aed4bf511a18183a8a13642fdf98",
+      "source": "Original AI-generated room painting, owner-app artwork used as visual continuity reference",
+      "transparent": false
+    },
+    {
+      "file": "learning-lab-v2-820.webp",
+      "size": [
+        820,
+        461
+      ],
+      "bytes": 139056,
+      "sha256": "a6a38eb8f63e9e76a32eb74f92fdd2d54fe5633b881a82b00cac6109c94cda4b",
+      "source": "Original AI-generated room painting, owner-app artwork used as visual continuity reference",
+      "transparent": false
+    },
+    {
+      "file": "learning-lab-v2.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "bytes": 428152,
+      "sha256": "bfe716ce443e6f6050e9e387c6bb9c1c5eeba9450191a48c2d2be1902e130b7a",
+      "source": "Original AI-generated room painting, owner-app artwork used as visual continuity reference",
+      "transparent": false
+    },
+    {
+      "file": "props/astrolabe.webp",
+      "size": [
+        263,
+        320
+      ],
+      "bytes": 33316,
+      "sha256": "4c389c2799640eff584b29e56c83de8b9f170d4b362555c9b3641b2a4106fbe7",
+      "source": "Original AI-generated asset from living-artifact-sheet.png",
+      "transparent": true
+    },
+    {
+      "file": "props/celestial-map-durer-1515.webp",
+      "size": [
+        582,
+        640
+      ],
+      "bytes": 138652,
+      "sha256": "eb7a4caca3205ce63128ebfea68231c4f9bfd4a90ad95d16f7e897818b8e5c08",
+      "source": "Met public domain: 51.537.1 (Albrecht D\u00fcrer 1515)",
+      "transparent": false
+    },
+    {
+      "file": "props/grimoire.webp",
+      "size": [
+        320,
+        290
+      ],
+      "bytes": 27540,
+      "sha256": "eb6bb33ee14980ea9b2579e34b61c9b2fa7b3fe4ac9ffda489e7cec4f2fa0080",
+      "source": "Original AI-generated asset from living-artifact-sheet.png",
+      "transparent": true
+    },
+    {
+      "file": "props/ivy-planter.webp",
+      "size": [
+        316,
+        320
+      ],
+      "bytes": 47962,
+      "sha256": "9de6baa0721e2c8690dbf06ed9f711ac05f9fadded69c5fb99aa5f9fa4300cbb",
+      "source": "Original AI-generated asset from living-artifact-sheet.png",
+      "transparent": true
+    },
+    {
+      "file": "props/lantern.webp",
+      "size": [
+        140,
+        320
+      ],
+      "bytes": 17474,
+      "sha256": "42e08133b3a01380d7147f7e43c36c8429c49445f099fba3ac5592a64196fc12",
+      "source": "Original AI-generated asset from living-artifact-sheet.png",
+      "transparent": true
+    },
+    {
+      "file": "props/potion.webp",
+      "size": [
+        180,
+        320
+      ],
+      "bytes": 20256,
+      "sha256": "047ab615e99c390b537e6f468d367a3e7931900bbc34a9c011269d655bacdd81",
+      "source": "Original AI-generated asset from living-artifact-sheet.png",
+      "transparent": true
+    },
+    {
+      "file": "props/quill.webp",
+      "size": [
+        251,
+        320
+      ],
+      "bytes": 27006,
+      "sha256": "083ab48317eaf99524ab93bb2a8a7fa45217c17cfbfa57d4ecc75bf61ef8db36",
+      "source": "Original AI-generated asset from living-artifact-sheet.png",
+      "transparent": true
+    },
+    {
+      "file": "study-hall-v2-820.webp",
+      "size": [
+        820,
+        461
+      ],
+      "bytes": 119450,
+      "sha256": "a718e5e0fa8c9331b131033852c50b03a7704718291eee968fbb24ddfdc160e1",
+      "source": "Original AI-generated room painting, owner-app artwork used as visual continuity reference",
+      "transparent": false
+    },
+    {
+      "file": "study-hall-v2.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "bytes": 355304,
+      "sha256": "1978c3b7db186433747b5bf476df62b7db16fe6f2ad2fe9a7c1b8f4558f54be3",
+      "source": "Original AI-generated room painting, owner-app artwork used as visual continuity reference",
+      "transparent": false
+    }
+  ]
+}
