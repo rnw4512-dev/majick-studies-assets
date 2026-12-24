@@ -15,11 +15,11 @@ const rooms = [
 ]
 const artwork: Record<string, string> = {
   home: 'fairy-hatch-forest.webp',
-  study: 'learn-classroom-v2',
-  learn: 'ancient-study-library-v1',
+  study: 'depth-v2/study-hall-v2',
+  learn: 'depth-v2/learning-lab-v2',
   observatory: 'game-observatory-v1',
   sanctuary: 'celestial-sanctuary-v1',
-  games: 'enchanted-game-realm-v1',
+  games: 'depth-v2/game-realm-v2',
   atelier: 'enchanted-atelier-v1',
   journal: 'scholars-journal-v1',
   council: 'council-chamber-v1',

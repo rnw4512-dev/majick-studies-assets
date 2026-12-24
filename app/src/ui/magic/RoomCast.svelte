@@ -4,7 +4,8 @@
   // and pulsing crystal light. Positions are painting % (room-cast.json), mapped through the cover rect like RoomLife.
   // Static art only: motion is CSS transforms and cross-fades. Everything stops under .school.still / .magic-paused.
   import data from './room-cast.json' with { type: 'json' }
-  import { sceneUrl, sceneFor, type SceneId } from './scene-config'
+  import depth from './depth-v2.json' with { type: 'json' }
+  import { sceneUrl, sceneFor, calibrationFor, type SceneId } from './scene-config'
   import { safeBox } from './particles'
   import type { CoverRect } from './cover-geometry'
   import type { Exclusion } from './anchor-layout'
@@ -58,7 +59,13 @@
     exclusion: Exclusion | null
     small: boolean
   } = $props()
-  const cast = data as unknown as Record<string, Actor[]>
+  const cast: Record<string, Actor[]> = {
+    ...(data as unknown as Record<string, Actor[]>),
+    ...Object.fromEntries(
+      Object.entries(depth.rooms as unknown as Record<string, { cast: Actor[] }>).map(([r, v]) => [r + '-v2', v.cast]),
+    ),
+  }
+  let key = $derived(calibrationFor(room))
   // Window-glass mask for this painting (tools/window-glass.py): weather shows only on the glass, never inside the room.
   let glass = $derived(sceneUrl('weather/' + sceneFor(room).file.replace(/\.webp$/, '') + '-glass.webp'))
   const art = (f: string) => sceneUrl('cast/' + f + '.webp')
@@ -77,8 +84,8 @@
   }
   let actors = $derived.by(() => {
     const c = cover
-    if (!c || !Array.isArray(cast[room])) return []
-    return cast[room]
+    if (!c || !Array.isArray(cast[key])) return []
+    return cast[key]
       .filter(a => !small || a.phone !== false)
       .map((a, i) => {
         if (a.actor === 'weather' || a.actor === 'fireflies') {

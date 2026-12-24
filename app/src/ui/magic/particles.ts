@@ -1,10 +1,17 @@
 import data from './room-life.json' with { type: 'json' }
-import type { SceneId } from './scene-config'
+import depth from './depth-v2.json' with { type: 'json' }
+import { calibrationFor, type SceneId } from './scene-config'
 import type { CoverRect } from './cover-geometry'
 import type { Exclusion } from './anchor-layout'
 export type Floater = { kind: string; area: number[]; count: number; phone: number; file?: string }
 export type Prop = { file: string; x: number; y: number; w: number; ratio: number; desktop?: boolean }
-export const roomLife = data as Record<string, { floaters: Floater[]; props: Prop[] }>
+type Life = { floaters: Floater[]; props: Prop[] }
+export const roomLife: Record<string, Life> = {
+  ...(data as Record<string, Life>),
+  ...Object.fromEntries(
+    Object.entries(depth.rooms as Record<string, { life: Life }>).map(([room, v]) => [room + '-v2', v.life]),
+  ),
+}
 export function seed(s: string) {
   let h = 2166136261
   for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
@@ -27,7 +34,7 @@ export function safeBox(
   )
 }
 export function floaters(room: SceneId, small: boolean) {
-  return (roomLife[room]?.floaters ?? []).flatMap((f, j) =>
+  return (roomLife[calibrationFor(room)]?.floaters ?? []).flatMap((f, j) =>
     Array.from({ length: small ? f.phone : f.count }, (_, i) => ({
       ...f,
       key: j + '-' + i,
@@ -85,7 +92,7 @@ export function propLayout(
   guardian?: { file: string; hue: number; w: number },
 ) {
   if (room !== 'sanctuary' || !cover) return []
-  const source: (Prop & { guardian?: boolean; hue?: number })[] = [...(roomLife[room]?.props ?? [])]
+  const source: (Prop & { guardian?: boolean; hue?: number })[] = [...(roomLife[calibrationFor(room)]?.props ?? [])]
   if (guardian)
     source.push({ file: guardian.file, x: 56, y: 80, w: guardian.w, ratio: 1, guardian: true, hue: guardian.hue })
   const placed = source

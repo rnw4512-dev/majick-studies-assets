@@ -1,5 +1,6 @@
 import anchors from './room-anchors.json' with { type: 'json' }
-import type { SceneId } from './scene-config'
+import depth from './depth-v2.json' with { type: 'json' }
+import { calibrationFor, type SceneId } from './scene-config'
 import type { CoverRect } from './cover-geometry'
 export type Anchor = {
   x: number
@@ -15,7 +16,14 @@ export type Anchor = {
   fx?: string
 }
 export type Exclusion = { left: number; top: number; right: number; bottom: number }
-export const roomAnchors = anchors.rooms as Record<string, { painting: string; size: number[]; anchors: Anchor[] }>
+type Calibrated = { painting: string; size?: number[]; anchors: Anchor[] }
+// Depth-v2 paintings carry their own anchors under '<room>-v2'; the earlier paintings keep theirs unchanged.
+export const roomAnchors: Record<string, Calibrated> = {
+  ...(anchors.rooms as Record<string, Calibrated>),
+  ...Object.fromEntries(
+    Object.entries(depth.rooms as Record<string, Calibrated>).map(([room, v]) => [room + '-v2', v]),
+  ),
+}
 export function anchorLayout(
   room: SceneId,
   cover: CoverRect | null,
@@ -25,7 +33,7 @@ export function anchorLayout(
   sprites: number,
 ) {
   if (!cover) return []
-  const source = roomAnchors[room]?.anchors ?? []
+  const source = roomAnchors[calibrationFor(room)]?.anchors ?? []
   const budget = Math.max(0, (small ? 12 : 24) - sprites)
   let animated = 0
   return source
