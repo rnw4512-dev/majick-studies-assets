@@ -8,7 +8,14 @@
   import GameBanner from './GameBanner.svelte'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
-  import { realmGamesFor, type RealmId } from '../../core/games/realm-content'
+  import {
+    realmGamesFor,
+    realmLessonBank,
+    realmCount,
+    canPlayRealmLesson,
+    d670LessonGames,
+    type RealmId,
+  } from '../../core/games/realm-content'
   import { gameCourse } from '../../core/games/game-course'
   import { gamesFrom, startRealmGame } from '../../core/games/session'
   import { classicReport } from '../../core/games/classic-progress'
@@ -41,6 +48,14 @@
   // the open game's course decides its questions and where its answers are recorded.
   let studyCourse = $derived(courseById(courseId))
   let classicGames = $derived(realmGamesFor(studyCourse.id))
+  let lessonScope = $state('')
+  let scopedLesson = $derived(
+    courseId === 'D670' ? d670LessonGames.find(lesson => lesson.id === lessonScope) : undefined,
+  )
+  let scopedGameCount = $derived(
+    scopedLesson ? classicGames.filter(g => canPlayRealmLesson(g.id, scopedLesson!.id)).length : classicGames.length,
+  )
+
   const lensCourse = courses.find(c => c.lens)
   let mastery = $derived(workshopMastery(course, workspace.state.progress))
   let recommendation = $derived(nextWorkshop(course, workspace.state.progress))
@@ -59,17 +74,25 @@
     issue = $state(''),
     serial = $state(0)
   let games = $derived(gamesFrom(workspace.state))
+  let savedLesson = $derived(selected ? games.rounds[selected]?.lessonId : undefined)
+  let activeLessonScope = $derived(
+    selected && savedLesson && canPlayRealmLesson(selected, savedLesson) ? savedLesson : undefined,
+  )
+  let activeLesson = $derived(d670LessonGames.find(lesson => lesson.id === activeLessonScope))
+
   let classicProgress = $derived(courseId === 'D670' ? classicReport(games.practice, 'D670') : undefined)
   let classicNext = $derived(classicProgress?.recommendation)
   let info = $derived(selected ? realmGamesFor(gameCourse(selected)).find(g => g.id === selected) : undefined)
   let classic = $derived(courseById(selected ? gameCourse(selected) : studyCourse.id))
-  async function open(id: RealmId, replay = false, focus?: string) {
+  async function open(id: RealmId, replay = false, focus?: string, lessonId?: string) {
     if (busy) return
     busy = true
     issue = ''
     try {
       const old = games.rounds[id]
-      if (!old || replay) onWorkspace(await store.update(workspace.localRevision, s => startRealmGame(s, id, focus)))
+      // Resume the exact saved round. A new scope never replaces its slots.
+      if (!old || replay)
+        onWorkspace(await store.update(workspace.localRevision, s => startRealmGame(s, id, focus, lessonId)))
       emitRoomReaction(
         'portal',
         'games',
@@ -217,7 +240,7 @@
           {store}
           {onWorkspace}
           {onCorrect}
-          onReplay={() => open(info.id, true)}
+          onReplay={() => open(info.id, true, undefined, activeLessonScope)}
           onFinish={() => (selected = undefined)}
         />{:else}<GameCard
           course={classic}
@@ -229,8 +252,9 @@
           {onWorkspace}
           {onCorrect}
           onFinish={() => (selected = undefined)}
-          onReplay={() => open(info.id, true)}
+          onReplay={() => open(info.id, true, undefined, activeLessonScope)}
         />{/if}{/key}
+    {#if activeLesson}<p class="lesson-round-scope">Lesson practice: {activeLesson.title}</p>{/if}
     <div class="session-actions">
       <button class="portal" onclick={() => (selected = undefined)}>
         Save and return to Game Realm
@@ -362,9 +386,31 @@
           <a class="portal" href="#/observatory">View concept evidence in the Observatory</a>
         </div>
       {/if}
+      {#if courseId === 'D670'}
+        <div class="art-panel lesson-practice" aria-label="Classic game lesson selection">
+          <label for="classic-lesson">Practice material</label>
+          <select id="classic-lesson" bind:value={lessonScope} disabled={busy}>
+            <option value="">Whole course</option>
+            {#each d670LessonGames.filter( lesson => classicGames.some( g => canPlayRealmLesson(g.id, lesson.id) ) ) as lesson}
+              <option value={lesson.id}>{lesson.sectionTitle} — {lesson.title}</option>
+            {/each}
+          </select>
+          {#if scopedLesson}
+            <small>
+              {scopedGameCount} of {classicGames.length} games have enough distinct material for a new round in this lesson.
+              Unfinished rounds can always resume.
+            </small>
+          {:else}
+            <small>Choose a lesson to use its existing game material. Recommended focus covers the whole course.</small>
+          {/if}
+        </div>
+      {/if}
       <div class="realm-grid">
         {#each classicGames as g}
           {@const progress = classicProgress?.games.find(r => r.id === g.id)}
+          {@const unfinished = !!games.rounds[g.id] && !games.rounds[g.id].complete}
+          {@const available = !scopedLesson || canPlayRealmLesson(g.id, scopedLesson.id)}
+          {@const bank = scopedLesson ? realmLessonBank(g.id, scopedLesson.id) : undefined}
           <article class="art-panel">
             <GameBanner game={g.id} label={g.title} thumbnail />
             <h3><span aria-hidden="true">{g.symbol}</span> {g.title}</h3>
@@ -386,12 +432,19 @@
               ></progress>
               {#if progress.guidedOnly}<small>{progress.guidedOnly} guided-only items</small>{/if}
             {/if}
+            {#if scopedLesson}
+              <small>
+                {bank?.distinct ?? 0} distinct lesson items · {realmCount(g.id)} needed
+                {#if !available && !unfinished}— choose another lesson or Whole course{/if}
+                {#if unfinished}— saved round resumes as-is{/if}
+              </small>
+            {/if}
             <button
               class="portal"
-              disabled={busy}
-              onclick={() => open(g.id, !games.rounds[g.id] || !!games.rounds[g.id]?.complete)}
+              disabled={busy || (!available && !unfinished)}
+              onclick={() => open(g.id, !unfinished, undefined, scopedLesson?.id)}
             >
-              {games.rounds[g.id] && !games.rounds[g.id].complete ? 'Resume' : 'Play'}
+              {unfinished ? 'Resume' : 'Play'}
               {g.title}
             </button>
           </article>{/each}
@@ -583,6 +636,21 @@
   }
   .classic-progress p {
     margin: 0.5rem 0;
+  }
+  .lesson-practice {
+    display: grid;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+  .lesson-practice select {
+    width: 100%;
+    min-width: 0;
+    background: #211b35;
+    color: #fff4d7;
+    border: 1px solid #a38b64;
+    border-radius: 0.5rem;
+    padding: 0.6rem;
+    font: inherit;
   }
   .classic-progress .portal {
     margin: 0.25rem 0.5rem 0.25rem 0;

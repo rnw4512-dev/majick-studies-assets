@@ -1,5 +1,6 @@
 import { gameKind, gameCourse, courseGameId, type GameCourse } from './game-course'
-import { d670Questions } from '../d670-course'
+import { d670Questions, d670Sections } from '../d670-course'
+import { buildLessonGameIndex } from './lesson-game-index'
 import { d670InvestigationItems, d670ConceptSortItems } from './d670-realm'
 import { questions, assessmentEligible, type D669Question } from '../d669-content'
 import { vocabularyDecisions } from './d669-decisions'
@@ -318,5 +319,31 @@ export const realmCount = (id: RealmId) =>
         : gameKind(id) === 'section-sort'
           ? 10
           : 5
+
+// The index uses the same existing banks as unscoped play. It never drops a
+// question from the full-course pool or replaces a saved game identity.
+const lessonBanks = Object.fromEntries(
+  realmGamesFor('D670').map(game => {
+    const pool = new Set(realmPool(game.id))
+    return [
+      game.id,
+      {
+        items: realmQuestions.filter(q => pool.has(q.id)),
+        uniqueAnswers: gameKind(game.id) === 'memory-constellation',
+      },
+    ]
+  }),
+)
+export const d670LessonGames = buildLessonGameIndex(d670Sections, lessonBanks)
+
+export function realmLessonBank(game: RealmId, lessonId: string) {
+  if (gameCourse(game) !== 'D670') return undefined
+  return d670LessonGames.find(lesson => lesson.id === lessonId)?.banks.get(game)
+}
+
+export function canPlayRealmLesson(game: RealmId, lessonId: string) {
+  const bank = realmLessonBank(game, lessonId)
+  return !!bank && bank.distinct >= realmCount(game)
+}
 
 export const matchKey = (q: D669Question) => q.answer.normalize('NFKC').trim().toLowerCase()
