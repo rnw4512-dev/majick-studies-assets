@@ -12,6 +12,7 @@
   import RoomAvatar from '../avatar/RoomAvatar.svelte'
   import DepthDecor from './DepthDecor.svelte'
   import depth from './depth-v2.json' with { type: 'json' }
+  import floors from './room-floors.json' with { type: 'json' }
   import { groundAvatar, type Floor } from '../avatar/ground'
   import type { AvatarLook } from '../../core/avatar'
   let {
@@ -44,11 +45,22 @@
   let exclusion = $state<Exclusion | null>(null)
   let small = $state(false)
   let deep = $derived(isDepthRoom(room))
-  const depthRooms = depth.rooms as Record<string, { floor: Floor; light: { warm: string; cool: string } }>
-  // In a depth-v2 room she stands on the painted floor; if no clear floor fits (very small stages), she keeps the
-  // earlier stage position rather than being clipped.
+  type Standing = { floor: Floor; light: { warm: string; cool: string } }
+  const depthRooms = depth.rooms as Record<string, Standing>
+  const paintedFloors = floors.rooms as Record<
+    string,
+    Floor & { painting: string; light: { warm: string; cool: string } }
+  >
+  // Every painted room names where the scholar stands: depth-v2 rooms in depth-v2.json, the others in
+  // room-floors.json. If no clear floor fits (very small stages), she keeps the earlier stage position.
+  let standing = $derived.by((): Standing | undefined => {
+    if (deep) return depthRooms[room]
+    const f = paintedFloors[room]
+    // Only on the painting it was measured on (build-gated rooms fall back to a drawn scene).
+    return f && scene.file === f.painting ? { floor: f, light: f.light } : undefined
+  })
   let ground = $derived(
-    deep && portrait ? groundAvatar(cover, viewport, exclusion, depthRooms[room].floor, depthRooms[room].light) : null,
+    portrait && standing ? groundAvatar(cover, viewport, exclusion, standing.floor, standing.light, small) : null,
   )
   function measure() {
     if (!portrait || !image) return
