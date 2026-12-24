@@ -258,12 +258,7 @@
    "h": 30,
    "phone": false
   },
-  {
-   "actor": "flame",
-   "x": 14.5,
-   "y": 63.5,
-   "w": 2.0
-  },
+  { "actor": "flame", "x": 33.5, "y": 48, "w": 2.0 },
   {
    "actor": "book",
    "x": 33,

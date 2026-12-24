@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "calibratedBy": "Claude, 2026-12-24, from 5%-grid overlays of each painting at full size",
+  "units": "foot and area are percent of the painting's own width/height (like room-anchors.json); standing is the scholar's height as percent of painting height at that spot. phone is an optional foot point for phone crops, where the painting is cropped to a narrower slice. The depth-v2 rooms keep theirs in depth-v2.json.",
+  "rooms": {
+    "home": {
+      "painting": "fairy-hatch-forest.webp",
+      "foot": [
+        66,
+        86
+      ],
+      "phone": [
+        42,
+        86
+      ],
+      "area": [
+        28,
+        70,
+        78,
+        95
+      ],
+      "standing": 52,
+      "light": {
+        "warm": "#ffd9a0",
+        "cool": "#b9a3ff"
+      }
+    },
+    "sanctuary": {
+      "painting": "celestial-sanctuary-v1.webp",
+      "foot": [
+        68,
+        90
+      ],
+      "area": [
+        50,
+        62,
+        82,
+        98
+      ],
+      "standing": 58,
+      "light": {
+        "warm": "#ffd8a8",
+        "cool": "#c3b0ff"
+      }
+    },
+    "observatory": {
+      "painting": "game-observatory-v1.webp",
+      "foot": [
+        85,
+        97
+      ],
+      "phone": [
+        80,
+        97
+      ],
+      "area": [
+        76,
+        88,
+        96,
+        100
+      ],
+      "standing": 62,
+      "light": {
+        "warm": "#ffc27a",
+        "cool": "#a9b8ff"
+      }
+    },
+    "trials": {
+      "painting": "trial-chamber-v1.webp",
+      "foot": [
+        85,
+        76
+      ],
+      "phone": [
+        70,
+        76
+      ],
+      "area": [
+        62,
+        66,
+        92,
+        78
+      ],
+      "standing": 44,
+      "light": {
+        "warm": "#ffb27a",
+        "cool": "#c28cff"
+      }
+    },
+    "journal": {
+      "painting": "scholars-journal-v1.webp",
+      "foot": [
+        78,
+        96
+      ],
+      "area": [
+        62,
+        82,
+        90,
+        100
+      ],
+      "standing": 60,
+      "light": {
+        "warm": "#ffc276",
+        "cool": "#a8b8ff"
+      }
+    },
+    "atelier": {
+      "painting": "enchanted-atelier-v1.webp",
+      "foot": [
+        81,
+        95
+      ],
+      "area": [
+        72,
+        76,
+        95,
+        100
+      ],
+      "standing": 60,
+      "light": {
+        "warm": "#ffcf9a",
+        "cool": "#d0a8ff"
+      }
+    },
+    "council": {
+      "painting": "council-chamber-v1.webp",
+      "foot": [
+        80,
+        96
+      ],
+      "area": [
+        70,
+        86,
+        95,
+        100
+      ],
+      "standing": 62,
+      "light": {
+        "warm": "#ffd59a",
+        "cool": "#a9c0ff"
+      }
+    }
+  }
+}

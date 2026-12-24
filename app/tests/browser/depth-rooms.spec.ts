@@ -65,3 +65,29 @@ for (const width of [390, 1366])
       ).toBe(0)
     }
   })
+
+// The other painted rooms ground her too (room-floors.json): on desktop she stands on each painted floor.
+for (const room of ['home', 'sanctuary', 'observatory', 'trials', 'journal', 'atelier', 'council'])
+  test('scholar stands on the painted floor in ' + room, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/#/atelier')
+    await page
+      .getByRole('navigation', { name: 'Enchanted Atelier' })
+      .getByRole('button', { name: 'Your Avatar' })
+      .click()
+    const atelier = page.getByRole('region', { name: 'Your avatar' })
+    await atelier.getByRole('button', { name: 'Save my look' }).click()
+    await expect(atelier.getByRole('button', { name: 'Look saved ✓' })).toBeDisabled()
+    await page.goto('/#/' + room)
+    const av = page.getByTestId('room-avatar')
+    await expect(av).toHaveClass(/grounded/)
+    const stage = (await page.locator('.room-stage').boundingBox())!,
+      box = (await av.boundingBox())!,
+      plaque = (await page.locator('.scene-plaque').boundingBox())!
+    expect(box.x >= stage.x && box.x + box.width <= stage.x + stage.width + 1).toBe(true)
+    expect(box.y >= stage.y - 1 && box.y + box.height <= stage.y + stage.height + 1).toBe(true)
+    expect(plaque.x + plaque.width <= box.x).toBe(true)
+    // Smaller than the old full-height stage figure: sized to the painting's perspective.
+    expect(box.height).toBeLessThan(stage.height * 0.8)
+  })

@@ -5,7 +5,7 @@ import type { CoverRect } from '../magic/cover-geometry'
 import type { Exclusion } from '../magic/anchor-layout'
 
 export type Ground = { left: number; top: number; width: number; height: number; warm: string; cool: string }
-export type Floor = { foot: number[]; area: number[]; standing: number }
+export type Floor = { foot: number[]; phone?: number[]; area: number[]; standing: number }
 
 // RoomAvatar crops the 420x920 avatar canvas to [30, 95, 360, 690]; the soles sit on canvas row 762, a little
 // above the crop's bottom edge (the crop keeps room for long coats).
@@ -24,16 +24,21 @@ export function groundAvatar(
   exclusion: Exclusion | null,
   floor: Floor,
   light: { warm: string; cool: string },
+  small = false,
 ): Ground | null {
   if (!cover || viewport.width <= 0 || viewport.height <= 0) return null
-  const footY = Math.min(cover.top + (cover.height * floor.foot[1]) / 100, viewport.height - EDGE)
-  let footX = cover.left + (cover.width * floor.foot[0]) / 100
+  // Phones see a narrower slice of some paintings; those rooms name a floor point that stays in view.
+  const foot = small && floor.phone ? floor.phone : floor.foot
+  let footY = cover.top + (cover.height * foot[1]) / 100
+  let footX = cover.left + (cover.width * foot[0]) / 100
   let height = Math.min((cover.height * floor.standing) / 100, viewport.height * MAX_STAGE)
   const box = () => {
     const width = height * ASPECT
     return { left: footX - width / 2, top: footY + height * SOLE_GAP - height, width, height }
   }
   for (let step = 0; step < 24; step++) {
+    // When the floor point is cropped off the bottom, she stands at the stage's lower edge (her whole box inside).
+    footY = Math.min(cover.top + (cover.height * foot[1]) / 100, viewport.height - EDGE - height * SOLE_GAP)
     let b = box()
     // Never taller than the space above her soles.
     if (b.top < EDGE) {
