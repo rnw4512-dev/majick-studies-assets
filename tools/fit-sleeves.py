@@ -45,18 +45,28 @@ def over(top, under):
 
 
 def sleeve_mask(alpha, side, top=TOP):
-    """The sleeve: on each row, the garment's outermost run of pixels on the arm side of her arm/torso gap."""
+    """The sleeve, row by row: where the garment's outermost run on this side stands apart from its body, that whole
+    run; where sleeve and body touch, the part of it on the arm side of her arm/torso gap."""
     m = np.zeros(alpha.shape, bool)
+    split, inner = {}, []
     for y in range(top, alpha.shape[0]):
         row = alpha[y] > 8
-        if side == 'L':
-            g = gap(GAP_L, y); xs = np.nonzero(row[:g])[0]
-            if not len(xs): continue
-            r = np.split(xs, np.nonzero(np.diff(xs) > 1)[0] + 1)[0]
-        else:
-            g = gap(GAP_R, y); xs = np.nonzero(row[g:])[0] + g
-            if not len(xs): continue
-            r = np.split(xs, np.nonzero(np.diff(xs) > 1)[0] + 1)[-1]
+        half = np.nonzero(row[:210])[0] if side == 'L' else np.nonzero(row[210:])[0] + 210
+        if not len(half): continue
+        runs = np.split(half, np.nonzero(np.diff(half) > 1)[0] + 1)
+        split[y] = (runs[0] if side == 'L' else runs[-1], len(runs) >= 2)
+        if len(runs) >= 2 and y < 480:
+            inner.append((y, split[y][0][-1] if side == 'L' else split[y][0][0]))
+    # the sleeve's own inner edge, from the rows where it hangs free of the body (a straight line through them)
+    line = np.polyfit(*np.array(inner, float).T, 1) if len(inner) >= 6 else None
+    for y, (r, free) in split.items():
+        if not free:
+            g = gap(GAP_L, y) if side == 'L' else gap(GAP_R, y)
+            if line is not None:
+                e = np.polyval(line, y)
+                g = min(g, e + 1) if side == 'L' else max(g, e)
+            r = r[r < g] if side == 'L' else r[r >= g]
+            if not len(r): continue
         m[y, r[0]:r[-1] + 1] = True
     return m
 
@@ -173,7 +183,11 @@ def fit(img, body, hand, tidy=False):
         side[y, gap(GAP_R, y) - 4:] = True
     holes &= side
     if holes.any():
-        rgb = cv2.inpaint(np.ascontiguousarray(out[..., :3]), holes.astype(np.uint8), 2, cv2.INPAINT_TELEA)
+        # each hole takes the average colour of the solid pixels around it (never of see-through ones)
+        w = (out[..., 3] > 200).astype(np.float32)
+        num = cv2.blur(out[..., :3].astype(np.float32) * w[..., None], (5, 5))
+        den = cv2.blur(w, (5, 5))[..., None]
+        rgb = (num / np.maximum(den, 1e-6)).round().clip(0, 255).astype(np.uint8)
         out[holes, :3] = rgb[holes]
         out[holes, 3] = 255
     # drop loose scraps (under 60 px) the fitting leaves behind
