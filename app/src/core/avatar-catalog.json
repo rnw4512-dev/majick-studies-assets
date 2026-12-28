@@ -1070,7 +1070,7 @@
    {
     "id": "dress-burgundy-layered",
     "name": "Burgundy ruffled gown",
-    "sha256": "844aad153013615967a20d7f8ec5afffb04ede206f37ed2a9e539a3e475a9414",
+    "sha256": "5744545524d0826ea63f054545caae70ff0582d70c1f6380cbff3f2b3fc8f976",
     "cuff": true
    },
    {
@@ -1086,7 +1086,7 @@
    {
     "id": "dress-forest-pinafore-gown",
     "name": "Forest pinafore gown",
-    "sha256": "ec150ef03a62708dcd5c5f0d089bf17f34b8c595b4c1d7b197a2353abb557a1a",
+    "sha256": "ab319ba7a85c58b66906c3f950a4c24afc9a873dbab9a9c248f78d8075e0cbad",
     "cuff": true
    },
    {
@@ -1097,37 +1097,37 @@
    {
     "id": "dress-black-collared-gown",
     "name": "Black collared gown",
-    "sha256": "871652886e18b5884343469602786c290dea6c3ff5af11d2325887a8b26bce07",
+    "sha256": "2093d9acab53a11f2dc31b36ed293a7667d6300ef98a9ee6d0c87d8c1f938c96",
     "cuff": true
    },
    {
     "id": "dress-ivory-belted-gown",
     "name": "Ivory belted gown",
-    "sha256": "5bc2a00d56a54b7bb8ff059db1c1e07640aa9c8f47f013d7937be64e01504293",
+    "sha256": "b018a97caed37de49f07a84d606d41e27b29e5881ac05d5f2d54b0826604e98d",
     "cuff": true
    },
    {
     "id": "dress-wine-ruffle-collar",
     "name": "Wine ruffle-collar dress",
-    "sha256": "5fff1a39ad6b53fcbed285fff998eb09f2c0cba9e03e49c360f1344164ccff18",
+    "sha256": "c3f82b16624471ed44fb2369375e2b202a18cc962590cb9307791e7db509873e",
     "cuff": true
    },
    {
     "id": "dress-forest-pinafore",
     "name": "Forest pinafore dress",
-    "sha256": "d922ea1bd958a862ed267749dbafc9030b64f743427626563b279c1fcf1e3da5",
+    "sha256": "aa8f910d2109c037ad7749c7c06c6763251e1213d9914a809c384ce3056e7c38",
     "cuff": true
    },
    {
     "id": "dress-navy-jabot",
     "name": "Navy jabot dress",
-    "sha256": "ebac0b4a5382628ddfe61258eb50a8d6247145a40c10751ece987935fe588dd0",
+    "sha256": "527c45b3289daeb00efa2c37190b186d8febff2688fe1b793bd92a08c87121b5",
     "cuff": true
    },
    {
     "id": "dress-cream-cable-sweater",
     "name": "Cream cable sweater dress",
-    "sha256": "f15e625e00c540a7454b2da8c6065149efa2cd94f6931e3a6aa666f0f0fbc4a5",
+    "sha256": "4001024e3aa6bbfb2f2af45f4691f5e7a33af6051a5c2eb63cc541d6063a3521",
     "cuff": true
    },
    {
@@ -1153,7 +1153,7 @@
    {
     "id": "ballgown-ivory-moon",
     "name": "Ivory moon ballgown",
-    "sha256": "a169632d553cde1369d82b240bfb3d0660fd39fbd5530138e8515d0782eac68f",
+    "sha256": "8ea5b276422cfa74a2b6d8d8fd3e51f105d4158f882a17b9af90b1acdeadf089",
     "cuff": true
    },
    {
@@ -1164,7 +1164,7 @@
    {
     "id": "dress-plum-scholar-day",
     "name": "Plum scholar day dress",
-    "sha256": "0f9f91d52e39491ec403acda4e1f43f597934d8abf9dd16bad139d83ad6cd4cc",
+    "sha256": "7f43add01d4e1b855a54994ceb62a37e07e0503e45e4655144c150669e3dce72",
     "cuff": true
    },
    {
