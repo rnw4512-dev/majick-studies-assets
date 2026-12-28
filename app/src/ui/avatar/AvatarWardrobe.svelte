@@ -121,6 +121,8 @@
     try {
       onWorkspace(await store.update(workspace.localRevision, s => saveAvatarLook(s, draft)))
       status = 'Your look is saved to your scholar workspace.'
+      // she cheers in the mirror (AvatarMotion; nothing moves with reduced motion)
+      window.dispatchEvent(new Event('aetheria:avatar-cheer'))
     } catch (e) {
       error = e instanceof Error ? e.message : 'Could not save your look.'
     } finally {
