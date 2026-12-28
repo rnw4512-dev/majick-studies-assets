@@ -2,10 +2,12 @@
 """Give trousers painted tight to Velora's legs a straight, hanging leg (run from the repo root; rewrites in place).
 
 Tailored trousers hang straight from the widest point of the hip: they do not follow the thigh, knee and calf the
-way tights do. For each leg of each named pair, from just below the crotch (row 445) to the hem, the leg is widened
-row by row to a straight line from the hip's outer edge (the widest point over rows 425-445) to a hem at least 82%
-of the leg's width there (centred where the hem already is), easing in from row 425.
-A leg only ever gets wider, and the two legs never cross her centre line. The paint in each row is stretched across
+way tights do. For each leg of each named pair, from just below the crotch (row 445) to the hem, the leg's outer
+edge is moved out row by row to a straight line from the hip's widest point (rows 425-445) to a hem at least 82% of
+the leg's width at mid-thigh (row 560), easing in from row 425; the inner edge stays where it is painted. Legs painted
+touching are split at her centre line, and each row's edges are smoothed against its neighbours' so seams stay
+straight.
+A leg only ever gets wider. The paint in each row is stretched across
 the new width, so folds and seams widen with it.
 
 Usage: python3 tools/fit-trousers.py bottom/<id> ...
@@ -15,13 +17,19 @@ from pathlib import Path
 from PIL import Image
 
 AV = Path('app/public/assets/avatar')
-START, THIGH, MIN_HEM = 425, 445, 0.82
+START, THIGH, MID, MIN_HEM = 425, 445, 560, 0.82
 
 
 def leg_runs(alpha, y):
     xs = np.nonzero(alpha[y] > 60)[0]
     if not len(xs): return []
-    return [(r[0], r[-1]) for r in np.split(xs, np.nonzero(np.diff(xs) > 1)[0] + 1)]
+    runs = [(r[0], r[-1]) for r in np.split(xs, np.nonzero(np.diff(xs) > 1)[0] + 1)]
+    # legs painted touching (one run across her centre line) are split there
+    out = []
+    for l, r in runs:
+        if l < 205 and r > 215: out += [(l, 209), (211, r)]
+        else: out.append((l, r))
+    return out
 
 
 def fit(img):
@@ -34,28 +42,30 @@ def fit(img):
             runs = leg_runs(a, y)
             if len(runs) >= 2: rows[y] = runs[0] if side == 0 else runs[-1]
         if THIGH not in rows or len(rows) < 40: continue
-        # a seam, chain or stitch can split a row into extra pieces: rows whose leg edges jump away from their
-        # neighbours' take the neighbours' (median of 9 rows) instead, so no single row is stretched wrongly
-        ys = sorted(rows)
+        ys = np.array(sorted(rows))
+        ys = ys[: np.argmax(np.diff(np.append(ys, 10**6)) > 1) + 1]     # the unbroken run of rows down to the hem
         ls = np.array([rows[y][0] for y in ys], float); rs = np.array([rows[y][1] for y in ys], float)
+        # a seam, chain or stitch can split a row into extra pieces, and painted edges jitter by a pixel from row to
+        # row: take each row's edges from its neighbours (median of 9 rows, then a 9-row average), so seams stay
+        # straight when the row is stretched
         med = lambda v: np.array([np.median(v[max(0, i - 4):i + 5]) for i in range(len(v))])
-        lm, rm = med(ls), med(rs)
+        avg = lambda v: np.convolve(np.pad(v, 4, mode='edge'), np.ones(9) / 9, mode='valid')
+        ls, rs = avg(med(ls)), avg(med(rs))
+        hem = len(ys) - 1
+        k0 = int(np.searchsorted(ys, THIGH)); km = int(np.searchsorted(ys, MID)) if MID <= ys[-1] else k0
+        top = slice(0, k0 + 1)
+        # outer edge: a straight line from the hip's widest point to the hem, wide enough that the hem is at least
+        # MIN_HEM of the leg's mid-thigh width; the inner edge stays where it is painted
+        wm = rs[km] - ls[km]
+        if side == 0:
+            o0 = ls[top].min(); oh = min(ls[hem], rs[hem] - MIN_HEM * wm)
+        else:
+            o0 = rs[top].max(); oh = max(rs[hem], ls[hem] + MIN_HEM * wm)
         for i, y in enumerate(ys):
-            if abs(ls[i] - lm[i]) > 4 or abs(rs[i] - rm[i]) > 4: rows[y] = (int(lm[i]), int(rm[i]))
-        hem = max(rows)
-        la, ra = rows[THIGH]; lh, rh = rows[hem]
-        # the hip's outer edge: the widest point just below the crotch
-        top = [rows[y] for y in range(START, THIGH + 1) if y in rows]
-        if side == 0: la = min(l for l, _ in top)
-        else: ra = max(r for _, r in top)
-        wa, wh = ra - la, max(rh - lh, MIN_HEM * (ra - la))
-        ca, ch = (la + ra) / 2, (lh + rh) / 2
-        for y, (l, r) in rows.items():
-            t = np.clip((y - THIGH) / max(1, hem - THIGH), 0, 1)
-            c, w = ca + (ch - ca) * t, wa + (wh - wa) * t
-            L, R = min(l, c - w / 2), max(r, c + w / 2)
-            if side == 0: R = min(R, 209)
-            else: L = max(L, 211)
+            l, r = ls[i], rs[i]
+            t = np.clip((y - THIGH) / max(1, ys[-1] - THIGH), 0, 1)
+            o = o0 + (oh - o0) * t
+            L, R = (min(l, o), r) if side == 0 else (l, max(r, o))
             ease = np.clip((y - START) / (THIGH - START), 0, 1)
             L, R = l + (L - l) * ease, r + (R - r) * ease
             if R - L < 1: continue

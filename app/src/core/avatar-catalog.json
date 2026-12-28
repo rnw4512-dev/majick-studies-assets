@@ -701,7 +701,7 @@
    {
     "id": "pants-plum-buttoned",
     "name": "Plum button trousers",
-    "sha256": "a8b9e143acc9c384162d120ac40d7ca3df6037e805a56fdb866c6473c8e6f181"
+    "sha256": "0506888ad4da896bb1486f3e91e67cc3abfbbcc160b25ee41434d7e948d79658"
    },
    {
     "id": "pants-forest-drawstring",
@@ -731,17 +731,17 @@
    {
     "id": "pants-black-gold",
     "name": "Black gold-trim trousers",
-    "sha256": "ea222a71e3fc36852c3590d89790e20690e614638c02e70355ce7a09a30bc954"
+    "sha256": "0c7af8f9df503faa1caf2ef0fe8cb392954a52d95e836b35f7dfe2bc5c712366"
    },
    {
     "id": "pants-plum-star",
     "name": "Plum star trousers",
-    "sha256": "8edb366e4d49a275e627a19c7f0300c2a9ae7740844b3f557fa3a7923f28d7d4"
+    "sha256": "dd0c2084ec9a786a36590ccfcd0f405927d3cd4f2fd89735e6d22699ec7fb3c0"
    },
    {
     "id": "pants-brown-chain",
     "name": "Brown pinstripe chain trousers",
-    "sha256": "e4333bc4590db17c751969e62015a4033930eed0e51799fde83d617878461e42"
+    "sha256": "81e903629039cf0119f08fde4df4f7cd4c7d0ab3568a3f5e56c28d95ddf0373b"
    },
    {
     "id": "skirt-teal-long",
@@ -836,32 +836,32 @@
    {
     "id": "bottom-brown-trousers",
     "name": "Brown trousers",
-    "sha256": "fc21c52a183289fc8fe6c0a9b4ae295a00a767bad6a3cdc29db977b7dd60bff5"
+    "sha256": "00ad735784cc9bef5b6c323565590d9c43f4db114b9bdec321857cb7074f3910"
    },
    {
     "id": "bottom-forest-trousers",
     "name": "Forest trousers",
-    "sha256": "3550e0e69ee446108a2bd5f404d0fdd6235f644cf21ef07040f566f68854b0ec"
+    "sha256": "0bd6eedcdd7d3e8865e9c21f6865be3f4b805e5d172c11a227052f2e363e0ebf"
    },
    {
     "id": "bottom-cream-trousers",
     "name": "Cream trousers",
-    "sha256": "5f1a3ea05e0820e3727153c29d9f0e07153cdef9734a4ee76ab31d5fc2b2a411"
+    "sha256": "ecf56ecbaacc0a29450d6089bf8cb6182e7c539aee174b13a9c1564b5a818e97"
    },
    {
     "id": "bottom-wine-trousers",
     "name": "Wine trousers",
-    "sha256": "f65d11b0cd8c2b96afe93617375af80f7fe143ce98eb510e2c9b0a90543103ed"
+    "sha256": "cffd066874192162a023d601c3cb1018e9a7b700902c2c2c5dfe80011a7f9326"
    },
    {
     "id": "bottom-navy-pinstripe-trousers",
     "name": "Navy pinstripe trousers",
-    "sha256": "ac5f2c90466d09564e99b33fbc0d94bfd9cf60ddc807b56ac6cf7560386f34bc"
+    "sha256": "a42707c6a3877a71b93d0951b17d2a321b912a363b036f4d0084ad3645fa87a4"
    },
    {
     "id": "bottom-charcoal-trousers",
     "name": "Charcoal trousers",
-    "sha256": "4cd48e380f4578d9ebc89eed83ce1291220f0f0a37016248dfab8d68b7af2b5e"
+    "sha256": "ac447e68e28dd1c834d2f91026e05b3ef30ba3528238b4abbd2f2d5984e62251"
    },
    {
     "id": "jeans-black-chain",
