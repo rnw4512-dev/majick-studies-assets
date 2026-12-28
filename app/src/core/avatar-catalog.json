@@ -701,7 +701,7 @@
    {
     "id": "pants-plum-buttoned",
     "name": "Plum button trousers",
-    "sha256": "c85d55855c54c69161c0bd1f7fc79eb90cb9954ec57aba2798238cfb56abcb1c"
+    "sha256": "a8b9e143acc9c384162d120ac40d7ca3df6037e805a56fdb866c6473c8e6f181"
    },
    {
     "id": "pants-forest-drawstring",
@@ -731,17 +731,17 @@
    {
     "id": "pants-black-gold",
     "name": "Black gold-trim trousers",
-    "sha256": "9964e6d86173e0361b986fae5d082ddff28ce4cd0b91bdb45f2f6df1ce79ed54"
+    "sha256": "ea222a71e3fc36852c3590d89790e20690e614638c02e70355ce7a09a30bc954"
    },
    {
     "id": "pants-plum-star",
     "name": "Plum star trousers",
-    "sha256": "dc15ae9af29f0e197c84bfcb84ba19c5aa58db168c18a05732b33785bdf496df"
+    "sha256": "8edb366e4d49a275e627a19c7f0300c2a9ae7740844b3f557fa3a7923f28d7d4"
    },
    {
     "id": "pants-brown-chain",
     "name": "Brown pinstripe chain trousers",
-    "sha256": "6d853bcd8c8ba9be3cd156bd2c8dbe6eb1a452bb221e35d0e924023e4ef4676d"
+    "sha256": "e4333bc4590db17c751969e62015a4033930eed0e51799fde83d617878461e42"
    },
    {
     "id": "skirt-teal-long",

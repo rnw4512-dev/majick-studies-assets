@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Give trousers painted tight to Velora's legs a straight, hanging leg (run from the repo root; rewrites in place).
 
-Tailored trousers hang from the thigh: they do not follow the knee and calf the way tights do. For each leg of each
-named pair, from the upper thigh (row 520) to the hem, the leg is widened row by row to a straight line from its
-width at the thigh to a hem at least 82% of that width (centred where the hem already is), easing in from row 480.
+Tailored trousers hang straight from the widest point of the hip: they do not follow the thigh, knee and calf the
+way tights do. For each leg of each named pair, from just below the crotch (row 445) to the hem, the leg is widened
+row by row to a straight line from the hip's outer edge (the widest point over rows 425-445) to a hem at least 82%
+of the leg's width there (centred where the hem already is), easing in from row 425.
 A leg only ever gets wider, and the two legs never cross her centre line. The paint in each row is stretched across
 the new width, so folds and seams widen with it.
 
@@ -14,7 +15,7 @@ from pathlib import Path
 from PIL import Image
 
 AV = Path('app/public/assets/avatar')
-START, THIGH, MIN_HEM = 480, 520, 0.82
+START, THIGH, MIN_HEM = 425, 445, 0.82
 
 
 def leg_runs(alpha, y):
@@ -43,6 +44,10 @@ def fit(img):
             if abs(ls[i] - lm[i]) > 4 or abs(rs[i] - rm[i]) > 4: rows[y] = (int(lm[i]), int(rm[i]))
         hem = max(rows)
         la, ra = rows[THIGH]; lh, rh = rows[hem]
+        # the hip's outer edge: the widest point just below the crotch
+        top = [rows[y] for y in range(START, THIGH + 1) if y in rows]
+        if side == 0: la = min(l for l, _ in top)
+        else: ra = max(r for _, r in top)
         wa, wh = ra - la, max(rh - lh, MIN_HEM * (ra - la))
         ca, ch = (la + ra) / 2, (lh + rh) / 2
         for y, (l, r) in rows.items():
