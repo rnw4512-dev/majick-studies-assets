@@ -928,73 +928,73 @@
    {
     "id": "top-cream-jabot-blouse",
     "name": "Cream jabot blouse",
-    "sha256": "ac3b8f906e1e332eea18eb3198f051daaafe33c9217616aaff052a5c0fadfc8c",
+    "sha256": "e67b3ed2c31baed9428d5ebf3ed28e79f19a352e3f081745a7e6c24056e56577",
     "cuff": true
    },
    {
     "id": "top-plum-off-shoulder-blouse",
     "name": "Plum off-shoulder blouse",
-    "sha256": "24b086205658bbdc9f08c7c8a1c6b440b7b6f3e04cb0c3a88caf2956bf83ea75",
+    "sha256": "c0da9f2d0cae1dfa5720a1ec49eb6a3ee18a54e3f349e351a77f3da403e1ffe6",
     "cuff": true
    },
    {
     "id": "top-forest-collared-blouse",
     "name": "Forest collared blouse",
-    "sha256": "f9a1e9dec59354d33bf13063d91f84a00cb7d615889a58f3388c7288e7b6e39b",
+    "sha256": "d507f8a9ae5502ebf80165c1bdc4ec5fe0a33e1724b3ab62bfca0f3d03fdba71",
     "cuff": true
    },
    {
     "id": "top-wine-keyhole-blouse",
     "name": "Wine keyhole blouse",
-    "sha256": "e9674338bfc49780e17cc6df5ae80eb87cec85f5f637e22bc3752e583eb7dcf9",
+    "sha256": "839a5dbbf12ba26f52b9e666a5ecc92aa802dce8ee8da5e50632eb5cd1353683",
     "cuff": true
    },
    {
     "id": "top-black-wrap-blouse",
     "name": "Black wrap blouse",
-    "sha256": "7ec6cd4aed179bdaf0f9b4c56e677d3c2b7e91f2a19aeb2744759998154bcc40",
+    "sha256": "b197011b98976b5578484e8204fd3baa632fb6090125d7b2e6465e3674f2fd8a",
     "cuff": true
    },
    {
     "id": "top-cream-bow-blouse",
     "name": "Cream bow blouse",
-    "sha256": "e489cdf2d1c6a6e5cc6bd6967b1bdcec7e6cfca235eea4db7aed9ac772a1d6d7",
+    "sha256": "109a221c7e7b4e2e4f98b09e7a7119c94aebf6e5157efe1cf725f037106c1394",
     "cuff": true
    },
    {
     "id": "top-cream-ruffle-collar-blouse",
     "name": "Cream ruffle-collar blouse",
-    "sha256": "445c66cb57d1f83eba8c72127a24cea9300dd07c11656e9d8c344d5243f09130",
+    "sha256": "7937015c29b84db9878e5a66877def0d17ed983e0299f6ab5c99818826df313d",
     "cuff": true
    },
    {
     "id": "top-forest-cable-sweater",
     "name": "Forest cable sweater",
-    "sha256": "aff666e6683e8e4bda6035fe0ccf2ea471290eef57481dafbcdb65e56f1d8003",
+    "sha256": "798c394cccb082aa42407115c5a2d25ae0a41eb454b405c5089f55d5c51c1bfe",
     "cuff": true
    },
    {
     "id": "top-wine-collared-shirt",
     "name": "Wine collared shirt",
-    "sha256": "c410cade886d973188e9b1b57c2b7e61b6cb623a2013e542e4b270e51ee524cc",
+    "sha256": "8b94e7bdda1ecc37193f1904c948359ed622b1f6ec7e214a20a8ce9544a76e58",
     "cuff": true
    },
    {
     "id": "top-cream-embroidered-blouse",
     "name": "Cream embroidered blouse",
-    "sha256": "5a8eb9e22a265258934134b1b68704c375c6dff3e83a8a25c8a736ce31de56fa",
+    "sha256": "3f5cdd452adcbfe86a14df3d0c576ae988eac1160a4280bae5fa57b47aa1ac55",
     "cuff": true
    },
    {
     "id": "top-navy-vest-over-blouse",
     "name": "Navy vest-over-blouse",
-    "sha256": "3fb852ad2510faa3d9cce24d2631fc48960d4f6ebf111aaab54530f996ece7b2",
+    "sha256": "a98b77a82ed315aff2d8100eae00758527e1139e5cc4a833e7503646d434dcad",
     "cuff": true
    },
    {
     "id": "top-black-ribbed-turtleneck",
     "name": "Black ribbed turtleneck",
-    "sha256": "452f8d424a082d22fb39872203e4d4e2e276fdef61b79fdd897ac41db5b00d8a",
+    "sha256": "6ba3d656e31e789f57a864ebedd6dc3084568e21abdfa7f1c35d0dd7dd8b76b8",
     "cuff": true
    },
    {
@@ -1010,25 +1010,25 @@
    {
     "id": "hoodie-black-zip",
     "name": "Black zip hoodie",
-    "sha256": "ea9498ec2740c8df236050d5ea5a6d032e9c26038f56d70789e9093a3e06104f",
+    "sha256": "bfb29d5bf282100b18bc4ee7f6ffe839d7bce104e48ea2149c0e746b3d48326c",
     "cuff": true
    },
    {
     "id": "hoodie-plum-cropped",
     "name": "Plum cropped hoodie",
-    "sha256": "b381e8a89b15f2420100c9c6c0f497f482bba1d4b78214f0bb702d5cc2c4f60e",
+    "sha256": "013351e5058d7dcbb219aa858154f9540d6592f29eb2d77b9a5bbe4ff1ac8303",
     "cuff": true
    },
    {
     "id": "hoodie-forest-laced",
     "name": "Forest laced hoodie",
-    "sha256": "25c2b2dee10ab393e2d688ec8de2fae88e61d8c48bb945c19e657c3f0a4b24aa",
+    "sha256": "a00f30450682ba9fbc845d58e366429360b5c89e46afd33f1d88d9e3ff221f7e",
     "cuff": true
    },
    {
     "id": "hoodie-cream-knit",
     "name": "Cream knit hoodie",
-    "sha256": "aa3c1337e63918bd778bc9e5624dd953cca4819fe01bddf6a88be380b5c8a08f",
+    "sha256": "e9fec3edd52ee3ec28aa0376d12de6f5daa70032706550d8d1be973f3e5d5517",
     "cuff": true
    },
    {
@@ -1039,25 +1039,26 @@
    {
     "id": "hoodie-navy-celestial",
     "name": "Navy celestial hoodie",
-    "sha256": "6363d7c17239b5f9e1c2e546d39ddd5c13ceeba83878e8db5e50afe5edcd3fd4",
+    "sha256": "a48522cd5af3f835cfd244eb38e6f57cfb2f4f233708bcde15b24a4c5ddecccc",
     "cuff": true
    },
    {
     "id": "top-forest-starbound-zip-hoodie",
     "name": "Forest starbound zip hoodie",
-    "sha256": "5edb000d432566a074258b405eaf6ecf65921e02f6372dd10943899d19d0f347",
+    "sha256": "4fbf57f67230f34641ea9f070a568f20b08eec3bc26378e8393ba77b35c53167",
     "cuff": true
    },
    {
     "id": "top-navy-training-jacket",
     "name": "Navy training jacket",
-    "sha256": "696b12b74f44809e0bc10ff2fccc25024d27edff2dfee696d0e2f3dbae1a7c82",
+    "sha256": "0fdc7d57b19cf16d17b64b463c145eb6a65a6ccd199ee740e1c3f74bcc7b5326",
     "cuff": true
    },
    {
     "id": "top-plum-celestial-hoodie",
     "name": "Plum celestial hoodie",
-    "sha256": "552b86ebd732d4e55a91115424441e073fd3befd21952a9d5fdda653bfba897d"
+    "sha256": "860827e49abdeac293c001dfe81f396802f3a65e9bbdbc9d5905b87fe66b10d4",
+    "cuff": true
    },
    {
     "id": "vest-forest-brocade",
