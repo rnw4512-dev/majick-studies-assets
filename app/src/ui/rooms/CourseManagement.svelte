@@ -74,9 +74,11 @@
         <h3>{labels[status]}</h3>
         {#each lifecycle.entries.filter(c => c.status === status) as c (c.id)}
           <button
-            class="scholar-course"
-            disabled={busy || choice.changing || c.id === choice.course.id}
+            class="portal scholar-course"
+            aria-current={c.id === choice.course.id ? 'true' : undefined}
+            disabled={busy || choice.changing}
             onclick={() => {
+              if (c.id === choice.course.id) return
               pending = undefined
               message = ''
               error = ''
@@ -96,6 +98,7 @@
     <div class="creator-tabs">
       {#each courseStatuses.filter(s => s !== selected?.status) as status}
         <button
+          class="portal"
           disabled={busy || choice.changing || !!lifecycle.issue}
           onclick={() => {
             if (selected) pending = { id: selected.id, expected: selected.status, next: status }
@@ -115,8 +118,10 @@
             : 'Your existing study records will be kept.'}
         </p>
         <div class="creator-tabs">
-          <button disabled={busy || choice.changing || !!lifecycle.issue} onclick={save}>Confirm status change</button>
-          <button disabled={busy} onclick={() => (pending = undefined)}>Cancel</button>
+          <button class="portal" disabled={busy || choice.changing || !!lifecycle.issue} onclick={save}>
+            Confirm status change
+          </button>
+          <button class="portal" disabled={busy} onclick={() => (pending = undefined)}>Cancel</button>
         </div>
       </div>
     {/if}
@@ -194,6 +199,12 @@
     white-space: normal;
     overflow-wrap: anywhere;
     margin-block: 0.35rem;
+  }
+  /* the course being studied: highlighted, fully readable (not greyed out like a disabled button) */
+  .scholar-course[aria-current='true'] {
+    border-color: #e8c66a;
+    box-shadow: 0 0 0 1px #e8c66a inset;
+    cursor: default;
   }
   .management .creator-preview {
     overflow-wrap: anywhere;
