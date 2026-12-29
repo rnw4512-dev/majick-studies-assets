@@ -1,0 +1,35 @@
+import { expect, test } from '@playwright/test'
+import { rehearsalFixture } from '../fixtures/rehearsal-course'
+test.use({ storageState: { cookies: [], origins: [] } })
+
+test('course portfolio saves user-confirmed status, preserves study access, and distinguishes missing material from mastery', async ({
+  page,
+}) => {
+  const p = rehearsalFixture()
+  await page.goto('/#/study')
+  await page.getByText('Course Creator & Study Materials', { exact: true }).click()
+  await page.getByRole('button', { name: 'Import pack', exact: true }).click()
+  await page.getByLabel('Course pack JSON').fill(JSON.stringify(p))
+  await page.getByRole('button', { name: 'Preview import' }).click()
+  await page.getByRole('checkbox', { name: /I reviewed the material/ }).check()
+  await page.getByRole('button', { name: 'Save and study course' }).click()
+  await page.getByText('Course portfolio & material coverage', { exact: true }).click()
+  const panel = page.locator('details.management')
+  await expect(panel).toContainText('PA rehearsal criteria: 2/3 linked to practice')
+  await panel.getByText('Measurement · Instrument notes — 0 questions').click()
+  await expect(panel).toContainText('Study notes available')
+  await expect(panel).toContainText('No compatible material')
+  await panel.getByRole('button', { name: 'Mark course passed' }).click()
+  await panel.getByRole('button', { name: 'Cancel', exact: true }).click()
+  await expect(panel.getByRole('heading', { name: 'LAB9 — Active' })).toBeVisible()
+  await panel.getByRole('button', { name: 'Mark course passed' }).click()
+  await panel.getByRole('button', { name: 'Confirm status change' }).click()
+  await expect(panel.getByRole('heading', { name: 'LAB9 — Passed / archive' })).toBeVisible()
+  await page.reload()
+  await page.getByText('Course portfolio & material coverage', { exact: true }).click()
+  await expect(panel.getByRole('heading', { name: 'LAB9 — Passed / archive' })).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue(p.id)
+  await panel.getByRole('button', { name: 'Return to active study' }).click()
+  await panel.getByRole('button', { name: 'Confirm status change' }).click()
+  await expect(panel.getByRole('heading', { name: 'LAB9 — Active' })).toBeVisible()
+})

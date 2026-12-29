@@ -1,6 +1,7 @@
 <script lang="ts">
   import CourseStudy from '../study/CourseStudy.svelte'
   import CourseCreator from './CourseCreator.svelte'
+  import CourseManagement from './CourseManagement.svelte'
   import WorkspaceCoursePicker from './WorkspaceCoursePicker.svelte'
   import { workspaceCourse } from './workspace-course.svelte'
   import type { PanelProps } from './panels'
@@ -24,6 +25,7 @@
     Classic games use reviewed compatible material; PA rehearsals require their own task preparation.
   </p>
 {/if}
+<CourseManagement {workspace} {store} {onWorkspace} {choice} />
 <CourseCreator {workspace} {store} {onWorkspace} />
 {#key course.id}
   <CourseStudy bind:this={screen} {course} {workspace} {store} lab={route.room === 'learn'} {onWorkspace} {onCorrect} />
