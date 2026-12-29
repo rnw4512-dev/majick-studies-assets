@@ -30,6 +30,14 @@
     course.architect ? planningFormative(course.architect, workspace.state.progress) : undefined,
   )
   let learning = $derived(course.gameLearning?.plan(workspace.state))
+  let objectives = $derived(
+    course.privateApplied?.report(
+      workspace.state,
+      learning?.formative.items ?? [],
+      Date.now(),
+      course.gameLearning?.gameExposure(workspace.state),
+    ),
+  )
   let classic = $derived(
     course.features.classicGames || learning?.report.concepts.some(c => c.attempted)
       ? (learning?.report ??
@@ -86,6 +94,20 @@
     void navigate(s => {
       if (!course.gameLearning) throw Error('Game focus unavailable.')
       course.gameLearning.startFreshQuest(s, key)
+    }, '#/study')
+  }
+  function objectiveQuest(id: string) {
+    void navigate(s => {
+      const g = course.gameLearning,
+        a = course.privateApplied
+      if (!g || !a) throw Error('Objective practice unavailable.')
+      const now = Date.now()
+      const row = a.report(s, g.plan(s, now).formative.items, now, g.gameExposure(s)).rows.find(r => r.id === id)
+      if (!row?.relatedPractice.length) throw Error('No fresh reviewed practice is available.')
+      S.updateStudy(s, d => {
+        if (d.session && d.session.index < d.session.ids.length) throw Error('Resume your saved practice first.')
+        S.startStudy(d, 'independent', row.relatedPractice, 'mixed')
+      })
     }, '#/study')
   }
   function repair() {
@@ -159,6 +181,72 @@
       </div>{/if}
     {#if message}<p role="alert">{message}</p>{/if}
   </div>
+  {#if objectives}
+    <details class="d669-glass" aria-label="Learning objective evidence">
+      <summary>Learning objectives &amp; applied evidence ({objectives.rows.length} lessons)</summary>
+      <p>
+        Each lesson links its learning objective to existing study, game, and applied activity records. Different
+        activity types are reported separately; no blended PA or OA grade.
+      </p>
+      {#if objectives.unreadable || objectives.planningUnreadable}<p role="alert">
+          Some applied evidence needs recovery. Saved records have not been changed.
+        </p>{/if}
+      {#each objectives.rows as row (row.id)}
+        <article class="section-card">
+          <h4>{row.section} · {row.title}</h4>
+          <p><strong>Learning objective:</strong> {row.objective ?? 'Not specified; evidence grouped by lesson.'}</p>
+          {#if row.concepts.length}<p>Concept tags: {row.concepts.join(', ')}</p>{/if}
+          <p>
+            Knowledge: {row.knowledge.correct} correct · {row.knowledge.missed} missed · {row.knowledge.recheck} recheck ·
+            {row.knowledge.guided} guided · {row.knowledge.unseen} not practiced
+          </p>
+          {#if row.decisions.total}
+            <p>
+              Applied decisions: {row.decisions.correct} correct · {row.decisions.missed} missed · {row.decisions
+                .recheck} recheck · {row.decisions.guided} guided · {row.decisions.unseen} not practiced
+            </p>
+            <p>First independent decisions: {row.decisions.firstCorrect}/{row.decisions.firstRecorded} correct.</p>
+            <details>
+              <summary>Review case evidence</summary>
+              {#each row.decisionItems as item (item.id)}
+                <p>
+                  {item.concept}: {item.prompt} — {item.result}{#if item.coached}
+                    · coached application {item.coached} (not independent){/if}
+                </p>
+                {#if item.review}<p>Your response: {item.choice} · Review: {item.review}</p>{/if}
+              {/each}
+            </details>
+            <a class="portal" href="#/games">Practice applied decisions <PortalArrow /></a>
+          {/if}
+          {#if row.planning.total}
+            <p>
+              Planning decisions: {row.planning.correct} correct · {row.planning.missed} missed · {row.planning.recheck} recheck
+              · {row.planning.unseen} not practiced · {row.drafts}/{row.planning.total} drafts
+            </p>
+            <details>
+              <summary>Review planning evidence</summary>
+              {#each row.planningItems as item (item.id)}<p>
+                  {item.title} — {item.result} · {item.drafted ? 'Draft saved' : 'No draft yet'}
+                </p>{/each}
+            </details>
+            <a class="portal" href="#/trials/architect">Practice planning <PortalArrow /></a>
+          {/if}
+          {#if row.relatedPractice.length}
+            <p>
+              Review this applied gap in a different, previously unexposed study question. Correct study responses do
+              not erase the original applied gap.
+            </p>
+            <button class="portal" disabled={busy || unfinished} onclick={() => objectiveQuest(row.id)}>
+              Start objective-linked practice ({row.relatedPractice.length})
+            </button>
+          {/if}
+          {#if !row.knowledge.total && !row.decisions.total && !row.planning.total}
+            <p>Notes only: no independently scored practice has been authored for this lesson yet.</p>
+          {/if}
+        </article>
+      {/each}
+    </details>
+  {/if}
   {#if learning}
     {@const formative = learning.formative}
     {@const focus = learning.next ?? learning.focuses[0]}

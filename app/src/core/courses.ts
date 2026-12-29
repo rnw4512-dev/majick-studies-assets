@@ -27,6 +27,7 @@ import type { LessonArchitect } from './lesson-architect'
 import type { GameLearning } from './games/game-learning'
 import type { PrivateGameSession } from './games/private-game-session'
 import { d670GameLearning } from './games/d670-game-learning'
+import type { PrivateApplied } from './course/private-applied'
 
 export type Course<Id extends string = CourseId> = {
   id: Id
@@ -43,6 +44,7 @@ export type Course<Id extends string = CourseId> = {
   /** Read-only formative evidence and linked next steps, never an exam result. */
   gameLearning?: GameLearning
   classicSession?: PrivateGameSession
+  privateApplied?: PrivateApplied
   /** Course-specific extras; screens show them only when present. */
   features: {
     /** The classic realm games (Guardian Gauntlet, Hex Breaker, …) in the Game Realm. */

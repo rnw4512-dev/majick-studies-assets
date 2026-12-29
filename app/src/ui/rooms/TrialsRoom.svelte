@@ -3,6 +3,7 @@
   // courses with a performance assessment get its rehearsal (also reachable at #/trials/pa).
   import ExamDay from '../study/ExamDay.svelte'
   import PARehearsal from '../trials/PARehearsal.svelte'
+  import LessonArchitect from '../trials/LessonArchitect.svelte'
   import WorkspaceCoursePicker from './WorkspaceCoursePicker.svelte'
   import { workspaceCourse } from './workspace-course.svelte'
   import { isCourseId } from '../../core/course-ids'
@@ -36,7 +37,22 @@
 </script>
 
 <WorkspaceCoursePicker {choice} />
-{#if choice.privateActive && (route.view === 'pa' || route.view === 'architect')}
+{#if choice.privateActive && course.architect && route.view === 'architect'}
+  <a class="portal" href="#/trials">Return to Trial Chamber</a>
+  {#key course.id}<LessonArchitect
+      architect={course.architect}
+      {workspace}
+      {store}
+      {onWorkspace}
+      embedded={true}
+    />{/key}
+{:else if choice.privateActive && course.architect && (route.view === 'pa' || !course.features.examDay)}
+  <section class="d669-glass">
+    <h2>{course.label} · Applied practice</h2>
+    <p>Work through original instructional decisions and draft your own practice plan.</p>
+    <a class="portal" href="#/trials/architect">Open Lesson Architect <PortalArrow /></a>
+  </section>
+{:else if choice.privateActive && (route.view === 'pa' || route.view === 'architect')}
   <p class="d669-glass">
     This private course has no PA rehearsal or lesson architect yet. Choose a course with a rehearsal or <a
       href="#/trials"
@@ -57,6 +73,9 @@
     />
   {/key}
 {:else if course.features.examDay}
+  {#if choice.privateActive && course.architect}<a class="portal" href="#/trials/architect">
+      Open Lesson Architect <PortalArrow />
+    </a>{/if}
   {#if course.rehearsal}<a class="portal" href="#/trials/pa">{course.id} PA rehearsal <PortalArrow /></a>{/if}
   {#key course.id}<ExamDay {course} {workspace} {store} {onWorkspace} />{/key}
 {:else}

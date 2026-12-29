@@ -7,6 +7,8 @@
   import GameCard from './GameCard.svelte'
   import ConstellationBoard from './ConstellationBoard.svelte'
   import GameBanner from './GameBanner.svelte'
+  import DecisionWorkshop from './DecisionWorkshop.svelte'
+  import { workshopTitles } from '../../core/games/workshop-mastery'
 
   let {
     course,
@@ -26,6 +28,7 @@
   let lesson = $state('')
   let guided = $state(false)
   let selected = $state<RealmKind>()
+  let selectedWorkshop = $state<'diagnosis' | 'council'>()
   let busy = $state(false)
   let issue = $state('')
   let saved = $derived(adapter.engine.gamesFrom(workspace.state))
@@ -33,7 +36,8 @@
   let active = $derived(realmGames.find(g => g.id === selected))
   let offered = $derived(realmGames.filter(g => g.id !== 'scholar-investigation'))
   export function back() {
-    if (!selected || busy) return false
+    if ((!selected && !selectedWorkshop) || busy) return false
+    selectedWorkshop = undefined
     selected = undefined
     return true
   }
@@ -63,7 +67,20 @@
   }
 </script>
 
-{#if selected && active && saved.rounds[selected]}
+{#if selectedWorkshop && course.privateApplied}
+  <button class="portal" onclick={() => back()}>Save and return to Game Realm</button>
+  {#key selectedWorkshop}
+    <DecisionWorkshop
+      {course}
+      bank={course.privateApplied.banks[selectedWorkshop]}
+      title={workshopTitles[selectedWorkshop]}
+      {workspace}
+      {store}
+      {onWorkspace}
+      {onCorrect}
+    />
+  {/key}
+{:else if selected && active && saved.rounds[selected]}
   <button class="portal" onclick={() => back()}>Save and return to Game Realm</button>
   {#key selected}
     {#if selected === 'memory-constellation' && saved.rounds[selected].board}
@@ -137,6 +154,22 @@
       {/each}
     </div>
   </section>
+  {#if course.privateApplied && (course.privateApplied.banks.diagnosis.length || course.privateApplied.banks.council.length)}
+    <section class="d669-glass" aria-label="Course decision workshops">
+      <h2>Applied learning workshops</h2>
+      <div class="private-game-list">
+        {#each ['diagnosis', 'council'] as const as kind}
+          {#if course.privateApplied.banks[kind].length}
+            <article class="art-panel">
+              <h3>{workshopTitles[kind]}</h3>
+              <p>{course.privateApplied.banks[kind].length} reviewed cases linked to learning objectives.</p>
+              <button class="portal" onclick={() => (selectedWorkshop = kind)}>Open {workshopTitles[kind]}</button>
+            </article>
+          {/if}
+        {/each}
+      </div>
+    </section>
+  {/if}
   <section class="d669-glass" aria-label="Classic game mastery">
     <h2>Concept progress</h2>
     <p>

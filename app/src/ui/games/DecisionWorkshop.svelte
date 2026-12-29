@@ -20,7 +20,7 @@
     onWorkspace,
     onCorrect,
   }: {
-    course: Course
+    course: Course<string>
     bank: Decision[]
     title: string
     oracle?: boolean
@@ -54,6 +54,14 @@
   const key = untrack(() => 'decision:' + bank[0]?.id)
   // Restore once per mounted workshop; subsequent saves must not reset an active round.
   const initial = untrack(() => decisionCheckpoint(workspace.state, key, bank, round(workspace)))
+  let privateRecovery = $derived.by(() => {
+    try {
+      course.privateApplied?.assertCheckpoint(workspace.state, key, bank)
+      return false
+    } catch {
+      return true
+    }
+  })
   let independent = $state(initial.independent),
     ordered = $state<Decision[]>(initial.ordered)
   let cursor = $state(initial.cursor),
@@ -92,7 +100,10 @@
     issue = ''
     try {
       onWorkspace(
-        await store.update(workspace.localRevision, s =>
+        await store.update(workspace.localRevision, s => {
+          course.privateApplied?.assertCheckpoint(s, key, bank)
+          if (course.privateApplied && q && nextApplicationChecked && !applicationChecked)
+            course.privateApplied.recordCoached(s, q.id, nextApplicationChoice)
           saveRound(s, key, {
             order: nextOrder.map(x => x.id),
             cursor: nextCursor,
@@ -103,8 +114,8 @@
             independent: mode,
             applicationChoice: nextApplicationChoice,
             applicationChecked: nextApplicationChecked,
-          }),
-        ),
+          })
+        }),
       )
       opened = nextOpened
       choice = nextChoice
@@ -132,6 +143,8 @@
       let earned: WorkshopReward | undefined
       onWorkspace(
         await store.update(workspace.localRevision, s => {
+          course.privateApplied?.assertCheckpoint(s, key, bank)
+          course.privateApplied?.record(s, entry.id, choice, independent)
           earned = recordWorkshop(s, entry.id, correct, independent)
           saveRound(s, key, {
             order: ordered.map(x => x.id),
@@ -170,127 +183,138 @@
 
 <article class="decision" bind:this={panel}>
   <h3>{title}</h3>
-  <label>
-    <input
-      type="checkbox"
-      checked={independent}
-      onchange={e => void persist([...opened], choice, cursor, checked, score, e.currentTarget.checked)}
-      disabled={busy || checked}
-    /> Independent challenge — earn XP and fragment progress
-  </label><WorkshopRewards {workspace} {reward} /><WorkshopCompanion {workspace} result={checked ? correct : null} />
-  {#if q}<p>
-      {q.course} · Case {cursor + 1}/{ordered.length} · {bank.length} available · {independent
-        ? 'Independent challenge'
-        : 'Guided practice'}
-    </p>
-    {#if oracle}<small>
-        Each new round mixes related repair practice, review and new questions. Guided answers support learning;
-        independent answers supply mastery evidence.
-      </small>{/if}
-    <h4>{q.prompt}</h4>
-    {#if q.evidence?.length}<p>Open each evidence scroll before deciding.</p>
-      <div class="scrolls">
-        {#each q.evidence as e, i}<button
+  {#if privateRecovery}
+    <p role="alert">Your saved decision checkpoint needs recovery. It has not been changed.</p>
+    <a class="portal" href="#/archive">Scholar’s Archive</a>
+  {:else}
+    <label>
+      <input
+        type="checkbox"
+        checked={independent}
+        onchange={e => void persist([...opened], choice, cursor, checked, score, e.currentTarget.checked)}
+        disabled={busy || checked}
+      /> Independent challenge — earn XP and fragment progress
+    </label><WorkshopRewards {workspace} {reward} /><WorkshopCompanion {workspace} result={checked ? correct : null} />
+    {#if q}<p>
+        {q.course} · Case {cursor + 1}/{ordered.length} · {bank.length} available · {independent
+          ? 'Independent challenge'
+          : 'Guided practice'}
+      </p>
+      {#if oracle}<small>
+          Each new round mixes related repair practice, review and new questions. Guided answers support learning;
+          independent answers supply mastery evidence.
+        </small>{/if}
+      <h4>{q.prompt}</h4>
+      {#if q.evidence?.length}<p>Open each evidence scroll before deciding.</p>
+        <div class="scrolls">
+          {#each q.evidence as e, i}<button
+              class="portal"
+              aria-expanded={opened.includes(i)}
+              disabled={opened.includes(i) || busy}
+              onclick={() => void persist([...opened, i], choice)}
+            >
+              {opened.includes(i) ? e : '✧ Reveal evidence ' + (i + 1)}
+            </button>{/each}
+        </div>{/if}
+      <div class="options">
+        {#each options as option}<button
             class="portal"
-            aria-expanded={opened.includes(i)}
-            disabled={opened.includes(i) || busy}
-            onclick={() => void persist([...opened, i], choice)}
+            aria-pressed={choice === option}
+            disabled={!ready || checked || busy}
+            onclick={() => void persist([...opened], option)}
           >
-            {opened.includes(i) ? e : '✧ Reveal evidence ' + (i + 1)}
+            {option}{#if checked && option === q.answer}
+              ✓{/if}
           </button>{/each}
-      </div>{/if}
-    <div class="options">
-      {#each options as option}<button
-          class="portal"
-          aria-pressed={choice === option}
-          disabled={!ready || checked || busy}
-          onclick={() => void persist([...opened], option)}
-        >
-          {option}{#if checked && option === q.answer}
-            ✓{/if}
-        </button>{/each}
-    </div>
-    {#if checked}<div class="feedback" role="status">
-        <strong>{correct ? '✓ Correct' : '✗ Review this decision'}</strong>
-        {#if oracle && !correct && misconception}
-          <p><strong>Why your choice needs review:</strong> {misconception}</p>
-        {/if}
-        <p><strong>Recommended response:</strong> {q.answer}</p>
-        {#if oracle && metadata?.conceptRule}
-          <p><strong>Apply this principle:</strong> {metadata.conceptRule}</p>
-        {/if}
-        <p>{q.why}</p>
-        {#if q.keyClue}<p>
-            Key evidence: {q.keyClue}
-          </p>{/if}{#if q.distractorRationales?.length === q.options.length}<details>
-            <summary>Review every answer choice</summary>{#each q.options as option, i}<p>
-                <b>{option}</b> — {q.distractorRationales?.[i]}
-              </p>{/each}
-          </details>{/if}
       </div>
-      {#if q.application}
-        {@const application = q.application}
-        <section class="application" aria-label="Apply the decision">
-          <h4>Apply the decision</h4>
-          <p>{application.situation}</p>
-          <p>Choose what you would say or do next in this classroom.</p>
-          <div class="options">
-            {#each application.options as option}
+      {#if checked}<div class="feedback" role="status">
+          <strong>{correct ? '✓ Correct' : '✗ Review this decision'}</strong>
+          {#if oracle && !correct && misconception}
+            <p><strong>Why your choice needs review:</strong> {misconception}</p>
+          {/if}
+          <p><strong>Recommended response:</strong> {q.answer}</p>
+          {#if oracle && metadata?.conceptRule}
+            <p><strong>Apply this principle:</strong> {metadata.conceptRule}</p>
+          {/if}
+          <p>{q.why}</p>
+          {#if q.keyClue}<p>
+              Key evidence: {q.keyClue}
+            </p>{/if}{#if q.distractorRationales?.length === q.options.length}<details>
+              <summary>Review every answer choice</summary>{#each q.options as option, i}<p>
+                  <b>{option}</b> — {q.distractorRationales?.[i]}
+                </p>{/each}
+            </details>{/if}
+        </div>
+        {#if q.application}
+          {@const application = q.application}
+          <section class="application" aria-label="Apply the decision">
+            <h4>Apply the decision</h4>
+            <p>{application.situation}</p>
+            <p>
+              {course.privateApplied
+                ? 'Choose what you would say or do next in this situation.'
+                : 'Choose what you would say or do next in this classroom.'}
+            </p>
+            <div class="options">
+              {#each application.options as option}
+                <button
+                  class="portal"
+                  aria-pressed={applicationChoice === option}
+                  disabled={busy || applicationChecked}
+                  onclick={() => chooseApplication(option)}
+                >
+                  {option}{#if applicationChecked && application.answer === option}
+                    ✓{/if}
+                </button>
+              {/each}
+            </div>
+            {#if applicationChecked}
+              <div class="feedback" role="status">
+                <strong>
+                  {applicationChoice === application.answer
+                    ? '✓ Strong application'
+                    : '✗ Refine your teaching response'}
+                </strong>
+                <p>{application.rationales[application.options.indexOf(applicationChoice)]}</p>
+                <p><strong>Model response:</strong> {application.answer}</p>
+                {#if applicationChoice !== application.answer}
+                  <p>{application.rationales[application.options.indexOf(application.answer)]}</p>
+                {/if}
+                <p>Rehearse the model response aloud in your own words before moving on.</p>
+              </div>
+            {:else}
               <button
                 class="portal"
-                aria-pressed={applicationChoice === option}
-                disabled={busy || applicationChecked}
-                onclick={() => chooseApplication(option)}
+                disabled={busy || !applicationChoice}
+                onclick={() => chooseApplication(applicationChoice, true)}
               >
-                {option}{#if applicationChecked && application.answer === option}
-                  ✓{/if}
+                Check teaching response
               </button>
-            {/each}
-          </div>
-          {#if applicationChecked}
-            <div class="feedback" role="status">
-              <strong>
-                {applicationChoice === application.answer ? '✓ Strong application' : '✗ Refine your teaching response'}
-              </strong>
-              <p>{application.rationales[application.options.indexOf(applicationChoice)]}</p>
-              <p><strong>Model response:</strong> {application.answer}</p>
-              {#if applicationChoice !== application.answer}
-                <p>{application.rationales[application.options.indexOf(application.answer)]}</p>
-              {/if}
-              <p>Rehearse the model response aloud in your own words before moving on.</p>
-            </div>
-          {:else}
-            <button
-              class="portal"
-              disabled={busy || !applicationChoice}
-              onclick={() => chooseApplication(applicationChoice, true)}
-            >
-              Check teaching response
-            </button>
-          {/if}
-          <small>
-            Coached application practice is saved with the case; it does not earn a second reward or change the
-            independent score.
-          </small>
-        </section>
-      {/if}
-      <button class="portal" disabled={busy || (!!q.application && !applicationChecked)} onclick={next}>
-        Next case
-      </button>{:else}<button class="portal" disabled={!ready || !choice || busy} onclick={submit}>
-        {busy ? 'Saving…' : 'Submit decision'}
+            {/if}
+            <small>
+              Coached application practice is saved with the case; it does not earn a second reward or change the
+              independent score.
+            </small>
+          </section>
+        {/if}
+        <button class="portal" disabled={busy || (!!q.application && !applicationChecked)} onclick={next}>
+          Next case
+        </button>{:else}<button class="portal" disabled={!ready || !choice || busy} onclick={submit}>
+          {busy ? 'Saving…' : 'Submit decision'}
+        </button>{/if}
+    {:else}<p role="status">Round complete: {score}/{ordered.length} primary decisions correct.</p>
+      <button
+        class="portal"
+        disabled={busy}
+        onclick={() => void persist([], '', 0, false, 0, independent, round(workspace))}
+      >
+        Replay
       </button>{/if}
-  {:else}<p role="status">Round complete: {score}/{ordered.length} primary decisions correct.</p>
-    <button
-      class="portal"
-      disabled={busy}
-      onclick={() => void persist([], '', 0, false, 0, independent, round(workspace))}
-    >
-      Replay
-    </button>{/if}
-  {#if issue}<p role="alert">{issue}</p>{/if}<small>
-    Your current round is saved automatically. Game progress is saved separately from OA mastery. Independent challenges
-    qualify for shared rewards.
-  </small>
+    {#if issue}<p role="alert">{issue}</p>{/if}<small>
+      Your current round is saved automatically. Game progress is saved separately from OA mastery. Independent
+      challenges qualify for shared rewards.
+    </small>
+  {/if}
 </article>
 
 <style>

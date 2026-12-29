@@ -2,6 +2,7 @@
 import type { Blueprint, CourseQuestion, Section } from './content'
 import { assessmentEligible } from './content'
 import { weightedQuotas } from '../assessment-blueprint'
+import { validateApplied, type AppliedPack } from './applied-pack'
 
 export type PackQuestion = CourseQuestion & {
   review: 'approved-original'
@@ -17,6 +18,7 @@ export type CoursePackV1 = {
   questions: PackQuestion[]
   glossary?: [string, string][]
   blueprint?: Blueprint
+  applied?: AppliedPack
 }
 export type PackIssue = { path: string; reason: string }
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -84,7 +86,11 @@ export function previewCoursePack(candidate: unknown, previous?: CoursePackV1) {
     for (const [k, validate] of Object.entries(validators))
       if (v[k] !== undefined && !validate(v[k])) fail(path + '.' + k, 'Invalid study content.')
   }
-  keys(pack, ['version', 'id', 'title', 'assessment', 'sections', 'questions', 'glossary', 'blueprint'], 'pack')
+  keys(
+    pack,
+    ['version', 'id', 'title', 'assessment', 'sections', 'questions', 'glossary', 'blueprint', 'applied'],
+    'pack',
+  )
   if (pack.version !== 1) fail('version', 'Unsupported pack version.')
   if (typeof pack.id !== 'string' || !/^[A-Z][A-Z0-9]{2,15}$/.test(pack.id))
     fail('id', 'Use a stable upper-case course code.')
@@ -262,6 +268,14 @@ export function previewCoursePack(candidate: unknown, previous?: CoursePackV1) {
     prompts.add(key)
     if (idOk) validQuestions.push(q)
   }
+  issues.push(
+    ...validateApplied(pack.applied, {
+      register,
+      lesson: id => typeof id === 'string' && locations.get(id)?.kind === 'lesson',
+      prompts,
+      previous: previous?.applied,
+    }),
+  )
   const prior = new Map(previous?.questions.map(q => [q.id, q]) ?? [])
   if (previous) {
     if (previous.id !== pack.id || previous.assessment !== pack.assessment)

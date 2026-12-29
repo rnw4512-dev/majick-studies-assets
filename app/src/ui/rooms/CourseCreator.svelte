@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Workspace } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
-  import { appendCourseLesson, createCoursePack } from '../../core/course/course-creator'
+  import { appendCourseDecision, appendCourseLesson, createCoursePack } from '../../core/course/course-creator'
   import { MAX_PACK_BYTES, type CoursePackV1, type PackIssue } from '../../core/course/pack-import'
   import { readPackCatalog, stagePackImport, confirmPackImport } from '../../core/course/pack-catalog'
   import { PRIVATE_STUDY_SELECTION } from './private-study'
@@ -18,7 +18,7 @@
   } = $props()
   let catalog = $derived(readPackCatalog(workspace.state))
   let packs = $derived([...catalog.packs.values()])
-  let mode = $state<'new' | 'append' | 'import'>('new')
+  let mode = $state<'new' | 'append' | 'import' | 'decision'>('new')
   let id = $state('')
   let title = $state('')
   let assessment = $state<CoursePackV1['assessment']>('OA')
@@ -27,6 +27,20 @@
   let topicTitle = $state('')
   let objective = $state('')
   let notes = $state('')
+  let decisionLesson = $state('')
+  let decisionConcept = $state('')
+  let decisionKind = $state<'diagnosis' | 'council'>('council')
+  let decisionPrompt = $state('')
+  let decisionOptions = $state('')
+  let decisionAnswer = $state('')
+  let decisionWhy = $state('')
+  let decisionEvidence = $state('')
+  let choices = $derived(
+    decisionOptions
+      .split(/\r?\n/)
+      .map(s => s.trim())
+      .filter(Boolean),
+  )
   let editId = $state('')
   let sectionId = $state('')
   let editPack = $derived(catalog.packs.get(editId))
@@ -56,9 +70,16 @@
     objective = ''
     notes = ''
     if (next === 'import') importId = packs[0]?.id ?? ''
-    if (next === 'append') {
+    if (next === 'append' || next === 'decision') {
       editId = packs[0]?.id ?? ''
       sectionId = packs[0]?.sections[0]?.id ?? ''
+      decisionLesson = packs[0]?.sections[0]?.lessons[0]?.id ?? ''
+      decisionConcept = ''
+      decisionPrompt = ''
+      decisionOptions = ''
+      decisionAnswer = ''
+      decisionWhy = ''
+      decisionEvidence = ''
     }
   }
 
@@ -78,6 +99,19 @@
         if (catalog.packs.has(id.trim().toUpperCase()))
           throw new Error('That course already exists. Choose Add lesson.')
         preview(createCoursePack({ id, title, assessment, sectionTitle, lesson: draft }))
+      } else if (mode === 'decision' && editPack) {
+        preview(
+          appendCourseDecision(editPack, {
+            lessonId: decisionLesson,
+            conceptId: decisionConcept,
+            workshop: decisionKind,
+            prompt: decisionPrompt,
+            options: choices,
+            answer: decisionAnswer,
+            why: decisionWhy,
+            evidence: decisionEvidence,
+          }),
+        )
       } else if (mode === 'append' && editPack) {
         preview(appendCourseLesson(editPack, sectionId || null, sectionTitle, draft))
       }
@@ -169,6 +203,14 @@
       >
         Add lesson
       </button>
+      <button
+        class="portal"
+        aria-pressed={mode === 'decision'}
+        disabled={busy || !packs.length}
+        onclick={() => setMode('decision')}
+      >
+        Add decision case
+      </button>
       <button class="portal" aria-pressed={mode === 'import'} disabled={busy} onclick={() => setMode('import')}>
         Import pack
       </button>
@@ -176,8 +218,9 @@
     {#if mode === 'import'}
       <div class="creator-fields">
         <p>
-          Upload a version 1 JSON course pack with notes and independently authored, reviewed practice. Do not include
-          WGU quiz, knowledge-check, or practice items, even reworded.
+          Upload a version 1 JSON course pack with notes, lesson objectives, and independently authored, reviewed
+          practice. Optional applied decisions and planning workshops use the existing games. Do not include WGU quiz,
+          knowledge-check, or practice items, even reworded.
         </p>
         {#if packs.length}
           <label>
@@ -207,6 +250,73 @@
         </label>
         <button class="portal" disabled={busy || !input.trim()} onclick={previewJson}>Preview import</button>
       </div>
+    {:else if mode === 'decision'}
+      <form
+        class="creator-fields"
+        oninput={clearPreview}
+        onsubmit={e => {
+          e.preventDefault()
+          previewForm()
+        }}
+      >
+        <p>
+          Author an original scenario for an existing workshop, linked to the same learning objective as its lesson.
+          Avoid any WGU quiz or practice item.
+        </p>
+        <label>
+          Private course<select
+            bind:value={editId}
+            onchange={() => {
+              decisionLesson = catalog.packs.get(editId)?.sections[0]?.lessons[0]?.id ?? ''
+              decisionConcept = ''
+              clearPreview()
+            }}
+          >
+            {#each packs as pack (pack.id)}<option value={pack.id}>{pack.id} — {pack.title}</option>{/each}
+          </select>
+        </label>
+        <label>
+          Learning objective / lesson<select required bind:value={decisionLesson}>
+            {#each editPack?.sections ?? [] as section}
+              {#each section.lessons as lesson}<option value={lesson.id}>
+                  {section.title} · {lesson.title}
+                </option>{/each}
+            {/each}
+          </select>
+        </label>
+        <label>
+          Concept tag<input
+            required
+            bind:value={decisionConcept}
+            placeholder="Use the same concept tag as related questions"
+          />
+        </label>
+        <label>
+          Existing workshop<select bind:value={decisionKind}>
+            <option value="council">Intervention Council</option><option value="diagnosis">Learning Oracle</option>
+          </select>
+        </label>
+        <label>Original scenario<textarea required rows="3" bind:value={decisionPrompt}></textarea></label>
+        <label>
+          Evidence scrolls (optional, one per line)<textarea rows="2" bind:value={decisionEvidence}></textarea>
+        </label>
+        <label>
+          Answer choices (2–6, one per line)<textarea
+            required
+            rows="4"
+            bind:value={decisionOptions}
+            oninput={() => (decisionAnswer = '')}></textarea>
+        </label>
+        <label>
+          Correct choice<select required bind:value={decisionAnswer}>
+            <option value="">Choose correct response</option>{#each choices as option}<option value={option}>
+                {option}
+              </option>{/each}
+          </select>
+        </label>
+        <label>Explanation<textarea required rows="3" bind:value={decisionWhy}></textarea></label>
+        <button class="portal" type="submit" disabled={busy}>Preview decision case</button>
+      </form>
     {:else}
       <form
         class="creator-fields"
@@ -313,6 +423,62 @@
                 </li>
               {/each}
             </ol>
+          </details>
+        {/if}
+        {#if staged.pack.applied?.decisions?.length || staged.pack.applied?.architect}
+          <details>
+            <summary>
+              Review applied activities ({staged.pack.applied.decisions?.length ?? 0} cases{staged.pack.applied
+                .architect
+                ? ' and a planning workshop'
+                : ''})
+            </summary>
+            {#each staged.pack.applied.decisions ?? [] as decision (decision.id)}
+              <article>
+                <h4>{decision.prompt}</h4>
+                <p>{decision.lessonId} · {decision.conceptId}</p>
+                {#each decision.evidence ?? [] as e}<p>{e}</p>{/each}
+                <ul>
+                  {#each decision.options as option, i}<li>
+                      {option}{option === decision.answer ? ' (correct)' : ''}{#if decision.distractorRationales}
+                        — {decision.distractorRationales[i]}{/if}
+                    </li>{/each}
+                </ul>
+                <p>
+                  {decision.why}{#if decision.keyClue}
+                    · {decision.keyClue}{/if}
+                </p>
+                {#if decision.application}
+                  <p>{decision.application.situation}</p>
+                  <ul>
+                    {#each decision.application.options as option, i}<li>
+                        {option}{option === decision.application.answer ? ' (correct)' : ''} — {decision.application
+                          .rationales[i]}
+                      </li>{/each}
+                  </ul>
+                {/if}
+              </article>
+            {/each}
+            {#if staged.pack.applied.architect}
+              {@const a = staged.pack.applied.architect}
+              <h4>{a.title} · {a.grade}</h4>
+              <p>{a.learners}</p>
+              <p>{a.passage.title}</p>
+              {#each a.passage.paragraphs as paragraph}<p>{paragraph}</p>{/each}
+              {#each a.steps as step (step.id)}
+                <article>
+                  <h4>{step.title}</h4>
+                  <p>{step.lessonId} · {step.conceptId}: {step.prompt}</p>
+                  <ul>
+                    {#each step.choices as option, i}<li>
+                        {option}{i === step.answer ? ' (correct)' : ''} — {step.feedback[i]}
+                      </li>{/each}
+                  </ul>
+                  <p>{step.draftPrompt}</p>
+                  <p>{step.modelDraft}</p>
+                </article>
+              {/each}
+            {/if}
           </details>
         {/if}
         <label class="creator-review">
