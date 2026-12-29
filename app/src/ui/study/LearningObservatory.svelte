@@ -13,7 +13,7 @@
     workspace,
     store,
     onWorkspace,
-  }: { course: Course; workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } =
+  }: { course: Course<string>; workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } =
     $props()
   // The Observatory for any course. OA readiness parts show only for courses with an objective-assessment blueprint.
   let C = $derived(course.content)
@@ -122,7 +122,11 @@
             ? 'repair ' + report.priority.missed + ' missed items'
             : 'build independent coverage'}.
         </p>
-        <button class="portal" disabled={busy} onclick={() => practice(report.priority.index)}>
+        <button
+          class="portal"
+          disabled={busy || !report.priority.total}
+          onclick={() => practice(report.priority.index)}
+        >
           Start targeted practice <PortalArrow />
         </button>
       </div>
@@ -180,9 +184,14 @@
     </details>
   </div>
   <div class="d669-glass">
-    <h3>Five competency constellations</h3>
+    <h3>{course.study.useBlueprintLength ? 'Course competency constellations' : 'Five competency constellations'}</h3>
     <p>Each star represents a course section; guided answers do not increase independent accuracy.</p>
-    <div class="constellation" aria-label="Five section coverage indicators">
+    <div
+      class="constellation"
+      aria-label={course.study.useBlueprintLength
+        ? course.content.sections.length + ' section coverage indicators'
+        : 'Five section coverage indicators'}
+    >
       {#each report.cards as c}<div class="star-node">
           <span class:lit={c.attempted > 0} aria-hidden="true">✦</span><small>S{c.index + 1}</small><strong>
             {c.coverage}%
@@ -224,39 +233,42 @@
       {/each}
     </div>
   </div>
-  <div class="d669-glass">
-    <h3>Interactive game practice</h3>
-    <p>
-      Recommendations prioritize independent mistakes, then earlier practice gaps and activities not yet attempted
-      independently.
-    </p>
-    {#if gameNext}<p>
-        <strong>Recommended game:</strong>
-        {gameNext.title} — {gameNext.reason}.
-      </p>{:else if gameReport.length}<p>
-        All current workshop activities have a correct latest independent result.
-      </p>{/if}
-    <div class="d669-grid">
-      {#each gameReport as g}<article class="section-card">
-          <h4>{g.title}</h4>
-          <p>
-            {g.independentCorrect}/{g.independentAttempted} latest independent correct · {g.independentMissed} to repair
-          </p>
-          <progress
-            aria-label={g.title + ' independent coverage'}
-            max={Math.max(1, g.total)}
-            value={g.independentAttempted}
-          ></progress>
-          <p>{g.independentAttempted}/{g.total} independent coverage · {g.guidedAttempted} guided activities</p>
-          <p>
-            {g.independentAccuracy === null
-              ? 'No independent evidence yet'
-              : g.independentAccuracy + '% latest independent accuracy'}
-          </p>
-        </article>{/each}
-    </div>
-    <a class="portal" href="#/games">Open Game Realm <PortalArrow /></a>
-  </div>
+  {#if pack}<div class="d669-glass">
+      <h3>Interactive game practice</h3>
+      <p>
+        Recommendations prioritize independent mistakes, then earlier practice gaps and activities not yet attempted
+        independently.
+      </p>
+      {#if gameNext}<p>
+          <strong>Recommended game:</strong>
+          {gameNext.title} — {gameNext.reason}.
+        </p>{:else if gameReport.length}<p>
+          All current workshop activities have a correct latest independent result.
+        </p>{/if}
+      <div class="d669-grid">
+        {#each gameReport as g}<article class="section-card">
+            <h4>{g.title}</h4>
+            <p>
+              {g.independentCorrect}/{g.independentAttempted} latest independent correct · {g.independentMissed} to repair
+            </p>
+            <progress
+              aria-label={g.title + ' independent coverage'}
+              max={Math.max(1, g.total)}
+              value={g.independentAttempted}
+            ></progress>
+            <p>{g.independentAttempted}/{g.total} independent coverage · {g.guidedAttempted} guided activities</p>
+            <p>
+              {g.independentAccuracy === null
+                ? 'No independent evidence yet'
+                : g.independentAccuracy + '% latest independent accuracy'}
+            </p>
+          </article>{/each}
+      </div>
+      <a class="portal" href="#/games">Open Game Realm <PortalArrow /></a>
+    </div>{:else}<div class="d669-glass">
+      <h3>Interactive game practice</h3>
+      <p>No compatible classic game material connected yet. Study and recall progress remain available.</p>
+    </div>{/if}
   {#if classic}
     <div class="d669-glass" aria-label="Classic game concept evidence">
       <h3>Classic game concept evidence</h3>

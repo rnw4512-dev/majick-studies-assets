@@ -75,6 +75,9 @@ export type StudyEngineOptions = {
   receipts: string
   /** Whether answers feed the RPG reward loop (XP, crystals, fragments, growth, Memory Vault). */
   rewards: boolean
+  /** Optional namespaced schedules for privately imported courses. */
+  memoryKey?: string
+  useBlueprintLength?: boolean
   /** Maps a saved, since-reworded option to its current wording. */
   currentOption?: (questionId: unknown, text: unknown) => unknown
 }
@@ -82,7 +85,9 @@ export type StudyEngineOptions = {
 // One study engine per course: sessions, attempts, exams and the reward ledger, over that course's content.
 export function createStudyEngine(content: CourseContent, options: StudyEngineOptions) {
   const { questions, sections, byId } = content
-  const { key, course, receipts, rewards } = options
+  const { key, course, receipts, rewards, memoryKey = 'memoryVaultV1', useBlueprintLength = false } = options
+  const isAssessmentLength = (length: number) =>
+    useBlueprintLength ? !!content.blueprint && length === content.blueprint.questions : [50, 55].includes(length)
   const currentOption = options.currentOption ?? ((_id: unknown, text: unknown) => text)
 
   function studyFrom(progress: JsonObject): Study {
@@ -220,7 +225,7 @@ export function createStudyEngine(content: CourseContent, options: StudyEngineOp
     bank: CourseQuestion[],
     practiceScope?: StudySession['practiceScope'],
   ) {
-    if (!bank.length || (mode === 'test' && ![50, 55].includes(bank.length)))
+    if (!bank.length || (mode === 'test' && !isAssessmentLength(bank.length)))
       throw new Error('This question set is unavailable.')
     study.session = {
       mode,
@@ -257,7 +262,7 @@ export function createStudyEngine(content: CourseContent, options: StudyEngineOp
   // A Memory Vault card is due today (read directly to avoid a module cycle with memory-vault.ts, which records
   // its reviews through recordStudyAnswer). Mirrors memory-vault.ts validation of box and timestamps.
   function vaultCardDue(state: WorkspaceState, id: string, now: number) {
-    const raw = state.progress.memoryVaultV1,
+    const raw = state.progress[memoryKey],
       cards = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>).cards : undefined
     const c =
       cards && typeof cards === 'object' && !Array.isArray(cards) && Object.hasOwn(cards, id)
@@ -459,7 +464,7 @@ export function createStudyEngine(content: CourseContent, options: StudyEngineOp
           captureAnswerRewards(study.session, rewardsBefore, rewardSnapshot(state), 0)
         }
         completeReport(study, Date.now(), content)
-        if (rewards) scheduleReportMisses(state, study, Date.now(), content)
+        if (rewards) scheduleReportMisses(state, study, Date.now(), content, memoryKey)
       }
     })
   }
@@ -480,7 +485,7 @@ export function createStudyEngine(content: CourseContent, options: StudyEngineOp
       s.ids = s.ids.slice(0, answered)
       s.index = answered
       completeReport(study, Date.now(), content)
-      if (rewards) scheduleReportMisses(state, study, Date.now(), content)
+      if (rewards) scheduleReportMisses(state, study, Date.now(), content, memoryKey)
     })
   }
 
@@ -528,9 +533,12 @@ export function createStudyEngine(content: CourseContent, options: StudyEngineOp
     if (study.session && study.session.index < study.session.ids.length)
       throw Error('Resume the existing session first.')
     if (
-      ![0, 30, 60, 90, 100, 120].includes(minutes) ||
+      !(
+        [0, 30, 60, 90, 100, 120].includes(minutes) ||
+        (useBlueprintLength && minutes === content.blueprint?.minutes)
+      ) ||
       !Number.isFinite(now) ||
-      ![50, 55].includes(bank.length) ||
+      !isAssessmentLength(bank.length) ||
       new Set(bank.map(q => q.id)).size !== bank.length ||
       bank.some(q => !byId.has(q.id) || !assessmentEligible(byId.get(q.id)!))
     )
@@ -546,7 +554,7 @@ export function createStudyEngine(content: CourseContent, options: StudyEngineOp
   }
   function activeExam(study: Study) {
     const s = study.session
-    if (!s?.exam || s.mode !== 'test' || s.index !== 0 || s.choices.length !== 0 || ![50, 55].includes(s.ids.length))
+    if (!s?.exam || s.mode !== 'test' || s.index !== 0 || s.choices.length !== 0 || !isAssessmentLength(s.ids.length))
       throw Error('No active simulator')
     return { s, d: s.exam }
   }
@@ -588,7 +596,11 @@ export function createStudyEngine(content: CourseContent, options: StudyEngineOp
       s.choices = answers
       for (let i = 0; i < s.ids.length; i++) recordStudyAnswer(state, study, byId.get(s.ids[i])!, answers[i], 'test')
       s.index = s.ids.length
-      if (studyScore(s) * 5 >= s.ids.length * 4 && earnedStudyChest(state, 'd669:exam-first-80'))
+      if (
+        (!useBlueprintLength || s.ids.length >= 50) &&
+        studyScore(s) * 5 >= s.ids.length * 4 &&
+        earnedStudyChest(state, useBlueprintLength ? receipts + ':exam-first-80' : 'd669:exam-first-80')
+      )
         state.sanctuary.lastLoot = [
           ...((state.sanctuary.lastLoot as string[] | undefined) ?? []),
           'Exam treasure chest',
@@ -603,13 +615,16 @@ export function createStudyEngine(content: CourseContent, options: StudyEngineOp
       awardAssessmentBonus(state, s.ids.length, studyScore(s), s.firstCorrectXP ?? 0)
       captureAnswerRewards(s, before, rewardSnapshot(state), answers.length)
       completeReport(study, Date.now(), content)
-      if (rewards) scheduleReportMisses(state, study, Date.now(), content)
+      if (rewards) scheduleReportMisses(state, study, Date.now(), content, memoryKey)
     })
   }
   return {
     course,
     key,
     rewards,
+    memoryKey,
+    useBlueprintLength,
+    isAssessmentLength,
     studyFrom,
     updateStudy,
     saveReasoning,

@@ -308,7 +308,9 @@ export function previewCoursePack(candidate: unknown, previous?: CoursePackV1) {
       !Array.isArray(b.weights) ||
       b.weights.length !== sections.length ||
       !b.weights.every(w => typeof w === 'number' && Number.isFinite(w) && w >= 0) ||
-      !b.weights.some(w => w > 0)
+      !b.weights.some(w => w > 0) ||
+      !Number.isFinite(b.weights.reduce((sum, w) => sum + w, 0)) ||
+      b.minutes > 1440
     )
       fail('blueprint', 'An OA blueprint needs positive timing/counts and valid weights aligned to sections.')
     else {

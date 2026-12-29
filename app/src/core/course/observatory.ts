@@ -31,7 +31,8 @@ export function createObservatory(content: CourseContent, engine: StudyEngine) {
       }
     })
     // Prioritize actual missed evidence; then least-covered sections, never claim untested mastery.
-    const priority = [...cards].sort(
+    const available = engine.useBlueprintLength && cards.some(c => c.total) ? cards.filter(c => c.total) : cards
+    const priority = [...available].sort(
       (a, b) =>
         Number(b.missed > 0) - Number(a.missed > 0) ||
         (a.accuracy ?? 0) - (b.accuracy ?? 0) ||
@@ -69,7 +70,7 @@ export function createObservatory(content: CourseContent, engine: StudyEngine) {
     if (
       !results.length &&
       session?.mode === 'test' &&
-      [50, 55].includes(session.ids.length) &&
+      engine.isAssessmentLength(session.ids.length) &&
       session.index === session.ids.length &&
       session.choices.length === session.ids.length
     ) {

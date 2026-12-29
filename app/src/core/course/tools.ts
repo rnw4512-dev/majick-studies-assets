@@ -1,6 +1,7 @@
 // A course's review and assessment tools, each built over that course's content and study engine.
 import type { CourseContent } from './content'
 import type { StudyEngine } from './study'
+import type { WorkspaceState } from '../workspace'
 import { createObservatory } from './observatory'
 import { createAdaptive } from './adaptive'
 import { createExam } from './exam'
@@ -8,13 +9,17 @@ import { createReadiness } from './readiness'
 import { createOracle } from './oracle'
 import { createMemoryVault } from './memory-vault'
 
-export function createCourseTools(content: CourseContent, engine: StudyEngine) {
+export function createCourseTools(
+  content: CourseContent,
+  engine: StudyEngine,
+  readPins?: (state: WorkspaceState) => string[],
+) {
   const observatory = createObservatory(content, engine)
   const adaptive = createAdaptive(content, engine)
   const exam = createExam(content, engine, observatory)
   const readiness = createReadiness(content, engine, observatory, adaptive)
   const oracle = createOracle(content, engine, adaptive, observatory)
-  const memoryVault = createMemoryVault(content, engine, adaptive, readiness)
+  const memoryVault = createMemoryVault(content, engine, adaptive, readiness, readPins)
   return { observatory, adaptive, exam, readiness, oracle, memoryVault }
 }
 

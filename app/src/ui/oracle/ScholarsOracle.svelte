@@ -7,10 +7,12 @@
     disabled,
     onMission,
     onRehearsal,
-  }: { course: Course; study: Study; disabled: boolean; onMission: () => void; onRehearsal: () => void } = $props()
+  }: { course: Course<string>; study: Study; disabled: boolean; onMission: () => void; onRehearsal: () => void } =
+    $props()
   let oracle = $derived(course.tools.oracle.scholarOracle(study))
   let analysis = $derived(course.tools.readiness.examAnalysis(study))
   let locked = $derived(course.study.examInProgress(study))
+  let testLength = $derived(course.study.useBlueprintLength ? (course.content.blueprint?.questions ?? 0) : 50)
 </script>
 
 <article class="d669-glass oracle" aria-label="Scholar's Oracle">
@@ -42,7 +44,11 @@
     Begin Oracle study mission
   </button>
   <details>
-    <summary>Five-competency evidence</summary>
+    <summary>
+      {course.study.useBlueprintLength
+        ? course.content.sections.length + '-section evidence'
+        : 'Five-competency evidence'}
+    </summary>
     <div class="competencies">
       {#each oracle.cards as c}<section>
           <h4>{c.title}</h4>
@@ -56,7 +62,13 @@
     <h4>Assessment improvement</h4>
     {#if analysis.latest}
       <div class="summary">
-        <div><strong>{analysis.latest.score * 2}%</strong><small>Latest rehearsal</small></div>
+        <div>
+          <strong>
+            {course.study.useBlueprintLength
+              ? Math.round((100 * analysis.latest.score) / analysis.latest.items.length)
+              : analysis.latest.score * 2}%
+          </strong><small>Latest rehearsal</small>
+        </div>
         <div>
           <strong>
             {analysis.delta === null ? '—' : (analysis.delta > 0 ? '+' : '') + analysis.delta + ' pp'}
@@ -73,7 +85,9 @@
         other practice.
       </p>
       {#if locked}<p class="exam-lock" role="status">
-          Answer reviews are hidden while your 50-question rehearsal is in progress. They return after you submit it.
+          Answer reviews are hidden while your {course.study.useBlueprintLength
+            ? study.session?.ids.length
+            : 50}-question rehearsal is in progress. They return after you submit it.
         </p>{:else}
         <details>
           <summary>Review latest exam errors ({analysis.errors.length})</summary>
@@ -88,7 +102,9 @@
             </section>{:else}<p>All answers in this rehearsal were correct.</p>{/each}
           <a href="#/journal">Open Grimoire for repair</a>
         </details>{/if}
-    {:else}<p>Complete a 50-question rehearsal to establish a baseline. A second rehearsal enables comparison.</p>{/if}
+    {:else}<p>
+        Complete a {testLength}-question rehearsal to establish a baseline. A second rehearsal enables comparison.
+      </p>{/if}
   </section>
   <details>
     <summary>Priority repair topics ({analysis.topics.length})</summary>
@@ -117,12 +133,14 @@
     </details>{/if}
   <details>
     <summary>Completed rehearsal history ({oracle.history.length})</summary>{#if !oracle.history.length}<p>
-        No verified completed 50-question rehearsals recorded.
+        No verified completed {testLength}-question rehearsals recorded.
       </p>{:else}{#each oracle.history.slice(-5).reverse() as a, i}<section>
-          <h4>Rehearsal {oracle.history.length - i}: {a.score}/50 ({a.score * 2}%)</h4>
+          <h4>
+            Rehearsal {oracle.history.length - i}: {a.score}/{testLength} ({Math.round((100 * a.score) / testLength)}%)
+          </h4>
           {#each a.sections as s}<p>{s.title}: {s.correct}/{s.total}</p>{/each}
         </section>{/each}{/if}<button class="portal" {disabled} onclick={onRehearsal}>
-      Start rotating 50-question rehearsal
+      Start rotating {testLength}-question rehearsal
     </button>
   </details>
   <small>

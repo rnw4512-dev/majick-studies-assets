@@ -58,9 +58,9 @@ export function createOracle(
     const history = assessmentHistory(study)
       .filter(
         a =>
-          a.ids.length === 50 &&
-          new Set(a.ids).size === 50 &&
-          a.choices.length === 50 &&
+          (engine.useBlueprintLength ? engine.isAssessmentLength(a.ids.length) : a.ids.length === 50) &&
+          new Set(a.ids).size === a.ids.length &&
+          a.choices.length === a.ids.length &&
           a.ids.every((id, i) => byId.get(id)?.options.includes(a.choices[i])),
       )
       .map(a => {

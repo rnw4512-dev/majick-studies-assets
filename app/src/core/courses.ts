@@ -14,6 +14,7 @@ import type { CourseContent } from './course/content'
 import type { StudyEngine } from './course/study'
 import type { Rehearsal } from './pa-rehearsal'
 import type { CourseId } from './course-ids'
+import type { PrivateGrimoire } from './scholars-grimoire'
 import { createCourseTools, type CourseTools } from './course/tools'
 import { d669Observatory } from './d669-observatory'
 import { d669Adaptive } from './adaptive-learning'
@@ -35,6 +36,7 @@ export type Course<Id extends string = CourseId> = {
   study: StudyEngine
   /** Observatory, adaptive review, exam helpers, OA readiness, Scholar's Oracle and Memory Vault. */
   tools: CourseTools
+  grimoire?: PrivateGrimoire
   /** Course-specific extras; screens show them only when present. */
   features: {
     /** The classic realm games (Guardian Gauntlet, Hex Breaker, …) in the Game Realm. */

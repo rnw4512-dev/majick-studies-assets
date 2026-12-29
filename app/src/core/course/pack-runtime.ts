@@ -3,6 +3,7 @@ import { studyCourses } from '../course-ids'
 import { createCourseContent } from './content'
 import { createStudyEngine } from './study'
 import { createCourseTools } from './tools'
+import { createPrivateGrimoire } from '../scholars-grimoire'
 import { previewCoursePack, type CoursePackV1 } from './pack-import'
 
 export function createPackRuntime(
@@ -26,7 +27,13 @@ export function createPackRuntime(
     key: namespace + ':studyV1',
     receipts: namespace,
     rewards: true,
+    memoryKey: namespace + ':memoryVaultV1',
+    useBlueprintLength: true,
   })
+  const grimoire = createPrivateGrimoire(
+    namespace + ':grimoireV1',
+    pack.questions.map(q => q.id),
+  )
   return {
     issues: [],
     runtime: {
@@ -36,7 +43,8 @@ export function createPackRuntime(
       assessment: pack.assessment,
       content,
       study,
-      tools: createCourseTools(content, study),
+      tools: createCourseTools(content, study, s => grimoire.read(s).pins),
+      grimoire,
       // New packs opt into exam day only when an actual approved OA blueprint exists.
       // Classic games are not enabled until the reusable game registry is connected.
       features: { examDay: pack.assessment === 'OA' && !!pack.blueprint },
