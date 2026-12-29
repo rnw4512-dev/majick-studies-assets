@@ -701,47 +701,47 @@
    {
     "id": "pants-plum-buttoned",
     "name": "Plum button trousers",
-    "sha256": "675776635641167185975c903c3bcc96c08ff0542a2fd57112a6bebea9caff36"
+    "sha256": "0506888ad4da896bb1486f3e91e67cc3abfbbcc160b25ee41434d7e948d79658"
    },
    {
     "id": "pants-forest-drawstring",
     "name": "Forest drawstring trousers",
-    "sha256": "0080abf8a6ed2d73445525cef56fcdb024895b8d0fa7cbef7ea6a280c04eec7a"
+    "sha256": "08cace876207401ea13153eefedd675bdbc09016240ce3c339568d90fb93d95d"
    },
    {
     "id": "pants-cream-wide",
     "name": "Cream wide-leg trousers",
-    "sha256": "5b94ae60c6977ff69a62ace702904c837ecd28b52649a50be340516a42810caf"
+    "sha256": "17c0804beadff8b1420662d5c5f59552471d53093acdae1f5e931ade75f43d0a"
    },
    {
     "id": "pants-wine-belted",
     "name": "Wine belted trousers",
-    "sha256": "e599c26a79073326e571f3f0d87d5513af87bcc83a9843d706017d17788fb036"
+    "sha256": "95a0ff1f808e8d3c27aef337b1575879674bdb0673222851c6483e379ad38dd0"
    },
    {
     "id": "pants-charcoal-cargo",
     "name": "Charcoal cargo trousers",
-    "sha256": "07f8ae8377d9bd7ca77f2a231b519f52109116764c624359835179defa6d605f"
+    "sha256": "9e8e6797f161c71adcf022607319bba3cb5564bc5a1e655b5477ca505d40ce1c"
    },
    {
     "id": "pants-navy-sash",
     "name": "Navy sash trousers",
-    "sha256": "a950c23b8e8f74b7e3ae56ef5fc1774986a8bb5868e158176cecd1489ddcc2f6"
+    "sha256": "d7132958c16014638e2e4462f933a93492985eebe32bb818fce879613f5ec2e0"
    },
    {
     "id": "pants-black-gold",
     "name": "Black gold-trim trousers",
-    "sha256": "6d59c60297d42131135b9bc9e7758e55a25f8daa8c9aba383c4dfb5943abb99d"
+    "sha256": "0c7af8f9df503faa1caf2ef0fe8cb392954a52d95e836b35f7dfe2bc5c712366"
    },
    {
     "id": "pants-plum-star",
     "name": "Plum star trousers",
-    "sha256": "a4b8a633cd28cee98e95b93c361b58b7c6018e558f247384e6e97b249a84e8c8"
+    "sha256": "dd0c2084ec9a786a36590ccfcd0f405927d3cd4f2fd89735e6d22699ec7fb3c0"
    },
    {
     "id": "pants-brown-chain",
     "name": "Brown pinstripe chain trousers",
-    "sha256": "6e1fe77147291e87f19f36c5079bedbfed2b502546fd1433482348891c0c3757"
+    "sha256": "81e903629039cf0119f08fde4df4f7cd4c7d0ab3568a3f5e56c28d95ddf0373b"
    },
    {
     "id": "skirt-teal-long",
@@ -836,240 +836,242 @@
    {
     "id": "bottom-brown-trousers",
     "name": "Brown trousers",
-    "sha256": "d8f35550486addaa37ec74e2b820f4f818ea27cf41f3723f01045e9aed737758"
+    "sha256": "00ad735784cc9bef5b6c323565590d9c43f4db114b9bdec321857cb7074f3910"
    },
    {
     "id": "bottom-forest-trousers",
     "name": "Forest trousers",
-    "sha256": "91155825dc5c8f093cc799d43f71c14b6d83b8f8478b14bcf670cd0f8abb2636"
+    "sha256": "0bd6eedcdd7d3e8865e9c21f6865be3f4b805e5d172c11a227052f2e363e0ebf"
    },
    {
     "id": "bottom-cream-trousers",
     "name": "Cream trousers",
-    "sha256": "5572b89d8a1e2c0d6961198f8eca034d799fd5cca514ac2ab3e913b5e7526b02"
+    "sha256": "ecf56ecbaacc0a29450d6089bf8cb6182e7c539aee174b13a9c1564b5a818e97"
    },
    {
     "id": "bottom-wine-trousers",
     "name": "Wine trousers",
-    "sha256": "679147d50a5c00d41342285e4f3deac521a83be2e5d8ef00c2a05fc6d1d426f9"
+    "sha256": "cffd066874192162a023d601c3cb1018e9a7b700902c2c2c5dfe80011a7f9326"
    },
    {
     "id": "bottom-navy-pinstripe-trousers",
     "name": "Navy pinstripe trousers",
-    "sha256": "9489079d54031929cec9bb2ee5e625327b74321ed2f76dba17eb4ae5e640498b"
+    "sha256": "a42707c6a3877a71b93d0951b17d2a321b912a363b036f4d0084ad3645fa87a4"
    },
    {
     "id": "bottom-charcoal-trousers",
     "name": "Charcoal trousers",
-    "sha256": "79e33a6fccf1435eb51dcd044e767c42e1b14583de1e626d0fcdb891ed8b5ff3"
+    "sha256": "ac447e68e28dd1c834d2f91026e05b3ef30ba3528238b4abbd2f2d5984e62251"
    },
    {
     "id": "jeans-black-chain",
     "name": "Black chain jeans",
-    "sha256": "73d25a4c593de1d3f868bdec494fe76b76f028bc020e6bcff720da245363df76"
+    "sha256": "1aa1f977fea67ef11f0ae5e9d7e535db2087acfc663c784ef14464d880aeefd1"
    },
    {
     "id": "jeans-wine-buckle",
     "name": "Wine buckle jeans",
-    "sha256": "f3a2e6eca37c04d13bfcbdd11a279fe8475828859ee3f01d9a23ce2ce9ff2171"
+    "sha256": "b7145737127218307ed35d476000f6fb1e20657664c13fd8dfd251461e9d620c"
    },
    {
     "id": "jeans-forest-embroidered",
     "name": "Forest embroidered jeans",
-    "sha256": "489be3cf743713306ab2077b094558029cdc8181c5b8e1bef2c9165aba0c88d6"
+    "sha256": "6b66fdce05f7cf8ae79ad1c73885cb3de0d249e188f4019f11711e939b52f9ed"
    },
    {
     "id": "jeans-charcoal-cargo",
     "name": "Charcoal cargo jeans",
-    "sha256": "27321b757628781fae3edf43b7dbb7b4b0263c9f36cbe9d88f853e649db4c99b"
+    "sha256": "55abc8b8c8d977a55ecd0db806481deda22abd6e00da460e52c26bd4a3970808"
    },
    {
     "id": "jeans-navy-flared",
     "name": "Navy flared jeans",
-    "sha256": "c9e0d57a3d21b8fef1448057fa96071682b3c9f12e45153c2cd3d84471ab29f8"
+    "sha256": "92c3b3a42d224992f2279ed451e8b1b6ca32b9b1cf190d5ec85a2974b24c0952"
    },
    {
     "id": "jeans-plum-belted",
     "name": "Plum belted jeans",
-    "sha256": "47217f5ff26b60f6570eea2ce91d7e6bc09e0c469b0123b5c931d62046c47269"
+    "sha256": "656bde40e8f438943fd447d10388400ee699eb451fc541a4d3b21c2b6163361b"
    },
    {
     "id": "bottom-black-arcane-jeans",
     "name": "Black arcane jeans",
-    "sha256": "7f5faa18ed7b520723638789bd2f4f409bf25f33e188b10c0aa898c62f5d0a81"
+    "sha256": "40384ca55152807fc21a0715701707d7ff133a96b52e7c05ee29f0bdb4436421"
    },
    {
     "id": "bottom-black-training-cargo",
     "name": "Black training cargo pants",
-    "sha256": "e87a65198e86c45ed773eccae5eba801247eedf6c99d15fa632d8dc4cf88ed17"
+    "sha256": "e364204e81ee6ce841f706cb424564a3942fe45beabdc75d2e436b5c3eefb3ff"
    },
    {
     "id": "bottom-indigo-celestial-jeans",
     "name": "Indigo celestial jeans",
-    "sha256": "c8d4721621f7cefead033b4ee6600677bf5cc55e673c7b22f4b95339c0acf172"
+    "sha256": "dae310c28d65a29680e0362c8dbffe2a0862fa2b8e09a30690758e01c77ff923"
    }
   ],
   "top": [
    {
     "id": "vest-plum",
     "name": "Plum embroidered vest",
-    "sha256": "2e22e4f01b0deab100e66573e5bb55d22c31b13a6aac84d0814e4c33b6a34918"
+    "sha256": "1a9cd14b1ea347ddf2c46c0f6ab659e4fb5f7f990c56b990f2130978aef60f47"
    },
    {
     "id": "vest-black-brocade",
     "name": "Black brocade vest",
-    "sha256": "d6bf2d90cd79ded18997821bbe701279a8813024416e91802134b02b180f9e00"
+    "sha256": "f07f6467f894c6ad1d373723644cecb0c3d5df72b104e8bf6a6a0f12db1d515e"
    },
    {
     "id": "vest-wine-laced",
     "name": "Wine laced vest",
-    "sha256": "02882b293a33b6845ed57c547ceaffc508dee4e706fdc028987c885b5c7551f4"
+    "sha256": "5f3b1a61ee9b7fb5a910248213a27f907fbd5e56927639b287046524fb64a321"
    },
    {
     "id": "top-cream-jabot-blouse",
     "name": "Cream jabot blouse",
-    "sha256": "ac3b8f906e1e332eea18eb3198f051daaafe33c9217616aaff052a5c0fadfc8c",
+    "sha256": "494846111733aa0e2f92ddf8e52af4f6f3e521bbd593cba6b6bbaf2f61c9c23d",
     "cuff": true
    },
    {
     "id": "top-plum-off-shoulder-blouse",
     "name": "Plum off-shoulder blouse",
-    "sha256": "24b086205658bbdc9f08c7c8a1c6b440b7b6f3e04cb0c3a88caf2956bf83ea75",
+    "sha256": "4a45d25e385dde0c21860f7b9c2259c1c9ae0eebce71feaf701b1f4926a6532a",
     "cuff": true
    },
    {
     "id": "top-forest-collared-blouse",
     "name": "Forest collared blouse",
-    "sha256": "f9a1e9dec59354d33bf13063d91f84a00cb7d615889a58f3388c7288e7b6e39b",
+    "sha256": "6593f3dd85c432be04ea36a0a47b302f860bb90aff2542062eadfd0ffcb5fb01",
     "cuff": true
    },
    {
     "id": "top-wine-keyhole-blouse",
     "name": "Wine keyhole blouse",
-    "sha256": "e9674338bfc49780e17cc6df5ae80eb87cec85f5f637e22bc3752e583eb7dcf9",
+    "sha256": "6a8f6d377e5020f467e9d84357942344a9bcd819cfaf99438efa49d2e379cca3",
     "cuff": true
    },
    {
     "id": "top-black-wrap-blouse",
     "name": "Black wrap blouse",
-    "sha256": "7ec6cd4aed179bdaf0f9b4c56e677d3c2b7e91f2a19aeb2744759998154bcc40",
+    "sha256": "df00763917127e8f8be633ba4c107bfdfdb9ab191f42b2c14669cfeabca107c4",
     "cuff": true
    },
    {
     "id": "top-cream-bow-blouse",
     "name": "Cream bow blouse",
-    "sha256": "e489cdf2d1c6a6e5cc6bd6967b1bdcec7e6cfca235eea4db7aed9ac772a1d6d7",
+    "sha256": "eb64bb47b48a14f7936af414b9b323d4a552d4718b00b15414afe6fd4d4d8c44",
     "cuff": true
    },
    {
     "id": "top-cream-ruffle-collar-blouse",
     "name": "Cream ruffle-collar blouse",
-    "sha256": "445c66cb57d1f83eba8c72127a24cea9300dd07c11656e9d8c344d5243f09130",
+    "sha256": "457a02fcb953718d916b6f9dfc1c361ce4931acaa29d1d7f866262b0c95aa0a7",
     "cuff": true
    },
    {
     "id": "top-forest-cable-sweater",
     "name": "Forest cable sweater",
-    "sha256": "aff666e6683e8e4bda6035fe0ccf2ea471290eef57481dafbcdb65e56f1d8003",
+    "sha256": "1c0c3cfbfe195508575c7a883efd909891aba4b895492d336afb4d2e1d1558c7",
     "cuff": true
    },
    {
     "id": "top-wine-collared-shirt",
     "name": "Wine collared shirt",
-    "sha256": "c410cade886d973188e9b1b57c2b7e61b6cb623a2013e542e4b270e51ee524cc",
+    "sha256": "e89912574fbd9fbff6972821cc8d3bc4777de94332010a5fb6c31f5e18633acd",
     "cuff": true
    },
    {
     "id": "top-cream-embroidered-blouse",
     "name": "Cream embroidered blouse",
-    "sha256": "5a8eb9e22a265258934134b1b68704c375c6dff3e83a8a25c8a736ce31de56fa",
+    "sha256": "710b73038deecbb5537c914575b73a00b393a77552ab2cb18757bab99d7ab07a",
     "cuff": true
    },
    {
     "id": "top-navy-vest-over-blouse",
     "name": "Navy vest-over-blouse",
-    "sha256": "3fb852ad2510faa3d9cce24d2631fc48960d4f6ebf111aaab54530f996ece7b2",
+    "sha256": "f72da753846fa40521a6a2c798f53793eb03d9002e220b0e112ebd76436df833",
     "cuff": true
    },
    {
     "id": "top-black-ribbed-turtleneck",
     "name": "Black ribbed turtleneck",
-    "sha256": "452f8d424a082d22fb39872203e4d4e2e276fdef61b79fdd897ac41db5b00d8a",
+    "sha256": "29b1ee02ef3e499abf2cfea892491559ab6c1d5e829e61521511fe1320b78ed4",
     "cuff": true
    },
    {
     "id": "vest-navy-double-breasted",
     "name": "Navy double-breasted vest",
-    "sha256": "fc58b2fb923bda5f6cec25ec55b595d4c26728deb8884c7171aa639b2171b6b5"
+    "sha256": "2c8aef90a9e3f8e1d93a95ae1eea7a8e8326c8e0c60c40a81af6d970e5d2bdec"
    },
    {
     "id": "vest-forest-embroidered",
     "name": "Forest embroidered vest",
-    "sha256": "20c2d2f61198cf7ff9837622e0a9c8e220d298cb2447cbca92800660f98f16d0"
+    "sha256": "5e0bdf75a4fcc07dfe2dac83b14675102539db602677ad20fb18476dc30074ec"
    },
    {
     "id": "hoodie-black-zip",
     "name": "Black zip hoodie",
-    "sha256": "ea9498ec2740c8df236050d5ea5a6d032e9c26038f56d70789e9093a3e06104f",
+    "sha256": "bac278f44700bf98bc72ec4639c6595968952ccccaf52c1b721961d2b36755b5",
     "cuff": true
    },
    {
     "id": "hoodie-plum-cropped",
     "name": "Plum cropped hoodie",
-    "sha256": "b381e8a89b15f2420100c9c6c0f497f482bba1d4b78214f0bb702d5cc2c4f60e",
+    "sha256": "4997d42376d99411c588fdc91659062d3c6f3a65cbac405a63184bd6c5efc48d",
     "cuff": true
    },
    {
     "id": "hoodie-forest-laced",
     "name": "Forest laced hoodie",
-    "sha256": "25c2b2dee10ab393e2d688ec8de2fae88e61d8c48bb945c19e657c3f0a4b24aa",
+    "sha256": "8ebb7a324313f88bba8a0d6930e784b925148ea12da2a95ed737040868bfe92e",
     "cuff": true
    },
    {
     "id": "hoodie-cream-knit",
     "name": "Cream knit hoodie",
-    "sha256": "aa3c1337e63918bd778bc9e5624dd953cca4819fe01bddf6a88be380b5c8a08f",
+    "sha256": "373cfaada9043986eab9b53e931f64bdf5d3a6604c687180f06719aff54d965d",
     "cuff": true
    },
    {
     "id": "hoodie-wine-belted",
     "name": "Wine belted hoodie",
-    "sha256": "63c7f58cbf031c1c75f0802b906cf9f779707441ef75e5f621dfad30d941e245"
+    "sha256": "3d6614f2153e797576e5f12bb248ba4aa8ce897f879b3394948257f196ccac33",
+    "cuff": true
    },
    {
     "id": "hoodie-navy-celestial",
     "name": "Navy celestial hoodie",
-    "sha256": "6363d7c17239b5f9e1c2e546d39ddd5c13ceeba83878e8db5e50afe5edcd3fd4",
+    "sha256": "f70f1ab45f3efb0c0f211cc4b4c3c4db13a50ec09cf754036d84e752fc819c07",
     "cuff": true
    },
    {
     "id": "top-forest-starbound-zip-hoodie",
     "name": "Forest starbound zip hoodie",
-    "sha256": "5edb000d432566a074258b405eaf6ecf65921e02f6372dd10943899d19d0f347",
+    "sha256": "79323ff0fb629ee20f0b5adee8651b1d2543784410e93a510bed00e72a686b3d",
     "cuff": true
    },
    {
     "id": "top-navy-training-jacket",
     "name": "Navy training jacket",
-    "sha256": "696b12b74f44809e0bc10ff2fccc25024d27edff2dfee696d0e2f3dbae1a7c82",
+    "sha256": "1310693d188e7208429362cc80d69166b6a29fed85352266f9dc4360230a344e",
     "cuff": true
    },
    {
     "id": "top-plum-celestial-hoodie",
     "name": "Plum celestial hoodie",
-    "sha256": "552b86ebd732d4e55a91115424441e073fd3befd21952a9d5fdda653bfba897d"
+    "sha256": "e137b24e1f23bc98c3cf9a03a90ea6bf45962b2cd1ca04cbfcd2dee892294faf",
+    "cuff": true
    },
    {
     "id": "vest-forest-brocade",
     "name": "Forest brocade vest",
-    "sha256": "8331a62ab1f405bbce6ec001d948ab863251eebfc7addc77832a681d91062acf"
+    "sha256": "f0a711a55e8dcd1b2d57fb59994b6601bdaaa46e6c70c4a54a5f5b9defae75e2"
    }
   ],
   "dress": [
    {
     "id": "dress-burgundy-layered",
     "name": "Burgundy ruffled gown",
-    "sha256": "844aad153013615967a20d7f8ec5afffb04ede206f37ed2a9e539a3e475a9414",
+    "sha256": "5744545524d0826ea63f054545caae70ff0582d70c1f6380cbff3f2b3fc8f976",
     "cuff": true
    },
    {
@@ -1085,7 +1087,7 @@
    {
     "id": "dress-forest-pinafore-gown",
     "name": "Forest pinafore gown",
-    "sha256": "ec150ef03a62708dcd5c5f0d089bf17f34b8c595b4c1d7b197a2353abb557a1a",
+    "sha256": "ab319ba7a85c58b66906c3f950a4c24afc9a873dbab9a9c248f78d8075e0cbad",
     "cuff": true
    },
    {
@@ -1096,74 +1098,79 @@
    {
     "id": "dress-black-collared-gown",
     "name": "Black collared gown",
-    "sha256": "871652886e18b5884343469602786c290dea6c3ff5af11d2325887a8b26bce07",
+    "sha256": "2093d9acab53a11f2dc31b36ed293a7667d6300ef98a9ee6d0c87d8c1f938c96",
     "cuff": true
    },
    {
     "id": "dress-ivory-belted-gown",
     "name": "Ivory belted gown",
-    "sha256": "5bc2a00d56a54b7bb8ff059db1c1e07640aa9c8f47f013d7937be64e01504293",
+    "sha256": "b018a97caed37de49f07a84d606d41e27b29e5881ac05d5f2d54b0826604e98d",
     "cuff": true
    },
    {
     "id": "dress-wine-ruffle-collar",
     "name": "Wine ruffle-collar dress",
-    "sha256": "5fff1a39ad6b53fcbed285fff998eb09f2c0cba9e03e49c360f1344164ccff18",
+    "sha256": "c3f82b16624471ed44fb2369375e2b202a18cc962590cb9307791e7db509873e",
     "cuff": true
    },
    {
     "id": "dress-forest-pinafore",
     "name": "Forest pinafore dress",
-    "sha256": "d922ea1bd958a862ed267749dbafc9030b64f743427626563b279c1fcf1e3da5",
+    "sha256": "aa8f910d2109c037ad7749c7c06c6763251e1213d9914a809c384ce3056e7c38",
     "cuff": true
    },
    {
     "id": "dress-navy-jabot",
     "name": "Navy jabot dress",
-    "sha256": "ebac0b4a5382628ddfe61258eb50a8d6247145a40c10751ece987935fe588dd0",
+    "sha256": "527c45b3289daeb00efa2c37190b186d8febff2688fe1b793bd92a08c87121b5",
     "cuff": true
    },
    {
     "id": "dress-cream-cable-sweater",
     "name": "Cream cable sweater dress",
-    "sha256": "f15e625e00c540a7454b2da8c6065149efa2cd94f6931e3a6aa666f0f0fbc4a5",
+    "sha256": "4001024e3aa6bbfb2f2af45f4691f5e7a33af6051a5c2eb63cc541d6063a3521",
     "cuff": true
    },
    {
     "id": "dress-wine-caped",
     "name": "Wine caped dress",
-    "sha256": "270226e667108dc1c47919e3eef6a38c3b43ebbd6a223ce03a6c416525894487"
+    "sha256": "270226e667108dc1c47919e3eef6a38c3b43ebbd6a223ce03a6c416525894487",
+    "cuff": true
    },
    {
     "id": "ballgown-plum-celestial",
     "name": "Plum celestial ballgown",
-    "sha256": "e0e635ecb6ab8b99812ed3d7ef8f24a544a3fa3d7ffdf9c31193a3a97dc536fd"
+    "sha256": "e0e635ecb6ab8b99812ed3d7ef8f24a544a3fa3d7ffdf9c31193a3a97dc536fd",
+    "cuff": true
    },
    {
     "id": "ballgown-forest-embroidered",
     "name": "Forest embroidered ballgown",
-    "sha256": "d178d79a2019b9f7e1767cdc47a6e4a6db656621a6e941112886564f14c2c8f2"
+    "sha256": "d178d79a2019b9f7e1767cdc47a6e4a6db656621a6e941112886564f14c2c8f2",
+    "cuff": true
    },
    {
     "id": "ballgown-wine-ruffled",
     "name": "Wine ruffled ballgown",
-    "sha256": "856b5cc0840467327e3a6e6b21ca5dce081cd0fa2ab4996713690c01e1b07318"
+    "sha256": "856b5cc0840467327e3a6e6b21ca5dce081cd0fa2ab4996713690c01e1b07318",
+    "cuff": true
    },
    {
     "id": "ballgown-ivory-moon",
     "name": "Ivory moon ballgown",
-    "sha256": "a169632d553cde1369d82b240bfb3d0660fd39fbd5530138e8515d0782eac68f",
+    "sha256": "8ea5b276422cfa74a2b6d8d8fd3e51f105d4158f882a17b9af90b1acdeadf089",
     "cuff": true
    },
    {
     "id": "ballgown-black-gold",
     "name": "Black gold ballgown",
-    "sha256": "1f1b5807890c0eccecce9df2b45098b9f07b8bb4d061273fe3991a75ae02b22a"
+    "sha256": "1f1b5807890c0eccecce9df2b45098b9f07b8bb4d061273fe3991a75ae02b22a",
+    "cuff": true
    },
    {
     "id": "dress-plum-scholar-day",
     "name": "Plum scholar day dress",
-    "sha256": "0f9f91d52e39491ec403acda4e1f43f597934d8abf9dd16bad139d83ad6cd4cc",
+    "sha256": "7f43add01d4e1b855a54994ceb62a37e07e0503e45e4655144c150669e3dce72",
     "cuff": true
    },
    {
@@ -1176,17 +1183,17 @@
    {
     "id": "robe-black-fur",
     "name": "Black fur-collar robe",
-    "sha256": "6c06d22ccd82910648456976a3cf25a80f427a29ba3bd5d3a7a8c4b5a8b5fd85"
+    "sha256": "f674be973c1ebb4124f28850bdc0dabc252cd5f5e5000c5f3c220ef85d692755"
    },
    {
     "id": "robe-burgundy-gold",
     "name": "Burgundy gold robe",
-    "sha256": "0f6bae1f7375b0c3f542ad6b36818506cabb7f660367931240204261fabbe7f4"
+    "sha256": "a3f6a6f0dd73d750e036706ae03d4b633863a170177788fca3b5dd5877829eaa"
    },
    {
     "id": "robe-forest-embroidered",
     "name": "Forest embroidered robe",
-    "sha256": "6522805e207e8426b7e59809b44ca003635b572a097cf7c54a2a109a2b7ca725"
+    "sha256": "c47f2573712da83108174a5ed1b7d98a683070986a608dca1b2647229c7c37bd"
    },
    {
     "id": "robe-ivory-fur",
@@ -1201,7 +1208,7 @@
    {
     "id": "robe-purple-embroidered",
     "name": "Purple embroidered robe",
-    "sha256": "3d5b2dff4d2257e14f3242dc925cbd78bdf75897eaf018d511711e89fedc615b"
+    "sha256": "55a6a4b9a70e3763f5c10e1715eb0567f2f4ead4e3ebacb3c19e518be53f2b07"
    },
    {
     "id": "cloak-purple-fur",
@@ -1211,12 +1218,12 @@
    {
     "id": "outerwear-plum-caped-long-coat",
     "name": "Plum long coat",
-    "sha256": "9f78e2c858c7b44e7f6207354fc654e5fb3f223f406c77bc6d94527370b371a9"
+    "sha256": "110f8732ac88d8864db0acdc4f92c2255f62006e3441478fed12449a89f2bee1"
    },
    {
     "id": "outerwear-forest-hooded-cloak",
     "name": "Forest hooded cloak",
-    "sha256": "d9f6752b81940fdf164268bcedbeb46a50c7dc051eca71f930a4aeaf2742898f"
+    "sha256": "3aa6986fdba36cd2115e58ad509079b4f31476695da84d0d98c07d7f0c71aa92"
    },
    {
     "id": "outerwear-brown-collared-jacket",
@@ -1226,12 +1233,12 @@
    {
     "id": "outerwear-forest-cropped-jacket",
     "name": "Forest cropped jacket",
-    "sha256": "26c0404cfa02c551d530d5e9685c62b7977ddf3bb1ac9366288855d764fd159e"
+    "sha256": "b71d6f827ec4a342e5f5c4d35d934818ab7db923c4ab2f693333a0352fced52e"
    },
    {
     "id": "outerwear-wine-hooded-cloak",
     "name": "Wine hooded cloak",
-    "sha256": "f1c1f2351c7df7fc69ba16a35cd0e9c80bb4e624ba3b82e4a6883750115af819"
+    "sha256": "d098be51172d4d2033fc83f74fd7b93df79708bc8dc0bd1d84538d8031c56b5c"
    },
    {
     "id": "outerwear-cream-cable-cardigan",
@@ -1246,42 +1253,42 @@
    {
     "id": "outerwear-forest-fur-collar-cape",
     "name": "Forest fur-collar cape",
-    "sha256": "0de1879ca9f66c9f3f485b141f6a3ef3b0361fd3dd3cbf82e73fbad91140e812"
+    "sha256": "1b4812be1ca6881ea601a292cf6f05fdbb82a9173d5127f38c8dc4130d5ae56e"
    },
    {
     "id": "outerwear-plum-celestial-cloak",
     "name": "Plum celestial cloak",
-    "sha256": "06566906f5510f48d577d7acb500086b6857ebf6acdfab61ba118f321abf0bcf"
+    "sha256": "aa3096b6c47f53beb433bfb3753135ced7bbeb5c95551328a9792d0aa07ed61a"
    },
    {
     "id": "robe-midnight-blue-fur",
     "name": "Midnight blue fur robe",
-    "sha256": "8d084be1c43294bded3286d1471c553b7e5fdeb6ffaf39a0652485f20e5e67d1"
+    "sha256": "7dc3618968a8e0fc4e451778d4d1f7ad5c64afda1f000cdd6fc41c4e3e09e0cf"
    },
    {
     "id": "robe-deep-wine-fur",
     "name": "Deep wine fur robe",
-    "sha256": "b4719db89e0bda87f20d3720952a800b9e8cb5a70d01f3d6609da6b838eb0536"
+    "sha256": "38f9dac0f9681759d856efda22b6a59082a286a4dd0f41620e10da437f155e47"
    },
    {
     "id": "robe-sapphire-celestial",
     "name": "Sapphire celestial robe",
-    "sha256": "c9d8b456474080d11627cf1159d0c60185e8e922f759b9c806d7eac51acf6a20"
+    "sha256": "1dc464f9db96ccbc738fb45c50c96625bb1738dd1920b569ea87dd3c3025cf33"
    },
    {
     "id": "robe-emerald-celestial",
     "name": "Emerald celestial robe",
-    "sha256": "676ef40c61d92d65562933a86b880ebbdc0357f61b241c8d4cd10fa45dc774b3"
+    "sha256": "d35260bb0d27625c5d45512228af67aeb2d23191e4f97e5a4769a216f5a785a0"
    },
    {
     "id": "robe-navy-botanical",
     "name": "Navy botanical robe",
-    "sha256": "6277909ed0ddba745c13d1031110cea21e631f2e21c3f7cd8338994e1487ae9c"
+    "sha256": "16aad27af606d2445e8bfcf4ff1a0adc2b08f9800e638cf35b7e66d00e227cfc"
    },
    {
     "id": "robe-wine-gold-lapel",
     "name": "Wine gold-lapel robe",
-    "sha256": "222e222fbb2fb51625c59a07d3e7a610b12fe202f2a36eb4133e4ceb57518a04"
+    "sha256": "fe5fc367576f3a8d79f4955ccdfdcd4eaae2b6d751dab469fbeff2312998bc26"
    },
    {
     "id": "cloak-midnight-fur",
@@ -1291,7 +1298,7 @@
    {
     "id": "outerwear-plum-fur-collar-cape",
     "name": "Plum fur-collar cape",
-    "sha256": "6f343aae8dbbd93a330c1eac53088380d80aa113ef445c8a2f6e8a3331ea42df"
+    "sha256": "155cd89c9177fa4dc7f4e8ee92a43290d175ea2b37484ff6e49aeb34b049a6bd"
    }
   ],
   "eyes": [

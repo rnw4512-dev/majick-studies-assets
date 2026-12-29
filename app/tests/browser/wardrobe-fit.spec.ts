@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
 // Wardrobe layers fit her body (tools/fit-wardrobe.py). Decodes the real art in the page and checks the pixels:
-// - her hand never covers a top's sleeve: every sleeve pixel over her hand (row 405 down) is in the top's cuff piece,
+// - her hand never covers a top's sleeve: every sleeve pixel over her hand and the forearm it reaches up into (row 393 down) is in the top's cuff piece,
 //   which is drawn over her hand, so her wrist goes into the sleeve;
 // - a coat's under-mask never cuts a see-through hole between its sleeves or below its hem.
 type Item = { id: string; cuff?: boolean }
@@ -32,7 +32,7 @@ test('sleeves cover her wrists and coats leave no holes', async ({ page }) => {
       for (const id of tops) {
         const [g, c] = await Promise.all([alpha('top/' + id + '.webp'), alpha('top/' + id + '-cuff.webp')])
         let n = 0
-        for (let y = 405; y < g.h; y++)
+        for (let y = 393; y < g.h; y++)
           for (let x = 0; x < g.w; x++) {
             const i = y * g.w + x
             if (hand.a[i] > 20 && g.a[i] > 40 && c.a[i] <= 20) n++
