@@ -2,6 +2,7 @@
   // Draws the scholar's avatar from its layers on the shared canvas. crop shows one part of the canvas
   // (x, y, width, height in canvas pixels), used for wardrobe thumbnails.
   import { avatarLayers, avatarLayerSrc, AVATAR_CANVAS, type AvatarLook } from '../../core/avatar'
+  import AvatarMotion from './AvatarMotion.svelte'
   let {
     look,
     crop,
@@ -11,6 +12,8 @@
   const base = import.meta.env.BASE_URL
   let view = $derived(crop ?? [0, 0, AVATAR_CANVAS.width, AVATAR_CANVAS.height])
   let layers = $derived(avatarLayers(look))
+  // An idle avatar moves (AvatarMotion): while it draws her, the still images below are hidden.
+  let moving = $state(false)
 </script>
 
 <div
@@ -23,6 +26,7 @@
   <div
     class="canvas"
     class:idle
+    class:moving
     style:width={(AVATAR_CANVAS.width / view[2]) * 100 + '%'}
     style:left={(-view[0] / view[2]) * 100 + '%'}
     style:top={(-view[1] / view[3]) * 100 + '%'}
@@ -37,6 +41,7 @@
         style:-webkit-mask-image={l.mask ? 'url(' + avatarLayerSrc(base, l.maskCat, l.mask) + ')' : undefined}
         style:filter={l.filter === 'none' ? undefined : l.filter}
       />{/each}
+    {#if idle}<AvatarMotion {layers} onrunning={on => (moving = on)} />{/if}
   </div>
 </div>
 
@@ -64,6 +69,12 @@
   }
   .canvas.idle {
     animation: breathe 4.5s ease-in-out infinite;
+  }
+  .canvas.moving {
+    animation: none;
+  }
+  .canvas.moving img {
+    opacity: 0;
   }
   @keyframes breathe {
     0%,
