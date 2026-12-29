@@ -24,8 +24,8 @@ import { d669MemoryVault } from './memory-vault'
 import { d670Architect } from './d670-architect'
 import type { LessonArchitect } from './lesson-architect'
 
-export type Course = {
-  id: CourseId
+export type Course<Id extends string = CourseId> = {
+  id: Id
   title: string
   /** "D669 · Early Literacy Methods" */
   label: string

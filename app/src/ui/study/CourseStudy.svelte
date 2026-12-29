@@ -28,7 +28,7 @@
     onWorkspace,
     onCorrect,
   }: {
-    course: Course
+    course: Course<string>
     workspace: Workspace
     store: LocalWorkspaceStore
     lab: boolean

@@ -1,0 +1,45 @@
+// Adapt a verified private pack to the existing study engines.
+import { studyCourses } from '../course-ids'
+import { createCourseContent } from './content'
+import { createStudyEngine } from './study'
+import { createCourseTools } from './tools'
+import { previewCoursePack, type CoursePackV1 } from './pack-import'
+
+export function createPackRuntime(
+  candidate: unknown,
+  previous?: CoursePackV1,
+  builtInIds: readonly string[] = studyCourses.map(c => c.id),
+) {
+  const preview = previewCoursePack(candidate, previous)
+  if (!preview.valid || !preview.pack) return { issues: preview.issues, runtime: undefined }
+  const pack = preview.pack
+  // Never let an import replace the existing compiled courses or their save namespaces.
+  if (builtInIds.includes(pack.id))
+    return {
+      issues: [{ path: 'id', reason: 'A built-in course cannot be replaced by an imported pack.' }],
+      runtime: undefined,
+    }
+  const content = createCourseContent(pack)
+  const namespace = 'imported:' + pack.id.toLowerCase()
+  const study = createStudyEngine(content, {
+    course: pack.id,
+    key: namespace + ':studyV1',
+    receipts: namespace,
+    rewards: true,
+  })
+  return {
+    issues: [],
+    runtime: {
+      id: pack.id,
+      title: pack.title,
+      label: pack.id + ' · ' + pack.title,
+      assessment: pack.assessment,
+      content,
+      study,
+      tools: createCourseTools(content, study),
+      // New packs opt into exam day only when an actual approved OA blueprint exists.
+      // Classic games are not enabled until the reusable game registry is connected.
+      features: { examDay: pack.assessment === 'OA' && !!pack.blueprint },
+    },
+  }
+}
