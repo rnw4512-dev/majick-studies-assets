@@ -1,6 +1,4 @@
-// Staging-only provider for the existing classic games. No new question text,
-// choices, round implementations or rewards are authored here. The actual
-// persisted classic session adapter is intentionally the next review.
+// Approved private course material for the existing classic games.
 import { createPackRuntime } from '../course/pack-runtime'
 import { assessmentEligible, type CourseQuestion } from '../course/content'
 import { realmGames, realmCount, type RealmKind } from './realm-content'
@@ -79,6 +77,10 @@ export function createPrivateGameMaterial(candidate: unknown) {
       question: (questionId: string) => content.byId.get(questionId),
       content,
       study: runtime.study,
+      // Old approved rounds stay valid if later additions change the preferred pool.
+      eligible: (kind: RealmKind, questionId: string) =>
+        kind !== 'scholar-investigation' &&
+        approved.some(q => q.id === questionId && (kind !== 'section-sort' || q.format === 'concept-sort')),
     },
   }
 }

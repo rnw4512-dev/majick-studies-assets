@@ -6,12 +6,14 @@
   import BossArena from './BossArena.svelte'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
-  import { gamesFrom, selectMatchClue, matchStar, bossRematch } from '../../core/games/session'
+  import { legacyGameSession, type GameSession } from '../../core/games/session'
+  import type { PrivateGameSession } from '../../core/games/private-game-session'
   import { gameQuestionById, lessonPosition, summarizeAnswers } from '../../core/games/analytics'
   import { gameGuardian } from '../../core/games/guardian'
   let {
     game = 'memory-constellation',
     course,
+    adapter,
     workspace,
     store,
     onWorkspace,
@@ -20,7 +22,8 @@
     onFinish,
   }: {
     game?: string
-    course: Course
+    course: Course<string>
+    adapter?: PrivateGameSession
     workspace: Workspace
     store: LocalWorkspaceStore
     onWorkspace: (w: Workspace) => void
@@ -28,13 +31,18 @@
     onReplay: () => void
     onFinish: () => void
   } = $props()
-  let r = $derived(gamesFrom(workspace.state).rounds[game])
+  let session: GameSession = $derived(adapter?.engine ?? legacyGameSession)
+  let questions = $derived(adapter?.questions ?? gameQuestionById)
+  let position = $derived(adapter?.position ?? lessonPosition)
+  let summarize = $derived(adapter?.summarize ?? summarizeAnswers)
+
+  let r = $derived(session.gamesFrom(workspace.state).rounds[game])
   let b = $derived(r.board!)
-  let clues = $derived(r.slots.map(s => gameQuestionById.get(s.id)!))
+  let clues = $derived(r.slots.map(s => questions.get(s.id)!))
   let choices = $derived(r.slots[0].options ?? [])
   let guardian = $derived(gameGuardian(workspace.state))
-  let last = $derived(b.last && gameQuestionById.get(b.last.clue))
-  let summary = $derived(summarizeAnswers(r.answers))
+  let last = $derived(b.last && questions.get(b.last.clue))
+  let summary = $derived(summarize(r.answers))
   // The Star Astrologer guards the constellation: each linked star breaks part of her ward; each wrong link costs a focus heart.
   let wrongLinks = $derived(Math.max(0, r.moves - b.linked.length))
   let ward = $derived(Math.max(0, 100 - Math.floor((b.linked.length * 100) / Math.max(1, r.slots.length))))
@@ -95,19 +103,19 @@
       if (owned) focusStar('answer')
       return
     }
-    if (await change(s => selectMatchClue(s, id, game))) {
+    if (await change(s => session.selectMatchClue(s, id, game))) {
       await tick()
       if (owned && version === focusVersion && document.activeElement === origin) focusStar('answer')
     }
   }
   async function chooseAnswer(choice: string, origin: HTMLButtonElement) {
-    if (busy || !b.selected || r.complete || b.linked.some(id => gameQuestionById.get(id)?.answer === choice)) return
+    if (busy || !b.selected || r.complete || b.linked.some(id => questions.get(id)?.answer === choice)) return
     const version = focusVersion,
       owned = document.activeElement === origin
     const id = b.selected,
-      correct = gameQuestionById.get(id)?.answer === choice
+      correct = questions.get(id)?.answer === choice
     flash = false
-    if (await change(s => matchStar(s, choice, game))) {
+    if (await change(s => session.matchStar(s, choice, game))) {
       await tick()
       flash = true
       const mayMove =
@@ -139,7 +147,7 @@
     if (list.length) list[(i + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length].focus()
   }
   async function review() {
-    const p = last && lessonPosition(last)
+    const p = last && position(last)
     if (
       p &&
       (await change(s => course.study.updateStudy(s, d => course.study.selectLesson(d, p.section, p.lesson, p.topic))))
@@ -152,7 +160,7 @@
   <GameBanner {game} complete={r.complete} label={r.complete ? 'Constellation complete' : 'Memory Constellation'} />
   <BossArena
     boss="astrologer"
-    rematch={bossRematch(workspace.state, game)}
+    rematch={session.bossRematch(workspace.state, game)}
     {ward}
     {hearts}
     damage={r.complete ? 0 : starDamage}
@@ -182,7 +190,7 @@
           x1="0"
           y1={10 + 20 * clues.findIndex(c => c.id === id)}
           x2="100"
-          y2={10 + 20 * choices.indexOf(gameQuestionById.get(id)!.answer)}
+          y2={10 + 20 * choices.indexOf(questions.get(id)!.answer)}
           visibility="visible"
           vector-effect="non-scaling-stroke"
         />{/each}
@@ -255,7 +263,7 @@
       <p>{last.why}</p>
       {#if guardian}<p>
           {guardian.name}: {guardian.lines[b.last.correct ? 'correct' : 'miss']}
-        </p>{/if}{#if lessonPosition(last)}<button class="portal" onclick={review}>Review this lesson</button>{/if}
+        </p>{/if}{#if position(last)}<button class="portal" onclick={review}>Review this lesson</button>{/if}
     </div>{/if}
   {#if r.complete}<section class="board-result">
       <h3>Constellation complete</h3>

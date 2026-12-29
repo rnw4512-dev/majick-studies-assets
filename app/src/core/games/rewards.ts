@@ -44,8 +44,28 @@ function collectible(state: WorkspaceState, id: string, label: string, kind: str
   state.inventory.gameCollectiblesV1 = all
 }
 export function grantSeal(state: WorkspaceState, id: string, correct: number, total: number) {
+  return isRewardGame(id) && seal(state, id, id.replaceAll('-', ' '), correct, total)
+}
+// Called only by the validated imported-course session adapter; separate receipts.
+export function grantPrivateRealmSeal(
+  state: WorkspaceState,
+  course: string,
+  kind: string,
+  correct: number,
+  total: number,
+) {
   if (
-    !isRewardGame(id) ||
+    !/^[A-Z][A-Z0-9]{2,15}$/.test(course) ||
+    ['D669', 'D670'].includes(course) ||
+    !['guardian-gauntlet', 'hex-breaker', 'memory-constellation', 'section-sort'].includes(kind)
+  )
+    return false
+  return seal(state, privateRealmRewardId(course, kind), course + ' · ' + kind.replaceAll('-', ' '), correct, total)
+}
+export const privateRealmRewardId = (course: string, kind: string) =>
+  'imported:' + course.toLowerCase() + ':classic:' + kind
+function seal(state: WorkspaceState, id: string, label: string, correct: number, total: number) {
+  if (
     !Number.isInteger(correct) ||
     !Number.isInteger(total) ||
     total < 1 ||
@@ -59,8 +79,8 @@ export function grantSeal(state: WorkspaceState, id: string, correct: number, to
   state.rewards.receipts[receipt] = true
   state.rewards.xp += GAME_REWARDS.sealXp
   state.rewards.crystals += GAME_REWARDS.sealCrystals
-  collectible(state, receipt, id.replaceAll('-', ' ') + ' Realm Seal', 'seal')
-  collectible(state, 'game:flourish:' + id, id.replaceAll('-', ' ') + ' aura', 'flourish')
+  collectible(state, receipt, label + ' Realm Seal', 'seal')
+  collectible(state, 'game:flourish:' + id, label + ' aura', 'flourish')
   return true
 }
 export function grantMendingSpark(state: WorkspaceState, questionId: string) {

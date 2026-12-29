@@ -1,6 +1,8 @@
 import { gameKind, gameCourse, courseParts } from './game-course'
 import { assessmentEligible, type D669Question } from '../d669-content'
 import type { WorkspaceState } from '../workspace'
+import type { CourseContent, CourseQuestion } from '../course/content'
+import type { StudyEngine } from '../course/study'
 export type Exposure = { count: number; last: number }
 export type Rotation = { clock: number; seen: Record<string, Exposure>; lastBank: Record<string, string[]> }
 export const emptyRotation = (): Rotation => ({ clock: 0, seen: {}, lastBank: {} })
@@ -16,13 +18,26 @@ function hash(s: string) {
   }
   return h >>> 0
 }
-export function rotatedBank(state: WorkspaceState, rotation: Rotation, game: string, pool: string[], count: number) {
+export type RotationContext = {
+  content: CourseContent
+  study: StudyEngine
+  questions: ReadonlyMap<string, CourseQuestion>
+}
+export function rotatedBank(
+  state: WorkspaceState,
+  rotation: Rotation,
+  game: string,
+  pool: string[],
+  count: number,
+  context?: RotationContext,
+) {
   // Fresh questions are judged against the study history of the course this game belongs to.
-  const { content, study: engine } = courseParts(gameCourse(game))
+  const { content, study: engine } = context ?? courseParts(gameCourse(game))
+  const questions = context?.questions ?? byId
   const attempts = engine.studyFrom(state.progress).attempts
   const unique = new Map<string, D669Question>()
   for (const id of pool) {
-    const q = byId.get(id)
+    const q = questions.get(id)
     if (q && assessmentEligible(q) && !unique.has(promptKey(q))) unique.set(promptKey(q), q)
   }
   if (
@@ -34,7 +49,7 @@ export function rotatedBank(state: WorkspaceState, rotation: Rotation, game: str
     throw Error('Not enough distinct eligible questions for this game.')
   const historical = new Map<string, Exposure>()
   for (const [i, a] of attempts.entries()) {
-    const q = byId.get(a.question)
+    const q = questions.get(a.question)
     if (!q) continue
     const key = promptKey(q),
       old = historical.get(key)
@@ -44,7 +59,7 @@ export function rotatedBank(state: WorkspaceState, rotation: Rotation, game: str
   if (Array.isArray(workshop))
     for (const [i, a] of workshop.entries()) {
       if (!a || typeof a !== 'object' || Array.isArray(a) || typeof a.id !== 'string') continue
-      const q = byId.get(a.id)
+      const q = questions.get(a.id)
       if (!q) continue
       const key = promptKey(q),
         old = historical.get(key)
@@ -52,7 +67,7 @@ export function rotatedBank(state: WorkspaceState, rotation: Rotation, game: str
     }
   const prev = new Set(
     (rotation.lastBank[game] ?? []).map(id => {
-      const q = byId.get(id)
+      const q = questions.get(id)
       return q ? promptKey(q) : id
     }),
   )
@@ -105,9 +120,14 @@ export function rotatedBank(state: WorkspaceState, rotation: Rotation, game: str
   if (last && ids.every((id, i) => id === last[i])) ids.push(ids.shift()!)
   return ids
 }
-export function reserveBank(rotation: Rotation, game: string, ids: string[]) {
+export function reserveBank(
+  rotation: Rotation,
+  game: string,
+  ids: string[],
+  questions: ReadonlyMap<string, CourseQuestion> = byId,
+) {
   for (const id of ids) {
-    const q = byId.get(id)
+    const q = questions.get(id)
     if (!q) continue
     const k = promptKey(q)
     rotation.seen[k] = { count: (rotation.seen[k]?.count ?? 0) + 1, last: ++rotation.clock }

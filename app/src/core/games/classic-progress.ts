@@ -53,17 +53,36 @@ function choiceValid(game: string, id: string, choice: unknown): choice is strin
   )
 }
 
+export type PracticeContext = {
+  questions: ReadonlyMap<string, CourseQuestion>
+  isClassicGame: (game: string) => game is RealmId
+  eligible: (game: string, id: string) => boolean
+  choiceValid: (game: string, id: string, choice: unknown) => choice is string | null
+  concept: (q: CourseQuestion) => ReturnType<typeof classicConcept>
+  games: (course: string) => readonly { id: RealmId; title: string }[]
+  pool: (game: RealmId) => string[]
+}
+const legacyPractice: PracticeContext = {
+  questions: gameQuestionById,
+  isClassicGame,
+  eligible,
+  choiceValid,
+  concept: classicConcept,
+  games: course => realmGamesFor(course as GameCourse),
+  pool: realmPool,
+}
+
 // Validate persisted records against the current question identities. Malformed entries
 // do not count as independent mastery. The read path never mutates the workspace.
-export function readClassicPractice(raw: unknown): ClassicPractice | undefined {
+export function readClassicPractice(raw: unknown, ctx = legacyPractice): ClassicPractice | undefined {
   if (!obj(raw) || !natural(raw.clock) || !obj(raw.byGame)) return undefined
   const out = empty()
   out.clock = raw.clock
   for (const [game, items] of Object.entries(raw.byGame)) {
-    if (!isClassicGame(game) || !obj(items)) continue
+    if (!ctx.isClassicGame(game) || !obj(items)) continue
     for (const [id, item] of Object.entries(items)) {
       if (
-        !eligible(game, id) ||
+        !ctx.eligible(game, id) ||
         !obj(item) ||
         typeof item.guided !== 'boolean' ||
         !time(item.successAt) ||
@@ -79,12 +98,12 @@ export function readClassicPractice(raw: unknown): ClassicPractice | undefined {
           r.order < 1 ||
           r.order > out.clock ||
           !time(r.at) ||
-          !choiceValid(game, id, r.choice))
+          !ctx.choiceValid(game, id, r.choice))
       )
         continue
       if (!item.guided && r === null) continue
       if (r && obj(r) && typeof r.choice === 'string') {
-        const correctChoice = r.choice === gameQuestionById.get(id)?.answer
+        const correctChoice = r.choice === ctx.questions.get(id)?.answer
         // Hex misses can include a correct correction after an incorrect claim judgment.
         if (
           (r.result !== 'miss' && !correctChoice) ||
@@ -101,11 +120,11 @@ export function readClassicPractice(raw: unknown): ClassicPractice | undefined {
 }
 
 // Questions shared across games must not become extra proof simply by changing games.
-function seenPrompts(practice: ClassicPractice | undefined, independentOnly = false) {
+function seenPrompts(practice: ClassicPractice | undefined, independentOnly = false, ctx = legacyPractice) {
   const prompts = new Set<string>()
   for (const records of Object.values(practice?.byGame ?? {}))
     for (const [id, item] of Object.entries(records)) {
-      const q = gameQuestionById.get(id)
+      const q = ctx.questions.get(id)
       if (q && (!independentOnly || item.latest)) prompts.add(promptKey(q))
     }
   return prompts
@@ -119,12 +138,13 @@ export function recordClassicPractice(
   result: ClassicOutcome,
   choice: string | null,
   at: number | null,
+  ctx = legacyPractice,
 ) {
-  if (!eligible(game, id) || !time(at)) return
-  const q = gameQuestionById.get(id)!
+  if (!ctx.eligible(game, id) || !time(at)) return
+  const q = ctx.questions.get(id)!
   // The same prompt may be encountered in multiple classic games. A repeat of that
   // prompt in another game is not new evidence of transfer.
-  const firstSeen = !seenPrompts(practice).has(promptKey(q))
+  const firstSeen = !seenPrompts(practice, false, ctx).has(promptKey(q))
   const bank = (practice.byGame[game] ??= {})
   const old = bank[id] ?? { guided: false, latest: null, successAt: null, firstSeenSuccessAt: null }
   if (!independent) {
@@ -141,14 +161,17 @@ export function recordClassicPractice(
 }
 
 /** Recover only answers still present in pre-ledger saves. Unknown dates stay unknown. */
-export function recoverClassicPractice(rounds: Record<string, GameRound>): ClassicPractice | undefined {
+export function recoverClassicPractice(
+  rounds: Record<string, GameRound>,
+  ctx = legacyPractice,
+): ClassicPractice | undefined {
   const practice = empty()
   for (const [game, round] of Object.entries(rounds)) {
-    if (!isClassicGame(game)) continue
+    if (!ctx.isClassicGame(game)) continue
     const misses = new Set(round.board?.misses ?? [])
     if (round.board)
       for (const id of misses) {
-        recordClassicPractice(practice, game, id, !round.guided, 'miss', null, null)
+        recordClassicPractice(practice, game, id, !round.guided, 'miss', null, null, ctx)
       }
     for (const a of round.answers) {
       const matchedAfterMiss = !!round.board && misses.has(a.id)
@@ -162,6 +185,7 @@ export function recoverClassicPractice(rounds: Record<string, GameRound>): Class
         correct ? (a.repair || matchedAfterMiss ? 'repair' : 'correct') : 'miss',
         a.choice,
         null,
+        ctx,
       )
     }
   }
@@ -267,17 +291,22 @@ function mergeEvidence(a: Evidence | undefined, b: Evidence): Evidence {
 }
 
 const DAY3 = 72 * 60 * 60 * 1000
-export function classicReport(practice: ClassicPractice | undefined, course: GameCourse, now = Date.now()) {
-  const games = realmGamesFor(course)
-  const independentPrompts = seenPrompts(practice, true)
+export function classicReport(
+  practice: ClassicPractice | undefined,
+  course: string,
+  now = Date.now(),
+  ctx = legacyPractice,
+) {
+  const games = ctx.games(course)
+  const independentPrompts = seenPrompts(practice, true, ctx)
   const evidence = new Map<string, Evidence>()
   const rows = games.map(g => {
-    const ids = realmPool(g.id),
+    const ids = ctx.pool(g.id),
       records = practice?.byGame[g.id] ?? {}
     for (const [id, item] of Object.entries(records)) {
-      const q = gameQuestionById.get(id)
+      const q = ctx.questions.get(id)
       if (!q) continue
-      const key = classicConcept(q).id + ':' + promptKey(q)
+      const key = ctx.concept(q).id + ':' + promptKey(q)
       evidence.set(key, mergeEvidence(evidence.get(key), { ...item, id, game: g.id }))
     }
     const report = stats(ids.flatMap(id => (records[id] ? [records[id]] : [])))
@@ -285,16 +314,16 @@ export function classicReport(practice: ClassicPractice | undefined, course: Gam
   })
   const groups = new Map<string, { info: ReturnType<typeof classicConcept>; bank: Set<string>; items: Evidence[] }>()
   for (const game of games)
-    for (const id of realmPool(game.id)) {
-      const q = gameQuestionById.get(id)!
-      const info = classicConcept(q)
+    for (const id of ctx.pool(game.id)) {
+      const q = ctx.questions.get(id)!
+      const info = ctx.concept(q)
       const group = groups.get(info.id) ?? { info, bank: new Set<string>(), items: [] }
       group.bank.add(promptKey(q))
       groups.set(info.id, group)
     }
   for (const item of evidence.values()) {
-    const q = gameQuestionById.get(item.id)!
-    const info = classicConcept(q)
+    const q = ctx.questions.get(item.id)!
+    const info = ctx.concept(q)
     const group = groups.get(info.id) ?? { info, bank: new Set<string>(), items: [] }
     group.bank.add(promptKey(q))
     group.items.push(item)
@@ -340,7 +369,7 @@ export function classicReport(practice: ClassicPractice | undefined, course: Gam
       const latestIssue = g.items
         .filter(x => x.latest && x.latest.result !== 'correct')
         .sort((a, b) => b.latest!.order - a.latest!.order)[0]
-      const q = latestIssue ? gameQuestionById.get(latestIssue.id) : undefined
+      const q = latestIssue ? ctx.questions.get(latestIssue.id) : undefined
       const reason =
         q && latestIssue?.latest?.choice
           ? (q.distractorRationales?.[q.options.indexOf(latestIssue.latest.choice)] ?? q.why)
@@ -360,7 +389,7 @@ export function classicReport(practice: ClassicPractice | undefined, course: Gam
       (a, b) =>
         a.priority - b.priority || b.missed - a.missed || b.recheck - a.recheck || a.title.localeCompare(b.title),
     )
-  const next = concepts.find(c => c.issue && realmPool(c.issue.game).includes(c.issue.id))
+  const next = concepts.find(c => c.issue && ctx.pool(c.issue.game).includes(c.issue.id))
   let recommendation: { game: RealmId; concept: string; title: string; reason: string } | undefined
   if (next?.issue) recommendation = { game: next.issue.game, concept: next.id, title: next.title, reason: next.status }
   else {
@@ -371,9 +400,9 @@ export function classicReport(practice: ClassicPractice | undefined, course: Gam
       .sort((a, b) => Number(b.kind === 'concept') - Number(a.kind === 'concept') || a.priority - b.priority)
     for (const c of partial) {
       const target = games.find(g =>
-        realmPool(g.id).some(id => {
-          const q = gameQuestionById.get(id)!
-          return classicConcept(q).id === c.id && !independentPrompts.has(promptKey(q))
+        ctx.pool(g.id).some(id => {
+          const q = ctx.questions.get(id)!
+          return ctx.concept(q).id === c.id && !independentPrompts.has(promptKey(q))
         }),
       )
       if (target) {
@@ -401,10 +430,11 @@ export function focusClassicBank(
   rotating: string[],
   count: number,
   concept?: string,
+  ctx = legacyPractice,
 ) {
   if (!practice) return rotating
   const records = practice.byGame[game] ?? {}
-  const independentPrompts = seenPrompts(practice, true)
+  const independentPrompts = seenPrompts(practice, true, ctx)
   const issues = pool
     .filter(id => records[id]?.latest && records[id].latest!.result !== 'correct')
     .sort(
@@ -414,30 +444,57 @@ export function focusClassicBank(
     )
   const selected: string[] = []
   const add = (id: string) => {
-    const q = gameQuestionById.get(id)!
+    const q = ctx.questions.get(id)!
     if (
       selected.length >= count ||
       selected.some(
         other =>
-          promptKey(gameQuestionById.get(other)!) === promptKey(q) ||
-          (gameKind(game) === 'memory-constellation' && matchKey(gameQuestionById.get(other)!) === matchKey(q)),
+          promptKey(ctx.questions.get(other)!) === promptKey(q) ||
+          (gameKind(game) === 'memory-constellation' && matchKey(ctx.questions.get(other)!) === matchKey(q)),
       )
     )
       return
     selected.push(id)
   }
-  const missed = issues.find(id => !concept || classicConcept(gameQuestionById.get(id)!).id === concept)
+  const missed = issues.find(id => !concept || ctx.concept(ctx.questions.get(id)!).id === concept)
   if (missed) add(missed)
-  const target = concept ?? (missed ? classicConcept(gameQuestionById.get(missed)!).id : undefined)
+  const target = concept ?? (missed ? ctx.concept(ctx.questions.get(missed)!).id : undefined)
   for (const id of pool) {
     if (selected.length >= 2) break
-    const q = gameQuestionById.get(id)!
-    if (!independentPrompts.has(promptKey(q)) && classicConcept(q).id === target) add(id)
+    const q = ctx.questions.get(id)!
+    if (!independentPrompts.has(promptKey(q)) && ctx.concept(q).id === target) add(id)
   }
   if (selected.length < 2 && missed) {
-    const another = issues.find(id => id !== missed && classicConcept(gameQuestionById.get(id)!).id === target)
+    const another = issues.find(id => id !== missed && ctx.concept(ctx.questions.get(id)!).id === target)
     if (another) add(another)
   }
   for (const id of [...rotating, ...pool]) add(id)
   return selected.length === count ? selected : rotating
+}
+
+export function classicPracticeTools(ctx = legacyPractice) {
+  return {
+    isClassicGame: ctx.isClassicGame,
+    read: (raw: unknown) => readClassicPractice(raw, ctx),
+    recover: (rounds: Record<string, GameRound>) => recoverClassicPractice(rounds, ctx),
+    record: (
+      practice: ClassicPractice,
+      game: string,
+      id: string,
+      independent: boolean,
+      result: ClassicOutcome,
+      choice: string | null,
+      at: number | null,
+    ) => recordClassicPractice(practice, game, id, independent, result, choice, at, ctx),
+    focus: (
+      practice: ClassicPractice | undefined,
+      game: RealmId,
+      pool: string[],
+      rotating: string[],
+      count: number,
+      concept?: string,
+    ) => focusClassicBank(practice, game, pool, rotating, count, concept, ctx),
+    report: (practice: ClassicPractice | undefined, course: string, now = Date.now()) =>
+      classicReport(practice, course, now, ctx),
+  }
 }

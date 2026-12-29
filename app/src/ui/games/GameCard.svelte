@@ -8,28 +8,14 @@
   import BossArena from './BossArena.svelte'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
-  import {
-    gamesFrom,
-    currentGameQuestion,
-    gameOptions,
-    answerGame,
-    advanceGame,
-    assistGame,
-    chooseGameRoute,
-    judgeHex,
-    inspectEvidence,
-    canAnswerGame,
-    gauntletWard,
-    gameExpected,
-    bossRematch,
-    isBossGame,
-    bossFor,
-  } from '../../core/games/session'
+  import { legacyGameSession, type GameSession, isBossGame, bossFor } from '../../core/games/session'
+  import type { PrivateGameSession } from '../../core/games/private-game-session'
   import { investigationById, academicBankIds, isClassification } from '../../core/games/realm-content'
   import { gameGuardian } from '../../core/games/guardian'
   import { summarizeAnswers, lessonPosition, gameQuestionById } from '../../core/games/analytics'
   let {
     course,
+    adapter,
     workspace,
     store,
     game,
@@ -41,7 +27,8 @@
     onReplay,
     onNextChapter,
   }: {
-    course: Course
+    course: Course<string>
+    adapter?: PrivateGameSession
     workspace: Workspace
     store: LocalWorkspaceStore
     game: string
@@ -53,28 +40,35 @@
     onReplay?: () => void
     onNextChapter?: () => void
   } = $props()
-  let r = $derived(gamesFrom(workspace.state).rounds[game])
-  let q = $derived(r && currentGameQuestion(r))
+  let session: GameSession = $derived(adapter?.engine ?? legacyGameSession)
+  let questions = $derived(adapter?.questions ?? gameQuestionById)
+  let position = $derived(adapter?.position ?? lessonPosition)
+  let summarize = $derived(adapter?.summarize ?? summarizeAnswers)
+
+  let r = $derived(session.gamesFrom(workspace.state).rounds[game])
+  let q = $derived(r && session.currentGameQuestion(r))
   let answer = $derived(r?.answers[r.index])
   let slot = $derived(r?.slots[r.index])
   let investigation = $derived(q && investigationById.get(q.id))
   let classification = $derived(isClassification(game))
-  let classroomPractice = $derived(course.id === 'D670' && (!!investigation || gameKind(game) === 'section-sort'))
+  let classroomPractice = $derived(
+    !adapter && course.id === 'D670' && (!!investigation || gameKind(game) === 'section-sort'),
+  )
   let selectedRationale = $derived(
     q && answer && !answer.correct ? q.distractorRationales?.[q.options.indexOf(answer.choice)] : undefined,
   )
   function optionLabel(value: string) {
     return value
   }
-  let expected = $derived(q ? gameExpected(game, q) : '')
+  let expected = $derived(q ? session.gameExpected(game, q) : '')
   let gameCorrect = $derived(!!answer?.correct && answer.judgmentCorrect !== false)
   let realm = $derived(!game.startsWith('whispering-library-'))
-  let ward = $derived(r ? gauntletWard(r) : 100)
-  let damage = $derived(r && answer?.correct ? gauntletWard(r, r.answers.length - 1) - ward : 0)
+  let ward = $derived(r ? session.gauntletWard(r) : 100)
+  let damage = $derived(r && answer?.correct ? session.gauntletWard(r, r.answers.length - 1) - ward : 0)
   let hearts = $derived(Math.max(0, 5 - (r?.answers.filter(a => !a.correct && !a.repair).length ?? 0)))
-  let options = $derived(r ? gameOptions(r) : [])
+  let options = $derived(r ? session.gameOptions(r) : [])
   let guardian = $derived(gameGuardian(workspace.state))
-  let result = $derived(r ? summarizeAnswers(r.answers) : undefined)
+  let result = $derived(r ? summarize(r.answers) : undefined)
   let number = $derived(r ? r.slots.slice(0, r.index).filter(s => !s.repair).length + 1 : 1)
   let busy = $state(false),
     issue = $state(''),
@@ -129,7 +123,7 @@
           r.index === pending.index &&
           q?.id === pending.id &&
           !answer &&
-          canAnswerGame(r) &&
+          session.canAnswerGame(r) &&
           options[pending.option] &&
           options[pending.option] !== r.removed
         )
@@ -147,13 +141,13 @@
     nextButton?.focus()
   }
   async function submit(choice: string) {
-    if (!q || answer || !canAnswerGame(r) || choice === r.removed) return
-    if (await change(s => answerGame(s, game, choice))) await reactToAnswer()
+    if (!q || answer || !session.canAnswerGame(r) || choice === r.removed) return
+    if (await change(s => session.answerGame(s, game, choice))) await reactToAnswer()
   }
   async function revealEvidence(index: number) {
-    if (await change(s => inspectEvidence(s, game, index))) {
+    if (await change(s => session.inspectEvidence(s, game, index))) {
       await tick()
-      if (canAnswerGame(r) && innerWidth < 820) {
+      if (session.canAnswerGame(r) && innerWidth < 820) {
         const first = card?.querySelector<HTMLButtonElement>('.game-options button:not(:disabled)')
         first?.focus({ preventScroll: true })
         first?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
@@ -161,14 +155,14 @@
     }
   }
   async function judge(value: 'valid' | 'hexed') {
-    if (await change(s => judgeHex(s, game, value))) {
+    if (await change(s => session.judgeHex(s, game, value))) {
       await tick()
       if (value === 'valid') await reactToAnswer()
       else anchor?.focus({ preventScroll: true })
     }
   }
   async function next() {
-    if (await change(s => advanceGame(s, game))) {
+    if (await change(s => session.advanceGame(s, game))) {
       await tick()
       if (r.complete) {
         const g = r.grants
@@ -185,10 +179,10 @@
     }
   }
   async function review(id?: string) {
-    const item = id ? gameQuestionById.get(id) : q,
+    const item = id ? questions.get(id) : q,
       p =
         item &&
-        (lessonPosition(item) ?? {
+        (position(item) ?? {
           section: Math.max(0, Number(item.section.replace('Section ', '')) - 1),
           lesson: 0,
           topic: 0,
@@ -231,7 +225,14 @@
     }
     const k = e.key.toLowerCase(),
       i = k.length === 1 && '12345'.includes(k) ? Number(k) - 1 : 'abcde'.indexOf(k)
-    if (!answer && canAnswerGame(r) && k.length === 1 && i >= 0 && i < options.length && options[i] !== r.removed) {
+    if (
+      !answer &&
+      session.canAnswerGame(r) &&
+      k.length === 1 &&
+      i >= 0 &&
+      i < options.length &&
+      options[i] !== r.removed
+    ) {
       e.preventDefault()
       void submit(options[i])
     }
@@ -282,7 +283,7 @@
       {#if gameCorrect && reaction > 0}<span class="card-poof" aria-hidden="true">✦</span>{/if}
       {#if isBossGame(game)}<BossArena
           boss={bossFor(game)}
-          rematch={bossRematch(workspace.state, game)}
+          rematch={session.bossRematch(workspace.state, game)}
           {ward}
           {hearts}
           {damage}
@@ -347,17 +348,17 @@
         <small>Open all three evidence cards before choosing.</small>{/if}
       {#if gameKind(game) !== 'hex-breaker' || slot?.judgment === 'hexed' || answer}<div
           class="game-options"
-          class:locked-options={!!investigation && !canAnswerGame(r) && !answer}
+          class:locked-options={!!investigation && !session.canAnswerGame(r) && !answer}
           class:star-options={gameKind(game) === 'memory-constellation'}
         >
-          {#if investigation && !canAnswerGame(r) && !answer}<small class="locked-hint">
+          {#if investigation && !session.canAnswerGame(r) && !answer}<small class="locked-hint">
               Open all three evidence cards to unlock these answers.
             </small>{/if}{#each options as option, i}
             <button
               class="portal"
               class:right={!!answer && option === expected}
               class:wrong={!!answer && answer.choice === option && !answer.correct}
-              disabled={busy || !!answer || !canAnswerGame(r) || option === r.removed}
+              disabled={busy || !!answer || !session.canAnswerGame(r) || option === r.removed}
               onclick={() => submit(option)}
             >
               <span aria-hidden="true">{String.fromCharCode(65 + i)}.</span>
@@ -448,14 +449,16 @@
           >
             {#each [1, 2, 3, 4, 5] as segment}<i class:filled={r.streak >= segment}></i>{/each}
           </span>
-        </span><span>Mending: {Object.keys(gamesFrom(workspace.state).mending).length}</span>{#if r.lightning}<span>
+        </span><span>
+          Mending: {Object.keys(session.gamesFrom(workspace.state).mending).length}
+        </span>{#if r.lightning}<span>
             {seconds ? seconds + 's' : 'Time goal reached — keep answering'}
           </span>{/if}
       </div>
       {#if !answer && !classification}<button
           class="portal"
           disabled={busy || r.usedAssist || !guardian}
-          onclick={() => change(s => assistGame(s, game))}
+          onclick={() => change(s => session.assistGame(s, game))}
         >
           Guardian Assist {r.usedAssist ? '(used)' : '(once per round)'}
         </button><small>Assisted answers don't count as independent.</small>{#if r.assistId === q.id && q.keyClue}<p>
@@ -471,13 +474,13 @@
           <button
             class="portal"
             disabled={busy || !!answer}
-            onclick={() => change(s => chooseGameRoute(s, game, 'evidence'))}
+            onclick={() => change(s => session.chooseGameRoute(s, game, 'evidence'))}
           >
             Follow the evidence
           </button><button
             class="portal"
             disabled={busy || !!answer}
-            onclick={() => change(s => chooseGameRoute(s, game, 'companion'))}
+            onclick={() => change(s => session.chooseGameRoute(s, game, 'companion'))}
           >
             Consult Guardian (story only)
           </button>
@@ -486,7 +489,7 @@
       <h2 tabindex="-1" bind:this={anchor}>Round complete</h2>
       {#if isBossGame(game)}<BossArena
           boss={bossFor(game)}
-          rematch={bossRematch(workspace.state, game)}
+          rematch={session.bossRematch(workspace.state, game)}
           {ward}
           {hearts}
           damage={0}
@@ -517,7 +520,7 @@
             </span><progress max={t.total} value={t.correct} aria-label={t.title + ' independent accuracy'}
             ></progress><strong>
               {t.correct}/{t.total}
-            </strong>{#if t.id === result.weakest?.id && gameQuestionById.get(t.id) && lessonPosition(gameQuestionById.get(t.id)!)}<button
+            </strong>{#if t.id === result.weakest?.id && questions.get(t.id) && position(questions.get(t.id)!)}<button
                 class="portal"
                 onclick={() => review(t.id)}
               >
