@@ -143,6 +143,7 @@
       {report.demonstrated} concepts demonstrated · {report.retained} demonstrated after a delay · {report.missed} need practice
     </p>
     <p>Game evidence is not a PA result or a predicted OA score.</p>
+    <a class="portal" href="#/observatory">View combined formative learning evidence</a>
     {#if report.recommendation && adapter.material.bankFor(report.recommendation.game as RealmKind).available}
       {@const rec = report.recommendation}
       <button

@@ -290,7 +290,11 @@ export function createCourseContent(definition: CourseContentDefinition) {
   // to a distinct scenario, independently correct at least 72h after an earlier
   // independently correct scenario. Missing timestamps never imply retention.
   const TRANSFER_DELAY = 3 * 86400000
-  function conceptLearningProfile(attempts: readonly PracticeAttempt[], now = Date.now()) {
+  function conceptLearningProfile(
+    attempts: readonly PracticeAttempt[],
+    now = Date.now(),
+    gameExposure?: ReadonlySet<string>,
+  ) {
     const groups = new Map<string, CourseQuestion[]>()
     for (const q of questions)
       if (q.conceptId && assessmentEligible(q)) {
@@ -305,10 +309,16 @@ export function createCourseContent(definition: CourseContentDefinition) {
       latest = new Map<string, PracticeAttempt>(),
       freshCorrect = new Set<string>(),
       freshAttempted = new Set<string>()
+    // Optional cross-source exposure is conservative: a reserved/previously
+    // encountered game prompt cannot be presented as a fresh study scenario.
+    // Default bindings keep existing study-only behavior.
+    const seenPrompts = new Set(gameExposure ?? [])
+    const normalized = (q: CourseQuestion) => q.prompt.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ')
     for (const a of attempts) {
       const q = byId.get(a.question),
-        fresh = !seen.has(a.question)
+        fresh = !seen.has(a.question) && (!gameExposure || (!!q && !seenPrompts.has(normalized(q))))
       seen.add(a.question)
+      if (q && gameExposure) seenPrompts.add(normalized(q))
       if (
         !q ||
         !assessmentEligible(q) ||
@@ -335,7 +345,7 @@ export function createCourseContent(definition: CourseContentDefinition) {
     const rows = [...groups].map(([id, bank]) => {
       const correct = bank.filter(q => latest.get(q.id)?.correct === true).length
       const misses = bank.filter(q => latest.get(q.id)?.correct === false)
-      const unseen = bank.filter(q => !seen.has(q.id))
+      const unseen = bank.filter(q => !seen.has(q.id) && (!gameExposure || !seenPrompts.has(normalized(q))))
       const times = firstCorrect.get(id),
         first = times?.size ? Math.min(...times.values()) : null
       const due = first === null ? null : first + TRANSFER_DELAY
@@ -375,8 +385,13 @@ export function createCourseContent(definition: CourseContentDefinition) {
     }
   }
   // A dedicated fresh transfer quest never substitutes a repeat for an unseen case.
-  function transferMission(attempts: readonly PracticeAttempt[], now = Date.now(), limit = 10) {
-    const rows = conceptLearningProfile(attempts, now).rows
+  function transferMission(
+    attempts: readonly PracticeAttempt[],
+    now = Date.now(),
+    limit = 10,
+    gameExposure?: ReadonlySet<string>,
+  ) {
+    const rows = conceptLearningProfile(attempts, now, gameExposure).rows
     const rank = (r: (typeof rows)[number]) =>
       r.dueFresh ? 0 : r.missed ? 1 : r.correct === 1 ? 2 : r.correct === 0 ? 3 : 4
     return rows

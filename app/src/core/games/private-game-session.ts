@@ -1,7 +1,7 @@
 import type { WorkspaceState } from '../workspace'
 import { lessonPosition, summarizeAnswers } from './analytics'
 import { classicPracticeTools, type PracticeContext } from './classic-progress'
-import { createPrivateGameMaterial } from './private-game-material'
+import { createPrivateGameMaterial, type PrivateGameMaterial } from './private-game-material'
 import { isClassification, realmGames, type RealmKind } from './realm-content'
 import { grantPrivateRealmSeal, privateRealmRewardId } from './rewards'
 import { emptyRotation, rotatedBank } from './rotation'
@@ -12,6 +12,11 @@ import { createGameSession } from './session'
 export function createPrivateGameSession(candidate: unknown) {
   const { material, issues } = createPrivateGameMaterial(candidate)
   if (!material) return { adapter: undefined, issues }
+  return { issues: [], adapter: sessionFromVerifiedMaterial(material) }
+}
+
+/** Bind the existing validated material without validating the same pack a second time. */
+export function sessionFromVerifiedMaterial(material: PrivateGameMaterial) {
   const { content, study, course } = material
   const questions = content.byId
   const isClassicGame = (id: string): id is RealmKind =>
@@ -70,17 +75,13 @@ export function createPrivateGameSession(candidate: unknown) {
     engine.startGame(state, kind, ids, false, guided, bank.ids)
   }
   return {
-    issues: [],
-    adapter: {
-      material,
-      engine,
-      questions,
-      position,
-      summarize,
-      start,
-      report: (state: WorkspaceState, now = Date.now()) =>
-        practice.report(engine.gamesFrom(state).practice, course, now),
-    },
+    material,
+    engine,
+    questions,
+    position,
+    summarize,
+    start,
+    report: (state: WorkspaceState, now = Date.now()) => practice.report(engine.gamesFrom(state).practice, course, now),
   }
 }
-export type PrivateGameSession = NonNullable<ReturnType<typeof createPrivateGameSession>['adapter']>
+export type PrivateGameSession = ReturnType<typeof sessionFromVerifiedMaterial>

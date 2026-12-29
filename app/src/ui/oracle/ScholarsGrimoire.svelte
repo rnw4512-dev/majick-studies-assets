@@ -371,6 +371,9 @@
         {:else if dueCard}
           <article>
             <small>{dueCard.question.section} · Box {dueCard.box}</small>
+            {#if dueCard.gameSuggested}<p>
+                <strong>Formative game review:</strong> independently retrieve this response to check a prior game gap.
+              </p>{/if}
             <h3 tabindex="-1" bind:this={reviewHeading}>{dueCard.question.prompt}</h3>
             <div class="memory-options">
               {#each dueCard.question.options as option}<button

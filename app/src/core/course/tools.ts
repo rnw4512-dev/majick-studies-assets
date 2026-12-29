@@ -2,6 +2,7 @@
 import type { CourseContent } from './content'
 import type { StudyEngine } from './study'
 import type { WorkspaceState } from '../workspace'
+import type { GameLearning } from '../games/game-learning'
 import { createObservatory } from './observatory'
 import { createAdaptive } from './adaptive'
 import { createExam } from './exam'
@@ -13,13 +14,14 @@ export function createCourseTools(
   content: CourseContent,
   engine: StudyEngine,
   readPins?: (state: WorkspaceState) => string[],
+  gameLearning?: GameLearning,
 ) {
   const observatory = createObservatory(content, engine)
-  const adaptive = createAdaptive(content, engine)
+  const adaptive = createAdaptive(content, engine, gameLearning)
   const exam = createExam(content, engine, observatory)
   const readiness = createReadiness(content, engine, observatory, adaptive)
   const oracle = createOracle(content, engine, adaptive, observatory)
-  const memoryVault = createMemoryVault(content, engine, adaptive, readiness, readPins)
+  const memoryVault = createMemoryVault(content, engine, adaptive, readiness, readPins, gameLearning)
   return { observatory, adaptive, exam, readiness, oracle, memoryVault }
 }
 

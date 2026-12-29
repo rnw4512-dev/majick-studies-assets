@@ -20,8 +20,8 @@
 <WorkspaceCoursePicker {choice} />
 {#if choice.privateActive}
   <p class="d669-glass">
-    Private course · Study, mastery, Grimoire, Memory Vault and approved OA practice follow this selection. Classic
-    games and PA rehearsals need compatible material.
+    Private course · Study, formative evidence, Grimoire, Memory Vault and approved OA practice follow this selection.
+    Classic games use reviewed compatible material; PA rehearsals require their own task preparation.
   </p>
 {/if}
 <CourseCreator {workspace} {store} {onWorkspace} />

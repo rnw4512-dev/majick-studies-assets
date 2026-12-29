@@ -24,6 +24,9 @@ import { d669Oracle } from './scholars-oracle'
 import { d669MemoryVault } from './memory-vault'
 import { d670Architect } from './d670-architect'
 import type { LessonArchitect } from './lesson-architect'
+import type { GameLearning } from './games/game-learning'
+import type { PrivateGameSession } from './games/private-game-session'
+import { d670GameLearning } from './games/d670-game-learning'
 
 export type Course<Id extends string = CourseId> = {
   id: Id
@@ -37,6 +40,9 @@ export type Course<Id extends string = CourseId> = {
   /** Observatory, adaptive review, exam helpers, OA readiness, Scholar's Oracle and Memory Vault. */
   tools: CourseTools
   grimoire?: PrivateGrimoire
+  /** Read-only formative evidence and linked next steps, never an exam result. */
+  gameLearning?: GameLearning
+  classicSession?: PrivateGameSession
   /** Course-specific extras; screens show them only when present. */
   features: {
     /** The classic realm games (Guardian Gauntlet, Hex Breaker, …) in the Game Realm. */
@@ -89,7 +95,8 @@ export const courses: Course[] = [
     architect: d670Architect,
     content: d670Content,
     study: d670Study,
-    tools: createCourseTools(d670Content, d670Study),
+    tools: createCourseTools(d670Content, d670Study, undefined, d670GameLearning),
+    gameLearning: d670GameLearning,
     features: { classicGames: true },
     rehearsal: d670Rehearsal,
     comparisons: d670Comparisons,

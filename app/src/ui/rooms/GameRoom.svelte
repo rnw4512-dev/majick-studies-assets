@@ -1,6 +1,5 @@
 <script lang="ts">
   import PrivateClassicRealm from '../games/PrivateClassicRealm.svelte'
-  import { createPrivateGameSession } from '../../core/games/private-game-session'
   import GameRealm from '../games/GameRealm.svelte'
   import WorkspaceCoursePicker from './WorkspaceCoursePicker.svelte'
   import { workspaceCourse } from './workspace-course.svelte'
@@ -11,11 +10,7 @@
     () => store,
     next => onWorkspace(next),
   )
-  let adapter = $derived(
-    choice.privateActive
-      ? createPrivateGameSession(choice.privateCourses.find(p => p.id === choice.course.id)).adapter
-      : undefined,
-  )
+  let adapter = $derived(choice.privateActive ? choice.course.classicSession : undefined)
   let screen = $state<{ back: () => boolean }>()
   export function back() {
     return screen?.back() ?? false

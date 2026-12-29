@@ -3,7 +3,7 @@
 import { courseById, type Course } from '../../core/courses'
 import { isCourseId } from '../../core/course-ids'
 import { readPackCatalog } from '../../core/course/pack-catalog'
-import { createPackRuntime } from '../../core/course/pack-runtime'
+import { createPrivateLearningRuntime } from '../../core/course/private-learning-runtime'
 import { courseChoice, chooseCourse } from './course-choice.svelte'
 import { PRIVATE_STUDY_SELECTION } from './private-study'
 import type { Workspace } from '../../core/workspace'
@@ -17,7 +17,7 @@ export function workspaceCourse(
   let catalog = $derived(readPackCatalog(getWorkspace().state))
   let selected = $derived(getWorkspace().state.settings[PRIVATE_STUDY_SELECTION])
   let imported = $derived(typeof selected === 'string' ? catalog.packs.get(selected) : undefined)
-  let privateRuntime = $derived(imported ? createPackRuntime(imported).runtime : undefined)
+  let privateRuntime = $derived(imported ? createPrivateLearningRuntime(imported).runtime : undefined)
   let course: Course<string> = $derived(privateRuntime ?? courseById(courseChoice.id))
   let changing = $state(false)
   let issue = $state('')

@@ -1,6 +1,7 @@
 // Approved private course material for the existing classic games.
 import { createPackRuntime } from '../course/pack-runtime'
-import { assessmentEligible, type CourseQuestion } from '../course/content'
+import type { StudyEngine } from '../course/study'
+import { assessmentEligible, type CourseContent, type CourseQuestion } from '../course/content'
 import { realmGames, realmCount, type RealmKind } from './realm-content'
 import { buildLessonGameIndex } from './lesson-game-index'
 
@@ -24,6 +25,11 @@ function distinct(items: readonly CourseQuestion[], uniqueAnswers: boolean) {
 export function createPrivateGameMaterial(candidate: unknown) {
   const { runtime, issues } = createPackRuntime(candidate)
   if (!runtime) return { material: undefined, issues }
+  return { issues: [], material: materialFromVerifiedCourse(runtime) }
+}
+
+/** Called with the already validated private runtime; do not use on unchecked packs. */
+export function materialFromVerifiedCourse(runtime: { content: CourseContent; study: StudyEngine; id: string }) {
   const { content, id } = runtime
   const namespace = 'imported:' + id.toLowerCase() + ':classic:'
   const approved = content.questions.filter(q => assessmentEligible(q) && q.options.length <= 4)
@@ -59,28 +65,26 @@ export function createPrivateGameMaterial(candidate: unknown) {
     }
   }
   return {
-    issues: [],
-    material: {
-      course: id,
-      lessons: lessons
-        .map(l => ({
-          id: l.id,
-          title: l.title,
-          sectionTitle: l.sectionTitle,
-          games: realmGames.map(g => bankFor(g.id, l.id)).filter(g => g.available),
-        }))
-        .filter(l => l.games.length),
-      games: realmGames.map(g => bankFor(g.id)),
-      bankFor,
-      // Resolve by stable question ID; the returned objects are the reviewed
-      // runtime bank, not a second set of generated game questions.
-      question: (questionId: string) => content.byId.get(questionId),
-      content,
-      study: runtime.study,
-      // Old approved rounds stay valid if later additions change the preferred pool.
-      eligible: (kind: RealmKind, questionId: string) =>
-        kind !== 'scholar-investigation' &&
-        approved.some(q => q.id === questionId && (kind !== 'section-sort' || q.format === 'concept-sort')),
-    },
+    course: id,
+    lessons: lessons
+      .map(l => ({
+        id: l.id,
+        title: l.title,
+        sectionTitle: l.sectionTitle,
+        games: realmGames.map(g => bankFor(g.id, l.id)).filter(g => g.available),
+      }))
+      .filter(l => l.games.length),
+    games: realmGames.map(g => bankFor(g.id)),
+    bankFor,
+    // Resolve by stable question ID; the returned objects are the reviewed
+    // runtime bank, not a second set of generated game questions.
+    question: (questionId: string) => content.byId.get(questionId),
+    content,
+    study: runtime.study,
+    // Old approved rounds stay valid if later additions change the preferred pool.
+    eligible: (kind: RealmKind, questionId: string) =>
+      kind !== 'scholar-investigation' &&
+      approved.some(q => q.id === questionId && (kind !== 'section-sort' || q.format === 'concept-sort')),
   }
 }
+export type PrivateGameMaterial = ReturnType<typeof materialFromVerifiedCourse>

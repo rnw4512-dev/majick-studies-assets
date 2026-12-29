@@ -1,15 +1,23 @@
 <script lang="ts">
   import type { Course } from '../../core/courses'
   import type { Study } from '../../core/course/study'
+  import type { WorkspaceState } from '../../core/workspace'
   let {
     course,
     study,
+    state,
     disabled,
     onMission,
     onRehearsal,
-  }: { course: Course<string>; study: Study; disabled: boolean; onMission: () => void; onRehearsal: () => void } =
-    $props()
-  let oracle = $derived(course.tools.oracle.scholarOracle(study))
+  }: {
+    course: Course<string>
+    study: Study
+    state?: WorkspaceState
+    disabled: boolean
+    onMission: () => void
+    onRehearsal: () => void
+  } = $props()
+  let oracle = $derived(course.tools.oracle.scholarOracle(study, Date.now(), state))
   let analysis = $derived(course.tools.readiness.examAnalysis(study))
   let locked = $derived(course.study.examInProgress(study))
   let testLength = $derived(course.study.useBlueprintLength ? (course.content.blueprint?.questions ?? 0) : 50)
@@ -38,7 +46,9 @@
   </div>
   <p>
     <strong>{oracle.mission.questions.length}-question mission:</strong>
-    {oracle.mission.repair} repairs · {oracle.mission.unseen} unseen · {oracle.mission.review} refreshers.
+    {oracle.mission.repair} repairs · {oracle.mission.unseen}
+    {course.gameLearning ? 'study-unattempted' : 'unseen'} · {oracle.mission.review} refreshers.
+    {#if oracle.mission.gameFocus}<strong>{oracle.mission.gameFocus} formative game focus.</strong>{/if}
   </p>
   <button class="portal" disabled={disabled || !oracle.mission.questions.length} onclick={onMission}>
     Begin Oracle study mission

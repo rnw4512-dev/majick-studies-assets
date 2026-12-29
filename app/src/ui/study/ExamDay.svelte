@@ -55,7 +55,7 @@
   function mission() {
     void launch(s =>
       S.updateStudy(s, d => {
-        const plan = T.oracle.oracleMission(d)
+        const plan = T.oracle.oracleMission(d, Date.now(), s)
         if (!plan.questions.length) throw Error('No eligible practice')
         S.startStudy(d, 'independent', plan.questions)
       }),
@@ -118,7 +118,14 @@
       <a class="portal" href="#/study">Resume saved session</a>{/if}
     {#if issue}<p role="alert">{issue}</p>{/if}
   </article>
-  <ScholarsOracle {course} {study} disabled={busy || unfinished} onMission={mission} onRehearsal={test} />
+  <ScholarsOracle
+    {course}
+    {study}
+    state={workspace.state}
+    disabled={busy || unfinished}
+    onMission={mission}
+    onRehearsal={test}
+  />
   <article class="d669-glass">
     <h3>Highest-risk sections</h3>
     <div class="risk-list">
