@@ -18,7 +18,7 @@ export function createReadiness(
   function examAnalysis(study: Study, now = Date.now()) {
     const history = assessmentHistory(study).filter(
       a =>
-        [50, 55].includes(a.ids.length) &&
+        engine.isAssessmentLength(a.ids.length) &&
         new Set(a.ids).size === a.ids.length &&
         a.choices.length === a.ids.length &&
         a.ids.every((id, i) => bank.get(id)?.options.includes(a.choices[i])),

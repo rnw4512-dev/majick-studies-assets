@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
   import type { Course } from '../../core/courses'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
@@ -11,7 +12,7 @@
     workspace,
     store,
     onWorkspace,
-  }: { course: Course; workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } =
+  }: { course: Course<string>; workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } =
     $props()
   // Exam Day for an objective-assessment course: C its content, S its study engine, T its review tools.
   let C = $derived(course.content)
@@ -26,7 +27,9 @@
   let unfinished = $derived(!!study.session && study.session.index < study.session.ids.length)
   let busy = $state(false),
     issue = $state(''),
-    minutes = $state(100)
+    minutes = $state(
+      untrack(() => (course.study.useBlueprintLength ? (course.content.blueprint?.minutes ?? 100) : 100)),
+    )
   async function launch(edit: (s: WorkspaceState) => void) {
     if (busy || unfinished) return
     busy = true
@@ -52,7 +55,7 @@
   function mission() {
     void launch(s =>
       S.updateStudy(s, d => {
-        const plan = T.oracle.oracleMission(d)
+        const plan = T.oracle.oracleMission(d, Date.now(), s)
         if (!plan.questions.length) throw Error('No eligible practice')
         S.startStudy(d, 'independent', plan.questions)
       }),
@@ -115,7 +118,14 @@
       <a class="portal" href="#/study">Resume saved session</a>{/if}
     {#if issue}<p role="alert">{issue}</p>{/if}
   </article>
-  <ScholarsOracle {course} {study} disabled={busy || unfinished} onMission={mission} onRehearsal={test} />
+  <ScholarsOracle
+    {course}
+    {study}
+    state={workspace.state}
+    disabled={busy || unfinished}
+    onMission={mission}
+    onRehearsal={test}
+  />
   <article class="d669-glass">
     <h3>Highest-risk sections</h3>
     <div class="risk-list">
@@ -160,7 +170,13 @@
       15 independent questions: repair missed evidence first, then unseen questions, then older correct answers. Review
       your score and section improvement afterward.
     </p>
-    <button class="portal" disabled={busy || unfinished} onclick={moon}>Begin Final Moon Review</button>
+    <button
+      class="portal"
+      disabled={busy || unfinished || (course.study.useBlueprintLength && T.exam.finalMoonBank(study).length < 15)}
+      onclick={moon}
+    >
+      Begin Final Moon Review
+    </button>
   </article>
   <article class="d669-glass">
     <h3>Five decision rules</h3>
@@ -181,7 +197,11 @@
     </p>
     <label>
       Practice time <select bind:value={minutes} disabled={busy || unfinished}>
-        <option value={0}>Untimed</option>{#each [30, 60, 90, 100, 120] as m}<option value={m}>
+        <option value={0}>
+          Untimed
+        </option>{#each [...new Set( [30, 60, 90, 100, 120, ...(course.study.useBlueprintLength ? [blueprint.minutes] : [])] )].sort((a, b) => a - b) as m}<option
+            value={m}
+          >
             {m} minutes
           </option>{/each}
       </select>

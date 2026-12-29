@@ -1,9 +1,12 @@
 import type { D669Question } from '../d669-content'
+import type { Section } from '../course/content'
 import { courseParts, questionCourse } from './game-course'
 import { realmQuestions } from './realm-content'
 export const gameQuestionById = new Map(realmQuestions.map(q => [q.id, q]))
-export function lessonPosition(q: D669Question) {
-  const { sections } = courseParts(questionCourse(q.id)).content
+export function lessonPosition(
+  q: D669Question,
+  sections: readonly Section[] = courseParts(questionCourse(q.id)).content.sections,
+) {
   const si = sections.findIndex((_, i) => q.section === 'Section ' + (i + 1))
   if (si < 0) return undefined
   const s = sections[si]
@@ -24,13 +27,17 @@ export type GameAnswer = {
   repair: boolean
   judgmentCorrect?: boolean
 }
-export function summarizeAnswers(answers: GameAnswer[]) {
+export function summarizeAnswers(
+  answers: GameAnswer[],
+  questions: ReadonlyMap<string, D669Question> = gameQuestionById,
+  position: (q: D669Question) => ReturnType<typeof lessonPosition> = lessonPosition,
+) {
   const first = answers.filter(a => !a.repair),
     topics = new Map<string, { title: string; correct: number; total: number; id: string }>()
   for (const a of first) {
-    const q = gameQuestionById.get(a.id)
+    const q = questions.get(a.id)
     if (!q) continue
-    const p = lessonPosition(q),
+    const p = position(q),
       key = p ? [p.section, p.lesson, p.topic].join(':') : q.section
     const row = topics.get(key) ?? { title: p?.title ?? q.section, correct: 0, total: 0, id: q.id }
     row.total++

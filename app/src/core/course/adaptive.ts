@@ -2,6 +2,9 @@
 import type { CourseContent, CourseQuestion } from './content'
 import type { Study, StudyEngine, AssessmentResult } from './study'
 import { assessmentEligible, belongsToLesson, belongsToTopic } from './content'
+import type { GameLearning } from '../games/game-learning'
+import type { WorkspaceState } from '../workspace'
+import { promptKey } from '../games/rotation'
 
 export type Evidence = {
   correct: boolean
@@ -14,7 +17,7 @@ export type Evidence = {
   due: number | null
 }
 
-export function createAdaptive(content: CourseContent, engine: StudyEngine) {
+export function createAdaptive(content: CourseContent, engine: StudyEngine, gameLearning?: GameLearning) {
   const { questions, transferMission } = content
   const adaptivePool = [...new Map(questions.filter(assessmentEligible).map(q => [q.id, q])).values()]
   const byId = new Map(adaptivePool.map(q => [q.id, q]))
@@ -43,7 +46,7 @@ export function createAdaptive(content: CourseContent, engine: StudyEngine) {
     })
     return map
   }
-  function adaptiveMission(study: Study, now: number, limit = 10) {
+  function adaptiveMission(study: Study, now: number, limit = 10, state?: WorkspaceState) {
     const history = adaptiveEvidence(study, now),
       counts = new Map<string, number>(),
       selected: CourseQuestion[] = []
@@ -63,7 +66,25 @@ export function createAdaptive(content: CourseContent, engine: StudyEngine) {
               : 2,
       )
     }
-    const alternatives = transferMission(study.attempts, now, limit)
+    const gamePlan = gameLearning && state ? gameLearning.plan(state, now) : undefined
+    const gameExposure = gameLearning && state ? gameLearning.gameExposure(state) : undefined
+    const formativeByPrompt = new Map(gamePlan?.formative.items.map(item => [promptKey(item.question), item.result]))
+
+    // A bounded formative priority, not new academic attempts. Do not bypass
+    // the academic due schedule or the requested mission limit.
+    for (const q of gamePlan?.mission ?? []) {
+      const h = history.get(q.id)
+      if (
+        selected.length >= limit ||
+        !byId.has(q.id) ||
+        selected.some(x => x.id === q.id) ||
+        (h?.correct && h.due !== null && h.due > now)
+      )
+        continue
+      selected.push(q)
+      counts.set(q.section, (counts.get(q.section) ?? 0) + 1)
+    }
+    const alternatives = transferMission(study.attempts, now, limit, gameExposure)
     const replacementConcepts = new Set(alternatives.map(q => q.conceptId))
     // When a new scenario can test a weak/due concept, prefer it over repeating
     // the same question. Non-tagged items retain the existing schedule.
@@ -75,11 +96,18 @@ export function createAdaptive(content: CourseContent, engine: StudyEngine) {
           (!history.get(p.id)!.correct || (history.get(p.id)!.due ?? Infinity) <= now),
       ),
     )) {
+      if (selected.length >= limit || selected.some(x => x.id === q.id)) continue
       selected.push(q)
       counts.set(q.section, (counts.get(q.section) ?? 0) + 1)
     }
     const tier = (q: CourseQuestion) => {
       const h = history.get(q.id)
+      if (!h && gameExposure?.has(promptKey(q))) {
+        // A game-exposed prompt is never reported as unseen. Existing study
+        // due dates are authoritative when an academic attempt exists.
+        const result = formativeByPrompt.get(promptKey(q))
+        return result === 'miss' || result === 'repair' ? 1 : 4
+      }
       return !h ? 3 : !h.correct ? (h.misses >= 2 ? 0 : 1) : h.due !== null && h.due <= now ? 2 : h.due === null ? 4 : 5
     }
     // Never fill a mission with items whose known review date is still in the future.
@@ -114,6 +142,7 @@ export function createAdaptive(content: CourseContent, engine: StudyEngine) {
       unseen: selected.filter(q => tier(q) === 3).length,
       review: selected.filter(q => [2, 4].includes(tier(q))).length,
       due: adaptivePool.filter(q => tier(q) === 2).length,
+      ...(gamePlan ? { gameFocus: selected.filter(q => gamePlan.mission.some(x => x.id === q.id)).length } : {}),
     }
   }
   function grimoireEntries(study: Study, now: number) {

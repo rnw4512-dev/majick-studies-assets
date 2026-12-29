@@ -32,7 +32,7 @@
     onWorkspace,
     onCorrect,
   }: {
-    course: Course
+    course: Course<string>
     workspace: Workspace
     store: LocalWorkspaceStore
     onWorkspace: (w: Workspace) => void

@@ -1,0 +1,51 @@
+import { expect, test } from '@playwright/test'
+import { rehearsalFixture } from '../fixtures/rehearsal-course'
+test.use({ storageState: { cookies: [], origins: [] } })
+test('generic performance rehearsal preserves real formative evidence across reload and connects to criteria', async ({
+  page,
+}) => {
+  const pack = rehearsalFixture(),
+    [first] = pack.applied!.rehearsals![0].steps
+  await page.goto('/#/study')
+  await page.getByText('Course Creator & Study Materials', { exact: true }).click()
+  await page.getByRole('button', { name: 'Import pack', exact: true }).click()
+  await page.getByLabel('Course pack JSON').fill(JSON.stringify(pack))
+  await page.getByRole('button', { name: 'Preview import' }).click()
+  await page.getByText(/Review performance rehearsal material/).click()
+  await expect(page.getByText(first.prompt, { exact: true })).toBeVisible()
+  await page.getByRole('checkbox', { name: /I reviewed the material/ }).check()
+  await page.getByRole('button', { name: 'Save and study course' }).click()
+  await page.goto('/#/trials/pa')
+  const panel = page.getByRole('region', { name: 'Performance rehearsal practice' })
+  await expect(panel.getByRole('heading', { name: first.prompt })).toBeVisible()
+  await panel.getByRole('button', { name: 'Request coaching' }).click()
+  await expect(panel.getByText(first.coaching)).toBeVisible()
+  await page.reload()
+  await expect(panel.getByText(first.coaching)).toBeVisible()
+  await panel.getByRole('button', { name: new RegExp(first.answer.replace('.', '\\.')) }).click()
+  await expect(panel.getByText('Supported response saved')).toBeVisible()
+  await panel.getByLabel('Your practice reflection (not automatically graded)').fill('I will examine the record.')
+  await panel.getByRole('button', { name: 'Save reflection' }).click()
+  await panel.getByRole('button', { name: 'Decision 2', exact: true }).click()
+  await panel.getByRole('button', { name: /Pick the bigger numeral/ }).click()
+  await expect(panel.getByText('Reconsider your response')).toBeVisible()
+  await panel.getByRole('button', { name: /Convert to one unit/ }).click()
+  await expect(panel.getByText('Supported response saved')).toBeVisible()
+  await panel.getByRole('button', { name: 'Decision 3', exact: true }).click()
+  await panel.getByRole('button', { name: /Keep the observation and verify it/ }).click()
+  await expect(panel.getByText('Independent first response correct')).toBeVisible()
+  await page.goto('/#/observatory')
+  await page.getByText(/Performance practice evidence \(/).click()
+  const evidence = page.locator('[aria-label="Performance practice evidence"]')
+  await expect(evidence).toContainText('1/2 independent first responses correct')
+  await expect(evidence).toContainText('1 repaired')
+  await expect(evidence).toContainText('No reviewed practice linked yet.')
+  await page.reload()
+  await page.getByText(/Performance practice evidence \(/).click()
+  await expect(evidence).toContainText('1/2 independent first responses correct')
+  await evidence.getByRole('link', { name: 'Open performance rehearsal' }).click()
+  await panel.getByRole('button', { name: 'Decision 1 · saved' }).click()
+  await expect(panel.getByLabel('Your practice reflection (not automatically graded)')).toHaveValue(
+    'I will examine the record.',
+  )
+})

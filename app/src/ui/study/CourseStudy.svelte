@@ -28,7 +28,7 @@
     onWorkspace,
     onCorrect,
   }: {
-    course: Course
+    course: Course<string>
     workspace: Workspace
     store: LocalWorkspaceStore
     lab: boolean
@@ -526,7 +526,11 @@
               >
                 {m === 'guided' ? 'Guided' : 'Independent'} ten-question set
               </button>
-              <button class="portal" disabled={busy || !canStart} onclick={() => start(m, 'mixed')}>
+              <button
+                class="portal"
+                disabled={busy || !canStart || (S.useBlueprintLength && !C.questions.length)}
+                onclick={() => start(m, 'mixed')}
+              >
                 {m === 'guided' ? 'Guided' : 'Independent'} cross-course ten
               </button>
             </div>
@@ -560,13 +564,25 @@
               <option value="guided">Guided practice</option><option value="independent">Independent practice</option>
             </select>
           </label>
-          <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'quick')}>
+          <button
+            class="portal"
+            disabled={busy || (S.useBlueprintLength && !C.sectionPractice(study.section, practiceMode).length)}
+            onclick={() => start(practiceMode, 'quick')}
+          >
             Quick 10 <PortalArrow />
           </button>
-          <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'section')}>
+          <button
+            class="portal"
+            disabled={busy || (S.useBlueprintLength && !C.sectionPractice(study.section, practiceMode).length)}
+            onclick={() => start(practiceMode, 'section')}
+          >
             Whole section <PortalArrow />
           </button>
-          <button class="portal" disabled={busy} onclick={() => start(practiceMode, 'mixed')}>
+          <button
+            class="portal"
+            disabled={busy || (S.useBlueprintLength && !C.questions.length)}
+            onclick={() => start(practiceMode, 'mixed')}
+          >
             Mixed course 10 <PortalArrow />
           </button>
           <small>

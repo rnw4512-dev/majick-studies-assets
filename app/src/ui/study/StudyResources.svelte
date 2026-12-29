@@ -4,7 +4,7 @@
   import type { Course } from '../../core/courses'
   import type { CourseResources } from '../../core/courses'
   import StudyResource from './StudyResource.svelte'
-  let { course, resources }: { course: Course; resources: CourseResources } = $props()
+  let { course, resources }: { course: Course<string>; resources: CourseResources } = $props()
   let glossary = $derived(course.content.glossary)
   let activities = $derived(resources.activities)
   let documents = $derived(resources.documents)

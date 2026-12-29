@@ -14,6 +14,7 @@ import type { CourseContent } from './course/content'
 import type { StudyEngine } from './course/study'
 import type { Rehearsal } from './pa-rehearsal'
 import type { CourseId } from './course-ids'
+import type { PrivateGrimoire } from './scholars-grimoire'
 import { createCourseTools, type CourseTools } from './course/tools'
 import { d669Observatory } from './d669-observatory'
 import { d669Adaptive } from './adaptive-learning'
@@ -23,9 +24,14 @@ import { d669Oracle } from './scholars-oracle'
 import { d669MemoryVault } from './memory-vault'
 import { d670Architect } from './d670-architect'
 import type { LessonArchitect } from './lesson-architect'
+import type { GameLearning } from './games/game-learning'
+import type { PrivateGameSession } from './games/private-game-session'
+import { d670GameLearning } from './games/d670-game-learning'
+import type { PrivateApplied } from './course/private-applied'
+import type { PrivateRehearsal } from './course/private-rehearsal'
 
-export type Course = {
-  id: CourseId
+export type Course<Id extends string = CourseId> = {
+  id: Id
   title: string
   /** "D669 · Early Literacy Methods" */
   label: string
@@ -35,6 +41,12 @@ export type Course = {
   study: StudyEngine
   /** Observatory, adaptive review, exam helpers, OA readiness, Scholar's Oracle and Memory Vault. */
   tools: CourseTools
+  grimoire?: PrivateGrimoire
+  /** Read-only formative evidence and linked next steps, never an exam result. */
+  gameLearning?: GameLearning
+  classicSession?: PrivateGameSession
+  privateApplied?: PrivateApplied
+  privateRehearsal?: PrivateRehearsal
   /** Course-specific extras; screens show them only when present. */
   features: {
     /** The classic realm games (Guardian Gauntlet, Hex Breaker, …) in the Game Realm. */
@@ -87,7 +99,8 @@ export const courses: Course[] = [
     architect: d670Architect,
     content: d670Content,
     study: d670Study,
-    tools: createCourseTools(d670Content, d670Study),
+    tools: createCourseTools(d670Content, d670Study, undefined, d670GameLearning),
+    gameLearning: d670GameLearning,
     features: { classicGames: true },
     rehearsal: d670Rehearsal,
     comparisons: d670Comparisons,

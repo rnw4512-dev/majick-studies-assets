@@ -4,6 +4,7 @@ import type { Study, StudyEngine, AssessmentResult } from './study'
 import { assessmentEligible } from './content'
 import type { Adaptive } from './adaptive'
 import type { Observatory } from './observatory'
+import type { WorkspaceState } from '../workspace'
 
 export function createOracle(
   content: CourseContent,
@@ -16,10 +17,10 @@ export function createOracle(
   const { assessmentHistory, readiness } = observatory
   const eligible = [...new Map(questions.filter(assessmentEligible).map(q => [q.id, q])).values()]
   const byId = new Map(eligible.map(q => [q.id, q]))
-  function oracleMission(study: Study, now = Date.now()) {
-    return adaptiveMission(study, now)
+  function oracleMission(study: Study, now = Date.now(), state?: WorkspaceState) {
+    return adaptiveMission(study, now, 10, state)
   }
-  function scholarOracle(study: Study, now = Date.now()) {
+  function scholarOracle(study: Study, now = Date.now(), state?: WorkspaceState) {
     const h = adaptiveEvidence(study, now)
     // Reuse the existing readiness calculator with validated independent evidence only.
     const normalized: Study = {
@@ -58,9 +59,9 @@ export function createOracle(
     const history = assessmentHistory(study)
       .filter(
         a =>
-          a.ids.length === 50 &&
-          new Set(a.ids).size === 50 &&
-          a.choices.length === 50 &&
+          (engine.useBlueprintLength ? engine.isAssessmentLength(a.ids.length) : a.ids.length === 50) &&
+          new Set(a.ids).size === a.ids.length &&
+          a.choices.length === a.ids.length &&
           a.ids.every((id, i) => byId.get(id)?.options.includes(a.choices[i])),
       )
       .map(a => {
@@ -73,7 +74,7 @@ export function createOracle(
         }))
         return { score: scores.reduce((n, s) => n + s.correct, 0), sections: scores }
       })
-    return { ...metrics, cards, recurring, history, mission: oracleMission(study, now) }
+    return { ...metrics, cards, recurring, history, mission: oracleMission(study, now, state) }
   }
   return { oracleMission, scholarOracle }
 }

@@ -181,17 +181,18 @@ export function scheduleReportMisses(
   study: Study,
   now = Date.now(),
   content: CourseContent = d669Content,
+  memoryKey = 'memoryVaultV1',
 ) {
   const session = study.session
   if (!session || session.mode === 'guided') return
   const report = summarizeSession(session, content)
   if (!report?.misses.length) return
-  const raw = state.progress.memoryVaultV1
+  const raw = state.progress[memoryKey]
   const root = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
   const old = root.cards
   const cards: JsonObject = old && typeof old === 'object' && !Array.isArray(old) ? { ...old } : {}
   for (const miss of report.misses) cards[miss.question.id] = { box: 1, lastReviewed: now, due: now + 86400000 }
-  state.progress.memoryVaultV1 = { ...root, cards }
+  state.progress[memoryKey] = { ...root, cards }
 }
 export function captureAnswerRewards(session: Session, before: RewardTotals, after: RewardTotals, count = 1) {
   const report = (session.report ??= { rewards: emptyRewards(), recordedAnswers: 0, previous: null })

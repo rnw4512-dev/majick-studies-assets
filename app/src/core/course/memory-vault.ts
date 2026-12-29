@@ -6,6 +6,7 @@ import type { Adaptive } from './adaptive'
 import type { Readiness } from './readiness'
 import { readGrimoire } from '../scholars-grimoire'
 import type { WorkspaceState } from '../workspace'
+import type { GameLearning } from '../games/game-learning'
 
 export type MemoryCard = { box: number; due: number; lastReviewed: number }
 
@@ -14,6 +15,8 @@ export function createMemoryVault(
   engine: StudyEngine,
   adaptive: Adaptive,
   readiness: Readiness,
+  readPins: (state: WorkspaceState) => string[] = s => readGrimoire(s).pins,
+  gameLearning?: GameLearning,
 ) {
   const { sections } = content
   const { examInProgress, recordStudyAnswer, studyFrom, updateStudy } = engine
@@ -21,7 +24,7 @@ export function createMemoryVault(
   const { examAnalysis } = readiness
   const MEMORY_INTERVALS = [1, 3, 7, 14, 30] as const
   const DAY = 86400000,
-    KEY = 'memoryVaultV1'
+    KEY = engine.memoryKey
   const bank = new Map(adaptivePool.map(q => [q.id, q]))
   function record(x: unknown): x is Record<string, unknown> {
     return !!x && typeof x === 'object' && !Array.isArray(x)
@@ -56,7 +59,11 @@ export function createMemoryVault(
       ids = new Set(Object.keys(cards))
     const evidence = adaptiveEvidence(study, now)
     for (const e of grimoireEntries(study, now)) ids.add(e.question.id)
-    for (const id of readGrimoire(state).pins) ids.add(id)
+    for (const id of readPins(state)) ids.add(id)
+    const gameSuggested = new Set(gameLearning?.plan(state, now).recallIds ?? [])
+    // Game gaps provide bounded recall suggestions. Existing boxes/due dates
+    // are authoritative; merely suggesting a card never schedules a reward.
+    for (const id of gameSuggested) if (bank.has(id)) ids.add(id)
     // New cards come only from mistakes (any question ever missed), pins and weak topics, never from every
     // question answered: correctly known items would otherwise flood the first review with due cards.
     // Use the Oracle's existing weak-topic analysis, selecting one representative
@@ -82,6 +89,7 @@ export function createMemoryVault(
               box: cards[id]?.box ?? 1,
               due: cards[id]?.due ?? 0,
               lastReviewed: cards[id]?.lastReviewed ?? null,
+              ...(gameSuggested.has(id) ? { gameSuggested: true as const } : {}),
             },
           ]
         : []

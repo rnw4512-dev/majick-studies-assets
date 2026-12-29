@@ -11,14 +11,14 @@
     workspace,
     store,
     onWorkspace,
-  }: { course: Course; workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } =
+  }: { course: Course<string>; workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } =
     $props()
   // The Grimoire for the chosen course: S its study engine, T its review tools, V its Memory Vault.
   let S = $derived(course.study)
   let T = $derived(course.tools)
   let V = $derived(course.tools.memoryVault)
   let sectionNumbers = $derived(course.content.sections.map((_, i) => i + 1))
-  let draft = $state(untrack(() => readGrimoire(workspace.state))),
+  let draft = $state(untrack(() => (course.grimoire?.read ?? readGrimoire)(workspace.state))),
     busy = $state(false),
     notice = $state(''),
     issue = $state('')
@@ -27,7 +27,9 @@
   let study = $derived(S.studyFrom(workspace.state.progress))
   let locked = $derived(S.examInProgress(study))
   let unfinished = $derived(!!study.session && study.session.index < study.session.ids.length)
-  let draftChanged = $derived(JSON.stringify($state.snapshot(draft)) !== JSON.stringify(readGrimoire(workspace.state)))
+  let draftChanged = $derived(
+    JSON.stringify($state.snapshot(draft)) !== JSON.stringify((course.grimoire?.read ?? readGrimoire)(workspace.state)),
+  )
   let entries = $derived(T.adaptive.grimoireEntries(S.studyFrom(workspace.state.progress), Date.now()))
   let cards = $derived(
     filter === 'pinned'
@@ -177,7 +179,7 @@
     issue = ''
     try {
       const value = $state.snapshot(draft)
-      onWorkspace(await store.update(workspace.localRevision, s => saveGrimoire(s, value)))
+      onWorkspace(await store.update(workspace.localRevision, s => (course.grimoire?.save ?? saveGrimoire)(s, value)))
       notice = 'Grimoire saved.'
     } catch {
       issue = 'Save failed. Your draft is still here. Review the latest saved state before retrying.'
@@ -199,8 +201,8 @@
     </p>
   </header>
   {#if locked}<p class="exam-lock" role="status">
-      Your 50-question rehearsal is in progress. The Grimoire opens again after you submit it, so the practice exam
-      stays independent.
+      Your {course.study.useBlueprintLength ? study.session?.ids.length : 50}-question rehearsal is in progress. The
+      Grimoire opens again after you submit it, so the practice exam stays independent.
     </p>
     <a class="portal" href="#/study">Resume your rehearsal</a>{:else}
     <nav class="tabs" aria-label="Grimoire sections">
@@ -369,6 +371,9 @@
         {:else if dueCard}
           <article>
             <small>{dueCard.question.section} · Box {dueCard.box}</small>
+            {#if dueCard.gameSuggested}<p>
+                <strong>Formative game review:</strong> independently retrieve this response to check a prior game gap.
+              </p>{/if}
             <h3 tabindex="-1" bind:this={reviewHeading}>{dueCard.question.prompt}</h3>
             <div class="memory-options">
               {#each dueCard.question.options as option}<button

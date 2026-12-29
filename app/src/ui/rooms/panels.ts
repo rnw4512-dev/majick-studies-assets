@@ -37,7 +37,7 @@ const panels: Partial<Record<RoomId | View, Panel>> = {
   architect: trials,
   story: { opening: 'the Whispering Library', load: () => import('./StoryRoom.svelte') },
   sanctuary: { opening: 'your Sanctuary', load: () => import('../Sanctuary.svelte') },
-  games: { opening: 'Game Realm', load: () => import('../games/GameRealm.svelte') },
+  games: { opening: 'Game Realm', load: () => import('./GameRoom.svelte') },
   observatory: { opening: 'your Learning Observatory', load: () => import('./ObservatoryRoom.svelte') },
   journal: { opening: 'your Journal', load: () => import('./JournalRoom.svelte') },
   atelier: { opening: 'the Enchanted Atelier', load: () => import('../vault/AtelierRoom.svelte') },

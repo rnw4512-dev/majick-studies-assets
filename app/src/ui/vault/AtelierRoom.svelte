@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { courses, courseById } from '../../core/courses'
-  import { courseChoice } from '../rooms/course-choice.svelte'
+  import { courses } from '../../core/courses'
+  import { workspaceCourse } from '../rooms/workspace-course.svelte'
   import { tick } from 'svelte'
   import type { Workspace } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
@@ -21,7 +21,12 @@
   } = $props()
   // Potion brewing is part of the reward loop: it draws questions from the chosen course when that
   // course earns rewards, otherwise from a course that does.
-  let chosen = $derived(courseById(courseChoice.id))
+  const choice = workspaceCourse(
+    () => workspace,
+    () => store,
+    next => onWorkspace(next),
+  )
+  let chosen = $derived(choice.course)
   let potionCourse = $derived(chosen.study.rewards ? chosen : courses.find(c => c.study.rewards)!)
   type Tab = 'workshop' | 'vault' | 'wardrobe' | 'avatar'
   const tabs: [Tab, string][] = [
@@ -56,7 +61,13 @@
       {label}
     </button>{/each}
 </nav>
-{#if tab === 'workshop'}<PotionWorkshop course={potionCourse} {workspace} {store} {onWorkspace} {onCorrect} />
+{#if tab === 'workshop'}{#key potionCourse.id}<PotionWorkshop
+      course={potionCourse}
+      {workspace}
+      {store}
+      {onWorkspace}
+      {onCorrect}
+    />{/key}
 {:else if tab === 'vault'}<MagicVault {workspace} {store} {onWorkspace} />
 {:else if tab === 'avatar'}<AvatarWardrobe {workspace} {store} {onWorkspace} />
 {:else}<WardrobeDecor {workspace} {store} {onWorkspace} onShop={() => go('vault')} />{/if}
