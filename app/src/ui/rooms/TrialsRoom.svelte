@@ -3,6 +3,7 @@
   // courses with a performance assessment get its rehearsal (also reachable at #/trials/pa).
   import ExamDay from '../study/ExamDay.svelte'
   import PARehearsal from '../trials/PARehearsal.svelte'
+  import PerformanceRehearsal from '../trials/PerformanceRehearsal.svelte'
   import LessonArchitect from '../trials/LessonArchitect.svelte'
   import WorkspaceCoursePicker from './WorkspaceCoursePicker.svelte'
   import { workspaceCourse } from './workspace-course.svelte'
@@ -19,6 +20,9 @@
     next => onWorkspace(next),
   )
   let course = $derived(choice.course)
+  let privateRehearsal = $derived(
+    choice.privateActive && course.privateRehearsal?.scenarios.length ? course.privateRehearsal : undefined,
+  )
 
   // A link to #/trials/pa means "the PA rehearsal": switch to a course that has one if needed.
   $effect(() => {
@@ -37,7 +41,11 @@
 </script>
 
 <WorkspaceCoursePicker {choice} />
-{#if choice.privateActive && course.architect && route.view === 'architect'}
+{#if privateRehearsal && (route.view === 'pa' || (!course.features.examDay && route.view !== 'architect'))}
+  {#if course.features.examDay}<a class="portal" href="#/trials">Return to Trial Chamber</a>{/if}
+  {#if course.architect}<a class="portal" href="#/trials/architect">Open Lesson Architect <PortalArrow /></a>{/if}
+  {#key course.id}<PerformanceRehearsal rehearsal={privateRehearsal} {workspace} {store} {onWorkspace} />{/key}
+{:else if choice.privateActive && course.architect && route.view === 'architect'}
   <a class="portal" href="#/trials">Return to Trial Chamber</a>
   {#key course.id}<LessonArchitect
       architect={course.architect}
@@ -73,6 +81,7 @@
     />
   {/key}
 {:else if course.features.examDay}
+  {#if privateRehearsal}<a class="portal" href="#/trials/pa">Performance rehearsal <PortalArrow /></a>{/if}
   {#if choice.privateActive && course.architect}<a class="portal" href="#/trials/architect">
       Open Lesson Architect <PortalArrow />
     </a>{/if}

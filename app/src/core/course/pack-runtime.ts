@@ -6,6 +6,7 @@ import { createCourseTools } from './tools'
 import { createPrivateGrimoire } from '../scholars-grimoire'
 import { previewCoursePack, type CoursePackV1 } from './pack-import'
 import { createPrivateApplied } from './private-applied'
+import { createPrivateRehearsal } from './private-rehearsal'
 
 export function createPackRuntime(
   candidate: unknown,
@@ -48,6 +49,7 @@ export function createPackRuntime(
       tools: createCourseTools(content, study, s => grimoire.read(s).pins),
       grimoire,
       privateApplied,
+      privateRehearsal: createPrivateRehearsal(pack),
       architect: privateApplied.architect,
       // New packs opt into exam day only when an actual approved OA blueprint exists.
       // Classic games are not enabled until the reusable game registry is connected.

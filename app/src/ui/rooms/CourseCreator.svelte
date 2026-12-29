@@ -219,8 +219,8 @@
       <div class="creator-fields">
         <p>
           Upload a version 1 JSON course pack with notes, lesson objectives, and independently authored, reviewed
-          practice. Optional applied decisions and planning workshops use the existing games. Do not include WGU quiz,
-          knowledge-check, or practice items, even reworded.
+          practice. Optional decisions, planning workshops and generic performance rehearsals use existing rooms. Do not
+          include WGU quiz, knowledge-check, or practice items, even reworded.
         </p>
         {#if packs.length}
           <label>
@@ -479,6 +479,33 @@
                 </article>
               {/each}
             {/if}
+          </details>
+        {/if}
+        {#if staged.pack.applied?.criteria?.length || staged.pack.applied?.rehearsals?.length}
+          <details>
+            <summary>
+              Review performance rehearsal material ({staged.pack.applied.rehearsals?.length ?? 0} scenarios)
+            </summary>
+            {#each staged.pack.applied.criteria ?? [] as c (c.id)}
+              <p><strong>{c.title}</strong> — {c.description} ({c.id})</p>
+            {/each}
+            {#each staged.pack.applied.rehearsals ?? [] as r (r.id)}
+              <article>
+                <h4>{r.title}</h4>
+                <p>{r.role} · {r.context}</p>
+                {#each r.steps as step (step.id)}
+                  <h5>{step.prompt}</h5>
+                  <p>{step.lessonId} · {step.conceptId} · {step.criterionIds.join(', ')}</p>
+                  <ul>
+                    {#each step.options as option, i}<li>
+                        {option}{option === step.answer ? ' (correct)' : ''} — {step.feedback[i]}
+                      </li>{/each}
+                  </ul>
+                  <p>Coaching: {step.coaching}</p>
+                  {#if step.reflectionPrompt}<p>Reflection: {step.reflectionPrompt}</p>{/if}
+                {/each}
+              </article>
+            {/each}
           </details>
         {/if}
         <label class="creator-review">

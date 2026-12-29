@@ -11,6 +11,7 @@ import { belongsToLesson } from './content'
 import { promptKey } from '../games/rotation'
 import { readPlan } from '../lesson-architect'
 import { planningFormative } from './applied-formative'
+import { createPrivateRehearsal } from './private-rehearsal'
 
 type Result = 'correct' | 'miss' | 'repair'
 type Attempt = { choice: string; at: number; result: Result }
@@ -21,6 +22,7 @@ const time = (v: unknown): v is number => typeof v === 'number' && Number.isSafe
 
 export function createPrivateApplied(pack: CoursePackV1) {
   const cases = pack.applied?.decisions ?? []
+  const rehearsal = createPrivateRehearsal(pack)
   const byId = new Map(cases.map(q => [q.id, q]))
   const key = 'imported:' + pack.id.toLowerCase() + ':decisionEvidenceV1'
   const architect = pack.applied?.architect ? runtimeArchitect(pack.id, pack.applied.architect) : undefined
@@ -152,6 +154,7 @@ export function createPrivateApplied(pack: CoursePackV1) {
     }
     const plan = architect ? readPlan(architect, state.progress) : undefined
     const stages = plan && plan.status !== 'unreadable' ? plan.plan.stages : undefined
+    const rehearsals = rehearsal.report(state)
     const rows = pack.sections.flatMap(section =>
       section.lessons.map(lesson => {
         const questions = items.filter(i => belongsToLesson(i.question, lesson))
@@ -202,8 +205,16 @@ export function createPrivateApplied(pack: CoursePackV1) {
             },
           ]
         })
+        const rehearsed = rehearsals.items.filter(s => s.lessonId === lesson.id)
         const gaps = new Set(
-          [...decisions, ...planning].filter(x => x.result === 'miss' || x.result === 'repair').map(x => x.concept),
+          [...decisions, ...planning]
+            .filter(x => x.result === 'miss' || x.result === 'repair')
+            .map(x => x.concept)
+            .concat(
+              rehearsals.unreadable
+                ? []
+                : rehearsed.filter(s => ['miss', 'repair', 'guided'].includes(s.result)).map(s => s.conceptId),
+            ),
         )
         const related = questions
           .filter(
@@ -234,6 +245,7 @@ export function createPrivateApplied(pack: CoursePackV1) {
               ...questions.map(q => q.question.conceptId).filter((x): x is string => !!x),
               ...decisions.map(q => q.concept),
               ...planning.map(q => q.concept),
+              ...rehearsed.map(q => q.conceptId),
             ]),
           ],
           knowledge: count(questions),
@@ -243,6 +255,7 @@ export function createPrivateApplied(pack: CoursePackV1) {
             firstCorrect: decisions.filter(d => d.first === 'correct').length,
           },
           planning: count(planning),
+          rehearsal: count(rehearsed),
           relatedPractice: related,
           decisionItems: decisions,
           planningItems: planning,
@@ -253,6 +266,8 @@ export function createPrivateApplied(pack: CoursePackV1) {
     return {
       rows,
       unreadable,
+      rehearsalUnreadable: rehearsals.unreadable,
+      rehearsalCriteria: rehearsals.rows,
       planningUnreadable: plan?.status === 'unreadable',
       planningSummary: architect ? planningFormative(architect, state.progress) : undefined,
     }

@@ -55,6 +55,8 @@ export function appendCourseLesson(
     ...next.questions.map(q => q.id),
     ...(next.applied?.decisions?.map(d => d.id) ?? []),
     ...(next.applied?.architect ? [next.applied.architect.id, ...next.applied.architect.steps.map(s => s.id)] : []),
+    ...(next.applied?.criteria?.map(c => c.id) ?? []),
+    ...(next.applied?.rehearsals?.flatMap(r => [r.id, ...r.steps.map(s => s.id)]) ?? []),
   ])
   const unique = (kind: string, reserveTopic = false) => {
     const base = next.id.toLowerCase() + '-' + kind
@@ -92,6 +94,8 @@ export function appendCourseDecision(pack: CoursePackV1, draft: DecisionDraft): 
     ...next.questions.map(q => q.id),
     ...(next.applied?.decisions?.map(q => q.id) ?? []),
     ...(next.applied?.architect ? [next.applied.architect.id, ...next.applied.architect.steps.map(s => s.id)] : []),
+    ...(next.applied?.criteria?.map(c => c.id) ?? []),
+    ...(next.applied?.rehearsals?.flatMap(r => [r.id, ...r.steps.map(s => s.id)]) ?? []),
   ])
   const prefix = next.id.toLowerCase() + '-decision-'
   let n = 1

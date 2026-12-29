@@ -181,6 +181,46 @@
       </div>{/if}
     {#if message}<p role="alert">{message}</p>{/if}
   </div>
+  {#if objectives?.rehearsalCriteria.length}
+    <details class="d669-glass" aria-label="Performance practice evidence">
+      <summary>Performance practice evidence ({objectives.rehearsalCriteria.length} criteria)</summary>
+      <p>
+        Practice coverage only, not a PA rubric grade. First independent responses, corrections, coaching and
+        reflections remain separate. A decision linked to several criteria is not several independent attempts.
+      </p>
+      {#if objectives.rehearsalUnreadable}
+        <p role="alert">Rehearsal evidence needs recovery; existing records are preserved.</p>
+      {:else}
+        {#each objectives.rehearsalCriteria as criterion (criterion.id)}
+          <article class="section-card">
+            <h4>{criterion.title}</h4>
+            <p>{criterion.description}</p>
+            {#if criterion.total}
+              <p>
+                {criterion.correct}/{criterion.total} independent first responses correct · {criterion.missed} missed · {criterion.repaired}
+                repaired · {criterion.guided} guided · {criterion.unseen} unseen · {criterion.reflected} reflections saved
+              </p>
+              {#if criterion.missed || criterion.repaired || criterion.guided || criterion.unseen}
+                <p>
+                  Next: practice a fresh related scenario or review the linked lesson. A supported response is not
+                  independent mastery.
+                </p>
+              {:else}
+                <p>
+                  These decisions were correct without coaching; revisit in a different scenario to confirm transfer.
+                </p>
+              {/if}
+            {:else}
+              <p>No reviewed practice linked yet.</p>
+            {/if}
+          </article>
+        {/each}
+        {#if course.privateRehearsal?.scenarios.length}<a class="portal" href="#/trials/pa">
+            Open performance rehearsal <PortalArrow />
+          </a>{/if}
+      {/if}
+    </details>
+  {/if}
   {#if objectives}
     <details class="d669-glass" aria-label="Learning objective evidence">
       <summary>Learning objectives &amp; applied evidence ({objectives.rows.length} lessons)</summary>
@@ -188,7 +228,7 @@
         Each lesson links its learning objective to existing study, game, and applied activity records. Different
         activity types are reported separately; no blended PA or OA grade.
       </p>
-      {#if objectives.unreadable || objectives.planningUnreadable}<p role="alert">
+      {#if objectives.unreadable || objectives.planningUnreadable || objectives.rehearsalUnreadable}<p role="alert">
           Some applied evidence needs recovery. Saved records have not been changed.
         </p>{/if}
       {#each objectives.rows as row (row.id)}
@@ -196,6 +236,12 @@
           <h4>{row.section} · {row.title}</h4>
           <p><strong>Learning objective:</strong> {row.objective ?? 'Not specified; evidence grouped by lesson.'}</p>
           {#if row.concepts.length}<p>Concept tags: {row.concepts.join(', ')}</p>{/if}
+          {#if row.rehearsal.total && !objectives.rehearsalUnreadable}
+            <p>
+              Rehearsal decisions: {row.rehearsal.correct} independent correct · {row.rehearsal.missed} missed · {row
+                .rehearsal.recheck} repaired · {row.rehearsal.guided} guided · {row.rehearsal.unseen} unseen
+            </p>
+          {/if}
           <p>
             Knowledge: {row.knowledge.correct} correct · {row.knowledge.missed} missed · {row.knowledge.recheck} recheck ·
             {row.knowledge.guided} guided · {row.knowledge.unseen} not practiced
