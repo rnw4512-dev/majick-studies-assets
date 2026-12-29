@@ -6,13 +6,16 @@ named top, each sleeve (the garment's own outermost run of pixels on the arm sid
 that, row by row, its centre lies on her arm's centre and its cuff ends at row 426, her wrist bone: her wrist shows
 below the cuff before her hand widens. The shoulder (rows above 262) is left as painted and the bend eases in by row
 300. Below the new cuff, nothing of the top is left on the arm side; pinholes along sleeve edges are filled and loose
-scraps dropped. The '-cuff' piece is then rebuilt: every pixel of the top over her hand from row 405 down (a top has
-no skirt behind her hands), with the soft shadow a real cuff casts on the wrist coming out of it, on her skin only.
+scraps dropped. The '-cuff' piece is then rebuilt: every pixel of the top over her hand (which reaches up into a
+short forearm from row 393) from row 388 down (a top has no skirt behind her hands), with the soft shadow a real cuff casts on the wrist coming out of it, on her skin only.
+
+--cuff-only (for every item named) only rebuilds the '-cuff' piece, leaving the top's own shape as painted (a bell
+sleeve that ends above her wrist).
 
 --tidy (for the items named after it) also levels a slanted cuff and draws a too-wide cuff in around her wrist
 (her wrist's width plus 8 px), so her hand comes out of its middle.
 
-Usage: python3 tools/fit-sleeves.py top/<id> top/<id> ...  [--tidy top/<id> ...]
+Usage: python3 tools/fit-sleeves.py top/<id> top/<id> ...  [--tidy top/<id> ...]   |   --cuff-only top/<id> ...
 """
 import sys, numpy as np, cv2
 from pathlib import Path
@@ -26,6 +29,7 @@ GAP_R = [252, 252, 252, 252, 252, 252, 254, 254, 256, 258, 259, 261, 263, 265, 2
          280, 282, 283, 284, 283, 282, 282, 281, 282, 281, 281, 281, 280, 282, 280, 280]
 END = 426          # her wrist bone: the sleeve's lowest row after fitting
 TOP, EASE = 262, 300
+CUFF_FROM = 388     # her hand layer reaches up into a short forearm from row 393: cuff pieces cover it from here
 
 
 def gap(t, y): return t[min(len(t) - 1, max(0, (y - 305) // 5))]
@@ -197,7 +201,7 @@ def fit(img, body, hand, tidy=False):
     # everything of a top over her hand sits in front of it
     hz = cv2.dilate((hand > 20).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
     cuff = np.zeros_like(out)
-    sel = hz & (out[..., 3] > 0); sel[:405] = False
+    sel = hz & (out[..., 3] > 0); sel[:CUFF_FROM] = False
     cuff[sel] = out[sel]
     return out, cuff
 
@@ -208,8 +212,17 @@ def main():
     args = sys.argv[1:]
     tidy = set(args[args.index('--tidy') + 1:]) if '--tidy' in args else set()
     items = list(dict.fromkeys(a for a in args if not a.startswith('--')))
+    cuff_only = '--cuff-only' in args
     for item in items:
         cat, tid = item.split('/')
+        if cuff_only:
+            out = rgba(AV / cat / f'{tid}.webp')
+            hz = cv2.dilate((hand > 20).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+            cuff = np.zeros_like(out); sel = hz & (out[..., 3] > 0); sel[:CUFF_FROM] = False; cuff[sel] = out[sel]
+            if not cuff[..., 3].any():
+                print('nothing over her hand:', item); continue
+            Image.fromarray(wrist_shadow(cuff, hand)).save(AV / cat / f'{tid}-cuff.webp', lossless=True, method=6)
+            print('cuff piece for', item); continue
         out, cuff = fit(rgba(AV / cat / f'{tid}.webp'), body, hand, tidy=item in tidy)
         Image.fromarray(out).save(AV / cat / f'{tid}.webp', lossless=True, method=6)
         Image.fromarray(wrist_shadow(cuff, hand)).save(AV / cat / f'{tid}-cuff.webp', lossless=True, method=6)
