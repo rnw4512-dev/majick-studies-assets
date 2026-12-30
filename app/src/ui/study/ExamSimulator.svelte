@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InvestigationEvidence from './InvestigationEvidence.svelte'
   import { onMount, tick } from 'svelte'
   import type { Study, StudyEngine } from '../../core/course/study'
   import ExamChamber from './ExamChamber.svelte'
@@ -60,6 +61,7 @@
   {#if !review && question}
     <article class="d669-paper">
       <h3>{question.prompt}</h3>
+      {#if question.investigation}<InvestigationEvidence investigation={question.investigation} />{/if}
       <div class="d669-answers">
         {#each question.options as option}<button
             class="portal"

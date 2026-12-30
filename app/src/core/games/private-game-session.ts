@@ -19,8 +19,7 @@ export function createPrivateGameSession(candidate: unknown) {
 export function sessionFromVerifiedMaterial(material: PrivateGameMaterial) {
   const { content, study, course } = material
   const questions = content.byId
-  const isClassicGame = (id: string): id is RealmKind =>
-    realmGames.some(g => g.id === id && g.id !== 'scholar-investigation')
+  const isClassicGame = (id: string): id is RealmKind => realmGames.some(g => g.id === id)
   const eligible = (game: string, id: string) => isClassicGame(game) && material.eligible(game, id)
   const position = (q: NonNullable<ReturnType<typeof material.question>>) => lessonPosition(q, content.sections)
   const context: PracticeContext = {

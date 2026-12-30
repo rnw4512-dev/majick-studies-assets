@@ -2,6 +2,7 @@
 // A course (D669, D670, …) supplies its sections, questions and optional OA blueprint to
 // createCourseContent; the selectors below are shared by all courses.
 import { weightedQuotas } from '../assessment-blueprint'
+import type { InvestigationEvidence } from './investigation-pack'
 
 export type TextResource = { label?: string; title?: string; url: string }
 export type LessonTopic = {
@@ -61,6 +62,7 @@ export type CourseQuestion = {
   keyClue?: string
   distractorRationales?: string[]
   why: string
+  investigation?: InvestigationEvidence
 }
 export type PracticeMode = 'guided' | 'independent'
 export type PracticeAttempt = { question: string; correct: boolean; mode: string; chosen?: string; at?: string }

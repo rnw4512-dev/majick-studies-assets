@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InvestigationEvidence from '../study/InvestigationEvidence.svelte'
   import type { Workspace } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
   import { appendCourseDecision, appendCourseLesson, createCoursePack } from '../../core/course/course-creator'
@@ -414,6 +415,10 @@
                     ?.questions.some(old => old.id === q.id)) as question (question.id)}
                 <li>
                   <p>{question.prompt}</p>
+                  {#if question.investigation}
+                    <InvestigationEvidence investigation={question.investigation} />
+                    <p><strong>Evidence explanation:</strong> {question.investigation.explanation}</p>
+                  {/if}
                   <ul>
                     {#each question.options as option}<li>
                         {option}{option === question.answer ? ' (correct)' : ''}

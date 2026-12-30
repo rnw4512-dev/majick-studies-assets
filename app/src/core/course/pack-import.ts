@@ -3,6 +3,7 @@ import type { Blueprint, CourseQuestion, Section } from './content'
 import { assessmentEligible } from './content'
 import { weightedQuotas } from '../assessment-blueprint'
 import { validateApplied, type AppliedPack } from './applied-pack'
+import { validateInvestigation } from './investigation-pack'
 
 export type PackQuestion = CourseQuestion & {
   review: 'approved-original'
@@ -214,6 +215,7 @@ export function previewCoursePack(candidate: unknown, previous?: CoursePackV1) {
         'difficulty',
         'format',
         'source',
+        'investigation',
       ],
       qp,
     )
@@ -259,6 +261,9 @@ export function previewCoursePack(candidate: unknown, previous?: CoursePackV1) {
       continue
     }
     const q = raw as PackQuestion
+    issues.push(...validateInvestigation(raw.investigation, qp + '.investigation'))
+    if (raw.investigation !== undefined && (q.options.length > 4 || q.format === 'concept-sort'))
+      fail(qp + '.investigation', 'Investigation requires 2–4 decision choices, not concept sorting.')
     if (!assessmentEligible(q)) {
       fail(qp, 'Restricted or invalid practice choice set.')
       continue
@@ -311,6 +316,14 @@ export function previewCoursePack(candidate: unknown, previous?: CoursePackV1) {
   const longest = added.filter(q => q.options.every(o => o === q.answer || o.length < q.answer.length)).length
   if (added.length && longest / added.length > 0.3)
     fail('questions', 'Correct answer is uniquely longest in more than 30% of new choice sets.')
+  const investigations = added.filter(q => q.investigation !== undefined)
+  if (
+    investigations.length &&
+    investigations.filter(q => q.options.every(o => o === q.answer || o.length < q.answer.length)).length /
+      investigations.length >
+      0.3
+  )
+    fail('questions.investigation', 'Correct answer is uniquely longest in more than 30% of new investigation choices.')
   if (pack.blueprint !== undefined) {
     const b = pack.blueprint
     if (object(b)) keys(b, ['minutes', 'questions', 'weights'], 'blueprint')

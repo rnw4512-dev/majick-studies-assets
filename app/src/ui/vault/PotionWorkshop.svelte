@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InvestigationEvidence from '../study/InvestigationEvidence.svelte'
   import type { Course } from '../../core/courses'
   import { assessmentEligible, type CourseQuestion } from '../../core/course/content'
   import { tick } from 'svelte'
@@ -480,6 +481,7 @@
               Answer correctly to gather <strong>{need?.name ?? 'an ingredient'}</strong>. ({toGather.length} still needed)
             </p>
             <h3 tabindex="-1">{question.prompt}</h3>
+            {#if question.investigation}<InvestigationEvidence investigation={question.investigation} />{/if}
             <div class="options">
               {#each question.options as o, i}<button
                   class="portal opt"
@@ -496,6 +498,7 @@
                 {#if lastCorrect}<strong>✓ Gathered!</strong>{:else}<strong class="fizzle">✗ It fizzled.</strong> The question
                   is saved to your mistakes to repair.{/if}
                 <p><b>Why:</b> {question.why}</p>
+                {#if question.investigation}<p>{question.investigation.explanation}</p>{/if}
                 <button class="portal" onclick={afterAnswer}>
                   {selected && !missing(workspace.state, selected).length ? 'Start brewing' : 'Next ingredient'}
                 </button>

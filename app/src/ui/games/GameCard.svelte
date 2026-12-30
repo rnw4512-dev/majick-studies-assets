@@ -4,6 +4,7 @@
   import { tick, onMount } from 'svelte'
   import { icon, rewardIcon, rewardIcons } from './game-art'
   import GameBanner from './GameBanner.svelte'
+  import EvidenceCard from '../study/EvidenceCard.svelte'
   import ReasoningReflection from '../study/ReasoningReflection.svelte'
   import BossArena from './BossArena.svelte'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
@@ -49,7 +50,10 @@
   let q = $derived(r && session.currentGameQuestion(r))
   let answer = $derived(r?.answers[r.index])
   let slot = $derived(r?.slots[r.index])
-  let investigation = $derived(q && investigationById.get(q.id))
+  // Private case lookups never fall through to a compiled-course bank.
+  let investigation = $derived(!adapter && q && investigationById.get(q.id))
+  let privateInvestigation = $derived(adapter && q && adapter.material.investigation(q.id))
+  let hasInvestigation = $derived(!!(investigation || privateInvestigation))
   let classification = $derived(isClassification(game))
   let classroomPractice = $derived(
     !adapter && course.id === 'D670' && (!!investigation || gameKind(game) === 'section-sort'),
@@ -147,7 +151,7 @@
   async function revealEvidence(index: number) {
     if (await change(s => session.inspectEvidence(s, game, index))) {
       await tick()
-      if (session.canAnswerGame(r) && innerWidth < 820) {
+      if (!privateInvestigation && session.canAnswerGame(r) && innerWidth < 820) {
         const first = card?.querySelector<HTMLButtonElement>('.game-options button:not(:disabled)')
         first?.focus({ preventScroll: true })
         first?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
@@ -332,7 +336,29 @@
           </div>
           <small>Valid submits the claim. Hexed rejects it and opens the correction choices.</small>
         </div>{/if}
-      {#if investigation}<p class="case-decision">{investigation.decision}</p>
+      {#if privateInvestigation}
+        <section class="private-case-evidence" aria-label="Investigation evidence">
+          <p>Inspect all three evidence cards before choosing.</p>
+          {#each privateInvestigation.cards as evidence, i}
+            {@const opened = slot?.inspected?.includes(i) ?? false}
+            <div class="private-evidence-card">
+              <button
+                class="portal"
+                data-testid={'evidence-' + i}
+                aria-expanded={opened}
+                aria-controls={'private-evidence-' + i}
+                disabled={busy || !!answer || opened}
+                onclick={() => revealEvidence(i)}
+              >
+                {opened ? 'Inspected: ' : 'Open evidence: '}{evidence.title}
+              </button>
+              <div id={'private-evidence-' + i} hidden={!opened}>
+                {#if opened}<EvidenceCard card={evidence} />{/if}
+              </div>
+            </div>
+          {/each}
+        </section>
+      {:else if investigation}<p class="case-decision">{investigation.decision}</p>
         <div class="evidence-grid">
           {#each investigation.evidence as evidence, i}<button
               class="portal scroll-card"
@@ -348,10 +374,10 @@
         <small>Open all three evidence cards before choosing.</small>{/if}
       {#if gameKind(game) !== 'hex-breaker' || slot?.judgment === 'hexed' || answer}<div
           class="game-options"
-          class:locked-options={!!investigation && !session.canAnswerGame(r) && !answer}
+          class:locked-options={hasInvestigation && !session.canAnswerGame(r) && !answer}
           class:star-options={gameKind(game) === 'memory-constellation'}
         >
-          {#if investigation && !session.canAnswerGame(r) && !answer}<small class="locked-hint">
+          {#if hasInvestigation && !session.canAnswerGame(r) && !answer}<small class="locked-hint">
               Open all three evidence cards to unlock these answers.
             </small>{/if}{#each options as option, i}
             <button
@@ -403,7 +429,11 @@
             </p>
             <p>Final answer: {answer.correct ? 'Correct' : 'Incorrect'}.</p>{/if}
           <p>{q.why}</p>
-          {#if classroomPractice && selectedRationale}<p>
+          {#if privateInvestigation}<p>
+              <strong>How the evidence supports the decision:</strong>
+              {privateInvestigation.explanation}
+            </p>{/if}
+          {#if (classroomPractice || privateInvestigation) && selectedRationale}<p>
               <strong>Why your choice does not fit:</strong>
               {selectedRationale}
             </p>{/if}
@@ -544,6 +574,24 @@
   </article>{/if}
 
 <style>
+  .private-case-evidence {
+    display: grid;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+  .private-evidence-card {
+    min-width: 0;
+  }
+  .private-evidence-card > button {
+    width: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .private-evidence-card > div {
+    margin-top: 0.35rem;
+    min-width: 0;
+  }
   .game-card {
     padding: 0.65rem 0.85rem;
     background: #271939;
