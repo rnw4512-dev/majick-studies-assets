@@ -32,7 +32,9 @@ export function createPrivateGameMaterial(candidate: unknown) {
 export function materialFromVerifiedCourse(runtime: { content: CourseContent; study: StudyEngine; id: string }) {
   const { content, id } = runtime
   const namespace = 'imported:' + id.toLowerCase() + ':classic:'
-  const approved = content.questions.filter(q => assessmentEligible(q) && q.options.length <= 4)
+  const reviewed = content.questions.filter(q => assessmentEligible(q) && q.options.length <= 4)
+  const investigations = reviewed.filter(q => !!q.investigation)
+  const approved = reviewed.filter(q => !q.investigation)
   // Preference for original four-choice scenario practice if enough exists;
   // never extract a case or concept-sort exercise from notes.
   const challenge = approved.filter(q => q.format === 'scenario' && q.options.length === 4)
@@ -42,8 +44,7 @@ export function materialFromVerifiedCourse(runtime: { content: CourseContent; st
     'hex-breaker': { items: academic },
     'memory-constellation': { items: approved, uniqueAnswers: true },
     'section-sort': { items: approved.filter(q => q.format === 'concept-sort') },
-    // A separate reviewed evidence-file schema will be needed for this game.
-    'scholar-investigation': { items: [] },
+    'scholar-investigation': { items: investigations },
   }
   const lessons = buildLessonGameIndex(content.sections, banks)
   function bankFor(kind: RealmKind, lessonId?: string) {
@@ -79,12 +80,14 @@ export function materialFromVerifiedCourse(runtime: { content: CourseContent; st
     // Resolve by stable question ID; the returned objects are the reviewed
     // runtime bank, not a second set of generated game questions.
     question: (questionId: string) => content.byId.get(questionId),
+    investigation: (questionId: string) => content.byId.get(questionId)?.investigation,
     content,
     study: runtime.study,
     // Old approved rounds stay valid if later additions change the preferred pool.
     eligible: (kind: RealmKind, questionId: string) =>
-      kind !== 'scholar-investigation' &&
-      approved.some(q => q.id === questionId && (kind !== 'section-sort' || q.format === 'concept-sort')),
+      kind === 'scholar-investigation'
+        ? investigations.some(q => q.id === questionId)
+        : approved.some(q => q.id === questionId && (kind !== 'section-sort' || q.format === 'concept-sort')),
   }
 }
 export type PrivateGameMaterial = ReturnType<typeof materialFromVerifiedCourse>

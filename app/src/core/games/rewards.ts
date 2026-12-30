@@ -57,7 +57,9 @@ export function grantPrivateRealmSeal(
   if (
     !/^[A-Z][A-Z0-9]{2,15}$/.test(course) ||
     ['D669', 'D670'].includes(course) ||
-    !['guardian-gauntlet', 'hex-breaker', 'memory-constellation', 'section-sort'].includes(kind)
+    !['guardian-gauntlet', 'hex-breaker', 'memory-constellation', 'section-sort', 'scholar-investigation'].includes(
+      kind,
+    )
   )
     return false
   return seal(state, privateRealmRewardId(course, kind), course + ' · ' + kind.replaceAll('-', ' '), correct, total)
