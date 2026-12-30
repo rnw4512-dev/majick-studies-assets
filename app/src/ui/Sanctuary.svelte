@@ -13,7 +13,8 @@
   import { activeAura } from '../core/alchemy'
   import { wornBy, placedDecor, treasureById, readTreasury, ORIGINAL } from '../core/treasury'
   import TreasureArt from './vault/TreasureArt.svelte'
-  import WornAccessories from './vault/WornAccessories.svelte'
+  import GuardianWear from './vault/GuardianWear.svelte'
+  import { wearFrameKey } from '../core/guardian-wear'
   import {
     activeGuardian,
     focusEgg,
@@ -131,25 +132,33 @@
     <div class="companion-stage">
       <div class="guardian-art">
         {#if selected.canon}
-          {#if selected.motion && action !== 'portrait'}
-            <img
-              data-aura={aura?.color}
-              style:filter={glow(selected.hue)}
-              src={base + 'motion/' + selected.canon + '/' + selected.slug + '/' + action + '.webp'}
-              alt={selected.name + ' — ' + action}
-            />
-          {:else}
-            <img
-              data-aura={aura?.color}
-              style:filter={glow(selected.hue)}
-              src={base + ('canon/' + selected.canon + '-guardian.webp')}
-              alt={selected.name + ' — ' + (selected.stage ?? 'canonical portrait')}
-            />
-          {/if}
+          {@const moving = selected.motion && action !== 'portrait'}
+          <span class="dressed" data-dressed={worn.length ? 'true' : undefined}>
+            {#if moving}
+              <img
+                data-aura={aura?.color}
+                style:filter={glow(selected.hue)}
+                src={base + 'motion/' + selected.canon + '/' + selected.slug + '/' + action + '.webp'}
+                alt={selected.name + ' — ' + action}
+              />
+            {:else}
+              <img
+                data-aura={aura?.color}
+                style:filter={glow(selected.hue)}
+                src={base + ('canon/' + selected.canon + '-guardian.webp')}
+                alt={selected.name + ' — ' + (selected.stage ?? 'canonical portrait')}
+              />
+            {/if}
+            {#if worn.length}<span class="worn" aria-label={selected.name + ' is wearing'}>
+                <GuardianWear
+                  frame={wearFrameKey(selected.canon, moving ? { slug: selected.slug, action } : undefined)}
+                  ids={worn}
+                  {colors}
+                  named
+                />
+              </span>{/if}
+          </span>
         {:else}<p>Approved artwork not mapped for this Guardian.</p>{/if}
-        {#if worn.length}<span class="worn" aria-label={selected.name + ' is wearing'}>
-            <WornAccessories ids={worn} size={50} {colors} />
-          </span>{/if}
       </div>
       <div>
         <h3 style:color={readableAccent(selected.accent)}>{selected.name}</h3>
@@ -380,6 +389,13 @@
     min-height: 180px;
     position: relative;
   }
+  .dressed {
+    position: relative;
+    display: block;
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+    isolation: isolate;
+  }
   .worn {
     position: absolute;
     inset: 0;
@@ -416,9 +432,10 @@
   .decor-shelf figure.celestial {
     filter: drop-shadow(0 0 10px #ffd36b88);
   }
-  .guardian-art img {
-    max-width: 100%;
-    max-height: 340px;
+  .guardian-art .dressed > img {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
   }
   .evolution-path {

@@ -239,6 +239,9 @@ export function toggleAccessory(state: WorkspaceState, guardianId: string, id: s
 }
 export const wornBy = (state: WorkspaceState, guardianId: string) =>
   (readTreasury(state).wardrobe[guardianId] ?? []).filter(id => treasureById.get(id)?.kind === 'accessory')
+/** Every Guardian's worn accessories, for drawing them on the Guardians in the Sanctuary room (read-only). */
+export const wardrobeView = (state: WorkspaceState): Record<string, string[]> =>
+  Object.fromEntries(Object.keys(state.guardians).map(id => [id, wornBy(state, id)]))
 
 // Sanctuary décor: up to eight furniture, décor or toy pieces placed in the Sanctuary.
 export function toggleDecor(state: WorkspaceState, id: string) {

@@ -13,6 +13,7 @@
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
   import RoomIcon from '../RoomIcon.svelte'
+  import StudyCompanion from './StudyCompanion.svelte'
   import RoomScene from '../magic/RoomScene.svelte'
   import PortalArrow from '../PortalArrow.svelte'
   import StudyResource from './StudyResource.svelte'
@@ -632,6 +633,10 @@
                     bind:this={feedback}
                   >
                     <strong>{chosen === question.answer ? 'Correct' : 'That answer misses the mark'}</strong>
+                    {#if !session.exam}{#key question.id}<StudyCompanion
+                          state={workspace.state}
+                          correct={chosen === question.answer}
+                        />{/key}{/if}
                     {#if chosen !== question.answer}<p>Your answer: {chosen}</p>
                       <p>The correct answer is <strong>{question.answer}</strong></p>{/if}
                     {#if session.mode === 'guided'}<p class="scholar-explains" data-testid="scholar-explains">
