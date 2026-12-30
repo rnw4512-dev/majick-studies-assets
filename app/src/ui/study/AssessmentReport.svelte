@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InvestigationEvidence from './InvestigationEvidence.svelte'
   import { summarizeSession, ingredientName } from '../../core/assessment-report'
   import type { Study } from '../../core/course/study'
   import type { CourseContent, CourseQuestion } from '../../core/course/content'
@@ -79,6 +80,8 @@
           <p class="wrong">Your answer: {miss.chosen}</p>
           <p class="right">Correct answer: {miss.question.answer}</p>
           <p><strong>Why:</strong> {miss.question.why}</p>
+          {#if miss.question.investigation}<InvestigationEvidence investigation={miss.question.investigation} />
+            <p>{miss.question.investigation.explanation}</p>{/if}
           {#if miss.question.keyClue}<p>
               Key clue: {miss.question.keyClue}
             </p>{/if}{#if miss.lesson >= 0 && miss.section >= 0}<button

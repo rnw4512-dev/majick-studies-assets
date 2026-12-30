@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InvestigationEvidence from './InvestigationEvidence.svelte'
   import ReasoningReflection from './ReasoningReflection.svelte'
   import AssessmentReport from './AssessmentReport.svelte'
   import RewardLedger from '../magic/RewardLedger.svelte'
@@ -601,6 +602,7 @@
         <article class="d669-paper" aria-label={modeName}>
           {#if question}
             <h3 tabindex="-1" bind:this={anchor}>{question.prompt}</h3>
+            {#if question.investigation}<InvestigationEvidence investigation={question.investigation} />{/if}
             <div class="session-line">
               <p>{modeName} · Question {session.index + 1} of {session.ids.length}</p>
               <button class="end-session" disabled={busy} onclick={endSession}>End session</button>
@@ -641,6 +643,10 @@
                             'assets/scenes/cast/characters/star-scholar.webp)'}
                         ></span><span><strong>The Star Scholar explains:</strong> <span>{question.why}</span></span>
                       </p>{:else}<p><strong>Why:</strong> <span>{question.why}</span></p>{/if}
+                    {#if question.investigation}<p>
+                        <strong>Evidence explanation:</strong>
+                        {question.investigation.explanation}
+                      </p>{/if}
                     {#if question.keyClue}<p><strong>Key evidence:</strong> {question.keyClue}</p>{/if}
                     {#if question.conceptRule}<p>
                         <strong>Apply this rule to a new situation:</strong>

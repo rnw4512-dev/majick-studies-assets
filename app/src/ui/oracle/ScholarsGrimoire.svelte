@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InvestigationEvidence from '../study/InvestigationEvidence.svelte'
   import type { Course } from '../../core/courses'
   import { untrack, onMount, tick } from 'svelte'
   import type { CourseQuestion } from '../../core/course/content'
@@ -253,6 +254,7 @@
         <article>
           <small>{q.section}</small>
           <h3>{q.prompt}</h3>
+          {#if q.investigation}<InvestigationEvidence investigation={q.investigation} />{/if}
           <button class="portal" disabled={busy} aria-pressed={draft.pins.includes(q.id)} onclick={() => pin(q.id)}>
             {draft.pins.includes(q.id) ? 'Unpin card' : 'Pin card'}
           </button>
@@ -265,7 +267,8 @@
             {revealed.includes(q.id) ? 'Hide answer' : 'Reveal answer'}
           </button>
           {#if revealed.includes(q.id)}<p><strong>{q.answer}</strong></p>
-            <p>{q.why}</p>{/if}
+            <p>{q.why}</p>
+            {#if q.investigation}<p>{q.investigation.explanation}</p>{/if}{/if}
         </article>
       {:else}<p>No cards in this view yet. Independent practice will populate your mistake history.</p>{/each}
     {:else if tab === 'repair'}
@@ -362,9 +365,13 @@
               {reviewFeedback.correct ? '✓ Correct — memory strengthened' : '✗ Not quite — time to mend this memory'}
             </h3>
             <p>{reviewFeedback.question.prompt}</p>
+            {#if reviewFeedback.question.investigation}<InvestigationEvidence
+                investigation={reviewFeedback.question.investigation}
+              />{/if}
             <p>Your answer: {reviewFeedback.choice}</p>
             <p><strong>Correct answer:</strong> {reviewFeedback.question.answer}</p>
             <p>{reviewFeedback.question.why}</p>
+            {#if reviewFeedback.question.investigation}<p>{reviewFeedback.question.investigation.explanation}</p>{/if}
             <p>Saved · Box {reviewFeedback.box} · Next review {new Date(reviewFeedback.due).toLocaleString()}</p>
             <button class="portal" onclick={nextMemory} disabled={busy}>Next memory</button>
           </article>
@@ -375,6 +382,9 @@
                 <strong>Formative game review:</strong> independently retrieve this response to check a prior game gap.
               </p>{/if}
             <h3 tabindex="-1" bind:this={reviewHeading}>{dueCard.question.prompt}</h3>
+            {#if dueCard.question.investigation}<InvestigationEvidence
+                investigation={dueCard.question.investigation}
+              />{/if}
             <div class="memory-options">
               {#each dueCard.question.options as option}<button
                   class="portal"
@@ -471,8 +481,10 @@
           </p>{/if}
         {#each printCards as q, i}<article>
             <h3>{i + 1}. {q.prompt}</h3>
+            {#if q.investigation}<InvestigationEvidence investigation={q.investigation} />{/if}
             <p><strong>Answer:</strong> {q.answer}</p>
             <p>{q.why}</p>
+            {#if q.investigation}<p>{q.investigation.explanation}</p>{/if}
             {#if q.keyClue}<p><strong>Clue:</strong> {q.keyClue}</p>{/if}
           </article>{/each}
         <h2>Concept comparisons</h2>

@@ -34,7 +34,9 @@
   let saved = $derived(adapter.engine.gamesFrom(workspace.state))
   let report = $derived(adapter.report(workspace.state))
   let active = $derived(realmGames.find(g => g.id === selected))
-  let offered = $derived(realmGames.filter(g => g.id !== 'scholar-investigation'))
+  let offered = $derived(
+    realmGames.filter(g => g.id !== 'scholar-investigation' || adapter.material.bankFor(g.id).distinct > 0),
+  )
   export function back() {
     if ((!selected && !selectedWorkshop) || busy) return false
     selectedWorkshop = undefined

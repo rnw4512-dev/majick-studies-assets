@@ -1,0 +1,58 @@
+import { expect, test } from '@playwright/test'
+import { investigationFixture } from '../fixtures/investigation-course'
+test.use({ storageState: { cookies: [], origins: [] } })
+
+for (const width of [390, 1366]) {
+  test('reviewed investigation evidence locks answers and survives reload at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    const pack = investigationFixture()
+    await page.goto('/#/study')
+    await page.getByText('Course Creator & Study Materials', { exact: true }).click()
+    await page.getByRole('button', { name: 'Import pack', exact: true }).click()
+    await page.getByLabel('Course pack JSON').fill(JSON.stringify(pack))
+    await page.getByRole('button', { name: 'Preview import' }).click()
+    await page.getByText('Review new practice questions (7)', { exact: true }).click()
+    await expect(page.getByRole('table', { name: 'Measurement log' }).first()).toBeVisible()
+    await page.getByRole('checkbox', { name: /I reviewed the material/ }).check()
+    await page.getByRole('button', { name: 'Save and study course' }).click()
+    await page.goto('/#/games')
+    const menu = page.getByRole('region', { name: 'Private course games' })
+    const game = menu
+      .getByRole('article')
+      .filter({ has: page.getByRole('heading', { name: 'Scholar Investigation', exact: true }) })
+    await menu.getByLabel('Lesson').selectOption('case9-measure')
+    await game.getByRole('button', { name: 'Start round' }).click()
+    const card = page.locator('.game-card')
+    const options = card.locator('.game-options button')
+    await expect(options).toHaveCount(3)
+    for (const b of await options.all()) await expect(b).toBeDisabled()
+    const first = card.getByTestId('evidence-0')
+    await first.focus()
+    await page.keyboard.press('Enter')
+    await expect(first).toHaveAttribute('aria-expanded', 'true')
+    await expect(card.getByText('Both samples were measured with the same ruler.')).toBeVisible()
+    await page.getByRole('button', { name: 'Save and return to Game Realm' }).click()
+    await expect(page.getByRole('region', { name: 'Classic game mastery' })).toContainText('0/0 independent correct')
+    await page.reload()
+    await game.getByRole('button', { name: 'Resume saved round' }).click()
+    await expect(first).toHaveAttribute('aria-expanded', 'true')
+    await card.getByTestId('evidence-1').click()
+    const table = card.getByRole('table', { name: 'Measurement log' })
+    await expect(table).toBeVisible()
+    await expect(table.getByRole('columnheader', { name: 'Length' })).toBeVisible()
+    await expect(options.first()).toBeDisabled()
+    await card.getByTestId('evidence-2').click()
+    await expect(options.first()).toBeEnabled()
+    await card.getByRole('button', { name: /Sample B/ }).click()
+    await expect(card).toContainText('How the evidence supports the decision:')
+    await expect(card.getByRole('button', { name: 'Next question' })).toBeEnabled()
+    await page.getByRole('button', { name: 'Save and return to Game Realm' }).click()
+    await expect(page.getByRole('region', { name: 'Classic game mastery' })).toContainText('1/1 independent correct')
+    // Same canonical question includes the source evidence in ordinary study.
+    await page.goto('/#/study')
+    await page.getByRole('button', { name: 'Independent section 1', exact: true }).click()
+    await expect(
+      page.getByRole('region', { name: 'Investigation evidence' }).getByRole('table', { name: 'Measurement log' }),
+    ).toBeVisible()
+  })
+}

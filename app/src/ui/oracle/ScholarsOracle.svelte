@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InvestigationEvidence from '../study/InvestigationEvidence.svelte'
   import type { Course } from '../../core/courses'
   import type { Study } from '../../core/course/study'
   import type { WorkspaceState } from '../../core/workspace'
@@ -106,6 +107,8 @@
               <p>Your answer: {error.chosen}</p>
               <p><strong>Correct answer:</strong> {error.question.answer}</p>
               <p>{error.question.why}</p>
+              {#if error.question.investigation}<InvestigationEvidence investigation={error.question.investigation} />
+                <p>{error.question.investigation.explanation}</p>{/if}
               {#if error.question.keyClue}<p>Decision clue: {error.question.keyClue}</p>{/if}
               <p>Review: {error.topicTitle ?? error.lessonTitle ?? error.question.section}</p>
               <a href="#/learn">Open Learning Lab</a>
