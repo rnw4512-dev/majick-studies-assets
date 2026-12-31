@@ -5,6 +5,7 @@
   import GuardianHabitat from './GuardianHabitat.svelte'
   import FurnitureLayer from './FurnitureLayer.svelte'
   import type { PlacedFurniture } from '../../core/sanctuary-furniture'
+  import type { ColorChoice } from '../../core/treasury'
   import type { RoomReaction } from './room-reactions'
   import type { Exclusion } from './anchor-layout'
   import AmbientScene from './AmbientScene.svelte'
@@ -22,6 +23,8 @@
     guardian,
     guardians = [],
     toys = {},
+    wear = {},
+    wearColors = {},
     furniture = [],
     onFurnitureMove,
     scholar = null,
@@ -35,6 +38,8 @@
     guardian?: ReturnType<typeof gameGuardian>
     guardians?: ReturnType<typeof guardianView>[]
     toys?: Record<string, string>
+    wear?: Record<string, string[]>
+    wearColors?: Record<string, ColorChoice>
     furniture?: PlacedFurniture[]
     onFurnitureMove?: (key: string, u: number, v: number) => void
   } = $props()
@@ -135,6 +140,8 @@
   {#if portrait && room === 'sanctuary' && guardians.length}<GuardianHabitat
       {guardians}
       {toys}
+      {wear}
+      colors={wearColors}
       {viewport}
       {exclusion}
     />{/if}

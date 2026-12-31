@@ -151,6 +151,8 @@
     let cheerAt = -1
     const onCheer = () => (cheerAt = performance.now())
     window.addEventListener('aetheria:avatar-cheer', onCheer)
+    // a Guardian came over to play with her
+    window.addEventListener('aetheria:avatar-play', onCheer)
     let raf = 0,
       last = 0,
       running = false
@@ -248,6 +250,7 @@
       cancelAnimationFrame(raf)
       io.disconnect()
       window.removeEventListener('aetheria:avatar-cheer', onCheer)
+      window.removeEventListener('aetheria:avatar-play', onCheer)
       stopEffect()
       textures.forEach(t => gl.deleteTexture(t))
       onrunning(false)

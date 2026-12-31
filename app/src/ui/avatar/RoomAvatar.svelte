@@ -19,6 +19,15 @@
     hop = false
     requestAnimationFrame(() => (hop = true))
   })
+  // A Guardian came over to play with her: she hops too.
+  $effect(() => {
+    const onPlay = () => {
+      hop = false
+      requestAnimationFrame(() => (hop = true))
+    }
+    window.addEventListener('aetheria:avatar-play', onPlay)
+    return () => window.removeEventListener('aetheria:avatar-play', onPlay)
+  })
 </script>
 
 <div

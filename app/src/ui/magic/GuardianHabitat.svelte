@@ -3,6 +3,9 @@
   import type { guardianView } from '../../core/sanctuary'
   import type { Exclusion } from './anchor-layout'
   import { seed } from './particles'
+  import GuardianWear from '../vault/GuardianWear.svelte'
+  import { wearFrameKey } from '../../core/guardian-wear'
+  import type { ColorChoice } from '../../core/treasury'
   import {
     routineFor,
     routineAction,
@@ -18,11 +21,16 @@
     viewport,
     exclusion,
     toys = {},
+    wear = {},
+    colors = {},
   }: {
     guardians: ReturnType<typeof guardianView>[]
     viewport: { width: number; height: number }
     exclusion: Exclusion | null
     toys?: Record<string, string>
+    /** Accessories each Guardian wears (drawn on its body) and their chosen colours. */
+    wear?: Record<string, string[]>
+    colors?: Record<string, ColorChoice>
   } = $props()
   // Care visits from the Sanctuary care panel: the cared-for Guardian goes to its station for a few seconds.
   let visits = $state<Record<string, { action: string; until: number; group: boolean }>>({}),
@@ -45,8 +53,14 @@
     document.addEventListener('visibilitychange', sync)
     const timer = setInterval(() => {
       clock = Date.now()
-      if (motionEnabled) seconds++
+      if (motionEnabled) {
+        seconds++
+        if (seconds % PLAY_EVERY === PLAY_EVERY - 8) startPlay(false)
+      }
     }, 1000)
+    // Velora cheered (a saved look, a reward): a Guardian runs over to celebrate with her.
+    const onCheer = () => startPlay(true)
+    window.addEventListener(AVATAR_CHEER, onCheer)
     const onCare = (e: Event) => {
       const d = (e as CustomEvent<{ id?: unknown; action?: unknown; group?: unknown }>).detail
       if (typeof d?.id === 'string' && typeof d.action === 'string') {
@@ -63,14 +77,44 @@
       watch.disconnect()
       document.removeEventListener('visibilitychange', sync)
       window.removeEventListener(CARE_EVENT, onCare)
+      window.removeEventListener(AVATAR_CHEER, onCheer)
     }
   })
+  // Playing with Velora: now and then (and whenever she cheers) one Guardian comes to her feet and plays for a few
+  // seconds; when the Guardian starts it, she cheers back. Presentation only: no rewards, bond or XP change.
+  const PLAY_EVERY = 40,
+    PLAY_SECONDS = 6,
+    AVATAR_CHEER = 'aetheria:avatar-cheer'
+  let playdate = $state<{ id: string; until: number; x: number; y: number }>()
+  function startPlay(fromVelora: boolean) {
+    const el = root,
+      avatar = el?.closest('.college-scene')?.querySelector<HTMLElement>('[data-testid="room-avatar"]')
+    if (!el || !avatar || !pets.length) return
+    const free = pets.filter(p => !visitOf(p.id))
+    const pet = free[Math.floor(seconds / PLAY_EVERY) % Math.max(1, free.length)]
+    const spot = layout.find(l => l.pet.id === pet?.id)
+    if (!pet || !spot) return
+    const box = el.getBoundingClientRect(),
+      her = avatar.getBoundingClientRect()
+    if (!her.width || !her.height) return
+    const size = spot.size
+    clock = Date.now()
+    playdate = {
+      id: pet.id,
+      until: clock + PLAY_SECONDS * 1000,
+      x: Math.max(size / 2, Math.min(viewport.width - size / 2, her.left - box.left + her.width * 0.2 - size * 0.25)),
+      y: Math.max(size / 2, Math.min(viewport.height - size / 2, her.bottom - box.top - size * 0.48)),
+    }
+    if (!fromVelora) window.dispatchEvent(new Event('aetheria:avatar-play'))
+  }
+  const playing = (id: string) => (playdate && playdate.id === id && playdate.until > clock ? playdate : undefined)
   // Each Guardian follows its own personality routine (guardian-routines.ts).
   const visitOf = (id: string) => {
     const v = visits[id]
     return v && v.until > clock ? v.action : undefined
   }
   function behavior(id: string, canon: string | undefined): HabitatAction {
+    if (playing(id)) return 'play'
     const v = visitOf(id)
     if (v) return v === 'sleep' ? 'sleep' : v === 'affection' ? 'idle' : (CARE_STATIONS[v]?.act ?? 'idle')
     return routineAction(canon, seconds, seed(id))
@@ -178,18 +222,21 @@
         />{/if}
     {/if}
     {@const action = motionEnabled || visit ? behavior(p.pet.id, p.pet.canon) : 'idle'}
+    {@const moving = !!p.pet.motion && !!p.pet.slug && action !== 'idle'}
+    {@const date = playing(p.pet.id)}
     <div
       class="walker"
+      data-playdate={date ? 'velora' : undefined}
       data-action={action}
       data-routine={p.routine}
       data-visit={visit}
-      data-react={st?.react ?? (visit === 'affection' ? 'affection' : undefined)}
-      class:visiting={!!st}
+      data-react={st?.react ?? (visit === 'affection' || date ? 'affection' : undefined)}
+      class:visiting={!!st || !!date}
       class:resting={action === 'sleep' || action === 'idle'}
       data-guardian-id={p.pet.id}
       data-guardian-name={p.pet.name}
-      style:left={(st?.x ?? p.x) + 'px'}
-      style:top={(st?.y ?? p.y) + 'px'}
+      style:left={(date?.x ?? st?.x ?? p.x) + 'px'}
+      style:top={(date?.y ?? st?.y ?? p.y) + 'px'}
       style:width={p.size + 'px'}
       style:height={p.size + 'px'}
       style:font-size={Math.max(12, p.size * 0.26) + 'px'}
@@ -203,17 +250,25 @@
       {#if action === 'play' && (!st || st.react === 'play')}<span class="toy" data-toy>
           {toys[p.pet.id] ?? '〰'}
         </span>{/if}
-      <img
-        class="pet"
-        alt=""
-        src={p.pet.motion && action !== 'idle'
-          ? base + 'motion/' + p.pet.canon + '/' + p.pet.slug + '/' + action + '.webp'
-          : base + 'canon/' + p.pet.canon + '-guardian.webp'}
-        style:filter={'hue-rotate(' + p.pet.hue + 'deg) drop-shadow(0 3px 4px #130b20aa)'}
-      />
+      <span class="pet">
+        <img
+          class="pet-img"
+          alt=""
+          src={moving
+            ? base + 'motion/' + p.pet.canon + '/' + p.pet.slug + '/' + action + '.webp'
+            : base + 'canon/' + p.pet.canon + '-guardian.webp'}
+          style:filter={'hue-rotate(' + p.pet.hue + 'deg) drop-shadow(0 3px 4px #130b20aa)'}
+        />
+        {#if wear[p.pet.id]?.length}<GuardianWear
+            frame={wearFrameKey(p.pet.canon!, moving ? { slug: p.pet.slug!, action } : undefined)}
+            ids={wear[p.pet.id]}
+            {colors}
+            charmSize={Math.max(10, p.size * 0.2)}
+          />{/if}
+      </span>
       {#if st?.react === 'bathe'}<span class="bubbles" data-bubbles><i></i><i></i><i></i><i></i><i></i></span>{/if}
       {#if st?.tool}<img class="tool" data-tool={st.tool} alt="" src={care + st.tool + '.webp'} />{/if}
-      {#if visit === 'affection'}<img class="hearts" data-hearts alt="" src={care + 'hearts.webp'} />{/if}
+      {#if visit === 'affection' || date}<img class="hearts" data-hearts alt="" src={care + 'hearts.webp'} />{/if}
       <span class="name">{p.pet.name}</span>
     </div>
   {/each}
@@ -235,11 +290,19 @@
     place-items: center;
   }
   .walker .pet {
+    position: relative;
+    display: block;
+    isolation: isolate;
+    width: 100%;
+    height: 100%;
+    animation: step 1.1s ease-in-out var(--delay) infinite;
+    transform-origin: 50% 90%;
+  }
+  .pet-img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    animation: step 1.1s ease-in-out var(--delay) infinite;
-    transform-origin: 50% 90%;
   }
   .shadow {
     position: absolute;

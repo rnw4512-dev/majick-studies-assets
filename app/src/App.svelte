@@ -1,6 +1,7 @@
 <script lang="ts">
   import { favoriteItem, CARE_CATALOG } from './core/guardian-care'
   import type { WorkspaceState } from './core/workspace'
+  import { wardrobeView, readTreasury } from './core/treasury'
   // The toy each Guardian bats in the Sanctuary painting: its favorite when owned, otherwise the starter ribbon.
   const habitatToys = (st: WorkspaceState) =>
     Object.fromEntries(
@@ -353,6 +354,8 @@
                 ? Object.entries(workspace.state.guardians).map(([id, p]) => guardianView(id, p))
                 : []}
               toys={current === 'sanctuary' && workspace ? habitatToys(workspace.state) : {}}
+              wear={current === 'sanctuary' && workspace ? wardrobeView(workspace.state) : {}}
+              wearColors={current === 'sanctuary' && workspace ? readTreasury(workspace.state).colors : {}}
               furniture={current === 'sanctuary' && workspace ? readFurniture(workspace.state) : []}
               onFurnitureMove={moveFurniturePiece}
               reaction={roomReaction?.room === current ? roomReaction : undefined}
