@@ -1,6 +1,6 @@
 <script lang="ts">
   import '../study/d669.css'
-  import { tick } from 'svelte'
+  import { tick, untrack } from 'svelte'
   import type { PrivateRehearsal } from '../../core/course/private-rehearsal'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
@@ -10,7 +10,11 @@
     workspace,
     store,
     onWorkspace,
+    initialScenario,
+    initialStep,
   }: {
+    initialScenario?: string
+    initialStep?: string
     rehearsal: PrivateRehearsal
     workspace: Workspace
     store: LocalWorkspaceStore
@@ -24,8 +28,8 @@
     }
   })
   // Resume the first unresolved step using stable IDs, including after a reload.
-  let chosenScenario = $state('')
-  let chosenStep = $state('')
+  let chosenScenario = $state(untrack(() => initialScenario ?? ''))
+  let chosenStep = $state(untrack(() => initialStep ?? ''))
   let scenario = $derived(
     rehearsal.scenarios.find(r => r.id === chosenScenario) ??
       rehearsal.scenarios.find(r => r.steps.some(s => checkpoint?.[s.id]?.latest?.choice !== s.answer)) ??

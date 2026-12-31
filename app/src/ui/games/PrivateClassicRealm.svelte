@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
   import type { Course } from '../../core/courses'
   import type { PrivateGameSession } from '../../core/games/private-game-session'
   import { realmGames, type RealmKind } from '../../core/games/realm-content'
@@ -17,7 +18,9 @@
     store,
     onWorkspace,
     onCorrect,
+    initialGame,
   }: {
+    initialGame?: RealmKind
     course: Course<string>
     adapter: PrivateGameSession
     workspace: Workspace
@@ -27,7 +30,7 @@
   } = $props()
   let lesson = $state('')
   let guided = $state(false)
-  let selected = $state<RealmKind>()
+  let selected = $state<RealmKind | undefined>(untrack(() => initialGame))
   let selectedWorkshop = $state<'diagnosis' | 'council'>()
   let busy = $state(false)
   let issue = $state('')

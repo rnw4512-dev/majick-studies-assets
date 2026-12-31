@@ -1,6 +1,7 @@
 <script lang="ts">
   // Trial Chamber: the chosen course's assessment practice. Objective-assessment courses get Exam Day;
   // courses with a performance assessment get its rehearsal (also reachable at #/trials/pa).
+  import { takeQuestLaunch } from './quest-navigation'
   import ExamDay from '../study/ExamDay.svelte'
   import PARehearsal from '../trials/PARehearsal.svelte'
   import PerformanceRehearsal from '../trials/PerformanceRehearsal.svelte'
@@ -20,6 +21,7 @@
     next => onWorkspace(next),
   )
   let course = $derived(choice.course)
+  const initialRehearsal = takeQuestLaunch(choice.course.id, 'rehearsal')
   let privateRehearsal = $derived(
     choice.privateActive && course.privateRehearsal?.scenarios.length ? course.privateRehearsal : undefined,
   )
@@ -44,7 +46,14 @@
 {#if privateRehearsal && (route.view === 'pa' || (!course.features.examDay && route.view !== 'architect'))}
   {#if course.features.examDay}<a class="portal" href="#/trials">Return to Trial Chamber</a>{/if}
   {#if course.architect}<a class="portal" href="#/trials/architect">Open Lesson Architect <PortalArrow /></a>{/if}
-  {#key course.id}<PerformanceRehearsal rehearsal={privateRehearsal} {workspace} {store} {onWorkspace} />{/key}
+  {#key course.id}<PerformanceRehearsal
+      initialScenario={initialRehearsal?.course === course.id ? initialRehearsal.scenario : undefined}
+      initialStep={initialRehearsal?.course === course.id ? initialRehearsal.target : undefined}
+      rehearsal={privateRehearsal}
+      {workspace}
+      {store}
+      {onWorkspace}
+    />{/key}
 {:else if choice.privateActive && course.architect && route.view === 'architect'}
   <a class="portal" href="#/trials">Return to Trial Chamber</a>
   {#key course.id}<LessonArchitect

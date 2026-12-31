@@ -1,5 +1,6 @@
 <script lang="ts">
   // Scholar's Journal: the Grimoire for the chosen course, and the focus tools.
+  import { takeQuestLaunch } from './quest-navigation'
   import ScholarsGrimoire from '../oracle/ScholarsGrimoire.svelte'
   import FocusTools from '../focus/FocusTools.svelte'
   import WorkspaceCoursePicker from './WorkspaceCoursePicker.svelte'
@@ -13,10 +14,17 @@
     next => onWorkspace(next),
   )
   let course = $derived(choice.course)
+  const initialLaunch = takeQuestLaunch(choice.course.id, 'memory')
 </script>
 
 <WorkspaceCoursePicker {choice} />
 {#key course.id}
-  <ScholarsGrimoire {course} {workspace} {store} {onWorkspace} />
+  <ScholarsGrimoire
+    initialMemory={initialLaunch?.course === course.id ? initialLaunch.target : undefined}
+    {course}
+    {workspace}
+    {store}
+    {onWorkspace}
+  />
 {/key}
 <FocusTools {workspace} {store} {onWorkspace} />

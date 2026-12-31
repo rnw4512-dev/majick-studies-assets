@@ -12,8 +12,14 @@
     workspace,
     store,
     onWorkspace,
-  }: { course: Course<string>; workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } =
-    $props()
+    initialMemory,
+  }: {
+    initialMemory?: string
+    course: Course<string>
+    workspace: Workspace
+    store: LocalWorkspaceStore
+    onWorkspace: (w: Workspace) => void
+  } = $props()
   // The Grimoire for the chosen course: S its study engine, T its review tools, V its Memory Vault.
   let S = $derived(course.study)
   let T = $derived(course.tools)
@@ -37,7 +43,9 @@
       ? T.adaptive.adaptivePool.filter(q => draft.pins.includes(q.id))
       : entries.filter(e => filter === 'all' || !e.evidence.correct).map(e => e.question),
   )
-  let tab = $state<'mistakes' | 'repair' | 'glossary' | 'comparisons' | 'print' | 'memory'>('mistakes'),
+  let tab = $state<'mistakes' | 'repair' | 'glossary' | 'comparisons' | 'print' | 'memory'>(
+      untrack(() => (initialMemory ? 'memory' : 'mistakes')),
+    ),
     search = $state(''),
     section = $state('all'),
     termIndex = $state(0),
@@ -67,8 +75,9 @@
   let selectedRepair = $state('')
   let repairMission = $derived(repairMissions.find(m => m.key === selectedRepair) ?? repairMissions[0])
   let repairIssue = $state('')
+  let requestedMemory = $state(untrack(() => initialMemory))
   let vault = $derived(V.memoryVault(workspace.state, now)),
-    dueCard = $derived(vault.due[0])
+    dueCard = $derived(requestedMemory ? vault.due.find(c => c.question.id === requestedMemory) : vault.due[0])
   let reviewHeading = $state<HTMLElement>()
   onMount(() => {
     const refresh = () => {
@@ -94,6 +103,7 @@
       })
       onWorkspace(next)
       now = at
+      requestedMemory = undefined
       const box = choice === question.answer ? Math.min(5, previousBox + 1) : 1
       reviewFeedback = {
         question,
