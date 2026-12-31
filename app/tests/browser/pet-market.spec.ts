@@ -82,10 +82,27 @@ for (const width of [390, 1366])
     await meals.getByRole('button', { name: 'Confirm 6 ✦' }).click()
     await expect(market.getByTestId('market-crystals')).toHaveText('34')
     await expect(meals).toContainText('you have 3')
-    await expect(market.getByRole('status')).toContainText('3 Moonberry Familiar Meals added for 6 crystals.')
+    await expect(market.locator('.m-notice')).toContainText('3 Moonberry Familiar Meals added for 6 crystals.')
     const saved = await read(page)
     expect(saved.state.rewards.crystals).toBe(34)
     expect((saved.state.sanctuary.careInventory as Record<string, number>)['moonberry-meal']).toBe(3)
+    // feed Velora from the market: same care action as the Sanctuary, one meal used
+    const bondBefore = Number((saved.state.guardians.v as { bond: number }).bond)
+    await meals.getByRole('button', { name: 'Feed Velora' }).click()
+    await expect(market.getByRole('region', { name: 'Play corner with Velora' }).getByRole('status')).toContainText(
+      'Velora happily finishes a Moonberry meal',
+    )
+    await expect(meals).toContainText('you have 2')
+    const fed = await read(page)
+    expect((fed.state.sanctuary.careInventory as Record<string, number>)['moonberry-meal']).toBe(2)
+    expect(Number((fed.state.guardians.v as { bond: number }).bond)).toBe(bondBefore + 3)
+    expect(fed.state.rewards.crystals).toBe(34)
+    // tap Velora to pet her
+    await market.getByRole('button', { name: 'Pet Velora' }).click()
+    await expect(market.getByRole('region', { name: 'Play corner with Velora' }).getByRole('status')).toContainText(
+      'Velora melts into the attention',
+    )
+    await expect(market.getByTestId('play-corner')).toHaveAttribute('data-scene', 'affection')
     // shelves filter; a toy once bought shows as owned
     await market.getByRole('tab', { name: 'Toys' }).click()
     await expect(market.locator('[data-ware="moonberry-meal"]')).toHaveCount(0)
@@ -94,9 +111,19 @@ for (const width of [390, 1366])
     await ball.getByRole('button', { name: 'Confirm 18 ✦' }).click()
     await expect(ball.getByText('Owned ✓')).toBeVisible()
     await expect(market.getByTestId('market-crystals')).toHaveText('16')
+    // play with the new toy right here: Velora plays in the corner
+    const corner = market.getByRole('region', { name: 'Play corner with Velora' })
+    await ball.getByRole('button', { name: 'Play with Velora' }).click()
+    await expect(corner.getByTestId('play-corner')).toHaveAttribute('data-scene', 'play')
+    await expect(corner.getByRole('status')).toContainText('Velora plays with Sunburst Ball.')
+    await expect(corner.locator('.pal-img')).toHaveAttribute('src', /motion\/velora\/[a-z-]+\/play\.webp$/)
+    await expect(corner.locator('.prop.play')).toHaveAttribute('src', /gold-ball\.webp$/)
     // too expensive: the button says how many more crystals are needed
     await expect(market.getByRole('article', { name: 'Rune Puzzle' }).getByRole('button')).toHaveText('Need 6 more')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    const shot = info.outputPath('pet-corner-' + width + '.png')
+    await corner.screenshot({ path: shot })
+    await info.attach('corner ' + width, { path: shot, contentType: 'image/png' })
     await market.getByRole('tab', { name: 'Everything' }).click()
     const file = info.outputPath('pet-market-' + width + '.png')
     await market.screenshot({ path: file })
