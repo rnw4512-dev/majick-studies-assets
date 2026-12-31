@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { takeQuestLaunch } from './quest-navigation'
   import PrivateClassicRealm from '../games/PrivateClassicRealm.svelte'
   import GameRealm from '../games/GameRealm.svelte'
   import WorkspaceCoursePicker from './WorkspaceCoursePicker.svelte'
@@ -10,6 +11,7 @@
     () => store,
     next => onWorkspace(next),
   )
+  const initialLaunch = takeQuestLaunch(choice.course.id, 'game')
   let adapter = $derived(choice.privateActive ? choice.course.classicSession : undefined)
   let screen = $state<{ back: () => boolean }>()
   export function back() {
@@ -25,6 +27,7 @@
         bind:this={screen}
         course={choice.course}
         {adapter}
+        initialGame={initialLaunch?.course === choice.course.id ? initialLaunch.game : undefined}
         {workspace}
         {store}
         {onWorkspace}

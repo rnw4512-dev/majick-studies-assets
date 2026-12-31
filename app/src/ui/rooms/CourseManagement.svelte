@@ -62,7 +62,8 @@
   <summary>Course portfolio &amp; material coverage</summary>
   <p class="creator-hint">
     Organize courses without removing study records. Passed and paused courses remain available for review. Status is
-    self-reported; it is not an exam result.
+    self-reported; you can record a course pass even if you studied elsewhere. No app practice score or attendance is
+    required.
   </p>
   {#if lifecycle.issue}<p role="alert">{lifecycle.issue}</p>{/if}
   {#if lifecycle.catalogIssues.length}<p role="alert">
@@ -114,7 +115,7 @@
       <div class="creator-preview">
         <p>
           Change {pending.id} to {labels[pending.next]}? {pending.next === 'passed'
-            ? 'Confirm only if you have passed the course.'
+            ? 'Confirm only if you have passed the course. It leaves active study planning without losing your progress.'
             : 'Your existing study records will be kept.'}
         </p>
         <div class="creator-tabs">
