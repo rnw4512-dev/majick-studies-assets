@@ -8,6 +8,7 @@
   import { classicReport } from '../../core/games/classic-progress'
   import { gamesFrom } from '../../core/games/session'
   import PortalArrow from '../PortalArrow.svelte'
+  import KnowledgeBridges from './KnowledgeBridges.svelte'
   import './d669.css'
   let {
     course,
@@ -127,6 +128,8 @@
     )
   }
 </script>
+
+<KnowledgeBridges {course} {workspace} {store} {onWorkspace} />
 
 <section
   class="d669-course observatory"
