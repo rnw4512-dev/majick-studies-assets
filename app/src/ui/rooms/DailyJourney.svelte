@@ -112,8 +112,8 @@
     predicted course grade.
   </p>
   <p>
-    Passed and paused courses are excluded from active study. <a href="#/study">Record a course pass</a> to record a pass
-    or start a break; all progress stays saved.
+    Passed and paused courses are excluded from active study. Record a pass or start a break in the course portfolio,
+    here or in the <a href="#/study">Study Hall</a>; all progress stays saved.
   </p>
   {#if view.error}<p role="alert">{view.error}</p>
   {:else}
