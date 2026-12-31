@@ -2,6 +2,7 @@
   // Learning Observatory: progress for the chosen course.
   import CourseManagement from './CourseManagement.svelte'
   import DailyJourney from './DailyJourney.svelte'
+  import AcademicTermPlanner from './AcademicTermPlanner.svelte'
   import LearningObservatory from '../study/LearningObservatory.svelte'
   import WorkspaceCoursePicker from './WorkspaceCoursePicker.svelte'
   import { workspaceCourse } from './workspace-course.svelte'
@@ -17,8 +18,9 @@
 </script>
 
 <WorkspaceCoursePicker {choice} />
-<CourseManagement {workspace} {store} {onWorkspace} {choice} />
 <DailyJourney {workspace} {store} {onWorkspace} />
+<CourseManagement {workspace} {store} {onWorkspace} {choice} />
+<AcademicTermPlanner {workspace} {store} {onWorkspace} {choice} />
 {#key course.id}
   <LearningObservatory {course} {workspace} {store} {onWorkspace} />
 {/key}
