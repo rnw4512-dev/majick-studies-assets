@@ -1,6 +1,7 @@
 <script lang="ts">
   // Guardian care panel (restored from the original app): mood, six optional needs, the personal nook, care
   // actions and the Moon Crystal Boutique. All changes go through guardian-care.ts inside the Sanctuary's save.
+  import { openMarketNext } from '../core/pet-market'
   import {
     NEEDS,
     NEED_LABEL,
@@ -195,6 +196,10 @@
   </div>
   {#if message}<p class="care-message" role="status">{message}</p>{/if}
   {#if error}<p class="care-error" role="alert">{error}</p>{/if}
+  <p class="market-link">
+    <a class="portal" href="#/atelier" onclick={() => openMarketNext()}>Visit the Pet Supplies Market</a>
+    <small>Meals, treats, brushes, toys and comfort items, with pictures, in the Enchanted Atelier.</small>
+  </p>
   <details class="boutique">
     <summary>Moon Crystal Boutique · {world.rewards.crystals} crystals</summary>
     <p>Care is optional and never fades while you're away. Starlight Treats also arrive with your daily study goal.</p>
@@ -221,6 +226,16 @@
 </section>
 
 <style>
+  .market-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.7rem;
+    margin: 0.7rem 0 0.3rem;
+  }
+  .market-link small {
+    color: #d9c3f5;
+  }
   .guardian-care {
     margin-top: 0.8rem;
     padding: 0.8rem;

@@ -7,6 +7,8 @@
   import PotionWorkshop from './PotionWorkshop.svelte'
   import MagicVault from './MagicVault.svelte'
   import WardrobeDecor from './WardrobeDecor.svelte'
+  import PetMarket from './PetMarket.svelte'
+  import { takeAtelierTab } from '../../core/pet-market'
   import AvatarWardrobe from '../avatar/AvatarWardrobe.svelte'
   let {
     workspace,
@@ -28,14 +30,15 @@
   )
   let chosen = $derived(choice.course)
   let potionCourse = $derived(chosen.study.rewards ? chosen : courses.find(c => c.study.rewards)!)
-  type Tab = 'workshop' | 'vault' | 'wardrobe' | 'avatar'
+  type Tab = 'workshop' | 'vault' | 'supplies' | 'wardrobe' | 'avatar'
   const tabs: [Tab, string][] = [
     ['workshop', 'Potion Workshop'],
     ['vault', 'Magic Vault'],
+    ['supplies', 'Pet Supplies Market'],
     ['wardrobe', 'Wardrobe & Décor'],
     ['avatar', 'Your Avatar'],
   ]
-  let tab = $state<Tab>('workshop'),
+  let tab = $state<Tab>(takeAtelierTab() === 'supplies' ? 'supplies' : 'workshop'),
     bar = $state<HTMLElement>()
   const trail: Tab[] = []
   async function go(t: Tab) {
@@ -69,6 +72,7 @@
       {onCorrect}
     />{/key}
 {:else if tab === 'vault'}<MagicVault {workspace} {store} {onWorkspace} />
+{:else if tab === 'supplies'}<PetMarket {workspace} {store} {onWorkspace} />
 {:else if tab === 'avatar'}<AvatarWardrobe {workspace} {store} {onWorkspace} />
 {:else}<WardrobeDecor {workspace} {store} {onWorkspace} onShop={() => go('vault')} />{/if}
 
