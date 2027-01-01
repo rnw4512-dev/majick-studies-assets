@@ -1,5 +1,6 @@
 <script lang="ts">
   import CourseStudy from '../study/CourseStudy.svelte'
+  import CourseNotebook from './CourseNotebook.svelte'
   import CourseCreator from './CourseCreator.svelte'
   import CourseManagement from './CourseManagement.svelte'
   import WorkspaceCoursePicker from './WorkspaceCoursePicker.svelte'
@@ -27,6 +28,13 @@
 {/if}
 <CourseManagement {workspace} {store} {onWorkspace} {choice} />
 <CourseCreator {workspace} {store} {onWorkspace} />
+{#key course.id}<CourseNotebook
+    courseId={course.id}
+    courseTitle={course.title}
+    {workspace}
+    {store}
+    {onWorkspace}
+  />{/key}
 {#key course.id}
   <CourseStudy bind:this={screen} {course} {workspace} {store} lab={route.room === 'learn'} {onWorkspace} {onCorrect} />
 {/key}
