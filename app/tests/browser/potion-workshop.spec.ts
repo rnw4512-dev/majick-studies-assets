@@ -107,7 +107,7 @@ for (const width of [390, 1366])
     test.beforeEach(async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/#/trials')
-      await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+      await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
       await seed(page, fixture())
     })
     test('collect the kit, then drag, stir, enchant and bottle a potion ' + width, async ({ page }) => {
@@ -135,7 +135,7 @@ for (const width of [390, 1366])
       expect(vaultOf(used)!.potions['shimmer-draught']).toBe(0)
       expect(used.state.guardians.g).toMatchObject({ bond: 17 })
     })
-    test('gathering asks D669 questions and records them as independent practice ' + width, async ({ page }) => {
+    test('gathering asks D668 questions and records them as independent practice ' + width, async ({ page }) => {
       await open(page, 'on')
       const ws = page.getByRole('region', { name: 'Potion Workshop' })
       await ws.getByRole('article', { name: 'Shimmer Draught' }).getByRole('button', { name: 'Gather & brew' }).click()
