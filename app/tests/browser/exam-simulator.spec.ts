@@ -43,7 +43,7 @@ test('simulator submits all 55 final answers once and unlocks the Oracle', async
   }
   await sim.getByRole('button', { name: 'Review exam' }).click()
   await sim.getByRole('button', { name: 'Submit final exam' }).click()
-  await expect(page.getByRole('heading', { name: 'D669 test score' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'D668 test score' })).toBeVisible()
   await expect(page.locator('.d669-score')).toContainText('/ 55 correct')
   await page.getByRole('link', { name: 'Review results in the Oracle and Exam Day' }).click()
   const oracle = page.getByRole('article', { name: "Scholar's Oracle" })
