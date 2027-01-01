@@ -23,7 +23,8 @@ it('reads legacy completion without migrations and supports explicit reversible 
   const before = structuredClone(w.state)
   expect(readCourseLifecycle(w.state).entries.map(c => [c.id, c.status])).toEqual([
     ['D670', 'active'],
-    ['D669', 'passed'],
+    ['D668', 'passed'],
+    ['D669', 'active'],
     [pack.id, 'active'],
   ])
   expect(w.state).toEqual(before)
