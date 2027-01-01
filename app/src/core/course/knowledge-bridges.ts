@@ -346,3 +346,30 @@ export function startKnowledgeBridgePractice(state: WorkspaceState, targetId: st
     course.study.startStudy(study, 'independent', row.fresh, 'mixed')
   })
 }
+
+/** Read-only, de-duplicated concept observations for material intake. Same
+ * evidence rules as reviewed bridges; no prompts, answers or grades exported. */
+export function conceptProgressCatalog(
+  state: WorkspaceState,
+  now = Date.now(),
+  catalog = knowledgeBridgeCatalog(state),
+) {
+  const legacy = gamesFrom(state)
+  const legacyExposed = new Set(Object.keys(legacy.rotation?.seen ?? {}))
+  for (const items of Object.values(legacy.practice?.byGame ?? {})) {
+    for (const id of Object.keys(items)) {
+      const q = gameQuestionById.get(id)
+      if (q) legacyExposed.add(promptKey(q))
+    }
+  }
+  return [...catalog.available.values()].flatMap(entry => {
+    const { observations } = courseEvidence(entry, state, now, legacyExposed, true)
+    return entry.concepts.map(c => ({
+      course: entry.course.id,
+      title: c.title,
+      id: c.id,
+      rule: c.rule,
+      evidence: summarize(c, observations, now),
+    }))
+  })
+}
