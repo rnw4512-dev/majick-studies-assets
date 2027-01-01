@@ -1,11 +1,34 @@
 <script lang="ts">
-  // The scholar standing in a room's painted stage: right of the name plaque, feet on the floor, decorative only
-  // (never blocks clicks or furniture). She hops when `cheer` changes (a correct answer).
+  // The scholar standing in a room's painted stage: right of the name plaque, feet on the floor. Her figure never
+  // blocks clicks or furniture; only her small nameplate takes taps. She hops when `cheer` changes (a correct
+  // answer). Tapping the nameplate calls a Guardian over to play (in the Sanctuary), or she waves.
   import Avatar from './Avatar.svelte'
   import type { AvatarLook } from '../../core/avatar'
   import type { Ground } from './ground'
   /** Depth-v2 rooms: where she stands on the painted floor (stage pixels) and the room's warm/cool light. */
-  let { look, cheer = 0, ground = null }: { look: AvatarLook; cheer?: number; ground?: Ground | null } = $props()
+  let {
+    look,
+    cheer = 0,
+    ground = null,
+    name = '',
+    guardians = false,
+  }: {
+    look: AvatarLook
+    cheer?: number
+    ground?: Ground | null
+    /** her name from the wardrobe; '' shows no nameplate */
+    name?: string
+    /** Guardians are in this room, so the nameplate calls one over to play */
+    guardians?: boolean
+  } = $props()
+  function call() {
+    if (guardians) window.dispatchEvent(new Event('aetheria:avatar-call'))
+    else {
+      hop = false
+      requestAnimationFrame(() => (hop = true))
+      window.dispatchEvent(new Event('aetheria:avatar-cheer'))
+    }
+  }
   // canvas area that holds her, coats and shoes included (x, y, width, height)
   const BODY: [number, number, number, number] = [30, 95, 360, 690]
   let hop = $state(false),
@@ -35,7 +58,6 @@
   class:hop
   class:grounded={!!ground}
   onanimationend={() => (hop = false)}
-  aria-hidden="true"
   data-testid="room-avatar"
   style:left={ground ? ground.left + 'px' : undefined}
   style:top={ground ? ground.top + 'px' : undefined}
@@ -43,9 +65,17 @@
   style:--warm={ground?.warm}
   style:--cool={ground?.cool}
 >
-  {#if ground}<div class="cast-shadow"></div>{/if}
-  <div class="shadow"></div>
-  <Avatar {look} crop={BODY} idle />
+  {#if ground}<div class="cast-shadow" aria-hidden="true"></div>{/if}
+  <div class="shadow" aria-hidden="true"></div>
+  <div class="figure" aria-hidden="true"><Avatar {look} crop={BODY} idle /></div>
+  {#if name}<button
+      class="nameplate"
+      data-testid="avatar-nameplate"
+      aria-label={guardians ? name + ': call a Guardian to play' : name + ': wave'}
+      onclick={call}
+    >
+      ✦ {name}
+    </button>{/if}
 </div>
 
 <style>
@@ -95,9 +125,36 @@
     border-radius: 50%;
     background: radial-gradient(ellipse, #0d0618b3, transparent 70%);
   }
+  .figure,
   .room-avatar :global(.avatar) {
     position: absolute;
     inset: 0;
+  }
+  .nameplate {
+    position: absolute;
+    left: 50%;
+    bottom: -0.2%;
+    translate: -50% 100%;
+    max-width: 180%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: auto;
+    min-height: 28px;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid #d9b25a;
+    background: #2a1d3dee;
+    color: #ffe1a2;
+    font: 600 0.78rem/1.2 inherit;
+    cursor: pointer;
+    box-shadow: 0 2px 6px #0008;
+  }
+  .nameplate:hover,
+  .nameplate:focus-visible {
+    background: #3a2654;
+    outline: 2px solid #ffd36b;
+    outline-offset: 1px;
   }
   .hop {
     animation: hop 0.7s cubic-bezier(0.3, 0.7, 0.4, 1);

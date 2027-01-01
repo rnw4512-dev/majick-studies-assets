@@ -46,7 +46,8 @@ describe('guardian wear', () => {
         expect(cy, frame + ' ' + id).toBeGreaterThan(0)
         expect(cy, frame + ' ' + id).toBeLessThan(100)
         expect(p.width).toBeLessThan(WEAR_ITEMS[id].slot === 'back' ? 110 : 90)
-        expect(p.behind).toBe(WEAR_ITEMS[id].slot === 'back')
+        expect(p.behind).toBe(WEAR_ITEMS[id].slot === 'back' && !WEAR_FRAMES[frame].b)
+        expect(p.drape).toBe(WEAR_ITEMS[id].slot === 'back' && !!WEAR_FRAMES[frame].b)
       }
   })
   it('the circlet sits above the glasses, which sit above the collar', () => {
@@ -57,6 +58,23 @@ describe('guardian wear', () => {
       expect(y.eyes, frame).toBeLessThan(y.neck)
       // drawn head last, so the circlet is on top
       expect(placed.map(p => p.slot)).toEqual(['neck', 'eyes', 'head'])
+    }
+  })
+  it('a cape hangs behind a sitting Guardian and drapes over the side of a walking, leaping or sleeping one', () => {
+    const sitting = placeWear('canon/velora', ['solstice-galaxy-cape']).placed[0]
+    expect(sitting).toMatchObject({ behind: true, drape: false })
+    const frames = Object.entries(WEAR_FRAMES).filter(([, f]) => f.b)
+    expect(frames.length).toBeGreaterThan(30)
+    for (const [frame, f] of frames) {
+      const p = placeWear(frame, ['solstice-galaxy-cape']).placed[0]
+      expect(p.behind, frame).toBe(false)
+      expect(p.rot, frame).toBe(0)
+      // cut off beside the head, so a cape never covers the face: both eyes stay on the cut side
+      const [x1, , x2] = f.e,
+        cut = f.b![3],
+        body = Math.sign(f.b![0] - cut)
+      expect(p.cut, frame).toBe(body < 0 ? `inset(0 ${100 - cut}% 0 0)` : `inset(0 0 0 ${cut}%)`)
+      for (const x of [x1, x2]) expect(body * (x - cut), frame).toBeLessThan(0)
     }
   })
   it('a second piece for the same slot, or a picture without fit points, floats as a charm', () => {

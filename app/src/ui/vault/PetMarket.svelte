@@ -15,6 +15,7 @@
     type CareResult,
   } from '../../core/guardian-care'
   import { wornBy, readTreasury } from '../../core/treasury'
+  import { avatarName } from '../../core/avatar'
   import { wearFrameKey, WEAR_FRAMES } from '../../core/guardian-wear'
   import GuardianWear from './GuardianWear.svelte'
   import { marketWares, SHELVES, type Shelf } from '../../core/pet-market'
@@ -44,6 +45,7 @@
   let needs = $derived(gid ? careNeeds(workspace.state, gid) : undefined)
   let worn = $derived(gid ? wornBy(workspace.state, gid) : [])
   let colors = $derived(readTreasury(workspace.state).colors)
+  let me = $derived(avatarName(workspace.state))
   let busy = $state(false),
     issue = $state(''),
     notice = $state(''),
@@ -153,7 +155,13 @@
         {#if frame}{#key scene?.n}
             <span class="pal" class:react={!!scene}>
               <img class="pal-img" alt="" src={frame.src} style:filter={'hue-rotate(' + pet.hue + 'deg)'} />
-              {#if worn.length}<GuardianWear frame={frame.key} ids={worn} {colors} charmSize={18} />{/if}
+              {#if worn.length}<GuardianWear
+                  frame={frame.key}
+                  ids={worn}
+                  {colors}
+                  src={frame.src}
+                  charmSize={18}
+                />{/if}
             </span>
             {#if scene?.art}<img
                 class="prop {scene.action}"
@@ -183,7 +191,7 @@
       </div>
       <div class="corner-side">
         <h4>
-          Caring for
+          {me ? me + ' is caring for' : 'Caring for'}
           {#if roster.length > 1}<select
               aria-label="Guardian to care for"
               value={gid}

@@ -99,7 +99,7 @@ for (const width of [390, 1366])
       await expect(walker.locator('img').first()).toHaveClass(/pet-img/)
       const her = (await page.getByTestId('room-avatar').boundingBox())!
       await page.evaluate(() => window.dispatchEvent(new Event('aetheria:avatar-cheer')))
-      await expect(walker).toHaveAttribute('data-playdate', 'velora')
+      await expect(walker).toHaveAttribute('data-playdate', 'avatar')
       await expect(walker.locator('[data-hearts]')).toBeVisible()
       await expect
         .poll(async () => {
@@ -112,9 +112,41 @@ for (const width of [390, 1366])
       await page.locator('.room-stage').screenshot({ path: file })
       await info.attach('playdate ' + width, { path: file, contentType: 'image/png' })
       // after a few seconds she goes back to her own routine
-      await expect(walker).not.toHaveAttribute('data-playdate', 'velora', { timeout: 9000 })
+      await expect(walker).not.toHaveAttribute('data-playdate', 'avatar', { timeout: 9000 })
     })
   })
+
+test('you name your avatar; her nameplate calls a Guardian over to play', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 })
+  await page.goto('/#/trials')
+  await seed(page, fixture())
+  await page.goto('/#/atelier')
+  await page.reload()
+  await page
+    .getByRole('navigation', { name: 'Enchanted Atelier' })
+    .getByRole('button', { name: /avatar/i })
+    .click()
+  const wardrobe = page.getByRole('region', { name: 'Your avatar' })
+  const field = wardrobe.getByRole('textbox', { name: 'Her name' })
+  await field.fill('<b>')
+  await expect(wardrobe.getByRole('button', { name: 'Save name' })).toBeDisabled()
+  await field.fill('  Ran  ')
+  await wardrobe.getByRole('button', { name: 'Save name' }).click()
+  await expect(wardrobe.getByRole('status')).toContainText('Her name, Ran, is saved.')
+  await expect(wardrobe.getByRole('button', { name: 'Name saved ✓' })).toBeDisabled()
+  await page.goto('/#/sanctuary')
+  await setMotion(page, 'on')
+  const plate = page.getByTestId('avatar-nameplate')
+  await expect(plate).toHaveText('✦ Ran')
+  const walker = page.locator('.room-stage .habitat .walker[data-guardian-id="g"]')
+  await expect(walker).toBeVisible()
+  await plate.click()
+  await expect(walker).toHaveAttribute('data-playdate', 'avatar')
+  await expect(walker.locator('.play-tag')).toHaveText('Velora plays with Ran')
+  // the name survives a reload
+  await page.reload()
+  await expect(page.getByTestId('avatar-nameplate')).toHaveText('✦ Ran')
+})
 
 test('the guardian reacts to study answers, wearing its accessories', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 })
