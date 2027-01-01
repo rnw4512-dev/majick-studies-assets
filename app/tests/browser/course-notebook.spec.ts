@@ -50,3 +50,56 @@ for (const width of [390, 1366]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
 }
+
+test('raw intake uses past concepts and generates reviewed private notes via the optional local model', async ({
+  page,
+}) => {
+  // Test only the adapter/UI contract; this does not install or run a real language model.
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'LanguageModel', {
+      configurable: true,
+      value: {
+        availability: async () => 'available',
+        create: async () => ({
+          prompt: async (request: string) => {
+            if (!request.includes('fluency accuracy automaticity')) throw Error('Missing context')
+            return JSON.stringify([
+              {
+                section: 'Section 1',
+                lesson: 'Fluency',
+                topic: 'Automaticity',
+                source: 'My source',
+                notes: 'Connect automaticity to accurate decoding.',
+                recall: [
+                  { prompt: 'How can you support fluency?', answer: 'Model and practice accuracy before speed.' },
+                ],
+              },
+            ])
+          },
+          destroy() {},
+        }),
+      },
+    })
+  })
+  await page.goto('/#/study')
+  await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D670')
+  const panel = page.locator('details.course-notebook')
+  await panel.locator('summary').first().click()
+  await panel.getByRole('button', { name: 'Prepare raw course material' }).click()
+  await panel
+    .getByLabel('Raw course material')
+    .fill(
+      'Section 1: Foundational skills\nLesson 1: Fluency\nTopic 1: Fluency accuracy automaticity\nAccurate decoding supports meaningful reading fluency.',
+    )
+  await panel.getByRole('button', { name: 'Preview notes' }).click()
+  await expect(panel.getByText('Related prior learning')).toBeVisible()
+  await expect(panel.getByText('D669 · fluency accuracy automaticity', { exact: true })).toBeVisible()
+  await panel.getByRole('button', { name: 'Generate adaptive study notes' }).click()
+  await expect(panel.getByText('AI draft ready.', { exact: false })).toBeVisible()
+  await panel.getByText('Review AI draft', { exact: true }).click()
+  await expect(panel.getByText('How can you support fluency?', { exact: true })).toBeVisible()
+  await expect(panel.getByRole('button', { name: 'Save private notes' })).toBeDisabled()
+  await panel.getByRole('checkbox', { name: /I reviewed these notes/ }).check()
+  await panel.getByRole('button', { name: 'Save private notes' }).click()
+  await expect(panel.locator('summary').first()).toContainText('1 notes')
+})
