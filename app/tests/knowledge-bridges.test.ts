@@ -22,7 +22,7 @@ import { promptKey } from '../src/core/games/rotation'
 const now = Date.parse('2030-01-20T12:00:00Z')
 const day = 86400000
 const fresh = () => newWorkspace('scholar', new Date(now).toISOString())
-const built = courseById('D669')
+const built = courseById('D668')
 const target = courseById('D670')
 const bridge = curatedBridges[0]
 const priorQs = built.content.questions.filter(q => q.conceptId === bridge.a.concept)
@@ -86,7 +86,7 @@ it('uses only explicit authored concept links and keeps all archived history dis
   const before = structuredClone(s)
   expect(row(s)).toMatchObject({ prior: { correct: 2, retained: true }, local: { correct: 0, gaps: 0 } })
   expect(target.tools.observatory.readiness(target.study.studyFrom(s.progress)).attempted).toBe(0)
-  expect(read(s, 'D669').rows.find(r => r.id === bridgeId(bridge))?.from.course).toBe('D670')
+  expect(read(s, 'D668').rows.find(r => r.id === bridgeId(bridge))?.from.course).toBe('D670')
   expect(s).toEqual(before)
 })
 

@@ -105,15 +105,15 @@ it('requires valid explicit institutional reports, and assesses early completion
 
 it('does not inherit prior D669 pass as earned credit and archives an installed course only after an explicitly authorized report', () => {
   const w = setup()
-  expect(readCourseLifecycle(w.state).entries.find(c => c.id === 'D669')?.status).toBe('passed')
+  expect(readCourseLifecycle(w.state).entries.find(c => c.id === 'D668')?.status).toBe('passed')
   expect(
     addPlannedCourses(w.state, id, [
-      { ...course, code: 'D669' },
+      { ...course, code: 'D668' },
       { ...second, code: 'D670' },
     ]).applied,
   ).toBe(true)
   expect(summarizeTerm(getTerm(w), now).earned).toBe(0)
-  expect(recordEnrollmentStatus(w.state, id, 'D669', 'scheduled', 'passed', now, now, true).applied).toBe(true)
+  expect(recordEnrollmentStatus(w.state, id, 'D668', 'scheduled', 'passed', now, now, true).applied).toBe(true)
   expect(w.state.settings[lifecycleKey]).toBeUndefined()
   expect(recordEnrollmentStatus(w.state, id, 'D670', 'scheduled', 'passed', now, now, true, true).applied).toBe(true)
   expect(w.state.settings[lifecycleKey]).toEqual({ D670: 'passed' })
@@ -175,4 +175,34 @@ it('rejects invalid dates, duplicate schedules, term overlaps, and repeated cred
   expect(readAcademicTerms(w.state).issue).toBeTruthy()
   expect(saveTerm(w.state, dates).applied).toBe(false)
   expect(w.state).toEqual(before)
+})
+
+it('stores optional assessment appointment time and zone without changing grades, credits or legacy milestones', () => {
+  const w = setup()
+  expect(addPlannedCourses(w.state, id, [course]).applied).toBe(true)
+  const before = structuredClone(w.state)
+  const appointment = { status: 'scheduled' as const, date: '2030-01-25', time: '21:00', timeZone: 'America/New_York' }
+  for (const invalid of [
+    { ...appointment, time: '25:00' },
+    { ...appointment, timeZone: 'Not/AZone' },
+    { ...appointment, timeZone: undefined },
+    { ...appointment, time: undefined },
+    { ...appointment, date: now, status: 'passed' as const },
+  ]) {
+    expect(recordAssessmentMilestone(w.state, id, course.code, 'PA', invalid, now, true).applied).toBe(false)
+    expect(w.state).toEqual(before)
+  }
+  expect(recordAssessmentMilestone(w.state, id, course.code, 'PA', appointment, now, true).applied).toBe(true)
+  expect(
+    recordAssessmentMilestone(w.state, id, course.code, 'OA', { status: 'preparing', date: '' }, now, true).applied,
+  ).toBe(true)
+  expect(getTerm(w).courses[0].assessments).toEqual({ PA: appointment, OA: { status: 'preparing', date: '' } })
+  expect(getTerm(parseBackup(exportBackup(w), 'learner')).courses[0].assessments?.PA).toEqual(appointment)
+  expect({ ...w.state, settings: before.settings }).toEqual(before)
+  expect(
+    recordAssessmentMilestone(w.state, id, course.code, 'PA', { status: 'awaiting result', date: now }, now, true)
+      .applied,
+  ).toBe(true)
+  expect(getTerm(w).courses[0].assessments?.PA).toEqual({ status: 'awaiting result', date: now })
+  expect(summarizeTerm(getTerm(w), now).earned).toBe(0)
 })

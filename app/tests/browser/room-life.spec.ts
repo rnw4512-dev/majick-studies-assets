@@ -131,7 +131,7 @@ for (const width of [390, 820, 1366, 1918])
   test('Sanctuary grounded prop accuracy and visibility ' + width, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/#/trials')
-    await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
     const w = fixture()
     await writeSeed(page, w)
     await page.goto('/#/sanctuary')
@@ -211,7 +211,7 @@ test('Room visits never mutate a normalized saved workspace', async ({ page }) =
   const errors: string[] = []
   page.on('pageerror', e => errors.push(e.message))
   await page.goto('/#/trials')
-  await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
   const w = fixture()
   await writeSeed(page, w)
   await page.goto('/#/sanctuary')

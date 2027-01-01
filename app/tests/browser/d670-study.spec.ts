@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { d670Questions } from '../../src/core/d670-course'
-// D670 on the shared course study screen: same lessons, practice and saves as D669, its own save key,
-// rewards like D669, and the course choice is remembered and shared with the Trial Chamber.
+// D670 on the shared course study screen: same lessons, practice and saves as D668, its own save key,
+// rewards like D668, and the course choice is remembered and shared with the Trial Chamber.
 for (const width of [390, 1366])
   test('D670 studies on the shared course screen ' + width, async ({ page }) => {
     const errors: string[] = []
@@ -11,7 +11,7 @@ for (const width of [390, 1366])
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/#/study')
     const course = page.getByRole('combobox', { name: 'Course', exact: true })
-    await expect(course).toHaveValue('D669')
+    await expect(course).toHaveValue('D668')
     await course.selectOption('D670')
     await expect(page.getByRole('heading', { name: 'D670 · Elementary Literacy Methods' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Performance Assessment rehearsal' })).toBeVisible()
@@ -42,7 +42,7 @@ for (const width of [390, 1366])
     await page.getByRole('button', { name: 'Independent section 1' }).click()
     await page.getByRole('button', { name: 'Evaluate', exact: true }).click()
     await expect(page.locator('.d669-feedback strong').first()).toHaveText('Correct')
-    // D670 earns rewards like D669: a first correct independent answer gives 10 XP.
+    // D670 earns rewards like D668: a first correct independent answer gives 10 XP.
     await expect(page.getByLabel('Study rewards')).toContainText('10 XP')
     await page.reload()
     await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('D670')
@@ -139,10 +139,10 @@ for (const width of [390, 1366])
     ).toBeVisible()
     await expect(page.getByRole('button', { name: 'Guided topic questions (17)' })).toBeEnabled()
 
-    // The Trial Chamber follows the same course choice; D669 is still one choice away.
+    // The Trial Chamber follows the same course choice; D668 is still one choice away.
     await page.goto('/#/trials')
     await expect(page.getByRole('heading', { name: 'Vocabulary Intervention Rehearsal' })).toBeVisible()
-    await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D669')
+    await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D668')
     await page.goto('/#/study')
     await expect(page.getByRole('button', { name: 'Guided section 4', exact: true })).toBeVisible()
     expect(errors).toEqual([])

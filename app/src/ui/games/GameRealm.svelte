@@ -42,12 +42,12 @@
     onCorrect: (e: HTMLElement | undefined) => void
   } = $props()
   // The course comes from the shared course choice (the same picker as the Study Hall and Trial Chamber).
-  let courseId = $derived(courseChoice.id)
+  let courseId = $derived(courseChoice.id === 'D668' ? 'D669' : courseChoice.id)
   let course = $derived(builtInCourses.get(courseId) ?? builtInCourses.get('D669')!)
   // The chosen course's study record. Each course has its own copy of the classic realm games;
   // the open game's course decides its questions and where its answers are recorded.
-  let studyCourse = $derived(courseById(courseId))
-  let classicGames = $derived(realmGamesFor(studyCourse.id))
+  let studyCourse = $derived(courseById(courseChoice.id))
+  let classicGames = $derived(realmGamesFor(courseId))
   let lessonScope = $state('')
   let scopedLesson = $derived(
     courseId === 'D670' ? d670LessonGames.find(lesson => lesson.id === lessonScope) : undefined,
@@ -83,7 +83,7 @@
   let classicProgress = $derived(courseId === 'D670' ? classicReport(games.practice, 'D670') : undefined)
   let classicNext = $derived(classicProgress?.recommendation)
   let info = $derived(selected ? realmGamesFor(gameCourse(selected)).find(g => g.id === selected) : undefined)
-  let classic = $derived(courseById(selected ? gameCourse(selected) : studyCourse.id))
+  let classic = $derived(courseById(selected ? (gameCourse(selected) === 'D669' ? 'D668' : 'D670') : studyCourse.id))
   async function open(id: RealmId, replay = false, focus?: string, lessonId?: string) {
     if (busy) return
     busy = true

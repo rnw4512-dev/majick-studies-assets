@@ -11,12 +11,14 @@ import { createPrivateRehearsal } from './private-rehearsal'
 export function createPackRuntime(
   candidate: unknown,
   previous?: CoursePackV1,
-  builtInIds: readonly string[] = studyCourses.map(c => c.id),
+  builtInIds: readonly string[] = studyCourses.filter(c => c.id !== 'D669').map(c => c.id),
 ) {
   const preview = previewCoursePack(candidate, previous)
   if (!preview.valid || !preview.pack) return { issues: preview.issues, runtime: undefined }
   const pack = preview.pack
   // Never let an import replace the existing compiled courses or their save namespaces.
+  if (pack.id === 'D669' && pack.title.trim().toLowerCase() !== 'early literacy methods')
+    return { issues: [{ path: 'title', reason: 'D669 is reserved for Early Literacy Methods.' }], runtime: undefined }
   if (builtInIds.includes(pack.id))
     return {
       issues: [{ path: 'id', reason: 'A built-in course cannot be replaced by an imported pack.' }],

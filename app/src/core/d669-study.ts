@@ -7,7 +7,7 @@ import { d669Content, currentOption } from './d669-content'
 export type { StudyMode, ExamDraft, AssessmentResult, Study, Attempt, StudySession } from './course/study'
 
 export const d669Study = createStudyEngine(d669Content, {
-  course: 'D669',
+  course: 'D668',
   key: 'd669StudyV1',
   receipts: 'd669',
   rewards: true,

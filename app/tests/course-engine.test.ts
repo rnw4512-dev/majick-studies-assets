@@ -13,10 +13,10 @@ const fresh = () => newWorkspace('test', '2026-12-18T12:00:00.000Z').state
 
 describe('shared course engine', () => {
   it('registers D669 and D670 with their own content and saves', () => {
-    expect(courses.map(c => c.id)).toEqual(['D669', 'D670'])
-    expect(courseById('D669').study.key).toBe('d669StudyV1')
+    expect(courses.map(c => c.id)).toEqual(['D668', 'D669', 'D670'])
+    expect(courseById('D668').study.key).toBe('d669StudyV1')
     expect(courseById('D670').study.key).toBe('d670StudyV1')
-    expect(courseById('D669').content.blueprint?.questions).toBe(55)
+    expect(courseById('D668').content.blueprint?.questions).toBe(55)
     expect(courseById('D670').content.blueprint).toBeUndefined()
     expect(courseById('D670').content.wholeCourseTest()).toEqual([])
   })

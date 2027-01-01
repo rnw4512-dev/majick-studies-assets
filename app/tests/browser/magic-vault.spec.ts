@@ -75,7 +75,7 @@ for (const width of [390, 1366])
     test.beforeEach(async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/#/trials')
-      await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+      await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
     })
     test('buying takes two taps, spends crystals and the Guardian can wear it ' + width, async ({ page }) => {
       await seed(page, fixture(40))
@@ -155,7 +155,7 @@ for (const width of [390, 1366])
   test('apology gift adds 3 chests and 5 fragments once ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/#/trials')
-    await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
     const w = fixture(10, 1)
     w.state.rewards.fragments = 2
     await seed(page, w)

@@ -1,0 +1,117 @@
+import { expect, test } from '@playwright/test'
+
+for (const width of [390, 1366]) {
+  test('one study journey adapts to assessment dates and a reported pass at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.clock.setFixedTime(new Date('2030-01-20T12:00:00'))
+    await page.goto('/#/observatory')
+    const term = page.locator('details.academic-terms')
+    const journey = page.getByRole('region', { name: 'Daily Scholar’s Journey' })
+    await term.locator('summary').click()
+    await term.getByRole('button', { name: 'New term' }).click()
+    await term.getByLabel('Term name').fill('Spring planning')
+    await term.getByLabel('Term start').fill('2030-01-01')
+    await term.getByLabel('Term end').fill('2030-06-30')
+    await term.getByRole('button', { name: 'Save term', exact: true }).click()
+    await term.getByRole('button', { name: 'Paste course schedule' }).click()
+    await term
+      .getByLabel('Course schedule rows')
+      .fill(
+        'D670 | Elementary literacy | 3 | PA | 2030-01-01 | 2030-02-01\nD669 | Early literacy | 3 | PA + OA | 2030-02-01 | 2030-03-01\nNEXT9 | Future course | 3 | OA | 2030-03-01 | 2030-04-01',
+      )
+    await term.getByRole('button', { name: 'Preview schedule' }).click()
+    await term.getByRole('button', { name: 'Confirm schedule import' }).click()
+    await term.getByRole('button', { name: 'Record PA milestone for D670' }).click()
+    await term.getByLabel('Assessment milestone status').selectOption('scheduled')
+    await term.getByLabel('Assessment milestone date').fill('2030-01-21')
+    await term.getByRole('button', { name: 'Save assessment milestone' }).click()
+    await expect(journey).toContainText("1 course in today's rotation")
+    await journey.getByText('Courses not assigned today', { exact: true }).click()
+    await expect(journey).toContainText('D669 — Scheduled to begin')
+    await expect(journey).toContainText('NEXT9 — Scheduled to begin')
+    await expect(journey.getByLabel('Journey time available').locator('option')).toHaveText([
+      '10 minutes',
+      '15 minutes',
+      '20 minutes',
+      '30 minutes',
+      '45 minutes',
+      '60 minutes',
+      '90 minutes',
+    ])
+    await journey.getByLabel('Journey time available').selectOption('10')
+    const tasks = journey.locator('ol.journey-steps')
+    await expect(tasks).toContainText('PA teaching rehearsal')
+    await expect(tasks).toContainText('scheduled assessment 2030-01-21')
+    await journey.getByText('Why these tasks? Course and assessment evidence', { exact: true }).click()
+    await expect(journey).toContainText('PA · scheduled')
+    await expect(journey).toContainText('Retention:')
+    await expect(journey.getByRole('button', { name: 'Open D670 lesson planning' })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await journey.getByRole('button', { name: 'Save today’s plan' }).click()
+    await journey.getByRole('button', { name: 'Refresh unstarted plan' }).click()
+    await expect(tasks).toContainText('scheduled assessment 2030-01-21')
+    await tasks.getByRole('button', { name: 'Start quest' }).click()
+    await expect(page).toHaveURL(/#\/trials\/pa/)
+    await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('D670')
+    await page.goto('/#/observatory')
+    await expect(tasks).toContainText('No qualifying response saved yet')
+    await expect(journey.getByRole('button', { name: 'Refresh unstarted plan' })).toHaveCount(0)
+    await term.locator('summary').click()
+    await term.getByRole('button', { name: 'Record status for D670' }).click()
+    await term.getByLabel('New course status').selectOption('passed')
+    await term.getByRole('checkbox', { name: /Also mark the installed course passed/ }).uncheck()
+    await term.getByRole('button', { name: 'Confirm academic status' }).click()
+    await expect(tasks).toContainText('Outside your current study rotation. No penalty.')
+    await expect(tasks.getByRole('button', { name: 'Resume quest' })).toHaveCount(0)
+    await expect(journey).toContainText('0 courses in today')
+    await page.reload()
+    await expect(tasks).toContainText('Outside your current study rotation. No penalty.')
+    await journey.getByLabel('Journey study scope').selectOption('D670')
+    await expect(tasks).toContainText('D670')
+    await journey.getByRole('button', { name: 'Take a rest day' }).click()
+    await expect(journey).toContainText('No missed quest, loss of rewards, or learning penalty')
+  })
+}
+
+test('OA preparation opens the correct installed course without starting an exam or inventing a result', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date('2030-01-20T12:00:00'))
+  await page.goto('/#/study')
+  const { investigationFixture } = await import('../fixtures/investigation-course')
+  const pack = investigationFixture()
+  await page.getByText('Course Creator & Study Materials', { exact: true }).click()
+  await page.getByRole('button', { name: 'Import pack', exact: true }).click()
+  await page.getByLabel('Course pack JSON').fill(JSON.stringify(pack))
+  await page.getByRole('button', { name: 'Preview import' }).click()
+  await page.getByRole('checkbox', { name: /I reviewed the material/ }).check()
+  await page.getByRole('button', { name: 'Save and study course' }).click()
+  // the private course is saved and selected before another course is chosen
+  await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue(pack.id)
+  await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D670')
+  await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('D670')
+  await page.goto('/#/observatory')
+  const term = page.locator('details.academic-terms')
+  const journey = page.getByRole('region', { name: 'Daily Scholar’s Journey' })
+  await term.locator('summary').click()
+  await term.getByRole('button', { name: 'New term' }).click()
+  await term.getByLabel('Term name').fill('OA practice term')
+  await term.getByLabel('Term start').fill('2030-01-01')
+  await term.getByLabel('Term end').fill('2030-06-30')
+  await term.getByRole('button', { name: 'Save term', exact: true }).click()
+  await term.getByRole('button', { name: 'Paste course schedule' }).click()
+  await term
+    .getByLabel('Course schedule rows')
+    .fill('CASE9 | Original investigation fixture | 3 | OA | 2030-01-01 | 2030-02-01')
+  await term.getByRole('button', { name: 'Preview schedule' }).click()
+  await term.getByRole('button', { name: 'Confirm schedule import' }).click()
+  await journey.getByText('Why these tasks? Course and assessment evidence', { exact: true }).click()
+  await expect(journey).toContainText('No validated whole-course practice result recorded.')
+  await journey.getByRole('button', { name: 'Open CASE9 OA preparation' }).click()
+  await expect(page).toHaveURL(/#\/trials$/)
+  await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('CASE9')
+  await expect(page.getByRole('heading', { name: 'Exam Day', exact: true })).toBeVisible()
+  await page.goto('/#/observatory')
+  await journey.getByText('Why these tasks? Course and assessment evidence', { exact: true }).click()
+  await expect(journey).toContainText('No validated whole-course practice result recorded.')
+})

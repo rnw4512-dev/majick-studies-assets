@@ -19,7 +19,7 @@
   }
 </script>
 
-{#if choice.privateActive || choice.missing}
+{#if choice.privateActive || choice.missing || choice.course.awaitingMaterials}
   <WorkspaceCoursePicker {choice} />
   {#if adapter}
     {#key choice.course.id}
@@ -38,8 +38,8 @@
     <section class="d669-glass" aria-label="Private course games">
       <h2>{choice.course.label} · Game Realm</h2>
       <p>
-        No compatible classic game bank is connected to this private course yet. Your lesson notes, approved practice,
-        mastery and recall tools remain available.
+        No compatible classic game bank is connected to this course yet. Your lesson notes, approved practice, mastery
+        and recall tools remain available.
       </p>
       <a class="portal" href="#/study">Return to course study</a>
       <a class="portal" href="#/observatory">View learning progress</a>

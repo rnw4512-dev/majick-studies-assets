@@ -10,7 +10,8 @@ import { promptKey } from '../games/rotation'
 import { GAME_TRANSFER_DELAY, QUICK_RECHECK_WINDOW, type FormativeItem } from '../games/game-learning'
 import type { WorkspaceState, JsonObject } from '../workspace'
 
-export const knowledgeBridgesKey = 'knowledgeBridgesV1'
+export const knowledgeBridgesKey = 'knowledgeBridgesV2'
+const legacyBridgesKey = 'knowledgeBridgesV1'
 export type Endpoint = { course: string; concept: string }
 export type KnowledgeBridge = { a: Endpoint; b: Endpoint; note: string }
 type BridgeShelf = { links: KnowledgeBridge[]; disabled: string[] }
@@ -28,17 +29,17 @@ const validLink = (v: unknown): v is KnowledgeBridge =>
 // groups, not new questions, shared credit, or a guess based on course titles.
 export const curatedBridges: readonly KnowledgeBridge[] = [
   {
-    a: { course: 'D669', concept: 'fluency-accuracy-automaticity' },
+    a: { course: 'D668', concept: 'fluency-accuracy-automaticity' },
     b: { course: 'D670', concept: 'meaningful-reading-fluency' },
     note: 'Both distinguish accurate word reading from automaticity and use observed reading to choose instruction. The elementary course also emphasizes expression and comprehension.',
   },
   {
-    a: { course: 'D669', concept: 'revision-versus-editing' },
+    a: { course: 'D668', concept: 'revision-versus-editing' },
     b: { course: 'D670', concept: 'writing-process-and-formative-feedback' },
     note: 'Both require feedback appropriate to the stage of writing. Distinguishing revision from editing supports, but does not replace, assessment of the entire writing process.',
   },
   {
-    a: { course: 'D669', concept: 'emerging-phoneme-spelling' },
+    a: { course: 'D668', concept: 'emerging-phoneme-spelling' },
     b: { course: 'D670', concept: 'sounds-syllables-and-meaning-parts' },
     note: 'Phoneme segmentation and sound-to-print mapping support understanding how individual sounds differ from syllables and meaning-bearing word parts. Practice both contexts separately.',
   },
@@ -46,21 +47,40 @@ export const curatedBridges: readonly KnowledgeBridge[] = [
 const seedIds = new Set(curatedBridges.map(bridgeId))
 
 function shelf(state: WorkspaceState): BridgeShelf {
-  const raw = state.settings[knowledgeBridgesKey]
+  const legacy = state.settings[knowledgeBridgesKey] === undefined
+  const raw = legacy ? state.settings[legacyBridgesKey] : state.settings[knowledgeBridgesKey]
   if (raw === undefined) return { links: [], disabled: [] }
   if (!object(raw) || !Array.isArray(raw.links) || raw.links.length > 300 || !Array.isArray(raw.disabled))
     throw Error('Invalid saved concept links.')
   const known = new Set(seedIds)
-  for (const link of raw.links) {
+  const rekey = new Map<string, string>()
+  const migrate = (link: KnowledgeBridge) => ({
+    ...link,
+    a: { ...link.a, course: link.a.course === 'D669' ? 'D668' : link.a.course },
+    b: { ...link.b, course: link.b.course === 'D669' ? 'D668' : link.b.course },
+  })
+  if (legacy)
+    for (const link of curatedBridges) {
+      const old = { ...link, a: { ...link.a, course: 'D669' } }
+      rekey.set(bridgeId(old), bridgeId(link))
+    }
+  const links: KnowledgeBridge[] = []
+  for (const rawLink of raw.links) {
+    if (!validLink(rawLink)) throw Error('Invalid concept link.')
+    const link = legacy ? migrate(rawLink) : rawLink
     if (!validLink(link) || known.has(bridgeId(link))) throw Error('Invalid or duplicated concept link.')
     known.add(bridgeId(link))
+    if (legacy) rekey.set(bridgeId(rawLink), bridgeId(link))
+    links.push(link)
   }
   const disabled = new Set<string>()
-  for (const id of raw.disabled) {
-    if (typeof id !== 'string' || !known.has(id) || disabled.has(id)) throw Error('Invalid disabled link.')
+  for (const old of raw.disabled) {
+    if (typeof old !== 'string') throw Error('Invalid disabled link.')
+    const id = rekey.get(old) ?? old
+    if (!known.has(id) || disabled.has(id)) throw Error('Invalid disabled link.')
     disabled.add(id)
   }
-  return structuredClone(raw) as unknown as BridgeShelf
+  return structuredClone({ links, disabled: [...disabled] })
 }
 export function readKnowledgeBridges(state: WorkspaceState) {
   try {
@@ -89,7 +109,7 @@ function conceptsFor(course: Course<string>): ConceptOption[] {
     if (!assessmentEligible(q) || !validText(q.conceptId, 200)) continue
     // The existing D669 legacy course has untagged institutional materials.
     // Its tagged, original authored challenge items are the bridge candidates.
-    if (course.id === 'D669' && !/^(Original Aetheria |Original fictional classroom evidence )/.test(q.source ?? ''))
+    if (course.id === 'D668' && !/^(Original Aetheria |Original fictional classroom evidence )/.test(q.source ?? ''))
       continue
     const qs = groups.get(q.conceptId) ?? []
     if (!qs.some(x => promptKey(x) === promptKey(q))) qs.push(q)
@@ -165,7 +185,7 @@ function courseEvidence(
   const { course } = entry
   const study = course.study.studyFrom(state.progress)
   const gameExposure =
-    course.gameLearning?.gameExposure(state) ?? (course.id === 'D669' ? legacyExposed : new Set<string>())
+    course.gameLearning?.gameExposure(state) ?? (course.id === 'D668' ? legacyExposed : new Set<string>())
   const exposure = new Set(gameExposure)
   for (const a of study.attempts) {
     const q = course.content.byId.get(a.question)
@@ -344,5 +364,32 @@ export function startKnowledgeBridgePractice(state: WorkspaceState, targetId: st
     if (study.session && study.session.index < study.session.ids.length)
       throw Error('Resume your saved practice session first.')
     course.study.startStudy(study, 'independent', row.fresh, 'mixed')
+  })
+}
+
+/** Read-only, de-duplicated concept observations for material intake. Same
+ * evidence rules as reviewed bridges; no prompts, answers or grades exported. */
+export function conceptProgressCatalog(
+  state: WorkspaceState,
+  now = Date.now(),
+  catalog = knowledgeBridgeCatalog(state),
+) {
+  const legacy = gamesFrom(state)
+  const legacyExposed = new Set(Object.keys(legacy.rotation?.seen ?? {}))
+  for (const items of Object.values(legacy.practice?.byGame ?? {})) {
+    for (const id of Object.keys(items)) {
+      const q = gameQuestionById.get(id)
+      if (q) legacyExposed.add(promptKey(q))
+    }
+  }
+  return [...catalog.available.values()].flatMap(entry => {
+    const { observations } = courseEvidence(entry, state, now, legacyExposed, true)
+    return entry.concepts.map(c => ({
+      course: entry.course.id,
+      title: c.title,
+      id: c.id,
+      rule: c.rule,
+      evidence: summarize(c, observations, now),
+    }))
   })
 }

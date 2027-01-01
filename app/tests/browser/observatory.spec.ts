@@ -3,7 +3,7 @@ import { sectionPractice } from '../../src/core/d669-content'
 test('Observatory launches targeted practice and preserves unfinished session and evidence', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/#/observatory')
-  const report = page.getByRole('region', { name: 'D669 OA readiness' })
+  const report = page.getByRole('region', { name: 'D668 OA readiness' })
   await expect(report).toBeVisible()
   await expect(report.getByText('0 / 0 attempted')).toBeVisible()
   await report.getByRole('button', { name: 'Practice section 2', exact: true }).click()
