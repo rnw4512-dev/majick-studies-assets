@@ -21,7 +21,7 @@
   let C = $derived(course.content)
   let S = $derived(course.study)
   let T = $derived(course.tools)
-  let pack = $derived(builtInCourses.get(course.id))
+  let pack = $derived(builtInCourses.get(course.id === 'D668' ? 'D669' : course.id === 'D669' ? '' : course.id))
   let gameReport = $derived(pack ? workshopMastery(pack, workspace.state.progress) : [])
   let gameNext = $derived(pack ? nextWorkshop(pack, workspace.state.progress) : undefined)
   let rehearsalEvidence = $derived(
@@ -160,7 +160,7 @@
         You have an unfinished saved session. Resume it before launching a new activity.
       </p>
       <a class="portal" href="#/study">Resume saved session <PortalArrow /></a>
-    {:else}<div class="next-step">
+    {:else if report.priority}<div class="next-step">
         <h3>Recommended next quest</h3>
         <p>
           {report.priority.title} — {report.priority.missed
@@ -181,7 +181,7 @@
         </button>{#if course.content.blueprint}<button class="portal" disabled={busy} onclick={test}>
             Start {course.content.blueprint.questions}-question practice test <PortalArrow />
           </button>{/if}
-      </div>{/if}
+      </div>{:else}<p>No approved course practice is installed yet. Add materials in Study Hall.</p>{/if}
     {#if message}<p role="alert">{message}</p>{/if}
   </div>
   {#if objectives?.rehearsalCriteria.length}
