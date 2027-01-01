@@ -2,6 +2,7 @@
 export const courseCatalog = [
   { id: 'D772', title: 'Statistical Data Literacy', assessment: 'OA' },
   { id: 'D756', title: 'IEP Collaboration and Communication', assessment: 'PA' },
+  { id: 'D668', title: 'Elementary Literacy Curriculum', assessment: 'OA', cus: 3 },
   { id: 'D669', title: 'Early Literacy Methods', assessment: 'OA' },
   { id: 'D670', title: 'Elementary Literacy Methods', assessment: 'PA' },
 ] as const
