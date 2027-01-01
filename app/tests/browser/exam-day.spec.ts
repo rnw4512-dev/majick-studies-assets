@@ -50,7 +50,7 @@ async function seed(page: Page, w: Workspace) {
     { json: JSON.stringify(w), owner, dbName: LOCAL_DB, storeName: LOCAL_STORE },
   )
   await page.reload()
-  await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
 }
 function missedFixture() {
   const w = empty()
@@ -77,7 +77,7 @@ for (const width of [390, 1366]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/#/trials')
     await setMotion(page, 'reduced')
-    const panel = page.getByRole('region', { name: 'D669 Exam Day' })
+    const panel = page.getByRole('region', { name: 'D668 Exam Day' })
     await expect(panel).toBeVisible()
     await expect(panel.getByText('Weakest topics appear after you answer independent questions.')).toBeVisible()
     await expect(panel.getByText(/Not yet assessed/)).toHaveCount(4)
@@ -129,7 +129,7 @@ for (const width of [390, 1366]) {
       test.setTimeout(120000)
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/#/trials')
-      await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+      await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
       const { w, q } = missedFixture()
       await seed(page, w)
       await setMotion(page, motion)
@@ -157,7 +157,7 @@ for (const width of [390, 1366]) {
       expect(result.attempts).toHaveLength(16)
       expect(result.attempts.slice(1).every(a => a.mode === 'independent' && !!a.at)).toBe(true)
       await paper.getByRole('link', { name: 'Return to Exam Day' }).click()
-      const panel = page.getByRole('region', { name: 'D669 Exam Day' })
+      const panel = page.getByRole('region', { name: 'D668 Exam Day' })
       await expect(panel).toBeVisible()
       const reaction = page.locator('.room-stage [data-reaction=trial]')
       if (motion === 'on') {
@@ -177,7 +177,7 @@ for (const width of [390, 1366])
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/#/trials')
     await setMotion(page, 'on')
-    const panel = page.getByRole('region', { name: 'D669 Exam Day' }),
+    const panel = page.getByRole('region', { name: 'D668 Exam Day' }),
       chamber = panel.locator('.exam-chamber')
     await expect(chamber.getByRole('img', { name: 'The Moon Scholar, exam proctor' })).toBeVisible()
     await expect(chamber.locator('.hall img')).toHaveAttribute('src', /moonlit-exam-hall-v1/)
