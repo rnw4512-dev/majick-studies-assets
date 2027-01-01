@@ -18,13 +18,15 @@
 </script>
 
 <WorkspaceCoursePicker {choice} />
-{#key course.id}
-  <ScholarsGrimoire
-    initialMemory={initialLaunch?.course === course.id ? initialLaunch.target : undefined}
-    {course}
-    {workspace}
-    {store}
-    {onWorkspace}
-  />
-{/key}
+{#if course.awaitingMaterials}<p class="d669-glass">
+    No current-course recall bank is installed yet. Add materials in Study Hall.
+  </p>{:else}{#key course.id}
+    <ScholarsGrimoire
+      initialMemory={initialLaunch?.course === course.id ? initialLaunch.target : undefined}
+      {course}
+      {workspace}
+      {store}
+      {onWorkspace}
+    />
+  {/key}{/if}
 <FocusTools {workspace} {store} {onWorkspace} />
