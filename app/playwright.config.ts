@@ -5,11 +5,11 @@ export default defineConfig({
   use: {
     baseURL,
     browserName: 'chromium',
-    // New visitors start on D670 (the current course). Most suites exercise D669's screens, so they begin
-    // with D669 chosen; tests about the default clear this (see course-default.spec.ts).
+    // New visitors start on D670 (the current course). Most suites exercise D668's screens, so they begin
+    // with D668 chosen; tests about the default clear this (see course-default.spec.ts).
     storageState: {
       cookies: [],
-      origins: [{ origin: baseURL, localStorage: [{ name: 'aetheria-course-choice', value: 'D669' }] }],
+      origins: [{ origin: baseURL, localStorage: [{ name: 'aetheria-course-choice', value: 'D668' }] }],
     },
   },
   webServer: {
