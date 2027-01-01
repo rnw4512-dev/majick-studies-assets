@@ -10,7 +10,8 @@ import { readCourseLifecycle } from './lifecycle'
 import { readPackCatalog } from './pack-catalog'
 import { createPrivateLearningRuntime } from './private-learning-runtime'
 
-export const journeyKey = 'dailyScholarJourneyV1'
+export const journeyKey = 'dailyScholarJourneyV2'
+const legacyJourneyKey = 'dailyScholarJourneyV1'
 export const journeyBudgets = [10, 20, 30, 45] as const
 export type JourneyBudget = (typeof journeyBudgets)[number]
 type Kind = 'memory' | 'repair' | 'fresh' | 'transfer' | 'game' | 'rehearsal'
@@ -40,7 +41,8 @@ const validBudget = (v: unknown): v is JourneyBudget => journeyBudgets.some(b =>
 const realmKind = (v: unknown): v is RealmKind => realmGames.some(g => g.id === v)
 export const journeyPlanId = (day: string, scope: string) => day + ':' + scope
 export function readJourneys(state: WorkspaceState): Shelf {
-  const raw = state.settings[journeyKey]
+  const legacy = state.settings[journeyKey] === undefined
+  const raw = legacy ? state.settings[legacyJourneyKey] : state.settings[journeyKey]
   if (raw === undefined) return { plans: {}, restDays: {} }
   const bad = () => {
     throw Error('Saved study plans are unreadable. Preserve your Archive; no plans have been changed.')
@@ -90,7 +92,22 @@ export function readJourneys(state: WorkspaceState): Shelf {
     }
     if (minutes > p.budget) return bad()
   }
-  return raw as unknown as Shelf
+  if (!legacy) return raw as unknown as Shelf
+  const shelf = structuredClone(raw) as unknown as Shelf
+  const plans: Record<string, Journey> = {}
+  for (const plan of Object.values(shelf.plans)) {
+    if (plan.scope === 'D669') plan.scope = 'D668'
+    for (const quest of plan.quests) {
+      if (quest.course === 'D669') {
+        quest.course = 'D668'
+        quest.id = quest.id.replace(/^D669:/, 'D668:')
+      }
+    }
+    const id = journeyPlanId(plan.day, plan.scope)
+    if (plans[id]) return bad()
+    plans[id] = plan
+  }
+  return { ...shelf, plans }
 }
 function save(state: WorkspaceState, shelf: Shelf) {
   state.settings[journeyKey] = shelf as unknown as JsonObject
@@ -104,9 +121,13 @@ export function journeyCourses(state: WorkspaceState) {
   const catalog = readPackCatalog(state)
   const available: Course<string>[] = [...courses]
   for (const pack of catalog.packs.values()) {
-    if (available.some(c => c.id === pack.id)) continue
+    const existing = available.findIndex(c => c.id === pack.id)
+    if (existing >= 0 && !available[existing].awaitingMaterials) continue
     const runtime = createPrivateLearningRuntime(pack).runtime
-    if (runtime) available.push(runtime)
+    if (runtime) {
+      if (existing >= 0) available[existing] = runtime
+      else available.push(runtime)
+    }
   }
   return { lifecycle, available }
 }
