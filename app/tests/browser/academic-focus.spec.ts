@@ -86,6 +86,8 @@ test('OA preparation opens the correct installed course without starting an exam
   await page.getByRole('button', { name: 'Preview import' }).click()
   await page.getByRole('checkbox', { name: /I reviewed the material/ }).check()
   await page.getByRole('button', { name: 'Save and study course' }).click()
+  // the private course is saved and selected before another course is chosen
+  await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue(pack.id)
   await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D670')
   await expect(page.getByRole('combobox', { name: 'Course', exact: true })).toHaveValue('D670')
   await page.goto('/#/observatory')
