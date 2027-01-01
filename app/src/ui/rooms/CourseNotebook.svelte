@@ -7,6 +7,9 @@
     reviewCourseNote,
     type NoteDraft,
   } from '../../core/course/course-notebook'
+  import { buildStudyRequest, prepareRawNotes, priorLearningContext } from '../../core/course/study-intake'
+  import { onDestroy } from 'svelte'
+  import { generateLocalNotes, localAIAvailability } from '../../core/course/local-study-ai'
   import type { Workspace, WorkspaceState } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
   import './course-creator.css'
@@ -26,7 +29,7 @@
   } = $props()
   let shelf = $derived(readCourseNotebook(workspace.state))
   let rows = $derived(shelf.notes.filter(n => n.course === courseId))
-  let mode = $state<'single' | 'batch' | 'closed'>('closed')
+  let mode = $state<'single' | 'raw' | 'batch' | 'closed'>('closed')
   let section = $state('')
   let lesson = $state('')
   let topic = $state('')
@@ -34,6 +37,76 @@
   let notes = $state('')
   let cards = $state('')
   let input = $state('')
+  let raw = $state('')
+  let context = $state<ReturnType<typeof priorLearningContext>>()
+  let request = $state('')
+  let clipboardMessage = $state('')
+  let aiAvailability = $state<Awaited<ReturnType<typeof localAIAvailability>> | 'checking'>('checking')
+  let aiBusy = $state(false)
+  let aiMessage = $state('')
+  let aiProgress = $state<number | undefined>()
+  let aiDraft = $state(false)
+  let generation: AbortController | undefined
+  let previewVersion = 0
+  onDestroy(() => generation?.abort())
+  async function checkAI(version: number) {
+    aiAvailability = 'checking'
+    const status = await localAIAvailability()
+    if (version === previewVersion) aiAvailability = status
+  }
+  function resetAI() {
+    previewVersion++
+    generation?.abort()
+    generation = undefined
+    aiBusy = false
+    aiDraft = false
+    aiProgress = undefined
+    aiMessage = ''
+  }
+  async function generate() {
+    if (aiBusy || busy || !request || aiAvailability === 'unavailable' || aiAvailability === 'checking') return
+    const run = new AbortController()
+    generation = run
+    aiBusy = true
+    approved = false
+    aiMessage = 'Preparing the local model…'
+    aiProgress = undefined
+    try {
+      const drafts = await generateLocalNotes(
+        request,
+        run.signal,
+        fraction => {
+          if (generation === run) {
+            aiProgress = fraction
+            aiMessage = 'Downloading the browser model…'
+          }
+        },
+        () => {
+          if (generation === run) {
+            aiProgress = undefined
+            aiMessage = 'Creating study notes on this device…'
+          }
+        },
+      )
+      if (generation !== run || run.signal.aborted) return
+      staged = drafts
+      aiDraft = true
+      aiMessage = 'AI draft ready. Review the notes and each recall answer against your course before saving.'
+    } catch (e) {
+      if (generation === run)
+        aiMessage = run.signal.aborted
+          ? 'Generation canceled. Your previous preview is unchanged.'
+          : e instanceof Error
+            ? e.message
+            : 'Local AI failed. Your offline preview is unchanged.'
+    } finally {
+      if (generation === run) {
+        aiBusy = false
+        aiProgress = undefined
+        generation = undefined
+      }
+    }
+  }
   let staged = $state<NoteDraft[] | undefined>()
   let approved = $state(false)
   let busy = $state(false)
@@ -74,7 +147,11 @@
   )
 
   function clear() {
+    resetAI()
     staged = undefined
+    context = undefined
+    request = ''
+    clipboardMessage = ''
     approved = false
     error = ''
     message = ''
@@ -85,6 +162,17 @@
   }
   function preview() {
     clear()
+    if (mode === 'raw') {
+      const prepared = prepareRawNotes({ raw, section, lesson, source })
+      error = prepared.issue
+      if (!prepared.issue) {
+        staged = prepared.drafts
+        context = priorLearningContext(workspace.state, courseId, raw)
+        request = buildStudyRequest(courseId, courseTitle, raw, context)
+        void checkAI(previewVersion)
+      }
+      return
+    }
     let candidate = input
     if (mode === 'single') {
       const recall = cards
@@ -104,9 +192,21 @@
     if (!result.issue) staged = result.drafts
   }
   function changed() {
+    resetAI()
     staged = undefined
+    context = undefined
+    request = ''
+    clipboardMessage = ''
     approved = false
     error = ''
+  }
+  async function copyRequest() {
+    try {
+      await navigator.clipboard.writeText(request)
+      clipboardMessage = 'Study request copied. Paste it into your AI chat and review its returned notes.'
+    } catch {
+      clipboardMessage = 'Clipboard unavailable. Select and copy the study request below.'
+    }
   }
   async function commit(edit: (s: WorkspaceState) => { applied: boolean; reason: string }, done: string) {
     if (busy) return false
@@ -133,7 +233,7 @@
     }
   }
   async function save() {
-    if (!staged || !approved || busy) return
+    if (!staged || !approved || busy || aiBusy) return
     const drafts = $state.snapshot(staged)
     if (await commit(s => appendCourseNotes(s, courseId, drafts, true), drafts.length + ' private note(s) added.')) {
       mode = 'closed'
@@ -144,6 +244,9 @@
       notes = ''
       cards = ''
       input = ''
+      raw = ''
+      context = undefined
+      request = ''
       staged = undefined
       approved = false
     }
@@ -160,6 +263,9 @@
     <p role="alert">{shelf.issue}</p>
   {:else}
     <div class="creator-tabs">
+      <button class="portal" aria-pressed={mode === 'raw'} disabled={busy} onclick={() => begin('raw')}>
+        Prepare raw course material
+      </button>
       <button class="portal" aria-pressed={mode === 'single'} disabled={busy} onclick={() => begin('single')}>
         Add lesson notes
       </button>
@@ -192,6 +298,22 @@
                 oninput={changed}></textarea>
             </label>
           </div>
+        {:else if mode === 'raw'}
+          <p>
+            Paste the lesson material as provided. The offline organizer separates explicit section, lesson and topic
+            headings and finds related concepts from your actual study history. On supported devices, the optional local
+            AI can generate explanations, original practice and applications using those connections.
+          </p>
+          <div class="creator-fields">
+            <label>
+              Raw course material<textarea bind:value={raw} rows="12" maxlength="60000" oninput={changed}></textarea>
+            </label>
+            <div class="creator-pair">
+              <label>Fallback section (optional)<input bind:value={section} maxlength="160" oninput={changed} /></label>
+              <label>Fallback lesson (optional)<input bind:value={lesson} maxlength="160" oninput={changed} /></label>
+            </div>
+            <label>Source reference (optional)<input bind:value={source} maxlength="600" oninput={changed} /></label>
+          </div>
         {:else}
           <p>
             Paste a JSON array of up to 50 reviewed lesson notes. Each note needs section, lesson and notes. Optional:
@@ -212,10 +334,78 @@
           <button class="portal" disabled={busy} onclick={() => begin('closed')}>Cancel</button>
         </div>
         {#if staged}
+          {#if context}
+            <section class="creator-preview">
+              <h3>Related prior learning</h3>
+              {#each context.related as item}
+                <article class="creator-preview">
+                  <strong>{item.course} · {item.concept}</strong>
+                  <p>{item.basis} · {item.evidence.status}</p>
+                  <p>
+                    {item.evidence.correct} independent successes · {item.evidence.gaps} gaps or repairs · {item
+                      .evidence.guided} guided across {item.evidence.total} distinct approved prompts.
+                  </p>
+                  {#if item.rule}<p>{item.rule}</p>{/if}
+                  <p>{item.connection}</p>
+                </article>
+              {:else}<p>
+                  No sufficiently specific recorded concept match. Start with the new material rather than assuming
+                  mastery.
+                </p>{/each}
+              {#each context.priorNotes as old}
+                <p>
+                  {old.course} · {old.lesson}{old.topic ? ' · ' + old.topic : ''} — {old.reviewed
+                    ? 'Previously reviewed note'
+                    : 'Saved note, not yet reviewed'}.
+                </p>
+              {/each}
+              {#each context.warnings as warning}<p role="status">{warning}</p>{/each}
+              <section class="creator-preview">
+                <h3>Free on-device AI</h3>
+                <p>
+                  Uses your browser's built-in model, when supported. No paid API or account is required. The model may
+                  need a one-time download and sufficient device storage. Your study request is processed on this
+                  device.
+                </p>
+                {#if aiAvailability === 'checking'}<p role="status">Checking local model support…</p>
+                {:else if aiAvailability === 'unavailable'}<p role="status">
+                    Local AI is not available on this browser or device. Keep the organized text or use the optional
+                    chat request below.
+                  </p>
+                {:else}<button class="portal" disabled={aiBusy || busy} onclick={generate}>
+                    {aiAvailability === 'available'
+                      ? 'Generate adaptive study notes'
+                      : 'Download model and generate notes'}
+                  </button>{/if}
+                {#if aiBusy}<button class="portal" onclick={() => generation?.abort()}>Cancel generation</button>{/if}
+                {#if aiProgress !== undefined}<progress aria-label="AI model download" max="1" value={aiProgress}
+                  ></progress>{/if}
+                {#if aiMessage}<p role="status">{aiMessage}</p>{/if}
+              </section>
+              <details>
+                <summary>AI study request (optional)</summary>
+                <p>
+                  Review this request before sending it to an AI. It contains your pasted source, matching concept
+                  evidence and short excerpts from related private notes. Aetheria does not send it automatically. Paste
+                  the returned JSON under Import multiple notes.
+                </p>
+                <div class="creator-fields">
+                  <label>Prepared study request<textarea readonly rows="8" value={request}></textarea></label>
+                </div>
+                <button class="portal" onclick={copyRequest}>Copy AI study request</button>
+                {#if clipboardMessage}<p role="status">{clipboardMessage}</p>{/if}
+              </details>
+            </section>
+          {/if}
           <ul>
             {#each staged as draft, i}
               <li>
                 {draft.section} · {draft.lesson}{draft.topic ? ' · ' + draft.topic : ''} — {draft.recall.length} recall card(s)
+                {#if mode === 'raw'}<details>
+                    <summary>{aiDraft ? 'Review AI draft' : 'Review organized text'}</summary>
+                    <p class="note-body">{draft.notes}</p>
+                    {#each draft.recall as card}<p><strong>{card.prompt}</strong><br />{card.answer}</p>{/each}
+                  </details>{/if}
               </li>
             {/each}
           </ul>
@@ -223,7 +413,7 @@
             <input type="checkbox" bind:checked={approved} />I reviewed these notes and original recall prompts. I have
             not copied assessment questions.
           </label>
-          <button class="portal" disabled={!approved || busy} onclick={save}>Save private notes</button>
+          <button class="portal" disabled={!approved || busy || aiBusy} onclick={save}>Save private notes</button>
         {/if}
       </div>
     {/if}
