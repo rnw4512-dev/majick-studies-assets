@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { questionCourse } from '../../src/core/games/game-course'
 
-// D670 gets its own classic realm games, played on D670 material; D669's games, seals and Oracle Lens are untouched.
+// D670 gets its own classic realm games, played on D670 material; D668's games, seals and Oracle Lens are untouched.
 test.use({
   storageState: {
     cookies: [],
@@ -40,8 +40,8 @@ for (const width of [390, 1366])
     await page.keyboard.press('1')
     await expect(card.getByText(/✓|✗/).first()).toBeVisible()
 
-    // Switching to D669 shows its own, unplayed games and the Oracle Lens.
-    await page.evaluate(() => localStorage.setItem('aetheria-course-choice', 'D669'))
+    // Switching to D668 shows its own, unplayed games and the Oracle Lens.
+    await page.evaluate(() => localStorage.setItem('aetheria-course-choice', 'D668'))
     await page.reload()
     await page.goto('/#/games')
     await expect(page.getByRole('button', { name: 'Play Memory Constellation' })).toBeVisible()
