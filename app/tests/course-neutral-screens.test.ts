@@ -25,7 +25,8 @@ describe('course-neutral screens', () => {
       const study = course.study.studyFrom(state.progress)
       const report = course.tools.observatory.readiness(study)
       expect(report.cards).toHaveLength(course.content.sections.length)
-      expect(report.total).toBeGreaterThan(0)
+      if (course.awaitingMaterials) expect(report.total).toBe(0)
+      else expect(report.total).toBeGreaterThan(0)
       const pool = new Set(course.tools.adaptive.adaptivePool.map(q => q.id))
       expect([...pool].every(id => course.content.byId.has(id))).toBe(true)
     }
