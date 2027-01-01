@@ -53,7 +53,7 @@ test('private course follows across study, observatory, journal, vault and Trial
   await page.getByLabel('Personal notes').fill('My private observation notes')
   await page.getByRole('button', { name: 'Save Grimoire' }).click()
   await expect(page.getByText('Grimoire saved.')).toBeVisible()
-  await picker.selectOption('D669')
+  await picker.selectOption('D668')
   await expect(page.getByLabel('Personal notes')).toHaveValue('')
   await picker.selectOption('X789')
   await expect(page.getByLabel('Personal notes')).toHaveValue('My private observation notes')
