@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 // D670 activities in the Game Realm: switch course, build an approved word, order the writing routine,
-// match a lens and decide a vocabulary-intervention case; D669 stays the default.
+// match a lens and decide a vocabulary-intervention case; D668 stays the default.
 for (const width of [390, 1366])
   test('D670 games are playable at ' + width, async ({ page }) => {
     test.setTimeout(90000)
@@ -10,7 +10,7 @@ for (const width of [390, 1366])
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/#/games')
     const course = page.getByRole('combobox', { name: 'Course', exact: true })
-    await expect(course).toHaveValue('D669')
+    await expect(course).toHaveValue('D668')
     await course.selectOption('D670')
     await expect(page.getByText('Build, weave, investigate and cast your way through D670.')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'The Three Lenses Chamber' })).toBeVisible()
