@@ -136,7 +136,7 @@ for (const width of [390, 1366])
     })
     test('Exam Day weakest topic still launches independent practice ' + width, async ({ page }) => {
       await page.goto('/#/trials')
-      await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+      await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
       const owner = 'aetheria-local-scholar',
         w = newWorkspace(owner, '2026-12-06T00:00:00Z')
       const t = sections[0].lessons[1].sublessons![2],
