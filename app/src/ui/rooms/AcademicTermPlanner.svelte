@@ -94,6 +94,8 @@
   let assessmentKind = $state<AssessmentKind>('PA')
   let milestoneStatus = $state<MilestoneStatus>('preparing')
   let milestoneDate = $state('')
+  let milestoneTime = $state('')
+  let milestoneZone = $state('')
   let editorElement: HTMLElement | undefined = $state()
   $effect(() => {
     if (editor !== 'none' && editorElement) {
@@ -159,12 +161,20 @@
     assessmentKind = kind
     milestoneStatus = row.assessments?.[kind]?.status ?? 'preparing'
     milestoneDate = row.assessments?.[kind]?.date ?? ''
+    milestoneTime = row.assessments?.[kind]?.time ?? ''
+    milestoneZone = row.assessments?.[kind]?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'UTC'
   }
   function submitMilestone() {
     if (!statusRow) return
     const code = statusRow.code,
       kind = assessmentKind
-    const milestone = { status: milestoneStatus, date: milestoneStatus === 'preparing' ? '' : milestoneDate }
+    const milestone = {
+      status: milestoneStatus,
+      date: milestoneStatus === 'preparing' ? '' : milestoneDate,
+      ...(milestoneStatus === 'scheduled' && milestoneTime
+        ? { time: milestoneTime, timeZone: milestoneZone.trim() }
+        : {}),
+    }
     void commit(
       s => recordAssessmentMilestone(s, editorTermId, code, kind, milestone, rewardDay(), true),
       kind + ' milestone recorded. Course credits are unchanged.',
@@ -342,6 +352,9 @@
               <span>
                 {kind}: {row.assessments?.[kind]?.status ?? 'Not recorded'}
                 {row.assessments?.[kind]?.date || ''}
+                {#if row.assessments?.[kind]?.time}
+                  · {row.assessments[kind]?.time} ({row.assessments[kind]?.timeZone})
+                {/if}
               </span>
               <button
                 class="portal"
@@ -503,6 +516,21 @@
               </label>
             {/if}
           </div>
+          {#if milestoneStatus === 'scheduled'}
+            <div class="creator-fields">
+              <label>Appointment time (optional)<input type="time" bind:value={milestoneTime} /></label>
+              {#if milestoneTime}
+                <label>
+                  Appointment time zone
+                  <input bind:value={milestoneZone} maxlength="100" placeholder="America/New_York" />
+                </label>
+                <small>
+                  Enter the time and zone shown on your assessment confirmation. This is a private planning record, not
+                  an appointment booking.
+                </small>
+              {/if}
+            </div>
+          {/if}
           <button class="portal" disabled={busy} onclick={submitMilestone}>Save assessment milestone</button>
         {:else if editor === 'status' && statusRow}
           <h3>Record {statusRow.code} status</h3>

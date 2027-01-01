@@ -11,7 +11,7 @@ export type EnrollmentStatus = (typeof enrollmentStatuses)[number]
 export const milestoneStatuses = ['preparing', 'scheduled', 'awaiting result', 'passed', 'retry needed'] as const
 export type AssessmentKind = 'PA' | 'OA'
 export type MilestoneStatus = (typeof milestoneStatuses)[number]
-export type AssessmentMilestone = { status: MilestoneStatus; date: string }
+export type AssessmentMilestone = { status: MilestoneStatus; date: string; time?: string; timeZone?: string }
 export function assessmentKinds(type: TermAssessment): AssessmentKind[] {
   return type === 'PA + OA' ? ['PA', 'OA'] : type === 'PA' || type === 'OA' ? [type] : []
 }
@@ -64,6 +64,18 @@ function courseError(v: unknown, term: TermDetails): string {
 }
 function milestoneError(v: unknown, term: TermDetails): string {
   if (!object(v) || !milestoneStatuses.some(s => s === v.status)) return 'Invalid assessment milestone.'
+  if (v.time !== undefined || v.timeZone !== undefined) {
+    if (v.status !== 'scheduled') return 'An appointment time is only for a scheduled assessment.'
+    if (typeof v.time !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v.time))
+      return 'Use a valid appointment time.'
+    if (typeof v.timeZone !== 'string' || v.timeZone.length > 100 || !/^[A-Za-z0-9_+/-]+$/.test(v.timeZone))
+      return 'Enter a valid appointment time zone, such as America/New_York.'
+    try {
+      new Intl.DateTimeFormat('en-US', { timeZone: v.timeZone })
+    } catch {
+      return 'Enter a valid appointment time zone, such as America/New_York.'
+    }
+  }
   if (v.status === 'preparing') return v.date === '' ? '' : 'Preparing does not require a date.'
   return validDate(v.date) && inTerm(v.date, term) ? '' : 'Use an assessment date inside the term.'
 }
@@ -282,7 +294,14 @@ export function recordAssessmentMilestone(
     if (error) return error
     if (milestone.status !== 'scheduled' && milestone.date > today)
       return 'Actual assessment results cannot be in the future.'
-    row.assessments = { ...row.assessments, [kind]: { status: milestone.status, date: milestone.date } }
+    row.assessments = {
+      ...row.assessments,
+      [kind]: {
+        status: milestone.status,
+        date: milestone.date,
+        ...(milestone.time !== undefined ? { time: milestone.time, timeZone: milestone.timeZone } : {}),
+      },
+    }
     return ''
   })
 }
