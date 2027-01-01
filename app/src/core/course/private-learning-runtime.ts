@@ -14,6 +14,7 @@ export function createPrivateLearningRuntime(candidate: unknown) {
   const gameLearning = createGameLearning(classicSession)
   const course: Course<string> = {
     ...runtime,
+    ...(runtime.id === 'D669' ? { assessments: ['PA', 'OA'] as const } : {}),
     classicSession,
     gameLearning,
     tools: createCourseTools(runtime.content, runtime.study, s => runtime.grimoire.read(s).pins, gameLearning),
