@@ -27,6 +27,23 @@
 {/if}
 <CourseManagement {workspace} {store} {onWorkspace} {choice} />
 <CourseCreator {workspace} {store} {onWorkspace} />
-{#key course.id}
-  <CourseStudy bind:this={screen} {course} {workspace} {store} lab={route.room === 'learn'} {onWorkspace} {onCorrect} />
-{/key}
+{#if course.awaitingMaterials}
+  <section class="d669-glass">
+    <h2>D669 · Early Literacy Methods</h2>
+    <p>
+      New course. Add your lesson material using Course Creator or the Course Materials Notebook when available. No
+      prior D668 scores are counted here.
+    </p>
+  </section>
+{:else}{#key course.id}
+    <CourseStudy
+      bind:this={screen}
+      {course}
+      {workspace}
+      {store}
+      lab={route.room === 'learn'}
+      {onWorkspace}
+      {onCorrect}
+    />
+  {/key}
+{/if}
