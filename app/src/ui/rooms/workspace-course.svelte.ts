@@ -16,7 +16,13 @@ export function workspaceCourse(
 ) {
   let catalog = $derived(readPackCatalog(getWorkspace().state))
   let selected = $derived(getWorkspace().state.settings[PRIVATE_STUDY_SELECTION])
-  let imported = $derived(typeof selected === 'string' ? catalog.packs.get(selected) : undefined)
+  let imported = $derived(
+    typeof selected === 'string'
+      ? catalog.packs.get(selected)
+      : courseChoice.id === 'D669'
+        ? catalog.packs.get('D669')
+        : undefined,
+  )
   let privateRuntime = $derived(imported ? createPrivateLearningRuntime(imported).runtime : undefined)
   let course: Course<string> = $derived(privateRuntime ?? courseById(courseChoice.id))
   let changing = $state(false)
@@ -56,7 +62,7 @@ export function workspaceCourse(
       return course
     },
     get privateCourses() {
-      return [...catalog.packs.values()]
+      return [...catalog.packs.values()].filter(p => !isCourseId(p.id))
     },
     get privateActive() {
       return !!privateRuntime

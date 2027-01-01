@@ -27,7 +27,7 @@ for (const width of [390, 1366])
   test('Focus visit is read-only, settings save only focusV1, timer stays local ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/#/trials')
-    await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
     const before = await read(page)
     await page.goto('/#/journal')
     const focus = page.getByRole('region', { name: 'Focus Tools' })

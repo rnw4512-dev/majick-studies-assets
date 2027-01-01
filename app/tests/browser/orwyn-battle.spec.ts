@@ -80,7 +80,7 @@ for (const width of [390, 1366])
     test.beforeEach(async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/#/trials')
-      await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+      await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
       await seed(page, fixture())
     })
     test('Orwyn guards Scholar Investigation in the living council chamber ' + width, async ({ page }) => {

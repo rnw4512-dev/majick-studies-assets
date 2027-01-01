@@ -33,7 +33,7 @@ function fixture(egg = false) {
 }
 async function seed(page: Page, w: Workspace) {
   await page.goto('/#/trials')
-  await expect(page.getByRole('region', { name: 'D669 Exam Day' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'D668 Exam Day' })).toBeVisible()
   await page.evaluate(
     async ({ json, owner, dbName, storeName }) => {
       const db = await new Promise<IDBDatabase>((resolve, reject) => {

@@ -196,7 +196,7 @@
       /> Independent challenge — earn XP and fragment progress
     </label><WorkshopRewards {workspace} {reward} /><WorkshopCompanion {workspace} result={checked ? correct : null} />
     {#if q}<p>
-        {q.course} · Case {cursor + 1}/{ordered.length} · {bank.length} available · {independent
+        {course.id} · Case {cursor + 1}/{ordered.length} · {bank.length} available · {independent
           ? 'Independent challenge'
           : 'Guided practice'}
       </p>

@@ -45,10 +45,10 @@ test('creates private notes-only course, appends lessons, remembers study select
   await expect(picker).toHaveValue('D670')
   await picker.selectOption('X123')
   await expect(picker).toHaveValue('X123')
-  await picker.selectOption('D669')
-  await expect(page.getByRole('heading', { name: 'D669 · Early Literacy Methods' })).toBeVisible()
+  await picker.selectOption('D668')
+  await expect(page.getByRole('heading', { name: 'D668 · Elementary Literacy Curriculum' })).toBeVisible()
   await page.reload()
-  await expect(picker).toHaveValue('D669')
+  await expect(picker).toHaveValue('D668')
 })
 
 test('imports an original question with review, records an attempt, and rejects a changed saved question', async ({

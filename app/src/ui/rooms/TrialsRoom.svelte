@@ -28,7 +28,7 @@
 
   // A link to #/trials/pa means "the PA rehearsal": switch to a course that has one if needed.
   $effect(() => {
-    if (choice.privateActive || choice.missing || choice.changing) return
+    if (choice.privateActive || choice.missing || choice.changing || course.awaitingMaterials) return
     if (route.view === 'pa' && !course.rehearsal) {
       const withRehearsal = courses.find(c => c.rehearsal)
       if (withRehearsal) chooseCourse(withRehearsal.id)

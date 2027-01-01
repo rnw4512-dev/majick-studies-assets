@@ -10,8 +10,8 @@ export type { CourseResources }
 import * as d669Story from './d669-story'
 import * as d669Lens from './d669-oracle'
 import { comparisons as d669Comparisons, type Comparison } from './grimoire-study-tools'
-import type { CourseContent } from './course/content'
-import type { StudyEngine } from './course/study'
+import { createCourseContent, type CourseContent } from './course/content'
+import { createStudyEngine, type StudyEngine } from './course/study'
 import type { Rehearsal } from './pa-rehearsal'
 import type { CourseId } from './course-ids'
 import type { PrivateGrimoire } from './scholars-grimoire'
@@ -36,7 +36,10 @@ export type Course<Id extends string = CourseId> = {
   /** "D669 · Early Literacy Methods" */
   label: string
   assessment: 'OA' | 'PA'
+  assessments?: readonly ('OA' | 'PA')[]
   completed?: boolean
+  /** An empty course shell is reserved for incoming private course materials. */
+  awaitingMaterials?: boolean
   content: CourseContent
   study: StudyEngine
   /** Observatory, adaptive review, exam helpers, OA readiness, Scholar's Oracle and Memory Vault. */
@@ -68,11 +71,22 @@ export type Course<Id extends string = CourseId> = {
   rehearsal?: Rehearsal
 }
 
+// Legacy D669-labelled content belongs to D668. Keep the original storage keys
+// and receipt namespaces unchanged, including game saves and Memory Vault.
+const earlyContent = createCourseContent({ sections: [], questions: [] })
+const earlyStudy = createStudyEngine(earlyContent, {
+  course: 'D669',
+  key: 'imported:d669:studyV1',
+  receipts: 'imported:d669',
+  memoryKey: 'imported:d669:memoryVaultV1',
+  rewards: true,
+  useBlueprintLength: true,
+})
 export const courses: Course[] = [
   {
-    id: 'D669',
-    title: 'Early Literacy Methods',
-    label: 'D669 · Early Literacy Methods',
+    id: 'D668',
+    title: 'Elementary Literacy Curriculum',
+    label: 'D668 · Elementary Literacy Curriculum',
     assessment: 'OA',
     completed: true,
     content: d669Content,
@@ -90,6 +104,18 @@ export const courses: Course[] = [
     lens: d669Lens,
     resources: d669Resources,
     comparisons: d669Comparisons,
+  },
+  {
+    id: 'D669',
+    title: 'Early Literacy Methods',
+    label: 'D669 · Early Literacy Methods',
+    assessment: 'OA',
+    awaitingMaterials: true,
+    assessments: ['PA', 'OA'],
+    content: earlyContent,
+    study: earlyStudy,
+    tools: createCourseTools(earlyContent, earlyStudy),
+    features: {},
   },
   {
     id: 'D670',

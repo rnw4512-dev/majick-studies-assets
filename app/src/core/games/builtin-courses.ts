@@ -15,7 +15,7 @@ import {
 export const builtInCourses = courseRegistry([
   {
     id: 'D669',
-    title: 'Early Literacy Methods',
+    title: 'Elementary Literacy Curriculum',
     forge: forgeActivities,
     pattern: patternActivities,
     pillars,

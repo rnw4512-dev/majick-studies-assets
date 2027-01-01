@@ -93,7 +93,7 @@ test('raw intake uses past concepts and generates reviewed private notes via the
     )
   await panel.getByRole('button', { name: 'Preview notes' }).click()
   await expect(panel.getByText('Related prior learning')).toBeVisible()
-  await expect(panel.getByText('D669 · fluency accuracy automaticity', { exact: true })).toBeVisible()
+  await expect(panel.getByText('D668 · fluency accuracy automaticity', { exact: true })).toBeVisible()
   await panel.getByRole('button', { name: 'Generate adaptive study notes' }).click()
   await expect(panel.getByText('AI draft ready.', { exact: false })).toBeVisible()
   await panel.getByText('Review AI draft', { exact: true }).click()

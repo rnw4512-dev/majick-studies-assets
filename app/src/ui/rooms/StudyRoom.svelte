@@ -35,6 +35,23 @@
     {store}
     {onWorkspace}
   />{/key}
-{#key course.id}
-  <CourseStudy bind:this={screen} {course} {workspace} {store} lab={route.room === 'learn'} {onWorkspace} {onCorrect} />
-{/key}
+{#if course.awaitingMaterials}
+  <section class="d669-glass">
+    <h2>{course.label}</h2>
+    <p>
+      New course. Add your lesson material with the Course Creator or the Course Materials Notebook above. No earlier
+      D668 results are counted here.
+    </p>
+  </section>
+{:else}{#key course.id}
+    <CourseStudy
+      bind:this={screen}
+      {course}
+      {workspace}
+      {store}
+      lab={route.room === 'learn'}
+      {onWorkspace}
+      {onCorrect}
+    />
+  {/key}
+{/if}

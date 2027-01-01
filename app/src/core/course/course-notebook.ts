@@ -1,4 +1,4 @@
-// Private supplements for installed courses, including compiled D669/D670.
+// Private supplements for installed courses, including compiled D668/D670 and the new D669.
 // Reading or reviewing a note is never assessed mastery or an RPG reward.
 import type { Json, WorkspaceState } from '../workspace'
 import { readCourseLifecycle } from './lifecycle'

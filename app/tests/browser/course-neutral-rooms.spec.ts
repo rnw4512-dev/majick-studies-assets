@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-// With D670 chosen, every room follows it; D669-only extras appear only for D669.
+// With D670 chosen, every room follows it; D668-only extras appear only for D668.
 test('rooms follow the chosen course', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', e => errors.push(String(e)))
@@ -25,7 +25,7 @@ test('rooms follow the chosen course', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'The Performance Trial' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Classic realm games' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Oracle Lens/ })).toHaveCount(0)
-  await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D669')
+  await page.getByRole('combobox', { name: 'Course', exact: true }).selectOption('D668')
   await expect(page.getByRole('heading', { name: 'Classic realm games' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Oracle Lens/ })).toBeVisible()
   await expect(page.getByRole('heading', { name: "The Scholar's Trial" })).toBeVisible()

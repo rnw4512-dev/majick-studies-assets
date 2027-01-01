@@ -25,7 +25,8 @@ describe('course-neutral screens', () => {
       const study = course.study.studyFrom(state.progress)
       const report = course.tools.observatory.readiness(study)
       expect(report.cards).toHaveLength(course.content.sections.length)
-      expect(report.total).toBeGreaterThan(0)
+      if (course.awaitingMaterials) expect(report.total).toBe(0)
+      else expect(report.total).toBeGreaterThan(0)
       const pool = new Set(course.tools.adaptive.adaptivePool.map(q => q.id))
       expect([...pool].every(id => course.content.byId.has(id))).toBe(true)
     }
@@ -34,7 +35,7 @@ describe('course-neutral screens', () => {
 
   it('keeps one Grimoire whose pins may name any course’s question', () => {
     const state = newWorkspace('test', '2026-12-18T12:00:00.000Z').state
-    const d669 = courseById('D669').tools.adaptive.adaptivePool[0].id
+    const d669 = courseById('D668').tools.adaptive.adaptivePool[0].id
     saveGrimoire(state, { notes: 'n', pins: [d669, d670Questions[0].id] })
     expect(readGrimoire(state).pins).toEqual([d669, d670Questions[0].id])
   })

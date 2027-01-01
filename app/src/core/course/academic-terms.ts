@@ -3,7 +3,8 @@
 import type { JsonObject, WorkspaceState } from '../workspace'
 import { readCourseLifecycle, setCourseStatus } from './lifecycle'
 
-export const academicTermsKey = 'academicTermsV1'
+export const academicTermsKey = 'academicTermsV2'
+const legacyTermsKey = 'academicTermsV1'
 export const termAssessments = ['PA', 'OA', 'PA + OA', 'Not specified'] as const
 export const enrollmentStatuses = ['scheduled', 'studying', 'paused', 'passed', 'deferred'] as const
 export type TermAssessment = (typeof termAssessments)[number]
@@ -135,7 +136,22 @@ function parseShelf(raw: unknown): TermsShelf {
 }
 export function readAcademicTerms(state: WorkspaceState): { terms: AcademicTerm[]; issue: string } {
   try {
-    return { ...parseShelf(state.settings[academicTermsKey]), issue: '' }
+    const legacy = state.settings[academicTermsKey] === undefined
+    const shelf = parseShelf(legacy ? state.settings[legacyTermsKey] : state.settings[academicTermsKey])
+    if (legacy) {
+      const corrected = shelf.terms.some(term => term.courses.some(c => c.code === 'D668'))
+      if (!corrected)
+        for (const term of shelf.terms)
+          for (const c of term.courses) {
+            if (c.code === 'D669' && c.status === 'passed') {
+              c.code = 'D668'
+              c.title = 'Elementary Literacy Curriculum'
+              c.cus = 3
+            }
+          }
+      parseShelf(shelf)
+    }
+    return { ...shelf, issue: '' }
   } catch {
     return {
       terms: [],

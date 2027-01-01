@@ -52,14 +52,14 @@ it('limits the automatic rotation to installed and open current enrollments; no 
     row('D670', 'PA'),
     row('CASE9', 'OA', '2030-02-01', '2030-03-01'),
     row('LAB9', 'PA'),
-    row('D669', 'PA + OA'),
+    row('D668', 'OA'),
     row('MISS9', 'OA'),
   ])
   expect(recordEnrollmentStatus(state, termId, 'LAB9', 'scheduled', 'deferred', '', today, true).applied).toBe(true)
   const before = structuredClone(state)
   const rotation = academicRotation(state, at)
   expect([...rotation.active]).toEqual(['D670'])
-  expect(rotation.rows.find(r => r.row.code === 'D669')?.reason).toContain('passed')
+  expect(rotation.rows.find(r => r.row.code === 'D668')?.reason).toContain('passed')
   expect(rotation.rows.find(r => r.row.code === 'MISS9')?.reason).toContain('not installed')
   expect(previewJourney(state, 'active', 30, at).quests.every(q => q.course === 'D670')).toBe(true)
   expect(previewJourney(state, 'CASE9', 30, at).quests.length).toBeGreaterThan(0)
@@ -199,7 +199,7 @@ it('malformed schedules never overwrite learning history or silently assign a te
 
 it('prior-course evidence can recommend a reviewed destination task but cannot credit it, and a disabled link is not launched', () => {
   const { state, find } = setup([row('D670', 'PA')])
-  const prior = find('D669'),
+  const prior = find('D668'),
     target = find('D670')
   const q = prior.content.questions.find(
     q => q.conceptId === 'fluency-accuracy-automaticity' && q.source?.startsWith('Original Aetheria '),
@@ -209,7 +209,7 @@ it('prior-course evidence can recommend a reviewed destination task but cannot c
   const plan = createJourney(state, 'active', 45, at)
   const transfer = plan.quests.find(q => q.bridge)!
   expect(transfer).toMatchObject({ course: 'D670', kind: 'transfer' })
-  expect(transfer.reason).toContain('D669')
+  expect(transfer.reason).toContain('D668')
   expect(target.study.studyFrom(state.progress).attempts).toHaveLength(0)
   expect(setKnowledgeBridgeEnabled(state, transfer.bridge!, false, true)).toBeUndefined()
   expect(questResult(state, plan, transfer, at).status).toBe('unavailable')

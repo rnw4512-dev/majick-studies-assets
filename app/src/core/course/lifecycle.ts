@@ -4,7 +4,8 @@ import { studyCourses, isCourseId } from '../course-ids'
 import type { WorkspaceState } from '../workspace'
 import { readPackCatalog } from './pack-catalog'
 
-export const lifecycleKey = 'courseLifecycleV1'
+export const lifecycleKey = 'courseLifecycleV2'
+const legacyLifecycleKey = 'courseLifecycleV1'
 export const courseStatuses = ['active', 'paused', 'passed'] as const
 export type CourseStatus = (typeof courseStatuses)[number]
 export type CourseEntry = { id: string; title: string; status: CourseStatus; imported: boolean }
@@ -13,7 +14,8 @@ const validStatus = (v: unknown): v is CourseStatus => courseStatuses.some(s => 
 const validId = (v: string) => /^[A-Z][A-Z0-9]{2,15}$/.test(v)
 
 export function readCourseLifecycle(state: WorkspaceState) {
-  const raw = state.settings[lifecycleKey]
+  const legacy = state.settings[lifecycleKey] === undefined
+  const raw = legacy ? state.settings[legacyLifecycleKey] : state.settings[lifecycleKey]
   const statuses = new Map<string, CourseStatus>()
   let issue = ''
   if (raw !== undefined) {
@@ -25,6 +27,8 @@ export function readCourseLifecycle(state: WorkspaceState) {
           issue = 'Saved course statuses are unreadable. Preserve the archive for recovery.'
           break
         }
+        // Legacy D669 was the completed D668 course. Leave its old record untouched.
+        if (legacy && id === 'D669') continue
         statuses.set(id, value)
       }
     }
@@ -35,7 +39,7 @@ export function readCourseLifecycle(state: WorkspaceState) {
     ...studyCourses.map(c => ({
       id: c.id,
       title: c.title,
-      imported: false,
+      imported: c.id === 'D669' && catalog.packs.has(c.id),
       status: statuses.get(c.id) ?? ('completed' in c && c.completed ? ('passed' as const) : ('active' as const)),
     })),
     ...[...catalog.packs.values()]
@@ -47,7 +51,7 @@ export function readCourseLifecycle(state: WorkspaceState) {
         status: statuses.get(p.id) ?? ('active' as const),
       })),
   ]
-  return { entries, issue, catalogIssues: catalog.issues }
+  return { entries, issue, catalogIssues: catalog.issues, statuses }
 }
 
 /** Compare-and-set plus explicit confirmation; caller also checks workspace revision.
@@ -68,7 +72,7 @@ export function setCourseStatus(
   if (entry.status !== expected) return { applied: false, reason: 'Course status changed. Review it again.' }
   if (entry.status === next) return { applied: false, reason: 'That status is already saved.' }
   state.settings[lifecycleKey] = {
-    ...(state.settings[lifecycleKey] as Record<string, CourseStatus> | undefined),
+    ...Object.fromEntries(current.statuses),
     [id]: next,
   }
   return { applied: true, reason: '' }

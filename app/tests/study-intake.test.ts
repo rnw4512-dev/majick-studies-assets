@@ -34,12 +34,12 @@ it('organizes explicitly labeled raw material without inventing or dropping less
 it('retrieves narrow cross-course connections, measured evidence and reviewed notes without changing any progress', () => {
   const state = newWorkspace('scholar', at).state
   let result = priorLearningContext(state, 'D670', raw, now)
-  const match = () => result.related.find(c => c.course === 'D669' && c.concept === 'fluency accuracy automaticity')!
+  const match = () => result.related.find(c => c.course === 'D668' && c.concept === 'fluency accuracy automaticity')!
   expect(match()).toMatchObject({
     basis: 'reviewed knowledge bridge',
     evidence: { correct: 0, status: 'No independent evidence' },
   })
-  const built = courseById('D669')
+  const built = courseById('D668')
   const qs = built.content.questions.filter(q => q.conceptId === 'fluency-accuracy-automaticity')
   built.study.updateStudy(state, d => {
     d.attempts = [
@@ -56,7 +56,7 @@ it('retrieves narrow cross-course connections, measured evidence and reviewed no
   expect(
     appendCourseNotes(
       state,
-      'D669',
+      'D668',
       [
         {
           section: 'Reading',
@@ -71,11 +71,11 @@ it('retrieves narrow cross-course connections, measured evidence and reviewed no
       at,
     ).applied,
   ).toBe(true)
-  expect(reviewCourseNote(state, 'D669', 'note-1', at).applied).toBe(true)
+  expect(reviewCourseNote(state, 'D668', 'note-1', at).applied).toBe(true)
   const before = structuredClone(state)
   result = priorLearningContext(state, 'D670', raw, now)
   expect(match()).toMatchObject({ evidence: { correct: 2, retained: true } })
-  expect(result.priorNotes[0]).toMatchObject({ course: 'D669', reviewed: true, excerpt: 'Reviewed prior note' })
+  expect(result.priorNotes[0]).toMatchObject({ course: 'D668', reviewed: true, excerpt: 'Reviewed prior note' })
   expect(priorLearningContext(state, 'D670', 'An unrelated topic about rainfall.', now).related).toEqual([])
   const request = buildStudyRequest('D670', 'Elementary Literacy Methods', raw, result)
   expect(request).toContain('Reviewed prior note')

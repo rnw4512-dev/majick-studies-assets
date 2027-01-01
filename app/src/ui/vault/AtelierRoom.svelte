@@ -29,7 +29,11 @@
     next => onWorkspace(next),
   )
   let chosen = $derived(choice.course)
-  let potionCourse = $derived(chosen.study.rewards ? chosen : courses.find(c => c.study.rewards)!)
+  let potionCourse = $derived(
+    chosen.study.rewards && !chosen.awaitingMaterials
+      ? chosen
+      : courses.find(c => c.study.rewards && !c.awaitingMaterials)!,
+  )
   type Tab = 'workshop' | 'vault' | 'supplies' | 'wardrobe' | 'avatar'
   const tabs: [Tab, string][] = [
     ['workshop', 'Potion Workshop'],

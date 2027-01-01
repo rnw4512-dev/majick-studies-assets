@@ -26,7 +26,7 @@ export type AssessmentFocus = {
 const pending = (status: MilestoneStatus) => status !== 'passed' && status !== 'awaiting result'
 
 export function assessmentFocus(row: Enrollment | undefined, course: Course<string> | undefined, today: string) {
-  const kinds = row ? assessmentKinds(row.assessment) : course ? [course.assessment] : []
+  const kinds = row ? assessmentKinds(row.assessment) : course ? [...(course.assessments ?? [course.assessment])] : []
   return kinds
     .map(kind => {
       const milestone = row?.assessments?.[kind]
