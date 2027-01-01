@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { quickPractice, sectionPractice, wholeCourseTest } from '../../src/core/d669-content'
 
-test('reads a D669 lesson, answers in independent mode and resumes with a single reward', async ({ page }) => {
+test('reads a D668 lesson, answers in independent mode and resumes with a single reward', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/study')
@@ -39,7 +39,7 @@ test('resumes a 55-question test and shows its score', async ({ page }) => {
     }
     await page.getByRole('button', { name: index === 54 ? 'View score' : 'Next question' }).click()
   }
-  await expect(page.getByRole('heading', { name: 'D669 test score' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'D668 test score' })).toBeVisible()
   await expect(page.getByText('54 / 55 correct')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Export my progress' })).toHaveAttribute('href', '#/archive')
   await page.reload()
