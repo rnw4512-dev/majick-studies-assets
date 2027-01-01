@@ -105,15 +105,15 @@ it('requires valid explicit institutional reports, and assesses early completion
 
 it('does not inherit prior D669 pass as earned credit and archives an installed course only after an explicitly authorized report', () => {
   const w = setup()
-  expect(readCourseLifecycle(w.state).entries.find(c => c.id === 'D669')?.status).toBe('passed')
+  expect(readCourseLifecycle(w.state).entries.find(c => c.id === 'D668')?.status).toBe('passed')
   expect(
     addPlannedCourses(w.state, id, [
-      { ...course, code: 'D669' },
+      { ...course, code: 'D668' },
       { ...second, code: 'D670' },
     ]).applied,
   ).toBe(true)
   expect(summarizeTerm(getTerm(w), now).earned).toBe(0)
-  expect(recordEnrollmentStatus(w.state, id, 'D669', 'scheduled', 'passed', now, now, true).applied).toBe(true)
+  expect(recordEnrollmentStatus(w.state, id, 'D668', 'scheduled', 'passed', now, now, true).applied).toBe(true)
   expect(w.state.settings[lifecycleKey]).toBeUndefined()
   expect(recordEnrollmentStatus(w.state, id, 'D670', 'scheduled', 'passed', now, now, true, true).applied).toBe(true)
   expect(w.state.settings[lifecycleKey]).toEqual({ D670: 'passed' })
