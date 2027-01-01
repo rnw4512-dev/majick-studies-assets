@@ -17,10 +17,10 @@
   let course = $derived(chosen.story ? chosen : courses.find(c => c.story)!)
 </script>
 
-{#if choice.privateActive || choice.missing}
+{#if choice.privateActive || choice.missing || choice.course.awaitingMaterials}
   <WorkspaceCoursePicker {choice} />
   <p class="d669-glass">
-    No story adventure is connected to this private course. <a href="#/study">Return to course study</a>.
+    No story adventure is connected to this course. <a href="#/study">Return to course study</a>.
   </p>
 {:else}
   {#key course.id}
