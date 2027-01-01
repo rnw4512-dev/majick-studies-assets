@@ -34,7 +34,7 @@ describe('course-neutral screens', () => {
 
   it('keeps one Grimoire whose pins may name any course’s question', () => {
     const state = newWorkspace('test', '2026-12-18T12:00:00.000Z').state
-    const d669 = courseById('D669').tools.adaptive.adaptivePool[0].id
+    const d669 = courseById('D668').tools.adaptive.adaptivePool[0].id
     saveGrimoire(state, { notes: 'n', pins: [d669, d670Questions[0].id] })
     expect(readGrimoire(state).pins).toEqual([d669, d670Questions[0].id])
   })
