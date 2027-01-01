@@ -14,7 +14,7 @@ test('curated connections remain separate from course readiness and a disabled c
     .locator('.bridge-row')
     .filter({ has: page.getByRole('heading', { name: 'meaningful reading fluency', exact: true }) })
   await expect(row).toBeVisible()
-  await expect(row).toContainText('D669')
+  await expect(row).toContainText('D668')
   await expect(row.getByText('No independent evidence', { exact: true })).toHaveCount(2)
   await row.getByRole('button', { name: 'Disable meaningful reading fluency connection' }).click()
   await expect(row.getByRole('button', { name: 'Enable meaningful reading fluency connection' })).toBeVisible()
