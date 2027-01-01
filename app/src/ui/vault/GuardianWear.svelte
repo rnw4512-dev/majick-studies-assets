@@ -5,6 +5,7 @@
   import { placeWear, type WearPlacement } from '../../core/guardian-wear'
   import { treasureById, ORIGINAL, type ColorChoice, type Treasure } from '../../core/treasury'
   import TreasureArt from './TreasureArt.svelte'
+  import { cssImage } from '../games/game-art'
   import WornAccessories from './WornAccessories.svelte'
   let {
     frame,
@@ -49,8 +50,8 @@
   {#if t}
     {#if p.drape && src}<span
         class="drape"
-        style:mask-image={'url("' + src + '")'}
-        style:-webkit-mask-image={'url("' + src + '")'}
+        style:mask-image={cssImage(src)}
+        style:-webkit-mask-image={cssImage(src)}
         style:clip-path={p.cut}
       >
         {@render piece(p, t)}
