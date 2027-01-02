@@ -7,6 +7,7 @@
     reviewCourseNote,
     type NoteDraft,
   } from '../../core/course/course-notebook'
+  import { notebookRecallOverview } from '../../core/course/notebook-recall'
   import { buildStudyRequest, prepareRawNotes, priorLearningContext } from '../../core/course/study-intake'
   import { onDestroy } from 'svelte'
   import { generateLocalNotes, localAIAvailability } from '../../core/course/local-study-ai'
@@ -29,6 +30,7 @@
   } = $props()
   let shelf = $derived(readCourseNotebook(workspace.state))
   let rows = $derived(shelf.notes.filter(n => n.course === courseId))
+  let recall = $derived(notebookRecallOverview(workspace.state, courseId))
   let mode = $state<'single' | 'raw' | 'batch' | 'closed'>('closed')
   let section = $state('')
   let lesson = $state('')
@@ -262,6 +264,10 @@
   {#if shelf.issue}
     <p role="alert">{shelf.issue}</p>
   {:else}
+    {#if recall.issue}<p role="alert">{recall.issue}</p>{:else if recall.total}<p>
+        {recall.due.length} notebook recall cards due.
+        <a class="portal" href="#/journal">Review in Notebook Memory Vault</a>
+      </p>{/if}
     <div class="creator-tabs">
       <button class="portal" aria-pressed={mode === 'raw'} disabled={busy} onclick={() => begin('raw')}>
         Prepare raw course material
@@ -357,6 +363,9 @@
                   {old.course} · {old.lesson}{old.topic ? ' · ' + old.topic : ''} — {old.reviewed
                     ? 'Previously reviewed note'
                     : 'Saved note, not yet reviewed'}.
+                  {#if old.selfRecall}
+                    Self-rated recall: {old.selfRecall.practiced}/{old.selfRecall.total} practiced, {old.selfRecall
+                      .gaps} need repair, {old.selfRecall.due} due.{/if}
                 </p>
               {/each}
               {#each context.warnings as warning}<p role="status">{warning}</p>{/each}

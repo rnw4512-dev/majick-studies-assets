@@ -3,6 +3,7 @@
   import { takeQuestLaunch } from './quest-navigation'
   import ScholarsGrimoire from '../oracle/ScholarsGrimoire.svelte'
   import FocusTools from '../focus/FocusTools.svelte'
+  import NotebookRecallVault from './NotebookRecallVault.svelte'
   import WorkspaceCoursePicker from './WorkspaceCoursePicker.svelte'
   import { workspaceCourse } from './workspace-course.svelte'
   import type { PanelProps } from './panels'
@@ -18,6 +19,7 @@
 </script>
 
 <WorkspaceCoursePicker {choice} />
+{#key course.id}<NotebookRecallVault {course} {workspace} {store} {onWorkspace} />{/key}
 {#if course.awaitingMaterials}<p class="d669-glass">
     No current-course recall bank is installed yet. Add materials in Study Hall.
   </p>{:else}{#key course.id}
