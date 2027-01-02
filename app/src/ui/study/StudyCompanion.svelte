@@ -26,7 +26,13 @@
           src={base + guardian.canon + '-guardian.webp'}
           style:filter={'hue-rotate(' + guardian.hue + 'deg)'}
         />
-        {#if worn.length}<GuardianWear frame={wearFrameKey(guardian.canon)} ids={worn} {colors} charmSize={14} />{/if}
+        {#if worn.length}<GuardianWear
+            frame={wearFrameKey(guardian.canon)}
+            ids={worn}
+            {colors}
+            src={base + guardian.canon + '-guardian.webp'}
+            charmSize={14}
+          />{/if}
       </span>
       {#if correct}<span class="spark">✦</span>{/if}
     </span>

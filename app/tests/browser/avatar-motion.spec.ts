@@ -35,7 +35,7 @@ test('she sways and cheers through her skeleton, every layer together', async ({
     .getByRole('button', { name: /Ivory belted gown/i })
     .first()
     .click()
-  await room.getByRole('button', { name: /^Save/ }).first().click()
+  await room.getByRole('button', { name: /^Save my look/ }).click()
   await page.clock.runFor(800)
   await expect(box).toHaveClass(/moving/)
 })

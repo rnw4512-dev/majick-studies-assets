@@ -17,11 +17,14 @@ def place(f, w):
     elif sl=='neck': ax,ay,ref,rot=nx,ny+0.08*nw,0.85*nw,0
     elif sl=='chest': ax,ay,ref,rot=nx,ny+0.45*nw,0.45*nw,0
     elif sl=='pendant': ax,ay,ref,rot=nx,ny-0.05*nw,0.85*nw,0
-    elif sl=='back': ax,ay,ref,rot=nx,ny-0.05*nw,3.0*nw,0
+    elif sl=='back':
+        if 'b' in f:
+            return dict(x=f['b'][0],y=f['b'][1],width=f['b'][2]/w['span'],rot=0,behind=False,mask=True,cut=('right' if f['b'][0]<f['b'][3] else 'left',f['b'][3]))
+        ax,ay,ref,rot=nx,ny-0.05*nw,3.0*nw,0
     elif sl=='side': ax,ay,ref,rot=nx+0.4*(px-nx)+0.5*nw,ny+0.62*(py-ny),0.7*nw,0
     elif sl=='paw': ax,ay,ref,rot=px,py,1.1*nw,0
     elif sl=='wrist': ax,ay,ref,rot=px,py-0.15*nw,0.4*nw,0
-    return dict(x=ax,y=ay,width=ref/w['span'],rot=rot,behind=sl=='back')
+    return dict(x=ax,y=ay,width=ref/w['span'],rot=rot,behind=sl=='back',mask=False)
 def render(key, items, S=480):
     bg=Image.new('RGBA',(S,S),(40,30,50,255))
     g=key.split('/'); src=A+'public/assets/guardians/'+('canon/'+g[1]+'-guardian.webp' if g[0]=='canon' else 'motion/'+'/'.join(g[1:])+'.webp')
@@ -39,6 +42,14 @@ def render(key, items, S=480):
         pad=int(max(W,H)); c=Image.new('RGBA',(pad*2+int(W),pad*2+int(H)))
         c.alpha_composite(art,(pad,pad)); c=c.rotate(-p['rot'],center=(pad+ox,pad+oy),resample=Image.BICUBIC)
         xy=(round(p['x']/100*S-pad-ox),round(p['y']/100*S-pad-oy))
+        if p.get('mask'):
+            import numpy as np
+            full=Image.new('RGBA',(S,S)); full.paste(c,xy,c)
+            a=np.array(full).astype(float); a[...,3]*=np.array(body)[...,3]/255*0.96
+            side,at=p['cut']; X=int(at/100*S)
+            if side=='right': a[:,X:,3]=0
+            else: a[:,:X,3]=0
+            c=Image.fromarray(a.astype('uint8')); xy=(0,0)
         layers.append((p['behind'],c,xy))
     for b,c,xy in layers:
         if b: bg.alpha_composite(c,dest=(0,0),source=(0,0)) if False else bg.paste(c,xy,c)

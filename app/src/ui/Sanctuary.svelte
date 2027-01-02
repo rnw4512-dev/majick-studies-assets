@@ -133,19 +133,22 @@
       <div class="guardian-art">
         {#if selected.canon}
           {@const moving = selected.motion && action !== 'portrait'}
+          {@const picture = moving
+            ? base + 'motion/' + selected.canon + '/' + selected.slug + '/' + action + '.webp'
+            : base + 'canon/' + selected.canon + '-guardian.webp'}
           <span class="dressed" data-dressed={worn.length ? 'true' : undefined}>
             {#if moving}
               <img
                 data-aura={aura?.color}
                 style:filter={glow(selected.hue)}
-                src={base + 'motion/' + selected.canon + '/' + selected.slug + '/' + action + '.webp'}
+                src={picture}
                 alt={selected.name + ' — ' + action}
               />
             {:else}
               <img
                 data-aura={aura?.color}
                 style:filter={glow(selected.hue)}
-                src={base + ('canon/' + selected.canon + '-guardian.webp')}
+                src={picture}
                 alt={selected.name + ' — ' + (selected.stage ?? 'canonical portrait')}
               />
             {/if}
@@ -154,6 +157,7 @@
                   frame={wearFrameKey(selected.canon, moving ? { slug: selected.slug, action } : undefined)}
                   ids={worn}
                   {colors}
+                  src={picture}
                   named
                 />
               </span>{/if}

@@ -4,6 +4,10 @@
   import { untrack } from 'svelte'
   import Avatar from './Avatar.svelte'
   import {
+    avatarName,
+    saveAvatarName,
+    validAvatarName,
+    AVATAR_NAME_MAX,
     AVATAR_ITEMS,
     HAIR_COLORS,
     OPTIONAL,
@@ -23,6 +27,25 @@
     onWorkspace,
   }: { workspace: Workspace; store: LocalWorkspaceStore; onWorkspace: (w: Workspace) => void } = $props()
   let saved = $derived(avatarLook(workspace.state))
+  // Her name: saved on its own, separately from the look.
+  let savedName = $derived(avatarName(workspace.state))
+  let nameDraft = $state(untrack(() => avatarName(workspace.state)))
+  let nameChanged = $derived(nameDraft.trim().replace(/\s+/g, ' ') !== savedName)
+  let nameOk = $derived(!nameDraft.trim() || validAvatarName(nameDraft))
+  async function saveName() {
+    if (busy || !nameOk) return
+    busy = true
+    error = ''
+    try {
+      onWorkspace(await store.update(workspace.localRevision, s => saveAvatarName(s, nameDraft)))
+      nameDraft = avatarName(workspace.state)
+      status = nameDraft ? 'Her name, ' + nameDraft + ', is saved.' : 'Her name is cleared.'
+    } catch (e) {
+      error = e instanceof Error ? e.message : 'Could not save her name.'
+    } finally {
+      busy = false
+    }
+  }
   // The draft starts from the saved look once; later saves come back through `saved`.
   let draft = $state<AvatarLook>(untrack(() => avatarLook(workspace.state)))
   let changed = $derived(JSON.stringify(draft) !== JSON.stringify(saved) || !hasSavedLook(workspace.state))
@@ -137,11 +160,42 @@
       look={draft}
       idle
       crop={MIRROR}
-      alt={'Your avatar: ' +
+      alt={'Your avatar' +
+        (savedName ? ', ' + savedName : '') +
+        ': ' +
         (AVATAR_ITEMS.skin.find(i => i.id === draft.skin)?.name ?? '') +
         ' skin, ' +
         (draft.hair ? AVATAR_ITEMS.hair.find(i => i.id === draft.hair)?.name : 'no hair')}
     />
+    <form
+      class="naming"
+      onsubmit={e => {
+        e.preventDefault()
+        saveName()
+      }}
+    >
+      <label>
+        Her name
+        <input
+          type="text"
+          bind:value={nameDraft}
+          maxlength={AVATAR_NAME_MAX + 8}
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Name your scholar"
+          aria-invalid={!nameOk}
+          aria-describedby="avatar-name-help"
+        />
+      </label>
+      <button class="portal" type="submit" disabled={busy || !nameChanged || !nameOk}>
+        {nameChanged ? 'Save name' : savedName ? 'Name saved ✓' : 'Save name'}
+      </button>
+      <small id="avatar-name-help" class:bad={!nameOk}>
+        {nameOk
+          ? 'Shown on her nameplate in the rooms. Tap the nameplate in the Sanctuary to call a Guardian to play.'
+          : 'Use up to ' + AVATAR_NAME_MAX + ' letters, numbers, spaces, apostrophes, periods or hyphens.'}
+      </small>
+    </form>
     <div class="mirror-actions">
       <button class="portal" disabled={busy || !changed} onclick={save}>
         {changed ? 'Save my look' : 'Look saved ✓'}
@@ -231,6 +285,39 @@
 </section>
 
 <style>
+  .naming {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 0.5rem;
+    align-items: end;
+    margin: 0.5rem 0;
+  }
+  .naming label {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.85rem;
+    color: #ffe1a2;
+  }
+  .naming input {
+    min-height: 40px;
+    padding: 0.35rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid #d4b576;
+    background: #2a1d3d;
+    color: #f5e7d2;
+    font: inherit;
+  }
+  .naming input[aria-invalid='true'] {
+    border-color: #ff9f9f;
+  }
+  .naming small {
+    grid-column: 1 / -1;
+    font-size: 0.75rem;
+    color: #d9c3f5;
+  }
+  .naming small.bad {
+    color: #ffb3b3;
+  }
   .avatar-wardrobe {
     display: grid;
     grid-template-columns: minmax(200px, 320px) 1fr;

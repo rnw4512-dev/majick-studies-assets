@@ -201,6 +201,31 @@ export function saveAvatarLook(state: WorkspaceState, next: AvatarLook, now = Da
   state.extensions.avatarV1 = { ...DEFAULT_LOOK, ...next, savedAt: new Date(now).toISOString() }
 }
 
+// The scholar's own name for her avatar, kept apart from the look (naming her is not saving a look).
+export const AVATAR_NAME_MAX = 24
+const NAME = /^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} .'’-]*$/u
+const cleanName = (v: string) => v.trim().replace(/\s+/g, ' ')
+export const validAvatarName = (v: string) => {
+  const n = cleanName(v)
+  return n.length > 0 && [...n].length <= AVATAR_NAME_MAX && NAME.test(n)
+}
+/** The saved avatar name, or '' when none is saved (or the saved value is damaged). */
+export function avatarName(state: WorkspaceState): string {
+  const v = object(state.extensions.avatarNameV1).name
+  return typeof v === 'string' && validAvatarName(v) ? cleanName(v) : ''
+}
+/** Saves a name (letters, numbers, spaces, . ' - ; up to 24 characters); an empty name clears it. */
+export function saveAvatarName(state: WorkspaceState, name: string, now = Date.now()) {
+  const n = cleanName(name)
+  if (!n) {
+    delete state.extensions.avatarNameV1
+    return
+  }
+  if (!validAvatarName(n))
+    throw Error('Use up to ' + AVATAR_NAME_MAX + ' letters, numbers, spaces, apostrophes, periods or hyphens.')
+  state.extensions.avatarNameV1 = { name: n, savedAt: new Date(now).toISOString() }
+}
+
 export const avatarLayerSrc = (base: string, cat: AvatarCategory, file: string) =>
   base + 'assets/avatar/' + cat + '/' + file + '.webp'
 // Hair comes in two pieces drawn for this body (behind and in front of it); both take the hair colour.

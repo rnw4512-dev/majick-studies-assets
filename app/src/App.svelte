@@ -34,7 +34,7 @@
   import RoomIcon from './ui/RoomIcon.svelte'
   import RoomNavigation from './ui/RoomNavigation.svelte'
   import { BackupVault } from './core/backup-vault'
-  import { avatarLook, hasSavedLook } from './core/avatar'
+  import { avatarLook, avatarName, hasSavedLook } from './core/avatar'
   import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
   import type { Workspace } from './core/workspace'
   import PortalArrow from './ui/PortalArrow.svelte'
@@ -349,6 +349,7 @@
               room={current}
               portrait={true}
               scholar={scholarLook}
+              scholarName={workspace ? avatarName(workspace.state) : ''}
               cheer={rewardCue}
               guardians={current === 'sanctuary' && workspace
                 ? Object.entries(workspace.state.guardians).map(([id, p]) => guardianView(id, p))

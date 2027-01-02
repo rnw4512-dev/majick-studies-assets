@@ -28,9 +28,12 @@
     furniture = [],
     onFurnitureMove,
     scholar = null,
+    scholarName = '',
     cheer = 0,
   }: {
     scholar?: AvatarLook | null
+    /** her name from the wardrobe, for her nameplate */
+    scholarName?: string
     cheer?: number
     room: SceneId
     portrait?: boolean
@@ -135,13 +138,20 @@
     />{/if}
   {#if portrait && room === 'sanctuary'}<FurnitureLayer pieces={furniture} {cover} onMove={onFurnitureMove} />{/if}
   {#if portrait && deep}<DepthDecor {room} {cover} {viewport} {exclusion} {small} />{/if}
-  {#if portrait && scholar}<RoomAvatar look={scholar} {cheer} {ground} />{/if}
+  {#if portrait && scholar}<RoomAvatar
+      look={scholar}
+      {cheer}
+      {ground}
+      name={scholarName}
+      guardians={guardians.length > 0}
+    />{/if}
   {#if portrait && deep}<DepthDecor {room} {cover} {viewport} {exclusion} {small} front />{/if}
   {#if portrait && room === 'sanctuary' && guardians.length}<GuardianHabitat
       {guardians}
       {toys}
       {wear}
       colors={wearColors}
+      {scholarName}
       {viewport}
       {exclusion}
     />{/if}

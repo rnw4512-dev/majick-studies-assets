@@ -23,6 +23,7 @@
     toys = {},
     wear = {},
     colors = {},
+    scholarName = '',
   }: {
     guardians: ReturnType<typeof guardianView>[]
     viewport: { width: number; height: number }
@@ -31,6 +32,8 @@
     /** Accessories each Guardian wears (drawn on its body) and their chosen colours. */
     wear?: Record<string, string[]>
     colors?: Record<string, ColorChoice>
+    /** the avatar's name, shown while a Guardian plays with her */
+    scholarName?: string
   } = $props()
   // Care visits from the Sanctuary care panel: the cared-for Guardian goes to its station for a few seconds.
   let visits = $state<Record<string, { action: string; until: number; group: boolean }>>({}),
@@ -58,9 +61,12 @@
         if (seconds % PLAY_EVERY === PLAY_EVERY - 8) startPlay(false)
       }
     }, 1000)
-    // Velora cheered (a saved look, a reward): a Guardian runs over to celebrate with her.
+    // The scholar's avatar cheered (a saved look, a reward): a Guardian runs over to celebrate with her.
     const onCheer = () => startPlay(true)
     window.addEventListener(AVATAR_CHEER, onCheer)
+    // She called from her nameplate: a Guardian comes over and she cheers back.
+    const onCall = () => startPlay(false, true)
+    window.addEventListener('aetheria:avatar-call', onCall)
     const onCare = (e: Event) => {
       const d = (e as CustomEvent<{ id?: unknown; action?: unknown; group?: unknown }>).detail
       if (typeof d?.id === 'string' && typeof d.action === 'string') {
@@ -78,20 +84,23 @@
       document.removeEventListener('visibilitychange', sync)
       window.removeEventListener(CARE_EVENT, onCare)
       window.removeEventListener(AVATAR_CHEER, onCheer)
+      window.removeEventListener('aetheria:avatar-call', onCall)
     }
   })
-  // Playing with Velora: now and then (and whenever she cheers) one Guardian comes to her feet and plays for a few
+  // Playing with the avatar: now and then (and whenever she cheers or calls) one Guardian comes to her feet and plays for a few
   // seconds; when the Guardian starts it, she cheers back. Presentation only: no rewards, bond or XP change.
   const PLAY_EVERY = 40,
     PLAY_SECONDS = 6,
     AVATAR_CHEER = 'aetheria:avatar-cheer'
   let playdate = $state<{ id: string; until: number; x: number; y: number }>()
-  function startPlay(fromVelora: boolean) {
+  let calls = 0
+  function startPlay(fromAvatar: boolean, called = false) {
     const el = root,
       avatar = el?.closest('.college-scene')?.querySelector<HTMLElement>('[data-testid="room-avatar"]')
     if (!el || !avatar || !pets.length) return
     const free = pets.filter(p => !visitOf(p.id))
-    const pet = free[Math.floor(seconds / PLAY_EVERY) % Math.max(1, free.length)]
+    // a call brings each Guardian in turn; the routine picks by time
+    const pet = free[(called ? calls++ : Math.floor(seconds / PLAY_EVERY)) % Math.max(1, free.length)]
     const spot = layout.find(l => l.pet.id === pet?.id)
     if (!pet || !spot) return
     const box = el.getBoundingClientRect(),
@@ -105,7 +114,7 @@
       x: Math.max(size / 2, Math.min(viewport.width - size / 2, her.left - box.left + her.width * 0.2 - size * 0.25)),
       y: Math.max(size / 2, Math.min(viewport.height - size / 2, her.bottom - box.top - size * 0.48)),
     }
-    if (!fromVelora) window.dispatchEvent(new Event('aetheria:avatar-play'))
+    if (!fromAvatar) window.dispatchEvent(new Event('aetheria:avatar-play'))
   }
   const playing = (id: string) => (playdate && playdate.id === id && playdate.until > clock ? playdate : undefined)
   // Each Guardian follows its own personality routine (guardian-routines.ts).
@@ -223,10 +232,13 @@
     {/if}
     {@const action = motionEnabled || visit ? behavior(p.pet.id, p.pet.canon) : 'idle'}
     {@const moving = !!p.pet.motion && !!p.pet.slug && action !== 'idle'}
+    {@const picture = moving
+      ? base + 'motion/' + p.pet.canon + '/' + p.pet.slug + '/' + action + '.webp'
+      : base + 'canon/' + p.pet.canon + '-guardian.webp'}
     {@const date = playing(p.pet.id)}
     <div
       class="walker"
-      data-playdate={date ? 'velora' : undefined}
+      data-playdate={date ? 'avatar' : undefined}
       data-action={action}
       data-routine={p.routine}
       data-visit={visit}
@@ -254,27 +266,41 @@
         <img
           class="pet-img"
           alt=""
-          src={moving
-            ? base + 'motion/' + p.pet.canon + '/' + p.pet.slug + '/' + action + '.webp'
-            : base + 'canon/' + p.pet.canon + '-guardian.webp'}
+          src={picture}
           style:filter={'hue-rotate(' + p.pet.hue + 'deg) drop-shadow(0 3px 4px #130b20aa)'}
         />
         {#if wear[p.pet.id]?.length}<GuardianWear
             frame={wearFrameKey(p.pet.canon!, moving ? { slug: p.pet.slug!, action } : undefined)}
             ids={wear[p.pet.id]}
             {colors}
+            src={picture}
             charmSize={Math.max(10, p.size * 0.2)}
           />{/if}
       </span>
       {#if st?.react === 'bathe'}<span class="bubbles" data-bubbles><i></i><i></i><i></i><i></i><i></i></span>{/if}
       {#if st?.tool}<img class="tool" data-tool={st.tool} alt="" src={care + st.tool + '.webp'} />{/if}
       {#if visit === 'affection' || date}<img class="hearts" data-hearts alt="" src={care + 'hearts.webp'} />{/if}
+      {#if date}<span class="play-tag">{p.pet.name} plays with {scholarName || 'you'}</span>{/if}
       <span class="name">{p.pet.name}</span>
     </div>
   {/each}
 </div>
 
 <style>
+  .play-tag {
+    position: absolute;
+    left: 50%;
+    top: -14%;
+    translate: -50% 0;
+    white-space: nowrap;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: #2a1d3dee;
+    border: 1px solid #d9b25a;
+    color: #ffe1a2;
+    font: 600 0.72rem/1.3 inherit;
+    pointer-events: none;
+  }
   .habitat {
     position: absolute;
     inset: 0;
