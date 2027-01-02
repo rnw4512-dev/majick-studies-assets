@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
-import { WEAR_FRAMES, WEAR_ITEMS, placeWear, wearFrameKey } from '../src/core/guardian-wear'
+import { WEAR_FRAMES, WEAR_ITEMS, PAINTED_CAPES, paintedCape, placeWear, wearFrameKey } from '../src/core/guardian-wear'
 import { TREASURES } from '../src/core/treasury'
 
 const CANON = ['aurelia', 'briar', 'cascade', 'prism', 'rook', 'solara', 'solstice', 'velora', 'vesper', 'zephyr']
@@ -76,6 +76,31 @@ describe('guardian wear', () => {
       expect(p.cut, frame).toBe(body < 0 ? `inset(0 ${100 - cut}% 0 0)` : `inset(0 0 0 ${cut}%)`)
       for (const x of [x1, x2]) expect(body * (x - cut), frame).toBeLessThan(0)
     }
+  })
+  it('painted capes exist for every picture they list, and replace the placed cape there', () => {
+    const ids = Object.keys(PAINTED_CAPES)
+    expect(ids.sort()).toEqual(['aurelia-wing-and-petal-cloak', 'probability-scholar-cape', 'solstice-galaxy-cape'])
+    for (const id of ids) {
+      expect(WEAR_ITEMS[id].slot).toBe('back')
+      expect(PAINTED_CAPES[id].length).toBe(16)
+      for (const frame of PAINTED_CAPES[id]) {
+        expect(Object.hasOwn(WEAR_FRAMES, frame), frame).toBe(true)
+        const art = paintedCape(frame, id)!
+        for (const f of [art.back, art.front]) expect(existsSync('public/' + f), f).toBe(true)
+        const p = placeWear(frame, [id]).placed[0]
+        expect(p.painted).toEqual(art)
+      }
+    }
+    expect(paintedCape('canon/velora', 'solstice-galaxy-cape')).toEqual({
+      back: 'assets/guardians/capes/solstice-galaxy-cape/canon-velora-back.webp',
+      front: 'assets/guardians/capes/solstice-galaxy-cape/canon-velora-front.webp',
+    })
+    expect(paintedCape('motion/velora/new-bond/play', 'probability-scholar-cape')?.front).toBe(
+      'assets/guardians/capes/probability-scholar-cape/velora-new-bond-play-front.webp',
+    )
+    // other Guardians keep the placed cape until theirs are painted
+    expect(placeWear('canon/aurelia', ['solstice-galaxy-cape']).placed[0].painted).toBeUndefined()
+    expect(placeWear('canon/velora', ['solstice-moon-collar']).placed[0].painted).toBeUndefined()
   })
   it('a second piece for the same slot, or a picture without fit points, floats as a charm', () => {
     expect(placeWear('canon/velora', ['solstice-solar-circlet', 'scholar-rune-circlet'])).toMatchObject({

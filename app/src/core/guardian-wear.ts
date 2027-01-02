@@ -4,6 +4,7 @@
 // has a slot and the point of its own picture that sits on that slot. Pure presentation: nothing here reads or
 // changes rewards, XP, bond or stages.
 import data from './guardian-wear.json' with { type: 'json' }
+import painted from './guardian-capes.json' with { type: 'json' }
 
 export type WearSlot = 'head' | 'eyes' | 'eye' | 'neck' | 'chest' | 'pendant' | 'back' | 'side' | 'paw' | 'wrist'
 // b: for a sideways pose, where a cape drapes over the side (centre x, back line y, width, and the x it never
@@ -16,6 +17,16 @@ export const WEAR_ITEMS = data.items as Record<string, WearFit>
 /** The fit-point key of the picture being shown: the portrait, or a stage's walk/play/sleep frame. */
 export const wearFrameKey = (canon: string, motion?: { slug: string; action: string }) =>
   motion ? `motion/${canon}/${motion.slug}/${motion.action}` : `canon/${canon}`
+
+export const PAINTED_CAPES = painted.capes as Record<string, string[]>
+/** The painted back and front layers of a cape made for this picture, if there are any. */
+export function paintedCape(frame: string, id: string): { back: string; front: string } | undefined {
+  if (!PAINTED_CAPES[id]?.includes(frame)) return undefined
+  const [kind, name, stage, action] = frame.split('/')
+  const pic = kind === 'canon' ? 'canon-' + name : name + '-' + stage + '-' + action
+  const base = 'assets/guardians/capes/' + id + '/' + pic
+  return { back: base + '-back.webp', front: base + '-front.webp' }
+}
 
 /** Placement in percent of the (square) picture box. `ox`/`oy` is the anchor inside the piece, for rotation. */
 export type WearPlacement = {
@@ -35,6 +46,8 @@ export type WearPlacement = {
   cut?: string
   /** fraction of the piece's top left out */
   clip: number
+  /** a cape painted for this exact picture: drawn full-size behind and over the Guardian instead of placed */
+  painted?: { back: string; front: string }
 }
 // Front pieces are layered chest-first so glasses and circlets end on top.
 const ORDER: WearSlot[] = ['back', 'side', 'chest', 'pendant', 'neck', 'wrist', 'paw', 'eyes', 'eye', 'head']
@@ -111,6 +124,7 @@ export function placeWear(frame: string, ids: string[]): { placed: WearPlacement
       drape: !!a.drape,
       ...(a.drape ? { cut: a.drape === 'right' ? `inset(0 ${100 - a.at!}% 0 0)` : `inset(0 0 0 ${a.at}%)` } : {}),
       clip: w.clip ?? 0,
+      ...(w.slot === 'back' && paintedCape(frame, id) ? { painted: paintedCape(frame, id) } : {}),
     })
   }
   placed.sort((a, b) => ORDER.indexOf(a.slot) - ORDER.indexOf(b.slot))

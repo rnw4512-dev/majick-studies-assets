@@ -1,0 +1,59 @@
+{
+  "note": "Capes painted for a Guardian picture: a back layer (drawn behind the Guardian) and a front layer (over it), the same size as the picture, at assets/guardians/capes/<cape>/<picture>-back.webp and -front.webp, where <picture> is canon-<name> or <name>-<stage>-<action>. Pictures not listed use the placed cape. Art: ChatGPT for Aetheria, edges repaired by Claude (assets/guardians/capes/PROVENANCE.md).",
+  "capes": {
+    "aurelia-wing-and-petal-cloak": [
+      "canon/velora",
+      "motion/velora/new-bond/walk",
+      "motion/velora/new-bond/play",
+      "motion/velora/new-bond/sleep",
+      "motion/velora/apprentice/walk",
+      "motion/velora/apprentice/play",
+      "motion/velora/apprentice/sleep",
+      "motion/velora/guardian/walk",
+      "motion/velora/guardian/play",
+      "motion/velora/guardian/sleep",
+      "motion/velora/ascendant/walk",
+      "motion/velora/ascendant/play",
+      "motion/velora/ascendant/sleep",
+      "motion/velora/celestial/walk",
+      "motion/velora/celestial/play",
+      "motion/velora/celestial/sleep"
+    ],
+    "probability-scholar-cape": [
+      "canon/velora",
+      "motion/velora/new-bond/walk",
+      "motion/velora/new-bond/play",
+      "motion/velora/new-bond/sleep",
+      "motion/velora/apprentice/walk",
+      "motion/velora/apprentice/play",
+      "motion/velora/apprentice/sleep",
+      "motion/velora/guardian/walk",
+      "motion/velora/guardian/play",
+      "motion/velora/guardian/sleep",
+      "motion/velora/ascendant/walk",
+      "motion/velora/ascendant/play",
+      "motion/velora/ascendant/sleep",
+      "motion/velora/celestial/walk",
+      "motion/velora/celestial/play",
+      "motion/velora/celestial/sleep"
+    ],
+    "solstice-galaxy-cape": [
+      "canon/velora",
+      "motion/velora/new-bond/walk",
+      "motion/velora/new-bond/play",
+      "motion/velora/new-bond/sleep",
+      "motion/velora/apprentice/walk",
+      "motion/velora/apprentice/play",
+      "motion/velora/apprentice/sleep",
+      "motion/velora/guardian/walk",
+      "motion/velora/guardian/play",
+      "motion/velora/guardian/sleep",
+      "motion/velora/ascendant/walk",
+      "motion/velora/ascendant/play",
+      "motion/velora/ascendant/sleep",
+      "motion/velora/celestial/walk",
+      "motion/velora/celestial/play",
+      "motion/velora/celestial/sleep"
+    ]
+  }
+}

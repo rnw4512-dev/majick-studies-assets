@@ -48,7 +48,18 @@
 {#each fit.placed as p (p.id)}
   {@const t = treasureById.get(p.id)}
   {#if t}
-    {#if p.drape && src}<span
+    {#if p.painted}<span class="painted behind" data-worn-back={p.id} aria-hidden="true">
+        <TreasureArt item={{ ...t, art: p.painted.back }} color={colors[p.id] ?? ORIGINAL} />
+      </span><span
+        class="painted"
+        data-worn={p.id}
+        data-slot={p.slot}
+        data-painted="true"
+        title={named ? t.name : undefined}
+      >
+        <TreasureArt item={{ ...t, art: p.painted.front }} color={colors[p.id] ?? ORIGINAL} alt={named ? t.name : ''} />
+      </span>
+    {:else if p.drape && src}<span
         class="drape"
         style:mask-image={cssImage(src)}
         style:-webkit-mask-image={cssImage(src)}
@@ -71,6 +82,23 @@
   }
   .wear.behind {
     z-index: -1;
+  }
+  /* A cape painted for this very picture, layered exactly over it. */
+  .painted {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .painted.behind {
+    z-index: -1;
+  }
+  .painted :global(img),
+  .painted :global(canvas) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
   /* A cape over a sideways body: only where the Guardian is, and never past its neck. */
   .drape {
