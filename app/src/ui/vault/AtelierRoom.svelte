@@ -42,7 +42,8 @@
     ['wardrobe', 'Wardrobe & Décor'],
     ['avatar', 'Your Avatar'],
   ]
-  let tab = $state<Tab>(takeAtelierTab() === 'supplies' ? 'supplies' : 'workshop'),
+  const asked = takeAtelierTab()
+  let tab = $state<Tab>(asked === 'supplies' ? 'supplies' : asked === 'avatar' ? 'avatar' : 'workshop'),
     bar = $state<HTMLElement>()
   const trail: Tab[] = []
   async function go(t: Tab) {

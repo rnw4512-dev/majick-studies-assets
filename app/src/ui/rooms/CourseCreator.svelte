@@ -1,4 +1,10 @@
 <script lang="ts">
+  import { takeCreatorOpen } from '../../core/first-steps'
+  const openCreator = takeCreatorOpen()
+  let creatorBox = $state<HTMLDetailsElement>()
+  $effect(() => {
+    if (openCreator && creatorBox) creatorBox.scrollIntoView({ block: 'start' })
+  })
   import InvestigationEvidence from '../study/InvestigationEvidence.svelte'
   import type { Workspace } from '../../core/workspace'
   import type { LocalWorkspaceStore } from '../../core/local-workspace'
@@ -183,7 +189,7 @@
   }
 </script>
 
-<details class="d669-glass creator">
+<details class="d669-glass creator" id="course-creator" open={openCreator} bind:this={creatorBox}>
   <summary>Course Creator &amp; Study Materials</summary>
   <p>
     Start a private course, add lesson notes over time, or import a reviewed course pack. Existing courses and progress

@@ -63,6 +63,7 @@ export function marketWares(state: WorkspaceState): MarketWare[] {
 // Opening the Atelier on the market from elsewhere (the Sanctuary care panel): a one-shot hint, read once.
 let wanted: string | undefined
 export const openMarketNext = () => (wanted = 'supplies')
+export const openAvatarNext = () => (wanted = 'avatar')
 export function takeAtelierTab() {
   const t = wanted
   wanted = undefined

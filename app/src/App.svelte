@@ -2,6 +2,8 @@
   import { favoriteItem, CARE_CATALOG } from './core/guardian-care'
   import type { WorkspaceState } from './core/workspace'
   import { wardrobeView, readTreasury } from './core/treasury'
+  import { isNewScholar, firstSteps, openCreatorNext } from './core/first-steps'
+  import { openAvatarNext as openAtelierAvatarNext } from './core/pet-market'
   // The toy each Guardian bats in the Sanctuary painting: its favorite when owned, otherwise the starter ribbon.
   const habitatToys = (st: WorkspaceState) =>
     Object.fromEntries(
@@ -369,11 +371,45 @@
         {/if}
         {#if current === 'home'}
           {#if workspace}<RewardLedger state={workspace.state} />{/if}
+          {#if !workspace || isNewScholar(workspace.state)}
+            {@const steps = workspace ? firstSteps(workspace.state) : { guardian: false, name: false, course: false }}
+            {#if !(steps.guardian && steps.name && steps.course)}<section
+                class="first-steps"
+                aria-labelledby="first-steps"
+              >
+                <h2 id="first-steps">Begin your studies in three steps</h2>
+                <ol>
+                  <li class:done={steps.guardian}>
+                    <a href={roomLink('sanctuary')}>Choose your first Guardian</a>
+                    <small>in the Celestial Sanctuary</small>{#if steps.guardian}<span class="tick">✓ done</span>{/if}
+                  </li>
+                  <li class:done={steps.name}>
+                    <a href={roomLink('atelier')} onclick={() => openAtelierAvatarNext()}>
+                      Name and dress your scholar
+                    </a>
+                    <small>in the Enchanted Atelier</small>{#if steps.name}<span class="tick">✓ done</span>{/if}
+                  </li>
+                  <li class:done={steps.course}>
+                    <a href={roomLink('study')} onclick={() => openCreatorNext()}>Add your own course</a>
+                    <small>
+                      paste your notes, outline or study guide into the Course Creator
+                    </small>{#if steps.course}<span class="tick">✓ done</span>{/if}
+                  </li>
+                </ol>
+                <p class="small">
+                  Your study saves on this device. To keep it safe, or to carry it to another device, save a backup in <a
+                    href="#/archive"
+                  >
+                    Scholar’s Archive
+                  </a>.
+                </p>
+              </section>{/if}
+          {/if}
           <section class="welcome-copy" aria-label="Welcome to Aetheria">
-            <p>
-              Bring over your old-app progress in Scholar’s Archive, or begin studying here. Your original application
-              remains untouched.
-            </p>
+            {#if workspace && !isNewScholar(workspace.state)}<p>
+                Bring over your old-app progress in Scholar’s Archive, or begin studying here. Your original application
+                remains untouched.
+              </p>{/if}
             <a class="portal" href={roomLink('learn')}>Explore Learning Lab <PortalArrow /></a>
             <a class="portal" href="#/trials/pa">PA rehearsal in the Trial Chamber <PortalArrow /></a>
           </section>
@@ -427,20 +463,71 @@
       {/if}
       <SchoolAudio room={current} {rewardCue} />
       {#if migrationNotice}<aside class="notice" role="status">{migrationNotice}</aside>{/if}
-      <aside class="notice">
-        <strong>Your existing learning is protected.</strong> Your study saves to the new workspace on this device.
-        Legacy progress remains in the original application.
-        <a href="#/archive">Export your progress after studying</a>. <a href="#/storage-check">Storage safety check</a>.
-        <a href="#/backup-preview">Backup practice</a>. <a href="#/import-preview">Legacy import practice</a>.
-        <a href="https://rnw4512-dev.github.io/majick-studies-assets/current-site/">Open the existing application</a>.
-        <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>.
-        <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.
-      </aside>
+      {#if !workspace || isNewScholar(workspace.state)}<aside class="notice">
+          Your study saves on this device. <a href="#/archive">Save a backup</a> to keep it safe or move it to another
+          device. <a href="#/storage-check">Storage safety check</a>. <a href="#/backup-preview">Backup practice</a>.
+          <a href="#/import-preview">Legacy import practice</a>.
+          <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>.
+          <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.
+        </aside>{:else}<aside class="notice">
+          <strong>Your existing learning is protected.</strong> Your study saves to the new workspace on this device.
+          Legacy progress remains in the original application.
+          <a href="#/archive">Export your progress after studying</a>.
+          <a href="#/storage-check">Storage safety check</a>.
+          <a href="#/backup-preview">Backup practice</a>. <a href="#/import-preview">Legacy import practice</a>.
+          <a href="https://rnw4512-dev.github.io/majick-studies-assets/current-site/">Open the existing application</a>.
+          <a href={import.meta.env.BASE_URL + 'assets/scenes/ASSET_RECORD.md'}>Scene artwork credits</a>.
+          <a href={import.meta.env.BASE_URL + 'assets/room-icons/CREDITS.md'}>Room icon credits</a>.
+        </aside>{/if}
     </main>
   </div>
 </div>
 
 <style>
+  .first-steps {
+    margin: 0.6rem 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid #d9b25a;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #3a2654ee, #21162fee);
+    color: #f5e7d2;
+  }
+  .first-steps h2 {
+    margin: 0 0 0.4rem;
+    color: #ffe1a2;
+    font-size: 1.15rem;
+  }
+  .first-steps ol {
+    margin: 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .first-steps li a {
+    color: #ffe1a2;
+    font-weight: 700;
+  }
+  .first-steps li small {
+    display: block;
+    color: #d9c3f5;
+  }
+  .first-steps li.done a {
+    color: #bfb0d6;
+  }
+  .first-steps .tick {
+    margin-left: 0.4rem;
+    color: #a8f0b4;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .first-steps .small {
+    margin: 0.6rem 0 0;
+    font-size: 0.82rem;
+    color: #d9c3f5;
+  }
+  .first-steps .small a {
+    color: #ffe1a2;
+  }
   .room-back {
     flex: none;
     width: 46px;

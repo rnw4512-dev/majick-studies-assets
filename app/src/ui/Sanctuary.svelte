@@ -7,6 +7,8 @@
   import { conjureEgg, fragmentProgress, availableEggTypes } from '../core/egg-fragments'
   import EggArt from './EggArt.svelte'
   import HatchReveal from './HatchReveal.svelte'
+  import StarterGuardian from './StarterGuardian.svelte'
+  import { needsStarterGuardian } from '../core/starter-guardian'
   import { resolveGuardianType, renameGuardian } from '../core/guardian-identity'
   import type { Workspace, WorkspaceState } from '../core/workspace'
   import type { LocalWorkspaceStore } from '../core/local-workspace'
@@ -305,8 +307,10 @@
         </div>
       </form>
     {/if}
+  {:else if needsStarterGuardian(workspace.state)}<StarterGuardian {workspace} {store} {onWorkspace} />
   {:else}<p>
-      No Guardians in this workspace yet. <a href="#/archive">Bring over your old-app progress in Scholar’s Archive.</a>
+      No Guardians here yet. Study to fill an egg with moonlight, or
+      <a href="#/archive">bring over progress from the earlier app in Scholar’s Archive</a>.
     </p>{/if}
   <h2>Celestial incubator</h2>
   <section class="egg-record egg-conjure" aria-label="Celestial egg conjuring">
